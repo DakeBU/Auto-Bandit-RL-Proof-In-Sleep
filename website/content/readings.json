@@ -147290,6 +147290,683 @@
           "sections": "The general Khintchine inequality"
         }
       ]
+    },
+    {
+      "slug": "online-sign-tape",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.1, choices before the current sign"
+      },
+      "notation": [
+        {
+          "term": "i",
+          "meaning": "The current round, starting at zero."
+        },
+        {
+          "term": "w",
+          "meaning": "A complete sign word."
+        },
+        {
+          "term": "z",
+          "meaning": "A fixed direction."
+        },
+        {
+          "term": "L",
+          "meaning": "A nonnegative magnitude."
+        }
+      ],
+      "algorithm": {
+        "title": "Hold the history fixed",
+        "kind": "Expose the current sign",
+        "steps": [
+          {
+            "title": "Pick a coordinate",
+            "detail": "Pair words that differ there.",
+            "math": "w_{<i}=v_{<i}",
+            "fallback": "The history excludes the current entry."
+          },
+          {
+            "title": "Run the same rule",
+            "detail": "The two decisions coincide.",
+            "math": "x_i(w)=x_i(v)",
+            "fallback": "The next decision may differ."
+          },
+          {
+            "title": "Average the signs",
+            "detail": "Multiply by a common current value a.",
+            "math": "(a-a)/2=0",
+            "fallback": "The weighted mean is zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.cube_attains_mean",
+        "BanditRL.OnlineLower.cube_prefix_cancels",
+        "BanditRL.OnlineLower.sign_tape_norm",
+        "BanditRL.OnlineLower.sign_run_prior"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite witness",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "\\exists w,\\quad M_n f\\le f(w)",
+          "fallback": "Some word has value at least the average.",
+          "plain": "Some word has value at least the average.",
+          "relationship": "Choose a maximum in the finite nonempty set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic policy chooses a vector from the list of strictly earlier loss vectors. During a horizon of n rounds the loss vectors are independent fair signs times a fixed scaled direction.",
+            "assumptions": "A real function on the finite Boolean cube.",
+            "parameters": "Any length n.",
+            "guarantee": "Some word has value at least the average.",
+            "evaluation": "Why may the learner respond to the previous sign but not the current one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes the empty word."
+          }
+        },
+        {
+          "label": "Prefix cancellation",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "M_{n+1}(e_i f)=0",
+          "fallback": "A current sign has zero mean when multiplied by a function of earlier signs.",
+          "plain": "A current sign has zero mean when multiplied by a function of earlier signs.",
+          "relationship": "Pair the two choices of the current sign.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic policy chooses a vector from the list of strictly earlier loss vectors. During a horizon of n rounds the loss vectors are independent fair signs times a fixed scaled direction.",
+            "assumptions": "Equal strict prefixes imply equal function values.",
+            "parameters": "A slot i among n plus one entries.",
+            "guarantee": "A current sign has zero mean when multiplied by a function of earlier signs.",
+            "evaluation": "Why may the learner respond to the previous sign but not the current one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Depending on the selected bit can invalidate the identity."
+          }
+        },
+        {
+          "label": "Vector magnitude",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "\\|g_t\\|=L",
+          "fallback": "The signed vector has the prescribed magnitude during play.",
+          "plain": "The signed vector has the prescribed magnitude during play.",
+          "relationship": "Take the norm of a scalar multiple of a unit vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic policy chooses a vector from the list of strictly earlier loss vectors. During a horizon of n rounds the loss vectors are independent fair signs times a fixed scaled direction.",
+            "assumptions": "A unit direction and nonnegative L.",
+            "parameters": "A word of length n and t less than n.",
+            "guarantee": "The signed vector has the prescribed magnitude during play.",
+            "evaluation": "Why may the learner respond to the previous sign but not the current one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Outside the horizon the definition returns zero."
+          }
+        },
+        {
+          "label": "Run on the past",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "x_i(w)=x_i(v)",
+          "fallback": "Two sign sequences with equal strict prefixes give the same current decision.",
+          "plain": "Two sign sequences with equal strict prefixes give the same current decision.",
+          "relationship": "Identify every entry in the history passed to the rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic policy chooses a vector from the list of strictly earlier loss vectors. During a horizon of n rounds the loss vectors are independent fair signs times a fixed scaled direction.",
+            "assumptions": "The policy is deterministic on strict histories.",
+            "parameters": "Any direction, scale and two words agreeing before i.",
+            "guarantee": "Two sign sequences with equal strict prefixes give the same current decision.",
+            "evaluation": "Why may the learner respond to the previous sign but not the current one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity does not require feasibility."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A second-round rule on the interval from two to five",
+        "intro": "Choose five after a positive first sign and two after a negative first sign.",
+        "steps": [
+          {
+            "title": "Fix a positive past",
+            "detail": "The current choice is five.",
+            "math": "x_1(+,+)=x_1(+,-)=5",
+            "fallback": "Both histories have the same first entry."
+          },
+          {
+            "title": "Pair the current losses",
+            "detail": "The signs differ and the choices agree.",
+            "math": "(5-5)/2=0",
+            "fallback": "The pair cancels."
+          },
+          {
+            "title": "Try looking ahead",
+            "detail": "Choose two for a current positive and five for a current negative.",
+            "math": "(2-5)/2=-3/2",
+            "fallback": "This different rule can see the current sign."
+          }
+        ],
+        "takeaway": "Cancellation holds for a decision that varies with the strict past.",
+        "boundary": "The input at round zero is the empty list."
+      },
+      "proof_bridge": {
+        "title": "Construct one finite family",
+        "summary": "Use one slot for every round within the horizon.",
+        "steps": [
+          {
+            "title": "Assign a vector",
+            "detail": "Scale a signed copy of z.",
+            "math": "g_i=L e_i z",
+            "fallback": "After the horizon the vector sequence can be zero."
+          },
+          {
+            "title": "Check the budget",
+            "detail": "Use a unit direction.",
+            "math": "\\|g_i\\|=L",
+            "fallback": "The sign has magnitude one."
+          },
+          {
+            "title": "Keep an outcome",
+            "detail": "Some value is at least the finite mean.",
+            "math": "\\exists w,\\quad M_n f\\le f(w)",
+            "fallback": "This is applied to the larger endpoint regret later."
+          }
+        ],
+        "boundary": "The cancellation can fail as soon as the multiplier depends on the current sign."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 296 / PDF p. 308",
+          "pdf_page": 308,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=308",
+          "sections": "The general Khintchine inequality"
+        }
+      ]
+    },
+    {
+      "slug": "online-endpoint-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.1 and Remark 5.2, two endpoints on each path"
+      },
+      "notation": [
+        {
+          "term": "R(y)",
+          "meaning": "Total regret against the fixed vector y."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of the signs on a path."
+        },
+        {
+          "term": "m",
+          "meaning": "The midpoint of the two endpoints."
+        },
+        {
+          "term": "D",
+          "meaning": "Length of their difference."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare on each word",
+        "kind": "Compare the endpoints first",
+        "steps": [
+          {
+            "title": "Fix a path",
+            "detail": "The two comparators share the same learner loss.",
+            "math": "R(u)-R(v)=LD S",
+            "fallback": "The projection of v minus u on the direction equals D."
+          },
+          {
+            "title": "Take the larger regret",
+            "detail": "The average of the two regrets is the midpoint regret.",
+            "math": "R_{\\max}=R(m)+LD|S|/2",
+            "fallback": "The half difference enters in absolute value."
+          },
+          {
+            "title": "Average over paths",
+            "detail": "The fixed midpoint contribution vanishes.",
+            "math": "M_n R_{\\max}=LD A_n/2",
+            "fallback": "The mean absolute sum remains."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.sign_linear_mean",
+        "BanditRL.OnlineLower.sign_comparator_loss",
+        "BanditRL.OnlineLower.sign_endpoint_max",
+        "BanditRL.OnlineLower.sign_endpoint_mean",
+        "BanditRL.OnlineLower.sign_endpoint_witness"
+      ],
+      "source_theorems": [
+        {
+          "label": "Fixed comparator",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "M_n R(y)=0",
+          "fallback": "Expected regret against a fixed comparator is zero.",
+          "plain": "Expected regret against a fixed comparator is zero.",
+          "relationship": "Pair each current sign with its opposite while preserving the strict prefix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take two endpoints u and v. A direction z pairs with their difference to give its length D. Each round uses a signed copy of z scaled by a nonnegative L.",
+            "assumptions": "A deterministic strict-prefix policy and a fixed comparator.",
+            "parameters": "Any scale, direction and finite length.",
+            "guarantee": "Expected regret against a fixed comparator is zero.",
+            "evaluation": "Why does choosing the same endpoint before the average lose the lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator stays the same over all paths."
+          }
+        },
+        {
+          "label": "Comparator loss",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "C(y)=LS\\langle z,y\\rangle",
+          "fallback": "The total comparator loss factors through the signed sum.",
+          "plain": "The total comparator loss factors through the signed sum.",
+          "relationship": "Pull a common inner product out of the sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take two endpoints u and v. A direction z pairs with their difference to give its length D. Each round uses a signed copy of z scaled by a nonnegative L.",
+            "assumptions": "Linear losses on one fixed sign sequence.",
+            "parameters": "Any comparator y, direction z and scale L.",
+            "guarantee": "The total comparator loss factors through the signed sum.",
+            "evaluation": "Why does choosing the same endpoint before the average lose the lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator remains fixed over time."
+          }
+        },
+        {
+          "label": "Endpoint maximum",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "R_{\\max}=R(m)+LD|S|/2",
+          "fallback": "The larger endpoint regret equals midpoint regret plus half the scaled absolute displacement.",
+          "plain": "The larger endpoint regret equals midpoint regret plus half the scaled absolute displacement.",
+          "relationship": "Use the average and the absolute half difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take two endpoints u and v. A direction z pairs with their difference to give its length D. Each round uses a signed copy of z scaled by a nonnegative L.",
+            "assumptions": "The projection of v minus u onto z equals the distance D and L is nonnegative.",
+            "parameters": "Any deterministic policy on one complete sign word.",
+            "guarantee": "The larger endpoint regret equals midpoint regret plus half the scaled absolute displacement.",
+            "evaluation": "Why does choosing the same endpoint before the average lose the lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The interval can be translated."
+          }
+        },
+        {
+          "label": "Mean of the maximum",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "M_n R_{\\max}=LD A_n/2",
+          "fallback": "The mean larger regret is half the scaled distance times the mean absolute sign sum.",
+          "plain": "The mean larger regret is half the scaled distance times the mean absolute sign sum.",
+          "relationship": "The expected regret against the midpoint is zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take two endpoints u and v. A direction z pairs with their difference to give its length D. Each round uses a signed copy of z scaled by a nonnegative L.",
+            "assumptions": "Aligned direction, nonnegative scale and fixed endpoints.",
+            "parameters": "A finite horizon and a deterministic rule.",
+            "guarantee": "The mean larger regret is half the scaled distance times the mean absolute sign sum.",
+            "evaluation": "Why does choosing the same endpoint before the average lose the lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The maximum remains inside the average."
+          }
+        },
+        {
+          "label": "One endpoint",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "R(y)\\ge\\sqrt{2}LD\\sqrt n/4",
+          "fallback": "Some word and one of its two endpoint comparators attain the stated lower bound.",
+          "plain": "Some word and one of its two endpoint comparators attain the stated lower bound.",
+          "relationship": "Choose a word at or above the mean, then select its maximizing endpoint.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take two endpoints u and v. A direction z pairs with their difference to give its length D. Each round uses a signed copy of z scaled by a nonnegative L.",
+            "assumptions": "The direction is aligned with the endpoint difference and the scale is nonnegative.",
+            "parameters": "Any natural horizon and any deterministic rule.",
+            "guarantee": "Some word and one of its two endpoint comparators attain the stated lower bound.",
+            "evaluation": "Why does choosing the same endpoint before the average lose the lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a single comparator over all rounds."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds at the midpoint of a translated interval",
+        "intro": "Take u equal to two, v equal to five, direction one, unit magnitude and decision seven halves on both rounds.",
+        "steps": [
+          {
+            "title": "Two positive signs",
+            "detail": "Regret against the left endpoint is three.",
+            "math": "(R(2),R(5))=(3,-3)",
+            "fallback": "Two negative signs reverse the pair."
+          },
+          {
+            "title": "One sign of each kind",
+            "detail": "The sum of the signs is zero.",
+            "math": "(R(2),R(5))=(0,0)",
+            "fallback": "This covers two paths."
+          },
+          {
+            "title": "Average the larger value",
+            "detail": "Each pure path contributes three.",
+            "math": "(3+0+0+3)/4=3/2",
+            "fallback": "The mean against either fixed endpoint is zero."
+          }
+        ],
+        "takeaway": "The positive lower bound comes from a maximum inside the expectation.",
+        "boundary": "The example is asymmetric around zero and still has a diameter of three."
+      },
+      "proof_bridge": {
+        "title": "Turn the mean into an existence statement",
+        "summary": "The probability argument only has to produce one word.",
+        "steps": [
+          {
+            "title": "Use the walk estimate",
+            "detail": "The mean absolute sum has a square-root lower bound.",
+            "math": "A_n\\ge\\sqrt{n/2}",
+            "fallback": "All coordinates have weight one."
+          },
+          {
+            "title": "Take a word above the mean",
+            "detail": "Use the finite witness lemma.",
+            "math": "R_{\\max}(w)\\ge LD A_n/2",
+            "fallback": "All rounds now have fixed vectors."
+          },
+          {
+            "title": "Choose an endpoint",
+            "detail": "Keep the better comparator for the entire path.",
+            "math": "R(y)\\ge\\sqrt{2}LD\\sqrt n/4",
+            "fallback": "One of the two endpoints attains the maximum."
+          }
+        ],
+        "boundary": "The selected endpoint stays fixed for every round on that path. It may depend on the chosen path."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        }
+      ]
+    },
+    {
+      "slug": "online-linear-lower",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 50 / PDF p. 62",
+        "pdf_page": 62,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.1, bounded online linear optimization"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Positive diameter of the feasible set."
+        },
+        {
+          "term": "L",
+          "meaning": "Upper bound on each loss-vector norm."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of rounds."
+        },
+        {
+          "term": "y",
+          "meaning": "One comparator in the feasible set."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the adverse sequence",
+        "kind": "Use a diameter pair",
+        "steps": [
+          {
+            "title": "Choose endpoints",
+            "detail": "Maximize distance on the product of the domain with itself.",
+            "math": "\\|v-u\\|=D",
+            "fallback": "Positive diameter gives distinct points."
+          },
+          {
+            "title": "Align the signs",
+            "detail": "Normalize the difference.",
+            "math": "z=(v-u)/D",
+            "fallback": "The direction has norm one."
+          },
+          {
+            "title": "Keep a witness",
+            "detail": "Apply the endpoint estimate to that pair.",
+            "math": "y\\in\\{u,v\\}",
+            "fallback": "The comparator lies in the original domain."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.bounded_diameter_pair",
+        "BanditRL.OnlineLower.diameter_unit_direction",
+        "BanditRL.OnlineLower.signed_olo_lower",
+        "BanditRL.OnlineLower.theorem_5_1"
+      ],
+      "source_theorems": [
+        {
+          "label": "Attained diameter",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "math": "\\|v-u\\|=D>0",
+          "fallback": "Two distinct feasible points attain the diameter.",
+          "plain": "Two distinct feasible points attain the diameter.",
+          "relationship": "Maximize distance on the compact product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty bounded closed convex domain in a finite-dimensional real inner product space has positive diameter D. The learner is a deterministic rule that chooses a feasible point for every strict history. The loss budget L is nonnegative.",
+            "assumptions": "The nonempty closed convex domain is bounded and has positive diameter.",
+            "parameters": "A finite-dimensional real inner product space.",
+            "guarantee": "Two distinct feasible points attain the diameter.",
+            "evaluation": "Which parts of the witness may depend on the algorithm and horizon?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Closedness and finite dimensionality supply compactness with boundedness."
+          }
+        },
+        {
+          "label": "Unit direction",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "math": "\\langle z,v-u\\rangle=\\|v-u\\|",
+          "fallback": "A unit direction attains the length of the endpoint difference in projection.",
+          "plain": "A unit direction attains the length of the endpoint difference in projection.",
+          "relationship": "Normalize the nonzero difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty bounded closed convex domain in a finite-dimensional real inner product space has positive diameter D. The learner is a deterministic rule that chooses a feasible point for every strict history. The loss budget L is nonnegative.",
+            "assumptions": "Distinct points in a real inner product space.",
+            "parameters": "Any such pair v and u.",
+            "guarantee": "A unit direction attains the length of the endpoint difference in projection.",
+            "evaluation": "Which parts of the witness may depend on the algorithm and horizon?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This uses distinct endpoints."
+          }
+        },
+        {
+          "label": "Signed construction",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "math": "\\|g_t\\|=L,\\quad R(y)\\ge B",
+          "fallback": "A sequence of exact magnitude L and a feasible comparator achieve the bound B equal to the square-root expression in Theorem 5.1.",
+          "plain": "A sequence of exact magnitude L and a feasible comparator achieve the bound B equal to the square-root expression in Theorem 5.1.",
+          "relationship": "Use a diameter segment and the witness lemma.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonempty bounded closed convex domain in a finite-dimensional real inner product space has positive diameter D. The learner is a deterministic rule that chooses a feasible point for every strict history. The loss budget L is nonnegative.",
+            "assumptions": "A finite-dimensional bounded domain of positive diameter and nonnegative loss budget.",
+            "parameters": "A deterministic rule and natural horizon.",
+            "guarantee": "A sequence of exact magnitude L and a feasible comparator achieve the bound B equal to the square-root expression in Theorem 5.1.",
+            "evaluation": "Which parts of the witness may depend on the algorithm and horizon?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This auxiliary result works for any deterministic rule on strict histories."
+          }
+        },
+        {
+          "label": "Theorem 5.1",
+          "pages": "printed 50 / PDF 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "math": "R(y)\\ge\\sqrt{2}LD\\sqrt n/4",
+          "fallback": "One legal loss sequence and a fixed feasible comparator attain the bounded linear lower bound.",
+          "plain": "One legal loss sequence and a fixed feasible comparator attain the bounded linear lower bound.",
+          "relationship": "Use the signed construction, check feasibility and expand the regret into two sums.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A nonempty bounded closed convex domain in a finite-dimensional real inner product space has positive diameter D. The learner is a deterministic rule that chooses a feasible point for every strict history. The loss budget L is nonnegative.",
+            "assumptions": "A nonempty bounded closed convex domain with positive diameter in finite dimensions, a deterministic feasible strict-prefix policy and a nonnegative budget L.",
+            "parameters": "Any positive horizon n, with the zero horizon also admitted.",
+            "guarantee": "One legal loss sequence and a fixed feasible comparator attain the bounded linear lower bound.",
+            "evaluation": "Which parts of the witness may depend on the algorithm and horizon?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The construction needs no symmetry about zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A segment away from zero",
+        "intro": "Let the interval be from two to five and choose two rounds with magnitude one.",
+        "steps": [
+          {
+            "title": "Measure the segment",
+            "detail": "Take v equal to five and u equal to two.",
+            "math": "D=5-2=3",
+            "fallback": "The origin is outside the interval."
+          },
+          {
+            "title": "Normalize",
+            "detail": "The signed direction is the real unit vector.",
+            "math": "z=3/3=1",
+            "fallback": "The generated vectors have magnitude one."
+          },
+          {
+            "title": "Compute the guarantee",
+            "detail": "Insert the diameter and the horizon.",
+            "math": "\\sqrt{2}\\cdot3\\sqrt{2}/4=3/2",
+            "fallback": "The midpoint rule has paths with regret three."
+          }
+        ],
+        "takeaway": "The guarantee is a lower bound on a witness and can be strictly smaller than its realized regret.",
+        "boundary": "If the scale is zero, the bound reduces to zero. Positive diameter is still used to choose the direction."
+      },
+      "proof_bridge": {
+        "title": "Recover the exact regret expression",
+        "summary": "Use the stronger signed construction first and impose learner feasibility for the stated version.",
+        "steps": [
+          {
+            "title": "Use compactness",
+            "detail": "The diameter is attained in finite dimensions.",
+            "math": "D>0",
+            "fallback": "The pair is nondegenerate."
+          },
+          {
+            "title": "Apply the endpoint comparison",
+            "detail": "Each sign path supplies loss vectors of norm L.",
+            "math": "\\|g_t\\|=L",
+            "fallback": "The required weak bound follows."
+          },
+          {
+            "title": "Expand the cost",
+            "detail": "Subtract the fixed comparator loss from learner loss.",
+            "math": "R(y)\\ge\\sqrt{2}LD\\sqrt n/4",
+            "fallback": "Every played point lies in the domain by policy feasibility."
+          }
+        ],
+        "boundary": "For each fixed rule and horizon the proof selects a witness. The same sequence need not work for every rule."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 51 / PDF p. 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "sections": "The proof and its two remarks"
+        }
+      ]
     }
   ]
 }

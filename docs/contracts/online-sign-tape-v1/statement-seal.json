@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.1, choices before the current sign, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A deterministic policy chooses a vector from the list of strictly earlier loss vectors. During a horizon of n rounds the loss vectors are independent fair signs times a fixed scaled direction.",
+    "Each history is a finite list of earlier vectors."
+  ],
+  "representation": [
+    "The cancellation can fail as soon as the multiplier depends on the current sign.",
+    "The tape is fixed before evaluating the policy."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.cube_attains_mean": {
+      "header": "theorem cube_attains_mean (n : ℕ) (f : (Fin n → Bool) → ℝ) :\n    ∃ w, cubeMean n f ≤ f w",
+      "sha256": "0de7b441a9dfac951f8b67fe4dfe42026e33a287e6466ac27bd4e28d19d028a3"
+    },
+    "BanditRL.OnlineLower.cube_prefix_cancels": {
+      "header": "theorem cube_prefix_cancels (n : ℕ) (i : Fin (n+1)) (f : (Fin (n+1) → Bool) → ℝ)\n    (hp : ∀ w w', (∀ j < i, w j = w' j) → f w = f w') :\n    cubeMean (n+1) (fun w => signedOutcome (w i) * f w) = 0",
+      "sha256": "2e40aa3c5689e152884ea0ef08ca3a489df237657f8a596f5f44a09c52afe2b9"
+    },
+    "BanditRL.OnlineLower.sign_tape_norm": {
+      "header": "theorem sign_tape_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (z : E) (L : ℝ) (hz : ‖z‖ = 1) (hL : 0 ≤ L) (n : ℕ) (w : Fin n → Bool) (t : ℕ) (ht : t < n) :\n    ‖signTape z L w t‖ = L",
+      "sha256": "754da70b9637a5d372a86e3b307302df6ad38231e7305ec4d982484a3c1c3a66"
+    },
+    "BanditRL.OnlineLower.sign_run_prior": {
+      "header": "theorem sign_run_prior {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (n : ℕ) (i : Fin n)\n    (w w' : Fin n → Bool) (hp : ∀ j < i, w j = w' j) :\n    linearRun A (signTape z L w) i.val = linearRun A (signTape z L w') i.val",
+      "sha256": "537544bcf9d404839b53bc4060fb2a199d43e2ab03c654e83f138f6303d32420"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSignTape.lean": "da388c886b660cabc7d6a5bec8bd2247d6b0d06dd9d7b7f9bebca9bbe293edfc"
+  },
+  "blind_packet_sha256": "86959804c559459aa188f045e9fed7c54a4a6a948a3a078e987561c9cc2b3c66",
+  "packet_digests": [
+    "86959804c559459aa188f045e9fed7c54a4a6a948a3a078e987561c9cc2b3c66"
+  ],
+  "reviewed_statement": "theorem cube_attains_mean (n : ℕ) (f : (Fin n → Bool) → ℝ) :\n    ∃ w, cubeMean n f ≤ f w\n\ntheorem cube_prefix_cancels (n : ℕ) (i : Fin (n+1)) (f : (Fin (n+1) → Bool) → ℝ)\n    (hp : ∀ w w', (∀ j < i, w j = w' j) → f w = f w') :\n    cubeMean (n+1) (fun w => signedOutcome (w i) * f w) = 0\n\ntheorem sign_tape_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (z : E) (L : ℝ) (hz : ‖z‖ = 1) (hL : 0 ≤ L) (n : ℕ) (w : Fin n → Bool) (t : ℕ) (ht : t < n) :\n    ‖signTape z L w t‖ = L\n\ntheorem sign_run_prior {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (n : ℕ) (i : Fin n)\n    (w w' : Fin n → Bool) (hp : ∀ j < i, w j = w' j) :\n    linearRun A (signTape z L w) i.val = linearRun A (signTape z L w') i.val",
+  "correspondence": "The construction uses exactly one sign per round and a strict-prefix decision rule."
+}

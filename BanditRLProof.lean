@@ -1521,3 +1521,6 @@ import BanditRLProof.OnlineSignCube
 import BanditRLProof.OnlineWalkSlope
 import BanditRLProof.OnlineWalkRecurrence
 import BanditRLProof.OnlineFairWalk
+import BanditRLProof.OnlineSignTape
+import BanditRLProof.OnlineEndpointRegret
+import BanditRLProof.OnlineLinearLower

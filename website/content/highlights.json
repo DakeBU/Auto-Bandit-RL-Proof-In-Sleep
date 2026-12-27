@@ -51966,6 +51966,243 @@
         "BanditRL.OnlineLower.walk_absolute_square",
         "BanditRL.OnlineLower.walk_absolute_nonneg"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.cube_attains_mean",
+      "title": "A finite witness",
+      "chapter": "online-sign-tape",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Some word has value at least the average.",
+      "math": "\\exists w,\\quad M_n f\\le f(w)",
+      "intuition": "Choose a maximum in the finite nonempty set.",
+      "why": "Flipping the current sign keeps the earlier history intact. This permits cancellation of a signed function of that history even for an adaptive learner.",
+      "position": "A finite witness",
+      "proof_idea": "Choose a maximum in the finite nonempty set.",
+      "lean_notes": "This includes the empty word.",
+      "dependencies": [
+        "BanditRL.OnlineLower.cube_split"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.cube_prefix_cancels",
+      "title": "Prefix cancellation",
+      "chapter": "online-sign-tape",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A current sign has zero mean when multiplied by a function of earlier signs.",
+      "math": "M_{n+1}(e_i f)=0",
+      "intuition": "Pair the two choices of the current sign.",
+      "why": "Flipping the current sign keeps the earlier history intact. This permits cancellation of a signed function of that history even for an adaptive learner.",
+      "position": "Prefix cancellation",
+      "proof_idea": "Pair the two choices of the current sign.",
+      "lean_notes": "Depending on the selected bit can invalidate the identity.",
+      "dependencies": [
+        "BanditRL.OnlineLower.cube_split"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.sign_tape_norm",
+      "title": "Vector magnitude",
+      "chapter": "online-sign-tape",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The signed vector has the prescribed magnitude during play.",
+      "math": "\\|g_t\\|=L",
+      "intuition": "Take the norm of a scalar multiple of a unit vector.",
+      "why": "Flipping the current sign keeps the earlier history intact. This permits cancellation of a signed function of that history even for an adaptive learner.",
+      "position": "Vector magnitude",
+      "proof_idea": "Take the norm of a scalar multiple of a unit vector.",
+      "lean_notes": "Outside the horizon the definition returns zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.sign_run_prior",
+      "title": "Run on the past",
+      "chapter": "online-sign-tape",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Two sign sequences with equal strict prefixes give the same current decision.",
+      "math": "x_i(w)=x_i(v)",
+      "intuition": "Identify every entry in the history passed to the rule.",
+      "why": "Flipping the current sign keeps the earlier history intact. This permits cancellation of a signed function of that history even for an adaptive learner.",
+      "position": "Run on the past",
+      "proof_idea": "Identify every entry in the history passed to the rule.",
+      "lean_notes": "This identity does not require feasibility.",
+      "dependencies": [
+        "BanditRL.OnlineLower.cube_prefix_cancels"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.sign_linear_mean",
+      "title": "Fixed comparator",
+      "chapter": "online-endpoint-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Expected regret against a fixed comparator is zero.",
+      "math": "M_n R(y)=0",
+      "intuition": "Pair each current sign with its opposite while preserving the strict prefix.",
+      "why": "For one fixed comparator the expected regret vanishes. On each complete word the larger endpoint regret has an extra nonnegative term. Its mean supplies the lower bound.",
+      "position": "Fixed comparator",
+      "proof_idea": "Pair each current sign with its opposite while preserving the strict prefix.",
+      "lean_notes": "The comparator stays the same over all paths.",
+      "dependencies": [
+        "BanditRL.OnlineLower.cube_prefix_cancels",
+        "BanditRL.OnlineLower.sign_run_prior"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.sign_comparator_loss",
+      "title": "Comparator loss",
+      "chapter": "online-endpoint-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The total comparator loss factors through the signed sum.",
+      "math": "C(y)=LS\\langle z,y\\rangle",
+      "intuition": "Pull a common inner product out of the sum.",
+      "why": "For one fixed comparator the expected regret vanishes. On each complete word the larger endpoint regret has an extra nonnegative term. Its mean supplies the lower bound.",
+      "position": "Comparator loss",
+      "proof_idea": "Pull a common inner product out of the sum.",
+      "lean_notes": "The comparator remains fixed over time.",
+      "dependencies": [
+        "BanditRL.OnlineLower.sign_tape_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.sign_endpoint_max",
+      "title": "Endpoint maximum",
+      "chapter": "online-endpoint-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The larger endpoint regret equals midpoint regret plus half the scaled absolute displacement.",
+      "math": "R_{\\max}=R(m)+LD|S|/2",
+      "intuition": "Use the average and the absolute half difference.",
+      "why": "For one fixed comparator the expected regret vanishes. On each complete word the larger endpoint regret has an extra nonnegative term. Its mean supplies the lower bound.",
+      "position": "Endpoint maximum",
+      "proof_idea": "Use the average and the absolute half difference.",
+      "lean_notes": "The interval can be translated.",
+      "dependencies": [
+        "BanditRL.OnlineLower.sign_comparator_loss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.sign_endpoint_mean",
+      "title": "Mean of the maximum",
+      "chapter": "online-endpoint-regret",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The mean larger regret is half the scaled distance times the mean absolute sign sum.",
+      "math": "M_n R_{\\max}=LD A_n/2",
+      "intuition": "The expected regret against the midpoint is zero.",
+      "why": "For one fixed comparator the expected regret vanishes. On each complete word the larger endpoint regret has an extra nonnegative term. Its mean supplies the lower bound.",
+      "position": "Mean of the maximum",
+      "proof_idea": "The expected regret against the midpoint is zero.",
+      "lean_notes": "The maximum remains inside the average.",
+      "dependencies": [
+        "BanditRL.OnlineLower.sign_endpoint_max",
+        "BanditRL.OnlineLower.sign_linear_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.sign_endpoint_witness",
+      "title": "One endpoint",
+      "chapter": "online-endpoint-regret",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Some word and one of its two endpoint comparators attain the stated lower bound.",
+      "math": "R(y)\\ge\\sqrt{2}LD\\sqrt n/4",
+      "intuition": "Choose a word at or above the mean, then select its maximizing endpoint.",
+      "why": "For one fixed comparator the expected regret vanishes. On each complete word the larger endpoint regret has an extra nonnegative term. Its mean supplies the lower bound.",
+      "position": "One endpoint",
+      "proof_idea": "Choose a word at or above the mean, then select its maximizing endpoint.",
+      "lean_notes": "This is a single comparator over all rounds.",
+      "dependencies": [
+        "BanditRL.OnlineLower.sign_endpoint_mean",
+        "BanditRL.OnlineLower.cube_attains_mean",
+        "BanditRL.OnlineLower.walk_equal_weight_lower"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.bounded_diameter_pair",
+      "title": "Attained diameter",
+      "chapter": "online-linear-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Two distinct feasible points attain the diameter.",
+      "math": "\\|v-u\\|=D>0",
+      "intuition": "Maximize distance on the compact product.",
+      "why": "Choose endpoints that attain the diameter and use their normalized difference. The sign argument along this single direction yields a full vector sequence and a feasible comparator.",
+      "position": "Attained diameter",
+      "proof_idea": "Maximize distance on the compact product.",
+      "lean_notes": "Closedness and finite dimensionality supply compactness with boundedness.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.diameter_unit_direction",
+      "title": "Unit direction",
+      "chapter": "online-linear-lower",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A unit direction attains the length of the endpoint difference in projection.",
+      "math": "\\langle z,v-u\\rangle=\\|v-u\\|",
+      "intuition": "Normalize the nonzero difference.",
+      "why": "Choose endpoints that attain the diameter and use their normalized difference. The sign argument along this single direction yields a full vector sequence and a feasible comparator.",
+      "position": "Unit direction",
+      "proof_idea": "Normalize the nonzero difference.",
+      "lean_notes": "This uses distinct endpoints.",
+      "dependencies": [
+        "BanditRL.OnlineLower.bounded_diameter_pair"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.signed_olo_lower",
+      "title": "Signed construction",
+      "chapter": "online-linear-lower",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A sequence of exact magnitude L and a feasible comparator achieve the bound B equal to the square-root expression in Theorem 5.1.",
+      "math": "\\|g_t\\|=L,\\quad R(y)\\ge B",
+      "intuition": "Use a diameter segment and the witness lemma.",
+      "why": "Choose endpoints that attain the diameter and use their normalized difference. The sign argument along this single direction yields a full vector sequence and a feasible comparator.",
+      "position": "Signed construction",
+      "proof_idea": "Use a diameter segment and the witness lemma.",
+      "lean_notes": "This auxiliary result works for any deterministic rule on strict histories.",
+      "dependencies": [
+        "BanditRL.OnlineLower.bounded_diameter_pair",
+        "BanditRL.OnlineLower.diameter_unit_direction",
+        "BanditRL.OnlineLower.sign_endpoint_witness",
+        "BanditRL.OnlineLower.sign_tape_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.theorem_5_1",
+      "title": "Theorem 5.1",
+      "chapter": "online-linear-lower",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "One legal loss sequence and a fixed feasible comparator attain the bounded linear lower bound.",
+      "math": "R(y)\\ge\\sqrt{2}LD\\sqrt n/4",
+      "intuition": "Use the signed construction, check feasibility and expand the regret into two sums.",
+      "why": "Choose endpoints that attain the diameter and use their normalized difference. The sign argument along this single direction yields a full vector sequence and a feasible comparator.",
+      "position": "Theorem 5.1",
+      "proof_idea": "Use the signed construction, check feasibility and expand the regret into two sums.",
+      "lean_notes": "The construction needs no symmetry about zero.",
+      "dependencies": [
+        "BanditRL.OnlineLower.signed_olo_lower"
+      ]
     }
   ]
 }

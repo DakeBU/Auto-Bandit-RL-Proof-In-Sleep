@@ -908,3 +908,6 @@ import Tests.OnlineSignCube
 import Tests.OnlineWalkSlope
 import Tests.OnlineWalkRecurrence
 import Tests.OnlineFairWalk
+import Tests.OnlineSignTape
+import Tests.OnlineEndpointRegret
+import Tests.OnlineLinearLower
