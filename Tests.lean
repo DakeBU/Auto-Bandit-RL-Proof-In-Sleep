@@ -870,3 +870,8 @@ import Tests.ChainDiscount
 import Tests.ChainComparison
 import Tests.ChainProfile
 import Tests.ForwardChain
+import Tests.ChainNeighbors
+import Tests.ChainRealization
+import Tests.ChainBalance
+import Tests.ChainEndpoint
+import Tests.ChainWitness

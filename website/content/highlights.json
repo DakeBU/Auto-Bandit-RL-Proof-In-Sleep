@@ -49837,6 +49837,305 @@
         "BanditRLProof.PolicyGradient.chain_forward_lower",
         "BanditRLProof.PolicyGradient.chain_value_upper"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_index_nat",
+      "title": "Index",
+      "chapter": "rl-chain-neighbors",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Read the correct natural index inside the chain.",
+      "math": "i\\le H+1\\Rightarrow C(i)=i",
+      "intuition": "Taking the minimum preserves an in-range number.",
+      "why": "At an interior state one action moves right and the other three move left. At the endpoints the successor is independent of the action. An action law can still randomize there.",
+      "position": "Index",
+      "proof_idea": "Taking the minimum preserves an in-range number.",
+      "lean_notes": "The index conversion is total.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainIndex"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_move_start",
+      "title": "First move",
+      "chapter": "rl-chain-neighbors",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Advance from zero for every action.",
+      "math": "F(0,a)=1",
+      "intuition": "Inspect the initial branch.",
+      "why": "At an interior state one action moves right and the other three move left. At the endpoints the successor is independent of the action. An action law can still randomize there.",
+      "position": "First move",
+      "proof_idea": "Inspect the initial branch.",
+      "lean_notes": "The action itself need not be deterministic.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainIndex",
+        "BanditRLProof.PolicyGradient.chainMove"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_move_middle",
+      "title": "Neighbors",
+      "chapter": "rl-chain-neighbors",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Go right exactly on action zero and left otherwise.",
+      "math": "F(i,a)\\in\\{i-1,i+1\\}",
+      "intuition": "The interior excludes both endpoint branches.",
+      "why": "At an interior state one action moves right and the other three move left. At the endpoints the successor is independent of the action. An action law can still randomize there.",
+      "position": "Neighbors",
+      "proof_idea": "The interior excludes both endpoint branches.",
+      "lean_notes": "H equal to zero has no interior.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainMove",
+        "BanditRLProof.PolicyGradient.chain_index_nat"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_move_absorb",
+      "title": "Absorption",
+      "chapter": "rl-chain-neighbors",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every terminal transition is a self-loop.",
+      "math": "F(H+1,a)=H+1",
+      "intuition": "Inspect the second branch.",
+      "why": "At an interior state one action moves right and the other three move left. At the endpoints the successor is independent of the action. An action law can still randomize there.",
+      "position": "Absorption",
+      "proof_idea": "Inspect the second branch.",
+      "lean_notes": "No reward convention has yet been imposed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainMove",
+        "BanditRLProof.PolicyGradient.chain_index_nat"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_kernel_realized",
+      "title": "Kernel witness",
+      "chapter": "rl-chain-realization",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Realize every prescribed transition in a Markov kernel.",
+      "math": "\\exists P,\\ P(s,a)=\\delta_{F(s,a)}",
+      "intuition": "Use the deterministic kernel on finite spaces.",
+      "why": "Put a unit point mass at the deterministic successor. At an interior state only the first action has a distinct outcome, so a single probability determines the next-value average.",
+      "position": "Kernel witness",
+      "proof_idea": "Use the deterministic kernel on finite spaces.",
+      "lean_notes": "This also covers the two-state case.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainMove"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_payoff_range",
+      "title": "Reward range",
+      "chapter": "rl-chain-realization",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Bound every immediate payoff.",
+      "math": "0\\le r(s,a)\\le 1",
+      "intuition": "Check the terminal and zero branches.",
+      "why": "Put a unit point mass at the deterministic successor. At an interior state only the first action has a distinct outcome, so a single probability determines the next-value average.",
+      "position": "Reward range",
+      "proof_idea": "Check the terminal and zero branches.",
+      "lean_notes": "Only the terminal row uses q.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chainPayoff"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_expected_split",
+      "title": "Two outcomes",
+      "chapter": "rl-chain-realization",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Split an expectation according to action zero.",
+      "math": "\\mathbb E_\\mu f=pu+(1-p)v",
+      "intuition": "Use the total mass of the other three actions.",
+      "why": "Put a unit point mass at the deterministic successor. At an interior state only the first action has a distinct outcome, so a single probability determines the next-value average.",
+      "position": "Two outcomes",
+      "proof_idea": "Use the total mass of the other three actions.",
+      "lean_notes": "There is no restriction on the two real outcomes.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_value_step",
+      "title": "Value equation",
+      "chapter": "rl-chain-balance",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Express the discounted value in one step.",
+      "math": "V(s)=\\mathbb E[r(s,a)+\\gamma V(F(s,a))]",
+      "intuition": "Substitute a Dirac transition into stationary consistency.",
+      "why": "Bellman consistency separates immediate reward from the next value. A deterministic successor removes the inner expectation, leaving the policy average over four actions.",
+      "position": "Value equation",
+      "proof_idea": "Substitute a Dirac transition into stationary consistency.",
+      "lean_notes": "The expectation is over the action law at s.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_payoff_range",
+        "BanditRLProof.DiscountedRL.stationary_consistency"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_initial_step",
+      "title": "Forced first step",
+      "chapter": "rl-chain-balance",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Remove the action average at state zero.",
+      "math": "V_0=\\gamma V_1",
+      "intuition": "The integrand is constant.",
+      "why": "Bellman consistency separates immediate reward from the next value. A deterministic successor removes the inner expectation, leaving the policy average over four actions.",
+      "position": "Forced first step",
+      "proof_idea": "The integrand is constant.",
+      "lean_notes": "This applies even if action zero has no mass.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_value_step",
+        "BanditRLProof.PolicyGradient.chain_move_start"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_interior_step",
+      "title": "Two neighbors",
+      "chapter": "rl-chain-balance",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Derive the two-neighbor recurrence for the actual value.",
+      "math": "V_i=\\gamma[p_iV_{i+1}+(1-p_i)V_{i-1}]",
+      "intuition": "Apply the two-outcome expectation identity.",
+      "why": "Bellman consistency separates immediate reward from the next value. A deterministic successor removes the inner expectation, leaving the policy average over four actions.",
+      "position": "Two neighbors",
+      "proof_idea": "Apply the two-outcome expectation identity.",
+      "lean_notes": "The forward probability may be anywhere from zero to one.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_value_step",
+        "BanditRLProof.PolicyGradient.chain_move_middle",
+        "BanditRLProof.PolicyGradient.chain_expected_split"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_terminal_step",
+      "title": "Terminal equation",
+      "chapter": "rl-chain-endpoint",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Compute the normalized terminal value.",
+      "math": "(1-\\gamma)V=\\mathbb E[q(A)]",
+      "intuition": "Every action has the same continuation.",
+      "why": "The next state at the endpoint never changes. The current reward can still depend on the action. Keeping that distinction determines whether the normalized terminal value is p or one.",
+      "position": "Terminal equation",
+      "proof_idea": "Every action has the same continuation.",
+      "lean_notes": "The average refers to the terminal policy row.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_value_step",
+        "BanditRLProof.PolicyGradient.chain_move_absorb"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_action_stream",
+      "title": "First action only",
+      "chapter": "rl-chain-endpoint",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Recover the mass of the paid action.",
+      "math": "(1-\\gamma)V=p",
+      "intuition": "Average the indicator of action zero.",
+      "why": "The next state at the endpoint never changes. The current reward can still depend on the action. Keeping that distinction determines whether the normalized terminal value is p or one.",
+      "position": "First action only",
+      "proof_idea": "Average the indicator of action zero.",
+      "lean_notes": "The zero-based first action is the book's first action.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_terminal_step",
+        "BanditRLProof.PolicyGradient.chain_expected_split"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_unit_stream",
+      "title": "Unit stream",
+      "chapter": "rl-chain-endpoint",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Recover a full unit of normalized payoff.",
+      "math": "(1-\\gamma)V=1",
+      "intuition": "Average a constant one.",
+      "why": "The next state at the endpoint never changes. The current reward can still depend on the action. Keeping that distinction determines whether the normalized terminal value is p or one.",
+      "position": "Unit stream",
+      "proof_idea": "Average a constant one.",
+      "lean_notes": "The other three actions also pay in this variant.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_terminal_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_right_step",
+      "title": "Always right",
+      "chapter": "rl-chain-witness",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Derive the recurrence for the policy choosing zero.",
+      "math": "D_i=\\gamma D_{i+1}\\quad(i\\le H)",
+      "intuition": "Use the forced move from state zero to state one and a unit forward probability on interior rows.",
+      "why": "One stationary policy is enough to give a lower bound on the optimal return. Choosing the first action advances the chain until absorption, then earns one each step.",
+      "position": "Always right",
+      "proof_idea": "Use the forced move from state zero to state one and a unit forward probability on interior rows.",
+      "lean_notes": "The terminal reward can be any allowed profile at this step.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_initial_step",
+        "BanditRLProof.PolicyGradient.chain_interior_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_right_end",
+      "title": "Paid terminal",
+      "chapter": "rl-chain-witness",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Compute the exact value at the absorbing state.",
+      "math": "D_{H+1}=(1-\\gamma)^{-1}",
+      "intuition": "The selected action receives one there.",
+      "why": "One stationary policy is enough to give a lower bound on the optimal return. Choosing the first action advances the chain until absorption, then earns one each step.",
+      "position": "Paid terminal",
+      "proof_idea": "The selected action receives one there.",
+      "lean_notes": "Rewards for other terminal actions may differ.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_terminal_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_right_comparator",
+      "title": "Comparison witness",
+      "chapter": "rl-chain-witness",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Supply the forward equations and the lower witness for the unrestricted optimum.",
+      "math": "\\exists D,\\quad D_0\\le V^*(0)",
+      "intuition": "Use the previous two results with the shared stationary comparison.",
+      "why": "One stationary policy is enough to give a lower bound on the optimal return. Choosing the first action advances the chain until absorption, then earns one each step.",
+      "position": "Comparison witness",
+      "proof_idea": "Use the previous two results with the shared stationary comparison.",
+      "lean_notes": "The witness is unconstrained at indices beyond H plus one.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_right_step",
+        "BanditRLProof.PolicyGradient.chain_right_end",
+        "BanditRLProof.PolicyGradient.chain_payoff_range",
+        "BanditRLProof.PolicyGradient.state_ceiling"
+      ]
     }
   ]
 }

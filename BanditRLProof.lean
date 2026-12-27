@@ -1483,3 +1483,8 @@ import BanditRLProof.RL.ChainDiscount
 import BanditRLProof.RL.ChainComparison
 import BanditRLProof.RL.ChainProfile
 import BanditRLProof.RL.ForwardChain
+import BanditRLProof.RL.ChainNeighbors
+import BanditRLProof.RL.ChainRealization
+import BanditRLProof.RL.ChainBalance
+import BanditRLProof.RL.ChainEndpoint
+import BanditRLProof.RL.ChainWitness

@@ -140064,6 +140064,1009 @@
           "sections": "Source notes"
         }
       ]
+    },
+    {
+      "slug": "rl-chain-neighbors",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1, an explicit four-action transition rule"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "The number of interior states."
+        },
+        {
+          "term": "C(i)",
+          "meaning": "State indexed by i, capped at the last state."
+        },
+        {
+          "term": "F(s,a)",
+          "meaning": "The next state after choosing action a."
+        }
+      ],
+      "algorithm": {
+        "title": "Specify the successor",
+        "kind": "States and actions in the chain",
+        "steps": [
+          {
+            "title": "Bound the index",
+            "detail": "Use the terminal state for any excess natural index.",
+            "math": "C(i)=\\min\\{i,H+1\\}",
+            "fallback": "Inside the chain the index is unchanged."
+          },
+          {
+            "title": "Start",
+            "detail": "Each action advances to state one.",
+            "math": "F(0,a)=1",
+            "fallback": "The initial transition is deterministic."
+          },
+          {
+            "title": "Absorb",
+            "detail": "Every action stays at the terminal point.",
+            "math": "F(H+1,a)=H+1",
+            "fallback": "The chain continues to run there."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_index_nat",
+        "BanditRLProof.PolicyGradient.chain_move_start",
+        "BanditRLProof.PolicyGradient.chain_move_middle",
+        "BanditRLProof.PolicyGradient.chain_move_absorb"
+      ],
+      "source_theorems": [
+        {
+          "label": "Index",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "i\\le H+1\\Rightarrow C(i)=i",
+          "fallback": "Read the correct natural index inside the chain.",
+          "plain": "Read the correct natural index inside the chain.",
+          "relationship": "Taking the minimum preserves an in-range number.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are H+2 states and four actions. The first book action has code zero. The endpoint transitions apply to every action, completing the single arrows in the figure.",
+            "assumptions": "Natural i at most H plus one.",
+            "parameters": "A state index.",
+            "guarantee": "Read the correct natural index inside the chain.",
+            "evaluation": "Does choosing the fourth action at state zero change the successor?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The index conversion is total."
+          }
+        },
+        {
+          "label": "First move",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F(0,a)=1",
+          "fallback": "Advance from zero for every action.",
+          "plain": "Advance from zero for every action.",
+          "relationship": "Inspect the initial branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are H+2 states and four actions. The first book action has code zero. The endpoint transitions apply to every action, completing the single arrows in the figure.",
+            "assumptions": "Four available actions.",
+            "parameters": "Any action.",
+            "guarantee": "Advance from zero for every action.",
+            "evaluation": "Does choosing the fourth action at state zero change the successor?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action itself need not be deterministic."
+          }
+        },
+        {
+          "label": "Neighbors",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F(i,a)\\in\\{i-1,i+1\\}",
+          "fallback": "Go right exactly on action zero and left otherwise.",
+          "plain": "Go right exactly on action zero and left otherwise.",
+          "relationship": "The interior excludes both endpoint branches.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are H+2 states and four actions. The first book action has code zero. The endpoint transitions apply to every action, completing the single arrows in the figure.",
+            "assumptions": "An interior index i equal to j plus one.",
+            "parameters": "Any action.",
+            "guarantee": "Go right exactly on action zero and left otherwise.",
+            "evaluation": "Does choosing the fourth action at state zero change the successor?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "H equal to zero has no interior."
+          }
+        },
+        {
+          "label": "Absorption",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F(H+1,a)=H+1",
+          "fallback": "Every terminal transition is a self-loop.",
+          "plain": "Every terminal transition is a self-loop.",
+          "relationship": "Inspect the second branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are H+2 states and four actions. The first book action has code zero. The endpoint transitions apply to every action, completing the single arrows in the figure.",
+            "assumptions": "The terminal index.",
+            "parameters": "Any action.",
+            "guarantee": "Every terminal transition is a self-loop.",
+            "evaluation": "Does choosing the fourth action at state zero change the successor?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No reward convention has yet been imposed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Six states with four choices",
+        "intro": "Take H = 4, with states from zero through five.",
+        "steps": [
+          {
+            "title": "At zero",
+            "detail": "Choose the fourth action, coded three.",
+            "math": "F(0,3)=1",
+            "fallback": "It still moves to state one."
+          },
+          {
+            "title": "At four",
+            "detail": "Compare the first and last actions.",
+            "math": "F(4,0)=5,\\quad F(4,3)=3",
+            "fallback": "The first enters the terminal state. The fourth steps back."
+          },
+          {
+            "title": "At five",
+            "detail": "Repeat either choice.",
+            "math": "F(5,0)=F(5,3)=5",
+            "fallback": "Both remain there."
+          }
+        ],
+        "takeaway": "The transition distinguishes actions only on the interior.",
+        "boundary": "An action-dependent reward can still distinguish terminal actions."
+      },
+      "proof_bridge": {
+        "title": "Check the two interior branches",
+        "summary": "Write the interior state as j+1 for j strictly below H.",
+        "steps": [
+          {
+            "title": "Stay inside the range",
+            "detail": "Both neighbors are valid state indices.",
+            "math": "0\\le j<j+2\\le H+1",
+            "fallback": "No clipping occurs."
+          },
+          {
+            "title": "Take the first action",
+            "detail": "Its successor is the right neighbor.",
+            "math": "F(j+1,0)=j+2",
+            "fallback": "Advance by one."
+          },
+          {
+            "title": "Take any other action",
+            "detail": "All three choices lead to the same left neighbor.",
+            "math": "a\\ne0\\ \\Rightarrow\\ F(j+1,a)=j",
+            "fallback": "Step back by one."
+          }
+        ],
+        "boundary": "The figure draws a single arrow at each endpoint. Applying that transition to all four actions is an explicit convention."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-realization",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1, a deterministic kernel with random actions"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "The kernel indexed by a state and an action."
+        },
+        {
+          "term": "q",
+          "meaning": "A terminal action payoff."
+        },
+        {
+          "term": "μ",
+          "meaning": "A probability law on the four actions."
+        },
+        {
+          "term": "p",
+          "meaning": "The mass μ assigns to action zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate transitions from payoffs",
+        "kind": "Construct the transition law",
+        "steps": [
+          {
+            "title": "Construct the kernel",
+            "detail": "Every row is a point mass.",
+            "math": "P(s,a)=\\delta_{F(s,a)}",
+            "fallback": "The next state is determined after an action is chosen."
+          },
+          {
+            "title": "Specify the reward",
+            "detail": "Only the current terminal state pays.",
+            "math": "r(s,a)=\\mathbf{1}_{s=H+1}\\,q(a)",
+            "fallback": "There is no reward for the transition into the endpoint."
+          },
+          {
+            "title": "Isolate one action",
+            "detail": "Record its probability.",
+            "math": "p=\\mu(\\{0\\})",
+            "fallback": "The remaining probability is one minus p."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_kernel_realized",
+        "BanditRLProof.PolicyGradient.chain_payoff_range",
+        "BanditRLProof.PolicyGradient.chain_expected_split"
+      ],
+      "source_theorems": [
+        {
+          "label": "Kernel witness",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\exists P,\\ P(s,a)=\\delta_{F(s,a)}",
+          "fallback": "Realize every prescribed transition in a Markov kernel.",
+          "plain": "Realize every prescribed transition in a Markov kernel.",
+          "relationship": "Use the deterministic kernel on finite spaces.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For state s and action a, let F(s,a) be the deterministic successor. Give a reward q(a) at the terminal state and zero elsewhere. The four numbers q(a) belong to the unit interval.",
+            "assumptions": "Every natural H is allowed.",
+            "parameters": "The full state-action set.",
+            "guarantee": "Realize every prescribed transition in a Markov kernel.",
+            "evaluation": "Which part of the model remains random after the next-state kernel is fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This also covers the two-state case."
+          }
+        },
+        {
+          "label": "Reward range",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "0\\le r(s,a)\\le 1",
+          "fallback": "Bound every immediate payoff.",
+          "plain": "Bound every immediate payoff.",
+          "relationship": "Check the terminal and zero branches.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For state s and action a, let F(s,a) be the deterministic successor. Give a reward q(a) at the terminal state and zero elsewhere. The four numbers q(a) belong to the unit interval.",
+            "assumptions": "Each q(a) lies in the unit interval.",
+            "parameters": "An arbitrary state and action.",
+            "guarantee": "Bound every immediate payoff.",
+            "evaluation": "Which part of the model remains random after the next-state kernel is fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the terminal row uses q."
+          }
+        },
+        {
+          "label": "Two outcomes",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\mathbb E_\\mu f=pu+(1-p)v",
+          "fallback": "Split an expectation according to action zero.",
+          "plain": "Split an expectation according to action zero.",
+          "relationship": "Use the total mass of the other three actions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For state s and action a, let F(s,a) be the deterministic successor. Give a reward q(a) at the terminal state and zero elsewhere. The four numbers q(a) belong to the unit interval.",
+            "assumptions": "A probability law on four actions and a common outcome for the last three.",
+            "parameters": "Two real values.",
+            "guarantee": "Split an expectation according to action zero.",
+            "evaluation": "Which part of the model remains random after the next-state kernel is fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no restriction on the two real outcomes."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An interior lottery",
+        "intro": "Suppose the first action has probability one eighth. Give it outcome six and all others outcome two.",
+        "steps": [
+          {
+            "title": "First contribution",
+            "detail": "Multiply by the probability of the first action.",
+            "math": "6/8=3/4",
+            "fallback": "This contribution is three quarters."
+          },
+          {
+            "title": "Other contribution",
+            "detail": "The three actions share total mass seven eighths.",
+            "math": "2\\cdot 7/8=7/4",
+            "fallback": "Their contribution is seven quarters."
+          },
+          {
+            "title": "Sum",
+            "detail": "Combine the two disjoint events.",
+            "math": "3/4+7/4=5/2",
+            "fallback": "The mean is two and a half."
+          }
+        ],
+        "takeaway": "Changing how the other three probabilities divide the same total leaves this mean unchanged.",
+        "boundary": "These real outcomes can be continuation values. The immediate rewards themselves lie between zero and one."
+      },
+      "proof_bridge": {
+        "title": "Split a finite expectation",
+        "summary": "Write f(0) = u and f(a) = v for the three other actions.",
+        "steps": [
+          {
+            "title": "Separate the first term",
+            "detail": "Its coefficient is p.",
+            "math": "\\mathbb E_\\mu f=pu+\\sum_{a\\ne0}\\mu(a)v",
+            "fallback": "One term remains outside the sum."
+          },
+          {
+            "title": "Use total mass",
+            "detail": "The law is normalized.",
+            "math": "\\sum_{a\\ne0}\\mu(a)=1-p",
+            "fallback": "Only the total of the other masses matters."
+          },
+          {
+            "title": "Factor the common value",
+            "detail": "The two-outcome expression follows.",
+            "math": "\\mathbb E_\\mu f=pu+(1-p)v",
+            "fallback": "No positivity assumption on u or v is needed."
+          }
+        ],
+        "boundary": "Two outcomes suffice when the three other actions have a common value. At a terminal point their rewards can differ."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "The direct policy"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16",
+          "sections": "State and action values"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-balance",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1, initial and interior equations"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "The expected discounted return."
+        },
+        {
+          "term": "F",
+          "meaning": "The deterministic successor."
+        },
+        {
+          "term": "γ",
+          "meaning": "The discount factor."
+        },
+        {
+          "term": "pᵢ",
+          "meaning": "The chance of the first action at i."
+        }
+      ],
+      "algorithm": {
+        "title": "Apply consistency",
+        "kind": "From returns to neighboring states",
+        "steps": [
+          {
+            "title": "Condition on the action",
+            "detail": "Average the action value under the current row.",
+            "math": "V(s)=\\mathbb E_{a\\sim\\pi_s}Q(s,a)",
+            "fallback": "Stationarity gives the same continuation law."
+          },
+          {
+            "title": "Use the point mass",
+            "detail": "The next value is evaluated at a single state.",
+            "math": "Q(s,a)=r(s,a)+\\gamma V(F(s,a))",
+            "fallback": "The successor has no further randomness."
+          },
+          {
+            "title": "Start at zero",
+            "detail": "All four actions lead to one with zero immediate payoff.",
+            "math": "V_0=\\gamma V_1",
+            "fallback": "The four probabilities sum to one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_value_step",
+        "BanditRLProof.PolicyGradient.chain_initial_step",
+        "BanditRLProof.PolicyGradient.chain_interior_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Value equation",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V(s)=\\mathbb E[r(s,a)+\\gamma V(F(s,a))]",
+          "fallback": "Express the discounted value in one step.",
+          "plain": "Express the discounted value in one step.",
+          "relationship": "Substitute a Dirac transition into stationary consistency.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use any stationary probability kernel π on the four actions. Its discounted return V comes from the library path law, with discount γ in [0,1) and a terminal payoff q in [0,1].",
+            "assumptions": "A legal stationary kernel, the specified deterministic dynamics, bounded terminal payoffs and a discount below one.",
+            "parameters": "An arbitrary chain state.",
+            "guarantee": "Express the discounted value in one step.",
+            "evaluation": "Why does the first equation have no factor equal to the first action probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The expectation is over the action law at s."
+          }
+        },
+        {
+          "label": "Forced first step",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V_0=\\gamma V_1",
+          "fallback": "Remove the action average at state zero.",
+          "plain": "Remove the action average at state zero.",
+          "relationship": "The integrand is constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use any stationary probability kernel π on the four actions. Its discounted return V comes from the library path law, with discount γ in [0,1) and a terminal payoff q in [0,1].",
+            "assumptions": "The same chain model and stationary law.",
+            "parameters": "The initial index.",
+            "guarantee": "Remove the action average at state zero.",
+            "evaluation": "Why does the first equation have no factor equal to the first action probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This applies even if action zero has no mass."
+          }
+        },
+        {
+          "label": "Two neighbors",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V_i=\\gamma[p_iV_{i+1}+(1-p_i)V_{i-1}]",
+          "fallback": "Derive the two-neighbor recurrence for the actual value.",
+          "plain": "Derive the two-neighbor recurrence for the actual value.",
+          "relationship": "Apply the two-outcome expectation identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use any stationary probability kernel π on the four actions. Its discounted return V comes from the library path law, with discount γ in [0,1) and a terminal payoff q in [0,1].",
+            "assumptions": "A stationary kernel at an interior point of the chain.",
+            "parameters": "Any i from one through H.",
+            "guarantee": "Derive the two-neighbor recurrence for the actual value.",
+            "evaluation": "Why does the first equation have no factor equal to the first action probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The forward probability may be anywhere from zero to one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three states with one interior choice",
+        "intro": "Let the discount be one half and the terminal payoff be one under every action. Suppose the interior row splits its mass evenly between the two directions.",
+        "steps": [
+          {
+            "title": "Terminal state",
+            "detail": "The unit stream is worth two.",
+            "math": "V_2=2",
+            "fallback": "A unit is earned every step after arrival."
+          },
+          {
+            "title": "Interior state",
+            "detail": "Split the value between the two neighbors.",
+            "math": "V_1=\\tfrac14(2+V_0)",
+            "fallback": "The first action has probability one half."
+          },
+          {
+            "title": "Initial point",
+            "detail": "Substitute the forced initial transition.",
+            "math": "V_0=V_1/2=2/7",
+            "fallback": "The middle value equals four sevenths."
+          }
+        ],
+        "takeaway": "Only the total probability of the backward actions affects this equation.",
+        "boundary": "This example illustrates the general recurrence. It makes no small-forward-probability assumption."
+      },
+      "proof_bridge": {
+        "title": "The interior equation",
+        "summary": "Set i = j+1 with j strictly below H.",
+        "steps": [
+          {
+            "title": "Take the first branch",
+            "detail": "With probability pᵢ the successor is i+1.",
+            "math": "Q(i,0)=\\gamma V_{i+1}",
+            "fallback": "The reward is zero before reaching the terminal."
+          },
+          {
+            "title": "Combine the backward branches",
+            "detail": "All other actions yield the same continuation.",
+            "math": "a\\ne0\\Rightarrow Q(i,a)=\\gamma V_{i-1}",
+            "fallback": "Their joint probability is one minus pᵢ."
+          },
+          {
+            "title": "Factor the discount",
+            "detail": "Average the two possible continuations.",
+            "math": "V_i=\\gamma[p_iV_{i+1}+(1-p_i)V_{i-1}]",
+            "fallback": "The initial and interior equations now use the same V."
+          }
+        ],
+        "boundary": "The simplified two-neighbor equation is for interior states alone. The absorbing state still has immediate reward."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Stationary Bellman equations"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Action coordinates"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-endpoint",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1, payoff at the absorbing endpoint"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "The reward as a function of terminal action."
+        },
+        {
+          "term": "p",
+          "meaning": "The chance of the first terminal action."
+        },
+        {
+          "term": "V",
+          "meaning": "The value starting at the terminal."
+        },
+        {
+          "term": "γ",
+          "meaning": "A discount below one and at least zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Solve one equation",
+        "kind": "Two terminal rewards",
+        "steps": [
+          {
+            "title": "Stay at the endpoint",
+            "detail": "Every successor equals the present state.",
+            "math": "V=\\mathbb E[q(A)]+\\gamma V",
+            "fallback": "Only the immediate payment varies."
+          },
+          {
+            "title": "Rearrange",
+            "detail": "The coefficient on V is positive.",
+            "math": "(1-\\gamma)V=\\mathbb E[q(A)]",
+            "fallback": "The normalized value is the expected payment per step."
+          },
+          {
+            "title": "Specialize",
+            "detail": "Pay one only for the first action.",
+            "math": "q(a)=\\mathbf 1_{a=0}\\ \\Rightarrow\\ (1-\\gamma)V=p",
+            "fallback": "The mean payment is the chance of that action."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_terminal_step",
+        "BanditRLProof.PolicyGradient.chain_action_stream",
+        "BanditRLProof.PolicyGradient.chain_unit_stream"
+      ],
+      "source_theorems": [
+        {
+          "label": "Terminal equation",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(1-\\gamma)V=\\mathbb E[q(A)]",
+          "fallback": "Compute the normalized terminal value.",
+          "plain": "Compute the normalized terminal value.",
+          "relationship": "Every action has the same continuation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the absorbing state let q(a) be the current reward for action a. Write p for the probability of taking the first action there and V for the discounted value of this state.",
+            "assumptions": "The four-action dynamics, a stationary policy, bounded payoffs and an allowed discount.",
+            "parameters": "Any terminal payoff profile.",
+            "guarantee": "Compute the normalized terminal value.",
+            "evaluation": "Give a policy with the same state trajectory and different returns under the two payoff rules."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The average refers to the terminal policy row."
+          }
+        },
+        {
+          "label": "First action only",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(1-\\gamma)V=p",
+          "fallback": "Recover the mass of the paid action.",
+          "plain": "Recover the mass of the paid action.",
+          "relationship": "Average the indicator of action zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the absorbing state let q(a) be the current reward for action a. Write p for the probability of taking the first action there and V for the discounted value of this state.",
+            "assumptions": "Only the first action pays a unit at the terminal state.",
+            "parameters": "An arbitrary stationary law.",
+            "guarantee": "Recover the mass of the paid action.",
+            "evaluation": "Give a policy with the same state trajectory and different returns under the two payoff rules."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The zero-based first action is the book's first action."
+          }
+        },
+        {
+          "label": "Unit stream",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(1-\\gamma)V=1",
+          "fallback": "Recover a full unit of normalized payoff.",
+          "plain": "Recover a full unit of normalized payoff.",
+          "relationship": "Average a constant one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the absorbing state let q(a) be the current reward for action a. Write p for the probability of taking the first action there and V for the discounted value of this state.",
+            "assumptions": "Every terminal action pays one.",
+            "parameters": "An arbitrary stationary law.",
+            "guarantee": "Recover a full unit of normalized payoff.",
+            "evaluation": "Give a policy with the same state trajectory and different returns under the two payoff rules."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The other three actions also pay in this variant."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A policy that always chooses the third action",
+        "intro": "Let γ equal one half. The policy uses the same action at every visit to the absorbing state.",
+        "steps": [
+          {
+            "title": "Trace the states",
+            "detail": "All transitions remain at H+1.",
+            "math": "S_t=H+1\\quad(t\\ge0)",
+            "fallback": "The process starts at the endpoint in this example."
+          },
+          {
+            "title": "Pay the first action alone",
+            "detail": "The selected third action receives zero.",
+            "math": "p=0,\\qquad V=0",
+            "fallback": "The policy never receives the unit."
+          },
+          {
+            "title": "Pay every terminal action",
+            "detail": "Now a unit arrives on each visit.",
+            "math": "V=1+1/2+1/4+\\cdots=2",
+            "fallback": "The state sequence is unchanged."
+          }
+        ],
+        "takeaway": "Knowing the occupancy does not specify the value until the reward rule is given.",
+        "boundary": "This deterministic witness is allowed by the stationary-kernel statement. It is separate from an interior direct-parameter assumption."
+      },
+      "proof_bridge": {
+        "title": "Reduce the action average",
+        "summary": "The terminal reward profile has values in the closed unit interval.",
+        "steps": [
+          {
+            "title": "Keep q general",
+            "detail": "Take its expectation under the terminal policy row.",
+            "math": "\\bar q=\\sum_{a=0}^3\\pi(a\\mid H+1)q(a)",
+            "fallback": "Every valid profile is covered."
+          },
+          {
+            "title": "Pay the first action",
+            "detail": "Only its probability survives.",
+            "math": "\\bar q=\\pi(0\\mid H+1)=p",
+            "fallback": "This is the caption's action-specific rule."
+          },
+          {
+            "title": "Pay the state",
+            "detail": "A constant unit profile uses the whole row.",
+            "math": "\\bar q=\\sum_{a=0}^3\\pi(a\\mid H+1)=1",
+            "fallback": "The normalized return now equals one."
+          }
+        ],
+        "boundary": "A paid action and a paid state give the same terminal return when the first action has probability one. They can differ otherwise."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Bellman consistency"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Bibliographic notes"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-witness",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1, constructing a comparison for the optimal value"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "The return along the deterministic comparison path."
+        },
+        {
+          "term": "V*",
+          "meaning": "The supremum over all history policies."
+        },
+        {
+          "term": "q(0)",
+          "meaning": "The reward for taking the first action at the terminal state."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the witness",
+        "kind": "A feasible comparison policy",
+        "steps": [
+          {
+            "title": "Choose one legal policy",
+            "detail": "The deterministic rule uses action zero at each state.",
+            "math": "\\pi(0\\mid i)=1",
+            "fallback": "All interior transitions go right."
+          },
+          {
+            "title": "Pay at the endpoint",
+            "detail": "The absorbing state now pays one each step.",
+            "math": "D_{H+1}=(1-\\gamma)^{-1}",
+            "fallback": "This holds for either unit-paying convention on the first action."
+          },
+          {
+            "title": "Use the earlier equations",
+            "detail": "Before the terminal state there is no immediate payoff.",
+            "math": "D_i=\\gamma D_{i+1}\\quad (i\\le H)",
+            "fallback": "The forward sequence satisfies the required recursion."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_right_step",
+        "BanditRLProof.PolicyGradient.chain_right_end",
+        "BanditRLProof.PolicyGradient.chain_right_comparator"
+      ],
+      "source_theorems": [
+        {
+          "label": "Always right",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_i=\\gamma D_{i+1}\\quad(i\\le H)",
+          "fallback": "Derive the recurrence for the policy choosing zero.",
+          "plain": "Derive the recurrence for the policy choosing zero.",
+          "relationship": "Use the forced move from state zero to state one and a unit forward probability on interior rows.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume the terminal reward for the first action equals one. Use the deterministic policy choosing this action at every state. Its value along the chain is D. The library defines the optimal value as a supremum over history-dependent policies.",
+            "assumptions": "A legal discount, the specified kernel and the deterministic first action.",
+            "parameters": "Any preterminal index.",
+            "guarantee": "Derive the recurrence for the policy choosing zero.",
+            "evaluation": "Where is the inequality with the unrestricted optimum used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal reward can be any allowed profile at this step."
+          }
+        },
+        {
+          "label": "Paid terminal",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_{H+1}=(1-\\gamma)^{-1}",
+          "fallback": "Compute the exact value at the absorbing state.",
+          "plain": "Compute the exact value at the absorbing state.",
+          "relationship": "The selected action receives one there.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume the terminal reward for the first action equals one. Use the deterministic policy choosing this action at every state. Its value along the chain is D. The library defines the optimal value as a supremum over history-dependent policies.",
+            "assumptions": "The first terminal action pays one.",
+            "parameters": "An allowed discount.",
+            "guarantee": "Compute the exact value at the absorbing state.",
+            "evaluation": "Where is the inequality with the unrestricted optimum used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Rewards for other terminal actions may differ."
+          }
+        },
+        {
+          "label": "Comparison witness",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\exists D,\\quad D_0\\le V^*(0)",
+          "fallback": "Supply the forward equations and the lower witness for the unrestricted optimum.",
+          "plain": "Supply the forward equations and the lower witness for the unrestricted optimum.",
+          "relationship": "Use the previous two results with the shared stationary comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume the terminal reward for the first action equals one. Use the deterministic policy choosing this action at every state. Its value along the chain is D. The library defines the optimal value as a supremum over history-dependent policies.",
+            "assumptions": "A bounded terminal profile with unit payoff on action zero and the specified transition law.",
+            "parameters": "A sequence indexed by the natural numbers.",
+            "guarantee": "Supply the forward equations and the lower witness for the unrestricted optimum.",
+            "evaluation": "Where is the inequality with the unrestricted optimum used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The witness is unconstrained at indices beyond H plus one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One interior state",
+        "intro": "Set H = 1 and γ = 1/2. Start the calculation at state two.",
+        "steps": [
+          {
+            "title": "At two",
+            "detail": "A unit each period gives a geometric series.",
+            "math": "D_2=2",
+            "fallback": "Payoffs repeat after absorption."
+          },
+          {
+            "title": "At one",
+            "detail": "A single step remains before the first reward.",
+            "math": "D_1=(1/2)D_2=1",
+            "fallback": "One discount is applied."
+          },
+          {
+            "title": "At zero",
+            "detail": "The initial move is also discounted.",
+            "math": "D_0=(1/2)D_1=1/2",
+            "fallback": "The history optimum is at least one half."
+          }
+        ],
+        "takeaway": "The same numerical lower bound works for a terminal unit on the first action alone or a unit for every action.",
+        "boundary": "The comparison is allowed to use deterministic actions even when the candidate has strictly positive free probabilities."
+      },
+      "proof_bridge": {
+        "title": "Compare against the larger policy class",
+        "summary": "Retain each policy's actual discounted path value when applying the library comparison.",
+        "steps": [
+          {
+            "title": "Use the stationary rule",
+            "detail": "Read off its value at the indexed state.",
+            "math": "D_i=V^\\pi(C(i))",
+            "fallback": "This construction supplies one witness."
+          },
+          {
+            "title": "Invoke the common comparison",
+            "detail": "Every stationary return is bounded by the unrestricted value.",
+            "math": "V^\\pi(0)\\le V^*(0)",
+            "fallback": "The proof does not need an optimizing policy."
+          },
+          {
+            "title": "Keep the needed information",
+            "detail": "Combine the endpoint, recursion and starting inequality.",
+            "math": "D_0\\le V^*(0)",
+            "fallback": "The resulting sequence can enter the numerical gap estimate."
+          }
+        ],
+        "boundary": "The final result provides a sequence witnessing a lower bound. It does not assert uniqueness of the sequence or optimality of this policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=16",
+          "sections": "History and stationary policies"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Bellman consistency"
+        }
+      ]
     }
   ]
 }

@@ -15537,6 +15537,111 @@
         "The result assumes the recurrences and J at least as large as the always-forward value. It leaves the kernel connection and higher derivatives open."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-chain-neighbors",
+      "title": "Which moves are forced?",
+      "short_title": "States and actions in the chain",
+      "summary": "At an interior state one action moves right and the other three move left. At the endpoints the successor is independent of the action. An action law can still randomize there.",
+      "audience": "Readers translating the chain diagram into a finite transition model.",
+      "completion_definition": "Specify the successor at every state-action pair and test the empty interior.",
+      "learning_goals": [
+        "Bound the index.",
+        "Start.",
+        "Absorb."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ChainNeighbors.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The figure draws a single arrow at each endpoint. Applying that transition to all four actions is an explicit convention."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-chain-realization",
+      "title": "How do four actions reduce to two outcomes?",
+      "short_title": "Construct the transition law",
+      "summary": "Put a unit point mass at the deterministic successor. At an interior state only the first action has a distinct outcome, so a single probability determines the next-value average.",
+      "audience": "Readers passing from a finite diagram to an expected return.",
+      "completion_definition": "Construct a valid kernel, bound the payoff and split one probability integral.",
+      "learning_goals": [
+        "Construct the kernel.",
+        "Specify the reward.",
+        "Isolate one action."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ChainRealization.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Two outcomes suffice when the three other actions have a common value. At a terminal point their rewards can differ."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-chain-balance",
+      "title": "How do the path returns yield the recurrence?",
+      "short_title": "From returns to neighboring states",
+      "summary": "Bellman consistency separates immediate reward from the next value. A deterministic successor removes the inner expectation, leaving the policy average over four actions.",
+      "audience": "Readers checking the connection between actual returns and a scalar recurrence.",
+      "completion_definition": "Derive the value equations at the initial state and at every interior state.",
+      "learning_goals": [
+        "Condition on the action.",
+        "Use the point mass.",
+        "Start at zero."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ChainBalance.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The simplified two-neighbor equation is for interior states alone. The absorbing state still has immediate reward."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-chain-endpoint",
+      "title": "Is occupying the terminal state enough to get paid?",
+      "short_title": "Two terminal rewards",
+      "summary": "The next state at the endpoint never changes. The current reward can still depend on the action. Keeping that distinction determines whether the normalized terminal value is p or one.",
+      "audience": "Readers comparing the caption reward with a unit stream at the terminal state.",
+      "completion_definition": "Solve the absorbing-state equation for general q and specialize to the two reward conventions.",
+      "learning_goals": [
+        "Stay at the endpoint.",
+        "Rearrange.",
+        "Specialize."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ChainEndpoint.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A paid action and a paid state give the same terminal return when the first action has probability one. They can differ otherwise."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-chain-witness",
+      "title": "Do we need to solve the control problem?",
+      "short_title": "A feasible comparison policy",
+      "summary": "One stationary policy is enough to give a lower bound on the optimal return. Choosing the first action advances the chain until absorption, then earns one each step.",
+      "audience": "Readers connecting a scalar comparison sequence to an actual policy.",
+      "completion_definition": "Obtain the two forward equations and a comparison sequence whose starting value is bounded by the history optimum.",
+      "learning_goals": [
+        "Choose one legal policy.",
+        "Pay at the endpoint.",
+        "Use the earlier equations."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ChainWitness.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The final result provides a sequence witnessing a lower bound. It does not assert uniqueness of the sequence or optimality of this policy."
+      ],
+      "status": "compiled"
     }
   ]
 }
