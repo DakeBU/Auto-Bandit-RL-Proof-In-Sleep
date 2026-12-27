@@ -13920,6 +13920,69 @@
         "An upper bound on the scalar cost does not assert that the actual objective is smooth or that a particular policy has been computed."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-return-ceiling",
+      "title": "When the return range settles the question",
+      "short_title": "Compare the tolerance with the whole range of discounted returns.",
+      "summary": "A uniform policy has several parameter tables. The zero table is one convenient choice. An accuracy as large as the full reward range already holds for any table, which removes a restriction used only in the small-accuracy calculation.",
+      "audience": "Readers checking the endpoints of the iteration proof.",
+      "completion_definition": "Use the zero table for initialization and the reward range for the large-tolerance branch.",
+      "learning_goals": [
+        "Start with equal logits.",
+        "Bound the optimum.",
+        "Choose the initial time."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierReturnCeiling.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A smaller tolerance can require an optimization argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-prefix",
+      "title": "One iterate passes both tests",
+      "short_title": "Pick a small training gradient first, then compare the same policy under the evaluation law.",
+      "summary": "The threshold is chosen so that Theorem 10.4 applies directly. Tuning the barrier with the occupancy ratio converts its conclusion into the requested value error.",
+      "audience": "Readers tracing a performance guarantee from a first-order method.",
+      "completion_definition": "Keep the same table in the gradient test and in the performance comparison.",
+      "learning_goals": [
+        "Specify the gradient threshold.",
+        "Find a witness.",
+        "Apply the value estimate."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierPrefix.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The witness need not be the final table of the run."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-rate",
+      "title": "How many iterates suffice for a value guarantee?",
+      "short_title": "The coefficient 320 bounds a sufficient horizon for the best value in a finite prefix.",
+      "summary": "The statement has two smoothness requirements. The actual objective must have a positive gradient Lipschitz constant, and that constant must meet a numerical cap. Given both, the proof covers every positive accuracy.",
+      "audience": "Readers assembling the rate from the ascent and performance estimates.",
+      "completion_definition": "Read the estimate as an existence guarantee for an unpenalized return in the first T policies.",
+      "learning_goals": [
+        "Fix a comparison law.",
+        "Meet the budget.",
+        "Read the minimum."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierRate.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The result gives neither a terminal-iterate guarantee nor a universal smoothness certificate."
+      ],
+      "status": "compiled"
     }
   ]
 }

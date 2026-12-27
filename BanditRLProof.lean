@@ -1406,3 +1406,6 @@ import BanditRLProof.RL.MismatchProbability
 import BanditRLProof.RL.UniformBarrierGap
 import BanditRLProof.RL.BarrierStepCount
 import BanditRLProof.RL.BarrierTuning
+import BanditRLProof.RL.BarrierReturnCeiling
+import BanditRLProof.RL.BarrierPrefix
+import BanditRLProof.RL.BarrierRate

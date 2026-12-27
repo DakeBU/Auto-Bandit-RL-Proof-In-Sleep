@@ -45637,6 +45637,156 @@
         "BanditRLProof.PolicyGradient.tuned_barrier_identity",
         "BanditRLProof.PolicyGradient.tuned_barrier_size"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.zero_table_uniform",
+      "title": "Zero logits",
+      "chapter": "rl-barrier-return-ceiling",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Zero logits give a uniform policy in every state.",
+      "math": "\\pi_0=1/m",
+      "intuition": "The normalizing sum counts all actions.",
+      "why": "A uniform policy has several parameter tables. The zero table is one convenient choice. An accuracy as large as the full reward range already holds for any table, which removes a restriction used only in the small-accuracy calculation.",
+      "position": "Zero logits",
+      "proof_idea": "The normalizing sum counts all actions.",
+      "lean_notes": "At least one action is required.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.optimal_return_ceiling",
+      "title": "Ceiling for the optimal return",
+      "chapter": "rl-barrier-return-ceiling",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The optimum cannot exceed a stream of unit rewards.",
+      "math": "V^\\star(\\rho)\\le1/\\delta",
+      "intuition": "Compare to the normalized occupancy of an attaining policy.",
+      "why": "A uniform policy has several parameter tables. The zero table is one convenient choice. An accuracy as large as the full reward range already holds for any table, which removes a restriction used only in the small-accuracy calculation.",
+      "position": "Ceiling for the optimal return",
+      "proof_idea": "Compare to the normalized occupancy of an attaining policy.",
+      "lean_notes": "The optimum refers to all randomized history policies.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.large_tolerance_gap",
+      "title": "A witness for coarse accuracy",
+      "chapter": "rl-barrier-return-ceiling",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every table meets a tolerance at least as large as the return ceiling.",
+      "math": "V^\\star-V^\\theta\\le\\epsilon",
+      "intuition": "Use nonnegativity of the unregularized return.",
+      "why": "A uniform policy has several parameter tables. The zero table is one convenient choice. An accuracy as large as the full reward range already holds for any table, which removes a restriction used only in the small-accuracy calculation.",
+      "position": "A witness for coarse accuracy",
+      "proof_idea": "Use nonnegativity of the unregularized return.",
+      "lean_notes": "The tolerance can equal the ceiling.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.optimal_return_ceiling",
+        "BanditRLProof.PolicyGradient.logit_return_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_prefix_witness",
+      "title": "A small gradient in the prefix",
+      "chapter": "rl-barrier-prefix",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The gradient condition holds somewhere among the first T iterates.",
+      "math": "\\exists t<T,\\ g_t\\le q",
+      "intuition": "Pass the initial gap and the positive threshold to the Euclidean ascent estimate.",
+      "why": "The threshold is chosen so that Theorem 10.4 applies directly. Tuning the barrier with the occupancy ratio converts its conclusion into the requested value error.",
+      "position": "A small gradient in the prefix",
+      "proof_idea": "Pass the initial gap and the positive threshold to the Euclidean ascent estimate.",
+      "lean_notes": "A uniform start can have nonzero logits.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.tabular_ascent_threshold",
+        "BanditRLProof.PolicyGradient.uniform_barrier_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tuned_stationary_value",
+      "title": "A tuned stationary policy",
+      "chapter": "rl-barrier-prefix",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Any qualifying table has the desired evaluation performance.",
+      "math": "V^\\star(\\rho)-V^z(\\rho)\\le\\epsilon",
+      "intuition": "Apply the stationarity theorem and simplify its mismatch factor with the tuned weight.",
+      "why": "The threshold is chosen so that Theorem 10.4 applies directly. Tuning the barrier with the occupancy ratio converts its conclusion into the requested value error.",
+      "position": "A tuned stationary policy",
+      "proof_idea": "Apply the stationarity theorem and simplify its mismatch factor with the tuned weight.",
+      "lean_notes": "The argument can use a table from any procedure.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.theorem_10_4",
+        "BanditRLProof.PolicyGradient.tuned_barrier_identity",
+        "BanditRLProof.PolicyGradient.occupancy_mismatch_unit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_budget_nonempty",
+      "title": "The horizon contains time zero",
+      "chapter": "rl-barrier-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The budget itself rules out an empty range.",
+      "math": "B\\le T\\implies0<T",
+      "intuition": "All factors in the budget are strictly positive.",
+      "why": "The statement has two smoothness requirements. The actual objective must have a positive gradient Lipschitz constant, and that constant must meet a numerical cap. Given both, the proof covers every positive accuracy.",
+      "position": "The horizon contains time zero",
+      "proof_idea": "All factors in the budget are strictly positive.",
+      "lean_notes": "The conclusion uses an integer number of iterates.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.corollary_10_5",
+      "title": "Corollary 10.5",
+      "chapter": "rl-barrier-rate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "At least one policy in the specified prefix has small unpenalized error.",
+      "math": "\\min_{t<T}\\Delta_t\\le\\epsilon",
+      "intuition": "Combine the budget, ascent witness and tuned performance comparison. Use the return ceiling for coarse tolerances.",
+      "why": "The statement has two smoothness requirements. The actual objective must have a positive gradient Lipschitz constant, and that constant must meet a numerical cap. Given both, the proof covers every positive accuracy.",
+      "position": "Corollary 10.5",
+      "proof_idea": "Combine the budget, ascent witness and tuned performance comparison. Use the return ceiling for coarse tolerances.",
+      "lean_notes": "The cap must hold for a genuine positive smoothness coefficient.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_budget_nonempty",
+        "BanditRLProof.PolicyGradient.barrier_iteration_budget",
+        "BanditRLProof.PolicyGradient.barrier_prefix_witness",
+        "BanditRLProof.PolicyGradient.tuned_stationary_value",
+        "BanditRLProof.PolicyGradient.large_tolerance_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_rate_full_support",
+      "title": "A common optimal comparator",
+      "chapter": "rl-barrier-rate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Under full support a single stationary optimum can be chosen before the evaluation law.",
+      "math": "\\exists\\sigma^\\star\\ \\forall\\rho",
+      "intuition": "Choose the simultaneous optimum, then start the table at zero for the chosen parameters.",
+      "why": "The statement has two smoothness requirements. The actual objective must have a positive gradient Lipschitz constant, and that constant must meet a numerical cap. Given both, the proof covers every positive accuracy.",
+      "position": "A common optimal comparator",
+      "proof_idea": "Choose the simultaneous optimum, then start the table at zero for the chosen parameters.",
+      "lean_notes": "The weight can still depend on the evaluation law.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.corollary_10_5",
+        "BanditRLProof.PolicyGradient.zero_table_uniform",
+        "BanditRLProof.DiscountedRL.simultaneous"
+      ]
     }
   ]
 }

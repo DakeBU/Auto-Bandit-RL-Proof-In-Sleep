@@ -125033,6 +125033,587 @@
           "sections": "The distribution ratio"
         }
       ]
+    },
+    {
+      "slug": "rl-barrier-return-ceiling",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Starting policy and large tolerances"
+      },
+      "notation": [
+        {
+          "term": "δ",
+          "meaning": "Discount gap 1−γ."
+        },
+        {
+          "term": "ρ",
+          "meaning": "Evaluation law."
+        },
+        {
+          "term": "m",
+          "meaning": "Number of actions."
+        },
+        {
+          "term": "ε",
+          "meaning": "Desired error in return."
+        }
+      ],
+      "algorithm": {
+        "title": "Check initialization and the value range",
+        "kind": "Compare the tolerance with the whole range of discounted returns.",
+        "steps": [
+          {
+            "title": "Start with equal logits",
+            "detail": "Every exponential is one. Divide by their sum to obtain uniform probabilities.",
+            "math": "\\pi_0(a\\mid s)=1/m",
+            "fallback": "Every action has probability one over m."
+          },
+          {
+            "title": "Bound the optimum",
+            "detail": "The normalized occupancy has total mass one. Every reward is at most one.",
+            "math": "V^\\star(\\rho)\\le 1/\\delta",
+            "fallback": "The optimal return is at most the reciprocal discount gap."
+          },
+          {
+            "title": "Choose the initial time",
+            "detail": "All returns are nonnegative. When the tolerance reaches the ceiling, the very first policy suffices.",
+            "math": "\\epsilon\\ge 1/\\delta",
+            "fallback": "The tolerance covers the entire range."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.zero_table_uniform",
+        "BanditRLProof.PolicyGradient.optimal_return_ceiling",
+        "BanditRLProof.PolicyGradient.large_tolerance_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Zero logits",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "\\pi_0=1/m",
+          "fallback": "Zero logits give a uniform policy in every state.",
+          "plain": "Zero logits give a uniform policy in every state.",
+          "relationship": "The normalizing sum counts all actions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discounted control with rewards between zero and one. The evaluation law is fixed. An optimal stationary comparator attains the unrestricted benchmark at every state.",
+            "assumptions": "A finite nonempty action set.",
+            "parameters": "Neither transition nor reward is needed.",
+            "guarantee": "Zero logits give a uniform policy in every state.",
+            "evaluation": "Which table can witness the guarantee when the tolerance is large?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At least one action is required."
+          }
+        },
+        {
+          "label": "Ceiling for the optimal return",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "V^\\star(\\rho)\\le1/\\delta",
+          "fallback": "The optimum cannot exceed a stream of unit rewards.",
+          "plain": "The optimum cannot exceed a stream of unit rewards.",
+          "relationship": "Compare to the normalized occupancy of an attaining policy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discounted control with rewards between zero and one. The evaluation law is fixed. An optimal stationary comparator attains the unrestricted benchmark at every state.",
+            "assumptions": "A stationary comparator attains the optimal value at every state.",
+            "parameters": "Rewards are in the unit interval and γ is below one.",
+            "guarantee": "The optimum cannot exceed a stream of unit rewards.",
+            "evaluation": "Which table can witness the guarantee when the tolerance is large?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The optimum refers to all randomized history policies."
+          }
+        },
+        {
+          "label": "A witness for coarse accuracy",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "V^\\star-V^\\theta\\le\\epsilon",
+          "fallback": "Every table meets a tolerance at least as large as the return ceiling.",
+          "plain": "Every table meets a tolerance at least as large as the return ceiling.",
+          "relationship": "Use nonnegativity of the unregularized return.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discounted control with rewards between zero and one. The evaluation law is fixed. An optimal stationary comparator attains the unrestricted benchmark at every state.",
+            "assumptions": "A valid evaluation law and a stationary optimum.",
+            "parameters": "The tolerance is at least the reciprocal discount gap.",
+            "guarantee": "Every table meets a tolerance at least as large as the return ceiling.",
+            "evaluation": "Which table can witness the guarantee when the tolerance is large?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The tolerance can equal the ceiling."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions and a short effective horizon",
+        "intro": "Take discount one half and actions with rewards zero and one.",
+        "steps": [
+          {
+            "title": "Evaluate the ceiling",
+            "detail": "Receiving one each time gives the sum of the geometric series.",
+            "math": "1/\\delta=2",
+            "fallback": "The largest possible return is two."
+          },
+          {
+            "title": "Evaluate the uniform start",
+            "detail": "On a single state the expected immediate reward is one half in every round.",
+            "math": "V^0=1",
+            "fallback": "The initial return is one."
+          },
+          {
+            "title": "Compare to the target",
+            "detail": "At tolerance two even the policy taking only the zero reward satisfies the value test.",
+            "math": "2-0\\le 2",
+            "fallback": "Two minus zero is within tolerance."
+          }
+        ],
+        "takeaway": "The proof for large tolerances needs no stationarity witness.",
+        "boundary": "This argument need not give the smaller tolerance requested in other runs."
+      },
+      "proof_bridge": {
+        "title": "Why a stationary comparison is enough",
+        "summary": "The comparator is required to attain the optimum at each state.",
+        "steps": [
+          {
+            "title": "Average its stationary values",
+            "detail": "The comparison then remains exact after averaging under the evaluation law.",
+            "math": "V^\\sigma=V^\\star",
+            "fallback": "Comparator and optimal values coincide."
+          },
+          {
+            "title": "Use its occupancy",
+            "detail": "Bound each mass times reward by the mass and sum.",
+            "math": "\\sum_{s,a}d(s,a)r(s,a)\\le1",
+            "fallback": "The normalized expected reward is at most one."
+          },
+          {
+            "title": "Subtract a nonnegative return",
+            "detail": "No penalized objective appears in this subtraction.",
+            "math": "V^\\star-V^\\theta\\le V^\\star",
+            "fallback": "The gap is no larger than the optimum."
+          }
+        ],
+        "boundary": "A smaller tolerance can require an optimization argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "Choice of the objective"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "The value comparison"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-prefix",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "From training to evaluation"
+      },
+      "notation": [
+        {
+          "term": "J",
+          "meaning": "Training objective including the barrier."
+        },
+        {
+          "term": "M",
+          "meaning": "Maximum covered occupancy ratio."
+        },
+        {
+          "term": "κ",
+          "meaning": "Barrier weight."
+        },
+        {
+          "term": "g",
+          "meaning": "Norm of the entire gradient."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the same iterate twice",
+        "kind": "Pick a small training gradient first, then compare the same policy under the evaluation law.",
+        "steps": [
+          {
+            "title": "Specify the gradient threshold",
+            "detail": "Divide the weight by twice the number of state-action pairs. Here n counts states and m counts actions.",
+            "math": "q=\\kappa/(2nm)",
+            "fallback": "Threshold equals weight over twice the table size."
+          },
+          {
+            "title": "Find a witness",
+            "detail": "Use the uniform initial objective gap and the ascent bound. The gradient norm falls below or reaches the threshold at some index in the prefix.",
+            "math": "\\exists t<T,\\quad g_t\\le q",
+            "fallback": "One time before T meets the threshold."
+          },
+          {
+            "title": "Apply the value estimate",
+            "detail": "Under coverage, Theorem 10.4 applies to this very table. Tuning converts the bound exactly to the accuracy.",
+            "math": "2\\kappa M/(1-\\gamma)=\\epsilon",
+            "fallback": "The tuned bound equals the target error."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.barrier_prefix_witness",
+        "BanditRLProof.PolicyGradient.tuned_stationary_value"
+      ],
+      "source_theorems": [
+        {
+          "label": "A small gradient in the prefix",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "\\exists t<T,\\ g_t\\le q",
+          "fallback": "The gradient condition holds somewhere among the first T iterates.",
+          "plain": "The gradient condition holds somewhere among the first T iterates.",
+          "relationship": "Pass the initial gap and the positive threshold to the Euclidean ascent estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite tabular softmax policy starts uniformly. The training objective consists of discounted return from μ and a normalized log barrier. The performance test measures ordinary return from ρ.",
+            "assumptions": "Assume actual Euclidean smoothness, positive weight and sufficient time.",
+            "parameters": "The time count excludes the terminal update.",
+            "guarantee": "The gradient condition holds somewhere among the first T iterates.",
+            "evaluation": "Does the training distribution have to equal the evaluation distribution?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A uniform start can have nonzero logits."
+          }
+        },
+        {
+          "label": "A tuned stationary policy",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "V^\\star(\\rho)-V^z(\\rho)\\le\\epsilon",
+          "fallback": "Any qualifying table has the desired evaluation performance.",
+          "plain": "Any qualifying table has the desired evaluation performance.",
+          "relationship": "Apply the stationarity theorem and simplify its mismatch factor with the tuned weight.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite tabular softmax policy starts uniformly. The training objective consists of discounted return from μ and a normalized log barrier. The performance test measures ordinary return from ρ.",
+            "assumptions": "The optimal comparator has normalized visits supported on the training law.",
+            "parameters": "The gradient uses μ and the value uses ρ.",
+            "guarantee": "Any qualifying table has the desired evaluation performance.",
+            "evaluation": "Does the training distribution have to equal the evaluation distribution?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument can use a table from any procedure."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A threshold for a small table",
+        "intro": "Take two states, two actions, mismatch two and discount one half. Aim for value error one quarter.",
+        "steps": [
+          {
+            "title": "Tune the weight",
+            "detail": "Use the mismatch for the selected evaluation law.",
+            "math": "\\kappa=(1/4)(1/2)/4=1/32",
+            "fallback": "The weight is one thirty-second."
+          },
+          {
+            "title": "Compute the threshold",
+            "detail": "Twice the table size is eight.",
+            "math": "q=1/256",
+            "fallback": "The threshold is one over 256."
+          },
+          {
+            "title": "Translate back",
+            "detail": "If a gradient meets the test, the evaluation loss is bounded by the requested tolerance.",
+            "math": "2(1/32)2/(1/2)=1/4",
+            "fallback": "The value guarantee is one quarter."
+          }
+        ],
+        "takeaway": "The arithmetic shows exactly which gradient size would be enough.",
+        "boundary": "This calculation supplies no certificate of smoothness for a particular process."
+      },
+      "proof_bridge": {
+        "title": "Two inequalities with different roles",
+        "summary": "The first provides a time index. The second consumes any table meeting the threshold.",
+        "steps": [
+          {
+            "title": "Use the training gap",
+            "detail": "The normalized barrier vanishes initially and the training objective is bounded above.",
+            "math": "J^*-J_0\\le 1/(1-\\gamma)",
+            "fallback": "The available increase is at most the return ceiling."
+          },
+          {
+            "title": "Count ascent steps",
+            "detail": "With step reciprocal to a positive smoothness coefficient, a long enough prefix must contain a small gradient.",
+            "math": "Tq^2\\ge2\\beta/(1-\\gamma)",
+            "fallback": "Horizon times squared threshold covers twice the coefficient times the ceiling."
+          },
+          {
+            "title": "Evaluate a qualifying policy",
+            "detail": "Use the covered optimal comparator for the chosen evaluation law.",
+            "math": "V^\\star(\\rho)-V^t(\\rho)\\le\\epsilon",
+            "fallback": "Performance is measured without the barrier."
+          }
+        ],
+        "boundary": "The witness need not be the final table of the run."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "The training gradient"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "Theorem 10.4"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 10.5"
+      },
+      "notation": [
+        {
+          "term": "δ",
+          "meaning": "Discount gap 1−γ."
+        },
+        {
+          "term": "M",
+          "meaning": "Maximum occupancy ratio for a covered optimum."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of states."
+        },
+        {
+          "term": "m",
+          "meaning": "Number of actions."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the sufficient horizon",
+        "kind": "The coefficient 320 bounds a sufficient horizon for the best value in a finite prefix.",
+        "steps": [
+          {
+            "title": "Fix a comparison law",
+            "detail": "The optimal comparator and the evaluation law determine the normalized visitation used in M. Tune the penalty from that ratio.",
+            "math": "\\kappa=\\epsilon\\delta/(2M)",
+            "fallback": "The weight is accuracy times discount gap over twice the mismatch."
+          },
+          {
+            "title": "Meet the budget",
+            "detail": "Choose an integer at least as large as the displayed real number. It is positive.",
+            "math": "B=\\frac{320n^2m^2M^2}{\\delta^6\\epsilon^2}",
+            "fallback": "The budget has sixth power discount dependence and inverse squared accuracy."
+          },
+          {
+            "title": "Read the minimum",
+            "detail": "Take simultaneous ascent steps of size one over β. Some policy among the first T has evaluation gap at most the tolerance.",
+            "math": "\\min_{0\\le t<T}\\Delta_t\\le\\epsilon",
+            "fallback": "The minimum excludes the iterate after T updates."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.barrier_budget_nonempty",
+        "BanditRLProof.PolicyGradient.corollary_10_5",
+        "BanditRLProof.PolicyGradient.barrier_rate_full_support"
+      ],
+      "source_theorems": [
+        {
+          "label": "The horizon contains time zero",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "B\\le T\\implies0<T",
+          "fallback": "The budget itself rules out an empty range.",
+          "plain": "The budget itself rules out an empty range.",
+          "relationship": "All factors in the budget are strictly positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discounted control with a bounded reward, coverage of an optimal comparator and a uniform starting policy. The training objective has Euclidean gradient Lipschitz constant β greater than zero and at most 8γ/(1−γ)³ + 2κ/n.",
+            "assumptions": "Positive state and action counts, tolerance and discount gap.",
+            "parameters": "Mismatch is at least one.",
+            "guarantee": "The budget itself rules out an empty range.",
+            "evaluation": "Which quantity is minimized and which iterates enter the minimum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion uses an integer number of iterates."
+          }
+        },
+        {
+          "label": "Corollary 10.5",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "\\min_{t<T}\\Delta_t\\le\\epsilon",
+          "fallback": "At least one policy in the specified prefix has small unpenalized error.",
+          "plain": "At least one policy in the specified prefix has small unpenalized error.",
+          "relationship": "Combine the budget, ascent witness and tuned performance comparison. Use the return ceiling for coarse tolerances.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite discounted control with a bounded reward, coverage of an optimal comparator and a uniform starting policy. The training objective has Euclidean gradient Lipschitz constant β greater than zero and at most 8γ/(1−γ)³ + 2κ/n.",
+            "assumptions": "Assume a uniform initial policy and a covered optimal stationary comparator.",
+            "parameters": "Use the reciprocal step and a horizon meeting the real budget.",
+            "guarantee": "At least one policy in the specified prefix has small unpenalized error.",
+            "evaluation": "Which quantity is minimized and which iterates enter the minimum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The cap must hold for a genuine positive smoothness coefficient."
+          }
+        },
+        {
+          "label": "A common optimal comparator",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "\\exists\\sigma^\\star\\ \\forall\\rho",
+          "fallback": "Under full support a single stationary optimum can be chosen before the evaluation law.",
+          "plain": "Under full support a single stationary optimum can be chosen before the evaluation law.",
+          "relationship": "Choose the simultaneous optimum, then start the table at zero for the chosen parameters.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite discounted control with a bounded reward, coverage of an optimal comparator and a uniform starting policy. The training objective has Euclidean gradient Lipschitz constant β greater than zero and at most 8γ/(1−γ)³ + 2κ/n.",
+            "assumptions": "Every state has positive training mass.",
+            "parameters": "Each choice still needs both smoothness conditions and the horizon bound.",
+            "guarantee": "Under full support a single stationary optimum can be chosen before the evaluation law.",
+            "evaluation": "Which quantity is minimized and which iterates enter the minimum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weight can still depend on the evaluation law."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A flat problem shows how loose the estimate can be",
+        "intro": "One state, one action, zero reward and discount zero make the objective constant.",
+        "steps": [
+          {
+            "title": "Check the parameters",
+            "detail": "The sole action has probability one. The mismatch is one and the target accuracy is one.",
+            "math": "M=1,\\quad\\kappa=1/2",
+            "fallback": "The weight is one half."
+          },
+          {
+            "title": "Certify a step",
+            "detail": "The gradient is zero everywhere. One is a valid smoothness coefficient and equals the printed cap.",
+            "math": "\\beta=1,\\quad\\eta=1",
+            "fallback": "A unit step meets both requirements."
+          },
+          {
+            "title": "Check the horizon",
+            "detail": "The sufficient budget is 320, even though the initial policy already attains the optimum.",
+            "math": "B=320,\\quad\\Delta_0=0",
+            "fallback": "The first policy is optimal before any updates."
+          }
+        ],
+        "takeaway": "A sufficient iteration bound can be much larger than the first successful index.",
+        "boundary": "For a different evaluation distribution the mismatch, weight and trajectory can change."
+      },
+      "proof_bridge": {
+        "title": "From a witness to a minimum",
+        "summary": "The horizon bound first establishes that the set of candidate indices is nonempty.",
+        "steps": [
+          {
+            "title": "Use positivity",
+            "detail": "The mismatch is at least one and the state and action sets are nonempty.",
+            "math": "0<B\\le T",
+            "fallback": "At least the initial table is present."
+          },
+          {
+            "title": "Split by tolerance",
+            "detail": "At or below the ceiling, the scalar estimate pays for the stationary witness. Above it, the initial table suffices.",
+            "math": "\\epsilon\\le 1/\\delta",
+            "fallback": "The small-tolerance branch includes equality."
+          },
+          {
+            "title": "Take the finite minimum",
+            "detail": "Whichever branch provides a witness, its gap bounds the minimum from above.",
+            "math": "\\min_{i<T}\\Delta_i\\le\\Delta_t",
+            "fallback": "A finite minimum cannot exceed the selected gap."
+          }
+        ],
+        "boundary": "The result gives neither a terminal-iterate guarantee nor a universal smoothness certificate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "Barrier objective and ascent"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "sections": "Budget and proof"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "sections": "Ascent estimate"
+        }
+      ]
     }
   ]
 }

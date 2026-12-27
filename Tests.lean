@@ -793,3 +793,6 @@ import Tests.MismatchProbability
 import Tests.UniformBarrierGap
 import Tests.BarrierStepCount
 import Tests.BarrierTuning
+import Tests.BarrierReturnCeiling
+import Tests.BarrierPrefix
+import Tests.BarrierRate
