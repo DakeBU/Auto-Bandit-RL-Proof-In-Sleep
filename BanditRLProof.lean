@@ -1455,3 +1455,6 @@ import BanditRLProof.RL.TiltComparison
 import BanditRLProof.RL.TiltGain
 import BanditRLProof.OnlineLeaderCost
 import BanditRLProof.OnlineLeaderPath
+import BanditRLProof.RL.VisitedSuccessor
+import BanditRLProof.RL.ClosedVisitFlow
+import BanditRLProof.RL.ComparatorVisits

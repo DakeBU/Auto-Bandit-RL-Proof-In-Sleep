@@ -14949,6 +14949,69 @@
         "The conclusion is specific to this loss, feedback rule and schedule. A different first tie can change the first prediction."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-visited-successor",
+      "title": "Which transitions carry positive visits?",
+      "short_title": "Check the discount as well as the transition.",
+      "summary": "An incoming term cannot exceed the total state mass. At a visited softmax state every action contributes positively, so every successor on a positive discounted edge is visited too.",
+      "audience": "Readers checking which rows of a policy update are covered.",
+      "completion_definition": "Prove a lower bound from one edge, then show how positive softmax occupancy propagates.",
+      "learning_goals": [
+        "Start with a visited state.",
+        "Pick any action.",
+        "Read the incoming term."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/VisitedSuccessor.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "At discount zero all later times have weight zero. A transition alone cannot supply discounted visits."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-closed-visit-flow",
+      "title": "Can a closed set leak discounted mass?",
+      "short_title": "Mark the states outside the set.",
+      "summary": "The total discounted occupancy of states outside C is bounded by the discount times that same occupancy. For discount below one this forces the total to vanish.",
+      "audience": "Readers using a flow equality without summing trajectories one at a time.",
+      "completion_definition": "Show zero initial and total marked mass and infer that every positively visited state belongs to C.",
+      "learning_goals": [
+        "Mark the complement.",
+        "Check one transition.",
+        "Test the entire balance."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ClosedVisitFlow.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The test uses the real atom masses in the balance equation. For an arbitrary measure, converting an infinite atom to a real number gives zero."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-comparator-visits",
+      "title": "Does the comparator reach new states?",
+      "short_title": "Compare the visited sets before averaging.",
+      "summary": "Every state visited by a stationary comparator from the same start is visited by the softmax policy. Varying finite logits changes the probabilities but preserves the support.",
+      "audience": "Readers checking whether the row update can be used under the optimal policy's state distribution.",
+      "completion_definition": "Establish the supported-start flow result, the stationary comparator implication and the equivalence for two softmax policies.",
+      "learning_goals": [
+        "Cover the start.",
+        "Close the visited set.",
+        "Apply the comparison."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/ComparatorVisits.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This is a statement about positive mass. It supplies neither a uniform probability lower bound nor a return estimate."
+      ],
+      "status": "compiled"
     }
   ]
 }

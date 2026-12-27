@@ -842,3 +842,6 @@ import Tests.TiltComparison
 import Tests.TiltGain
 import Tests.OnlineLeaderCost
 import Tests.OnlineLeaderPath
+import Tests.VisitedSuccessor
+import Tests.ClosedVisitFlow
+import Tests.ComparatorVisits

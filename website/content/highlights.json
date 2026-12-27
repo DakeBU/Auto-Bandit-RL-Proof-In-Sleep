@@ -48316,6 +48316,188 @@
       "dependencies": [
         "BanditRL.OnlineSubgradientPolicy.guess_leader_characterization"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.discount_edge_lower",
+      "title": "One incoming contribution",
+      "chapter": "rl-visited-successor",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A single discounted incoming edge contributes at most the successor mass.",
+      "math": "\\gamma P(y\\mid x)d(x)\\le m(y)",
+      "intuition": "Use nonnegativity of the other terms in the balance equation.",
+      "why": "An incoming term cannot exceed the total state mass. At a visited softmax state every action contributes positively, so every successor on a positive discounted edge is visited too.",
+      "position": "One incoming contribution",
+      "proof_idea": "Use nonnegativity of the other terms in the balance equation.",
+      "lean_notes": "This first statement only needs a balanced table.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visited_action_positive",
+      "title": "Every action on a visited row",
+      "chapter": "rl-visited-successor",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every action has positive occupancy at a state visited by the softmax policy.",
+      "math": "m(s)>0\\Rightarrow d(s,a)>0",
+      "intuition": "Factor the mass and use the positive softmax probabilities.",
+      "why": "An incoming term cannot exceed the total state mass. At a visited softmax state every action contributes positively, so every successor on a positive discounted edge is visited too.",
+      "position": "Every action on a visited row",
+      "proof_idea": "Factor the mass and use the positive softmax probabilities.",
+      "lean_notes": "An unvisited state can have zero mass on every action.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.discounted_factor",
+        "BanditRLProof.PolicyGradient.softmax_table_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.visited_successor_positive",
+      "title": "A positive successor",
+      "chapter": "rl-visited-successor",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every successor on a positive discounted edge from a visited softmax state is visited.",
+      "math": "\\begin{gathered}m(s)>0,\\quad\\gamma P(y\\mid s,a)>0\\\\\\Rightarrow m(y)>0\\end{gathered}",
+      "intuition": "Apply the incoming bound to the chosen action.",
+      "why": "An incoming term cannot exceed the total state mass. At a visited softmax state every action contributes positively, so every successor on a positive discounted edge is visited too.",
+      "position": "A positive successor",
+      "proof_idea": "Apply the incoming bound to the chosen action.",
+      "lean_notes": "A zero discount cannot meet the edge premise.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.discount_edge_lower",
+        "BanditRLProof.PolicyGradient.visited_action_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.missedRow_initial",
+      "title": "Initial mark",
+      "chapter": "rl-closed-visit-flow",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The initial weighted mark is zero.",
+      "math": "\\sum_s\\mu_s b(s)=0",
+      "intuition": "Use support of the real atom masses.",
+      "why": "The total discounted occupancy of states outside C is bounded by the discount times that same occupancy. For discount below one this forces the total to vanish.",
+      "position": "Initial mark",
+      "proof_idea": "Use support of the real atom masses.",
+      "lean_notes": "No transition or probability normalization enters this step.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.missedRow_transition",
+      "title": "One discounted transition",
+      "chapter": "rl-closed-visit-flow",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected discounted mark cannot exceed the discounted current mark.",
+      "math": "\\gamma\\mathbb E[b(Y)\\mid s,a]\\le\\gamma b(s)",
+      "intuition": "For a marked source bound by one. For an unmarked source use closure.",
+      "why": "The total discounted occupancy of states outside C is bounded by the discount times that same occupancy. For discount below one this forces the total to vanish.",
+      "position": "One discounted transition",
+      "proof_idea": "For a marked source bound by one. For an unmarked source use closure.",
+      "lean_notes": "The discount need only be nonnegative for this statement.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.table_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.closed_flow_zero",
+      "title": "Total marked mass",
+      "chapter": "rl-closed-visit-flow",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A balanced table has zero marked occupancy.",
+      "math": "M=\\sum_{s,a}d(s,a)b(s)=0",
+      "intuition": "Use the weighted flow equation and strict contraction.",
+      "why": "The total discounted occupancy of states outside C is bounded by the discount times that same occupancy. For discount below one this forces the total to vanish.",
+      "position": "Total marked mass",
+      "proof_idea": "Use the weighted flow equation and strict contraction.",
+      "lean_notes": "The discount must now be less than one.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.missedRow_initial",
+        "BanditRLProof.PolicyGradient.missedRow_transition",
+        "BanditRLProof.DiscountedRL.flow_weight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.closed_flow_support",
+      "title": "State support",
+      "chapter": "rl-closed-visit-flow",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every state of positive total mass lies in the positive region.",
+      "math": "m(s)>0\\Rightarrow s\\in C",
+      "intuition": "Take the state contribution out of the zero sum.",
+      "why": "The total discounted occupancy of states outside C is bounded by the discount times that same occupancy. For discount below one this forces the total to vanish.",
+      "position": "State support",
+      "proof_idea": "Take the state contribution out of the zero sum.",
+      "lean_notes": "A state in C can still have zero visitation.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.closed_flow_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.softmax_flow_support",
+      "title": "A supported start",
+      "chapter": "rl-comparator-visits",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A balanced table from a covered start has state support within the reference visits.",
+      "math": "m_d(s)>0\\Rightarrow d_\\theta(s)>0",
+      "intuition": "Use closure under every positive discounted edge.",
+      "why": "Every state visited by a stationary comparator from the same start is visited by the softmax policy. Varying finite logits changes the probabilities but preserves the support.",
+      "position": "A supported start",
+      "proof_idea": "Use closure under every positive discounted edge.",
+      "lean_notes": "The starts may differ when the explicit coverage premise holds.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.closed_flow_support",
+        "BanditRLProof.PolicyGradient.visited_successor_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.comparator_visits_supported",
+      "title": "Stationary comparator",
+      "chapter": "rl-comparator-visits",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A stationary comparator from the same initial law cannot visit a state missed by the reference.",
+      "math": "d^*(s)>0\\Rightarrow d_\\theta(s)>0",
+      "intuition": "Use time zero to establish coverage of the common start.",
+      "why": "Every state visited by a stationary comparator from the same start is visited by the softmax policy. Varying finite logits changes the probabilities but preserves the support.",
+      "position": "Stationary comparator",
+      "proof_idea": "Use time zero to establish coverage of the common start.",
+      "lean_notes": "This is one direction and compares state masses only.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.softmax_flow_support",
+        "BanditRLProof.PolicyGradient.visit_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.softmax_visit_iff",
+      "title": "Changing the logits",
+      "chapter": "rl-comparator-visits",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Two finite softmax tables visit exactly the same set of states.",
+      "math": "d_\\theta(s)>0\\iff d_w(s)>0",
+      "intuition": "Apply the comparator implication in both directions.",
+      "why": "Every state visited by a stationary comparator from the same start is visited by the softmax policy. Varying finite logits changes the probabilities but preserves the support.",
+      "position": "Changing the logits",
+      "proof_idea": "Apply the comparator implication in both directions.",
+      "lean_notes": "The positive values themselves can differ.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.comparator_visits_supported"
+      ]
     }
   ]
 }

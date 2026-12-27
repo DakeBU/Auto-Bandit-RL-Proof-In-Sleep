@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equations (1.10) and (1.11) applied to a softmax policy, printed p. 17 / PDF p. 29",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "In a finite discounted process let d be a nonnegative balanced table of state and action masses. The discount lies in the interval from zero inclusive to one exclusive.",
+    "The balance equation uses real singleton masses. The policy specialization uses a probability start."
+  ],
+  "representation": [
+    "At discount zero all later times have weight zero. A transition alone cannot supply discounted visits.",
+    "The positive-action step requires a softmax policy."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.discount_edge_lower": {
+      "header": "theorem discount_edge_lower {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) {γ : ℝ} (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (d : S × A → ℝ) (hd : inPoly P γ μ d) (x : S × A) (y : S) :\n    γ * (P x).real {y} * d x ≤ visits d y",
+      "sha256": "44a40c8c24e6b5b8da8e72612697172055ffc437ee04742ab6d1c212f1beecab"
+    },
+    "BanditRLProof.PolicyGradient.visited_action_positive": {
+      "header": "theorem visited_action_positive {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) (s : S) (hs : 0 < policyVisits P ρ γ θ s) (a : A) :\n    letI := softmax_table_markov θ\n    0 < planMass P γ ρ (softmaxTable θ) (s,a)",
+      "sha256": "41092dd536e81b6a2e51d953ea9321491fd53f8a6f0d39805f33350e7b9aabc6"
+    },
+    "BanditRLProof.PolicyGradient.visited_successor_positive": {
+      "header": "theorem visited_successor_positive {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) (x : S × A) (y : S)\n    (hx : 0 < policyVisits P ρ γ θ x.1) (he : 0 < γ * (P x).real {y}) :\n    0 < policyVisits P ρ γ θ y",
+      "sha256": "8f4bf67ad1e5c46141acfa76d2f721bc2a90109e89a102f2f3211025f19313a6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VisitedSuccessor.lean": "c948a1b091815514121ff502db541f196b82cb55f2c67769dc55f9068764b76d"
+  },
+  "blind_packet_sha256": "6a417c95225832fbee7797c05718bd0266a1fb6f28d67e33f8e83fe3d0915bb0",
+  "packet_digests": [
+    "6a417c95225832fbee7797c05718bd0266a1fb6f28d67e33f8e83fe3d0915bb0"
+  ],
+  "reviewed_statement": "theorem discount_edge_lower {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) {γ : ℝ} (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (d : S × A → ℝ) (hd : inPoly P γ μ d) (x : S × A) (y : S) :\n    γ * (P x).real {y} * d x ≤ visits d y\n\ntheorem visited_action_positive {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) (s : S) (hs : 0 < policyVisits P ρ γ θ s) (a : A) :\n    letI := softmax_table_markov θ\n    0 < planMass P γ ρ (softmaxTable θ) (s,a)\n\ntheorem visited_successor_positive {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) (x : S × A) (y : S)\n    (hx : 0 < policyVisits P ρ γ θ x.1) (he : 0 < γ * (P x).real {y}) :\n    0 < policyVisits P ρ γ θ y",
+  "correspondence": "This proves closure under discounted successors."
+}

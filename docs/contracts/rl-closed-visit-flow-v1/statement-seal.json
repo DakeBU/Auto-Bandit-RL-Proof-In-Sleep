@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A consequence of the discounted balance equation, printed p. 17 / PDF p. 29",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let C be the states where a real function is positive. Initial real atom masses are supported on C. Every transition with positive discounted weight from C stays in C.",
+    "Support refers to positive real atom weights. The contraction uses a discount in the half-open unit interval."
+  ],
+  "representation": [
+    "The test uses the real atom masses in the balance equation. For an arbitrary measure, converting an infinite atom to a real number gives zero.",
+    "The test marks the complement of the positive region."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.missedRow_initial": {
+      "header": "theorem missedRow_initial {S : Type*} [Fintype S] [MeasurableSpace S]\n    (μ : Measure S) (ν : S → ℝ) (hi : ∀ s, 0 < μ.real {s} → 0 < ν s) :\n    primalCost μ (missedRow ν) = 0",
+      "sha256": "7a81b921563b91c9c0b99c94f9a2f5b19a44078fb0a8e0dae9d3008ad47ff6ed"
+    },
+    "BanditRLProof.PolicyGradient.missedRow_transition": {
+      "header": "theorem missedRow_transition {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ)\n    (ν : S → ℝ) (hc : ∀ (x : S × A) (y : S), 0 < ν x.1 →\n      0 < γ * (P x).real {y} → 0 < ν y) (x : S × A) :\n    γ * (∫ s, missedRow ν s ∂P x) ≤ γ * missedRow ν x.1",
+      "sha256": "e1529ea39c160521a499376ece3cc37a1f6a96e1a91cb62ffd5a14b2d20bf2fc"
+    },
+    "BanditRLProof.PolicyGradient.closed_flow_zero": {
+      "header": "theorem closed_flow_zero {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (d : S × A → ℝ) (hd : inPoly P γ μ d)\n    (ν : S → ℝ) (hc : ∀ (x : S × A) (y : S), 0 < ν x.1 →\n      0 < γ * (P x).real {y} → 0 < ν y)\n    (hi : ∀ s, 0 < μ.real {s} → 0 < ν s) :\n    (∑ x, d x * missedRow ν x.1) = 0",
+      "sha256": "1fdd4610dfb060ae01a94709f4694573ec36e500f72575339b5f9d4699b98bbf"
+    },
+    "BanditRLProof.PolicyGradient.closed_flow_support": {
+      "header": "theorem closed_flow_support {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (d : S × A → ℝ) (hd : inPoly P γ μ d)\n    (ν : S → ℝ) (hc : ∀ (x : S × A) (y : S), 0 < ν x.1 →\n      0 < γ * (P x).real {y} → 0 < ν y)\n    (hi : ∀ s, 0 < μ.real {s} → 0 < ν s)\n    (s : S) (hs : 0 < visits d s) :\n    0 < ν s",
+      "sha256": "27de811bf3fe46459fa3b71fe97e16d17be25b5848d17a3f7e96a8879a94663f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ClosedVisitFlow.lean": "dcd49f0e01bb1beccd03fd17b4ebbe10641665649557a625fa656210042d9b75"
+  },
+  "blind_packet_sha256": "6a417c95225832fbee7797c05718bd0266a1fb6f28d67e33f8e83fe3d0915bb0",
+  "packet_digests": [
+    "6a417c95225832fbee7797c05718bd0266a1fb6f28d67e33f8e83fe3d0915bb0"
+  ],
+  "reviewed_statement": "theorem missedRow_initial {S : Type*} [Fintype S] [MeasurableSpace S]\n    (μ : Measure S) (ν : S → ℝ) (hi : ∀ s, 0 < μ.real {s} → 0 < ν s) :\n    primalCost μ (missedRow ν) = 0\n\ntheorem missedRow_transition {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ)\n    (ν : S → ℝ) (hc : ∀ (x : S × A) (y : S), 0 < ν x.1 →\n      0 < γ * (P x).real {y} → 0 < ν y) (x : S × A) :\n    γ * (∫ s, missedRow ν s ∂P x) ≤ γ * missedRow ν x.1\n\ntheorem closed_flow_zero {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (d : S × A → ℝ) (hd : inPoly P γ μ d)\n    (ν : S → ℝ) (hc : ∀ (x : S × A) (y : S), 0 < ν x.1 →\n      0 < γ * (P x).real {y} → 0 < ν y)\n    (hi : ∀ s, 0 < μ.real {s} → 0 < ν s) :\n    (∑ x, d x * missedRow ν x.1) = 0\n\ntheorem closed_flow_support {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (d : S × A → ℝ) (hd : inPoly P γ μ d)\n    (ν : S → ℝ) (hc : ∀ (x : S × A) (y : S), 0 < ν x.1 →\n      0 < γ * (P x).real {y} → 0 < ν y)\n    (hi : ∀ s, 0 < μ.real {s} → 0 < ν s)\n    (s : S) (hs : 0 < visits d s) :\n    0 < ν s",
+  "correspondence": "This is a derived statement about balanced tables."
+}

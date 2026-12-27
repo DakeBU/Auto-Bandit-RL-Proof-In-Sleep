@@ -134596,6 +134596,627 @@
           "sections": "The steps in Example 4.11"
         }
       ]
+    },
+    {
+      "slug": "rl-visited-successor",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 17 / PDF p. 29",
+        "pdf_page": 29,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equations (1.10) and (1.11) applied to a softmax policy"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "The normalized mass on state and action pairs in a policy application."
+        },
+        {
+          "term": "m",
+          "meaning": "The sum of the pair masses over actions at each state."
+        },
+        {
+          "term": "P",
+          "meaning": "A transition probability conditional on a pair."
+        },
+        {
+          "term": "γ",
+          "meaning": "The discount factor."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow one contribution",
+        "kind": "Check the discount as well as the transition.",
+        "steps": [
+          {
+            "title": "Start with a visited state",
+            "detail": "Find a row with strictly positive total mass.",
+            "math": "m(s)>0",
+            "fallback": "The mass may come from a past transition."
+          },
+          {
+            "title": "Pick any action",
+            "detail": "The policy factor is positive for finite logits.",
+            "math": "d(s,a)=m(s)\\pi(a\\mid s)>0",
+            "fallback": "No action is missing from this row."
+          },
+          {
+            "title": "Read the incoming term",
+            "detail": "Keep just this contribution to the successor.",
+            "math": "m(y)\\ge\\gamma P(y\\mid s,a)d(s,a)",
+            "fallback": "A positive discounted edge gives positive visitation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.discount_edge_lower",
+        "BanditRLProof.PolicyGradient.visited_action_positive",
+        "BanditRLProof.PolicyGradient.visited_successor_positive"
+      ],
+      "source_theorems": [
+        {
+          "label": "One incoming contribution",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "\\gamma P(y\\mid x)d(x)\\le m(y)",
+          "fallback": "A single discounted incoming edge contributes at most the successor mass.",
+          "plain": "A single discounted incoming edge contributes at most the successor mass.",
+          "relationship": "Use nonnegativity of the other terms in the balance equation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In a finite discounted process let d be a nonnegative balanced table of state and action masses. The discount lies in the interval from zero inclusive to one exclusive.",
+            "assumptions": "The table is nonnegative and satisfies discounted balance.",
+            "parameters": "Any predecessor pair and successor.",
+            "guarantee": "A single discounted incoming edge contributes at most the successor mass.",
+            "evaluation": "Does a state of zero initial mass have to stay unvisited?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This first statement only needs a balanced table."
+          }
+        },
+        {
+          "label": "Every action on a visited row",
+          "pages": "printed 112 / PDF 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "math": "m(s)>0\\Rightarrow d(s,a)>0",
+          "fallback": "Every action has positive occupancy at a state visited by the softmax policy.",
+          "plain": "Every action has positive occupancy at a state visited by the softmax policy.",
+          "relationship": "Factor the mass and use the positive softmax probabilities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In a finite discounted process let d be a nonnegative balanced table of state and action masses. The discount lies in the interval from zero inclusive to one exclusive.",
+            "assumptions": "Use a probability start and finite logits at a visited state.",
+            "parameters": "Any action in the row.",
+            "guarantee": "Every action has positive occupancy at a state visited by the softmax policy.",
+            "evaluation": "Does a state of zero initial mass have to stay unvisited?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An unvisited state can have zero mass on every action."
+          }
+        },
+        {
+          "label": "A positive successor",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "\\begin{gathered}m(s)>0,\\quad\\gamma P(y\\mid s,a)>0\\\\\\Rightarrow m(y)>0\\end{gathered}",
+          "fallback": "Every successor on a positive discounted edge from a visited softmax state is visited.",
+          "plain": "Every successor on a positive discounted edge from a visited softmax state is visited.",
+          "relationship": "Apply the incoming bound to the chosen action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In a finite discounted process let d be a nonnegative balanced table of state and action masses. The discount lies in the interval from zero inclusive to one exclusive.",
+            "assumptions": "The current policy is softmax and visits the predecessor.",
+            "parameters": "A state-action pair and successor.",
+            "guarantee": "Every successor on a positive discounted edge from a visited softmax state is visited.",
+            "evaluation": "Does a state of zero initial mass have to stay unvisited?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero discount cannot meet the edge premise."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A state absent at the start",
+        "intro": "Begin in state zero and let either action swap zero and one at each step. Use uniform actions and discount one half.",
+        "steps": [
+          {
+            "title": "Use time zero",
+            "detail": "The initial state gets at least one half.",
+            "math": "m(0)\\ge 1/2",
+            "fallback": "The second state has zero initial mass."
+          },
+          {
+            "title": "Take one action",
+            "detail": "Each action at zero receives half its state mass.",
+            "math": "d(0,a)\\ge 1/4",
+            "fallback": "Both actions move to one."
+          },
+          {
+            "title": "Keep that edge",
+            "detail": "The transition probability is one.",
+            "math": "m(1)\\ge (1/2)(1/4)=1/8",
+            "fallback": "One edge alone suffices to certify support."
+          }
+        ],
+        "takeaway": "The actual visitation can exceed this lower bound because other contributions were dropped.",
+        "boundary": "Changing the discount to zero removes the positive incoming weight."
+      },
+      "proof_bridge": {
+        "title": "Isolate a summand in the flow equation",
+        "summary": "All incoming terms and the initial contribution are nonnegative.",
+        "steps": [
+          {
+            "title": "Sum incoming mass",
+            "detail": "The discounted inflow includes every predecessor pair.",
+            "math": "I(y)=\\sum_x P(y\\mid x)d(x)",
+            "fallback": "One selected term is at most the sum."
+          },
+          {
+            "title": "Restore the initial term",
+            "detail": "The balance formula adds the nonnegative time-zero mass.",
+            "math": "m(y)=(1-\\gamma)\\mu_y+\\gamma I(y)",
+            "fallback": "Dropping it preserves a lower bound."
+          },
+          {
+            "title": "Use strict positivity",
+            "detail": "Multiply only quantities already known to be positive.",
+            "math": "\\gamma P(y\\mid x)>0,\\quad d(x)>0",
+            "fallback": "The corresponding incoming term is positive."
+          }
+        ],
+        "boundary": "At discount zero all later times have weight zero. A transition alone cannot supply discounted visits."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 112 / PDF p. 124",
+          "pdf_page": 124,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124",
+          "sections": "Factoring an action occupancy"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 127 / PDF p. 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "sections": "Selecting the comparator"
+        }
+      ]
+    },
+    {
+      "slug": "rl-closed-visit-flow",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 17 / PDF p. 29",
+        "pdf_page": 29,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A consequence of the discounted balance equation"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "The states on which the chosen test function is positive."
+        },
+        {
+          "term": "b",
+          "meaning": "An indicator equal to one outside C and zero inside."
+        },
+        {
+          "term": "M",
+          "meaning": "Total marked mass in a balanced table."
+        },
+        {
+          "term": "γ",
+          "meaning": "Discount, less than one in the flow argument."
+        }
+      ],
+      "algorithm": {
+        "title": "Count unwanted visits",
+        "kind": "Mark the states outside the set.",
+        "steps": [
+          {
+            "title": "Mark the complement",
+            "detail": "Use a number that can be averaged under any row.",
+            "math": "b(s)=\\mathbf1\\{s\\notin C\\}",
+            "fallback": "A positive mark identifies a missed state."
+          },
+          {
+            "title": "Check one transition",
+            "detail": "Outside C the mark cannot exceed one. Inside C no edge of positive discounted weight can leave.",
+            "math": "\\gamma\\mathbb E[b(Y)\\mid s,a]\\le\\gamma b(s)",
+            "fallback": "The discount stays in this inequality."
+          },
+          {
+            "title": "Test the entire balance",
+            "detail": "Add the initial contribution, which is zero, and the discounted continuations.",
+            "math": "0\\le M\\le\\gamma M",
+            "fallback": "Strict contraction forces M to be zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.missedRow_initial",
+        "BanditRLProof.PolicyGradient.missedRow_transition",
+        "BanditRLProof.PolicyGradient.closed_flow_zero",
+        "BanditRLProof.PolicyGradient.closed_flow_support"
+      ],
+      "source_theorems": [
+        {
+          "label": "Initial mark",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "\\sum_s\\mu_s b(s)=0",
+          "fallback": "The initial weighted mark is zero.",
+          "plain": "The initial weighted mark is zero.",
+          "relationship": "Use support of the real atom masses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let C be the states where a real function is positive. Initial real atom masses are supported on C. Every transition with positive discounted weight from C stays in C.",
+            "assumptions": "Every positive real singleton mass lies in the set.",
+            "parameters": "Any finite state type and real test function.",
+            "guarantee": "The initial weighted mark is zero.",
+            "evaluation": "Why can no positive occupancy sit in a disconnected component?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No transition or probability normalization enters this step."
+          }
+        },
+        {
+          "label": "One discounted transition",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "\\gamma\\mathbb E[b(Y)\\mid s,a]\\le\\gamma b(s)",
+          "fallback": "The expected discounted mark cannot exceed the discounted current mark.",
+          "plain": "The expected discounted mark cannot exceed the discounted current mark.",
+          "relationship": "For a marked source bound by one. For an unmarked source use closure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let C be the states where a real function is positive. Initial real atom masses are supported on C. Every transition with positive discounted weight from C stays in C.",
+            "assumptions": "The positive region is closed along positive discounted edges.",
+            "parameters": "Any predecessor pair.",
+            "guarantee": "The expected discounted mark cannot exceed the discounted current mark.",
+            "evaluation": "Why can no positive occupancy sit in a disconnected component?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The discount need only be nonnegative for this statement."
+          }
+        },
+        {
+          "label": "Total marked mass",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "M=\\sum_{s,a}d(s,a)b(s)=0",
+          "fallback": "A balanced table has zero marked occupancy.",
+          "plain": "A balanced table has zero marked occupancy.",
+          "relationship": "Use the weighted flow equation and strict contraction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let C be the states where a real function is positive. Initial real atom masses are supported on C. Every transition with positive discounted weight from C stays in C.",
+            "assumptions": "The start is supported and the positive region is closed.",
+            "parameters": "A balanced table with nonnegative entries.",
+            "guarantee": "A balanced table has zero marked occupancy.",
+            "evaluation": "Why can no positive occupancy sit in a disconnected component?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The discount must now be less than one."
+          }
+        },
+        {
+          "label": "State support",
+          "pages": "printed 17 / PDF 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "math": "m(s)>0\\Rightarrow s\\in C",
+          "fallback": "Every state of positive total mass lies in the positive region.",
+          "plain": "Every state of positive total mass lies in the positive region.",
+          "relationship": "Take the state contribution out of the zero sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let C be the states where a real function is positive. Initial real atom masses are supported on C. Every transition with positive discounted weight from C stays in C.",
+            "assumptions": "The supported start and closure assumptions hold.",
+            "parameters": "A state with positive row sum.",
+            "guarantee": "Every state of positive total mass lies in the positive region.",
+            "evaluation": "Why can no positive occupancy sit in a disconnected component?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A state in C can still have zero visitation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two disconnected absorbing states",
+        "intro": "Start in the first state and mark only the second. Each state has a self-loop under every action.",
+        "steps": [
+          {
+            "title": "Read the initial mark",
+            "detail": "The first state is inside C.",
+            "math": "b(0)=0,\\quad b(1)=1",
+            "fallback": "No initial mass is marked."
+          },
+          {
+            "title": "Choose discount three quarters",
+            "detail": "Only the marked state sends mass to itself.",
+            "math": "M=\\tfrac34 M",
+            "fallback": "The second component cannot create its own mass."
+          },
+          {
+            "title": "Solve the equation",
+            "detail": "Subtract the continuation term.",
+            "math": "\\tfrac14M=0",
+            "fallback": "The marked state has zero occupancy."
+          }
+        ],
+        "takeaway": "A closed component with no source of discounted mass remains empty.",
+        "boundary": "If the start put positive mass on the second state the initial term would no longer vanish."
+      },
+      "proof_bridge": {
+        "title": "Use one test function in the flow identity",
+        "summary": "A single inequality controls the entire marked region regardless of its size.",
+        "steps": [
+          {
+            "title": "Eliminate the initial contribution",
+            "detail": "Each initial atom vanishes or has zero mark.",
+            "math": "\\sum_s\\mu_s b(s)=0",
+            "fallback": "No cancellation is needed."
+          },
+          {
+            "title": "Average the transition inequality",
+            "detail": "All state-action masses are nonnegative.",
+            "math": "M=\\gamma\\sum_x d(x)\\mathbb E[b(Y)\\mid x]",
+            "fallback": "Bound the right side by the discount times M."
+          },
+          {
+            "title": "Extract a single state",
+            "detail": "Each marked state contributes its full nonnegative visitation.",
+            "math": "m(s)b(s)\\le M=0",
+            "fallback": "A state with positive visitation must have mark zero."
+          }
+        ],
+        "boundary": "The test uses the real atom masses in the balance equation. For an arbitrary measure, converting an infinite atom to a real number gives zero."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28",
+          "sections": "Starting from a single state"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "A later use of the covered set"
+        }
+      ]
+    },
+    {
+      "slug": "rl-comparator-visits",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 127 / PDF p. 139",
+        "pdf_page": 139,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Coverage needed for the comparison in Theorem 10.8"
+      },
+      "notation": [
+        {
+          "term": "ρ",
+          "meaning": "The common starting distribution in the comparison."
+        },
+        {
+          "term": "d*",
+          "meaning": "The state visits under a stationary comparator."
+        },
+        {
+          "term": "dθ",
+          "meaning": "The state visits under the current logits."
+        },
+        {
+          "term": "C",
+          "meaning": "The states of positive current visitation."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare support in the right direction",
+        "kind": "Compare the visited sets before averaging.",
+        "steps": [
+          {
+            "title": "Cover the start",
+            "detail": "Immediate occupancy is a positive multiple of the initial mass.",
+            "math": "d_\\theta(s)\\ge(1-\\gamma)\\rho_s",
+            "fallback": "A start atom of positive probability lies in C."
+          },
+          {
+            "title": "Close the visited set",
+            "detail": "At every visited state all actions remain possible.",
+            "math": "d_\\theta(s)>0,\\ \\gamma P(y\\mid s,a)>0\\Rightarrow y\\in C",
+            "fallback": "No positive discounted edge leaves C."
+          },
+          {
+            "title": "Apply the comparison",
+            "detail": "The other policy generates a balanced table from the same start.",
+            "math": "d^*(s)>0\\Rightarrow d_\\theta(s)>0",
+            "fallback": "The row identity is needed only on covered states."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.softmax_flow_support",
+        "BanditRLProof.PolicyGradient.comparator_visits_supported",
+        "BanditRLProof.PolicyGradient.softmax_visit_iff"
+      ],
+      "source_theorems": [
+        {
+          "label": "A supported start",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "m_d(s)>0\\Rightarrow d_\\theta(s)>0",
+          "fallback": "A balanced table from a covered start has state support within the reference visits.",
+          "plain": "A balanced table from a covered start has state support within the reference visits.",
+          "relationship": "Use closure under every positive discounted edge.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite discounted process and a probability start. A stationary comparator can assign zero probability to individual actions. The reference policy is softmax with finite logits.",
+            "assumptions": "Each positive real start atom is visited by the reference.",
+            "parameters": "A balanced table and one state.",
+            "guarantee": "A balanced table from a covered start has state support within the reference visits.",
+            "evaluation": "Which part of the convergence proof needs coverage and which part needs a numerical bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The starts may differ when the explicit coverage premise holds."
+          }
+        },
+        {
+          "label": "Stationary comparator",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "d^*(s)>0\\Rightarrow d_\\theta(s)>0",
+          "fallback": "A stationary comparator from the same initial law cannot visit a state missed by the reference.",
+          "plain": "A stationary comparator from the same initial law cannot visit a state missed by the reference.",
+          "relationship": "Use time zero to establish coverage of the common start.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite discounted process and a probability start. A stationary comparator can assign zero probability to individual actions. The reference policy is softmax with finite logits.",
+            "assumptions": "The dynamics, discount and probability start are shared.",
+            "parameters": "Any stationary action kernel and finite logits.",
+            "guarantee": "A stationary comparator from the same initial law cannot visit a state missed by the reference.",
+            "evaluation": "Which part of the convergence proof needs coverage and which part needs a numerical bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is one direction and compares state masses only."
+          }
+        },
+        {
+          "label": "Changing the logits",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "d_\\theta(s)>0\\iff d_w(s)>0",
+          "fallback": "Two finite softmax tables visit exactly the same set of states.",
+          "plain": "Two finite softmax tables visit exactly the same set of states.",
+          "relationship": "Apply the comparator implication in both directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite discounted process and a probability start. A stationary comparator can assign zero probability to individual actions. The reference policy is softmax with finite logits.",
+            "assumptions": "The starts, transitions and discounts agree.",
+            "parameters": "Two real tables and a state.",
+            "guarantee": "Two finite softmax tables visit exactly the same set of states.",
+            "evaluation": "Which part of the convergence proof needs coverage and which part needs a numerical bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The positive values themselves can differ."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A deterministic comparator and two actions",
+        "intro": "Begin in state zero. One action stays, the other moves to an absorbing state one. Let the discount be one half.",
+        "steps": [
+          {
+            "title": "Keep taking the stay action",
+            "detail": "This comparator never leaves state zero.",
+            "math": "d^*(1)=0",
+            "fallback": "Its state support has one point."
+          },
+          {
+            "title": "Use finite logits",
+            "detail": "The probability r of moving from state zero is positive.",
+            "math": "d_\\theta(1)\\ge\\tfrac14r>0",
+            "fallback": "The first transition alone supplies this lower bound."
+          },
+          {
+            "title": "Change the logits",
+            "detail": "Every other finite pair also gives a positive probability of moving.",
+            "math": "r'>0\\Rightarrow d_{\\theta'}(1)>0",
+            "fallback": "The two softmax policies both visit state one."
+          }
+        ],
+        "takeaway": "The comparator support can be strictly smaller. The softmax support is stable under finite logit changes.",
+        "boundary": "With a different starting distribution the support of its real atoms must first lie in the reference visited set."
+      },
+      "proof_bridge": {
+        "title": "Separate support from size",
+        "summary": "The balance argument uses no ratio of state masses.",
+        "steps": [
+          {
+            "title": "Apply the general flow result",
+            "detail": "Use current visits as the function whose positive region defines C.",
+            "math": "C=\\{s:d_\\theta(s)>0\\}",
+            "fallback": "Its complement has zero mass for every covered flow."
+          },
+          {
+            "title": "Specialize to the same start",
+            "detail": "The initial lower bound provides the required inclusion.",
+            "math": "\\mathrm{supp}(d^*)\\subseteq C",
+            "fallback": "The comparator may be deterministic."
+          },
+          {
+            "title": "Reverse roles for two logits",
+            "detail": "Either softmax policy is also a stationary comparator.",
+            "math": "\\mathrm{supp}(d_\\theta)=\\mathrm{supp}(d_w)",
+            "fallback": "The reverse implication uses positivity of the other softmax policy."
+          }
+        ],
+        "boundary": "This is a statement about positive mass. It supplies neither a uniform probability lower bound nor a return estimate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "The starting law lower bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Using the comparator distribution"
+        }
+      ]
     }
   ]
 }
