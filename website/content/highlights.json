@@ -44916,6 +44916,190 @@
         "BanditRL.OnlineSmallLoss.shifted_floor",
         "BanditRL.OnlineSmallLoss.self_euclidean"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.lifted_infimum",
+      "title": "The extended infimum",
+      "chapter": "online-smooth-self",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The lower endpoint commutes with embedding.",
+      "math": "\\inf_x\\iota(f(x))=\\iota(m)",
+      "intuition": "Use the embedded lower bound and test each lower endpoint against every value.",
+      "why": "A derivative estimate becomes a bound for all supports once differentiability leaves only one possible support. The real and extended infima agree.",
+      "position": "The extended infimum",
+      "proof_idea": "Use the embedded lower bound and test each lower endpoint against every value.",
+      "lean_notes": "A minimizer need not exist.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.finite_floor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.smooth_self",
+      "title": "Every support obeys the bound",
+      "chapter": "online-smooth-self",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The loss is self-bounded with its original modulus.",
+      "math": "p_*(g)^2\\le 2s(f(x)-m)",
+      "intuition": "Apply the singleton theorem and Theorem 4.25 to the same derivative.",
+      "why": "A derivative estimate becomes a bound for all supports once differentiability leaves only one possible support. The real and extended infima agree.",
+      "position": "Every support obeys the bound",
+      "proof_idea": "Apply the singleton theorem and Theorem 4.25 to the same derivative.",
+      "lean_notes": "The infimum still ranges over the entire space.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.lifted_infimum",
+        "BanditRL.OnlineConvex.theorem_2_22_gradient",
+        "BanditRL.OnlineLearning.GroupNorm.smooth_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.positive_square_derivative",
+      "title": "Derivative of the squared positive part",
+      "chapter": "online-square-margin",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative exists everywhere including zero.",
+      "math": "q'(t)=2\\max(t,0)",
+      "intuition": "On the two open rays differentiate zero and the square. At zero the difference quotient equals the positive part of the increment.",
+      "why": "Squaring the positive deficit makes the two one-sided slopes agree at the join. The chain rule turns the scalar derivative into a vector opposite the feature.",
+      "position": "Derivative of the squared positive part",
+      "proof_idea": "On the two open rays differentiate zero and the square. At zero the difference quotient equals the positive part of the increment.",
+      "lean_notes": "The quotient tends to zero from both directions.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.square_margin_gradient",
+      "title": "Gradient of the squared deficit",
+      "chapter": "online-square-margin",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Multiply the derivative by the negative feature.",
+      "math": "\\nabla\\ell_v(x)=-2r_+v",
+      "intuition": "Compose the scalar derivative with the affine map from the play to its deficit.",
+      "why": "Squaring the positive deficit makes the two one-sided slopes agree at the join. The chain rule turns the scalar derivative into a vector opposite the feature.",
+      "position": "Gradient of the squared deficit",
+      "proof_idea": "Compose the scalar derivative with the affine map from the play to its deficit.",
+      "lean_notes": "The sign comes from subtracting the score.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.positive_square_derivative"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.square_margin_convex",
+      "title": "Convexity on the whole space",
+      "chapter": "online-square-margin",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The loss satisfies the chord inequality.",
+      "math": "\\ell_v(ax+by)\\le aX^2+bY^2",
+      "intuition": "Bound the positive deficit at the mixture and use the nonnegative square gap.",
+      "why": "Squaring the positive deficit makes the two one-sided slopes agree at the join. The chain rule turns the scalar derivative into a vector opposite the feature.",
+      "position": "Convexity on the whole space",
+      "proof_idea": "Bound the positive deficit at the mixture and use the nonnegative square gap.",
+      "lean_notes": "No differentiability is needed for this argument.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.square_margin_smooth",
+      "title": "A uniform smoothness constant",
+      "chapter": "online-margin-smooth",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All the gradients satisfy the same Lipschitz bound.",
+      "math": "\\operatorname{Lip}(\\nabla\\ell_v)\\le 2R^2",
+      "intuition": "Bound the difference of the scalar positive parts and then factor the feature from the gradient difference.",
+      "why": "The score difference uses the feature once. Multiplication of the scalar slope by the same feature uses it again. Their product gives a uniform squared radius.",
+      "position": "A uniform smoothness constant",
+      "proof_idea": "Bound the difference of the scalar positive parts and then factor the feature from the gradient difference.",
+      "lean_notes": "A zero radius is allowed.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.square_margin_gradient",
+        "BanditRLProof.PolicyGradient.smooth_equiv"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.square_margin_self",
+      "title": "The same self-bound on V",
+      "chapter": "online-margin-smooth",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every global support satisfies the estimate at each tested point.",
+      "math": "\\|g\\|^2\\le4R^2(\\ell_v(x)-m)",
+      "intuition": "Use nonnegativity and convexity, transfer global smoothness and then restrict the set of points.",
+      "why": "The score difference uses the feature once. Multiplication of the scalar slope by the same feature uses it again. Their product gives a uniform squared radius.",
+      "position": "The same self-bound on V",
+      "proof_idea": "Use nonnegativity and convexity, transfer global smoothness and then restrict the set of points.",
+      "lean_notes": "No boundedness or convexity of V is needed here.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.square_margin_convex",
+        "BanditRL.OnlineSmallLoss.square_margin_smooth",
+        "BanditRL.OnlineSmallLoss.smooth_self",
+        "BanditRL.OnlineSmallLoss.self_mono"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.labeled_square",
+      "title": "Insert a real label",
+      "chapter": "online-separable-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Pull the label out of the first argument of the inner product.",
+      "math": "\\ell_{yz}(x)=(1-y\\langle z,x\\rangle)_+^2",
+      "intuition": "Expand the finite hinge value and use real linearity.",
+      "why": "One feasible vector with signed margin at least one in every round has zero loss. The adaptive regret theorem then bounds the total loss paid by the algorithm independently of the horizon.",
+      "position": "Insert a real label",
+      "proof_idea": "Expand the finite hinge value and use real linearity.",
+      "lean_notes": "The identity allows arbitrary real labels.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.sourceHinge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.signed_feature_bound",
+      "title": "The norm after signing",
+      "chapter": "online-separable-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Both unit signs preserve the feature bound.",
+      "math": "\\|yz\\|\\le R",
+      "intuition": "Split into the two label values and use norm invariance under negation.",
+      "why": "One feasible vector with signed margin at least one in every round has zero loss. The adaptive regret theorem then bounds the total loss paid by the algorithm independently of the horizon.",
+      "position": "The norm after signing",
+      "proof_idea": "Split into the two label values and use norm invariance under negation.",
+      "lean_notes": "An unrestricted real label need not preserve the radius.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.example_4_31",
+      "title": "A constant regret guarantee",
+      "chapter": "online-separable-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The total loss is bounded by eight times the squared radius and squared diameter.",
+      "math": "\\mathrm{Regret}_T(u)\\le8R^2D^2",
+      "intuition": "Use the smooth squared hinge bound, one zero-loss comparator and the adaptive zero-loss theorem.",
+      "why": "One feasible vector with signed margin at least one in every round has zero loss. The adaptive regret theorem then bounds the total loss paid by the algorithm independently of the horizon.",
+      "position": "A constant regret guarantee",
+      "proof_idea": "Use the smooth squared hinge bound, one zero-loss comparator and the adaptive zero-loss theorem.",
+      "lean_notes": "The explicit number is obtained by specialization of Theorem 4.30.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.labeled_square",
+        "BanditRL.OnlineSmallLoss.signed_feature_bound",
+        "BanditRL.OnlineSmallLoss.square_margin_self",
+        "BanditRL.OnlineSmallLoss.square_margin_convex",
+        "BanditRL.OnlineSmallLoss.adaptive_zero_loss"
+      ]
     }
   ]
 }

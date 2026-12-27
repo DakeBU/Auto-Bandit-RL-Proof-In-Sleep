@@ -778,3 +778,7 @@ import Tests.BarrierOptimality
 import Tests.OnlineKinkTranslation
 import Tests.OnlineKinkEnergy
 import Tests.OnlineKinkSelfBound
+import Tests.OnlineSmoothSelf
+import Tests.OnlineSquareMargin
+import Tests.OnlineMarginSmooth
+import Tests.OnlineSeparableRegret

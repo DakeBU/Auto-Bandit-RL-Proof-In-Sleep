@@ -122168,6 +122168,754 @@
           "sections": "The support convention"
         }
       ]
+    },
+    {
+      "slug": "online-smooth-self",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Before Example 4.28"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Norm used in the smoothness condition."
+        },
+        {
+          "term": "p_*",
+          "meaning": "Dual norm of a supporting vector."
+        },
+        {
+          "term": "m",
+          "meaning": "Global real infimum."
+        },
+        {
+          "term": "s",
+          "meaning": "Nonnegative smoothness modulus."
+        }
+      ],
+      "algorithm": {
+        "title": "Replace a slope by the derivative",
+        "kind": "The whole-space implication",
+        "steps": [
+          {
+            "title": "Identify the lower endpoint",
+            "detail": "Use nonemptiness and a finite lower bound to exclude both infinities.",
+            "math": "m=\\inf_x f(x)",
+            "fallback": "m is the real infimum."
+          },
+          {
+            "title": "Use full-space differentiability",
+            "detail": "Every global support is the same vector at that point.",
+            "math": "\\partial f(x)=\\{\\nabla f(x)\\}",
+            "fallback": "The gradient is the unique support."
+          },
+          {
+            "title": "Apply Theorem 4.25",
+            "detail": "Pairing that vector with a direction evaluates the derivative.",
+            "math": "p_*(g)^2\\le 2s(f(x)-m)",
+            "fallback": "The gap controls the squared dual norm."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.lifted_infimum",
+        "BanditRL.OnlineSmallLoss.smooth_self"
+      ],
+      "source_theorems": [
+        {
+          "label": "The extended infimum",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "\\inf_x\\iota(f(x))=\\iota(m)",
+          "fallback": "The lower endpoint commutes with embedding.",
+          "plain": "The lower endpoint commutes with embedding.",
+          "relationship": "Use the embedded lower bound and test each lower endpoint against every value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite-dimensional real inner product space and any norm p. The real convex loss is smooth on the entire space and bounded below.",
+            "assumptions": "Nonempty type and a real lower bound on the range.",
+            "parameters": "The argument uses no linear structure.",
+            "guarantee": "The lower endpoint commutes with embedding.",
+            "evaluation": "Check a negative constant, an unattained floor and the identity without a lower bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A minimizer need not exist."
+          }
+        },
+        {
+          "label": "Every support obeys the bound",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "p_*(g)^2\\le 2s(f(x)-m)",
+          "fallback": "The loss is self-bounded with its original modulus.",
+          "plain": "The loss is self-bounded with its original modulus.",
+          "relationship": "Apply the singleton theorem and Theorem 4.25 to the same derivative.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a finite-dimensional real inner product space and any norm p. The real convex loss is smooth on the entire space and bounded below.",
+            "assumptions": "Global smoothness, convexity and a real lower bound.",
+            "parameters": "Any norm p and nonnegative modulus s in finite dimension.",
+            "guarantee": "The loss is self-bounded with its original modulus.",
+            "evaluation": "Check a negative constant, an unattained floor and the identity without a lower bound."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The infimum still ranges over the entire space."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A floor that is never reached",
+        "intro": "Take the exponential on the real line for the infimum step alone.",
+        "steps": [
+          {
+            "title": "Look at all values",
+            "detail": "Each is positive, which gives a finite lower bound.",
+            "math": "e^x>0",
+            "fallback": "All values are strictly positive."
+          },
+          {
+            "title": "Move toward the floor",
+            "detail": "Arbitrarily small positive values certify the infimum.",
+            "math": "\\inf_x e^x=0",
+            "fallback": "Zero is the greatest lower bound."
+          },
+          {
+            "title": "Embed the values",
+            "detail": "The same infimum holds in the extended reals.",
+            "math": "\\inf_x\\iota(e^x)=\\iota(0)",
+            "fallback": "The embedding commutes with this infimum."
+          }
+        ],
+        "takeaway": "Attainment plays no role in transferring a finite floor.",
+        "boundary": "The exponential has no global Lipschitz gradient. This illustration concerns only the first step."
+      },
+      "proof_bridge": {
+        "title": "How the two suprema agree",
+        "summary": "Use the inner product to represent the derivative while keeping p as the norm for the unit ball.",
+        "steps": [
+          {
+            "title": "Evaluate on one direction",
+            "detail": "The Riesz representation gives a pointwise identity.",
+            "math": "Df(x)u=\\langle\\nabla f(x),u\\rangle",
+            "fallback": "Pairing gives the derivative."
+          },
+          {
+            "title": "Take the same supremum",
+            "detail": "Use exactly the same directions on both sides.",
+            "math": "p(u)\\le1",
+            "fallback": "The test directions lie in the p unit ball."
+          },
+          {
+            "title": "Substitute the only support",
+            "detail": "The derivative estimate now holds for every admissible vector.",
+            "math": "g=\\nabla f(x)",
+            "fallback": "The gradient exhausts the support set."
+          }
+        ],
+        "boundary": "On [1,2] the absolute value has constant derivative while its global support has size one. A local zero modulus alone would fail."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Smoothness and the dual estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 42 / PDF p. 54",
+          "pdf_page": 54,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=54",
+          "sections": "The derivative convention"
+        }
+      ]
+    },
+    {
+      "slug": "online-square-margin",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 45 / PDF p. 57",
+        "pdf_page": 57,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.31, differentiating the loss"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "Signed feature vector."
+        },
+        {
+          "term": "r",
+          "meaning": "Deficit before taking the positive part."
+        },
+        {
+          "term": "q",
+          "meaning": "Square of the positive part."
+        },
+        {
+          "term": "\\ell_v",
+          "meaning": "Loss as a function of the play."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow the deficit",
+        "kind": "The squared hinge at its join",
+        "steps": [
+          {
+            "title": "Subtract the signed score",
+            "detail": "A score below one yields a positive deficit.",
+            "math": "r=1-\\langle v,x\\rangle",
+            "fallback": "Subtract the score from one."
+          },
+          {
+            "title": "Keep positive deficits",
+            "detail": "Square the whole positive part, so surplus margin costs nothing.",
+            "math": "q(r)=\\max(r,0)^2",
+            "fallback": "The loss is the squared positive deficit."
+          },
+          {
+            "title": "Apply the chain rule",
+            "detail": "Moving in direction v improves the margin and decreases the loss when active.",
+            "math": "\\nabla\\ell_v(x)=-2r_+v",
+            "fallback": "The gradient points opposite v on the active side."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.positive_square_derivative",
+        "BanditRL.OnlineSmallLoss.square_margin_gradient",
+        "BanditRL.OnlineSmallLoss.square_margin_convex"
+      ],
+      "source_theorems": [
+        {
+          "label": "Derivative of the squared positive part",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "q'(t)=2\\max(t,0)",
+          "fallback": "The derivative exists everywhere including zero.",
+          "plain": "The derivative exists everywhere including zero.",
+          "relationship": "On the two open rays differentiate zero and the square. At zero the difference quotient equals the positive part of the increment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed feature v and play x lie in a real inner product space. Use finite dimension for the gradient calculation. The convexity argument works in any dimension.",
+            "assumptions": "The variable is real.",
+            "parameters": "Every scalar input including the join.",
+            "guarantee": "The derivative exists everywhere including zero.",
+            "evaluation": "Evaluate three positions relative to the margin and check a feature of size two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The quotient tends to zero from both directions."
+          }
+        },
+        {
+          "label": "Gradient of the squared deficit",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "\\nabla\\ell_v(x)=-2r_+v",
+          "fallback": "Multiply the derivative by the negative feature.",
+          "plain": "Multiply the derivative by the negative feature.",
+          "relationship": "Compose the scalar derivative with the affine map from the play to its deficit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed feature v and play x lie in a real inner product space. Use finite dimension for the gradient calculation. The convexity argument works in any dimension.",
+            "assumptions": "A finite-dimensional real inner product space.",
+            "parameters": "Any signed vector and play.",
+            "guarantee": "Multiply the derivative by the negative feature.",
+            "evaluation": "Evaluate three positions relative to the margin and check a feature of size two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sign comes from subtracting the score."
+          }
+        },
+        {
+          "label": "Convexity on the whole space",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "\\ell_v(ax+by)\\le aX^2+bY^2",
+          "fallback": "The loss satisfies the chord inequality.",
+          "plain": "The loss satisfies the chord inequality.",
+          "relationship": "Bound the positive deficit at the mixture and use the nonnegative square gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A signed feature v and play x lie in a real inner product space. Use finite dimension for the gradient calculation. The convexity argument works in any dimension.",
+            "assumptions": "Nonnegative mixture weights sum to one.",
+            "parameters": "All feature vectors and plays in any dimension.",
+            "guarantee": "The loss satisfies the chord inequality.",
+            "evaluation": "Evaluate three positions relative to the margin and check a feature of size two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No differentiability is needed for this argument."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A signed feature of size two",
+        "intro": "Set v equal to two on the real line and move x through one half.",
+        "steps": [
+          {
+            "title": "Below the margin",
+            "detail": "At zero the deficit is one, so the slope has magnitude four.",
+            "math": "\\ell'_2(0)=-4",
+            "fallback": "The slope at zero is minus four."
+          },
+          {
+            "title": "At the margin",
+            "detail": "At one half the two formulas meet with slope zero.",
+            "math": "\\ell'_2(1/2)=0",
+            "fallback": "The derivative at the join is zero."
+          },
+          {
+            "title": "Above the margin",
+            "detail": "At one the positive part vanishes on an open neighborhood.",
+            "math": "\\ell_2(1)=0",
+            "fallback": "The play pays nothing."
+          }
+        ],
+        "takeaway": "The derivative goes continuously to zero on reaching the margin.",
+        "boundary": "The unsquared hinge still has a corner at that point."
+      },
+      "proof_bridge": {
+        "title": "Why the loss remains convex",
+        "summary": "Let X and Y be the nonnegative hinge values at x and y. Let a and b be nonnegative and sum to one.",
+        "steps": [
+          {
+            "title": "Bound the middle hinge",
+            "detail": "Both affine branches lie under the interpolated hinge values.",
+            "math": "r_+(ax+by)\\le aX+bY",
+            "fallback": "The hinge of the mixture is at most the mixture of hinges."
+          },
+          {
+            "title": "Square on a nonnegative interval",
+            "detail": "Squaring preserves this ordering.",
+            "math": "\\ell_v(ax+by)\\le(aX+bY)^2",
+            "fallback": "The squared loss is at most the squared mixture."
+          },
+          {
+            "title": "Compute the remaining gap",
+            "detail": "The difference between the mixture of squares and its lower bound is nonnegative.",
+            "math": "ab(X-Y)^2\\ge0",
+            "fallback": "The weighted square has the required sign."
+          }
+        ],
+        "boundary": "A zero feature produces the constant loss one. No play achieves zero loss for that feature."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Global supports"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "Smoothness implies a self-bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-margin-smooth",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 45 / PDF p. 57",
+        "pdf_page": 57,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.31, the smoothness exercise"
+      },
+      "notation": [
+        {
+          "term": "R",
+          "meaning": "Uniform feature radius."
+        },
+        {
+          "term": "V",
+          "meaning": "Set of tested plays."
+        },
+        {
+          "term": "a_x",
+          "meaning": "Positive margin deficit at x."
+        },
+        {
+          "term": "s",
+          "meaning": "Gradient Lipschitz constant."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two gradients",
+        "kind": "The modulus of the squared hinge",
+        "steps": [
+          {
+            "title": "Drop the clipping operation",
+            "detail": "Taking a positive part cannot increase the distance of two real numbers.",
+            "math": "|a_x-a_y|\\le|\\langle v,x-y\\rangle|",
+            "fallback": "The score gap controls the deficit gap."
+          },
+          {
+            "title": "Use the feature bound",
+            "detail": "Cauchy–Schwarz supplies the first radius.",
+            "math": "|a_x-a_y|\\le R\\|x-y\\|",
+            "fallback": "The scalar deficit is R-Lipschitz."
+          },
+          {
+            "title": "Restore the vector gradient",
+            "detail": "Each gradient is minus twice the positive deficit times v.",
+            "math": "s=2R^2",
+            "fallback": "Multiplication by v contributes the second radius."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.square_margin_smooth",
+        "BanditRL.OnlineSmallLoss.square_margin_self"
+      ],
+      "source_theorems": [
+        {
+          "label": "A uniform smoothness constant",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "\\operatorname{Lip}(\\nabla\\ell_v)\\le 2R^2",
+          "fallback": "All the gradients satisfy the same Lipschitz bound.",
+          "plain": "All the gradients satisfy the same Lipschitz bound.",
+          "relationship": "Bound the difference of the scalar positive parts and then factor the feature from the gradient difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider features with norm at most R in a finite-dimensional Euclidean space. Restrict the self-bound to any set V after establishing smoothness on the whole space.",
+            "assumptions": "The feature norm is at most R.",
+            "parameters": "Finite-dimensional Euclidean geometry.",
+            "guarantee": "All the gradients satisfy the same Lipschitz bound.",
+            "evaluation": "Check a feature of norm one, a zero feature and a restriction to the empty set."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero radius is allowed."
+          }
+        },
+        {
+          "label": "The same self-bound on V",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "\\|g\\|^2\\le4R^2(\\ell_v(x)-m)",
+          "fallback": "Every global support satisfies the estimate at each tested point.",
+          "plain": "Every global support satisfies the estimate at each tested point.",
+          "relationship": "Use nonnegativity and convexity, transfer global smoothness and then restrict the set of points.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider features with norm at most R in a finite-dimensional Euclidean space. Restrict the self-bound to any set V after establishing smoothness on the whole space.",
+            "assumptions": "The lower bound is supplied by the square.",
+            "parameters": "The modulus stays at twice the squared radius.",
+            "guarantee": "Every global support satisfies the estimate at each tested point.",
+            "evaluation": "Check a feature of norm one, a zero feature and a restriction to the empty set."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No boundedness or convexity of V is needed here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "How small can a uniform modulus be?",
+        "intro": "Let the feature be one on the real line. Compare zero with the point of unit margin.",
+        "steps": [
+          {
+            "title": "Start below the margin",
+            "detail": "The gradient at zero is minus two.",
+            "math": "\\ell'_1(0)=-2",
+            "fallback": "The active slope is minus two."
+          },
+          {
+            "title": "Reach the join",
+            "detail": "The gradient at one is zero.",
+            "math": "\\ell'_1(1)=0",
+            "fallback": "The slope falls to zero at unit margin."
+          },
+          {
+            "title": "Compare the changes",
+            "detail": "The slopes differ by two while the inputs differ by one.",
+            "math": "2\\le s\\cdot1",
+            "fallback": "Any valid modulus is at least two."
+          }
+        ],
+        "takeaway": "The modulus two for a unit feature is attained in this calculation.",
+        "boundary": "At radius zero every gradient is zero even though the loss is one."
+      },
+      "proof_bridge": {
+        "title": "From differences to a self-bound",
+        "summary": "Use the same norm throughout the three steps.",
+        "steps": [
+          {
+            "title": "Reinterpret smoothness",
+            "detail": "In Euclidean geometry the dual norm of a derivative difference is the norm of the gradient difference.",
+            "math": "\\|D\\ell(x)-D\\ell(y)\\|_*",
+            "fallback": "Measure the derivative difference in the dual norm."
+          },
+          {
+            "title": "Use whole-space convexity",
+            "detail": "The loss is a square and therefore has a real lower bound. Apply the general implication.",
+            "math": "\\|g\\|^2\\le2s(\\ell(x)-m)",
+            "fallback": "The gradient energy is bounded by twice the modulus times the gap."
+          },
+          {
+            "title": "Restrict test points",
+            "detail": "Keep the global lower endpoint while testing points only in V.",
+            "math": "m=\\inf_z\\ell(z)",
+            "fallback": "The infimum still ranges over the full space."
+          }
+        ],
+        "boundary": "This estimate by itself does not supply a comparator of zero loss."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "All-support self-bounds"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "The smoothness implication"
+        }
+      ]
+    },
+    {
+      "slug": "online-separable-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 45 / PDF p. 57",
+        "pdf_page": 57,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 4.31, constant regret"
+      },
+      "notation": [
+        {
+          "term": "z_t",
+          "meaning": "Feature on round t."
+        },
+        {
+          "term": "y_t",
+          "meaning": "Label equal to one or minus one."
+        },
+        {
+          "term": "u",
+          "meaning": "Fixed feasible comparator."
+        },
+        {
+          "term": "G_t",
+          "meaning": "Energy through the current feedback."
+        }
+      ],
+      "algorithm": {
+        "title": "Run projected adaptive descent",
+        "kind": "A fixed separator for every round",
+        "steps": [
+          {
+            "title": "Fold the label into the feature",
+            "detail": "Each signed feature has exactly the original norm.",
+            "math": "v_t=y_t z_t",
+            "fallback": "Use the signed vector in the margin loss."
+          },
+          {
+            "title": "Include the current feedback",
+            "detail": "Accumulate the squared norm of the current legal support before taking the step.",
+            "math": "G_t=\\sum_{i\\le t}\\|g_i\\|^2",
+            "fallback": "Energy includes this round."
+          },
+          {
+            "title": "Project or stay put",
+            "detail": "For a nonzero support project the current point minus the scaled support onto the domain. For zero support keep the same point.",
+            "math": "\\eta_t=D/\\sqrt{2G_t}",
+            "fallback": "Use the diameter divided by the square root of twice the energy."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.labeled_square",
+        "BanditRL.OnlineSmallLoss.signed_feature_bound",
+        "BanditRL.OnlineSmallLoss.example_4_31"
+      ],
+      "source_theorems": [
+        {
+          "label": "Insert a real label",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "\\ell_{yz}(x)=(1-y\\langle z,x\\rangle)_+^2",
+          "fallback": "Pull the label out of the first argument of the inner product.",
+          "plain": "Pull the label out of the first argument of the inner product.",
+          "relationship": "Expand the finite hinge value and use real linearity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A projected adaptive subgradient run starts anywhere in a nonempty closed convex domain of diameter at most D. Each label is a unit sign and each feature norm is at most R. Use any actual legal supports.",
+            "assumptions": "Real inner product geometry.",
+            "parameters": "Any feature, label and play.",
+            "guarantee": "Pull the label out of the first argument of the inner product.",
+            "evaluation": "Check the sign, the first projection, a common feasible comparator and the empty horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity allows arbitrary real labels."
+          }
+        },
+        {
+          "label": "The norm after signing",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "\\|yz\\|\\le R",
+          "fallback": "Both unit signs preserve the feature bound.",
+          "plain": "Both unit signs preserve the feature bound.",
+          "relationship": "Split into the two label values and use norm invariance under negation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A projected adaptive subgradient run starts anywhere in a nonempty closed convex domain of diameter at most D. Each label is a unit sign and each feature norm is at most R. Use any actual legal supports.",
+            "assumptions": "The original feature norm is at most R.",
+            "parameters": "Two unit signs only.",
+            "guarantee": "Both unit signs preserve the feature bound.",
+            "evaluation": "Check the sign, the first projection, a common feasible comparator and the empty horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An unrestricted real label need not preserve the radius."
+          }
+        },
+        {
+          "label": "A constant regret guarantee",
+          "pages": "printed 45 / PDF 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "math": "\\mathrm{Regret}_T(u)\\le8R^2D^2",
+          "fallback": "The total loss is bounded by eight times the squared radius and squared diameter.",
+          "plain": "The total loss is bounded by eight times the squared radius and squared diameter.",
+          "relationship": "Use the smooth squared hinge bound, one zero-loss comparator and the adaptive zero-loss theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A projected adaptive subgradient run starts anywhere in a nonempty closed convex domain of diameter at most D. Each label is a unit sign and each feature norm is at most R. Use any actual legal supports.",
+            "assumptions": "Legal projected run, diameter bound and a single feasible unit-margin comparator.",
+            "parameters": "Arbitrary finite horizon and uniformly bounded features.",
+            "guarantee": "The total loss is bounded by eight times the squared radius and squared diameter.",
+            "evaluation": "Check the sign, the first projection, a common feasible comparator and the empty horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The explicit number is obtained by specialization of Theorem 4.30."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A first round on the unit interval",
+        "intro": "Take feature and label one, start at zero and compare with one.",
+        "steps": [
+          {
+            "title": "Compute the loss",
+            "detail": "The play pays one while the comparator pays zero.",
+            "math": "\\ell(0)-\\ell(1)=1",
+            "fallback": "First-round regret equals one."
+          },
+          {
+            "title": "Determine the scale",
+            "detail": "The initial support is minus two, so its square alone gives energy four.",
+            "math": "\\eta_1=1/\\sqrt8",
+            "fallback": "The initial step size uses energy four."
+          },
+          {
+            "title": "Check the projection",
+            "detail": "The proposed point lies inside the interval. The projection leaves it unchanged.",
+            "math": "x_2=\\sqrt2/2",
+            "fallback": "The updated point is the square root of two divided by two."
+          }
+        ],
+        "takeaway": "This run pays one on its first round and the uniform bound is eight.",
+        "boundary": "A different comparator in each round would fail the common-comparator premise."
+      },
+      "proof_bridge": {
+        "title": "Substitute the zero-loss comparator",
+        "summary": "The regret theorem uses both a loss scale and the cumulative comparator loss.",
+        "steps": [
+          {
+            "title": "Recognize the unit margin",
+            "detail": "At every time the signed score of the same u is at least one.",
+            "math": "y_t\\langle z_t,u\\rangle\\ge1",
+            "fallback": "The comparator meets the margin at each time."
+          },
+          {
+            "title": "Cancel each comparator cost",
+            "detail": "Every clipped deficit is zero. The regret is exactly the cumulative played loss.",
+            "math": "\\sum_t\\ell_t(u)=0",
+            "fallback": "The entire comparator sum vanishes."
+          },
+          {
+            "title": "Evaluate the remaining term",
+            "detail": "Theorem 4.30 leaves four times the modulus times the squared diameter.",
+            "math": "4(2R^2)D^2=8R^2D^2",
+            "fallback": "The explicit bound has no horizon factor."
+          }
+        ],
+        "boundary": "The result controls regret. Counting classification errors would require a prediction rule and a convention for ties."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-bounded losses"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "The role of comparator loss"
+        }
+      ]
     }
   ]
 }

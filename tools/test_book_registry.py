@@ -69,6 +69,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-self-bounded", "online-self-restriction", "online-self-floor", "online-self-energy",
     "online-small-root", "online-small-implicit", "online-played-energy", "online-small-regret",
     "online-kink-translation", "online-kink-energy", "online-kink-self-bound",
+    "online-smooth-self", "online-square-margin", "online-margin-smooth", "online-separable-regret",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -4004,6 +4005,33 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-kink-self-bound", (
                 "shifted_nondifferentiable", "example_4_28", "shifted_sharp",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineSmallLoss." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_smooth_self_and_separable_squared_hinge_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-smooth-self", (
+                "lifted_infimum", "smooth_self",
+            )),
+            ("online-square-margin", (
+                "positive_square_derivative", "square_margin_gradient", "square_margin_convex",
+                "squareMargin",
+            )),
+            ("online-margin-smooth", (
+                "square_margin_smooth", "square_margin_self",
+            )),
+            ("online-separable-regret", (
+                "labeled_square", "signed_feature_bound", "example_4_31",
+                "squareLoss",
             )),
         ):
             chapter = "teaching:" + slug

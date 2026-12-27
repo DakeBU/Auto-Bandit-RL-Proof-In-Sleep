@@ -1391,3 +1391,7 @@ import BanditRLProof.RL.BarrierOptimality
 import BanditRLProof.OnlineKinkTranslation
 import BanditRLProof.OnlineKinkEnergy
 import BanditRLProof.OnlineKinkSelfBound
+import BanditRLProof.OnlineSmoothSelf
+import BanditRLProof.OnlineSquareMargin
+import BanditRLProof.OnlineMarginSmooth
+import BanditRLProof.OnlineSeparableRegret

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 4.31, differentiating the loss, printed p. 45 / PDF p. 57",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=57"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A signed feature v and play x lie in a real inner product space. Use finite dimension for the gradient calculation. The convexity argument works in any dimension.",
+    "The score is linear in the play with the feature held fixed."
+  ],
+  "representation": [
+    "A zero feature produces the constant loss one. No play achieves zero loss for that feature.",
+    "Square the finite value of the existing hinge function."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.positive_square_derivative": {
+      "header": "theorem positive_square_derivative (t : ℝ) :\n    HasDerivAt (fun u : ℝ => max u 0 ^ 2) (2 * max t 0) t",
+      "sha256": "fd41a563cdaa34b7bf2501dbec2dc8fdb9e8005a7d42035e4a40be68bd6e8622"
+    },
+    "BanditRL.OnlineSmallLoss.square_margin_gradient": {
+      "header": "theorem square_margin_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (v x : E) :\n    HasGradientAt (squareMargin v) ((-2 * max (1 - inner ℝ v x) 0) • v) x",
+      "sha256": "dcbff15eef49d28420c6033b57ee2d59f4ab859cf4d725c3fa4ff5f53b1a6852"
+    },
+    "BanditRL.OnlineSmallLoss.square_margin_convex": {
+      "header": "theorem square_margin_convex {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : E) :\n    ConvexOn ℝ univ (squareMargin v)",
+      "sha256": "07c1876e134b5c8f170544d5084d6451cdd4936782c74aa5b69dd29b868830f7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSquareMargin.lean": "7ef6cef0e4fc792b4e67f0f0be9b21a371b0d88b04e394a16bb4a9cf271dfa07"
+  },
+  "blind_packet_sha256": "7dbc0ce366eb979e431260d8241a04b37ef4907ab8ce63c5e508509dc8f2d713",
+  "packet_digests": [
+    "7dbc0ce366eb979e431260d8241a04b37ef4907ab8ce63c5e508509dc8f2d713"
+  ],
+  "reviewed_statement": "theorem positive_square_derivative (t : ℝ) :\n    HasDerivAt (fun u : ℝ => max u 0 ^ 2) (2 * max t 0) t\n\ntheorem square_margin_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (v x : E) :\n    HasGradientAt (squareMargin v) ((-2 * max (1 - inner ℝ v x) 0) • v) x\n\ntheorem square_margin_convex {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : E) :\n    ConvexOn ℝ univ (squareMargin v)",
+  "correspondence": "The gradient vanishes at equality of the margin."
+}
