@@ -50928,6 +50928,160 @@
         "BanditRLProof.PolicyGradient.affine_iter_unit",
         "BanditRLProof.PolicyGradient.coordinate_iter_bound"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.local_scale_norm",
+      "title": "Local scale",
+      "chapter": "rl-local-derivative-norm",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A nonnegative constant scales the derivative norm exactly.",
+      "math": "N_m(f)=aN_m(g)",
+      "intuition": "Pass the scalar through every derivative and use local equality.",
+      "why": "Scaling by a nonnegative constant scales the norm exactly if the identity holds near the point. For a smooth sum, taking the norm after differentiation gives a triangle inequality.",
+      "position": "Local scale",
+      "proof_idea": "Pass the scalar through every derivative and use local equality.",
+      "lean_notes": "The statement requires no separate smoothness assumption.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.local_add_norm",
+      "title": "Local sum",
+      "chapter": "rl-local-derivative-norm",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The derivative norm of the sum is at most the sum of the two norms.",
+      "math": "N_m(f+g)\\le N_m(f)+N_m(g)",
+      "intuition": "Differentiate both smooth functions before applying the triangle inequality.",
+      "why": "Scaling by a nonnegative constant scales the norm exactly if the identity holds near the point. For a smooth sum, taking the norm after differentiation gives a triangle inequality.",
+      "position": "Local sum",
+      "proof_idea": "Differentiate both smooth functions before applying the triangle inequality.",
+      "lean_notes": "The bound includes order zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_sensitivity_zero",
+      "title": "Order zero",
+      "chapter": "rl-chain-sensitivity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The order-zero norm equals the extended value.",
+      "math": "D_0(i)=F_i",
+      "intuition": "Show nonnegativity from the scaled positive basis.",
+      "why": "The zeroth norm equals the value because the scaled sequence is nonnegative. A quarter bound on the interior probabilities gives a spatial estimate. The forced first jump gives a separate equality valid at every order.",
+      "position": "Order zero",
+      "proof_idea": "Show nonnegativity from the scaled positive basis.",
+      "lean_notes": "The extension agrees with a return when there is a matching policy.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_basis_positive",
+        "BanditRLProof.PolicyGradient.chain_extension_agrees"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_sensitivity_base",
+      "title": "Base profile",
+      "chapter": "rl-chain-sensitivity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The order-zero norms fit the scalar profile.",
+      "math": "D_0(i)\\le (H+1)w_i/3^{H+1}",
+      "intuition": "Check the endpoint cap and both scalar recurrences.",
+      "why": "The zeroth norm equals the value because the scaled sequence is nonnegative. A quarter bound on the interior probabilities gives a spatial estimate. The forced first jump gives a separate equality valid at every order.",
+      "position": "Base profile",
+      "proof_idea": "Check the endpoint cap and both scalar recurrences.",
+      "lean_notes": "Equality at one quarter is permitted in this helper.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_sensitivity_zero",
+        "BanditRLProof.PolicyGradient.chain_value_profile",
+        "BanditRLProof.PolicyGradient.chain_extension_middle",
+        "BanditRLProof.PolicyGradient.chain_extension_terminal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_sensitivity_left",
+      "title": "Forced start",
+      "chapter": "rl-chain-sensitivity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At every order the initial norm equals the next norm times the discount.",
+      "math": "D_k(0)=cD_k(1)",
+      "intuition": "Apply the constant rule to the equation on the entire strip.",
+      "why": "The zeroth norm equals the value because the scaled sequence is nonnegative. A quarter bound on the interior probabilities gives a spatial estimate. The forced first jump gives a separate equality valid at every order.",
+      "position": "Forced start",
+      "proof_idea": "Apply the constant rule to the equation on the entire strip.",
+      "lean_notes": "No quarter threshold is needed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.local_scale_norm",
+        "BanditRLProof.PolicyGradient.chain_extension_left"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_sensitivity_terminal",
+      "title": "Terminal estimate",
+      "chapter": "rl-chain-recursion",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every positive terminal order is bounded by H+1.",
+      "math": "D_k(m)\\le H+1",
+      "intuition": "Differentiate a scaled coordinate and use its unit slope.",
+      "why": "The final value is affine in the first terminal coordinate. In the interior a derivative can act on either transition weight. Each such term leaves a neighboring value at one lower order.",
+      "position": "Terminal estimate",
+      "proof_idea": "Differentiate a scaled coordinate and use its unit slope.",
+      "lean_notes": "The derivative order must be positive.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.local_scale_norm",
+        "BanditRLProof.PolicyGradient.affine_iter_budget",
+        "BanditRLProof.PolicyGradient.coordinate_iter_bound",
+        "BanditRLProof.PolicyGradient.chain_extension_terminal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_sensitivity_vanish",
+      "title": "Terminal cancellation",
+      "chapter": "rl-chain-recursion",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Terminal derivatives vanish from order two onward.",
+      "math": "D_k(m)=0\\quad(k\\ge2)",
+      "intuition": "Differentiate the affine terminal expression.",
+      "why": "The final value is affine in the first terminal coordinate. In the interior a derivative can act on either transition weight. Each such term leaves a neighboring value at one lower order.",
+      "position": "Terminal cancellation",
+      "proof_idea": "Differentiate the affine terminal expression.",
+      "lean_notes": "The first derivative need not vanish.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.local_scale_norm",
+        "BanditRLProof.PolicyGradient.affine_iter_higher",
+        "BanditRLProof.PolicyGradient.chain_extension_terminal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_sensitivity_middle",
+      "title": "Interior estimate",
+      "chapter": "rl-chain-recursion",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The interior norm is bounded by a discounted weighted average plus a discounted lower-order sum multiplied by k.",
+      "math": "D_k(i)\\le c(A_k+k B_{k-1})",
+      "intuition": "Apply one affine estimate for each neighboring product and add the two bounds.",
+      "why": "The final value is affine in the first terminal coordinate. In the interior a derivative can act on either transition weight. Each such term leaves a neighboring value at one lower order.",
+      "position": "Interior estimate",
+      "proof_idea": "Apply one affine estimate for each neighboring product and add the two bounds.",
+      "lean_notes": "No quarter restriction is needed for this step.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.local_add_norm",
+        "BanditRLProof.PolicyGradient.local_scale_norm",
+        "BanditRLProof.PolicyGradient.chain_extension_middle",
+        "BanditRLProof.PolicyGradient.coordinate_iter_product",
+        "BanditRLProof.PolicyGradient.complementary_iter_product"
+      ]
     }
   ]
 }

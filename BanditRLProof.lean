@@ -1501,3 +1501,6 @@ import BanditRLProof.RL.ChainExtension
 import BanditRLProof.RL.AffineFactor
 import BanditRLProof.RL.AffineProduct
 import BanditRLProof.RL.ChainLeibniz
+import BanditRLProof.RL.LocalDerivativeNorm
+import BanditRLProof.RL.ChainSensitivity
+import BanditRLProof.RL.ChainRecursion

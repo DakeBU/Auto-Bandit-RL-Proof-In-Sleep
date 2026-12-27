@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CHAIN-RECURSION-20261228",
+  "route": "reinforcement-learning/chapter-10/chain-recursion",
+  "frontier_cell": "rl-chain-recursion",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "target": "Recover the interior derivative inequality and the exact reason for its factor k.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ChainRecursion.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.chain_sensitivity_terminal",
+    "BanditRLProof.PolicyGradient.chain_sensitivity_vanish",
+    "BanditRLProof.PolicyGradient.chain_sensitivity_middle"
+  ],
+  "source_assumptions": [
+    "Fix positive H and a table in the open strip. Let Dₖ(i) be the kth derivative norm of the chosen smooth extension at position i. Write m = H+1. Only the first action at m earns a unit.",
+    "For positive H the extension is smooth near each point of the strip."
+  ],
+  "representation": [
+    "The local inequality still contains derivatives of the same order at neighboring positions. A comparison argument must handle those terms.",
+    "All derivative norms refer to the full Euclidean table of free coordinates."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Combine neighborhood congruence for iterated Fréchet derivatives, the smooth extension on the first-coordinate strip and the two affine product estimates."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.coordinate_iter_product",
+      "BanditRLProof.PolicyGradient.complementary_iter_product",
+      "BanditRLProof.PolicyGradient.chain_extension_terminal"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.chain_sensitivity_terminal",
+      "BanditRLProof.PolicyGradient.chain_sensitivity_vanish",
+      "BanditRLProof.PolicyGradient.chain_sensitivity_middle"
+    ],
+    "known_consumers": [
+      "Tests.ChainRecursionCanary.last_first",
+      "Tests.ChainRecursionCanary.last_second",
+      "Tests.ChainRecursionCanary.last_high",
+      "Tests.ChainRecursionCanary.first_step",
+      "Tests.ChainRecursionCanary.terminal_four",
+      "Tests.ChainRecursionCanary.boundary_free"
+    ],
+    "planned_consumers": [
+      "Control neighboring terms by a common spatial weight."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain the factor k multiplying the previous order."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-chain-recursion",
+    "blind_decoder": "Blind reader neutral_n reconstructed the order-zero value estimate, the two endpoint conditions and the two orders in the interior inequality for the chosen extension. Packet SHA256 values 5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3",
+    "source_reviewer": "Independent reviewer repair_source checked the definition, eight statements, fourteen probes and the first-order example. The example uses equality at one quarter. The original strict condition excludes that table.",
+    "remaining_semantic_delta": "The local inequality still contains derivatives of the same order at neighboring positions. A comparison argument must handle those terms. All derivative norms refer to the full Euclidean table of free coordinates."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A policy equation is available throughout the open strip. To propagate an operator norm estimate, one must distinguish a constant multiplier, a sum and a coordinate multiplying a neighboring continuation.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.chain_sensitivity_terminal",
+      "BanditRLProof.PolicyGradient.chain_sensitivity_vanish",
+      "BanditRLProof.PolicyGradient.chain_sensitivity_middle"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Where does the preceding derivative order enter?",
+    "banditrlwiki": "no-change-with-reason: The norms here refer to the selected extension on the ambient Euclidean table. The interior recurrence is an inequality. Positive terminal orders are bounded by H+1 and all terminal orders above one vanish.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The positive-order recurrence is local and does not use the quarter condition.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ChainRecursion",
+      "python -B -m unittest tools.test_book_registry",
+      "Why do the lower-order terms enter without probability weights?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ChainRecursion.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-chain-recursion:5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3"
+      ],
+      "expected_information_gain": "Recover the interior derivative inequality and the exact reason for its factor k.",
+      "shared_verified_context_digest": "5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the norm bound for a single projection.",
+      "selection_reason": "Retain the factor k multiplying the previous order."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Supporting derivative estimates for Proposition 10.1",
+        "Three free coordinates per policy row"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.chain_sensitivity_terminal",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_vanish",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_middle"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

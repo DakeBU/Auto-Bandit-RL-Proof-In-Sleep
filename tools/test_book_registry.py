@@ -4801,6 +4801,29 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_chain_sensitivity_local_recurrence_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-local-derivative-norm", (
+                "local_scale_norm", "local_add_norm",
+            )),
+            ("rl-chain-sensitivity", (
+                "chain_sensitivity_zero", "chain_sensitivity_base", "chain_sensitivity_left",
+                "chainSensitivity",
+            )),
+            ("rl-chain-recursion", (
+                "chain_sensitivity_terminal", "chain_sensitivity_vanish", "chain_sensitivity_middle",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

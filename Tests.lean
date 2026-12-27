@@ -888,3 +888,6 @@ import Tests.ChainExtension
 import Tests.AffineFactor
 import Tests.AffineProduct
 import Tests.ChainLeibniz
+import Tests.LocalDerivativeNorm
+import Tests.ChainSensitivity
+import Tests.ChainRecursion

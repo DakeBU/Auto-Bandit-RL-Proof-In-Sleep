@@ -143606,6 +143606,551 @@
           "sections": "Three free coordinates per policy row"
         }
       ]
+    },
+    {
+      "slug": "rl-local-derivative-norm",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "Open set on which the local formula holds."
+        },
+        {
+          "term": "x",
+          "meaning": "Point of evaluation."
+        },
+        {
+          "term": "Nₘ",
+          "meaning": "Norm of the order m derivative at x."
+        }
+      ],
+      "algorithm": {
+        "title": "Move from identities to norms",
+        "kind": "Work on a neighborhood",
+        "steps": [
+          {
+            "title": "Choose a neighborhood",
+            "detail": "The formula holds around the point.",
+            "math": "x\\in U",
+            "fallback": "Use equality throughout U."
+          },
+          {
+            "title": "Scale",
+            "detail": "A nonnegative scalar comes out unchanged.",
+            "math": "N_m(a g)=a N_m(g)",
+            "fallback": "This identity includes order zero."
+          },
+          {
+            "title": "Add",
+            "detail": "For a smooth sum take the norm after differentiating.",
+            "math": "N_m(f+g)\\le N_m(f)+N_m(g)",
+            "fallback": "The two derivatives can cancel."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.local_scale_norm",
+        "BanditRLProof.PolicyGradient.local_add_norm"
+      ],
+      "source_theorems": [
+        {
+          "label": "Local scale",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "N_m(f)=aN_m(g)",
+          "fallback": "A nonnegative constant scales the derivative norm exactly.",
+          "plain": "A nonnegative constant scales the derivative norm exactly.",
+          "relationship": "Pass the scalar through every derivative and use local equality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a real normed space and a point x in an open set U. All functions have real values. Use Nₘ for the multilinear operator norm at x at order m, with the absolute value convention at order zero.",
+            "assumptions": "The identity f = a g holds throughout an open set containing x, with a nonnegative.",
+            "parameters": "Any natural order m.",
+            "guarantee": "A nonnegative constant scales the derivative norm exactly.",
+            "evaluation": "Would equality of two functions at just one point determine their first derivatives?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement requires no separate smoothness assumption."
+          }
+        },
+        {
+          "label": "Local sum",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "N_m(f+g)\\le N_m(f)+N_m(g)",
+          "fallback": "The derivative norm of the sum is at most the sum of the two norms.",
+          "plain": "The derivative norm of the sum is at most the sum of the two norms.",
+          "relationship": "Differentiate both smooth functions before applying the triangle inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a real normed space and a point x in an open set U. All functions have real values. Use Nₘ for the multilinear operator norm at x at order m, with the absolute value convention at order zero.",
+            "assumptions": "Both functions are smooth on an open set containing x.",
+            "parameters": "Any natural order m.",
+            "guarantee": "The derivative norm of the sum is at most the sum of the two norms.",
+            "evaluation": "Would equality of two functions at just one point determine their first derivatives?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound includes order zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two slopes at a common zero",
+        "intro": "At x equal to zero take f(t)=t and g(t)=−t.",
+        "steps": [
+          {
+            "title": "Compare values",
+            "detail": "They agree at this point.",
+            "math": "f(0)=g(0)=0",
+            "fallback": "Their values give no slope information."
+          },
+          {
+            "title": "Compare derivatives",
+            "detail": "The slopes point in opposite directions.",
+            "math": "Df(0)=1,\\quad Dg(0)=-1",
+            "fallback": "The functions disagree near zero."
+          },
+          {
+            "title": "Use the sum",
+            "detail": "Differentiation gives the zero map.",
+            "math": "N_1(f+g)=0<2",
+            "fallback": "The triangle inequality can be strict."
+          }
+        ],
+        "takeaway": "Agreement at one point cannot replace a neighborhood identity.",
+        "boundary": "The estimates concern derivatives at a point inside the open set. No derivative at its outer boundary is used."
+      },
+      "proof_bridge": {
+        "title": "Two distinct uses of locality",
+        "summary": "The scaling theorem uses equality near x. The addition theorem uses smoothness of both functions there.",
+        "steps": [
+          {
+            "title": "Record the equality",
+            "detail": "The two functions coincide near the point.",
+            "math": "f(y)=a g(y)\\quad(y\\in U)",
+            "fallback": "Their iterated derivatives agree at x."
+          },
+          {
+            "title": "Use homogeneity",
+            "detail": "Take norms after passing the scalar through the derivative.",
+            "math": "\\|aT\\|=a\\|T\\|",
+            "fallback": "The scalar is nonnegative."
+          },
+          {
+            "title": "Estimate a smooth sum",
+            "detail": "Differentiate each smooth summand and add the maps.",
+            "math": "\\|S+T\\|\\le\\|S\\|+\\|T\\|",
+            "fallback": "Use the triangle inequality."
+          }
+        ],
+        "boundary": "The scaling argument uses a fixed scalar. A variable transition probability needs a product estimate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-sensitivity",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "Dₖ(i)",
+          "meaning": "Norm of the kth derivative at position i."
+        },
+        {
+          "term": "Fᵢ",
+          "meaning": "Extended value at position i."
+        },
+        {
+          "term": "c",
+          "meaning": "Discount H/(H+1)."
+        },
+        {
+          "term": "wᵢ",
+          "meaning": "Weight 2H plus three to the power i."
+        }
+      ],
+      "algorithm": {
+        "title": "Set up the two initial inputs",
+        "kind": "Start with the actual scale",
+        "steps": [
+          {
+            "title": "Take the absolute value",
+            "detail": "The zeroth derivative norm is the absolute value.",
+            "math": "D_0(i)=|F_i|",
+            "fallback": "The extension is positive on the strip."
+          },
+          {
+            "title": "Use the comparison",
+            "detail": "Assume the first probability at each interior position is at most one quarter.",
+            "math": "D_0(i)\\le (H+1)w_i/3^{H+1}",
+            "fallback": "Use the value profile at order zero."
+          },
+          {
+            "title": "Differentiate the start equation",
+            "detail": "The first jump has no action-dependent weight.",
+            "math": "D_k(0)=cD_k(1)",
+            "fallback": "Only the discount remains."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_sensitivity_zero",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_base",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_left"
+      ],
+      "source_theorems": [
+        {
+          "label": "Order zero",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_0(i)=F_i",
+          "fallback": "The order-zero norm equals the extended value.",
+          "plain": "The order-zero norm equals the extended value.",
+          "relationship": "Show nonnegativity from the scaled positive basis.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the smooth extension F of the chain with positive H. Every first entry lies strictly between zero and one. Let Dₖ(i) be the operator norm at order k for the extension at position i. At the terminal state only the first action earns a unit.",
+            "assumptions": "Positive H on the strip.",
+            "parameters": "Any position through H+1.",
+            "guarantee": "The order-zero norm equals the extended value.",
+            "evaluation": "Which part of the argument needs a bound on the probability of moving right?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The extension agrees with a return when there is a matching policy."
+          }
+        },
+        {
+          "label": "Base profile",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_0(i)\\le (H+1)w_i/3^{H+1}",
+          "fallback": "The order-zero norms fit the scalar profile.",
+          "plain": "The order-zero norms fit the scalar profile.",
+          "relationship": "Check the endpoint cap and both scalar recurrences.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the smooth extension F of the chain with positive H. Every first entry lies strictly between zero and one. Let Dₖ(i) be the operator norm at order k for the extension at position i. At the terminal state only the first action earns a unit.",
+            "assumptions": "Positive H on the strip and every interior first probability at most one quarter.",
+            "parameters": "Any position through H+1.",
+            "guarantee": "The order-zero norms fit the scalar profile.",
+            "evaluation": "Which part of the argument needs a bound on the probability of moving right?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality at one quarter is permitted in this helper."
+          }
+        },
+        {
+          "label": "Forced start",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_k(0)=cD_k(1)",
+          "fallback": "At every order the initial norm equals the next norm times the discount.",
+          "plain": "At every order the initial norm equals the next norm times the discount.",
+          "relationship": "Apply the constant rule to the equation on the entire strip.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the smooth extension F of the chain with positive H. Every first entry lies strictly between zero and one. Let Dₖ(i) be the operator norm at order k for the extension at position i. At the terminal state only the first action earns a unit.",
+            "assumptions": "Positive H and a point of the open strip.",
+            "parameters": "Every natural order k.",
+            "guarantee": "At every order the initial norm equals the next norm times the discount.",
+            "evaluation": "Which part of the argument needs a bound on the probability of moving right?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No quarter threshold is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact start and a conservative bound",
+        "intro": "Take H equal to one and set each first probability to one quarter.",
+        "steps": [
+          {
+            "title": "Find the value",
+            "detail": "The normalized terminal entry is thirteen.",
+            "math": "D_0(0)=1/26",
+            "fallback": "The zeroth norm is nonnegative."
+          },
+          {
+            "title": "Use the profile",
+            "detail": "The starting weight is three.",
+            "math": "D_0(0)\\le 2\\cdot3/9=2/3",
+            "fallback": "A uniform estimate can be loose."
+          },
+          {
+            "title": "Read the next order",
+            "detail": "The start still scales by one half.",
+            "math": "D_1(0)=D_1(1)/2",
+            "fallback": "No probability derivative appears here."
+          }
+        ],
+        "takeaway": "The profile is an upper estimate. The start relation is exact.",
+        "boundary": "This example meets the weak comparison condition at equality. The strict quarter threshold in the proposition excludes it."
+      },
+      "proof_bridge": {
+        "title": "Reuse the scalar comparison",
+        "summary": "At order zero each extended value satisfies the scalar assumptions. The first-jump identity also holds on an entire neighborhood.",
+        "steps": [
+          {
+            "title": "Check the signs",
+            "detail": "The terminal factor and the basis ratios are positive.",
+            "math": "F_i\\ge 0",
+            "fallback": "The absolute value can be removed."
+          },
+          {
+            "title": "Cap the last position",
+            "detail": "The first probability is less than one.",
+            "math": "F_{H+1}\\le H+1",
+            "fallback": "The terminal cap feeds the profile."
+          },
+          {
+            "title": "Pass the discount through",
+            "detail": "Use the same equality at all nearby tables.",
+            "math": "F_0=c F_1",
+            "fallback": "Nonnegative constant scaling applies."
+          }
+        ],
+        "boundary": "The quarter restriction enters the spatial comparison. It is unnecessary for the start equation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-recursion",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "Dₖ(i)",
+          "meaning": "Derivative norm at order k and position i."
+        },
+        {
+          "term": "Aₖ",
+          "meaning": "Weighted average of the neighboring order k norms."
+        },
+        {
+          "term": "Bₖ",
+          "meaning": "Unweighted sum of the neighboring order k norms."
+        },
+        {
+          "term": "c",
+          "meaning": "The discount."
+        }
+      ],
+      "algorithm": {
+        "title": "Collect contributions at order k",
+        "kind": "Differentiate both neighboring terms",
+        "steps": [
+          {
+            "title": "Keep the weight",
+            "detail": "At state i let p be the first probability.",
+            "math": "A_k=pD_k(i+1)+(1-p)D_k(i-1)",
+            "fallback": "Both coefficients are nonnegative."
+          },
+          {
+            "title": "Differentiate the weight",
+            "detail": "Add the neighboring norms without the original probabilities.",
+            "math": "B_{k-1}=D_{k-1}(i+1)+D_{k-1}(i-1)",
+            "fallback": "Each weight derivative has norm at most one."
+          },
+          {
+            "title": "Apply the discount",
+            "detail": "For positive k there are k possible first derivatives of the affine factor.",
+            "math": "D_k(i)\\le c(A_k+k B_{k-1})",
+            "fallback": "The discount multiplies both parts."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_sensitivity_terminal",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_vanish",
+        "BanditRLProof.PolicyGradient.chain_sensitivity_middle"
+      ],
+      "source_theorems": [
+        {
+          "label": "Terminal estimate",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_k(m)\\le H+1",
+          "fallback": "Every positive terminal order is bounded by H+1.",
+          "plain": "Every positive terminal order is bounded by H+1.",
+          "relationship": "Differentiate a scaled coordinate and use its unit slope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive H and a table in the open strip. Let Dₖ(i) be the kth derivative norm of the chosen smooth extension at position i. Write m = H+1. Only the first action at m earns a unit.",
+            "assumptions": "Positive H and a point in the strip.",
+            "parameters": "Positive order k at the last position.",
+            "guarantee": "Every positive terminal order is bounded by H+1.",
+            "evaluation": "Why do the lower-order terms enter without probability weights?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The derivative order must be positive."
+          }
+        },
+        {
+          "label": "Terminal cancellation",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_k(m)=0\\quad(k\\ge2)",
+          "fallback": "Terminal derivatives vanish from order two onward.",
+          "plain": "Terminal derivatives vanish from order two onward.",
+          "relationship": "Differentiate the affine terminal expression.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive H and a table in the open strip. Let Dₖ(i) be the kth derivative norm of the chosen smooth extension at position i. Write m = H+1. Only the first action at m earns a unit.",
+            "assumptions": "Positive H and a point in the strip.",
+            "parameters": "An order of at least two.",
+            "guarantee": "Terminal derivatives vanish from order two onward.",
+            "evaluation": "Why do the lower-order terms enter without probability weights?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first derivative need not vanish."
+          }
+        },
+        {
+          "label": "Interior estimate",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "D_k(i)\\le c(A_k+k B_{k-1})",
+          "fallback": "The interior norm is bounded by a discounted weighted average plus a discounted lower-order sum multiplied by k.",
+          "plain": "The interior norm is bounded by a discounted weighted average plus a discounted lower-order sum multiplied by k.",
+          "relationship": "Apply one affine estimate for each neighboring product and add the two bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive H and a table in the open strip. Let Dₖ(i) be the kth derivative norm of the chosen smooth extension at position i. Write m = H+1. Only the first action at m earns a unit.",
+            "assumptions": "Positive H on the strip, with A the weighted average and B the unweighted sum in the two neighboring states.",
+            "parameters": "Positive order k and an interior position i.",
+            "guarantee": "The interior norm is bounded by a discounted weighted average plus a discounted lower-order sum multiplied by k.",
+            "evaluation": "Why do the lower-order terms enter without probability weights?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No quarter restriction is needed for this step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Bound the middle sensitivity of a three-state chain",
+        "intro": "Take H equal to one with every first entry equal to one quarter. Write z for the middle first derivative norm.",
+        "steps": [
+          {
+            "title": "Use the endpoints",
+            "detail": "The first jump gives half the middle norm. The terminal norm is at most two.",
+            "math": "D_1(0)=z/2,\\quad D_1(2)\\le2",
+            "fallback": "Insert these in the same-order term."
+          },
+          {
+            "title": "Insert the lower order",
+            "detail": "The two endpoint values are one half and one twenty-sixth.",
+            "math": "B_0=1/2+1/26=7/13",
+            "fallback": "There is one derivative position."
+          },
+          {
+            "title": "Move the same-order term",
+            "detail": "With the discount of one half the inequality has coefficient three sixteenths on z.",
+            "math": "z\\le 27/52+3z/16",
+            "fallback": "It follows that z is at most 108/169."
+          }
+        ],
+        "takeaway": "The endpoint equations let us isolate the unknown in this three-state example.",
+        "boundary": "Equality at one quarter is useful for this calculation. The proposition assumes a strict inequality."
+      },
+      "proof_bridge": {
+        "title": "Differentiate the local equations",
+        "summary": "The terminal extension is affine. The two neighboring continuations are smooth throughout the strip.",
+        "steps": [
+          {
+            "title": "Evaluate the terminal slope",
+            "detail": "Use the norm bound for a single projection.",
+            "math": "D_1(m)\\le m",
+            "fallback": "The highest nonzero terminal order is at most one."
+          },
+          {
+            "title": "Remove higher orders",
+            "detail": "Each additional derivative acts on a constant linear map.",
+            "math": "D_k(m)=0\\quad(k\\ge2)",
+            "fallback": "Only the first terminal order needs a positive bound."
+          },
+          {
+            "title": "Add the two products",
+            "detail": "Apply the coordinate and complement inequalities before scaling by the discount.",
+            "math": "D_k(i)\\le c(A_k+k B_{k-1})",
+            "fallback": "The factor k counts possible derivative positions."
+          }
+        ],
+        "boundary": "The local inequality still contains derivatives of the same order at neighboring positions. A comparison argument must handle those terms."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
     }
   ]
 }
