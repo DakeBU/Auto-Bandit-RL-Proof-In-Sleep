@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-BARRIER-GRADIENT-20261227",
+  "route": "reinforcement-learning/chapter-10/barrier-gradient",
+  "frontier_cell": "rl-barrier-gradient",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Differentiating equation (10.4), printed p. 122 / PDF p. 134",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134"
+  },
+  "target": "Identify the coordinate derivative and pair the resulting gradient table with an arbitrary direction.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/BarrierGradient.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.row_log_sum",
+    "BanditRLProof.PolicyGradient.barrier_pairing",
+    "BanditRLProof.PolicyGradient.barrier_gradient"
+  ],
+  "source_assumptions": [
+    "A real function differentiable at a finite logit table and the uniform log barrier.",
+    "Require base differentiability for the full objective. The score sum is independent of that assumption."
+  ],
+  "representation": [
+    "The calculation identifies a first derivative at the specified table. It does not supply a uniform smoothness constant.",
+    "Identify the derivative via the finite-table coordinate convention and directional pairing."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse logit_log_derivative, lemma_10_2, table_pairing and gradientTrajectory, with ordinary log rules and finite sums. Keep optimality and iteration estimates separate."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.logit_log_derivative",
+      "BanditRLProof.PolicyGradient.table_pairing"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.row_log_sum",
+      "BanditRLProof.PolicyGradient.barrier_pairing",
+      "BanditRLProof.PolicyGradient.barrier_gradient"
+    ],
+    "known_consumers": [
+      "Tests.BarrierGradientCanary.linear_smooth",
+      "Tests.BarrierGradientCanary.log_deriv_true",
+      "Tests.BarrierGradientCanary.paired",
+      "Tests.BarrierGradientCanary.high_decreases",
+      "Tests.BarrierGradientCanary.low_increases",
+      "Tests.BarrierGradientCanary.tied_unchanged"
+    ],
+    "planned_consumers": [
+      "Insert the actual return derivative."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Establish the full linear map separately from the coordinate formulas."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-barrier-gradient",
+    "blind_decoder": "Independent neutral_o recovered the KL direction, log-cardinality constant, row and action factors, coordinate correction, pairing in every direction and time order of the update. Packet SHA256 values 692fd86c402ec412aa1b784f83e325ea839dc411ab3d1c12a9678dc3153621bf",
+    "source_reviewer": "Independent dual_source verified the three numbered equations against the pinned draft, including the normalized visitation and absence of a visitation factor in the penalty. Objective comparison requires a nonnegative weight.",
+    "remaining_semantic_delta": "The calculation identifies a first derivative at the specified table. It does not supply a uniform smoothness constant. Identify the derivative via the finite-table coordinate convention and directional pairing."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The return term and the log barrier average states under different distributions. The distinction determines the coordinate gradient and the stationarity threshold.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.row_log_sum",
+      "BanditRLProof.PolicyGradient.barrier_pairing",
+      "BanditRLProof.PolicyGradient.barrier_gradient"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why does a rarely chosen action get a positive correction?",
+    "banditrlwiki": "no-change-with-reason: Keep the uniform-to-policy KL direction, constant and exact coordinate increment. The regularizer changes a row even when the training law never visits it.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The correction has no state-occupancy factor.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.BarrierGradient",
+      "python -B -m unittest tools.test_book_registry",
+      "Compute the corrections to both entries of a three-to-one row and verify their sum."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/BarrierGradient.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-barrier-gradient:692fd86c402ec412aa1b784f83e325ea839dc411ab3d1c12a9678dc3153621bf"
+      ],
+      "expected_information_gain": "Identify the coordinate derivative and pair the resulting gradient table with an arbitrary direction.",
+      "shared_verified_context_digest": "692fd86c402ec412aa1b784f83e325ea839dc411ab3d1c12a9678dc3153621bf"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Each entry is positive and differentiable, so its logarithm is differentiable too.",
+      "selection_reason": "Establish the full linear map separately from the coordinate formulas."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Differentiating equation (10.4)",
+        "Coordinate derivative of a log probability",
+        "The return gradient"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.row_log_sum",
+        "BanditRLProof.PolicyGradient.barrier_pairing",
+        "BanditRLProof.PolicyGradient.barrier_gradient"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The row divergence in equation (10.4), printed p. 122 / PDF p. 134",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "One finite nonempty action set with any real vector of logits.",
+    "Use natural logarithms and strictly positive row probabilities."
+  ],
+  "representation": [
+    "The nonnegativity proof concerns a single row. The objective averages these divergences across states.",
+    "The uniform law is expanded as reciprocal cardinality in a finite sum."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.uniform_row_expand": {
+      "header": "theorem uniform_row_expand {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    uniformRowKL z = -Real.log (Fintype.card A : ℝ) -\n      (1 / (Fintype.card A : ℝ)) * ∑ b, Real.log (softmaxProbability z b)",
+      "sha256": "bed525c7b264764b07d996eb29f0bc1cef022510157d49f86f458dded902acee"
+    },
+    "BanditRLProof.PolicyGradient.uniform_row_nonneg": {
+      "header": "theorem uniform_row_nonneg {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    0 ≤ uniformRowKL z",
+      "sha256": "56e3205733393e74a58d1c782697cb872317545c29ce40ebe3a5bd6941635023"
+    },
+    "BanditRLProof.PolicyGradient.uniform_row_zero": {
+      "header": "theorem uniform_row_zero {A : Type*} [Fintype A] [Nonempty A] :\n    uniformRowKL (0 : A → ℝ) = 0",
+      "sha256": "29aafcadeedb87a7bc9a857f597489c134835f4ba342946d25bf89771f2a23ef"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UniformRowKL.lean": "7435fc7a05977315ae5550bc0a61033538a6e1dc135df7a10c54fc8151c8e5e6"
+  },
+  "blind_packet_sha256": "692fd86c402ec412aa1b784f83e325ea839dc411ab3d1c12a9678dc3153621bf",
+  "packet_digests": [
+    "692fd86c402ec412aa1b784f83e325ea839dc411ab3d1c12a9678dc3153621bf"
+  ],
+  "reviewed_statement": "theorem uniform_row_expand {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    uniformRowKL z = -Real.log (Fintype.card A : ℝ) -\n      (1 / (Fintype.card A : ℝ)) * ∑ b, Real.log (softmaxProbability z b)\n\ntheorem uniform_row_nonneg {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    0 ≤ uniformRowKL z\n\ntheorem uniform_row_zero {A : Type*} [Fintype A] [Nonempty A] :\n    uniformRowKL (0 : A → ℝ) = 0",
+  "correspondence": "Reversing the distributions changes both weights and logarithms."
+}

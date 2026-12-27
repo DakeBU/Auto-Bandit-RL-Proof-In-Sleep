@@ -1380,3 +1380,7 @@ import BanditRLProof.OnlineSmallRoot
 import BanditRLProof.OnlineSmallImplicit
 import BanditRLProof.OnlinePlayedEnergy
 import BanditRLProof.OnlineSmallRegret
+import BanditRLProof.RL.UniformRowKL
+import BanditRLProof.RL.BarrierObjective
+import BanditRLProof.RL.BarrierGradient
+import BanditRLProof.RL.BarrierAscent

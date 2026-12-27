@@ -13253,9 +13253,9 @@
       "slug": "online-self-floor",
       "title": "Which lower bounds can replace the infimum?",
       "short_title": "Lower bounds and minimizers",
-      "summary": "For a nonnegative scalar any real global lower bound enlarges the allowed gap. At a global minimum the original gap vanishes and only the zero slope remains.",
+      "summary": "For a nonnegative scalar, any real global lower bound can replace the infimum. At a global minimum in V the gap vanishes and only the zero slope remains.",
       "audience": "Readers studying how the exact floor affects a subgradient estimate.",
-      "completion_definition": "Derive a bound using a known floor and identify every support at a global minimum.",
+      "completion_definition": "Use a known lower bound and identify all supports at a global minimum in V.",
       "learning_goals": [
         "Check all points.",
         "Compare gaps.",
@@ -13266,7 +13266,7 @@
       ],
       "completion_blockers": [],
       "open_gaps": [
-        "Existence or uniqueness of the minimizing point is separate. The conclusion identifies all slopes at a given minimum."
+        "The theorem concerns a global minimizer that lies in V. It does not assert existence or uniqueness."
       ],
       "status": "compiled"
     },
@@ -13372,6 +13372,90 @@
       "completion_blockers": [],
       "open_gaps": [
         "A general square-root rate in time needs a bound on the growth of C. The displayed result also holds at zero horizon."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-uniform-row-kl",
+      "title": "Which distribution comes first in the barrier?",
+      "short_title": "Uniform row divergence",
+      "summary": "The barrier gives each action the same weight inside the divergence. Small policy probabilities therefore incur a cost even when the policy rarely selects them.",
+      "audience": "Readers studying the direction of relative entropy in softmax regularization.",
+      "completion_definition": "Expand the divergence, prove its sign and evaluate it at zero logits.",
+      "learning_goals": [
+        "Give every action equal weight.",
+        "Form the log ratio.",
+        "Average the ratios."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/UniformRowKL.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The nonnegativity proof concerns a single row. The objective averages these divergences across states."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-objective",
+      "title": "Why keep a constant with zero derivative?",
+      "short_title": "The barrier objective",
+      "summary": "The log-cardinality constant makes the barrier vanish at a uniform policy. It matters when comparing objective values at the start of optimization.",
+      "audience": "Readers studying how a regularization formula affects value comparisons.",
+      "completion_definition": "Show equality of the log-sum and divergence objectives and prove the upper and initial-value comparisons.",
+      "learning_goals": [
+        "Use one row at a time.",
+        "Weight the states uniformly.",
+        "Subtract the penalty."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierObjective.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The comparison is pointwise. It does not say that the two objectives have the same maximizer."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-gradient",
+      "title": "Why does a rarely chosen action get a positive correction?",
+      "short_title": "Differentiate the log sum",
+      "summary": "Vary one logit and sum the resulting scores. One indicator survives, while every action in the row contributes the same subtraction.",
+      "audience": "Readers studying the coordinate and directional forms of the barrier gradient.",
+      "completion_definition": "Identify the coordinate derivative and pair the resulting gradient table with an arbitrary direction.",
+      "learning_goals": [
+        "Choose a coordinate.",
+        "Sum within its row.",
+        "Scale the sum."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierGradient.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The calculation identifies a first derivative at the specified table. It does not supply a uniform smoothness constant."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-ascent",
+      "title": "Which part of a regularized update uses visitation?",
+      "short_title": "Exact barrier ascent",
+      "summary": "The value term uses the normalized probability of visiting the state. The barrier term divides by the number of states even when visitation is zero.",
+      "audience": "Readers studying the separation of the value signal and the barrier in policy gradient ascent.",
+      "completion_definition": "Evaluate the gradient of the actual regularized return and identify each entry of the next table.",
+      "learning_goals": [
+        "Compute the value term.",
+        "Compute the barrier.",
+        "Add the full gradient step."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierAscent.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This exact recurrence permits signed steps as an identity. It does not assert that every step improves the value."
       ],
       "status": "compiled"
     }

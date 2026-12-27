@@ -119244,7 +119244,7 @@
             "fallback": "Zero is the only slope."
           }
         ],
-        "boundary": "Existence or uniqueness of the minimizing point is separate. The conclusion identifies all slopes at a given minimum."
+        "boundary": "The theorem concerns a global minimizer that lies in V. It does not assert existence or uniqueness."
       },
       "companions": [
         {
@@ -120137,6 +120137,762 @@
           "pdf_page": 56,
           "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
           "sections": "Fixed and tuned steps"
+        }
+      ]
+    },
+    {
+      "slug": "rl-uniform-row-kl",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The row divergence in equation (10.4)"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Positive softmax row."
+        },
+        {
+          "term": "m",
+          "meaning": "Number of actions."
+        },
+        {
+          "term": "U",
+          "meaning": "Uniform action law."
+        },
+        {
+          "term": "K",
+          "meaning": "Divergence from U to p."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate one row",
+        "kind": "Uniform row divergence",
+        "steps": [
+          {
+            "title": "Give every action equal weight",
+            "detail": "The expectation is taken under the uniform law.",
+            "math": "U(a)=1/m",
+            "fallback": "Each action has weight one over m."
+          },
+          {
+            "title": "Form the log ratio",
+            "detail": "The policy probability is in the denominator.",
+            "math": "\\log\\frac{1/m}{p(a)}",
+            "fallback": "The log ratio increases as the policy mass shrinks."
+          },
+          {
+            "title": "Average the ratios",
+            "detail": "Collect the identical uniform terms.",
+            "math": "K=-\\log m-\\frac1m\\sum_a\\log p(a)",
+            "fallback": "Subtract mean log policy mass from negative log cardinality."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.uniform_row_expand",
+        "BanditRLProof.PolicyGradient.uniform_row_nonneg",
+        "BanditRLProof.PolicyGradient.uniform_row_zero"
+      ],
+      "source_theorems": [
+        {
+          "label": "Expand the uniform divergence",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "K=-\\log m-\\frac1m\\sum_a\\log p(a)",
+          "fallback": "Uniform divergence is negative log cardinality minus mean log probability.",
+          "plain": "Uniform divergence is negative log cardinality minus mean log probability.",
+          "relationship": "Split log ratios using strict positivity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty action set with any real vector of logits.",
+            "assumptions": "Finite nonempty action set.",
+            "parameters": "Any real logit row.",
+            "guarantee": "Uniform divergence is negative log cardinality minus mean log probability.",
+            "evaluation": "Compute the divergence of a two-action row in the correct direction and check the value at equal logits."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The order of the two distributions is fixed."
+          }
+        },
+        {
+          "label": "Nonnegative divergence",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "K\\ge0",
+          "fallback": "The uniform-to-policy divergence is nonnegative.",
+          "plain": "The uniform-to-policy divergence is nonnegative.",
+          "relationship": "Use the tangent bound for each reversed log ratio.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty action set with any real vector of logits.",
+            "assumptions": "Positive softmax action probabilities.",
+            "parameters": "Any finite row.",
+            "guarantee": "The uniform-to-policy divergence is nonnegative.",
+            "evaluation": "Compute the divergence of a two-action row in the correct direction and check the value at equal logits."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All rows are normalized."
+          }
+        },
+        {
+          "label": "Zero logits",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "K(0)=0",
+          "fallback": "A uniform softmax row incurs zero penalty.",
+          "plain": "A uniform softmax row incurs zero penalty.",
+          "relationship": "Normalize identical exponential weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One finite nonempty action set with any real vector of logits.",
+            "assumptions": "Finite nonempty action set.",
+            "parameters": "All logits equal to zero.",
+            "guarantee": "A uniform softmax row incurs zero penalty.",
+            "evaluation": "Compute the divergence of a two-action row in the correct direction and check the value at equal logits."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes a single action."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A three-to-one row",
+        "intro": "Use two actions with logits log three and zero.",
+        "steps": [
+          {
+            "title": "Normalize",
+            "detail": "The exponential weights are three and one.",
+            "math": "p=(3/4,1/4)",
+            "fallback": "The first action has triple the mass."
+          },
+          {
+            "title": "Apply uniform weights",
+            "detail": "Each action contributes one half times its log ratio.",
+            "math": "K=\\tfrac12\\log(2/3)+\\tfrac12\\log2",
+            "fallback": "The two log ratios use the same weight."
+          },
+          {
+            "title": "Combine the logs",
+            "detail": "The product of the two ratios is four thirds.",
+            "math": "K=\\tfrac12\\log(4/3)>0",
+            "fallback": "This row has positive divergence."
+          }
+        ],
+        "takeaway": "An expectation under p would instead weight the terms by three quarters and one quarter.",
+        "boundary": "The row is a finite softmax law, so no action probability vanishes."
+      },
+      "proof_bridge": {
+        "title": "Prove the sign before using a weight",
+        "summary": "Reverse each ratio inside a negative logarithm and apply the tangent inequality.",
+        "steps": [
+          {
+            "title": "Use the tangent at one",
+            "detail": "The argument is positive for every action.",
+            "math": "\\log(mp(a))\\le mp(a)-1",
+            "fallback": "Log lies below its tangent at one."
+          },
+          {
+            "title": "Sum the resulting lower bounds",
+            "detail": "Normalization makes the sum of the linear terms zero.",
+            "math": "K\\ge\\sum_a(1/m-p(a))=0",
+            "fallback": "The divergence is nonnegative."
+          },
+          {
+            "title": "Check equality at the origin",
+            "detail": "At zero logits the policy is uniform.",
+            "math": "\\log((1/m)/(1/m))=0",
+            "fallback": "Every log ratio vanishes."
+          }
+        ],
+        "boundary": "The nonnegativity proof concerns a single row. The objective averages these divergences across states."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Softmax policy"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "sections": "Uniform initialization"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-objective",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (10.4) and the starting value used in Corollary 10.5"
+      },
+      "notation": [
+        {
+          "term": "n, m",
+          "meaning": "State and action counts."
+        },
+        {
+          "term": "K_s",
+          "meaning": "Divergence from uniform actions in row s."
+        },
+        {
+          "term": "J",
+          "meaning": "Original objective, such as return under the training law."
+        },
+        {
+          "term": "L",
+          "meaning": "Regularized objective at weight κ."
+        }
+      ],
+      "algorithm": {
+        "title": "Average over states",
+        "kind": "The barrier objective",
+        "steps": [
+          {
+            "title": "Use one row at a time",
+            "detail": "Calculate the uniform-to-policy divergence in each state.",
+            "math": "K_s=D_{\\rm KL}(U\\Vert p_s)",
+            "fallback": "Every row has its own divergence."
+          },
+          {
+            "title": "Weight the states uniformly",
+            "detail": "Count all n rows equally regardless of visitation.",
+            "math": "\\bar K=\\frac1n\\sum_s K_s",
+            "fallback": "The penalty uses a uniform state average."
+          },
+          {
+            "title": "Subtract the penalty",
+            "detail": "The return can use a different distribution.",
+            "math": "L=J-\\kappa\\bar K",
+            "fallback": "Subtract κ times this average from the base objective."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.barrier_average",
+        "BanditRLProof.PolicyGradient.barrier_bounds"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two forms of the objective",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "L=J-\\frac\\kappa n\\sum_s K_s",
+          "fallback": "The expanded log objective equals the base objective minus the uniform average penalty.",
+          "plain": "The expanded log objective equals the base objective minus the uniform average penalty.",
+          "relationship": "Collect the log-cardinality terms.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Any real objective J on a finite nonempty table of logits, with an additional barrier of weight κ.",
+            "assumptions": "Finite nonempty state and action sets.",
+            "parameters": "Every real objective, coefficient and table.",
+            "guarantee": "The expanded log objective equals the base objective minus the uniform average penalty.",
+            "evaluation": "Evaluate the penalty for one tilted and one uniform row, then remove the constant and recompute the initial value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The expanded form includes +κ log |A|. This term is constant in the logits."
+          }
+        },
+        {
+          "label": "Initial and upper bounds",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "L\\le J,\\qquad L(0)=J(0)",
+          "fallback": "For nonnegative weight the objective is bounded by the original and agrees at zero logits.",
+          "plain": "For nonnegative weight the objective is bounded by the original and agrees at zero logits.",
+          "relationship": "Use row nonnegativity and the uniform equality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Any real objective J on a finite nonempty table of logits, with an additional barrier of weight κ.",
+            "assumptions": "Nonnegative coefficient.",
+            "parameters": "Every table, including zero.",
+            "guarantee": "For nonnegative weight the objective is bounded by the original and agrees at zero logits.",
+            "evaluation": "Evaluate the penalty for one tilted and one uniform row, then remove the constant and recompute the initial value."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No differentiability is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One asymmetric state out of two",
+        "intro": "Let the first row have probabilities three quarters and one quarter. Keep the second uniform.",
+        "steps": [
+          {
+            "title": "Calculate the row costs",
+            "detail": "The uniform row incurs no cost.",
+            "math": "K_1=\\tfrac12\\log(4/3),\\quad K_2=0",
+            "fallback": "Only the first row pays."
+          },
+          {
+            "title": "Average the two rows",
+            "detail": "Divide by the number of states.",
+            "math": "\\bar K=\\tfrac14\\log(4/3)",
+            "fallback": "The mean is half the nonzero divergence."
+          },
+          {
+            "title": "Choose weight three",
+            "detail": "Subtract the scaled cost.",
+            "math": "L=J-\\tfrac34\\log(4/3)",
+            "fallback": "The correction does not depend on the training start law."
+          }
+        ],
+        "takeaway": "Even if the process never reaches the first state, that row still contributes to the regularizer.",
+        "boundary": "A negative coefficient would reward large divergence. The upper bound uses a nonnegative coefficient."
+      },
+      "proof_bridge": {
+        "title": "Recover the additive constant",
+        "summary": "Let H be the sum of the log probabilities over the whole table.",
+        "steps": [
+          {
+            "title": "Expand the mean divergence",
+            "detail": "All n rows carry the same cardinality term.",
+            "math": "\\bar K=-\\log m-H/(nm)",
+            "fallback": "The constant stays after averaging."
+          },
+          {
+            "title": "Subtract from the original",
+            "detail": "Distribute the negative weight.",
+            "math": "L=J+\\kappa H/(nm)+\\kappa\\log m",
+            "fallback": "Both terms have positive coefficients when κ is positive."
+          },
+          {
+            "title": "Start at zero logits",
+            "detail": "Every divergence vanishes. For nonnegative weight no objective value exceeds its own base value.",
+            "math": "L(0)=J(0),\\qquad L\\le J",
+            "fallback": "The constant restores equality at the origin."
+          }
+        ],
+        "boundary": "The comparison is pointwise. It does not say that the two objectives have the same maximizer."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Training and target distributions"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "sections": "Initial objective bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-gradient",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Differentiating equation (10.4)"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Sum of all log action probabilities."
+        },
+        {
+          "term": "p",
+          "meaning": "Probability of the action whose logit changes."
+        },
+        {
+          "term": "J, L",
+          "meaning": "Base and regularized objectives."
+        },
+        {
+          "term": "n, m",
+          "meaning": "Numbers of states and actions."
+        }
+      ],
+      "algorithm": {
+        "title": "Count the score terms",
+        "kind": "Differentiate the log sum",
+        "steps": [
+          {
+            "title": "Choose a coordinate",
+            "detail": "Perturb a single logit. Other rows do not change.",
+            "math": "\\theta(t)=\\theta+t e_{sa}",
+            "fallback": "Only one entry changes."
+          },
+          {
+            "title": "Sum within its row",
+            "detail": "For each action b the derivative is an indicator minus p.",
+            "math": "\\sum_b(\\mathbf1_{b=a}-p)=1-mp",
+            "fallback": "One indicator remains."
+          },
+          {
+            "title": "Scale the sum",
+            "detail": "Multiply by the barrier coefficient divided by the table size.",
+            "math": "\\Delta=\\frac\\kappa n(1/m-p)",
+            "fallback": "The correction depends on the deviation from uniform mass."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.row_log_sum",
+        "BanditRLProof.PolicyGradient.barrier_pairing",
+        "BanditRLProof.PolicyGradient.barrier_gradient"
+      ],
+      "source_theorems": [
+        {
+          "label": "Differentiate the full log sum",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "\\partial_{sa}H=1-mp",
+          "fallback": "The derivative of the unscaled log sum is one minus m times the selected probability.",
+          "plain": "The derivative of the unscaled log sum is one minus m times the selected probability.",
+          "relationship": "Add the scores across one row.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real function differentiable at a finite logit table and the uniform log barrier.",
+            "assumptions": "Finite nonempty state and action sets.",
+            "parameters": "Every table and coordinate.",
+            "guarantee": "The derivative of the unscaled log sum is one minus m times the selected probability.",
+            "evaluation": "Compute the corrections to both entries of a three-to-one row and verify their sum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Terms from other states vanish."
+          }
+        },
+        {
+          "label": "Pair with every direction",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "DL[v]=\\sum_{s,a}v_{sa}\\partial_{sa}L",
+          "fallback": "The regularized table has a continuous linear derivative given by the coordinate pairing.",
+          "plain": "The regularized table has a continuous linear derivative given by the coordinate pairing.",
+          "relationship": "Establish differentiability before using the basis expansion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real function differentiable at a finite logit table and the uniform log barrier.",
+            "assumptions": "Differentiable base objective.",
+            "parameters": "Every real direction at the given point.",
+            "guarantee": "The regularized table has a continuous linear derivative given by the coordinate pairing.",
+            "evaluation": "Compute the corrections to both entries of a three-to-one row and verify their sum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The base objective is differentiable at this table."
+          }
+        },
+        {
+          "label": "Coordinate correction",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "\\partial_{sa}L=\\partial_{sa}J+\\Delta",
+          "fallback": "The correction equals (κ/n) times the difference between the uniform probability and the current probability.",
+          "plain": "The correction equals (κ/n) times the difference between the uniform probability and the current probability.",
+          "relationship": "Scale the log derivative and add the base contribution.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real function differentiable at a finite logit table and the uniform log barrier.",
+            "assumptions": "Differentiability of J at the current table.",
+            "parameters": "Every real coefficient and every coordinate.",
+            "guarantee": "The correction equals (κ/n) times the difference between the uniform probability and the current probability.",
+            "evaluation": "Compute the corrections to both entries of a three-to-one row and verify their sum."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The constant contributes zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An equal-and-opposite pair",
+        "intro": "Take two states, two actions and weight four. One row is split three to one.",
+        "steps": [
+          {
+            "title": "Choose the common factor",
+            "detail": "Divide the weight by the state count.",
+            "math": "\\kappa/n=2",
+            "fallback": "The row factor is two."
+          },
+          {
+            "title": "Test the common action",
+            "detail": "Its probability exceeds the uniform mass.",
+            "math": "2(1/2-3/4)=-1/2",
+            "fallback": "The correction is negative."
+          },
+          {
+            "title": "Test the rare action",
+            "detail": "Its deficit has the opposite sign.",
+            "math": "2(1/2-1/4)=1/2",
+            "fallback": "The corrections cancel across the row."
+          }
+        ],
+        "takeaway": "The barrier changes relative logits. A uniform row receives zero correction.",
+        "boundary": "The sign described here refers to the correction. The base objective contributes its own derivative."
+      },
+      "proof_bridge": {
+        "title": "Check the full differential",
+        "summary": "Existence of coordinate derivatives alone would leave a gap in an assertion about the gradient. Positive softmax entries give differentiability of the log sum.",
+        "steps": [
+          {
+            "title": "Establish differentiability",
+            "detail": "Each entry is positive and differentiable, so its logarithm is differentiable too.",
+            "math": "p_{sa}>0",
+            "fallback": "The logarithms are evaluated away from zero."
+          },
+          {
+            "title": "Expand a direction",
+            "detail": "Write a direction as its coordinate basis combination.",
+            "math": "v=\\sum_{s,a}v_{sa}e_{sa}",
+            "fallback": "Every table has a coordinate expansion."
+          },
+          {
+            "title": "Apply the differential",
+            "detail": "Linearity gives the pairing for an arbitrary direction.",
+            "math": "DL[v]=\\sum_{s,a}v_{sa}\\partial_{sa}L",
+            "fallback": "This verifies the table represents the derivative."
+          }
+        ],
+        "boundary": "The calculation identifies a first derivative at the specified table. It does not supply a uniform smoothness constant."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Coordinate derivative of a log probability"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "The return gradient"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-ascent",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equations (10.5) and (10.6)"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Normalized discounted visitation under the training law."
+        },
+        {
+          "term": "p, A",
+          "meaning": "Current action probability and advantage."
+        },
+        {
+          "term": "G",
+          "meaning": "Selected coordinate of the regularized gradient."
+        },
+        {
+          "term": "n, m",
+          "meaning": "State and action counts."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate both terms at the current table",
+        "kind": "Exact barrier ascent",
+        "steps": [
+          {
+            "title": "Compute the value term",
+            "detail": "Use the policy gradient identity with normalized visitation.",
+            "math": "D=\\frac{d(s)pA}{1-\\gamma}",
+            "fallback": "The discount gap appears once."
+          },
+          {
+            "title": "Compute the barrier",
+            "detail": "Compare this action with a uniform action in the same row.",
+            "math": "B=\\frac\\kappa n(1/m-p)",
+            "fallback": "Every state has the same row coefficient."
+          },
+          {
+            "title": "Add the full gradient step",
+            "detail": "Scale both terms by the step size.",
+            "math": "\\theta'_{sa}=\\theta_{sa}+\\eta(D+B)",
+            "fallback": "The next logit adds the complete increment."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.barrier_advantage",
+        "BanditRLProof.PolicyGradient.barrier_ascent_entry"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equation (10.6)",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "G=\\frac{d(s)pA}{1-\\gamma}+\\frac\\kappa n(1/m-p)",
+          "fallback": "The regularized coordinate is the sum of the visitation-weighted advantage term and the uniform-row correction.",
+          "plain": "The regularized coordinate is the sum of the visitation-weighted advantage term and the uniform-row correction.",
+          "relationship": "Use the exact differential of the return and the log-sum identity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite discounted Markov model with singleton-measurable states and actions, unit-range rewards, probability initialization and unrestricted real logits.",
+            "assumptions": "Discount from zero up to one excluded and rewards from zero to one.",
+            "parameters": "Every initial probability, table and coordinate.",
+            "guarantee": "The regularized coordinate is the sum of the visitation-weighted advantage term and the uniform-row correction.",
+            "evaluation": "Compare the first step at zero logits across weights and evaluate an unvisited row away from uniformity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every sign of the advantage is allowed."
+          }
+        },
+        {
+          "label": "Equation (10.5)",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "z_{t+1}(s,a)=z_t(s,a)+\\eta G_t",
+          "fallback": "The recursion adds the full regularized gradient at the current table.",
+          "plain": "The recursion adds the full regularized gradient at the current table.",
+          "relationship": "Unfold the shared table recursion once.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite discounted Markov model with singleton-measurable states and actions, unit-range rewards, probability initialization and unrestricted real logits.",
+            "assumptions": "Finite tabular softmax model with the same training law.",
+            "parameters": "Any starting table, time, coordinate and constant step.",
+            "guarantee": "The recursion adds the full regularized gradient at the current table.",
+            "evaluation": "Compare the first step at zero logits across weights and evaluate an unvisited row away from uniformity."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positivity condition on the step is needed for the formula."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A state missing from training",
+        "intro": "Use two states, two actions, weight four and a rare action with probability one quarter in an unvisited state.",
+        "steps": [
+          {
+            "title": "Remove the return term",
+            "detail": "The current state has zero discounted visitation.",
+            "math": "d(s)=0\\quad\\Longrightarrow\\quad D=0",
+            "fallback": "No advantage signal enters this coordinate."
+          },
+          {
+            "title": "Keep the barrier",
+            "detail": "That same row is included in the uniform average.",
+            "math": "B=2(1/2-1/4)=1/2",
+            "fallback": "The correction remains positive."
+          },
+          {
+            "title": "Take a step",
+            "detail": "Use step size one tenth.",
+            "math": "\\theta'_{sa}-\\theta_{sa}=1/20",
+            "fallback": "The logit increases by one twentieth."
+          }
+        ],
+        "takeaway": "An unvisited row can be pulled toward uniformity even without information about its rewards.",
+        "boundary": "Changing an uncovered row through the barrier gives no value guarantee there."
+      },
+      "proof_bridge": {
+        "title": "Connect the objective to the update",
+        "summary": "The base function is the discounted return. Its differential and the barrier derivative refer to the same real table.",
+        "steps": [
+          {
+            "title": "Specialize the base function",
+            "detail": "Use the training initial distribution.",
+            "math": "J(\\theta)=V^{\\pi_\\theta}(\\mu)",
+            "fallback": "The value is an ordinary discounted return."
+          },
+          {
+            "title": "Read the coordinate",
+            "detail": "Insert the return derivative from Lemma 10.2.",
+            "math": "G=D+B",
+            "fallback": "The gradient is the sum of two terms."
+          },
+          {
+            "title": "Unfold the trajectory",
+            "detail": "Apply this identity at the current time and the current table.",
+            "math": "z_{t+1}(s,a)=z_t(s,a)+\\eta G_t",
+            "fallback": "Each iteration evaluates the derivative before the update."
+          }
+        ],
+        "boundary": "This exact recurrence permits signed steps as an identity. It does not assert that every step improves the value."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Training state law"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "Lemma 10.2"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "Advantage bound"
         }
       ]
     }

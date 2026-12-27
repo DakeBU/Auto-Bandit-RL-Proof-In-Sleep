@@ -44256,7 +44256,7 @@
       "plain": "A real lower bound may be used in the energy cap for nonnegative s.",
       "math": "p_*(g)^2\\le2s(f(x)-b)",
       "intuition": "Compare b with the actual infimum.",
-      "why": "For a nonnegative scalar any real global lower bound enlarges the allowed gap. At a global minimum the original gap vanishes and only the zero slope remains.",
+      "why": "For a nonnegative scalar, any real global lower bound can replace the infimum. At a global minimum in V the gap vanishes and only the zero slope remains.",
       "position": "Relax the global floor",
       "proof_idea": "Compare b with the actual infimum.",
       "lean_notes": "The floor must hold on the whole space.",
@@ -44274,7 +44274,7 @@
       "plain": "At a global minimum in V the only supporting slope is zero.",
       "math": "\\partial f(x)=\\{0\\}",
       "intuition": "The squared dual norm is bounded by the zero gap.",
-      "why": "For a nonnegative scalar any real global lower bound enlarges the allowed gap. At a global minimum the original gap vanishes and only the zero slope remains.",
+      "why": "For a nonnegative scalar, any real global lower bound can replace the infimum. At a global minimum in V the gap vanishes and only the zero slope remains.",
       "position": "All slopes vanish",
       "proof_idea": "The squared dual norm is bounded by the zero gap.",
       "lean_notes": "This conclusion does not require a sign restriction on s.",
@@ -44444,6 +44444,188 @@
       "lean_notes": "There is no assumption that the learner attains this cost.",
       "dependencies": [
         "BanditRL.OnlineSmallLoss.adaptive_small_loss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.uniform_row_expand",
+      "title": "Expand the uniform divergence",
+      "chapter": "rl-uniform-row-kl",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Uniform divergence is negative log cardinality minus mean log probability.",
+      "math": "K=-\\log m-\\frac1m\\sum_a\\log p(a)",
+      "intuition": "Split log ratios using strict positivity.",
+      "why": "The barrier gives each action the same weight inside the divergence. Small policy probabilities therefore incur a cost even when the policy rarely selects them.",
+      "position": "Expand the uniform divergence",
+      "proof_idea": "Split log ratios using strict positivity.",
+      "lean_notes": "The order of the two distributions is fixed.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.uniform_row_nonneg",
+      "title": "Nonnegative divergence",
+      "chapter": "rl-uniform-row-kl",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The uniform-to-policy divergence is nonnegative.",
+      "math": "K\\ge0",
+      "intuition": "Use the tangent bound for each reversed log ratio.",
+      "why": "The barrier gives each action the same weight inside the divergence. Small policy probabilities therefore incur a cost even when the policy rarely selects them.",
+      "position": "Nonnegative divergence",
+      "proof_idea": "Use the tangent bound for each reversed log ratio.",
+      "lean_notes": "All rows are normalized.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.uniform_row_zero",
+      "title": "Zero logits",
+      "chapter": "rl-uniform-row-kl",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A uniform softmax row incurs zero penalty.",
+      "math": "K(0)=0",
+      "intuition": "Normalize identical exponential weights.",
+      "why": "The barrier gives each action the same weight inside the divergence. Small policy probabilities therefore incur a cost even when the policy rarely selects them.",
+      "position": "Zero logits",
+      "proof_idea": "Normalize identical exponential weights.",
+      "lean_notes": "This includes a single action.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_average",
+      "title": "Two forms of the objective",
+      "chapter": "rl-barrier-objective",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The expanded log objective equals the base objective minus the uniform average penalty.",
+      "math": "L=J-\\frac\\kappa n\\sum_s K_s",
+      "intuition": "Collect the log-cardinality terms.",
+      "why": "The log-cardinality constant makes the barrier vanish at a uniform policy. It matters when comparing objective values at the start of optimization.",
+      "position": "Two forms of the objective",
+      "proof_idea": "Collect the log-cardinality terms.",
+      "lean_notes": "The expanded form includes +κ log |A|. This term is constant in the logits.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.uniform_row_expand"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_bounds",
+      "title": "Initial and upper bounds",
+      "chapter": "rl-barrier-objective",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For nonnegative weight the objective is bounded by the original and agrees at zero logits.",
+      "math": "L\\le J,\\qquad L(0)=J(0)",
+      "intuition": "Use row nonnegativity and the uniform equality.",
+      "why": "The log-cardinality constant makes the barrier vanish at a uniform policy. It matters when comparing objective values at the start of optimization.",
+      "position": "Initial and upper bounds",
+      "proof_idea": "Use row nonnegativity and the uniform equality.",
+      "lean_notes": "No differentiability is needed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_average",
+        "BanditRLProof.PolicyGradient.uniform_row_nonneg",
+        "BanditRLProof.PolicyGradient.uniform_row_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.row_log_sum",
+      "title": "Differentiate the full log sum",
+      "chapter": "rl-barrier-gradient",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative of the unscaled log sum is one minus m times the selected probability.",
+      "math": "\\partial_{sa}H=1-mp",
+      "intuition": "Add the scores across one row.",
+      "why": "Vary one logit and sum the resulting scores. One indicator survives, while every action in the row contributes the same subtraction.",
+      "position": "Differentiate the full log sum",
+      "proof_idea": "Add the scores across one row.",
+      "lean_notes": "Terms from other states vanish.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.logit_log_derivative"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_pairing",
+      "title": "Pair with every direction",
+      "chapter": "rl-barrier-gradient",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The regularized table has a continuous linear derivative given by the coordinate pairing.",
+      "math": "DL[v]=\\sum_{s,a}v_{sa}\\partial_{sa}L",
+      "intuition": "Establish differentiability before using the basis expansion.",
+      "why": "Vary one logit and sum the resulting scores. One indicator survives, while every action in the row contributes the same subtraction.",
+      "position": "Pair with every direction",
+      "proof_idea": "Establish differentiability before using the basis expansion.",
+      "lean_notes": "The base objective is differentiable at this table.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.table_pairing"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_gradient",
+      "title": "Coordinate correction",
+      "chapter": "rl-barrier-gradient",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The correction equals (κ/n) times the difference between the uniform probability and the current probability.",
+      "math": "\\partial_{sa}L=\\partial_{sa}J+\\Delta",
+      "intuition": "Scale the log derivative and add the base contribution.",
+      "why": "Vary one logit and sum the resulting scores. One indicator survives, while every action in the row contributes the same subtraction.",
+      "position": "Coordinate correction",
+      "proof_idea": "Scale the log derivative and add the base contribution.",
+      "lean_notes": "The constant contributes zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.row_log_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_advantage",
+      "title": "Equation (10.6)",
+      "chapter": "rl-barrier-ascent",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The regularized coordinate is the sum of the visitation-weighted advantage term and the uniform-row correction.",
+      "math": "G=\\frac{d(s)pA}{1-\\gamma}+\\frac\\kappa n(1/m-p)",
+      "intuition": "Use the exact differential of the return and the log-sum identity.",
+      "why": "The value term uses the normalized probability of visiting the state. The barrier term divides by the number of states even when visitation is zero.",
+      "position": "Equation (10.6)",
+      "proof_idea": "Use the exact differential of the return and the log-sum identity.",
+      "lean_notes": "Every sign of the advantage is allowed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_gradient",
+        "BanditRLProof.PolicyGradient.lemma_10_2",
+        "BanditRLProof.PolicyGradient.return_pairing"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_ascent_entry",
+      "title": "Equation (10.5)",
+      "chapter": "rl-barrier-ascent",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The recursion adds the full regularized gradient at the current table.",
+      "math": "z_{t+1}(s,a)=z_t(s,a)+\\eta G_t",
+      "intuition": "Unfold the shared table recursion once.",
+      "why": "The value term uses the normalized probability of visiting the state. The barrier term divides by the number of states even when visitation is zero.",
+      "position": "Equation (10.5)",
+      "proof_idea": "Unfold the shared table recursion once.",
+      "lean_notes": "No positivity condition on the step is needed for the formula.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_advantage"
       ]
     }
   ]

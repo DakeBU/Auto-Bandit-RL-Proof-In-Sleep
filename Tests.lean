@@ -767,3 +767,7 @@ import Tests.OnlineSmallRoot
 import Tests.OnlineSmallImplicit
 import Tests.OnlinePlayedEnergy
 import Tests.OnlineSmallRegret
+import Tests.UniformRowKL
+import Tests.BarrierObjective
+import Tests.BarrierGradient
+import Tests.BarrierAscent
