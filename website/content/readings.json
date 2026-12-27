@@ -146438,6 +146438,858 @@
           "sections": "Three free coordinates per policy row"
         }
       ]
+    },
+    {
+      "slug": "online-sign-cube",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.1, splitting the finite sign average"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "A Boolean word."
+        },
+        {
+          "term": "S(w)",
+          "meaning": "The sum of its signed entries."
+        },
+        {
+          "term": "Mₙ",
+          "meaning": "The uniform mean over all words of length n."
+        }
+      ],
+      "algorithm": {
+        "title": "Pair the two extensions",
+        "kind": "Split a Boolean word",
+        "steps": [
+          {
+            "title": "Remove one slot",
+            "detail": "Fix all other coordinates.",
+            "math": "w\\in\\{0,1\\}^{n}",
+            "fallback": "There are two ways to fill the missing slot."
+          },
+          {
+            "title": "Evaluate both choices",
+            "detail": "Call the two completed words u and v.",
+            "math": "(f(u)+f(v))/2",
+            "fallback": "Each bit contributes equally."
+          },
+          {
+            "title": "Average again",
+            "detail": "Give every shorter word its uniform mass.",
+            "math": "2^{-n}/2=2^{-(n+1)}",
+            "fallback": "Every longer word appears once."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.cube_split",
+        "BanditRL.OnlineLower.walk_insert",
+        "BanditRL.OnlineLower.walk_lattice"
+      ],
+      "source_theorems": [
+        {
+          "label": "Pair a coordinate",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "M_{n+1}f=M_n((f_++f_-)/2)",
+          "fallback": "Every function of a uniform word can be averaged by inserting both signs at a chosen coordinate.",
+          "plain": "Every function of a uniform word can be averaged by inserting both signs at a chosen coordinate.",
+          "relationship": "Reindex by the inserted bit and the shorter word.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A word of length n contains independent fair bits. True contributes one to the sum and false contributes negative one. Every word has weight one divided by two to the power n.",
+            "assumptions": "The two values of a bit have equal weight.",
+            "parameters": "A length n, a slot among n plus one and a real function on the longer words.",
+            "guarantee": "Every function of a uniform word can be averaged by inserting both signs at a chosen coordinate.",
+            "evaluation": "What stays fixed when we split at a chosen coordinate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The remaining word retains its order."
+          }
+        },
+        {
+          "label": "Insert a sign",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "S(u)=S(w)+e",
+          "fallback": "The signed sum increases by the inserted sign.",
+          "plain": "The signed sum increases by the inserted sign.",
+          "relationship": "Split the sum at the chosen slot.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A word of length n contains independent fair bits. True contributes one to the sum and false contributes negative one. Every word has weight one divided by two to the power n.",
+            "assumptions": "The completed word u is formed by inserting a bit of sign e.",
+            "parameters": "Any shorter word w and insertion slot.",
+            "guarantee": "The signed sum increases by the inserted sign.",
+            "evaluation": "What stays fixed when we split at a chosen coordinate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All other summands occur exactly once."
+          }
+        },
+        {
+          "label": "Integer support",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "S(w)\\in\\mathbb Z",
+          "fallback": "Every finite sign sum is an integer viewed in the reals.",
+          "plain": "Every finite sign sum is an integer viewed in the reals.",
+          "relationship": "Sum integer representatives of the signs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A word of length n contains independent fair bits. True contributes one to the sum and false contributes negative one. Every word has weight one divided by two to the power n.",
+            "assumptions": "Each entry contributes one or negative one.",
+            "parameters": "A word of any finite length.",
+            "guarantee": "Every finite sign sum is an integer viewed in the reals.",
+            "evaluation": "What stays fixed when we split at a chosen coordinate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes the empty word."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Change the middle bit",
+        "intro": "Keep a positive sign on the left and a negative sign on the right.",
+        "steps": [
+          {
+            "title": "Start with two bits",
+            "detail": "The endpoints cancel.",
+            "math": "1-1=0",
+            "fallback": "The shorter word has sum zero."
+          },
+          {
+            "title": "Insert a positive bit",
+            "detail": "Put it between the fixed ends.",
+            "math": "1+1-1=1",
+            "fallback": "The sum increases by one."
+          },
+          {
+            "title": "Insert a negative bit",
+            "detail": "Leave the fixed ends unchanged.",
+            "math": "1-1-1=-1",
+            "fallback": "The average sum is zero while both absolute sums are one."
+          }
+        ],
+        "takeaway": "Pairing can cancel a signed term without cancelling its absolute value.",
+        "boundary": "The empty word has a single realization and sum zero."
+      },
+      "proof_bridge": {
+        "title": "Use the coordinate decomposition",
+        "summary": "The same finite decomposition works at every position.",
+        "steps": [
+          {
+            "title": "Index all words",
+            "detail": "Choose a shorter word and a bit.",
+            "math": "2^n\\cdot 2=2^{n+1}",
+            "fallback": "Insertion gives a bijection."
+          },
+          {
+            "title": "Separate one sign",
+            "detail": "The other signs keep their order.",
+            "math": "S(u)=S(w)+e",
+            "fallback": "The inserted sign is e."
+          },
+          {
+            "title": "Locate the sum",
+            "detail": "Each summand is an integer.",
+            "math": "S(u)\\in\\mathbb Z",
+            "fallback": "This matters for the next central difference."
+          }
+        ],
+        "boundary": "This average uses the uniform Boolean cube. Other bit laws generally need different weights."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 296 / PDF p. 308",
+          "pdf_page": 308,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=308",
+          "sections": "The general Khintchine inequality"
+        }
+      ]
+    },
+    {
+      "slug": "online-walk-slope",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.1, absolute values on the sign lattice"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "The current real position."
+        },
+        {
+          "term": "D(s)",
+          "meaning": "Half the difference of the two neighboring absolute values."
+        },
+        {
+          "term": "Aₙ",
+          "meaning": "The mean absolute sum of n fair signs."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the two neighbors",
+        "kind": "Absolute values on a lattice",
+        "steps": [
+          {
+            "title": "Move one step",
+            "detail": "Evaluate both neighboring absolute values.",
+            "math": "|s+1|,\\ |s-1|",
+            "fallback": "The possible positions differ by two."
+          },
+          {
+            "title": "Take their difference",
+            "detail": "Scale by a half.",
+            "math": "D(s)=\\frac{|s+1|-|s-1|}{2}",
+            "fallback": "The result lies between negative one and one."
+          },
+          {
+            "title": "Recover the magnitude",
+            "detail": "At an integer z, multiply by z.",
+            "math": "zD(z)=|z|",
+            "fallback": "Zero satisfies the identity as well."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.walk_slope_lattice",
+        "BanditRL.OnlineLower.walk_slope_identity",
+        "BanditRL.OnlineLower.walk_absolute_step",
+        "BanditRL.OnlineLower.walk_absolute_remove"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lattice identity",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "zD(z)=|z|",
+          "fallback": "At an integer the position times its central difference equals the absolute position.",
+          "plain": "At an integer the position times its central difference equals the absolute position.",
+          "relationship": "Split into negative, zero and positive integer cases.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write D(s) for half the difference of the absolute values of s plus one and s minus one. Write Aₙ for the mean absolute position after n fair signs.",
+            "assumptions": "The position z is an integer.",
+            "parameters": "Any sign and magnitude of z.",
+            "guarantee": "At an integer the position times its central difference equals the absolute position.",
+            "evaluation": "Which identity breaks if the walk lands at one half?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "One half is a counterexample over all reals."
+          }
+        },
+        {
+          "label": "One contribution",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "eD(s)=B(s)-|s-e|",
+          "fallback": "The signed central difference equals the average of the two neighboring magnitudes minus the magnitude with that sign removed.",
+          "plain": "The signed central difference equals the average of the two neighboring magnitudes minus the magnitude with that sign removed.",
+          "relationship": "Evaluate both signs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write D(s) for half the difference of the absolute values of s plus one and s minus one. Write Aₙ for the mean absolute position after n fair signs.",
+            "assumptions": "A real position s and a Boolean sign e.",
+            "parameters": "The sign is one or negative one.",
+            "guarantee": "The signed central difference equals the average of the two neighboring magnitudes minus the magnitude with that sign removed.",
+            "evaluation": "Which identity breaks if the walk lands at one half?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here B denotes the mean of the two neighboring magnitudes."
+          }
+        },
+        {
+          "label": "Add one sign",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "A_{n+1}=M_n(B(S))",
+          "fallback": "The average absolute position after one more sign is the mean of the neighboring magnitudes.",
+          "plain": "The average absolute position after one more sign is the mean of the neighboring magnitudes.",
+          "relationship": "Pair the two possible final signs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write D(s) for half the difference of the absolute values of s plus one and s minus one. Write Aₙ for the mean absolute position after n fair signs.",
+            "assumptions": "Uniform independent signs.",
+            "parameters": "Any nonnegative number n of original signs.",
+            "guarantee": "The average absolute position after one more sign is the mean of the neighboring magnitudes.",
+            "evaluation": "Which identity breaks if the walk lands at one half?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "M denotes the finite uniform mean."
+          }
+        },
+        {
+          "label": "Delete one sign",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "M_{n+1}|S-e_i|=A_n",
+          "fallback": "Deleting a specified sign leaves the mean absolute position for a word one step shorter.",
+          "plain": "Deleting a specified sign leaves the mean absolute position for a word one step shorter.",
+          "relationship": "Split at that coordinate and cancel its contribution in both cases.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write D(s) for half the difference of the absolute values of s plus one and s minus one. Write Aₙ for the mean absolute position after n fair signs.",
+            "assumptions": "A uniform word with at least one sign.",
+            "parameters": "Choose any of its n plus one slots.",
+            "guarantee": "Deleting a specified sign leaves the mean absolute position for a word one step shorter.",
+            "evaluation": "Which identity breaks if the walk lands at one half?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every choice of the deleted coordinate works."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Compare an integer with a half-integer",
+        "intro": "The kink at zero matters when the two neighbors lie on opposite sides.",
+        "steps": [
+          {
+            "title": "Integer position",
+            "detail": "At negative two the slope is negative one.",
+            "math": "(-2)D(-2)=2",
+            "fallback": "The product is the magnitude."
+          },
+          {
+            "title": "Fractional position",
+            "detail": "The neighbors of one half have magnitudes three halves and one half.",
+            "math": "D(1/2)=1/2",
+            "fallback": "The central difference is fractional."
+          },
+          {
+            "title": "Multiply",
+            "detail": "The product falls short of the magnitude.",
+            "math": "(1/2)D(1/2)=1/4",
+            "fallback": "The unrestricted lattice identity fails."
+          }
+        ],
+        "takeaway": "The walk sum has precisely the integral support needed for this argument.",
+        "boundary": "At zero the product vanishes even though the absolute value has no ordinary derivative there."
+      },
+      "proof_bridge": {
+        "title": "Remove the selected contribution",
+        "summary": "The central difference is a finite difference, so it can be used even at the kink.",
+        "steps": [
+          {
+            "title": "Fix the selected sign",
+            "detail": "Let e be its signed value.",
+            "math": "e\\in\\{-1,1\\}",
+            "fallback": "The position without this contribution is s minus e."
+          },
+          {
+            "title": "Average an extra sign",
+            "detail": "This increases the number of steps by one.",
+            "math": "B(s)=\\frac{|s+1|+|s-1|}{2}",
+            "fallback": "The fair average uses two equal weights."
+          },
+          {
+            "title": "Subtract the deleted position",
+            "detail": "Evaluate the two choices of e.",
+            "math": "eD(s)=B(s)-|s-e|",
+            "fallback": "Averaging now compares walk lengths two apart."
+          }
+        ],
+        "boundary": "The lattice identity uses integer positions. The separate formula for a specified sign holds at every real position."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 296 / PDF p. 308",
+          "pdf_page": 308,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=308",
+          "sections": "The general Khintchine inequality"
+        }
+      ]
+    },
+    {
+      "slug": "online-walk-recurrence",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.1, recurrence for the absolute walk"
+      },
+      "notation": [
+        {
+          "term": "Aₙ",
+          "meaning": "The mean absolute position after n signs."
+        },
+        {
+          "term": "D",
+          "meaning": "The central difference with unit step."
+        },
+        {
+          "term": "S",
+          "meaning": "The sum of the current n plus one signs."
+        }
+      ],
+      "algorithm": {
+        "title": "Count the existing positions",
+        "kind": "A two-step recurrence",
+        "steps": [
+          {
+            "title": "Include a new sign",
+            "detail": "Apply the average over two neighboring positions.",
+            "math": "M_{n+1}B(S)=A_{n+2}",
+            "fallback": "The current word already contains n plus one signs."
+          },
+          {
+            "title": "Remove a chosen sign",
+            "detail": "The shorter word has length n.",
+            "math": "M_{n+1}|S-e_i|=A_n",
+            "fallback": "The index i is fixed."
+          },
+          {
+            "title": "Sum all contributions",
+            "detail": "There are n plus one coordinates.",
+            "math": "A_{n+1}=(n+1)(A_{n+2}-A_n)",
+            "fallback": "The lattice identity identifies their total with the magnitude."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.walk_absolute_contribution",
+        "BanditRL.OnlineLower.walk_absolute_recurrence",
+        "BanditRL.OnlineLower.walk_absolute_nonneg",
+        "BanditRL.OnlineLower.walk_absolute_monotone",
+        "BanditRL.OnlineLower.walk_absolute_initial"
+      ],
+      "source_theorems": [
+        {
+          "label": "Mean contribution",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "M_{n+1}(e_iD(S))=A_{n+2}-A_n",
+          "fallback": "Each coordinate contributes the difference between two absolute means.",
+          "plain": "Each coordinate contributes the difference between two absolute means.",
+          "relationship": "Add a fresh sign and delete the selected one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Aₙ denote the mean absolute position after n independent fair signs. At the full position S of a word of length n plus one, the central difference D(S) converts S into its magnitude when multiplied by S.",
+            "assumptions": "A word of n plus one independent fair signs.",
+            "parameters": "Any coordinate i.",
+            "guarantee": "Each coordinate contributes the difference between two absolute means.",
+            "evaluation": "Why is the multiplicative factor n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both expectations are uniform cube means."
+          }
+        },
+        {
+          "label": "Two-step identity",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "A_{n+1}=(n+1)(A_{n+2}-A_n)",
+          "fallback": "The mean at the intermediate length equals that length times the two-step increase.",
+          "plain": "The mean at the intermediate length equals that length times the two-step increase.",
+          "relationship": "Sum the contributions and use the integer identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Aₙ denote the mean absolute position after n independent fair signs. At the full position S of a word of length n plus one, the central difference D(S) converts S into its magnitude when multiplied by S.",
+            "assumptions": "The walk has unit signed steps.",
+            "parameters": "Any natural n.",
+            "guarantee": "The mean at the intermediate length equals that length times the two-step increase.",
+            "evaluation": "Why is the multiplicative factor n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At n equal to zero the coefficient is one."
+          }
+        },
+        {
+          "label": "Nonnegativity",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "0\\le A_n",
+          "fallback": "The mean of the magnitudes is nonnegative.",
+          "plain": "The mean of the magnitudes is nonnegative.",
+          "relationship": "Each summand is nonnegative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Aₙ denote the mean absolute position after n independent fair signs. At the full position S of a word of length n plus one, the central difference D(S) converts S into its magnitude when multiplied by S.",
+            "assumptions": "A finite uniform sign law.",
+            "parameters": "Any natural n.",
+            "guarantee": "The mean of the magnitudes is nonnegative.",
+            "evaluation": "Why is the multiplicative factor n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This permits taking square roots later."
+          }
+        },
+        {
+          "label": "Monotonicity",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "A_n\\le A_{n+1}",
+          "fallback": "An additional fair sign cannot decrease the mean magnitude.",
+          "plain": "An additional fair sign cannot decrease the mean magnitude.",
+          "relationship": "Apply the triangle inequality to the two neighbors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Aₙ denote the mean absolute position after n independent fair signs. At the full position S of a word of length n plus one, the central difference D(S) converts S into its magnitude when multiplied by S.",
+            "assumptions": "Both inserted signs have equal weight.",
+            "parameters": "Any natural n.",
+            "guarantee": "An additional fair sign cannot decrease the mean magnitude.",
+            "evaluation": "Why is the multiplicative factor n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Ties are allowed."
+          }
+        },
+        {
+          "label": "Initial data",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "A_0=0,\\quad A_1=1",
+          "fallback": "The empty and one-step values are zero and one.",
+          "plain": "The empty and one-step values are zero and one.",
+          "relationship": "Evaluate the empty word and split the one-bit word.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Aₙ denote the mean absolute position after n independent fair signs. At the full position S of a word of length n plus one, the central difference D(S) converts S into its magnitude when multiplied by S.",
+            "assumptions": "The empty word has weight one.",
+            "parameters": "Lengths zero and one.",
+            "guarantee": "The empty and one-step values are zero and one.",
+            "evaluation": "Why is the multiplicative factor n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The recurrence then determines all later means."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first repeated mean",
+        "intro": "Start at zero and take steps of length one.",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "The first sign always has magnitude one.",
+            "math": "A_0=0,\\quad A_1=1",
+            "fallback": "There is no sign in the empty word."
+          },
+          {
+            "title": "Use n equal to zero",
+            "detail": "Solve for the next unknown.",
+            "math": "A_2=A_0+A_1=1",
+            "fallback": "Half of the two-step paths cancel."
+          },
+          {
+            "title": "Use n equal to one",
+            "detail": "The next increase is one half.",
+            "math": "A_3=A_1+A_2/2=3/2",
+            "fallback": "The following value is again three halves."
+          }
+        ],
+        "takeaway": "Alternating increases and ties are consistent with a nondecreasing sequence.",
+        "boundary": "An individual path can get closer to zero after a step."
+      },
+      "proof_bridge": {
+        "title": "Check the recurrence and monotonicity separately",
+        "summary": "The recurrence uses a finite sum identity. Monotonicity follows from the triangle inequality.",
+        "steps": [
+          {
+            "title": "Exchange the sums",
+            "detail": "Average and sum over coordinates in either order.",
+            "math": "\\sum_i e_i D(S)=S D(S)",
+            "fallback": "The slope depends on the full word."
+          },
+          {
+            "title": "Use integrality",
+            "detail": "The sum S is an integer.",
+            "math": "S D(S)=|S|",
+            "fallback": "Average both sides."
+          },
+          {
+            "title": "Compare neighbors",
+            "detail": "Their midpoint is the old position.",
+            "math": "|s|\\le (|s+1|+|s-1|)/2",
+            "fallback": "Average over the old position."
+          }
+        ],
+        "boundary": "Monotonicity is weak. Consecutive means can be equal."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 296 / PDF p. 308",
+          "pdf_page": 308,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=308",
+          "sections": "The general Khintchine inequality"
+        }
+      ]
+    },
+    {
+      "slug": "online-fair-walk",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 51 / PDF p. 63",
+        "pdf_page": 63,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.1, equal-weight sign moment"
+      },
+      "notation": [
+        {
+          "term": "Aₙ",
+          "meaning": "Mean magnitude after n signs."
+        },
+        {
+          "term": "Pₙ",
+          "meaning": "The product of the means at n and n plus one."
+        },
+        {
+          "term": "D",
+          "meaning": "The diameter of the feasible set in the later application."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the product",
+        "kind": "A sharp equal-weight estimate",
+        "steps": [
+          {
+            "title": "Start at one",
+            "detail": "The first two means are one.",
+            "math": "P_1=A_1 A_2=1",
+            "fallback": "The product lower bound starts at a positive index."
+          },
+          {
+            "title": "Take the difference",
+            "detail": "Use the recurrence at the intermediate length.",
+            "math": "P_{n+1}-P_n=A_{n+1}^2/(n+1)",
+            "fallback": "The larger mean dominates the smaller one."
+          },
+          {
+            "title": "Induct",
+            "detail": "A product lower bound gives an increment of at least one half.",
+            "math": "P_n\\ge(n+1)/2",
+            "fallback": "The next product meets its target."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.walk_absolute_product",
+        "BanditRL.OnlineLower.walk_absolute_square",
+        "BanditRL.OnlineLower.walk_equal_weight_lower"
+      ],
+      "source_theorems": [
+        {
+          "label": "Consecutive product",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "(n+1)/2\\le A_nA_{n+1}",
+          "fallback": "From the first positive index onward the product grows at least linearly.",
+          "plain": "From the first positive index onward the product grows at least linearly.",
+          "relationship": "Use the recurrence and the preceding product bound to lower-bound its increment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The finite fair walk has nonnegative nondecreasing absolute means Aₙ. The recurrence relates their two-step differences.",
+            "assumptions": "The starting length n is at least one.",
+            "parameters": "Every such natural n.",
+            "guarantee": "From the first positive index onward the product grows at least linearly.",
+            "evaluation": "Where is the square-root estimate tight for a positive walk length?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement would fail at zero."
+          }
+        },
+        {
+          "label": "Square estimate",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "n/2\\le A_n^2",
+          "fallback": "The square of the absolute mean is at least half the length.",
+          "plain": "The square of the absolute mean is at least half the length.",
+          "relationship": "Use the preceding product when n is at least two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The finite fair walk has nonnegative nondecreasing absolute means Aₙ. The recurrence relates their two-step differences.",
+            "assumptions": "Unit fair signs.",
+            "parameters": "All natural lengths.",
+            "guarantee": "The square of the absolute mean is at least half the length.",
+            "evaluation": "Where is the square-root estimate tight for a positive walk length?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero and one are checked directly."
+          }
+        },
+        {
+          "label": "Equal-weight moment",
+          "pages": "printed 51 / PDF 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "math": "\\sqrt{n/2}\\le M_n|S|",
+          "fallback": "The mean absolute sum of n independent fair signs is at least the square root of half the length.",
+          "plain": "The mean absolute sum of n independent fair signs is at least the square root of half the length.",
+          "relationship": "Take the nonnegative square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The finite fair walk has nonnegative nondecreasing absolute means Aₙ. The recurrence relates their two-step differences.",
+            "assumptions": "The uniform Boolean product law with unit coefficients.",
+            "parameters": "All natural lengths, including zero.",
+            "guarantee": "The mean absolute sum of n independent fair signs is at least the square root of half the length.",
+            "evaluation": "Where is the square-root estimate tight for a positive walk length?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the special input used in the proof of Theorem 5.1."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two signs attain the lower bound",
+        "intro": "Group the four paths by whether their signs agree.",
+        "steps": [
+          {
+            "title": "Equal signs",
+            "detail": "The two outer paths both have magnitude two.",
+            "math": "|1+1|=|-1-1|=2",
+            "fallback": "Each outer path has mass one quarter."
+          },
+          {
+            "title": "Different signs",
+            "detail": "Both remaining paths cancel.",
+            "math": "|1-1|=|-1+1|=0",
+            "fallback": "Their total mass is one half."
+          },
+          {
+            "title": "Average",
+            "detail": "The mean equals the claimed bound.",
+            "math": "A_2=1=\\sqrt{2/2}",
+            "fallback": "A larger uniform coefficient would fail here."
+          }
+        ],
+        "takeaway": "The estimate is sharp even though some paths have zero magnitude.",
+        "boundary": "At n equal to zero the moment bound still holds, while the proposed product lower bound would read zero at least one half."
+      },
+      "proof_bridge": {
+        "title": "Pass from a product to regret",
+        "summary": "For lengths at least two use the preceding product. Check zero and one directly.",
+        "steps": [
+          {
+            "title": "Bound the square",
+            "detail": "Use nonnegativity and monotonicity.",
+            "math": "A_n^2\\ge A_{n-1}A_n\\ge n/2",
+            "fallback": "This argument uses n at least two."
+          },
+          {
+            "title": "Take a square root",
+            "detail": "The mean is nonnegative.",
+            "math": "A_n\\ge\\sqrt{n/2}",
+            "fallback": "The endpoint cases also satisfy this estimate."
+          },
+          {
+            "title": "Scale for the application",
+            "detail": "Multiply by the nonnegative factor LD divided by two.",
+            "math": "(LD/2)A_n\\ge \\sqrt{2}LD\\sqrt n/4",
+            "fallback": "A separate comparator argument supplies the factor LD divided by two."
+          }
+        ],
+        "boundary": "This calculation covers the first absolute moment with all weights one. General coefficients and arbitrary positive moments in Theorem A.14 require other arguments."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "The bounded online linear problem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 296 / PDF p. 308",
+          "pdf_page": 308,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=308",
+          "sections": "The general Khintchine inequality"
+        }
+      ]
     }
   ]
 }

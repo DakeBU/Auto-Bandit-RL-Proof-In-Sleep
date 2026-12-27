@@ -1517,3 +1517,7 @@ import BanditRLProof.RL.ChainOpenRows
 import BanditRLProof.RL.LocalDerivativeAgreement
 import BanditRLProof.RL.ChainTableAgreement
 import BanditRLProof.RL.ChainReturnDecay
+import BanditRLProof.OnlineSignCube
+import BanditRLProof.OnlineWalkSlope
+import BanditRLProof.OnlineWalkRecurrence
+import BanditRLProof.OnlineFairWalk

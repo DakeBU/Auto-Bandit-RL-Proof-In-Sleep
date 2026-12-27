@@ -51685,6 +51685,287 @@
         "BanditRLProof.PolicyGradient.chain_return_derivative_unique",
         "BanditRLProof.PolicyGradient.chain_objective_decay"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.cube_split",
+      "title": "Pair a coordinate",
+      "chapter": "online-sign-cube",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every function of a uniform word can be averaged by inserting both signs at a chosen coordinate.",
+      "math": "M_{n+1}f=M_n((f_++f_-)/2)",
+      "intuition": "Reindex by the inserted bit and the shorter word.",
+      "why": "Remove a selected slot, keep all the other bits in order and average the two possible insertions. This lets the proof pair outcomes even when the selected slot is in the middle of a word.",
+      "position": "Pair a coordinate",
+      "proof_idea": "Reindex by the inserted bit and the shorter word.",
+      "lean_notes": "The remaining word retains its order.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_insert",
+      "title": "Insert a sign",
+      "chapter": "online-sign-cube",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The signed sum increases by the inserted sign.",
+      "math": "S(u)=S(w)+e",
+      "intuition": "Split the sum at the chosen slot.",
+      "why": "Remove a selected slot, keep all the other bits in order and average the two possible insertions. This lets the proof pair outcomes even when the selected slot is in the middle of a word.",
+      "position": "Insert a sign",
+      "proof_idea": "Split the sum at the chosen slot.",
+      "lean_notes": "All other summands occur exactly once.",
+      "dependencies": [
+        "BanditRL.OnlineLower.cube_split"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_lattice",
+      "title": "Integer support",
+      "chapter": "online-sign-cube",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every finite sign sum is an integer viewed in the reals.",
+      "math": "S(w)\\in\\mathbb Z",
+      "intuition": "Sum integer representatives of the signs.",
+      "why": "Remove a selected slot, keep all the other bits in order and average the two possible insertions. This lets the proof pair outcomes even when the selected slot is in the middle of a word.",
+      "position": "Integer support",
+      "proof_idea": "Sum integer representatives of the signs.",
+      "lean_notes": "This includes the empty word.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_insert"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_slope_lattice",
+      "title": "Lattice identity",
+      "chapter": "online-walk-slope",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At an integer the position times its central difference equals the absolute position.",
+      "math": "zD(z)=|z|",
+      "intuition": "Split into negative, zero and positive integer cases.",
+      "why": "For a nonzero integer, this central difference recovers its sign. Multiplying by the position gives its absolute value. The corresponding identity can fail between lattice points.",
+      "position": "Lattice identity",
+      "proof_idea": "Split into negative, zero and positive integer cases.",
+      "lean_notes": "One half is a counterexample over all reals.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_lattice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_slope_identity",
+      "title": "One contribution",
+      "chapter": "online-walk-slope",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The signed central difference equals the average of the two neighboring magnitudes minus the magnitude with that sign removed.",
+      "math": "eD(s)=B(s)-|s-e|",
+      "intuition": "Evaluate both signs.",
+      "why": "For a nonzero integer, this central difference recovers its sign. Multiplying by the position gives its absolute value. The corresponding identity can fail between lattice points.",
+      "position": "One contribution",
+      "proof_idea": "Evaluate both signs.",
+      "lean_notes": "Here B denotes the mean of the two neighboring magnitudes.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_slope_lattice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_step",
+      "title": "Add one sign",
+      "chapter": "online-walk-slope",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The average absolute position after one more sign is the mean of the neighboring magnitudes.",
+      "math": "A_{n+1}=M_n(B(S))",
+      "intuition": "Pair the two possible final signs.",
+      "why": "For a nonzero integer, this central difference recovers its sign. Multiplying by the position gives its absolute value. The corresponding identity can fail between lattice points.",
+      "position": "Add one sign",
+      "proof_idea": "Pair the two possible final signs.",
+      "lean_notes": "M denotes the finite uniform mean.",
+      "dependencies": [
+        "BanditRL.OnlineLower.cube_split",
+        "BanditRL.OnlineLower.walk_insert"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_remove",
+      "title": "Delete one sign",
+      "chapter": "online-walk-slope",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Deleting a specified sign leaves the mean absolute position for a word one step shorter.",
+      "math": "M_{n+1}|S-e_i|=A_n",
+      "intuition": "Split at that coordinate and cancel its contribution in both cases.",
+      "why": "For a nonzero integer, this central difference recovers its sign. Multiplying by the position gives its absolute value. The corresponding identity can fail between lattice points.",
+      "position": "Delete one sign",
+      "proof_idea": "Split at that coordinate and cancel its contribution in both cases.",
+      "lean_notes": "Every choice of the deleted coordinate works.",
+      "dependencies": [
+        "BanditRL.OnlineLower.cube_split",
+        "BanditRL.OnlineLower.walk_insert"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_contribution",
+      "title": "Mean contribution",
+      "chapter": "online-walk-recurrence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each coordinate contributes the difference between two absolute means.",
+      "math": "M_{n+1}(e_iD(S))=A_{n+2}-A_n",
+      "intuition": "Add a fresh sign and delete the selected one.",
+      "why": "Each coordinate has the same mean signed contribution to the magnitude. Keeping the word length in that count yields a recurrence connecting three consecutive lengths.",
+      "position": "Mean contribution",
+      "proof_idea": "Add a fresh sign and delete the selected one.",
+      "lean_notes": "Both expectations are uniform cube means.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_slope_identity",
+        "BanditRL.OnlineLower.walk_absolute_step",
+        "BanditRL.OnlineLower.walk_absolute_remove"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_recurrence",
+      "title": "Two-step identity",
+      "chapter": "online-walk-recurrence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The mean at the intermediate length equals that length times the two-step increase.",
+      "math": "A_{n+1}=(n+1)(A_{n+2}-A_n)",
+      "intuition": "Sum the contributions and use the integer identity.",
+      "why": "Each coordinate has the same mean signed contribution to the magnitude. Keeping the word length in that count yields a recurrence connecting three consecutive lengths.",
+      "position": "Two-step identity",
+      "proof_idea": "Sum the contributions and use the integer identity.",
+      "lean_notes": "At n equal to zero the coefficient is one.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_absolute_contribution",
+        "BanditRL.OnlineLower.walk_lattice",
+        "BanditRL.OnlineLower.walk_slope_lattice"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_nonneg",
+      "title": "Nonnegativity",
+      "chapter": "online-walk-recurrence",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The mean of the magnitudes is nonnegative.",
+      "math": "0\\le A_n",
+      "intuition": "Each summand is nonnegative.",
+      "why": "Each coordinate has the same mean signed contribution to the magnitude. Keeping the word length in that count yields a recurrence connecting three consecutive lengths.",
+      "position": "Nonnegativity",
+      "proof_idea": "Each summand is nonnegative.",
+      "lean_notes": "This permits taking square roots later.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_absolute_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_monotone",
+      "title": "Monotonicity",
+      "chapter": "online-walk-recurrence",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "An additional fair sign cannot decrease the mean magnitude.",
+      "math": "A_n\\le A_{n+1}",
+      "intuition": "Apply the triangle inequality to the two neighbors.",
+      "why": "Each coordinate has the same mean signed contribution to the magnitude. Keeping the word length in that count yields a recurrence connecting three consecutive lengths.",
+      "position": "Monotonicity",
+      "proof_idea": "Apply the triangle inequality to the two neighbors.",
+      "lean_notes": "Ties are allowed.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_absolute_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_initial",
+      "title": "Initial data",
+      "chapter": "online-walk-recurrence",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The empty and one-step values are zero and one.",
+      "math": "A_0=0,\\quad A_1=1",
+      "intuition": "Evaluate the empty word and split the one-bit word.",
+      "why": "Each coordinate has the same mean signed contribution to the magnitude. Keeping the word length in that count yields a recurrence connecting three consecutive lengths.",
+      "position": "Initial data",
+      "proof_idea": "Evaluate the empty word and split the one-bit word.",
+      "lean_notes": "The recurrence then determines all later means.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_absolute_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_product",
+      "title": "Consecutive product",
+      "chapter": "online-fair-walk",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "From the first positive index onward the product grows at least linearly.",
+      "math": "(n+1)/2\\le A_nA_{n+1}",
+      "intuition": "Use the recurrence and the preceding product bound to lower-bound its increment.",
+      "why": "Compare consecutive products before comparing squares. Taking a nonnegative square root gives the equal-weight input to the bounded online linear lower bound.",
+      "position": "Consecutive product",
+      "proof_idea": "Use the recurrence and the preceding product bound to lower-bound its increment.",
+      "lean_notes": "The statement would fail at zero.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_absolute_recurrence",
+        "BanditRL.OnlineLower.walk_absolute_monotone",
+        "BanditRL.OnlineLower.walk_absolute_nonneg",
+        "BanditRL.OnlineLower.walk_absolute_initial"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_absolute_square",
+      "title": "Square estimate",
+      "chapter": "online-fair-walk",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The square of the absolute mean is at least half the length.",
+      "math": "n/2\\le A_n^2",
+      "intuition": "Use the preceding product when n is at least two.",
+      "why": "Compare consecutive products before comparing squares. Taking a nonnegative square root gives the equal-weight input to the bounded online linear lower bound.",
+      "position": "Square estimate",
+      "proof_idea": "Use the preceding product when n is at least two.",
+      "lean_notes": "Zero and one are checked directly.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_absolute_product",
+        "BanditRL.OnlineLower.walk_absolute_monotone",
+        "BanditRL.OnlineLower.walk_absolute_nonneg",
+        "BanditRL.OnlineLower.walk_absolute_initial"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.walk_equal_weight_lower",
+      "title": "Equal-weight moment",
+      "chapter": "online-fair-walk",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The mean absolute sum of n independent fair signs is at least the square root of half the length.",
+      "math": "\\sqrt{n/2}\\le M_n|S|",
+      "intuition": "Take the nonnegative square root.",
+      "why": "Compare consecutive products before comparing squares. Taking a nonnegative square root gives the equal-weight input to the bounded online linear lower bound.",
+      "position": "Equal-weight moment",
+      "proof_idea": "Take the nonnegative square root.",
+      "lean_notes": "This is the special input used in the proof of Theorem 5.1.",
+      "dependencies": [
+        "BanditRL.OnlineLower.walk_absolute_square",
+        "BanditRL.OnlineLower.walk_absolute_nonneg"
+      ]
     }
   ]
 }

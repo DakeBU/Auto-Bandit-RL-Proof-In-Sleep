@@ -904,3 +904,7 @@ import Tests.ChainOpenRows
 import Tests.LocalDerivativeAgreement
 import Tests.ChainTableAgreement
 import Tests.ChainReturnDecay
+import Tests.OnlineSignCube
+import Tests.OnlineWalkSlope
+import Tests.OnlineWalkRecurrence
+import Tests.OnlineFairWalk

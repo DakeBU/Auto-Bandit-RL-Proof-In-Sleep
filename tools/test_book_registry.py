@@ -80,6 +80,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-vector-square", "online-vector-descent", "online-vector-residual",
     "online-loss-boundary", "online-loss-charges", "online-curved-cost", "online-curved-energy", "online-curved-logarithm",
     "online-sigmoid-change", "online-log-margin", "online-log-margin-axis", "online-logistic-modulus",
+    "online-sign-cube", "online-walk-slope", "online-walk-recurrence", "online-fair-walk",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -4918,6 +4919,34 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_fair_walk_equal_sign_moment_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-sign-cube", (
+                "cube_split", "walk_insert", "walk_lattice",
+                "cubeMean", "walkSum",
+            )),
+            ("online-walk-slope", (
+                "walk_slope_lattice", "walk_slope_identity", "walk_absolute_step",
+                "walk_absolute_remove", "walkAbs", "walkSlope",
+            )),
+            ("online-walk-recurrence", (
+                "walk_absolute_contribution", "walk_absolute_recurrence", "walk_absolute_nonneg",
+                "walk_absolute_monotone", "walk_absolute_initial",
+            )),
+            ("online-fair-walk", (
+                "walk_absolute_product", "walk_absolute_square", "walk_equal_weight_lower",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
 
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
