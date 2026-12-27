@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 4.2.3, second and third displays, printed p. 44 / PDF p. 56",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=56"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let X and U be the cumulative played and comparator losses. Set A to the squared initial distance and r to the positive rate times the nonnegative self-bound coefficient.",
+    "No assumption that regret itself is positive enters the relaxation."
+  ],
+  "representation": [
+    "The second display requires a positive divisor. At rate product one there is no division to make.",
+    "The product condition extends the half-rate convention to a zero modulus."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.absorb_played": {
+      "header": "theorem absorb_played (X U A r : ℝ) (hr : r < 1) (h : X - U ≤ A + r * X) :\n    X - U ≤ r / (1 - r) * U + A / (1 - r)",
+      "sha256": "8b8a4b13c5d6c405a3187c1d17c14ef1b9a30c9d04300ca6db9ca2192b67e257"
+    },
+    "BanditRL.OnlineSmallLoss.half_played": {
+      "header": "theorem half_played (X U A r : ℝ) (hu : 0 ≤ U) (ha : 0 ≤ A) (hr : 0 ≤ r)\n    (hh : r ≤ 1 / 2) (h : X - U ≤ A + r * X) :\n    X - U ≤ 2 * r * U + 2 * A",
+      "sha256": "e5e5a0eb6f78da341d96b24ca0952667d171ef971421b49f72cfd876ab48c7ca"
+    },
+    "BanditRL.OnlineSmallLoss.fixed_absorbed": {
+      "header": "theorem fixed_absorbed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (hη : 0 < η) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) (hr : η * s < 1) :\n    regret V (fun _ => η) loss x₁ p u T ≤\n      η * s / (1 - η * s) * (∑ t ∈ range T, (loss t u).toReal) +\n        ‖u - x₁‖ ^ 2 / (2 * η * (1 - η * s))",
+      "sha256": "f22a74de7f90a035e7f2d7117d8389dff06ca5a1af3878fcd4ebe08267f8be88"
+    },
+    "BanditRL.OnlineSmallLoss.fixed_half": {
+      "header": "theorem fixed_half {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (hη : 0 < η) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) (hr : η * s ≤ 1 / 2) :\n    regret V (fun _ => η) loss x₁ p u T ≤\n      2 * η * s * (∑ t ∈ range T, (loss t u).toReal) + ‖u - x₁‖ ^ 2 / η",
+      "sha256": "970f2528f258255f845a6b0a545c1ee738814876aaf1cd749b537aabd95444b6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFixedAbsorb.lean": "8bfdcbc2bf1ab46ad184dfe9206084676795ebfbcb6e39d2a36c592d25128155"
+  },
+  "blind_packet_sha256": "9e214ab00e24ceedf5d24a89318e202dd68d1091b65bec50a56eafbf277765c3",
+  "packet_digests": [
+    "9e214ab00e24ceedf5d24a89318e202dd68d1091b65bec50a56eafbf277765c3"
+  ],
+  "reviewed_statement": "theorem absorb_played (X U A r : ℝ) (hr : r < 1) (h : X - U ≤ A + r * X) :\n    X - U ≤ r / (1 - r) * U + A / (1 - r)\n\ntheorem half_played (X U A r : ℝ) (hu : 0 ≤ U) (ha : 0 ≤ A) (hr : 0 ≤ r)\n    (hh : r ≤ 1 / 2) (h : X - U ≤ A + r * X) :\n    X - U ≤ 2 * r * U + 2 * A\n\ntheorem fixed_absorbed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (hη : 0 < η) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) (hr : η * s < 1) :\n    regret V (fun _ => η) loss x₁ p u T ≤\n      η * s / (1 - η * s) * (∑ t ∈ range T, (loss t u).toReal) +\n        ‖u - x₁‖ ^ 2 / (2 * η * (1 - η * s))\n\ntheorem fixed_half {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (hη : 0 < η) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) (hr : η * s ≤ 1 / 2) :\n    regret V (fun _ => η) loss x₁ p u T ≤\n      2 * η * s * (∑ t ∈ range T, (loss t u).toReal) + ‖u - x₁‖ ^ 2 / η",
+  "correspondence": "A larger rate can invalidate the exact rearrangement even on the unit interval."
+}

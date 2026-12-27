@@ -1395,3 +1395,7 @@ import BanditRLProof.OnlineSmoothSelf
 import BanditRLProof.OnlineSquareMargin
 import BanditRLProof.OnlineMarginSmooth
 import BanditRLProof.OnlineSeparableRegret
+import BanditRLProof.OnlineFixedPlayed
+import BanditRLProof.OnlineFixedAbsorb
+import BanditRLProof.OnlineOracleCap
+import BanditRLProof.OnlineFixedOracle

@@ -45100,6 +45100,204 @@
         "BanditRL.OnlineSmallLoss.square_margin_convex",
         "BanditRL.OnlineSmallLoss.adaptive_zero_loss"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.fixed_play_energy",
+      "title": "Energy along a projected path",
+      "chapter": "online-fixed-played",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The total squared feedback is bounded by the total cost.",
+      "math": "\\sum_t\\|g_t\\|^2\\le2sX",
+      "intuition": "Apply the self-bound at the feasible output on each round and sum.",
+      "why": "At each projected play, the global self-bound controls the actual squared support by the current loss. The usual projected regret inequality then has the played cost on both sides.",
+      "position": "Energy along a projected path",
+      "proof_idea": "Apply the self-bound at the feasible output on each round and sum.",
+      "lean_notes": "Use the same actual policy that produces the trajectory.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.self_energy",
+        "BanditRL.OnlineSubgradientPolicy.output_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.fixed_implicit",
+      "title": "First fixed-step display",
+      "chapter": "online-fixed-played",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The projected regret is controlled by distance and played loss.",
+      "math": "X-U\\le A/(2\\eta)+\\eta sX",
+      "intuition": "Discard the terminal distance in the projected estimate and replace its energy term.",
+      "why": "At each projected play, the global self-bound controls the actual squared support by the current loss. The usual projected regret inequality then has the played cost on both sides.",
+      "position": "First fixed-step display",
+      "proof_idea": "Discard the terminal distance in the projected estimate and replace its energy term.",
+      "lean_notes": "No finite diameter is needed.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.fixed_play_energy",
+        "BanditRL.OnlineSubgradientPolicy.regret_fixed_coarse"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.absorb_played",
+      "title": "An exact scalar rearrangement",
+      "chapter": "online-fixed-absorb",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A positive divisor yields the exact bound.",
+      "math": "R\\le\\frac{rU+C}{1-r}",
+      "intuition": "Subtract the common term, divide by a positive number and distribute the denominator.",
+      "why": "Writing the played loss as regret plus comparator loss moves the same fraction of regret to the left. Division keeps the inequality only for a positive factor.",
+      "position": "An exact scalar rearrangement",
+      "proof_idea": "Subtract the common term, divide by a positive number and distribute the denominator.",
+      "lean_notes": "The scalar step needs no sign for the numerator.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.half_played",
+      "title": "Scalar relaxation",
+      "chapter": "online-fixed-absorb",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A reciprocal factor of two is enough.",
+      "math": "R\\le 2rU+2C",
+      "intuition": "Bound each nonnegative contribution separately.",
+      "why": "Writing the played loss as regret plus comparator loss moves the same fraction of regret to the left. Division keeps the inequality only for a positive factor.",
+      "position": "Scalar relaxation",
+      "proof_idea": "Bound each nonnegative contribution separately.",
+      "lean_notes": "The endpoint one half is included.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.absorb_played"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.fixed_absorbed",
+      "title": "Second fixed-rate display",
+      "chapter": "online-fixed-absorb",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Apply the exact rearrangement to a legal projected run.",
+      "math": "R\\le\\frac{rU}{1-r}+\\frac{A}{2\\eta(1-r)}",
+      "intuition": "Separate the finite loss sums before using scalar absorption.",
+      "why": "Writing the played loss as regret plus comparator loss moves the same fraction of regret to the left. Division keeps the inequality only for a positive factor.",
+      "position": "Second fixed-rate display",
+      "proof_idea": "Separate the finite loss sums before using scalar absorption.",
+      "lean_notes": "The extra sign condition is essential.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.fixed_implicit",
+        "BanditRL.OnlineSmallLoss.absorb_played"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.fixed_half",
+      "title": "Third fixed-rate display",
+      "chapter": "online-fixed-absorb",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The simpler bound holds at the half threshold.",
+      "math": "R\\le 2\\eta sU+A/\\eta",
+      "intuition": "Use nonnegativity of comparator losses and of the initial distance term.",
+      "why": "Writing the played loss as regret plus comparator loss moves the same fraction of regret to the left. Division keeps the inequality only for a positive factor.",
+      "position": "Third fixed-rate display",
+      "proof_idea": "Use nonnegativity of comparator losses and of the initial distance term.",
+      "lean_notes": "The product form remains meaningful at zero modulus.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.fixed_implicit",
+        "BanditRL.OnlineSmallLoss.half_played"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.oracle_feasible",
+      "title": "Feasibility of the selected step",
+      "chapter": "online-oracle-cap",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Both rate requirements hold for all nonnegative comparator costs.",
+      "math": "e>0,\\qquad es\\le1/2",
+      "intuition": "Use the cap at zero and positivity of both candidates elsewhere.",
+      "why": "Take the smaller of a square-root rate and a finite cap. For a zero-cost comparator use the cap directly. This makes the rate positive throughout the allowed range.",
+      "position": "Feasibility of the selected step",
+      "proof_idea": "Use the cap at zero and positivity of both candidates elsewhere.",
+      "lean_notes": "The self-bound coefficient must be positive for the cap.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.oracle_uncapped",
+      "title": "Uncapped identity",
+      "chapter": "online-oracle-cap",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At the square-root step both terms share a common factor.",
+      "math": "2esL+A/e=(A/\\alpha+\\alpha)q",
+      "intuition": "Use the square-root identity after clearing positive denominators.",
+      "why": "Take the smaller of a square-root rate and a finite cap. For a zero-cost comparator use the cap directly. This makes the rate positive throughout the allowed range.",
+      "position": "Uncapped identity",
+      "proof_idea": "Use the square-root identity after clearing positive denominators.",
+      "lean_notes": "This calculation assumes a positive cost.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.oracle_envelope",
+      "title": "Two-branch upper bound",
+      "chapter": "online-oracle-cap",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Use the larger of the square-root term and the capped term.",
+      "math": "2esL+A/e\\le\\max(M_1,M_2)",
+      "intuition": "The cap condition gives the threshold on L. Handle zero first and split the two positive-cost cases.",
+      "why": "Take the smaller of a square-root rate and a finite cap. For a zero-cost comparator use the cap directly. This makes the rate positive throughout the allowed range.",
+      "position": "Two-branch upper bound",
+      "proof_idea": "The cap condition gives the threshold on L. Handle zero first and split the two positive-cost cases.",
+      "lean_notes": "Both expressions agree at the switching point.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.oracle_uncapped"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.fixed_zero_loss",
+      "title": "A perfect comparator",
+      "chapter": "online-fixed-oracle",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The total played cost is bounded independently of time.",
+      "math": "X\\le A/\\eta",
+      "intuition": "Each comparator term vanishes in the half-rate estimate.",
+      "why": "A fixed step can already make total cost independent of time against a perfect comparator. To tune it for other comparators, the displayed rate uses their full future cost.",
+      "position": "A perfect comparator",
+      "proof_idea": "Each comparator term vanishes in the half-rate estimate.",
+      "lean_notes": "The result holds for any admissible fixed rate.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.fixed_half"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.fixed_oracle_bound",
+      "title": "The fourth fixed-rate display",
+      "chapter": "online-fixed-oracle",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Regret is at most the larger of the two branch bounds.",
+      "math": "R\\le\\max(M_1,M_2)",
+      "intuition": "Use the actual comparator sum to select the rate, invoke the fixed-rate theorem, and apply the scalar envelope.",
+      "why": "A fixed step can already make total cost independent of time against a perfect comparator. To tune it for other comparators, the displayed rate uses their full future cost.",
+      "position": "The fourth fixed-rate display",
+      "proof_idea": "Use the actual comparator sum to select the rate, invoke the fixed-rate theorem, and apply the scalar envelope.",
+      "lean_notes": "The algorithm needs the full comparator cost for this choice.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.fixed_half",
+        "BanditRL.OnlineSmallLoss.oracle_feasible",
+        "BanditRL.OnlineSmallLoss.oracle_envelope"
+      ]
     }
   ]
 }

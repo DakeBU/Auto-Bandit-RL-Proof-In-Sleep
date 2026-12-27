@@ -782,3 +782,7 @@ import Tests.OnlineSmoothSelf
 import Tests.OnlineSquareMargin
 import Tests.OnlineMarginSmooth
 import Tests.OnlineSeparableRegret
+import Tests.OnlineFixedPlayed
+import Tests.OnlineFixedAbsorb
+import Tests.OnlineOracleCap
+import Tests.OnlineFixedOracle

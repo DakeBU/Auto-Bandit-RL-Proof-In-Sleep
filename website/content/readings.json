@@ -122916,6 +122916,778 @@
           "sections": "The role of comparator loss"
         }
       ]
+    },
+    {
+      "slug": "online-fixed-played",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 4.2.3, first fixed-rate display"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Cumulative played cost."
+        },
+        {
+          "term": "U",
+          "meaning": "Cumulative comparator cost."
+        },
+        {
+          "term": "A",
+          "meaning": "Initial squared distance to the comparator."
+        },
+        {
+          "term": "s",
+          "meaning": "Nonnegative self-bound coefficient."
+        }
+      ],
+      "algorithm": {
+        "title": "Charge each update to its loss",
+        "kind": "The played-loss inequality",
+        "steps": [
+          {
+            "title": "Play a feasible point",
+            "detail": "Start in the domain and project the result of every update back onto it.",
+            "math": "x_{t+1}=\\Pi_V(x_t-\\eta g_t)",
+            "fallback": "Project the play minus the scaled support."
+          },
+          {
+            "title": "Read the actual support",
+            "detail": "Use a global supporting vector at the current play. The selection may depend on the observed history.",
+            "math": "g_t\\in\\partial\\ell_t(x_t)",
+            "fallback": "The feedback must be legal at the played point."
+          },
+          {
+            "title": "Bound its squared size",
+            "detail": "The global loss floor is nonnegative, so removing it only enlarges the bound.",
+            "math": "\\|g_t\\|^2\\le2s\\ell_t(x_t)",
+            "fallback": "A single cost controls the feedback energy."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.fixed_play_energy",
+        "BanditRL.OnlineSmallLoss.fixed_implicit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Energy along a projected path",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "\\sum_t\\|g_t\\|^2\\le2sX",
+          "fallback": "The total squared feedback is bounded by the total cost.",
+          "plain": "The total squared feedback is bounded by the total cost.",
+          "relationship": "Apply the self-bound at the feasible output on each round and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive constant rate, an initial feasible play and an arbitrary comparator in a closed convex domain. Losses are globally nonnegative and self-bounded on that domain for the Euclidean norm.",
+            "assumptions": "Nonnegative self-bounded losses and realized legal feedback.",
+            "parameters": "Any real constant rate and any finite horizon.",
+            "guarantee": "The total squared feedback is bounded by the total cost.",
+            "evaluation": "Check a square loss, the initial support and the empty horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the same actual policy that produces the trajectory."
+          }
+        },
+        {
+          "label": "First fixed-step display",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "X-U\\le A/(2\\eta)+\\eta sX",
+          "fallback": "The projected regret is controlled by distance and played loss.",
+          "plain": "The projected regret is controlled by distance and played loss.",
+          "relationship": "Discard the terminal distance in the projected estimate and replace its energy term.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a positive constant rate, an initial feasible play and an arbitrary comparator in a closed convex domain. Losses are globally nonnegative and self-bounded on that domain for the Euclidean norm.",
+            "assumptions": "Positive rate and feasible comparator.",
+            "parameters": "Every fixed comparator on the same legal trajectory.",
+            "guarantee": "The projected regret is controlled by distance and played loss.",
+            "evaluation": "Check a square loss, the initial support and the empty horizon."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No finite diameter is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "First play on the unit interval",
+        "intro": "The loss is the square, with coefficient two. Start at one and compare with zero.",
+        "steps": [
+          {
+            "title": "Read the gradient",
+            "detail": "Twice the point is the derivative of the square.",
+            "math": "g_1=2",
+            "fallback": "The initial support is two."
+          },
+          {
+            "title": "Check the energy cost",
+            "detail": "The inequality is tight at this first play.",
+            "math": "g_1^2=4=2s\\ell_1(1)",
+            "fallback": "The feedback energy is four."
+          },
+          {
+            "title": "Take one quarter as the step",
+            "detail": "The proposed point stays feasible and projection leaves it in place.",
+            "math": "x_2=1-2/4=1/2",
+            "fallback": "The play moves halfway toward zero."
+          }
+        ],
+        "takeaway": "The first-round regret is one and the next play pays only one quarter.",
+        "boundary": "The energy inequality uses no positivity of the step. The regret argument does."
+      },
+      "proof_bridge": {
+        "title": "Where the comparator enters",
+        "summary": "The standard projected inequality applies because every loss has a support at every feasible point.",
+        "steps": [
+          {
+            "title": "Write the initial distance",
+            "detail": "This term depends on the comparator but never enters the update rule.",
+            "math": "A=\\|u-x_1\\|^2",
+            "fallback": "Use the square of the starting distance."
+          },
+          {
+            "title": "Sum the feedback costs",
+            "detail": "Collect the energies and apply the pointwise estimate along the same path.",
+            "math": "E=\\sum_t\\|g_t\\|^2\\le2sX",
+            "fallback": "Energy is at most twice the modulus times total loss."
+          },
+          {
+            "title": "Substitute the estimate",
+            "detail": "The fixed-rate regret bound contains one half of the rate times the energy.",
+            "math": "X-U\\le A/(2\\eta)+\\eta sX",
+            "fallback": "Regret is bounded by a distance term and a fraction of the played loss."
+          }
+        ],
+        "boundary": "The bound remains implicit until the played loss has a coefficient strictly below one."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-bounded supports"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 45 / PDF p. 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "sections": "The adaptive contrast"
+        }
+      ]
+    },
+    {
+      "slug": "online-fixed-absorb",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 4.2.3, second and third displays"
+      },
+      "notation": [
+        {
+          "term": "R",
+          "meaning": "Regret X minus U."
+        },
+        {
+          "term": "r",
+          "meaning": "Product of rate and modulus."
+        },
+        {
+          "term": "C",
+          "meaning": "Initial squared distance divided by twice the rate."
+        },
+        {
+          "term": "U",
+          "meaning": "Total comparator loss."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the unknown term",
+        "kind": "Absorbing the played loss",
+        "steps": [
+          {
+            "title": "Split the played loss",
+            "detail": "Replace X by regret plus the comparator loss.",
+            "math": "X=R+U",
+            "fallback": "Played cost equals regret plus comparator cost."
+          },
+          {
+            "title": "Collect the regret",
+            "detail": "Subtract the copy of regret on the right before dividing.",
+            "math": "(1-r)R\\le C+rU",
+            "fallback": "The remaining factor is one minus the product."
+          },
+          {
+            "title": "Check the sign",
+            "detail": "Only a positive factor allows this upper bound. The second display needs this condition.",
+            "math": "r<1",
+            "fallback": "The rate product must be less than one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.absorb_played",
+        "BanditRL.OnlineSmallLoss.half_played",
+        "BanditRL.OnlineSmallLoss.fixed_absorbed",
+        "BanditRL.OnlineSmallLoss.fixed_half"
+      ],
+      "source_theorems": [
+        {
+          "label": "An exact scalar rearrangement",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "R\\le\\frac{rU+C}{1-r}",
+          "fallback": "A positive divisor yields the exact bound.",
+          "plain": "A positive divisor yields the exact bound.",
+          "relationship": "Subtract the common term, divide by a positive number and distribute the denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X and U be the cumulative played and comparator losses. Set A to the squared initial distance and r to the positive rate times the nonnegative self-bound coefficient.",
+            "assumptions": "The implicit inequality holds and r is below one.",
+            "parameters": "Real scalar costs and coefficient.",
+            "guarantee": "A positive divisor yields the exact bound.",
+            "evaluation": "Test the boundary one half, the singular point one and a larger product."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scalar step needs no sign for the numerator."
+          }
+        },
+        {
+          "label": "Scalar relaxation",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "R\\le 2rU+2C",
+          "fallback": "A reciprocal factor of two is enough.",
+          "plain": "A reciprocal factor of two is enough.",
+          "relationship": "Bound each nonnegative contribution separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let X and U be the cumulative played and comparator losses. Set A to the squared initial distance and r to the positive rate times the nonnegative self-bound coefficient.",
+            "assumptions": "C and U are nonnegative.",
+            "parameters": "The product r lies in the interval from zero through one half.",
+            "guarantee": "A reciprocal factor of two is enough.",
+            "evaluation": "Test the boundary one half, the singular point one and a larger product."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The endpoint one half is included."
+          }
+        },
+        {
+          "label": "Second fixed-rate display",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "R\\le\\frac{rU}{1-r}+\\frac{A}{2\\eta(1-r)}",
+          "fallback": "Apply the exact rearrangement to a legal projected run.",
+          "plain": "Apply the exact rearrangement to a legal projected run.",
+          "relationship": "Separate the finite loss sums before using scalar absorption.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X and U be the cumulative played and comparator losses. Set A to the squared initial distance and r to the positive rate times the nonnegative self-bound coefficient.",
+            "assumptions": "Positive step and product strictly below one.",
+            "parameters": "The comparator is any feasible point.",
+            "guarantee": "Apply the exact rearrangement to a legal projected run.",
+            "evaluation": "Test the boundary one half, the singular point one and a larger product."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The extra sign condition is essential."
+          }
+        },
+        {
+          "label": "Third fixed-rate display",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "R\\le 2\\eta sU+A/\\eta",
+          "fallback": "The simpler bound holds at the half threshold.",
+          "plain": "The simpler bound holds at the half threshold.",
+          "relationship": "Use nonnegativity of comparator losses and of the initial distance term.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let X and U be the cumulative played and comparator losses. Set A to the squared initial distance and r to the positive rate times the nonnegative self-bound coefficient.",
+            "assumptions": "Positive rate and nonnegative modulus with product at most one half.",
+            "parameters": "Arbitrary initial point and fixed feasible comparator.",
+            "guarantee": "The simpler bound holds at the half threshold.",
+            "evaluation": "Test the boundary one half, the singular point one and a larger product."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The product form remains meaningful at zero modulus."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single round that breaks a formal division",
+        "intro": "Use the square loss on the unit interval. Start at one, compare with zero and use modulus two.",
+        "steps": [
+          {
+            "title": "Pay the actual loss",
+            "detail": "The rate changes the next play only. Regret on this round is one.",
+            "math": "X=1,\\quad U=0",
+            "fallback": "The played loss is one and the comparator cost is zero."
+          },
+          {
+            "title": "Hit the singularity",
+            "detail": "At rate one half the factor in front of regret vanishes.",
+            "math": "1-(1/2)2=0",
+            "fallback": "The denominator vanishes."
+          },
+          {
+            "title": "Cross the singularity",
+            "detail": "At rate one the alleged upper bound would be negative.",
+            "math": "C/(1-r)=-1/2",
+            "fallback": "One cannot be at most minus one half."
+          }
+        ],
+        "takeaway": "The implicit estimate remains true in both cases. The rearrangement loses its upper-bound meaning.",
+        "boundary": "At the smaller product one half the reciprocal factor equals two and the simplification is valid."
+      },
+      "proof_bridge": {
+        "title": "Why a half is convenient",
+        "summary": "The numerator is nonnegative in this application.",
+        "steps": [
+          {
+            "title": "Bound the reciprocal",
+            "detail": "A product at most one half leaves at least one half on the left.",
+            "math": "1/(1-r)\\le2",
+            "fallback": "The reciprocal is at most two."
+          },
+          {
+            "title": "Apply the bound",
+            "detail": "Both the distance term and the weighted comparator cost are nonnegative.",
+            "math": "R\\le 2rU+2C",
+            "fallback": "Regret is at most twice the numerator."
+          },
+          {
+            "title": "Restore the distance",
+            "detail": "The factor of two cancels the two in the initial distance term.",
+            "math": "2C=A/\\eta",
+            "fallback": "The distance term becomes A divided by the step size."
+          }
+        ],
+        "boundary": "The second display requires a positive divisor. At rate product one there is no division to make."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "The self-bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 45 / PDF p. 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "sections": "Adaptive learning rates"
+        }
+      ]
+    },
+    {
+      "slug": "online-oracle-cap",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 4.2.3, tuning the fixed step"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Comparator cost over the horizon."
+        },
+        {
+          "term": "c",
+          "meaning": "Finite rate cap."
+        },
+        {
+          "term": "q",
+          "meaning": "Square root of twice s times L."
+        },
+        {
+          "term": "e",
+          "meaning": "Selected constant rate."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the rate before the run",
+        "kind": "The cap and the square root",
+        "steps": [
+          {
+            "title": "Set the cap",
+            "detail": "This is the largest positive rate allowed by the half condition.",
+            "math": "c=1/(2s)",
+            "fallback": "Divide one by twice the modulus."
+          },
+          {
+            "title": "Test the loss",
+            "detail": "If L is zero, take c. Only a positive L allows division by its square root.",
+            "math": "q=\\sqrt{2sL}",
+            "fallback": "The square-root denominator vanishes at zero."
+          },
+          {
+            "title": "Clip the positive-cost rate",
+            "detail": "For positive cost take the smaller rate. In both cases the product stays at most one half.",
+            "math": "e=\\min(\\alpha/q,c)",
+            "fallback": "Clip the proposed positive-loss rate to the cap."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.oracle_feasible",
+        "BanditRL.OnlineSmallLoss.oracle_uncapped",
+        "BanditRL.OnlineSmallLoss.oracle_envelope"
+      ],
+      "source_theorems": [
+        {
+          "label": "Feasibility of the selected step",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "e>0,\\qquad es\\le1/2",
+          "fallback": "Both rate requirements hold for all nonnegative comparator costs.",
+          "plain": "Both rate requirements hold for all nonnegative comparator costs.",
+          "relationship": "Use the cap at zero and positivity of both candidates elsewhere.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The self-bound coefficient s and free tuning parameter α are positive. The total comparator loss L is nonnegative. Let A stand for the initial squared distance in the application.",
+            "assumptions": "Positive s and α, nonnegative L.",
+            "parameters": "Use the full horizon cost.",
+            "guarantee": "Both rate requirements hold for all nonnegative comparator costs.",
+            "evaluation": "Try zero cost, the switching point and a cost above the switching point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The self-bound coefficient must be positive for the cap."
+          }
+        },
+        {
+          "label": "Uncapped identity",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "2esL+A/e=(A/\\alpha+\\alpha)q",
+          "fallback": "At the square-root step both terms share a common factor.",
+          "plain": "At the square-root step both terms share a common factor.",
+          "relationship": "Use the square-root identity after clearing positive denominators.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The self-bound coefficient s and free tuning parameter α are positive. The total comparator loss L is nonnegative. Let A stand for the initial squared distance in the application.",
+            "assumptions": "The candidate rate is α divided by q.",
+            "parameters": "The scalar A may be any real number.",
+            "guarantee": "At the square-root step both terms share a common factor.",
+            "evaluation": "Try zero cost, the switching point and a cost above the switching point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This calculation assumes a positive cost."
+          }
+        },
+        {
+          "label": "Two-branch upper bound",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "2esL+A/e\\le\\max(M_1,M_2)",
+          "fallback": "Use the larger of the square-root term and the capped term.",
+          "plain": "Use the larger of the square-root term and the capped term.",
+          "relationship": "The cap condition gives the threshold on L. Handle zero first and split the two positive-cost cases.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The self-bound coefficient s and free tuning parameter α are positive. The total comparator loss L is nonnegative. Let A stand for the initial squared distance in the application.",
+            "assumptions": "Positive s and α, nonnegative L.",
+            "parameters": "M₁ is the uncapped value and M₂ is twice s times the sum of A and α squared.",
+            "guarantee": "Use the larger of the square-root term and the capped term.",
+            "evaluation": "Try zero cost, the switching point and a cost above the switching point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both expressions agree at the switching point."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three loss totals",
+        "intro": "Use modulus two and tuning parameter one, so the cap is one quarter.",
+        "steps": [
+          {
+            "title": "Zero comparator cost",
+            "detail": "Select the cap directly.",
+            "math": "e(0)=1/4",
+            "fallback": "The rate remains positive at zero."
+          },
+          {
+            "title": "At the threshold",
+            "detail": "When L is four, both expressions give exactly one quarter.",
+            "math": "e(4)=1/4",
+            "fallback": "The two branches meet."
+          },
+          {
+            "title": "Above the threshold",
+            "detail": "When L is sixteen the square root is eight.",
+            "math": "e(16)=1/8",
+            "fallback": "The smaller square-root rate is one eighth."
+          }
+        ],
+        "takeaway": "The rate becomes smaller as a large comparator loss increases.",
+        "boundary": "A formula that simply divided by zero in Lean could produce a zero step, violating the projected estimate."
+      },
+      "proof_bridge": {
+        "title": "Compute the attainable envelope",
+        "summary": "Evaluate the relaxed regret expression separately in each branch.",
+        "steps": [
+          {
+            "title": "Use the uncapped step",
+            "detail": "For positive comparator cost substitute the rate directly into the two terms.",
+            "math": "2esL+A/e=(A/\\alpha+\\alpha)q",
+            "fallback": "The square-root factors agree."
+          },
+          {
+            "title": "Read the cap condition",
+            "detail": "If c is the smaller choice, cross-multiply the positive denominators and square.",
+            "math": "L\\le2s\\alpha^2",
+            "fallback": "The cap corresponds to a small comparator loss."
+          },
+          {
+            "title": "Bound the capped value",
+            "detail": "Substitution leaves the comparator loss and a scaled distance term.",
+            "math": "L+2sA\\le2s(A+\\alpha^2)",
+            "fallback": "The cap produces a bound independent of L."
+          }
+        ],
+        "boundary": "This selection requires the total comparator cost in advance."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "The self-bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 45 / PDF p. 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "sections": "The alternative adaptive rate"
+        }
+      ]
+    },
+    {
+      "slug": "online-fixed-oracle",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Section 4.2.3, fourth fixed-rate display"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Full comparator loss."
+        },
+        {
+          "term": "A",
+          "meaning": "Initial squared distance to this comparator."
+        },
+        {
+          "term": "e",
+          "meaning": "Fixed step chosen for the run."
+        },
+        {
+          "term": "R",
+          "meaning": "Cumulative regret."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a comparator before tuning",
+        "kind": "The comparator-dependent guarantee",
+        "steps": [
+          {
+            "title": "Calculate its total",
+            "detail": "A comparator is a single feasible point throughout the horizon.",
+            "math": "L=\\sum_t\\ell_t(u)",
+            "fallback": "Sum all costs at that fixed point."
+          },
+          {
+            "title": "Fix one rate",
+            "detail": "Use the cap if the comparator is perfect. Otherwise use the smaller rate from the two candidates.",
+            "math": "L=0\\Rightarrow e=1/(2s)",
+            "fallback": "Use the finite cap when the total vanishes."
+          },
+          {
+            "title": "Run the projected updates",
+            "detail": "Every realized support must be legal on the trajectory produced by e.",
+            "math": "x_{t+1}=\\Pi_V(x_t-eg_t)",
+            "fallback": "The selected rate stays fixed for the run."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.fixed_zero_loss",
+        "BanditRL.OnlineSmallLoss.fixed_oracle_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "A perfect comparator",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "X\\le A/\\eta",
+          "fallback": "The total played cost is bounded independently of time.",
+          "plain": "The total played cost is bounded independently of time.",
+          "relationship": "Each comparator term vanishes in the half-rate estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the projected subgradient policy with nonnegative self-bounded losses. The zero-loss case permits any positive rate satisfying the half condition. The tuned case uses positive s and α.",
+            "assumptions": "One feasible comparator has zero cost every round.",
+            "parameters": "Positive rate with product at most one half.",
+            "guarantee": "The total played cost is bounded independently of time.",
+            "evaluation": "Compare the same square-loss policy with zero and one as comparators."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result holds for any admissible fixed rate."
+          }
+        },
+        {
+          "label": "The fourth fixed-rate display",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "R\\le\\max(M_1,M_2)",
+          "fallback": "Regret is at most the larger of the two branch bounds.",
+          "plain": "Regret is at most the larger of the two branch bounds.",
+          "relationship": "Use the actual comparator sum to select the rate, invoke the fixed-rate theorem, and apply the scalar envelope.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the projected subgradient policy with nonnegative self-bounded losses. The zero-loss case permits any positive rate satisfying the half condition. The tuned case uses positive s and α.",
+            "assumptions": "Actual feedback is legal under the selected constant rate.",
+            "parameters": "Positive modulus and tuning parameter, with the cap at zero loss.",
+            "guarantee": "Regret is at most the larger of the two branch bounds.",
+            "evaluation": "Compare the same square-loss policy with zero and one as comparators."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algorithm needs the full comparator cost for this choice."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two choices for the same sequence of square losses",
+        "intro": "Start at one on the unit interval. Use sixteen copies of the square and set the tuning parameter to one.",
+        "steps": [
+          {
+            "title": "Compare with zero",
+            "detail": "Its cumulative cost is zero and the rate is one quarter.",
+            "math": "L(0)=0,\\quad e=1/4",
+            "fallback": "A perfect comparator sets the cap."
+          },
+          {
+            "title": "Check the first update",
+            "detail": "At one the support equals two. Projection preserves the proposed point.",
+            "math": "x_2=1/2",
+            "fallback": "The first run moves halfway toward zero."
+          },
+          {
+            "title": "Compare instead with one",
+            "detail": "Each loss at this comparator equals one and the tuned rate is smaller.",
+            "math": "L(1)=16,\\quad e=1/8",
+            "fallback": "The second run uses one eighth."
+          }
+        ],
+        "takeaway": "The two oracle comparisons use different rates and can produce different plays.",
+        "boundary": "A fixed rate chosen independently of the comparator still gives the half-rate estimate against every feasible point."
+      },
+      "proof_bridge": {
+        "title": "How the rate enters the result",
+        "summary": "Let q denote the square root of twice s times L. A single trajectory is considered once its rate is set.",
+        "steps": [
+          {
+            "title": "Use feasibility",
+            "detail": "The chosen positive step obeys the half condition.",
+            "math": "R\\le 2esL+A/e",
+            "fallback": "Use the relaxed fixed-step bound."
+          },
+          {
+            "title": "Evaluate the first branch",
+            "detail": "The square-root choice balances the two terms.",
+            "math": "M_1=(A/\\alpha+\\alpha)q",
+            "fallback": "The first bound scales with the square root of the comparator loss."
+          },
+          {
+            "title": "Evaluate the second branch",
+            "detail": "In the capped regime the loss term is bounded by twice s times the squared tuning parameter.",
+            "math": "M_2=2s(A+\\alpha^2)",
+            "fallback": "The second bound is independent of the horizon."
+          }
+        ],
+        "boundary": "The tuned result does not equip the learner with future information. It analyzes a run whose rate already depends on that information."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "The energy estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 45 / PDF p. 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "sections": "Adaptive regret"
+        }
+      ]
     }
   ]
 }
