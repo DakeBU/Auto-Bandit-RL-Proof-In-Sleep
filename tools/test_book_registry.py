@@ -71,6 +71,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-kink-translation", "online-kink-energy", "online-kink-self-bound",
     "online-smooth-self", "online-square-margin", "online-margin-smooth", "online-separable-regret",
     "online-fixed-played", "online-fixed-absorb", "online-oracle-cap", "online-fixed-oracle",
+    "online-box-path", "online-box-response", "online-box-projection", "online-box-linear", "online-box-regret", "online-box-scaling",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -91,6 +92,16 @@ class LeanGraphSearchTests(unittest.TestCase):
         self.assertEqual(rows, [[1, 0, "imports"], [0, 1, "teaching order"]])
         self.assertEqual(expand_graph_edges({"nodes": nodes, "edges": edges}), edges)
         self.assertEqual(expand_graph_edges({"schema_version": 2, "nodes": nodes, "edges": rows}), edges)
+        for name, label in [("BanditRLProof", "BanditRLProof"), ("BanditRLProof.RL.Foo", "RL.Foo"),
+                            ("Other.Foo", "Other.Foo")]:
+            with self.subTest(module=name):
+                base = {"id": "module:" + name, "kind": "Lean module", "url": "../module/", "order": 7}
+                node = dict(base, label=label, subtitle=name)
+                self.assertEqual(site.compact_module_names(node), base)
+                self.assertEqual(node, dict(base, label=label, subtitle=name))
+                for change in ({"label": "Custom"}, {"subtitle": "Alternate"}, {"kind": "book chapter"}):
+                    custom = dict(node, **change)
+                    self.assertEqual(site.compact_module_names(custom), custom)
         with self.assertRaises(ValueError):
             site.indexed_graph_edges(nodes, [dict(edges[0], note="extra")])
 
@@ -4163,6 +4174,42 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_box_adagrad_trajectory_regret_and_coordinate_scaling_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-box-path", (
+                "axis_energy_positive", "algorithm_4_1_step", "box_path_prefix",
+                "box_path_feasible", "axisRate", "boxPath",
+            )),
+            ("online-box-response", (
+                "box_response_step", "box_policy_prefix", "canonical_box_legal",
+                "boxResponse",
+            )),
+            ("online-box-projection", (
+                "axis_projection", "axis_energy", "axis_path_eq",
+                "axisDomain",
+            )),
+            ("online-box-linear", (
+                "axis_linear_support", "axis_linear_regret", "box_linear_split",
+                "box_linear_regret",
+            )),
+            ("online-box-regret", (
+                "box_loss_comparison", "source_theorem4_32",
+            )),
+            ("online-box-scaling", (
+                "scaled_axis_product", "box_coordinate_scale_free", "common_scale_of_coordinate",
+                "CoordinateScaleFree", "CommonScaleFree",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineAdaGrad." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
 
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)

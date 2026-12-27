@@ -4589,6 +4589,15 @@ def graph_search_entry(
     return [node_id[split:], kind, status, shard, prefix_id]
 
 
+def compact_module_names(node: dict[str, Any]) -> dict[str, Any]:
+    """Omit only the exact module names the graph viewer can recover from the ID."""
+    if node.get("kind") == "Lean module" and node["id"].startswith("module:"):
+        name = node["id"].removeprefix("module:")
+        if name and node.get("subtitle") == name and node.get("label") == name.removeprefix("BanditRLProof."):
+            return {key: value for key, value in node.items() if key not in ("label", "subtitle")}
+    return node
+
+
 def indexed_graph_edges(nodes: list[dict], edges: list[dict]) -> list[list]:
     """Encode both endpoints by position in the same slice, preserving edge order."""
     positions = {node["id"]: i for i, node in enumerate(nodes)}
@@ -5073,6 +5082,11 @@ def build_lean_graph(
             for node_id in nodes
             if node_id in included_ids
         ]
+        # The teaching view includes every module. Keep its IDs, links, parent
+        # and order intact without transmitting each Lean name three times.
+        if relative_path == "views/book.json":
+            sliced_nodes = [compact_module_names(node) for node in sliced_nodes]
+
         def encode_slice(indexed: bool) -> str:
             return json.dumps(
                 {

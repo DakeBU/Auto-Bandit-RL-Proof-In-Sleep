@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The scalar projection identity, printed p. 46 / PDF p. 58",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=58"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take one coordinate with interval [a,b] where a ≤ b. Treat the realized sequence of slopes as a sequence of linear losses on the real line.",
+    "The auxiliary scalar losses replay one realized slope sequence."
+  ],
+  "representation": [
+    "General convex regions can couple different coordinates during projection.",
+    "The comparison is pathwise."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.axis_projection": {
+      "header": "theorem axis_projection (a b : ℝ) (leAB : a ≤ b) (z : ℝ) :\n    OnlineGradientDescent.project (axisDomain a b leAB) z = max (min z b) a",
+      "sha256": "24aefda21c9d0d88ef0f5e54d15d9a2dbb669d6e211558e68d02cfadc3ffb72c"
+    },
+    "BanditRL.OnlineAdaGrad.axis_energy": {
+      "header": "theorem axis_energy (a b : ℝ) (leAB : a ≤ b) (r : ℕ → ℝ) (x : ℝ) (T : ℕ) :\n    OnlineAdaptiveOSD.energy (axisDomain a b leAB)\n      (Real.sqrt 2 / 2) (b-a) (fun j z => ((r j * z : ℝ) : EReal)) x (fun j _ _ _ => r j) T =\n      ∑ j ∈ range T, (r j)^2",
+      "sha256": "03e6b7d7a1d2528e740e706349f23723b625d58b415b7d7b760e481844eafb83"
+    },
+    "BanditRL.OnlineAdaGrad.axis_path_eq": {
+      "header": "theorem axis_path_eq (a b : ℝ) (leAB : a ≤ b) (r : ℕ → ℝ) (x : ℝ) (z : ℕ → ℝ)\n    (hz : z 0 = x) (hs : ∀ t, z (t+1) =\n      if r t = 0 then z t else max (min (z t - axisRate a b r t * r t) b) a)\n    (t : ℕ) :\n    z t = OnlineAdaptiveOSD.output (axisDomain a b leAB)\n      (Real.sqrt 2 / 2) (b-a) (fun j z => ((r j * z : ℝ) : EReal)) x (fun j _ _ _ => r j) t",
+      "sha256": "aaf12d285ac5e1e53cca19464650fa2caa9ba9be2d2b30bdb7792245f57a731a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxProjection.lean": "dfd5cfe3d54f960b1063304fc5bc22c905d7f93b817c41708c07be2eb8146cce"
+  },
+  "blind_packet_sha256": "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e",
+  "packet_digests": [
+    "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+  ],
+  "reviewed_statement": "theorem axis_projection (a b : ℝ) (leAB : a ≤ b) (z : ℝ) :\n    OnlineGradientDescent.project (axisDomain a b leAB) z = max (min z b) a\n\ntheorem axis_energy (a b : ℝ) (leAB : a ≤ b) (r : ℕ → ℝ) (x : ℝ) (T : ℕ) :\n    OnlineAdaptiveOSD.energy (axisDomain a b leAB)\n      (Real.sqrt 2 / 2) (b-a) (fun j z => ((r j * z : ℝ) : EReal)) x (fun j _ _ _ => r j) T =\n      ∑ j ∈ range T, (r j)^2\n\ntheorem axis_path_eq (a b : ℝ) (leAB : a ≤ b) (r : ℕ → ℝ) (x : ℝ) (z : ℕ → ℝ)\n    (hz : z 0 = x) (hs : ∀ t, z (t+1) =\n      if r t = 0 then z t else max (min (z t - axisRate a b r t * r t) b) a)\n    (t : ℕ) :\n    z t = OnlineAdaptiveOSD.output (axisDomain a b leAB)\n      (Real.sqrt 2 / 2) (b-a) (fun j z => ((r j * z : ℝ) : EReal)) x (fun j _ _ _ => r j) t",
+  "correspondence": "No separate scalar data stream is sampled."
+}

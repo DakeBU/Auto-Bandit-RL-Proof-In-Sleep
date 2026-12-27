@@ -1412,3 +1412,9 @@ import BanditRLProof.RL.BarrierRate
 import BanditRLProof.RL.PayingDiscount
 import BanditRLProof.RL.PayingProbe
 import BanditRLProof.RL.BarrierCapTest
+import BanditRLProof.OnlineBoxPath
+import BanditRLProof.OnlineBoxResponse
+import BanditRLProof.OnlineBoxProjection
+import BanditRLProof.OnlineBoxLinear
+import BanditRLProof.OnlineBoxRegret
+import BanditRLProof.OnlineBoxScaling

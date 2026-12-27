@@ -123710,8 +123710,8 @@
           "meaning": "Original objective on tables."
         },
         {
-          "term": "\\widetilde",
-          "meaning": "J Objective evaluated after unpacking the vector."
+          "term": "\\widetilde{J}",
+          "meaning": "Objective evaluated after unpacking the vector."
         },
         {
           "term": "N",
@@ -124472,7 +124472,7 @@
         "steps": [
           {
             "title": "Bound the unregularized return",
-            "detail": "A stage reward lies between zero and one. Discounted sums and their expectations preserve the interval.",
+            "detail": "Each reward lies in [0,1]. For 0 ≤ γ < 1 the geometric sum bounds the discounted return by 1/(1−γ). Its expectation also lies in [0,1/(1−γ)].",
             "math": "0\\le J(z)\\le H=1/(1-\\gamma)",
             "fallback": "Returns lie between zero and the geometric sum."
           },
@@ -124747,15 +124747,15 @@
           "pdf_page": 136,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
           "math": "H\\le\\frac{80n^2m^2}{\\delta^4\\kappa^2}",
-          "fallback": "Both contributions fit the same denominator when the weight is at most one.",
-          "plain": "Both contributions fit the same denominator when the weight is at most one.",
+          "fallback": "With the stated upper bound on β and 0 < κ ≤ 1, both contributions fit the same denominator.",
+          "plain": "With the stated upper bound on β and 0 < κ ≤ 1, both contributions fit the same denominator.",
           "relationship": "The inequality δ cubed times κ at most n bounds the second term by another sixteen copies of the common factor.",
           "statement_provenance": "source-restatement",
           "contract": {
             "model": "Write n and m for the state and action counts, δ for one minus the discount, and κ for the positive barrier coefficient. Evaluate the scalar expression obtained from the smooth ascent bound.",
-            "assumptions": "The positive barrier weight is at most one.",
-            "parameters": "The discount gap is at most one and n is at least one.",
-            "guarantee": "Both contributions fit the same denominator when the weight is at most one.",
+            "assumptions": "Assume 0 < κ ≤ 1 and β ≤ 8γ/(1−γ)³ + 2κ/n.",
+            "parameters": "Use 0 ≤ γ < 1, δ = 1−γ, n ≥ 1 and m > 0.",
+            "guarantee": "With the stated upper bound on β and 0 < κ ≤ 1, both contributions fit the same denominator.",
             "evaluation": "Evaluate the singleton case, the small-weight endpoint and failure outside the assumed coefficient bound."
           },
           "local_status": {
@@ -125478,9 +125478,9 @@
           "relationship": "All factors in the budget are strictly positive.",
           "statement_provenance": "derived-support",
           "contract": {
-            "model": "Finite discounted control with a bounded reward, coverage of an optimal comparator and a uniform starting policy. The training objective has Euclidean gradient Lipschitz constant β greater than zero and at most 8γ/(1−γ)³ + 2κ/n.",
+            "model": "The scalar iteration budget uses the tolerance, discount gap, mismatch and the state and action counts. This positivity check requires no gradient assumption.",
             "assumptions": "Positive state and action counts, tolerance and discount gap.",
-            "parameters": "Mismatch is at least one.",
+            "parameters": "Assume M ≥ 1 and an integer horizon T at least as large as the budget.",
             "guarantee": "The budget itself rules out an empty range.",
             "evaluation": "Which quantity is minimized and which iterates enter the minimum?"
           },
@@ -125501,7 +125501,7 @@
           "relationship": "Combine the budget, ascent witness and tuned performance comparison. Use the return ceiling for coarse tolerances.",
           "statement_provenance": "source-restatement",
           "contract": {
-            "model": "Finite discounted control with a bounded reward, coverage of an optimal comparator and a uniform starting policy. The training objective has Euclidean gradient Lipschitz constant β greater than zero and at most 8γ/(1−γ)³ + 2κ/n.",
+            "model": "Finite discounted control with rewards in [0,1], 0 ≤ γ < 1 and ε > 0. The training objective has a positive Euclidean gradient Lipschitz constant β satisfying β ≤ 8γ/(1−γ)³ + 2κ/n. Start from any parameter table with a uniform policy and assume coverage of the optimal comparator.",
             "assumptions": "Assume a uniform initial policy and a covered optimal stationary comparator.",
             "parameters": "Use the reciprocal step and a horizon meeting the real budget.",
             "guarantee": "At least one policy in the specified prefix has small unpenalized error.",
@@ -125524,7 +125524,7 @@
           "relationship": "Choose the simultaneous optimum, then start the table at zero for the chosen parameters.",
           "statement_provenance": "derived-support",
           "contract": {
-            "model": "Finite discounted control with a bounded reward, coverage of an optimal comparator and a uniform starting policy. The training objective has Euclidean gradient Lipschitz constant β greater than zero and at most 8γ/(1−γ)³ + 2κ/n.",
+            "model": "Finite discounted control with rewards in [0,1], 0 ≤ γ < 1 and ε > 0. The training objective has a positive Euclidean gradient Lipschitz constant β satisfying β ≤ 8γ/(1−γ)³ + 2κ/n. Start from the zero table, which gives a uniform policy. Full support of the training law supplies coverage.",
             "assumptions": "Every state has positive training mass.",
             "parameters": "Each choice still needs both smoothness conditions and the horizon bound.",
             "guarantee": "Under full support a single stationary optimum can be chosen before the evaluation law.",
@@ -126233,6 +126233,1232 @@
           "pdf_page": 136,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
           "sections": "The prescribed weight"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 46 / PDF p. 58",
+        "pdf_page": 58,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 4.1 on a box"
+      },
+      "notation": [
+        {
+          "term": "Dᵢ",
+          "meaning": "Width of the interval on axis i."
+        },
+        {
+          "term": "Sᵢ",
+          "meaning": "Sum of squared entries through the present round."
+        },
+        {
+          "term": "gᵢ",
+          "meaning": "Newly observed slope on that axis."
+        },
+        {
+          "term": "ηᵢ",
+          "meaning": "Rate used on an active axis."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow one coordinate through a round",
+        "kind": "Play first, then update each coordinate with its own running energy.",
+        "steps": [
+          {
+            "title": "Play the current point",
+            "detail": "The current point is already fixed by earlier observations. Pay the current loss and obtain a subgradient there.",
+            "math": "x_0=x_{\\rm start}",
+            "fallback": "The first decision is the feasible start."
+          },
+          {
+            "title": "Include the new observation",
+            "detail": "For a nonzero entry the new squared sum is strictly positive. Compute the rate only for an active coordinate.",
+            "math": "\\eta_i=\\frac{\\sqrt2 D_i}{2\\sqrt{S_i}}",
+            "fallback": "The denominator includes the current square."
+          },
+          {
+            "title": "Clip the proposed move",
+            "detail": "Use the interval endpoints on this axis. If the slope is zero keep the old entry directly.",
+            "math": "x_i^+=\\max\\{\\min\\{x_i-\\eta_i g_i,b_i\\},a_i\\}",
+            "fallback": "Clip the active update to the closed interval."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.axis_energy_positive",
+        "BanditRL.OnlineAdaGrad.algorithm_4_1_step",
+        "BanditRL.OnlineAdaGrad.box_path_prefix",
+        "BanditRL.OnlineAdaGrad.box_path_feasible"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive energy when active",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "r_t\\ne0\\implies\\sum_{j=0}^t r_j^2>0",
+          "fallback": "An active observation makes the cumulative energy positive.",
+          "plain": "An active observation makes the cumulative energy positive.",
+          "relationship": "Select the present square in a sum of nonnegative terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite vector of coordinates with closed intervals. The initial point is feasible. The decision map takes a sequence of feedback vectors and a time. Source round one is time zero here.",
+            "assumptions": "The current scalar slope is nonzero.",
+            "parameters": "The sum includes the present time.",
+            "guarantee": "An active observation makes the cumulative energy positive.",
+            "evaluation": "Which entries stay fixed when just one part of the feedback is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This does not imply a positive rate on a zero-width interval."
+          }
+        },
+        {
+          "label": "Coordinate update",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "x_i^+=\\max\\{\\min\\{x_i-\\eta_i g_i,b_i\\},a_i\\}",
+          "fallback": "An active coordinate uses the clipped displacement. A zero entry stays fixed.",
+          "plain": "An active coordinate uses the clipped displacement. A zero entry stays fixed.",
+          "relationship": "Read one coordinate of the vector recursion.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite vector of coordinates with closed intervals. The initial point is feasible. The decision map takes a sequence of feedback vectors and a time. Source round one is time zero here.",
+            "assumptions": "The old decision precedes the observation.",
+            "parameters": "Each coordinate uses its own interval and energy.",
+            "guarantee": "An active coordinate uses the clipped displacement. A zero entry stays fixed.",
+            "evaluation": "Which entries stay fixed when just one part of the feedback is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The displayed branch is for a nonzero entry."
+          }
+        },
+        {
+          "label": "No lookahead",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "g_{<t}=g'_{<t}\\implies x_t=x'_t",
+          "fallback": "Feedback after the strict prefix does not influence the current decision.",
+          "plain": "Feedback after the strict prefix does not influence the current decision.",
+          "relationship": "Match the squared sums and use induction on the update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite vector of coordinates with closed intervals. The initial point is feasible. The decision map takes a sequence of feedback vectors and a time. Source round one is time zero here.",
+            "assumptions": "Two traces agree before time t.",
+            "parameters": "The current observation may differ.",
+            "guarantee": "Feedback after the strict prefix does not influence the current decision.",
+            "evaluation": "Which entries stay fixed when just one part of the feedback is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initialization and endpoints are held fixed."
+          }
+        },
+        {
+          "label": "Feasibility at every time",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "x_t\\in\\prod_i[a_i,b_i]",
+          "fallback": "Every decision lies in the box if the first one does.",
+          "plain": "Every decision lies in the box if the first one does.",
+          "relationship": "The clipping and hold branches preserve membership separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite vector of coordinates with closed intervals. The initial point is feasible. The decision map takes a sequence of feedback vectors and a time. Source round one is time zero here.",
+            "assumptions": "The start is feasible.",
+            "parameters": "No support condition is needed for feasibility.",
+            "guarantee": "Every decision lies in the box if the first one does.",
+            "evaluation": "Which entries stay fixed when just one part of the feedback is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A singleton interval is allowed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One active axis in a square",
+        "intro": "Start at the center of the unit square. The first observed vector is one on the first axis and zero on the second.",
+        "steps": [
+          {
+            "title": "Update the energy",
+            "detail": "The squared entries accumulate separately.",
+            "math": "(S_1,S_2)=(1,0)",
+            "fallback": "Only the first axis has positive energy."
+          },
+          {
+            "title": "Move the active entry",
+            "detail": "The proposed first coordinate lies below the lower endpoint.",
+            "math": "1/2-\\sqrt2/2<0",
+            "fallback": "Clipping sends the first coordinate to zero."
+          },
+          {
+            "title": "Keep the idle entry",
+            "detail": "The second coordinate stays at its old value.",
+            "math": "x^+=(0,1/2)",
+            "fallback": "The second coordinate remains one half."
+          }
+        ],
+        "takeaway": "The idle entry does not need a quotient with a zero denominator.",
+        "boundary": "The hold rule also applies to a zero entry after earlier nonzero feedback."
+      },
+      "proof_bridge": {
+        "title": "Why the recursion is causal",
+        "summary": "The whole feedback stream is a convenient mathematical input. Only its strict past can affect the current point.",
+        "steps": [
+          {
+            "title": "Check the active denominator",
+            "detail": "The present square is one nonnegative summand and is strictly positive on an active axis.",
+            "math": "S_i\\ge g_i^2>0",
+            "fallback": "Each active denominator is positive."
+          },
+          {
+            "title": "Compare two prefixes",
+            "detail": "The old decision and the energy used in the last update agree if all earlier observations agree.",
+            "math": "g_{<t}=g'_{<t}\\implies x_t=x'_t",
+            "fallback": "The current point uses the strict past."
+          },
+          {
+            "title": "Preserve feasibility",
+            "detail": "The hold branch inherits the earlier interval membership. The clipping branch lands between the endpoints.",
+            "math": "a_i\\le x_{t,i}\\le b_i",
+            "fallback": "No coordinate can leave its interval."
+          }
+        ],
+        "boundary": "A raw feedback stream need not yet be a legal sequence of subgradients."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 45 / PDF p. 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "sections": "Why adapt each axis"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "The sharper scalar schedule"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "sections": "The box regret bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-response",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 46 / PDF p. 58",
+        "pdf_page": 58,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Selecting actual feedback"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Policy for selecting a support."
+        },
+        {
+          "term": "fₜ",
+          "meaning": "Loss revealed after the current play."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "Vector returned by the policy."
+        },
+        {
+          "term": "xₜ",
+          "meaning": "Current feasible point."
+        }
+      ],
+      "algorithm": {
+        "title": "Reconstruct the observation history",
+        "kind": "The decision comes first. Only the feedback selector reads the current loss.",
+        "steps": [
+          {
+            "title": "Build the played prefix",
+            "detail": "Each earlier decision can be reconstructed from the feedback preceding it.",
+            "math": "x_j=F(g)_j,\\quad j\\le t",
+            "fallback": "The history includes the current decision."
+          },
+          {
+            "title": "Ask for a support",
+            "detail": "Now supply the current loss and the observed past to the policy.",
+            "math": "g_t=p(t,f_{<t},x_{\\le t},f_t)",
+            "fallback": "The current function is available only at selection."
+          },
+          {
+            "title": "Continue the recursion",
+            "detail": "The selected vector becomes one more past observation for the next point.",
+            "math": "x_{t+1}=F(g)_{t+1}",
+            "fallback": "The next point can depend on the newly revealed function."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.box_response_step",
+        "BanditRL.OnlineAdaGrad.box_policy_prefix",
+        "BanditRL.OnlineAdaGrad.canonical_box_legal"
+      ],
+      "source_theorems": [
+        {
+          "label": "Actual history identity",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "g_t=p(t,f_{<t},x_{\\le t},f_t)",
+          "fallback": "The policy receives exactly the played history.",
+          "plain": "The policy receives exactly the played history.",
+          "relationship": "Temporary values assigned to unknown future feedback are irrelevant by prefix dependence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A support policy may inspect the time, all earlier loss functions, the played points through the current one and the current revealed loss. It receives no future data.",
+            "assumptions": "A fixed policy and the observed losses determine the response.",
+            "parameters": "The history ends at the current play.",
+            "guarantee": "The policy receives exactly the played history.",
+            "evaluation": "Can changing today's loss change today's decision?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The point at time t is included."
+          }
+        },
+        {
+          "label": "Decisions depend on earlier losses",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "f_{<t}=f'_{<t}\\implies x_t=x'_t",
+          "fallback": "Two runs with the same past losses have the same current decision.",
+          "plain": "Two runs with the same past losses have the same current decision.",
+          "relationship": "Induct on the past policy responses and use the feedback prefix identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A support policy may inspect the time, all earlier loss functions, the played points through the current one and the current revealed loss. It receives no future data.",
+            "assumptions": "The initial point and box agree.",
+            "parameters": "There is no requirement on the loss at t.",
+            "guarantee": "Two runs with the same past losses have the same current decision.",
+            "evaluation": "Can changing today's loss change today's decision?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same policy must be used in both runs."
+          }
+        },
+        {
+          "label": "A legal canonical response",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "g_t\\in\\partial f_t(x_t)",
+          "fallback": "The current-loss selector supplies one legal sequence.",
+          "plain": "The current-loss selector supplies one legal sequence.",
+          "relationship": "Apply the source support assumption at each feasible iterate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A support policy may inspect the time, all earlier loss functions, the played points through the current one and the current revealed loss. It receives no future data.",
+            "assumptions": "The losses are proper and subdifferentiable on the box.",
+            "parameters": "The claim holds at every play before T.",
+            "guarantee": "The current-loss selector supplies one legal sequence.",
+            "evaluation": "Can changing today's loss change today's decision?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The choice is mathematical and may be noncomputable."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two runs that diverge today",
+        "intro": "Use the interval from zero to one and start at one half. The first revealed losses are opposite linear functions.",
+        "steps": [
+          {
+            "title": "Before any reveal",
+            "detail": "Both runs have the same initial decision.",
+            "math": "x_0=x'_0=1/2",
+            "fallback": "The first decision is common."
+          },
+          {
+            "title": "After the reveal",
+            "detail": "The slopes are one and minus one.",
+            "math": "g_0=1,\\quad g'_0=-1",
+            "fallback": "The supports can already differ."
+          },
+          {
+            "title": "After the update",
+            "detail": "The two steps clip to opposite endpoints.",
+            "math": "x_1=0,\\quad x'_1=1",
+            "fallback": "Tomorrow's decisions can differ."
+          }
+        ],
+        "takeaway": "Equal past losses give the same present decision for a fixed policy.",
+        "boundary": "Two different selectors need not agree when a loss has several subgradients."
+      },
+      "proof_bridge": {
+        "title": "A legal policy exists",
+        "summary": "Take the current-loss chooser from the shared support library.",
+        "steps": [
+          {
+            "title": "Preserve the domain",
+            "detail": "The clipping result ensures that the chooser always sees a feasible point.",
+            "math": "x_t\\in K",
+            "fallback": "Each current point belongs to the box."
+          },
+          {
+            "title": "Use the source assumption",
+            "detail": "Each loss has a support at every feasible point up to the stated horizon.",
+            "math": "\\partial f_t(x_t)\\ne\\varnothing",
+            "fallback": "A valid choice exists at each play."
+          },
+          {
+            "title": "Choose at the actual point",
+            "detail": "The canonical selector takes one support from the nonempty set.",
+            "math": "g_t\\in\\partial f_t(x_t)",
+            "fallback": "The resulting trace is legal throughout the horizon."
+          }
+        ],
+        "boundary": "A different selector is covered by the regret result whenever its realized choices are legal."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "sections": "The subdifferentiability assumption"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 45 / PDF p. 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "sections": "Two ingredients for AdaGrad"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-projection",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 46 / PDF p. 58",
+        "pdf_page": 58,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The scalar projection identity"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Lower endpoint."
+        },
+        {
+          "term": "b",
+          "meaning": "Upper endpoint."
+        },
+        {
+          "term": "rₜ",
+          "meaning": "Observed slope on this axis."
+        },
+        {
+          "term": "zₜ",
+          "meaning": "Played coordinate."
+        }
+      ],
+      "algorithm": {
+        "title": "Match the two update formulas",
+        "kind": "One closed interval makes the nearest point explicit.",
+        "steps": [
+          {
+            "title": "Translate the linear loss",
+            "detail": "Use the realized entry as the slope in a scalar problem.",
+            "math": "f_t(z)=r_tz",
+            "fallback": "A linear loss has slope r at every point."
+          },
+          {
+            "title": "Match energy",
+            "detail": "The real norm squared is the square of the same slope.",
+            "math": "S_T=\\sum_{j<T}r_j^2",
+            "fallback": "Cumulative energy is the sum of squared entries."
+          },
+          {
+            "title": "Project back",
+            "detail": "The nearest point on an interval is obtained by imposing the upper and lower bounds.",
+            "math": "P(z)=\\max\\{\\min\\{z,b\\},a\\}",
+            "fallback": "Projection and clipping agree."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.axis_projection",
+        "BanditRL.OnlineAdaGrad.axis_energy",
+        "BanditRL.OnlineAdaGrad.axis_path_eq"
+      ],
+      "source_theorems": [
+        {
+          "label": "Projection on any closed interval",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "P(z)=\\max\\{\\min\\{z,b\\},a\\}",
+          "fallback": "The shared nearest projection clips to the interval.",
+          "plain": "The shared nearest projection clips to the interval.",
+          "relationship": "Verify the projection inequality below, inside and above the interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take one coordinate with interval [a,b] where a ≤ b. Treat the realized sequence of slopes as a sequence of linear losses on the real line.",
+            "assumptions": "Ordered finite endpoints.",
+            "parameters": "A singleton interval is included.",
+            "guarantee": "The shared nearest projection clips to the interval.",
+            "evaluation": "How do we know the auxiliary learner visits the same points?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity holds for all real proposals."
+          }
+        },
+        {
+          "label": "Energy of the scalar run",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "S_T=\\sum_{j<T}r_j^2",
+          "fallback": "The scalar learner accumulates exactly the squared slopes.",
+          "plain": "The scalar learner accumulates exactly the squared slopes.",
+          "relationship": "Use the energy identity and the absolute value norm on the real line.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take one coordinate with interval [a,b] where a ≤ b. Treat the realized sequence of slopes as a sequence of linear losses on the real line.",
+            "assumptions": "The scalar policy returns the observed slope.",
+            "parameters": "The interval need not have positive width.",
+            "guarantee": "The scalar learner accumulates exactly the squared slopes.",
+            "evaluation": "How do we know the auxiliary learner visits the same points?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sum at time zero is empty."
+          }
+        },
+        {
+          "label": "The identical scalar path",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "z_t=x_t^{\\rm scalar}",
+          "fallback": "Any sequence following the clipped recursion is the projected learner's output.",
+          "plain": "Any sequence following the clipped recursion is the projected learner's output.",
+          "relationship": "Compare one step with the same stored energy and projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take one coordinate with interval [a,b] where a ≤ b. Treat the realized sequence of slopes as a sequence of linear losses on the real line.",
+            "assumptions": "The same start and slope sequence are used.",
+            "parameters": "The zero branch explicitly holds the decision.",
+            "guarantee": "Any sequence following the clipped recursion is the projected learner's output.",
+            "evaluation": "How do we know the auxiliary learner visits the same points?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The path equality itself needs no feasible initial point."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An asymmetric interval",
+        "intro": "Take endpoints minus two and three.",
+        "steps": [
+          {
+            "title": "Approach from below",
+            "detail": "A proposal below minus two projects to the lower endpoint.",
+            "math": "P(-7)=-2",
+            "fallback": "The lower endpoint is nearest."
+          },
+          {
+            "title": "Stay inside",
+            "detail": "An interior proposal has distance zero from the feasible set.",
+            "math": "P(2)=2",
+            "fallback": "A feasible point stays fixed."
+          },
+          {
+            "title": "Approach from above",
+            "detail": "A proposal greater than three projects to three.",
+            "math": "P(6)=3",
+            "fallback": "The upper endpoint is nearest."
+          }
+        ],
+        "takeaway": "The argument works regardless of whether the origin lies inside the interval.",
+        "boundary": "When the two endpoints coincide every proposal has the same projection."
+      },
+      "proof_bridge": {
+        "title": "Check path identity by induction",
+        "summary": "The scalar and coordinate recursions have the same initial point.",
+        "steps": [
+          {
+            "title": "Compare selected slopes",
+            "detail": "At each time the scalar policy returns the observed coordinate slope.",
+            "math": "g_t^{\\rm scalar}=r_t",
+            "fallback": "The two slopes agree."
+          },
+          {
+            "title": "Use the sharp scalar schedule",
+            "detail": "The scalar width is the difference of the two endpoints.",
+            "math": "\\eta_t=\\frac{\\sqrt2(b-a)}{2\\sqrt{S_{t+1}}}",
+            "fallback": "The energy for updating at t includes slope t."
+          },
+          {
+            "title": "Check both branches",
+            "detail": "A zero slope leaves the old coordinate in place. Otherwise both paths project the same proposal.",
+            "math": "z_{t+1}=x_{t+1,i}",
+            "fallback": "The scalar and coordinate decisions agree after each update."
+          }
+        ],
+        "boundary": "General convex regions can couple different coordinates during projection."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "Projected adaptive descent"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "sections": "The coordinate widths"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-linear",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 46 / PDF p. 58",
+        "pdf_page": 58,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Regret for linear losses"
+      },
+      "notation": [
+        {
+          "term": "Dᵢ",
+          "meaning": "Width of interval i."
+        },
+        {
+          "term": "Sᵢ",
+          "meaning": "Final squared feedback sum on i."
+        },
+        {
+          "term": "Rᵢ",
+          "meaning": "Linear regret on that interval."
+        },
+        {
+          "term": "L",
+          "meaning": "Total linear comparison."
+        }
+      ],
+      "algorithm": {
+        "title": "Split the comparison by coordinates",
+        "kind": "The same observations appear in the vector inner product and in all scalar runs.",
+        "steps": [
+          {
+            "title": "Expand one round",
+            "detail": "A Euclidean inner product is a sum of coordinate products.",
+            "math": "\\langle g,x-u\\rangle=\\sum_i g_i(x_i-u_i)",
+            "fallback": "The round separates into a sum over coordinates."
+          },
+          {
+            "title": "Exchange two sums",
+            "detail": "Sum over time first for each axis. All sums are finite.",
+            "math": "L=\\sum_i R_i",
+            "fallback": "The total is the sum of scalar regrets."
+          },
+          {
+            "title": "Apply the sharp scalar bound",
+            "detail": "The schedule in Algorithm 4.1 is the improved one immediately after equation (4.4).",
+            "math": "R_i\\le\\sqrt2 D_i\\sqrt{S_i}",
+            "fallback": "The sharper factor belongs to Theorem 4.14."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.axis_linear_support",
+        "BanditRL.OnlineAdaGrad.axis_linear_regret",
+        "BanditRL.OnlineAdaGrad.box_linear_split",
+        "BanditRL.OnlineAdaGrad.box_linear_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "A linear loss has its stated slope",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "r\\in\\partial(z\\mapsto rz)(x)",
+          "fallback": "The scalar slope supports the linear loss at every point.",
+          "plain": "The scalar slope supports the linear loss at every point.",
+          "relationship": "The support inequality is an equality for every comparison point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the realized gradient vectors on a finite box. Restrict the same start, comparator and observed slope sequence to a single coordinate. Scalar losses on that interval are linear.",
+            "assumptions": "One real coordinate.",
+            "parameters": "The loss is linear on the whole line.",
+            "guarantee": "The scalar slope supports the linear loss at every point.",
+            "evaluation": "Where does the factor square root of two enter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The slope may have either sign."
+          }
+        },
+        {
+          "label": "Scalar regret with clipping",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "R\\le\\sqrt2(b-a)\\sqrt{S_T}",
+          "fallback": "An interval pays its width times the root energy and the sharp constant.",
+          "plain": "An interval pays its width times the root energy and the sharp constant.",
+          "relationship": "Match the path to the earlier scalar theorem and verify its width and support hypotheses.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix the realized gradient vectors on a finite box. Restrict the same start, comparator and observed slope sequence to a single coordinate. Scalar losses on that interval are linear.",
+            "assumptions": "Both initial point and comparator are feasible.",
+            "parameters": "Empty horizons and zero width are included.",
+            "guarantee": "An interval pays its width times the root energy and the sharp constant.",
+            "evaluation": "Where does the factor square root of two enter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This invokes Theorem 4.14 following (4.4)."
+          }
+        },
+        {
+          "label": "Split the Euclidean comparison",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "L=\\sum_i R_i",
+          "fallback": "The linear comparison equals the sum of the coordinate comparisons.",
+          "plain": "The linear comparison equals the sum of the coordinate comparisons.",
+          "relationship": "Expand every inner product and exchange finite sums.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix the realized gradient vectors on a finite box. Restrict the same start, comparator and observed slope sequence to a single coordinate. Scalar losses on that interval are linear.",
+            "assumptions": "A finite coordinate set.",
+            "parameters": "All scalar costs use the same feedback trace.",
+            "guarantee": "The linear comparison equals the sum of the coordinate comparisons.",
+            "evaluation": "Where does the factor square root of two enter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No convexity assumption is needed for this identity."
+          }
+        },
+        {
+          "label": "Sum the coordinate estimates",
+          "pages": "printed 46 / PDF 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "math": "L\\le\\sqrt2\\sum_i D_i\\sqrt{S_i}",
+          "fallback": "The linear comparison satisfies the coordinate sum bound.",
+          "plain": "The linear comparison satisfies the coordinate sum bound.",
+          "relationship": "Apply the interval estimate with the actual clipped step on each axis.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the realized gradient vectors on a finite box. Restrict the same start, comparator and observed slope sequence to a single coordinate. Scalar losses on that interval are linear.",
+            "assumptions": "The start and comparator belong to the box.",
+            "parameters": "Use each axis width without replacing it by a common diameter.",
+            "guarantee": "The linear comparison satisfies the coordinate sum bound.",
+            "evaluation": "Where does the factor square root of two enter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The input vectors may be arbitrary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two very different coordinates",
+        "intro": "Use widths one and three. Suppose the first coordinate receives the slopes three and four, while the second receives only zeros.",
+        "steps": [
+          {
+            "title": "Find the first cost",
+            "detail": "The root of the first squared sum is five.",
+            "math": "D_1\\sqrt{S_1}=5",
+            "fallback": "The first width times its root energy is five."
+          },
+          {
+            "title": "Find the second cost",
+            "detail": "The second coordinate has no energy despite being wide.",
+            "math": "D_2\\sqrt{S_2}=0",
+            "fallback": "The wide coordinate contributes zero."
+          },
+          {
+            "title": "Combine",
+            "detail": "Only the active coordinate contributes to the sufficient bound.",
+            "math": "L\\le5\\sqrt2",
+            "fallback": "The linear comparison is at most five times the square root of two."
+          }
+        ],
+        "takeaway": "Each width governs its own observed movement.",
+        "boundary": "This is a comparison on one sequence of slopes."
+      },
+      "proof_bridge": {
+        "title": "Apply the earlier result without changing its constant",
+        "summary": "Equation (4.4) by itself gives a factor of three halves. The text below it sharpens the rate by rescaling the step.",
+        "steps": [
+          {
+            "title": "Certify the scalar supports",
+            "detail": "The linear function equals its own supporting affine function.",
+            "math": "r\\in\\partial(z\\mapsto rz)(x)",
+            "fallback": "The slope is a legal subgradient everywhere."
+          },
+          {
+            "title": "Use the identical trajectory",
+            "detail": "Feed Theorem 4.14 the interval width and the scalar projected run.",
+            "math": "\\alpha=\\sqrt2/2",
+            "fallback": "The step multiplier is the square root of two divided by two."
+          },
+          {
+            "title": "Sum the estimates",
+            "detail": "The common factor comes outside the sum.",
+            "math": "L\\le\\sqrt2\\sum_i D_i\\sqrt{S_i}",
+            "fallback": "Add the individual guarantees."
+          }
+        ],
+        "boundary": "This stage bounds a linear comparison. The original losses require legal supporting vectors at the actual decisions."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "The factor in Theorem 4.14"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "sections": "The combined bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 47 / PDF p. 59",
+        "pdf_page": 59,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 4.32"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Product of the closed intervals."
+        },
+        {
+          "term": "u",
+          "meaning": "Fixed comparator in K."
+        },
+        {
+          "term": "Dᵢ",
+          "meaning": "Width of coordinate i."
+        },
+        {
+          "term": "Sᵢ",
+          "meaning": "Sum of squared observed entries on i."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the learner with the same point throughout",
+        "kind": "AdaGrad bounds the difference between the learner's total loss and the cost of a fixed feasible point.",
+        "steps": [
+          {
+            "title": "Evaluate at a played point",
+            "detail": "Select a global supporting vector of the observed function at its actual decision.",
+            "math": "g_t\\in\\partial f_t(x_t)",
+            "fallback": "The slope supports the current loss at the played point."
+          },
+          {
+            "title": "Test the comparator",
+            "detail": "The supporting inequality bounds the loss difference by a linear one.",
+            "math": "f_t(x_t)-f_t(u)\\le\\langle g_t,x_t-u\\rangle",
+            "fallback": "Use the same comparator at every time."
+          },
+          {
+            "title": "Apply the box estimate",
+            "detail": "Sum the inequalities and bound the resulting linear comparison.",
+            "math": "R_T(u)\\le\\sqrt2\\sum_iD_i\\sqrt{S_i}",
+            "fallback": "Each coordinate contributes its own width and observed energy."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.box_loss_comparison",
+        "BanditRL.OnlineAdaGrad.source_theorem4_32"
+      ],
+      "source_theorems": [
+        {
+          "label": "A valid linearization",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "R_T(u)\\le\\sum_t\\langle g_t,x_t-u\\rangle",
+          "fallback": "The difference of the two loss sums is bounded by the sum of supporting comparisons.",
+          "plain": "The difference of the two loss sums is bounded by the sum of supporting comparisons.",
+          "relationship": "Use the shared support lemma at the comparator and sum over played times.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The losses are proper extended-real convex functions with a global support at every feasible point in the box. The feedback at each round is any such support at the actual decision. The comparator is feasible.",
+            "assumptions": "Proper losses with supports on the box and a legal trace.",
+            "parameters": "The selected supports are global in the ambient space.",
+            "guarantee": "The difference of the two loss sums is bounded by the sum of supporting comparisons.",
+            "evaluation": "Which conditions justify treating both losses as real numbers?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Support at the actual played point is essential."
+          }
+        },
+        {
+          "label": "Theorem 4.32",
+          "pages": "printed 47 / PDF 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "math": "R_T(u)\\le\\sqrt2\\sum_iD_i\\sqrt{S_i}",
+          "fallback": "Every feasible comparator satisfies the coordinatewise regret bound.",
+          "plain": "Every feasible comparator satisfies the coordinatewise regret bound.",
+          "relationship": "Combine the loss comparison with the sum of the interval guarantees.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The losses are proper extended-real convex functions with a global support at every feasible point in the box. The feedback at each round is any such support at the actual decision. The comparator is feasible.",
+            "assumptions": "Convex losses are subdifferentiable on the box and the starting point is feasible.",
+            "parameters": "Each energy sums exactly the entries observed in the T plays.",
+            "guarantee": "Every feasible comparator satisfies the coordinatewise regret bound.",
+            "evaluation": "Which conditions justify treating both losses as real numbers?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result holds for every legal trace, including the canonical one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two linear losses on the unit interval",
+        "intro": "Start at one half. Use the first loss x and the next loss minus x. Compare to zero.",
+        "steps": [
+          {
+            "title": "Pay the first loss",
+            "detail": "The first slope is one. The step clips the next decision to zero.",
+            "math": "f_0(x_0)=1/2",
+            "fallback": "The learner pays one half."
+          },
+          {
+            "title": "Pay the second loss",
+            "detail": "The second slope is minus one, but the current decision is already zero.",
+            "math": "f_1(x_1)=0",
+            "fallback": "The second payment is zero."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "The comparator pays zero on both rounds. The width is one and the energy is two.",
+            "math": "1/2\\le\\sqrt2\\sqrt2=2",
+            "fallback": "The regret one half is within the bound two."
+          }
+        ],
+        "takeaway": "The second update cannot change the second payment.",
+        "boundary": "The empirical regret can be strictly below this upper bound."
+      },
+      "proof_bridge": {
+        "title": "Why extended-real losses cause no ambiguity",
+        "summary": "A global supporting inequality for a proper function forces a finite value at the point of support.",
+        "steps": [
+          {
+            "title": "Check the played value",
+            "detail": "Use the actual selected subgradient and a finite witness to properness.",
+            "math": "f_t(x_t)\\in\\mathbb R",
+            "fallback": "Every paid value is finite."
+          },
+          {
+            "title": "Check the comparator value",
+            "detail": "At the comparator take a support from the assumed nonempty set.",
+            "math": "f_t(u)\\in\\mathbb R",
+            "fallback": "The comparison point also has finite loss."
+          },
+          {
+            "title": "Use the original functions",
+            "detail": "Subtract the two finite totals and sum the per-round linear bounds.",
+            "math": "R_T(u)\\le L",
+            "fallback": "The paid loss difference is controlled by the linear comparison."
+          }
+        ],
+        "boundary": "The theorem concerns a fixed comparison point in the same box. It gives no stochastic convergence guarantee by itself."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "sections": "The algorithm and linear comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 40 / PDF p. 52",
+          "pdf_page": 52,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=52",
+          "sections": "The scalar adaptive guarantee"
+        }
+      ]
+    },
+    {
+      "slug": "online-box-scaling",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 48 / PDF p. 60",
+        "pdf_page": 60,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 4.33 and its application"
+      },
+      "notation": [
+        {
+          "term": "cᵢ",
+          "meaning": "Positive factor for axis i."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "Feedback vector before rescaling."
+        },
+        {
+          "term": "Sᵢ",
+          "meaning": "Running squared sum."
+        },
+        {
+          "term": "F",
+          "meaning": "Map from a feedback stream to decisions."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow a change of units on one axis",
+        "kind": "Multiplying one coordinate of every feedback vector by a fixed positive factor changes its rate and slope in opposite directions.",
+        "steps": [
+          {
+            "title": "Scale every entry",
+            "detail": "A single positive factor multiplies every observation on the chosen coordinate.",
+            "math": "r'_j=cr_j",
+            "fallback": "All entries on one axis share the same multiplier."
+          },
+          {
+            "title": "Compute the new denominator",
+            "detail": "The accumulated energy is multiplied by the square of the factor.",
+            "math": "\\sqrt{S'}=c\\sqrt S",
+            "fallback": "Its root scales linearly because c is positive."
+          },
+          {
+            "title": "Check the movement",
+            "detail": "The product of the rate and the current slope is unchanged. The decision is clipped to the same endpoints.",
+            "math": "\\eta'_tr'_t=\\eta_tr_t",
+            "fallback": "The displacement stays the same."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineAdaGrad.scaled_axis_product",
+        "BanditRL.OnlineAdaGrad.box_coordinate_scale_free",
+        "BanditRL.OnlineAdaGrad.common_scale_of_coordinate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Invariant displacement",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "\\eta'_tr'_t=\\eta_tr_t",
+          "fallback": "The product used in the update is unchanged under positive scaling.",
+          "plain": "The product used in the update is unchanged under positive scaling.",
+          "relationship": "Factor the same positive number from the whole root energy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the endpoints and starting point of the decision map. Supply the same sequence of feedback vectors twice, multiplying each coordinate by a positive constant in the second run. The factors stay fixed across time.",
+            "assumptions": "A positive constant multiplies the entire scalar trace.",
+            "parameters": "The interval is fixed.",
+            "guarantee": "The product used in the update is unchanged under positive scaling.",
+            "evaluation": "May the scale on one axis vary from round to round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity also holds when the entire prefix is zero."
+          }
+        },
+        {
+          "label": "Coordinatewise invariance",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "F((c_i g_{t,i})_{t,i})=F(g)",
+          "fallback": "AdaGrad has the coordinatewise property in Definition 4.33.",
+          "plain": "AdaGrad has the coordinatewise property in Definition 4.33.",
+          "relationship": "Apply the product identity to each active coordinate and keep idle entries fixed.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix the endpoints and starting point of the decision map. Supply the same sequence of feedback vectors twice, multiplying each coordinate by a positive constant in the second run. The factors stay fixed across time.",
+            "assumptions": "Each factor is positive and constant over time.",
+            "parameters": "The initial point and interval endpoints are unchanged.",
+            "guarantee": "AdaGrad has the coordinatewise property in Definition 4.33.",
+            "evaluation": "May the scale on one axis vary from round to round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison concerns a given feedback stream."
+          }
+        },
+        {
+          "label": "Common scale as a special case",
+          "pages": "printed 48 / PDF 60",
+          "pdf_page": 60,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=60",
+          "math": "F(cg)=F(g)",
+          "fallback": "Any coordinatewise scale-free decision map is scale-free for a single common factor.",
+          "plain": "Any coordinatewise scale-free decision map is scale-free for a single common factor.",
+          "relationship": "Use the constant function as the vector of factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the endpoints and starting point of the decision map. Supply the same sequence of feedback vectors twice, multiplying each coordinate by a positive constant in the second run. The factors stay fixed across time.",
+            "assumptions": "Assume coordinatewise invariance of the decision map.",
+            "parameters": "The common factor is strictly positive.",
+            "guarantee": "Any coordinatewise scale-free decision map is scale-free for a single common factor.",
+            "evaluation": "May the scale on one axis vary from round to round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This implication does not require a particular algorithm."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What if the factor changes tomorrow?",
+        "intro": "Start at one half on the unit interval. Compare the traces (1,−1) and (1,−2).",
+        "steps": [
+          {
+            "title": "After the first observation",
+            "detail": "Both runs use slope one and clip to zero.",
+            "math": "x_1=x'_1=0",
+            "fallback": "The two first updates agree."
+          },
+          {
+            "title": "Keep the original second slope",
+            "detail": "At slope minus one the squared sum is two.",
+            "math": "x_2=1/2",
+            "fallback": "The first trace returns to one half."
+          },
+          {
+            "title": "Double only the second slope",
+            "detail": "The energy becomes five. The displacement is different.",
+            "math": "x'_2=\\sqrt{2/5}",
+            "fallback": "The second trace reaches the square root of two fifths."
+          }
+        ],
+        "takeaway": "The two decisions differ because the factor changed across rounds.",
+        "boundary": "An identical fixed factor on both rounds would preserve the decision."
+      },
+      "proof_bridge": {
+        "title": "Extend one coordinate identity to every time",
+        "summary": "Use induction on the common starting point and the sequence of updates.",
+        "steps": [
+          {
+            "title": "Match the zero branches",
+            "detail": "Positive scaling preserves whether an observation is zero.",
+            "math": "cr_t=0\\iff r_t=0",
+            "fallback": "The hold decisions agree."
+          },
+          {
+            "title": "Match the active branches",
+            "detail": "Equal earlier points and equal displacements give the same clipped proposals.",
+            "math": "F(cg)_t=F(g)_t",
+            "fallback": "The full vectors agree at each time."
+          },
+          {
+            "title": "Choose one scale for all axes",
+            "detail": "A positive constant is a valid choice for every coordinate.",
+            "math": "c_i=c\\quad\\forall i",
+            "fallback": "Common scaling follows from coordinatewise scaling."
+          }
+        ],
+        "boundary": "Reselecting supports after changing a loss can produce a different feedback sequence."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 47 / PDF p. 59",
+          "pdf_page": 59,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=59",
+          "sections": "Definition 4.33 begins"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 46 / PDF p. 58",
+          "pdf_page": 58,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=58",
+          "sections": "The decision rule"
         }
       ]
     }

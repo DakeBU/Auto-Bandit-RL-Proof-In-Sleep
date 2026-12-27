@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Regret for linear losses, printed p. 46 / PDF p. 58",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=58"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix the realized gradient vectors on a finite box. Restrict the same start, comparator and observed slope sequence to a single coordinate. Scalar losses on that interval are linear.",
+    "The scalar policy is an analytical replay of one coordinate."
+  ],
+  "representation": [
+    "This stage bounds a linear comparison. The original losses require legal supporting vectors at the actual decisions.",
+    "No learning rate is chosen by looking at future feedback."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.axis_linear_support": {
+      "header": "theorem axis_linear_support (r x : ℝ) :\n    r ∈ SourceSubdifferential (fun z : ℝ => ((r * z : ℝ) : EReal)) x",
+      "sha256": "6b1689cbf7adcc2b928a9df336e5fdbf355b60f1ecd948b86202e35f34cd0610"
+    },
+    "BanditRL.OnlineAdaGrad.axis_linear_regret": {
+      "header": "theorem axis_linear_regret (a b : ℝ) (hab : a ≤ b) (r : ℕ → ℝ) (x : ℝ) (z : ℕ → ℝ)\n    (hx : x ∈ Icc a b) (hz : z 0 = x) (hs : ∀ t, z (t+1) =\n      if r t = 0 then z t else max (min (z t - axisRate a b r t * r t) b) a)\n    (u : ℝ) (hu : u ∈ Icc a b) (T : ℕ) :\n    (∑ t ∈ range T, r t * (z t - u)) ≤\n      Real.sqrt 2 * (b-a) * Real.sqrt (∑ t ∈ range T, (r t)^2)",
+      "sha256": "ff78da93335e49842f55a11943abe682af215dfef92ee00984bca62433ac3960"
+    },
+    "BanditRL.OnlineAdaGrad.box_linear_split": {
+      "header": "theorem box_linear_split {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (u : EuclideanSpace ℝ ι) (T : ℕ) :\n    (∑ t ∈ range T, inner ℝ (g t) (boxPath a b x₁ g t - u)) =\n      ∑ i, ∑ t ∈ range T, g t i * (boxPath a b x₁ g t i - u i)",
+      "sha256": "e04b854f4995dcf050ab128cb9a50006b3f75818ffc3b8ac92ccee0d26bb34f5"
+    },
+    "BanditRL.OnlineAdaGrad.box_linear_regret": {
+      "header": "theorem box_linear_regret {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) (T : ℕ) :\n    (∑ t ∈ range T, inner ℝ (g t) (boxPath a b x₁ g t - u)) ≤\n      Real.sqrt 2 * ∑ i, (b i - a i) * Real.sqrt (∑ t ∈ range T, (g t i)^2)",
+      "sha256": "847ce82b1f1fdb5fdbfaef1d8bcd4205e23f02b5c570bdb9f120fb446849e8af"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxLinear.lean": "be5fc8bc2fb5f95f3d747cc876bfed526481b1ae31838fc63adacd6242c2613f"
+  },
+  "blind_packet_sha256": "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e",
+  "packet_digests": [
+    "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+  ],
+  "reviewed_statement": "theorem axis_linear_support (r x : ℝ) :\n    r ∈ SourceSubdifferential (fun z : ℝ => ((r * z : ℝ) : EReal)) x\n\ntheorem axis_linear_regret (a b : ℝ) (hab : a ≤ b) (r : ℕ → ℝ) (x : ℝ) (z : ℕ → ℝ)\n    (hx : x ∈ Icc a b) (hz : z 0 = x) (hs : ∀ t, z (t+1) =\n      if r t = 0 then z t else max (min (z t - axisRate a b r t * r t) b) a)\n    (u : ℝ) (hu : u ∈ Icc a b) (T : ℕ) :\n    (∑ t ∈ range T, r t * (z t - u)) ≤\n      Real.sqrt 2 * (b-a) * Real.sqrt (∑ t ∈ range T, (r t)^2)\n\ntheorem box_linear_split {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (u : EuclideanSpace ℝ ι) (T : ℕ) :\n    (∑ t ∈ range T, inner ℝ (g t) (boxPath a b x₁ g t - u)) =\n      ∑ i, ∑ t ∈ range T, g t i * (boxPath a b x₁ g t i - u i)\n\ntheorem box_linear_regret {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) (T : ℕ) :\n    (∑ t ∈ range T, inner ℝ (g t) (boxPath a b x₁ g t - u)) ≤\n      Real.sqrt 2 * ∑ i, (b i - a i) * Real.sqrt (∑ t ∈ range T, (g t i)^2)",
+  "correspondence": "No attainment of an optimal constant learning rate is required."
+}

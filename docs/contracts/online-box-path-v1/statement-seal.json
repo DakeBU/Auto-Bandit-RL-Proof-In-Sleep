@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 4.1 on a box, printed p. 46 / PDF p. 58",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=58"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite vector of coordinates with closed intervals. The initial point is feasible. The decision map takes a sequence of feedback vectors and a time. Source round one is time zero here.",
+    "The source selector observes the loss after making the decision."
+  ],
+  "representation": [
+    "A raw feedback stream need not yet be a legal sequence of subgradients.",
+    "The first Lean index is zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.axis_energy_positive": {
+      "header": "theorem axis_energy_positive (r : ℕ → ℝ) (t : ℕ) (ht : r t ≠ 0) :\n    0 < ∑ j ∈ range (t+1), (r j)^2",
+      "sha256": "e3541d816f0ce0b42ae63715c580e4d8590e99a95b5f11d56ba9697d55c174aa"
+    },
+    "BanditRL.OnlineAdaGrad.algorithm_4_1_step": {
+      "header": "theorem algorithm_4_1_step {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) (i : ι) :\n    boxPath a b x₁ g (t+1) i =\n      if g t i = 0 then boxPath a b x₁ g t i else\n        max (min (boxPath a b x₁ g t i -\n          axisRate (a i) (b i) (fun j => g j i) t * g t i) (b i)) (a i)",
+      "sha256": "49bc7f68d200f5dd0f696dbc51805c0ace0074181939b8e5050b7bae91670923"
+    },
+    "BanditRL.OnlineAdaGrad.box_path_prefix": {
+      "header": "theorem box_path_prefix {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g g' : ℕ → EuclideanSpace ℝ ι) (t : ℕ) (hp : ∀ j < t, g j = g' j) :\n    boxPath a b x₁ g t = boxPath a b x₁ g' t",
+      "sha256": "bda876fd62db6bad710646bb33bf51f0c31fb02e2aed792beae8c411be21a215"
+    },
+    "BanditRL.OnlineAdaGrad.box_path_feasible": {
+      "header": "theorem box_path_feasible {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    (t : ℕ) (i : ι) :\n    boxPath a b x₁ g t i ∈ Icc (a i) (b i)",
+      "sha256": "d782ca930fc4dcc2ff385a0ebc096d3ccf0c75d2abae90f76b7f895170cb6ab7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxPath.lean": "5de559197d65c0e472fd3a6273eb2bc0cfc1c0363db78fd215dfab1004842091"
+  },
+  "blind_packet_sha256": "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e",
+  "packet_digests": [
+    "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+  ],
+  "reviewed_statement": "theorem axis_energy_positive (r : ℕ → ℝ) (t : ℕ) (ht : r t ≠ 0) :\n    0 < ∑ j ∈ range (t+1), (r j)^2\n\ntheorem algorithm_4_1_step {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) (i : ι) :\n    boxPath a b x₁ g (t+1) i =\n      if g t i = 0 then boxPath a b x₁ g t i else\n        max (min (boxPath a b x₁ g t i -\n          axisRate (a i) (b i) (fun j => g j i) t * g t i) (b i)) (a i)\n\ntheorem box_path_prefix {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g g' : ℕ → EuclideanSpace ℝ ι) (t : ℕ) (hp : ∀ j < t, g j = g' j) :\n    boxPath a b x₁ g t = boxPath a b x₁ g' t\n\ntheorem box_path_feasible {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    (t : ℕ) (i : ι) :\n    boxPath a b x₁ g t i ∈ Icc (a i) (b i)",
+  "correspondence": "A zero entry leaves only its own coordinate fixed."
+}

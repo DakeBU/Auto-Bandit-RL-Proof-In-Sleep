@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Selecting actual feedback, printed p. 46 / PDF p. 58",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=58"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A support policy may inspect the time, all earlier loss functions, the played points through the current one and the current revealed loss. It receives no future data.",
+    "The observed loss is available at the support-selection step."
+  ],
+  "representation": [
+    "A different selector is covered by the regret result whenever its realized choices are legal.",
+    "Past functions are supplied as a finite history."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.box_response_step": {
+      "header": "theorem box_response_step {ι : Type*} [Fintype ι] (a b : ι → ℝ) (x₁ : EuclideanSpace ℝ ι)\n    (loss : ℕ → EuclideanSpace ℝ ι → EReal) (p : SupportPolicy (E := EuclideanSpace ℝ ι)) (t : ℕ) :\n    boxResponse a b x₁ loss p t =\n      p t (fun j => loss j.val)\n        (fun v => boxPath a b x₁ (boxResponse a b x₁ loss p) v.val) (loss t)",
+      "sha256": "40983b7d1537ca347f93a424aea4da9cb7c431ee1b2dce1b93526924f827adf9"
+    },
+    "BanditRL.OnlineAdaGrad.box_policy_prefix": {
+      "header": "theorem box_policy_prefix {ι : Type*} [Fintype ι] (a b : ι → ℝ) (x₁ : EuclideanSpace ℝ ι)\n    (loss loss' : ℕ → EuclideanSpace ℝ ι → EReal) (p : SupportPolicy (E := EuclideanSpace ℝ ι))\n    (t : ℕ) (hp : ∀ j < t, loss j = loss' j) :\n    boxPath a b x₁ (boxResponse a b x₁ loss p) t =\n      boxPath a b x₁ (boxResponse a b x₁ loss' p) t",
+      "sha256": "abd58fa8bc977a23e89b0ba7c2562985511261333badda895c18273a2858ce01"
+    },
+    "BanditRL.OnlineAdaGrad.canonical_box_legal": {
+      "header": "theorem canonical_box_legal {ι : Type*} [Fintype ι] (a b : ι → ℝ) (x₁ : EuclideanSpace ℝ ι)\n    (hx : ∀ i, x₁ i ∈ Icc (a i) (b i)) (loss : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hsub : ∀ t < T, SourceProper (loss t) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) → (SourceSubdifferential (loss t) z).Nonempty) :\n    let g := boxResponse a b x₁ loss canonicalPolicy\n    ∀ t < T, g t ∈ SourceSubdifferential (loss t) (boxPath a b x₁ g t)",
+      "sha256": "239fbcc4c856ddac10cc9328a4d04f832ce2d0662a0965e3841b5f554d545acf"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxResponse.lean": "3d67c6670d8966220ff1eca600de887e18867f59c6acb9ce5c3331fee3e32d73"
+  },
+  "blind_packet_sha256": "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e",
+  "packet_digests": [
+    "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+  ],
+  "reviewed_statement": "theorem box_response_step {ι : Type*} [Fintype ι] (a b : ι → ℝ) (x₁ : EuclideanSpace ℝ ι)\n    (loss : ℕ → EuclideanSpace ℝ ι → EReal) (p : SupportPolicy (E := EuclideanSpace ℝ ι)) (t : ℕ) :\n    boxResponse a b x₁ loss p t =\n      p t (fun j => loss j.val)\n        (fun v => boxPath a b x₁ (boxResponse a b x₁ loss p) v.val) (loss t)\n\ntheorem box_policy_prefix {ι : Type*} [Fintype ι] (a b : ι → ℝ) (x₁ : EuclideanSpace ℝ ι)\n    (loss loss' : ℕ → EuclideanSpace ℝ ι → EReal) (p : SupportPolicy (E := EuclideanSpace ℝ ι))\n    (t : ℕ) (hp : ∀ j < t, loss j = loss' j) :\n    boxPath a b x₁ (boxResponse a b x₁ loss p) t =\n      boxPath a b x₁ (boxResponse a b x₁ loss' p) t\n\ntheorem canonical_box_legal {ι : Type*} [Fintype ι] (a b : ι → ℝ) (x₁ : EuclideanSpace ℝ ι)\n    (hx : ∀ i, x₁ i ∈ Icc (a i) (b i)) (loss : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hsub : ∀ t < T, SourceProper (loss t) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) → (SourceSubdifferential (loss t) z).Nonempty) :\n    let g := boxResponse a b x₁ loss canonicalPolicy\n    ∀ t < T, g t ∈ SourceSubdifferential (loss t) (boxPath a b x₁ g t)",
+  "correspondence": "No choice is made using the comparator or future losses."
+}

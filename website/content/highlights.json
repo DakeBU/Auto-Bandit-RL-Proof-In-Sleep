@@ -45574,7 +45574,7 @@
       "featured": true,
       "teaching_order": 3,
       "source_match": "closest-source",
-      "plain": "Both contributions fit the same denominator when the weight is at most one.",
+      "plain": "With the stated upper bound on β and 0 < κ ≤ 1, both contributions fit the same denominator.",
       "math": "H\\le\\frac{80n^2m^2}{\\delta^4\\kappa^2}",
       "intuition": "The inequality δ cubed times κ at most n bounds the second term by another sixteen copies of the common factor.",
       "why": "The upper bound on the smoothness coefficient has a return term and a penalty term. Dividing by the squared stationarity tolerance scales them differently.",
@@ -45974,6 +45974,349 @@
         "BanditRLProof.PolicyGradient.singleton_state_mismatch",
         "BanditRLProof.DiscountedRL.simultaneous"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_energy_positive",
+      "title": "Positive energy when active",
+      "chapter": "online-box-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An active observation makes the cumulative energy positive.",
+      "math": "r_t\\ne0\\implies\\sum_{j=0}^t r_j^2>0",
+      "intuition": "Select the present square in a sum of nonnegative terms.",
+      "why": "A narrow coordinate should not have to use the same step as a wide one. The algorithm scales by each interval width and divides by the root of the observed squared slopes in that coordinate.",
+      "position": "Positive energy when active",
+      "proof_idea": "Select the present square in a sum of nonnegative terms.",
+      "lean_notes": "This does not imply a positive rate on a zero-width interval.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.algorithm_4_1_step",
+      "title": "Coordinate update",
+      "chapter": "online-box-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "An active coordinate uses the clipped displacement. A zero entry stays fixed.",
+      "math": "x_i^+=\\max\\{\\min\\{x_i-\\eta_i g_i,b_i\\},a_i\\}",
+      "intuition": "Read one coordinate of the vector recursion.",
+      "why": "A narrow coordinate should not have to use the same step as a wide one. The algorithm scales by each interval width and divides by the root of the observed squared slopes in that coordinate.",
+      "position": "Coordinate update",
+      "proof_idea": "Read one coordinate of the vector recursion.",
+      "lean_notes": "The displayed branch is for a nonzero entry.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_path_prefix",
+      "title": "No lookahead",
+      "chapter": "online-box-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Feedback after the strict prefix does not influence the current decision.",
+      "math": "g_{<t}=g'_{<t}\\implies x_t=x'_t",
+      "intuition": "Match the squared sums and use induction on the update.",
+      "why": "A narrow coordinate should not have to use the same step as a wide one. The algorithm scales by each interval width and divides by the root of the observed squared slopes in that coordinate.",
+      "position": "No lookahead",
+      "proof_idea": "Match the squared sums and use induction on the update.",
+      "lean_notes": "The initialization and endpoints are held fixed.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.algorithm_4_1_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_path_feasible",
+      "title": "Feasibility at every time",
+      "chapter": "online-box-path",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every decision lies in the box if the first one does.",
+      "math": "x_t\\in\\prod_i[a_i,b_i]",
+      "intuition": "The clipping and hold branches preserve membership separately.",
+      "why": "A narrow coordinate should not have to use the same step as a wide one. The algorithm scales by each interval width and divides by the root of the observed squared slopes in that coordinate.",
+      "position": "Feasibility at every time",
+      "proof_idea": "The clipping and hold branches preserve membership separately.",
+      "lean_notes": "A singleton interval is allowed.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.algorithm_4_1_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_response_step",
+      "title": "Actual history identity",
+      "chapter": "online-box-response",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The policy receives exactly the played history.",
+      "math": "g_t=p(t,f_{<t},x_{\\le t},f_t)",
+      "intuition": "Temporary values assigned to unknown future feedback are irrelevant by prefix dependence.",
+      "why": "The raw feedback map becomes a learning algorithm when coupled to a policy. The policy can use all observed history, while the next move remains a function of data already observed.",
+      "position": "Actual history identity",
+      "proof_idea": "Temporary values assigned to unknown future feedback are irrelevant by prefix dependence.",
+      "lean_notes": "The point at time t is included.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_path_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_policy_prefix",
+      "title": "Decisions depend on earlier losses",
+      "chapter": "online-box-response",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Two runs with the same past losses have the same current decision.",
+      "math": "f_{<t}=f'_{<t}\\implies x_t=x'_t",
+      "intuition": "Induct on the past policy responses and use the feedback prefix identity.",
+      "why": "The raw feedback map becomes a learning algorithm when coupled to a policy. The policy can use all observed history, while the next move remains a function of data already observed.",
+      "position": "Decisions depend on earlier losses",
+      "proof_idea": "Induct on the past policy responses and use the feedback prefix identity.",
+      "lean_notes": "The same policy must be used in both runs.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_response_step",
+        "BanditRL.OnlineAdaGrad.box_path_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.canonical_box_legal",
+      "title": "A legal canonical response",
+      "chapter": "online-box-response",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The current-loss selector supplies one legal sequence.",
+      "math": "g_t\\in\\partial f_t(x_t)",
+      "intuition": "Apply the source support assumption at each feasible iterate.",
+      "why": "The raw feedback map becomes a learning algorithm when coupled to a policy. The policy can use all observed history, while the next move remains a function of data already observed.",
+      "position": "A legal canonical response",
+      "proof_idea": "Apply the source support assumption at each feasible iterate.",
+      "lean_notes": "The choice is mathematical and may be noncomputable.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_response_step",
+        "BanditRL.OnlineAdaGrad.box_path_feasible",
+        "BanditRL.OnlineSubgradientPolicy.canonicalPolicy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_projection",
+      "title": "Projection on any closed interval",
+      "chapter": "online-box-projection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The shared nearest projection clips to the interval.",
+      "math": "P(z)=\\max\\{\\min\\{z,b\\},a\\}",
+      "intuition": "Verify the projection inequality below, inside and above the interval.",
+      "why": "The scalar learner takes the very same steps as one axis of the vector learner. Showing equality at every time lets the proof use the earlier projected regret theorem without changing observations.",
+      "position": "Projection on any closed interval",
+      "proof_idea": "Verify the projection inequality below, inside and above the interval.",
+      "lean_notes": "This identity holds for all real proposals.",
+      "dependencies": [
+        "BanditRL.OnlineGradientDescent.project_eq_of_variational"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_energy",
+      "title": "Energy of the scalar run",
+      "chapter": "online-box-projection",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The scalar learner accumulates exactly the squared slopes.",
+      "math": "S_T=\\sum_{j<T}r_j^2",
+      "intuition": "Use the energy identity and the absolute value norm on the real line.",
+      "why": "The scalar learner takes the very same steps as one axis of the vector learner. Showing equality at every time lets the proof use the earlier projected regret theorem without changing observations.",
+      "position": "Energy of the scalar run",
+      "proof_idea": "Use the energy identity and the absolute value norm on the real line.",
+      "lean_notes": "The sum at time zero is empty.",
+      "dependencies": [
+        "BanditRL.OnlineAdaptiveOSD.energy_eq_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_path_eq",
+      "title": "The identical scalar path",
+      "chapter": "online-box-projection",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any sequence following the clipped recursion is the projected learner's output.",
+      "math": "z_t=x_t^{\\rm scalar}",
+      "intuition": "Compare one step with the same stored energy and projection.",
+      "why": "The scalar learner takes the very same steps as one axis of the vector learner. Showing equality at every time lets the proof use the earlier projected regret theorem without changing observations.",
+      "position": "The identical scalar path",
+      "proof_idea": "Compare one step with the same stored energy and projection.",
+      "lean_notes": "The path equality itself needs no feasible initial point.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.axis_projection",
+        "BanditRL.OnlineAdaGrad.axis_energy",
+        "BanditRL.OnlineAdaptiveOSD.output_succ",
+        "BanditRL.OnlineAdaptiveOSD.eta_eq_energy"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_linear_support",
+      "title": "A linear loss has its stated slope",
+      "chapter": "online-box-linear",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The scalar slope supports the linear loss at every point.",
+      "math": "r\\in\\partial(z\\mapsto rz)(x)",
+      "intuition": "The support inequality is an equality for every comparison point.",
+      "why": "The coordinate proof uses a sum of widths times square roots of energies. This keeps the size of each interval paired with the observations on that interval.",
+      "position": "A linear loss has its stated slope",
+      "proof_idea": "The support inequality is an equality for every comparison point.",
+      "lean_notes": "The slope may have either sign.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.axis_linear_regret",
+      "title": "Scalar regret with clipping",
+      "chapter": "online-box-linear",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "An interval pays its width times the root energy and the sharp constant.",
+      "math": "R\\le\\sqrt2(b-a)\\sqrt{S_T}",
+      "intuition": "Match the path to the earlier scalar theorem and verify its width and support hypotheses.",
+      "why": "The coordinate proof uses a sum of widths times square roots of energies. This keeps the size of each interval paired with the observations on that interval.",
+      "position": "Scalar regret with clipping",
+      "proof_idea": "Match the path to the earlier scalar theorem and verify its width and support hypotheses.",
+      "lean_notes": "This invokes Theorem 4.14 following (4.4).",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.axis_linear_support",
+        "BanditRL.OnlineAdaGrad.axis_path_eq",
+        "BanditRL.OnlineAdaGrad.axis_energy",
+        "BanditRL.OnlineAdaptiveOSD.source_theorem4_14"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_linear_split",
+      "title": "Split the Euclidean comparison",
+      "chapter": "online-box-linear",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The linear comparison equals the sum of the coordinate comparisons.",
+      "math": "L=\\sum_i R_i",
+      "intuition": "Expand every inner product and exchange finite sums.",
+      "why": "The coordinate proof uses a sum of widths times square roots of energies. This keeps the size of each interval paired with the observations on that interval.",
+      "position": "Split the Euclidean comparison",
+      "proof_idea": "Expand every inner product and exchange finite sums.",
+      "lean_notes": "No convexity assumption is needed for this identity.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_linear_regret",
+      "title": "Sum the coordinate estimates",
+      "chapter": "online-box-linear",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The linear comparison satisfies the coordinate sum bound.",
+      "math": "L\\le\\sqrt2\\sum_i D_i\\sqrt{S_i}",
+      "intuition": "Apply the interval estimate with the actual clipped step on each axis.",
+      "why": "The coordinate proof uses a sum of widths times square roots of energies. This keeps the size of each interval paired with the observations on that interval.",
+      "position": "Sum the coordinate estimates",
+      "proof_idea": "Apply the interval estimate with the actual clipped step on each axis.",
+      "lean_notes": "The input vectors may be arbitrary.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_linear_split",
+        "BanditRL.OnlineAdaGrad.axis_linear_regret",
+        "BanditRL.OnlineAdaGrad.algorithm_4_1_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_loss_comparison",
+      "title": "A valid linearization",
+      "chapter": "online-box-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The difference of the two loss sums is bounded by the sum of supporting comparisons.",
+      "math": "R_T(u)\\le\\sum_t\\langle g_t,x_t-u\\rangle",
+      "intuition": "Use the shared support lemma at the comparator and sum over played times.",
+      "why": "The proof compares one played point and one comparator at a time. The resulting linear terms are precisely the ones already controlled by the scalar learners. A loss may take infinite values elsewhere.",
+      "position": "A valid linearization",
+      "proof_idea": "Use the shared support lemma at the comparator and sum over played times.",
+      "lean_notes": "Support at the actual played point is essential.",
+      "dependencies": [
+        "BanditRL.OnlineLinearization.support_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.source_theorem4_32",
+      "title": "Theorem 4.32",
+      "chapter": "online-box-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Every feasible comparator satisfies the coordinatewise regret bound.",
+      "math": "R_T(u)\\le\\sqrt2\\sum_iD_i\\sqrt{S_i}",
+      "intuition": "Combine the loss comparison with the sum of the interval guarantees.",
+      "why": "The proof compares one played point and one comparator at a time. The resulting linear terms are precisely the ones already controlled by the scalar learners. A loss may take infinite values elsewhere.",
+      "position": "Theorem 4.32",
+      "proof_idea": "Combine the loss comparison with the sum of the interval guarantees.",
+      "lean_notes": "The result holds for every legal trace, including the canonical one.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.box_loss_comparison",
+        "BanditRL.OnlineAdaGrad.box_linear_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.scaled_axis_product",
+      "title": "Invariant displacement",
+      "chapter": "online-box-scaling",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The product used in the update is unchanged under positive scaling.",
+      "math": "\\eta'_tr'_t=\\eta_tr_t",
+      "intuition": "Factor the same positive number from the whole root energy.",
+      "why": "Coordinatewise invariance is a property of the map from feedback to decisions. A common change of units is a special case. Different factors at different times can change the output.",
+      "position": "Invariant displacement",
+      "proof_idea": "Factor the same positive number from the whole root energy.",
+      "lean_notes": "The identity also holds when the entire prefix is zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.box_coordinate_scale_free",
+      "title": "Coordinatewise invariance",
+      "chapter": "online-box-scaling",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "AdaGrad has the coordinatewise property in Definition 4.33.",
+      "math": "F((c_i g_{t,i})_{t,i})=F(g)",
+      "intuition": "Apply the product identity to each active coordinate and keep idle entries fixed.",
+      "why": "Coordinatewise invariance is a property of the map from feedback to decisions. A common change of units is a special case. Different factors at different times can change the output.",
+      "position": "Coordinatewise invariance",
+      "proof_idea": "Apply the product identity to each active coordinate and keep idle entries fixed.",
+      "lean_notes": "The comparison concerns a given feedback stream.",
+      "dependencies": [
+        "BanditRL.OnlineAdaGrad.scaled_axis_product",
+        "BanditRL.OnlineAdaGrad.algorithm_4_1_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineAdaGrad.common_scale_of_coordinate",
+      "title": "Common scale as a special case",
+      "chapter": "online-box-scaling",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any coordinatewise scale-free decision map is scale-free for a single common factor.",
+      "math": "F(cg)=F(g)",
+      "intuition": "Use the constant function as the vector of factors.",
+      "why": "Coordinatewise invariance is a property of the map from feedback to decisions. A common change of units is a special case. Different factors at different times can change the output.",
+      "position": "Common scale as a special case",
+      "proof_idea": "Use the constant function as the vector of factors.",
+      "lean_notes": "This implication does not require a particular algorithm.",
+      "dependencies": []
     }
   ]
 }

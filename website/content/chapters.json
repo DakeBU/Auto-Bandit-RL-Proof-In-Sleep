@@ -14046,6 +14046,132 @@
         "This is a derived feasibility test. It gives no alternative rate or conclusion about divergence."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-box-path",
+      "title": "Which observations affect the next decision?",
+      "short_title": "Play first, then update each coordinate with its own running energy.",
+      "summary": "A narrow coordinate should not have to use the same step as a wide one. The algorithm scales by each interval width and divides by the root of the observed squared slopes in that coordinate.",
+      "audience": "Readers implementing diagonal AdaGrad on a hyperrectangle.",
+      "completion_definition": "Determine the next point from a finite prefix and check every coordinate stays feasible.",
+      "learning_goals": [
+        "Play the current point.",
+        "Include the new observation.",
+        "Clip the proposed move."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineBoxPath.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A raw feedback stream need not yet be a legal sequence of subgradients."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-box-response",
+      "title": "When may the policy inspect the loss?",
+      "short_title": "The decision comes first. Only the feedback selector reads the current loss.",
+      "summary": "The raw feedback map becomes a learning algorithm when coupled to a policy. The policy can use all observed history, while the next move remains a function of data already observed.",
+      "audience": "Readers checking the order of decisions and observations.",
+      "completion_definition": "Separate the time of play from the time of support selection and construct a legal run.",
+      "learning_goals": [
+        "Build the played prefix.",
+        "Ask for a support.",
+        "Continue the recursion."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineBoxResponse.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A different selector is covered by the regret result whenever its realized choices are legal."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-box-projection",
+      "title": "Is clipping the same as projection here?",
+      "short_title": "One closed interval makes the nearest point explicit.",
+      "summary": "The scalar learner takes the very same steps as one axis of the vector learner. Showing equality at every time lets the proof use the earlier projected regret theorem without changing observations.",
+      "audience": "Readers following the reduction to a one-dimensional learner.",
+      "completion_definition": "Match the projection, the energy and the complete scalar path.",
+      "learning_goals": [
+        "Translate the linear loss.",
+        "Match energy.",
+        "Project back."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineBoxProjection.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "General convex regions can couple different coordinates during projection."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-box-linear",
+      "title": "Why do the separate coordinate bounds add up?",
+      "short_title": "The same observations appear in the vector inner product and in all scalar runs.",
+      "summary": "The coordinate proof uses a sum of widths times square roots of energies. This keeps the size of each interval paired with the observations on that interval.",
+      "audience": "Readers checking the constant in the box bound.",
+      "completion_definition": "Derive the coordinate comparison and sum it over the finite index set.",
+      "learning_goals": [
+        "Expand one round.",
+        "Exchange two sums.",
+        "Apply the sharp scalar bound."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineBoxLinear.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This stage bounds a linear comparison. The original losses require legal supporting vectors at the actual decisions."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-box-regret",
+      "title": "From supporting slopes to the losses actually paid",
+      "short_title": "AdaGrad bounds the difference between the learner's total loss and the cost of a fixed feasible point.",
+      "summary": "The proof compares one played point and one comparator at a time. The resulting linear terms are precisely the ones already controlled by the scalar learners. A loss may take infinite values elsewhere.",
+      "audience": "Readers checking the regret guarantee for a hyperrectangle.",
+      "completion_definition": "Obtain the displayed sum bound for every legal feedback trace and every feasible comparator.",
+      "learning_goals": [
+        "Evaluate at a played point.",
+        "Test the comparator.",
+        "Apply the box estimate."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineBoxRegret.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The theorem concerns a fixed comparison point in the same box. It gives no stochastic convergence guarantee by itself."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-box-scaling",
+      "title": "Which changes of units leave every decision unchanged?",
+      "short_title": "Multiplying one coordinate of every feedback vector by a fixed positive factor changes its rate and slope in opposite directions.",
+      "summary": "Coordinatewise invariance is a property of the map from feedback to decisions. A common change of units is a special case. Different factors at different times can change the output.",
+      "audience": "Readers studying the two notions of scale invariance.",
+      "completion_definition": "Show equality of the entire decision paths under fixed positive coordinate factors.",
+      "learning_goals": [
+        "Scale every entry.",
+        "Compute the new denominator.",
+        "Check the movement."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineBoxScaling.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Reselecting supports after changing a loss can produce a different feedback sequence."
+      ],
+      "status": "compiled"
     }
   ]
 }

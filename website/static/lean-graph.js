@@ -598,7 +598,13 @@
       }
       return { source: ids[row[0]], target: ids[row[1]], relation: row[2] };
     });
-    return { ...payload, schema_version: 1, edges };
+    const nodes = payload.nodes.map((node) => {
+      if (node.kind !== "Lean module" || !node.id.startsWith("module:") ||
+          node.label !== undefined || node.subtitle !== undefined) return node;
+      const subtitle = node.id.slice("module:".length);
+      return { ...node, label: subtitle.replace(/^BanditRLProof\./, ""), subtitle };
+    });
+    return { ...payload, schema_version: 1, nodes, edges };
   };
 
   const initialize = (payload, view = "overview") => {

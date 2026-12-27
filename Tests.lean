@@ -799,3 +799,9 @@ import Tests.BarrierRate
 import Tests.PayingDiscount
 import Tests.PayingProbe
 import Tests.BarrierCapTest
+import Tests.OnlineBoxPath
+import Tests.OnlineBoxResponse
+import Tests.OnlineBoxProjection
+import Tests.OnlineBoxLinear
+import Tests.OnlineBoxRegret
+import Tests.OnlineBoxScaling

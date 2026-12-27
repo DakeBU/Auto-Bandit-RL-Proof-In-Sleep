@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 4.32, printed p. 47 / PDF p. 59",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=59"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The losses are proper extended-real convex functions with a global support at every feasible point in the box. The feedback at each round is any such support at the actual decision. The comparator is feasible.",
+    "The source convexity condition is retained alongside global supporting inequalities."
+  ],
+  "representation": [
+    "The theorem concerns a fixed comparison point in the same box. It gives no stochastic convergence guarantee by itself.",
+    "Real conversion is used only for finite values in the regret comparison."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.box_loss_comparison": {
+      "header": "theorem box_loss_comparison {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (loss : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hsub : ∀ t < T, SourceProper (loss t) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) → (SourceSubdifferential (loss t) z).Nonempty)\n    (hlegal : ∀ t < T, g t ∈ SourceSubdifferential (loss t) (boxPath a b x₁ g t))\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) :\n    (∑ t ∈ range T, (loss t (boxPath a b x₁ g t)).toReal) -\n        (∑ t ∈ range T, (loss t u).toReal) ≤\n      ∑ t ∈ range T, inner ℝ (g t) (boxPath a b x₁ g t - u)",
+      "sha256": "d4226ac02bbaa2b6afd68dad82be43a9ef99c198c63b09ec6355ec442fe90e30"
+    },
+    "BanditRL.OnlineAdaGrad.source_theorem4_32": {
+      "header": "theorem source_theorem4_32 {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    (loss : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hconvex : ∀ t < T, IsConvexExtended (loss t))\n    (hsub : ∀ t < T, SourceProper (loss t) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) → (SourceSubdifferential (loss t) z).Nonempty)\n    (hlegal : ∀ t < T, g t ∈ SourceSubdifferential (loss t) (boxPath a b x₁ g t))\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) :\n    (∑ t ∈ range T, (loss t (boxPath a b x₁ g t)).toReal) -\n        (∑ t ∈ range T, (loss t u).toReal) ≤\n      Real.sqrt 2 * ∑ i, (b i - a i) * Real.sqrt (∑ t ∈ range T, (g t i)^2)",
+      "sha256": "fdaf5158ca240f46095f036b141d3c896223c876b86455f7f4ba3c0101d27bba"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxRegret.lean": "df072cf82d13ff6b1e815acfacb3d5fbba3dea8d66bf68d102e937e00f4e7171"
+  },
+  "blind_packet_sha256": "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e",
+  "packet_digests": [
+    "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+  ],
+  "reviewed_statement": "theorem box_loss_comparison {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (loss : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hsub : ∀ t < T, SourceProper (loss t) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) → (SourceSubdifferential (loss t) z).Nonempty)\n    (hlegal : ∀ t < T, g t ∈ SourceSubdifferential (loss t) (boxPath a b x₁ g t))\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) :\n    (∑ t ∈ range T, (loss t (boxPath a b x₁ g t)).toReal) -\n        (∑ t ∈ range T, (loss t u).toReal) ≤\n      ∑ t ∈ range T, inner ℝ (g t) (boxPath a b x₁ g t - u)\n\ntheorem source_theorem4_32 {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (g : ℕ → EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    (loss : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hconvex : ∀ t < T, IsConvexExtended (loss t))\n    (hsub : ∀ t < T, SourceProper (loss t) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) → (SourceSubdifferential (loss t) z).Nonempty)\n    (hlegal : ∀ t < T, g t ∈ SourceSubdifferential (loss t) (boxPath a b x₁ g t))\n    (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) :\n    (∑ t ∈ range T, (loss t (boxPath a b x₁ g t)).toReal) -\n        (∑ t ∈ range T, (loss t u).toReal) ≤\n      Real.sqrt 2 * ∑ i, (b i - a i) * Real.sqrt (∑ t ∈ range T, (g t i)^2)",
+  "correspondence": "The proof needs no model of how a legal support was selected."
+}
