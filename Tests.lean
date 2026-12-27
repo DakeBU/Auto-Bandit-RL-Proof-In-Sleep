@@ -897,3 +897,6 @@ import Tests.ChainDerivativeProfile
 import Tests.ChainLogBudget
 import Tests.ChainOrderTest
 import Tests.ChainThreshold
+import Tests.ChainTable
+import Tests.ChainObstruction
+import Tests.ChainJoint

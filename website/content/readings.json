@@ -145241,6 +145241,551 @@
           "sections": "Three free coordinates per policy row"
         }
       ]
+    },
+    {
+      "slug": "rl-chain-table",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Feasible tables with strict displayed entries."
+        },
+        {
+          "term": "U",
+          "meaning": "Open strip on the first coordinates."
+        },
+        {
+          "term": "F",
+          "meaning": "The smooth extension evaluated at the starting state."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the domain before computing the return",
+        "kind": "Realize the parameter table",
+        "steps": [
+          {
+            "title": "Restrict the first entry",
+            "detail": "All displayed entries lie between zero and one.",
+            "math": "S\\subseteq U",
+            "fallback": "The smooth formula is available."
+          },
+          {
+            "title": "Complete a row",
+            "detail": "Add a nonnegative fourth probability.",
+            "math": "p_4=1-p_1-p_2-p_3",
+            "fallback": "All four probabilities sum to one."
+          },
+          {
+            "title": "Match the policy",
+            "detail": "Identify the starting value using the first-action probabilities.",
+            "math": "F(x)=V^\\pi(s_0)",
+            "fallback": "The terminal reward is paid only for the first action."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_table_strip",
+        "BanditRLProof.PolicyGradient.chain_table_realized",
+        "BanditRLProof.PolicyGradient.chain_table_return"
+      ],
+      "source_theorems": [
+        {
+          "label": "Inclusion",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "S\\subseteq U",
+          "fallback": "Every feasible table belongs to the strip.",
+          "plain": "Every feasible table belongs to the strip.",
+          "relationship": "Read just the first entry in each row.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each state three displayed entries are strictly between zero and one. Their sum is at most one. The fourth probability is the residual. The parameter table carries its Euclidean norm.",
+            "assumptions": "Strict displayed probabilities and nonnegative residual.",
+            "parameters": "Any chain length.",
+            "guarantee": "Every feasible table belongs to the strip.",
+            "evaluation": "What can go wrong if only the three separate coordinate bounds are checked?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The converse need not hold."
+          }
+        },
+        {
+          "label": "Policy witness",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "x\\in S\\implies\\exists\\pi\\text{ matching }x",
+          "fallback": "A feasible table is realized by a stationary policy.",
+          "plain": "A feasible table is realized by a stationary policy.",
+          "relationship": "Apply the rowwise realization criterion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each state three displayed entries are strictly between zero and one. Their sum is at most one. The fourth probability is the residual. The parameter table carries its Euclidean norm.",
+            "assumptions": "Every row has sum at most one and strict displayed entries.",
+            "parameters": "Any feasible table x.",
+            "guarantee": "A feasible table is realized by a stationary policy.",
+            "evaluation": "What can go wrong if only the three separate coordinate bounds are checked?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero fourth probability is allowed."
+          }
+        },
+        {
+          "label": "Return identity",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F(x)=V^\\pi(s_0)",
+          "fallback": "The objective equals the initial return of a matching stationary policy.",
+          "plain": "The objective equals the initial return of a matching stationary policy.",
+          "relationship": "Use the agreement theorem at position zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each state three displayed entries are strictly between zero and one. Their sum is at most one. The fourth probability is the residual. The parameter table carries its Euclidean norm.",
+            "assumptions": "Positive H and the specified deterministic chain with all initial actions moving to state one.",
+            "parameters": "Any feasible table and matching policy.",
+            "guarantee": "The objective equals the initial return of a matching stationary policy.",
+            "evaluation": "What can go wrong if only the three separate coordinate bounds are checked?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Every terminal action self-loops and only the first pays one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A row with no residual mass",
+        "intro": "Give every state the same three displayed probabilities.",
+        "steps": [
+          {
+            "title": "Choose the first entry",
+            "detail": "The right action has probability one eighth.",
+            "math": "p_1=1/8<1/4",
+            "fallback": "The strict threshold holds."
+          },
+          {
+            "title": "Choose the others",
+            "detail": "The remaining two entries use all the unused mass.",
+            "math": "p_2+p_3=3/8+1/2=7/8",
+            "fallback": "All three displayed entries are positive."
+          },
+          {
+            "title": "Complete the law",
+            "detail": "Subtract their sum from one.",
+            "math": "p_4=0",
+            "fallback": "This row gives a valid policy."
+          }
+        ],
+        "takeaway": "The fourth probability can vanish even under strict bounds on the displayed entries.",
+        "boundary": "Three entries of one half instead give a sum above one. The open strip alone does not certify a policy."
+      },
+      "proof_bridge": {
+        "title": "Move between the two domains",
+        "summary": "The feasible set supplies a probability law. Its inclusion in the strip gives a neighborhood for the analytic argument.",
+        "steps": [
+          {
+            "title": "Read the first probability",
+            "detail": "The first-entry condition at each state is part of feasibility.",
+            "math": "0<p_1<1",
+            "fallback": "Use it to enter the strip."
+          },
+          {
+            "title": "Obtain a policy",
+            "detail": "Use the row completion criterion for every state.",
+            "math": "\\exists\\pi\\text{ matching }x",
+            "fallback": "This prevents a vacuous universal assertion."
+          },
+          {
+            "title": "Apply agreement",
+            "detail": "The completed chain has the specified terminal payoff.",
+            "math": "F(x)=V^\\pi(s_0)",
+            "fallback": "This holds for any matching policy."
+          }
+        ],
+        "boundary": "Values on real tables outside the probability domain are used to differentiate the representative. A matching policy is needed to interpret a value as a return."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-obstruction",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Supporting derivative estimates for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Extended starting return."
+        },
+        {
+          "term": "L",
+          "meaning": "Natural logarithm of 2H."
+        },
+        {
+          "term": "R",
+          "meaning": "Real power (1/3) raised to H/4."
+        },
+        {
+          "term": "G",
+          "meaning": "Lower bound (H+1)/8 minus (H+1)² divided by three to the power H."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep one table fixed",
+        "kind": "Use one objective for both bounds",
+        "steps": [
+          {
+            "title": "Inspect the interior",
+            "detail": "Use the strict first-coordinate hypothesis to supply a weak cap.",
+            "math": "p_i<1/4\\implies p_i\\le 1/4",
+            "fallback": "The spatial comparison needs only the weak cap."
+          },
+          {
+            "title": "Control eligible derivatives",
+            "detail": "Apply the scalar decay estimate to the initial profile.",
+            "math": "\\|D^k F(x)\\|\\le R",
+            "fallback": "The order k must pass the test."
+          },
+          {
+            "title": "Read the shortfall",
+            "detail": "Replace the matching policy return by F.",
+            "math": "V^*(s_0)-F(x)\\ge G",
+            "fallback": "This uses no choice of k."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_objective_local",
+        "BanditRLProof.PolicyGradient.chain_table_small",
+        "BanditRLProof.PolicyGradient.chain_objective_decay",
+        "BanditRLProof.PolicyGradient.chain_objective_shortfall"
+      ],
+      "source_theorems": [
+        {
+          "label": "Local smoothness",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F\\in C^\\infty\\text{ near }x",
+          "fallback": "The objective is smooth at every feasible table.",
+          "plain": "The objective is smooth at every feasible table.",
+          "relationship": "Use strip membership and openness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive H with discount H/(H+1) and a feasible table x. All actions at the start go to state one. At the last state all actions self-loop and only the first pays one. Let F be the starting value extension.",
+            "assumptions": "Positive H and a feasible table.",
+            "parameters": "The initial-state objective.",
+            "guarantee": "The objective is smooth at every feasible table.",
+            "evaluation": "Can the gap still be positive when the derivative condition admits no order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The surrounding real tables may include infeasible points."
+          }
+        },
+        {
+          "label": "Interior cap",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "p_{j+1}\\le 1/4",
+          "fallback": "The strict first-coordinate condition supplies the weak comparison inequality.",
+          "plain": "The strict first-coordinate condition supplies the weak comparison inequality.",
+          "relationship": "Read the first entry at the chosen index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive H with discount H/(H+1) and a feasible table x. All actions at the start go to state one. At the last state all actions self-loop and only the first pays one. Let F be the starting value extension.",
+            "assumptions": "Every first coordinate is strictly below one quarter.",
+            "parameters": "Any natural index j.",
+            "guarantee": "The strict first-coordinate condition supplies the weak comparison inequality.",
+            "evaluation": "Can the gap still be positive when the derivative condition admits no order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the first-coordinate assumption enters this implication."
+          }
+        },
+        {
+          "label": "Derivative inequality",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\|D^k F(x)\\|\\le(1/3)^{H/4}",
+          "fallback": "Every eligible derivative has operator norm at most the stated real power.",
+          "plain": "Every eligible derivative has operator norm at most the stated real power.",
+          "relationship": "Combine the initial profile with scalar decay.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive H with discount H/(H+1) and a feasible table x. All actions at the start go to state one. At the last state all actions self-loop and only the first pays one. Let F be the starting value extension.",
+            "assumptions": "Positive H and a feasible table with every first entry below one quarter.",
+            "parameters": "A natural order k satisfying 40(k+1)L at most H.",
+            "guarantee": "Every eligible derivative has operator norm at most the stated real power.",
+            "evaluation": "Can the gap still be positive when the derivative condition admits no order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The exponent is real and k is natural."
+          }
+        },
+        {
+          "label": "Value inequality",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V^*(s_0)-F(x)\\ge G",
+          "fallback": "The shortfall from the optimal value is at least G.",
+          "plain": "The shortfall from the optimal value is at least G.",
+          "relationship": "Identify the explicit extension with the matching policy return.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive H with discount H/(H+1) and a feasible table x. All actions at the start go to state one. At the last state all actions self-loop and only the first pays one. Let F be the starting value extension.",
+            "assumptions": "Positive H, the specified chain, feasibility and the strict first-entry cap.",
+            "parameters": "The initial objective and the history-dependent optimum.",
+            "guarantee": "The shortfall from the optimal value is at least G.",
+            "evaluation": "Can the gap still be positive when the derivative condition admits no order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no derivative-order assumption."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A short chain at H equal to four",
+        "intro": "Use displayed rows of one eighth, three eighths and one half.",
+        "steps": [
+          {
+            "title": "Compute the first term",
+            "detail": "The return scale is five.",
+            "math": "(H+1)/8=5/8",
+            "fallback": "Use the initial comparison lower estimate."
+          },
+          {
+            "title": "Subtract the upper estimate",
+            "detail": "The candidate cap at zero is twenty-five over eighty-one.",
+            "math": "G=5/8-25/81=205/648",
+            "fallback": "The shortfall is at least this positive number."
+          },
+          {
+            "title": "Check eligibility",
+            "detail": "Even at order zero the left side of the product test is too large.",
+            "math": "40\\log 8>4",
+            "fallback": "There are no eligible orders here."
+          }
+        ],
+        "takeaway": "This example illustrates a positive shortfall. A longer chain is needed to test the derivative conclusion.",
+        "boundary": "The fraction 205/648 is a certified lower bound. The actual gap can be larger."
+      },
+      "proof_bridge": {
+        "title": "Use the starting state twice",
+        "summary": "The analytic proof concerns a local representative. The performance comparison comes from a genuine policy.",
+        "steps": [
+          {
+            "title": "Use the open strip",
+            "detail": "It contains a neighborhood of the table.",
+            "math": "F\\in C^\\infty\\text{ near }x",
+            "fallback": "This includes feasible tables with a zero fourth entry."
+          },
+          {
+            "title": "Specialize the profile",
+            "detail": "At the starting position combine the profile with the order test.",
+            "math": "40(k+1)L\\le H",
+            "fallback": "Only these natural orders are covered."
+          },
+          {
+            "title": "Use the matching return",
+            "detail": "The shared optimum ranges over history-dependent policies.",
+            "math": "V^*(s_0)-V^\\pi(s_0)\\ge G",
+            "fallback": "Substitute the objective for the stationary return."
+          }
+        ],
+        "boundary": "This step uses the explicitly chosen smooth representative. Agreement of derivatives for different local representatives is a separate question."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-joint",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 10.1, vanishing gradients at suboptimal parameters"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "The chosen smooth representative of the initial return."
+        },
+        {
+          "term": "k",
+          "meaning": "Any natural order with 40(k+1) log(2H) at most H."
+        },
+        {
+          "term": "R",
+          "meaning": "The real power (1/3) raised to H/4."
+        },
+        {
+          "term": "G",
+          "meaning": "The lower bound (H+1)/8 minus (H+1)² divided by three to the power H."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the quantifiers in order",
+        "kind": "Join the policy and derivative estimates",
+        "steps": [
+          {
+            "title": "Choose the table",
+            "detail": "The three probabilities can be completed in every row.",
+            "math": "\\exists\\pi\\text{ matching }x",
+            "fallback": "A stationary witness exists."
+          },
+          {
+            "title": "Vary the derivative order",
+            "detail": "Use the same objective on a neighborhood of x.",
+            "math": "\\|D^k F(x)\\|\\le R",
+            "fallback": "The order restriction is part of this assertion."
+          },
+          {
+            "title": "Vary the matching policy",
+            "detail": "Every match gives the same value.",
+            "math": "V^*(s_0)-V^\\pi(s_0)\\ge G",
+            "fallback": "The shortfall holds without selecting an order."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_policy_obstruction"
+      ],
+      "source_theorems": [
+        {
+          "label": "Proposition 10.1",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\begin{gathered}\\|D^kF(x)\\|\\le R\\\\V^*(s_0)-V^\\pi(s_0)\\ge G\\end{gathered}",
+          "fallback": "Every eligible derivative norm is small, while every matching policy has a value shortfall of at least G.",
+          "plain": "Every eligible derivative norm is small, while every matching policy has a value shortfall of at least G.",
+          "relationship": "Use feasibility, agreement and both quantitative estimates.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take positive H, the direct policy table with all displayed entries strictly between zero and one, row sums at most one and every first entry below one quarter. All actions start by moving to state one. All terminal actions self-loop and only the first pays one.",
+            "assumptions": "Positive H, the completed four-action chain, feasible displayed coordinates and the strict cap on the first coordinate.",
+            "parameters": "The norm bound uses eligible natural orders. The gap holds for every matching stationary policy.",
+            "guarantee": "Every eligible derivative norm is small, while every matching policy has a value shortfall of at least G.",
+            "evaluation": "Which assumptions are shared by the two conclusions, and where is an eligible derivative order required?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A policy exists. The derivative refers to the selected smooth extension."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A nonempty derivative range",
+        "intro": "Take H equal to 4097 and use the same feasible row in every state.",
+        "steps": [
+          {
+            "title": "Use a zero residual",
+            "detail": "The first coordinate is strictly below one quarter.",
+            "math": "(1/8,3/8,1/2,0)",
+            "fallback": "The row is legal."
+          },
+          {
+            "title": "Certify several orders",
+            "detail": "The natural logarithm of 8194 is at most fourteen.",
+            "math": "7\\cdot40\\cdot14\\le4097",
+            "fallback": "The condition holds at least for orders zero through six."
+          },
+          {
+            "title": "Read the exponent",
+            "detail": "Divide by four in the real numbers.",
+            "math": "R=(1/3)^{1024.25}",
+            "fallback": "The value gap holds at this same table."
+          }
+        ],
+        "takeaway": "The example has a policy witness and a nonempty family of derivative estimates.",
+        "boundary": "The coarse logarithm estimate alone does not determine the largest eligible order."
+      },
+      "proof_bridge": {
+        "title": "Use the feasibility and threshold lemmas together",
+        "summary": "The analytic and performance arguments share H and x. Neither assumes an unknown policy is already optimal.",
+        "steps": [
+          {
+            "title": "Take the smooth objective",
+            "detail": "Use the extension at the initial state.",
+            "math": "F(x)=V^\\pi(s_0)",
+            "fallback": "This identity holds for all matches."
+          },
+          {
+            "title": "Control the derivative",
+            "detail": "Apply the exponential estimate for each eligible k.",
+            "math": "\\|D^kF(x)\\|\\le R",
+            "fallback": "The norm is taken in the entire Euclidean table."
+          },
+          {
+            "title": "Keep the lower bound",
+            "detail": "Substitute the return identity in the objective shortfall.",
+            "math": "V^*(s_0)-V^\\pi(s_0)\\ge G",
+            "fallback": "The comparator is the shared history-dependent optimum."
+          }
+        ],
+        "boundary": "The theorem uses the smooth representative on the full Euclidean parameter space. The choice of endpoint transitions and the first-action terminal reward are explicit."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Three free coordinates per policy row"
+        }
+      ]
     }
   ]
 }

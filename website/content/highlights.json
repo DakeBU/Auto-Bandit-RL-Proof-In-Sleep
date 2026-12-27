@@ -51380,6 +51380,162 @@
         "BanditRLProof.PolicyGradient.chain_cost_power",
         "BanditRLProof.PolicyGradient.chain_cost_exponential"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_table_strip",
+      "title": "Inclusion",
+      "chapter": "rl-chain-table",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every feasible table belongs to the strip.",
+      "math": "S\\subseteq U",
+      "intuition": "Read just the first entry in each row.",
+      "why": "The sum constraint makes a four-action probability law possible. The first-entry restriction places every feasible table in the strip where the value formula is smooth.",
+      "position": "Inclusion",
+      "proof_idea": "Read just the first entry in each row.",
+      "lean_notes": "The converse need not hold.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_strip_open"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_table_realized",
+      "title": "Policy witness",
+      "chapter": "rl-chain-table",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A feasible table is realized by a stationary policy.",
+      "math": "x\\in S\\implies\\exists\\pi\\text{ matching }x",
+      "intuition": "Apply the rowwise realization criterion.",
+      "why": "The sum constraint makes a four-action probability law possible. The first-entry restriction places every feasible table in the strip where the value formula is smooth.",
+      "position": "Policy witness",
+      "proof_idea": "Apply the rowwise realization criterion.",
+      "lean_notes": "A zero fourth probability is allowed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_kernel_criterion"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_table_return",
+      "title": "Return identity",
+      "chapter": "rl-chain-table",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The objective equals the initial return of a matching stationary policy.",
+      "math": "F(x)=V^\\pi(s_0)",
+      "intuition": "Use the agreement theorem at position zero.",
+      "why": "The sum constraint makes a four-action probability law possible. The first-entry restriction places every feasible table in the strip where the value formula is smooth.",
+      "position": "Return identity",
+      "proof_idea": "Use the agreement theorem at position zero.",
+      "lean_notes": "Every terminal action self-loops and only the first pays one.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_table_strip",
+        "BanditRLProof.PolicyGradient.chain_extension_agrees"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_objective_local",
+      "title": "Local smoothness",
+      "chapter": "rl-chain-obstruction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The objective is smooth at every feasible table.",
+      "math": "F\\in C^\\infty\\text{ near }x",
+      "intuition": "Use strip membership and openness.",
+      "why": "The derivative estimate uses an eligible order. The gap between the optimal value and F needs no such order. Both refer to one feasible table with every first probability strictly below one quarter.",
+      "position": "Local smoothness",
+      "proof_idea": "Use strip membership and openness.",
+      "lean_notes": "The surrounding real tables may include infeasible points.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_table_strip",
+        "BanditRLProof.PolicyGradient.chain_extension_smooth",
+        "BanditRLProof.PolicyGradient.chain_strip_open"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_table_small",
+      "title": "Interior cap",
+      "chapter": "rl-chain-obstruction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The strict first-coordinate condition supplies the weak comparison inequality.",
+      "math": "p_{j+1}\\le 1/4",
+      "intuition": "Read the first entry at the chosen index.",
+      "why": "The derivative estimate uses an eligible order. The gap between the optimal value and F needs no such order. Both refer to one feasible table with every first probability strictly below one quarter.",
+      "position": "Interior cap",
+      "proof_idea": "Read the first entry at the chosen index.",
+      "lean_notes": "Only the first-coordinate assumption enters this implication.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_index_nat"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_objective_decay",
+      "title": "Derivative inequality",
+      "chapter": "rl-chain-obstruction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every eligible derivative has operator norm at most the stated real power.",
+      "math": "\\|D^k F(x)\\|\\le(1/3)^{H/4}",
+      "intuition": "Combine the initial profile with scalar decay.",
+      "why": "The derivative estimate uses an eligible order. The gap between the optimal value and F needs no such order. Both refer to one feasible table with every first probability strictly below one quarter.",
+      "position": "Derivative inequality",
+      "proof_idea": "Combine the initial profile with scalar decay.",
+      "lean_notes": "The exponent is real and k is natural.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_table_strip",
+        "BanditRLProof.PolicyGradient.chain_table_small",
+        "BanditRLProof.PolicyGradient.chain_derivative_start",
+        "BanditRLProof.PolicyGradient.chain_threshold_decay"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_objective_shortfall",
+      "title": "Value inequality",
+      "chapter": "rl-chain-obstruction",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The shortfall from the optimal value is at least G.",
+      "math": "V^*(s_0)-F(x)\\ge G",
+      "intuition": "Identify the explicit extension with the matching policy return.",
+      "why": "The derivative estimate uses an eligible order. The gap between the optimal value and F needs no such order. Both refer to one feasible table with every first probability strictly below one quarter.",
+      "position": "Value inequality",
+      "proof_idea": "Identify the explicit extension with the matching policy return.",
+      "lean_notes": "There is no derivative-order assumption.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_table_return",
+        "BanditRLProof.PolicyGradient.chain_table_realized",
+        "BanditRLProof.PolicyGradient.chain_value_clause"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_policy_obstruction",
+      "title": "Proposition 10.1",
+      "chapter": "rl-chain-joint",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Every eligible derivative norm is small, while every matching policy has a value shortfall of at least G.",
+      "math": "\\begin{gathered}\\|D^kF(x)\\|\\le R\\\\V^*(s_0)-V^\\pi(s_0)\\ge G\\end{gathered}",
+      "intuition": "Use feasibility, agreement and both quantitative estimates.",
+      "why": "One parameter table has a matching policy and a locally smooth starting objective. All eligible derivative norms are small. Every matching policy has the same starting return and satisfies the lower bound on its gap from optimality.",
+      "position": "Proposition 10.1",
+      "proof_idea": "Use feasibility, agreement and both quantitative estimates.",
+      "lean_notes": "A policy exists. The derivative refers to the selected smooth extension.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_table_realized",
+        "BanditRLProof.PolicyGradient.chain_table_return",
+        "BanditRLProof.PolicyGradient.chain_objective_local",
+        "BanditRLProof.PolicyGradient.chain_objective_decay",
+        "BanditRLProof.PolicyGradient.chain_objective_shortfall"
+      ]
     }
   ]
 }

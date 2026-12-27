@@ -1510,3 +1510,6 @@ import BanditRLProof.RL.ChainDerivativeProfile
 import BanditRLProof.RL.ChainLogBudget
 import BanditRLProof.RL.ChainOrderTest
 import BanditRLProof.RL.ChainThreshold
+import BanditRLProof.RL.ChainTable
+import BanditRLProof.RL.ChainObstruction
+import BanditRLProof.RL.ChainJoint
