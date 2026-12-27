@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 10.4 and equation (10.1), printed p. 123 / PDF p. 135",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite tabular softmax policy with ordinary discounted rewards in the unit interval. The actual regularized gradient meets the threshold of Theorem 10.4.",
+    "The norm and threshold imply the sign of the coefficient. The policy gives positive action probabilities."
+  ],
+  "representation": [
+    "This estimate concerns training-weighted advantages. The comparison for another starting law is a separate sum.",
+    "Retain the training factor by multiplication and use the exact visitation normalization."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.small_barrier_advantage": {
+      "header": "theorem small_barrier_advantage {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ ε : ℝ) (θ : S → A → ℝ)\n    (hg : tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) θ) ≤ ε)\n    (he : ε ≤ κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))\n    (s : S) (a : A) :\n    letI := softmax_table_markov θ\n    μ.real {s} * advantage P r γ (softmaxTable θ) (s,a) ≤\n      2 * κ / (Fintype.card S : ℝ)",
+      "sha256": "70c086bb03bca12f77abce360f8a812a387cb35ea267248bb6d7eb3f077259c9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BarrierCoverage.lean": "89a8520667cc1057430b4c6945300dad5184baf3039bc721b818798f8635cdca"
+  },
+  "blind_packet_sha256": "67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba",
+  "packet_digests": [
+    "67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba"
+  ],
+  "reviewed_statement": "theorem small_barrier_advantage {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ ε : ℝ) (θ : S → A → ℝ)\n    (hg : tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) θ) ≤ ε)\n    (he : ε ≤ κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))\n    (s : S) (a : A) :\n    letI := softmax_table_markov θ\n    μ.real {s} * advantage P r γ (softmaxTable θ) (s,a) ≤\n      2 * κ / (Fintype.card S : ℝ)",
+  "correspondence": "The scaled inequality cannot alone control a state absent from training."
+}

@@ -44627,6 +44627,168 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.barrier_advantage"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.table_coordinate_le",
+      "title": "Euclidean coordinate",
+      "chapter": "rl-barrier-stationarity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The absolute value of any table entry is at most the full Euclidean magnitude.",
+      "math": "|G_{sa}|\\le\\|G\\|_2",
+      "intuition": "Bound its square by the sum of all squares.",
+      "why": "A small full gradient bounds each coordinate. If the advantage is nonnegative and the barrier weight is positive, the action must carry at least half its uniform probability.",
+      "position": "Euclidean coordinate",
+      "proof_idea": "Bound its square by the sum of all squares.",
+      "lean_notes": "This is the norm of the vectorized table.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_probability_floor",
+      "title": "Action floor",
+      "chapter": "rl-barrier-stationarity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "With positive q a nonnegative advantage forces p above half uniform mass.",
+      "math": "p\\ge u/2",
+      "intuition": "Drop the nonnegative value term.",
+      "why": "A small full gradient bounds each coordinate. If the advantage is nonnegative and the barrier weight is positive, the action must carry at least half its uniform probability.",
+      "position": "Action floor",
+      "proof_idea": "Drop the nonnegative value term.",
+      "lean_notes": "Dividing by q is valid only for a positive coefficient.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_scaled_gap",
+      "title": "Scaled advantage",
+      "chapter": "rl-barrier-stationarity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The training-mass-weighted advantage is at most twice the row coefficient.",
+      "math": "mB\\le2q",
+      "intuition": "Use the floor when applicable and handle zero weight separately.",
+      "why": "A small full gradient bounds each coordinate. If the advantage is nonnegative and the barrier weight is positive, the action must carry at least half its uniform probability.",
+      "position": "Scaled advantage",
+      "proof_idea": "Use the floor when applicable and handle zero weight separately.",
+      "lean_notes": "The sign of the advantage is unrestricted.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_probability_floor"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.small_barrier_advantage",
+      "title": "Bound each weighted advantage",
+      "chapter": "rl-barrier-coverage",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Training mass times the current advantage is at most twice the barrier coefficient per state.",
+      "math": "\\mu(s)A^\\pi(s,a)\\le2\\kappa/n",
+      "intuition": "Combine the regularized derivative with the normalized visit lower bound.",
+      "why": "Multiplying the bound by the training mass avoids a division by zero. At an uncovered state the resulting inequality can provide no information about the advantage itself.",
+      "position": "Bound each weighted advantage",
+      "proof_idea": "Combine the regularized derivative with the normalized visit lower bound.",
+      "lean_notes": "Zero training mass is included. The upper bound then becomes vacuous.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_advantage",
+        "BanditRLProof.PolicyGradient.table_coordinate_le",
+        "BanditRLProof.PolicyGradient.barrier_scaled_gap",
+        "BanditRLProof.PolicyGradient.visit_lower"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.finite_mismatch",
+      "title": "Least dominating multiplier",
+      "chapter": "rl-state-mismatch",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Bounding the absolute ratio maximum is equivalent to pointwise domination.",
+      "math": "M\\le c\\ \\Leftrightarrow\\ d\\le cm",
+      "intuition": "Split positive and zero denominators.",
+      "why": "The largest absolute ratio is the least nonnegative multiplier that dominates the target weight at every state. Shared zeros do not contribute to the comparison.",
+      "position": "Least dominating multiplier",
+      "proof_idea": "Split positive and zero denominators.",
+      "lean_notes": "The support condition cannot be dropped.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.weighted_advantage",
+      "title": "Weighted advantage estimate",
+      "chapter": "rl-state-mismatch",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted sum is at most twice the coefficient times the mismatch.",
+      "math": "\\sum_{s,a}D_{sa}B_{sa}\\le2\\kappa M",
+      "intuition": "Bound each row and sum the uniform cap.",
+      "why": "The largest absolute ratio is the least nonnegative multiplier that dominates the target weight at every state. Shared zeros do not contribute to the comparison.",
+      "position": "Weighted advantage estimate",
+      "proof_idea": "Bound each row and sum the uniform cap.",
+      "lean_notes": "The state-action weights need no normalization for this step.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.finite_mismatch"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_comparison",
+      "title": "Any covered comparator",
+      "chapter": "rl-barrier-optimality",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The ordinary return gap is bounded by the discounted mismatch estimate.",
+      "math": "V^\\sigma(\\rho)-V^\\pi(\\rho)\\le R",
+      "intuition": "Use comparator weights with the current advantage.",
+      "why": "Use the comparator's visitation under the target law to weight the current advantages. Coverage and the small gradient then bound the gap in ordinary discounted return.",
+      "position": "Any covered comparator",
+      "proof_idea": "Use comparator weights with the current advantage.",
+      "lean_notes": "The comparator need not be optimal.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.small_barrier_advantage",
+        "BanditRLProof.PolicyGradient.weighted_advantage",
+        "BanditRLProof.DiscountedRL.stationary_difference"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.theorem_10_4",
+      "title": "Theorem 10.4",
+      "chapter": "rl-barrier-optimality",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Return is near the optimal value with R equal to twice κ times M divided by the discount gap.",
+      "math": "V^\\pi(\\rho)\\ge V^\\star(\\rho)-R",
+      "intuition": "Specialize to a statewise optimal comparator.",
+      "why": "Use the comparator's visitation under the target law to weight the current advantages. Coverage and the small gradient then bound the gap in ordinary discounted return.",
+      "position": "Theorem 10.4",
+      "proof_idea": "Specialize to a statewise optimal comparator.",
+      "lean_notes": "Finite mismatch is explicit. Shared zero ratios are assigned zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.barrier_comparison"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.barrier_full_support",
+      "title": "One optimizer for all laws",
+      "chapter": "rl-barrier-optimality",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With full training support a single optimal comparator gives the bound for every evaluation law.",
+      "math": "\\exists\\sigma^\\star\\ \\forall\\rho",
+      "intuition": "Use the existing simultaneous-optimality theorem.",
+      "why": "Use the comparator's visitation under the target law to weight the current advantages. Coverage and the small gradient then bound the gap in ordinary discounted return.",
+      "position": "One optimizer for all laws",
+      "proof_idea": "Use the existing simultaneous-optimality theorem.",
+      "lean_notes": "Mismatch can still depend on the evaluation law.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.theorem_10_4",
+        "BanditRLProof.DiscountedRL.simultaneous"
+      ]
     }
   ]
 }

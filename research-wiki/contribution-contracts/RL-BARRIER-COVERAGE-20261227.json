@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-BARRIER-COVERAGE-20261227",
+  "route": "reinforcement-learning/chapter-10/barrier-coverage",
+  "frontier_cell": "rl-barrier-coverage",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 10.4 and equation (10.1), printed p. 123 / PDF p. 135",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135"
+  },
+  "target": "Apply the verified gradient identity to bound every training-weighted advantage.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/BarrierCoverage.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.small_barrier_advantage"
+  ],
+  "source_assumptions": [
+    "A finite tabular softmax policy with ordinary discounted rewards in the unit interval. The actual regularized gradient meets the threshold of Theorem 10.4.",
+    "The norm and threshold imply the sign of the coefficient. The policy gives positive action probabilities."
+  ],
+  "representation": [
+    "This estimate concerns training-weighted advantages. The comparison for another starting law is a separate sum.",
+    "Retain the training factor by multiplication and use the exact visitation normalization."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the exact barrier gradient, visit_lower, average_flow, stationary_difference and the simultaneous optimality theorem. Use a finite maximum of absolute ratios with explicit support containment."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.barrier_advantage",
+      "BanditRLProof.PolicyGradient.visit_lower",
+      "BanditRLProof.PolicyGradient.barrier_scaled_gap"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.small_barrier_advantage"
+    ],
+    "known_consumers": [
+      "Tests.BarrierCoverageCanary.zero_reward_bounds",
+      "Tests.BarrierCoverageCanary.constant_value",
+      "Tests.BarrierCoverageCanary.zero_entries",
+      "Tests.BarrierCoverageCanary.stationary",
+      "Tests.BarrierCoverageCanary.zero_scaled"
+    ],
+    "planned_consumers": [
+      "Weight the bound using a comparator occupancy."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Avoid division by a potentially zero initial mass."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-barrier-coverage",
+    "blind_decoder": "Independent neutral_o caught a missing nonnegative uniform mass in a proposed scalar generalization. A second reading confirmed the corrected scalar result and the literal maximum absolute ratio. Packet SHA256 values 67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba",
+    "source_reviewer": "Independent dual_source checked the support condition, zero coefficient, full-table norm, current advantage and comparator visitation against pages 122–123. The comparison retains the full history-policy optimum.",
+    "remaining_semantic_delta": "This estimate concerns training-weighted advantages. The comparison for another starting law is a separate sum. Retain the training factor by multiplication and use the exact visitation normalization."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Approximate stationarity is measured under the training law but the required performance is evaluated under a different law. A ratio with a zero denominator needs an explicit support condition.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.small_barrier_advantage"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What can a gradient say about a state of zero training mass?",
+    "banditrlwiki": "no-change-with-reason: The mismatch ratio concerns the comparator under the evaluation law. Keep coverage explicit and handle zero weight without an action-floor claim.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The scaled inequality cannot alone control a state absent from training.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.BarrierCoverage",
+      "python -B -m unittest tools.test_book_registry",
+      "Compare the advantage limits at a state with training mass one quarter and a state with mass zero."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/BarrierCoverage.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-barrier-coverage:67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba"
+      ],
+      "expected_information_gain": "Apply the verified gradient identity to bound every training-weighted advantage.",
+      "shared_verified_context_digest": "67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use one divided by the number of actions for u.",
+      "selection_reason": "Avoid division by a potentially zero initial mass."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 10.4 and equation (10.1)",
+        "Normalized visitation",
+        "Regularized gradient"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.small_barrier_advantage"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

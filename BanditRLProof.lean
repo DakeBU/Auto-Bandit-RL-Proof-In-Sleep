@@ -1384,3 +1384,7 @@ import BanditRLProof.RL.UniformRowKL
 import BanditRLProof.RL.BarrierObjective
 import BanditRLProof.RL.BarrierGradient
 import BanditRLProof.RL.BarrierAscent
+import BanditRLProof.RL.BarrierStationarity
+import BanditRLProof.RL.BarrierCoverage
+import BanditRLProof.RL.StateMismatch
+import BanditRLProof.RL.BarrierOptimality

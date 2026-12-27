@@ -120186,7 +120186,7 @@
             "fallback": "The log ratio increases as the policy mass shrinks."
           },
           {
-            "title": "Average the ratios",
+            "title": "Average the log ratios",
             "detail": "Collect the identical uniform terms.",
             "math": "K=-\\log m-\\frac1m\\sum_a\\log p(a)",
             "fallback": "Subtract mean log policy mass from negative log cardinality."
@@ -120561,7 +120561,7 @@
           },
           {
             "title": "Scale the sum",
-            "detail": "Multiply by the barrier coefficient divided by the table size.",
+            "detail": "Multiply by κ divided by the table size. For κ > 0, the correction is positive exactly when p < 1/m. A zero weight gives no correction.",
             "math": "\\Delta=\\frac\\kappa n(1/m-p)",
             "fallback": "The correction depends on the deviation from uniform mass."
           }
@@ -120893,6 +120893,738 @@
           "pdf_page": 135,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
           "sections": "Advantage bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-stationarity",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The scalar argument in Theorem 10.4"
+      },
+      "notation": [
+        {
+          "term": "p, u",
+          "meaning": "Action probability and uniform mass."
+        },
+        {
+          "term": "q",
+          "meaning": "Barrier weight divided by the state count."
+        },
+        {
+          "term": "B",
+          "meaning": "Current advantage."
+        },
+        {
+          "term": "w, m",
+          "meaning": "Discount-scaled visitation and initial state mass."
+        }
+      ],
+      "algorithm": {
+        "title": "Read one gradient coordinate",
+        "kind": "Stationarity in one coordinate",
+        "steps": [
+          {
+            "title": "Bound one entry",
+            "detail": "The full Euclidean sum contains the square of this coordinate.",
+            "math": "|G_{sa}|\\le\\|G\\|_2",
+            "fallback": "Each magnitude is at most the full norm."
+          },
+          {
+            "title": "Keep the upper side",
+            "detail": "Write the stationarity threshold in row units.",
+            "math": "wpB+q(u-p)\\le qu/2",
+            "fallback": "The sum is at most half q times u."
+          },
+          {
+            "title": "Use the sign of the advantage",
+            "detail": "For nonnegative B the first term is nonnegative. For positive q divide the resulting inequality by q.",
+            "math": "p\\ge u/2",
+            "fallback": "A promising action has at least half uniform mass."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.table_coordinate_le",
+        "BanditRLProof.PolicyGradient.barrier_probability_floor",
+        "BanditRLProof.PolicyGradient.barrier_scaled_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Euclidean coordinate",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "|G_{sa}|\\le\\|G\\|_2",
+          "fallback": "The absolute value of any table entry is at most the full Euclidean magnitude.",
+          "plain": "The absolute value of any table entry is at most the full Euclidean magnitude.",
+          "relationship": "Bound its square by the sum of all squares.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A real finite table measured by its Euclidean norm. A coordinate has a value term and a uniform barrier correction.",
+            "assumptions": "A finite real table.",
+            "parameters": "Any coordinate.",
+            "guarantee": "The absolute value of any table entry is at most the full Euclidean magnitude.",
+            "evaluation": "Test the probability floor at equality and find why it fails for a zero barrier."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the norm of the vectorized table."
+          }
+        },
+        {
+          "label": "Action floor",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "p\\ge u/2",
+          "fallback": "With positive q a nonnegative advantage forces p above half uniform mass.",
+          "plain": "With positive q a nonnegative advantage forces p above half uniform mass.",
+          "relationship": "Drop the nonnegative value term.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A real finite table measured by its Euclidean norm. A coordinate has a value term and a uniform barrier correction.",
+            "assumptions": "Nonnegative w, p and B, positive q and the upper coordinate inequality.",
+            "parameters": "Any admissible row.",
+            "guarantee": "With positive q a nonnegative advantage forces p above half uniform mass.",
+            "evaluation": "Test the probability floor at equality and find why it fails for a zero barrier."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Dividing by q is valid only for a positive coefficient."
+          }
+        },
+        {
+          "label": "Scaled advantage",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "mB\\le2q",
+          "fallback": "The training-mass-weighted advantage is at most twice the row coefficient.",
+          "plain": "The training-mass-weighted advantage is at most twice the row coefficient.",
+          "relationship": "Use the floor when applicable and handle zero weight separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real finite table measured by its Euclidean norm. A coordinate has a value term and a uniform barrier correction.",
+            "assumptions": "Positive p, nonnegative q and u, and zero at most m at most w.",
+            "parameters": "Any coordinate satisfying the threshold.",
+            "guarantee": "The training-mass-weighted advantage is at most twice the row coefficient.",
+            "evaluation": "Test the probability floor at equality and find why it fails for a zero barrier."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sign of the advantage is unrestricted."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A floor that can be tight",
+        "intro": "Take two actions, q equal to two and B equal to zero.",
+        "steps": [
+          {
+            "title": "Choose a rare action",
+            "detail": "Give it exactly half the uniform probability.",
+            "math": "u=1/2,\\quad p=1/4",
+            "fallback": "The candidate lies on the boundary."
+          },
+          {
+            "title": "Test the threshold",
+            "detail": "Only the barrier term remains.",
+            "math": "q(u-p)=1/2=qu/2",
+            "fallback": "The threshold holds at equality."
+          },
+          {
+            "title": "Remove the barrier",
+            "detail": "Now q and B are zero. Even a probability of one tenth meets the threshold.",
+            "math": "0\\le0,\\qquad 1/10<1/4",
+            "fallback": "The positive-weight floor does not extend to zero weight."
+          }
+        ],
+        "takeaway": "The action floor needs a positive coefficient. The scaled advantage bound survives at zero.",
+        "boundary": "An action with negative advantage need not have this probability floor."
+      },
+      "proof_bridge": {
+        "title": "Bound the advantage without losing zero cases",
+        "summary": "Assume nonnegative uniform mass and positive action probability. The discount-scaled visitation w is at least m.",
+        "steps": [
+          {
+            "title": "Handle nonpositive advantage",
+            "detail": "The training mass is nonnegative.",
+            "math": "B\\le0\\ \\Rightarrow\\ mB\\le0",
+            "fallback": "This sign already gives the upper bound."
+          },
+          {
+            "title": "Use the positive-weight floor",
+            "detail": "For positive q and positive B, bound half the product qu by qp.",
+            "math": "wpB\\le qu/2+qp\\le2qp",
+            "fallback": "The probability factor appears on both sides."
+          },
+          {
+            "title": "Separate zero weight",
+            "detail": "If q vanishes the premise gives wpB at most zero. In both cases cancel the positive p and use the mass comparison.",
+            "math": "mB\\le2q",
+            "fallback": "The same scaled conclusion holds at zero weight."
+          }
+        ],
+        "boundary": "The uniform mass must be nonnegative. A negative scalar in its place can invalidate the scaled inequality."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "Probability lower bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "Coordinate derivative"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-coverage",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 10.4 and equation (10.1)"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Training mass at the given state."
+        },
+        {
+          "term": "n, k",
+          "meaning": "State and action counts."
+        },
+        {
+          "term": "w",
+          "meaning": "Normalized visitation divided by one minus the discount."
+        },
+        {
+          "term": "B",
+          "meaning": "Current advantage at one coordinate."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the training law",
+        "kind": "Training mass and advantage",
+        "steps": [
+          {
+            "title": "Read the threshold",
+            "detail": "The gradient norm is nonnegative, so the coefficient must be nonnegative as well.",
+            "math": "\\|G\\|_2\\le\\varepsilon\\le\\kappa/(2nk)",
+            "fallback": "A feasible threshold implies a nonnegative coefficient."
+          },
+          {
+            "title": "Compare visits and starts",
+            "detail": "The time-zero contribution is part of normalized visitation.",
+            "math": "w=d_\\mu^\\pi(s)/(1-\\gamma)\\ge m",
+            "fallback": "Discount-scaled visits dominate the initial mass."
+          },
+          {
+            "title": "Bound every action",
+            "detail": "Use the scalar comparison with the actual gradient coordinate.",
+            "math": "mB\\le 2\\kappa/n",
+            "fallback": "The training mass stays on the left."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.small_barrier_advantage"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound each weighted advantage",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "\\mu(s)A^\\pi(s,a)\\le2\\kappa/n",
+          "fallback": "Training mass times the current advantage is at most twice the barrier coefficient per state.",
+          "plain": "Training mass times the current advantage is at most twice the barrier coefficient per state.",
+          "relationship": "Combine the regularized derivative with the normalized visit lower bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite tabular softmax policy with ordinary discounted rewards in the unit interval. The actual regularized gradient meets the threshold of Theorem 10.4.",
+            "assumptions": "Finite discounted problem and the stated stationarity threshold.",
+            "parameters": "Any table, state and action.",
+            "guarantee": "Training mass times the current advantage is at most twice the barrier coefficient per state.",
+            "evaluation": "Compare the advantage limits at a state with training mass one quarter and a state with mass zero."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero training mass is included. The upper bound then becomes vacuous."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two different initial masses",
+        "intro": "Suppose twice the coefficient divided by the number of states is one tenth.",
+        "steps": [
+          {
+            "title": "Choose a covered state",
+            "detail": "Let its training mass be one quarter.",
+            "math": "B/4\\le1/10",
+            "fallback": "The state receives positive initial mass."
+          },
+          {
+            "title": "Read the consequence",
+            "detail": "Division by a positive mass is valid.",
+            "math": "B\\le2/5",
+            "fallback": "There is a concrete advantage cap."
+          },
+          {
+            "title": "Set the initial mass to zero",
+            "detail": "The same inequality becomes independent of B.",
+            "math": "0\\cdot B\\le1/10",
+            "fallback": "No finite cap follows from this inequality alone."
+          }
+        ],
+        "takeaway": "A guarantee for an evaluation distribution needs a bound on the states that its comparator actually visits.",
+        "boundary": "A state of zero initial mass can still be reached later. The lower bound alone leaves that possibility open."
+      },
+      "proof_bridge": {
+        "title": "Insert all factors once",
+        "summary": "The value part uses normalized visits. The other part is uniform over the states.",
+        "steps": [
+          {
+            "title": "Normalize the parameters",
+            "detail": "Use one divided by the number of actions for u.",
+            "math": "q=\\kappa/n,\\quad u=1/k",
+            "fallback": "The barrier gives the same q in every row."
+          },
+          {
+            "title": "Identify the coordinate",
+            "detail": "The probability p is strictly positive because the logits are finite.",
+            "math": "G_{sa}=wpB+q(u-p)",
+            "fallback": "The return and regularizer contribute additively."
+          },
+          {
+            "title": "Apply the threshold",
+            "detail": "The coordinate is no greater than the full gradient magnitude. Apply the two-case bound.",
+            "math": "G_{sa}\\le qu/2\\ \\Rightarrow\\ mB\\le2q",
+            "fallback": "No action or state mass is divided out at zero."
+          }
+        ],
+        "boundary": "This estimate concerns training-weighted advantages. The comparison for another starting law is a separate sum."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Normalized visitation"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "Regularized gradient"
+        }
+      ]
+    },
+    {
+      "slug": "rl-state-mismatch",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Distribution mismatch in Theorem 10.4"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Reference state weight."
+        },
+        {
+          "term": "d",
+          "meaning": "State marginal of the target weights."
+        },
+        {
+          "term": "M",
+          "meaning": "Maximum absolute ratio of target to reference."
+        },
+        {
+          "term": "B",
+          "meaning": "A signed state-action table."
+        }
+      ],
+      "algorithm": {
+        "title": "Check support before dividing",
+        "kind": "Compare state weights",
+        "steps": [
+          {
+            "title": "Check for a missing state",
+            "detail": "If the reference is zero, require the target to be zero there too.",
+            "math": "m(s)=0\\ \\Rightarrow\\ d(s)=0",
+            "fallback": "No target-only state is allowed."
+          },
+          {
+            "title": "Compute the finite maximum",
+            "detail": "Use ratio zero at shared zeros.",
+            "math": "M=\\max_s |d(s)/m(s)|",
+            "fallback": "Use the absolute value of each ratio."
+          },
+          {
+            "title": "Read the order condition",
+            "detail": "For a nonnegative c the ratio bound is equivalent to pointwise domination.",
+            "math": "M\\le c\\ \\Leftrightarrow\\ d\\le cm",
+            "fallback": "Every entry satisfies the same multiplier."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.finite_mismatch",
+        "BanditRLProof.PolicyGradient.weighted_advantage"
+      ],
+      "source_theorems": [
+        {
+          "label": "Least dominating multiplier",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "M\\le c\\ \\Leftrightarrow\\ d\\le cm",
+          "fallback": "Bounding the absolute ratio maximum is equivalent to pointwise domination.",
+          "plain": "Bounding the absolute ratio maximum is equivalent to pointwise domination.",
+          "relationship": "Split positive and zero denominators.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite nonnegative state weights m and d. Target mass d vanishes wherever the reference mass m is zero.",
+            "assumptions": "Nonnegative state weights with covered target support.",
+            "parameters": "Any nonnegative multiplier c.",
+            "guarantee": "Bounding the absolute ratio maximum is equivalent to pointwise domination.",
+            "evaluation": "Compute the mismatch for a concentrated target and diagnose a missing support point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support condition cannot be dropped."
+          }
+        },
+        {
+          "label": "Weighted advantage estimate",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "math": "\\sum_{s,a}D_{sa}B_{sa}\\le2\\kappa M",
+          "fallback": "The weighted sum is at most twice the coefficient times the mismatch.",
+          "plain": "The weighted sum is at most twice the coefficient times the mismatch.",
+          "relationship": "Bound each row and sum the uniform cap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Two finite nonnegative state weights m and d. Target mass d vanishes wherever the reference mass m is zero.",
+            "assumptions": "Nonnegative weights, coverage and the weighted action bound.",
+            "parameters": "Any signed table and nonnegative coefficient.",
+            "guarantee": "The weighted sum is at most twice the coefficient times the mismatch.",
+            "evaluation": "Compute the mismatch for a concentrated target and diagnose a missing support point."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The state-action weights need no normalization for this step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Concentrating the evaluation law",
+        "intro": "Consider two states. All target mass is on the first.",
+        "steps": [
+          {
+            "title": "Start with uniform coverage",
+            "detail": "Both reference masses are positive.",
+            "math": "m=(1/2,1/2),\\quad d=(1,0)",
+            "fallback": "The first state has twice its reference weight."
+          },
+          {
+            "title": "Compute the maximum",
+            "detail": "The second state has no target mass.",
+            "math": "M=\\max(2,0)=2",
+            "fallback": "Two is the least possible multiplier."
+          },
+          {
+            "title": "Drop the first reference mass",
+            "detail": "The first coordinate would now require the impossible inequality below.",
+            "math": "1\\le c\\cdot0",
+            "fallback": "No finite multiplier works."
+          }
+        ],
+        "takeaway": "A numerical division-by-zero convention cannot justify the bound for an uncovered state.",
+        "boundary": "Assigning zero to a shared zero is safe because neither side contributes mass."
+      },
+      "proof_bridge": {
+        "title": "Sum by states",
+        "summary": "Let D denote the nonnegative joint state-action weights with state marginal d. Each training-weighted advantage is at most twice the coefficient divided by n.",
+        "steps": [
+          {
+            "title": "Sum within a state",
+            "detail": "At positive reference mass, every action has the same upper bound.",
+            "math": "\\sum_a D_{sa}B_{sa}\\le d(s)\\frac{2\\kappa}{nm(s)}",
+            "fallback": "Average the pointwise cap over the actions."
+          },
+          {
+            "title": "Dominate the marginal",
+            "detail": "Use the common multiplier. At zero reference mass every action weight vanishes.",
+            "math": "\\sum_a D_{sa}B_{sa}\\le M\\frac{2\\kappa}n",
+            "fallback": "The bound also holds for shared zeros."
+          },
+          {
+            "title": "Sum all rows",
+            "detail": "There are exactly n states.",
+            "math": "\\sum_{s,a} D_{sa}B_{sa}\\le2\\kappa M",
+            "fallback": "The factor n cancels."
+          }
+        ],
+        "boundary": "Only nonnegative weights and support containment are required. Individual advantages may be negative."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Visitation and the initial law"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "sections": "Performance difference"
+        }
+      ]
+    },
+    {
+      "slug": "rl-barrier-optimality",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 10.4 under finite distribution mismatch"
+      },
+      "notation": [
+        {
+          "term": "μ, ρ",
+          "meaning": "Training and evaluation starting laws."
+        },
+        {
+          "term": "π, σ",
+          "meaning": "Current policy and stationary comparator."
+        },
+        {
+          "term": "M",
+          "meaning": "Mismatch of comparator visitation under ρ relative to μ."
+        },
+        {
+          "term": "R",
+          "meaning": "Twice κ times M divided by the discount gap."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the two roles",
+        "kind": "Value under a target law",
+        "steps": [
+          {
+            "title": "Fix the trained policy",
+            "detail": "Use its advantage at every state and action.",
+            "math": "B(s,a)=A^\\pi(s,a)",
+            "fallback": "The advantage always belongs to the current policy."
+          },
+          {
+            "title": "Choose the comparator",
+            "detail": "Run this policy conceptually from the evaluation law to determine its occupancy.",
+            "math": "d=d^\\sigma_\\rho",
+            "fallback": "The occupancy comes from the comparator."
+          },
+          {
+            "title": "Verify coverage",
+            "detail": "Compute M only once the target visits are covered.",
+            "math": "d(s)\\le M\\mu(s)",
+            "fallback": "The multiplier compares target visits with training starts."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.barrier_comparison",
+        "BanditRLProof.PolicyGradient.theorem_10_4",
+        "BanditRLProof.PolicyGradient.barrier_full_support"
+      ],
+      "source_theorems": [
+        {
+          "label": "Any covered comparator",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "V^\\sigma(\\rho)-V^\\pi(\\rho)\\le R",
+          "fallback": "The ordinary return gap is bounded by the discounted mismatch estimate.",
+          "plain": "The ordinary return gap is bounded by the discounted mismatch estimate.",
+          "relationship": "Use comparator weights with the current advantage.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted model with unit-range rewards. The regularized gradient for the training law meets the Euclidean threshold. A comparator is evaluated from a potentially different initial law.",
+            "assumptions": "Gradient threshold and covered comparator occupancy.",
+            "parameters": "Every evaluation law and admissible stationary comparator.",
+            "guarantee": "The ordinary return gap is bounded by the discounted mismatch estimate.",
+            "evaluation": "Identify the correct occupancy and advantage, compute the gap bound and check the order of the policy and starting-law quantifiers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator need not be optimal."
+          }
+        },
+        {
+          "label": "Theorem 10.4",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "V^\\pi(\\rho)\\ge V^\\star(\\rho)-R",
+          "fallback": "Return is near the optimal value with R equal to twice κ times M divided by the discount gap.",
+          "plain": "Return is near the optimal value with R equal to twice κ times M divided by the discount gap.",
+          "relationship": "Specialize to a statewise optimal comparator.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite discounted model with unit-range rewards. The regularized gradient for the training law meets the Euclidean threshold. A comparator is evaluated from a potentially different initial law.",
+            "assumptions": "Gradient threshold and coverage of the optimal comparator.",
+            "parameters": "Every covered target and specified optimal policy.",
+            "guarantee": "Return is near the optimal value with R equal to twice κ times M divided by the discount gap.",
+            "evaluation": "Identify the correct occupancy and advantage, compute the gap bound and check the order of the policy and starting-law quantifiers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Finite mismatch is explicit. Shared zero ratios are assigned zero."
+          }
+        },
+        {
+          "label": "One optimizer for all laws",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "math": "\\exists\\sigma^\\star\\ \\forall\\rho",
+          "fallback": "With full training support a single optimal comparator gives the bound for every evaluation law.",
+          "plain": "With full training support a single optimal comparator gives the bound for every evaluation law.",
+          "relationship": "Use the existing simultaneous-optimality theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted model with unit-range rewards. The regularized gradient for the training law meets the Euclidean threshold. A comparator is evaluated from a potentially different initial law.",
+            "assumptions": "Full training support and the stated gradient threshold.",
+            "parameters": "A single stationary optimizer before all target laws.",
+            "guarantee": "With full training support a single optimal comparator gives the bound for every evaluation law.",
+            "evaluation": "Identify the correct occupancy and advantage, compute the gap bound and check the order of the policy and starting-law quantifiers."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Mismatch can still depend on the evaluation law."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A numerical value guarantee",
+        "intro": "Suppose the coefficient is one hundredth, the discount is nine tenths and the finite mismatch is two.",
+        "steps": [
+          {
+            "title": "Bound the weighted advantage",
+            "detail": "Start from the row-wise comparison.",
+            "math": "2\\kappa M=0.04",
+            "fallback": "The normalized weighted advantage is at most four hundredths."
+          },
+          {
+            "title": "Convert to return",
+            "detail": "Use one inverse discount gap.",
+            "math": "R=0.04/0.1=0.4",
+            "fallback": "The return gap is at most four tenths."
+          },
+          {
+            "title": "Compare to an optimal value",
+            "detail": "If the optimal return is seven, subtract the bound.",
+            "math": "V^\\pi(\\rho)\\ge7-0.4=6.6",
+            "fallback": "The current expected return is at least 6.6."
+          }
+        ],
+        "takeaway": "The guarantee measures ordinary value even though the stationarity test uses the regularized objective.",
+        "boundary": "This is conditional on the gradient threshold and finite mismatch. No iteration count follows."
+      },
+      "proof_bridge": {
+        "title": "Pass to the global benchmark",
+        "summary": "Apply the performance difference identity to stationary policies. The finite discounted model admits an optimizer that reaches the history benchmark at all states.",
+        "steps": [
+          {
+            "title": "Apply performance difference",
+            "detail": "Bound its numerator by the weighted advantage estimate.",
+            "math": "V^\\sigma(\\rho)-V^\\pi(\\rho)\\le R",
+            "fallback": "The comparator need only be stationary and covered."
+          },
+          {
+            "title": "Identify an optimal comparator",
+            "detail": "For a policy attaining the benchmark at each state, substitute the optimal value.",
+            "math": "V^\\pi(\\rho)\\ge V^\\star(\\rho)-R",
+            "fallback": "The bound compares against all history-dependent policies."
+          },
+          {
+            "title": "Fix the optimizer first",
+            "detail": "With full training support every evaluation law is covered for this same policy.",
+            "math": "\\exists\\sigma^\\star\\ \\forall\\rho",
+            "fallback": "One optimal policy works for every target law."
+          }
+        ],
+        "boundary": "For a given target, coverage of comparator visits is sufficient. The proof handles zero coefficient without claiming a probability floor."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "sections": "Performance difference lemma"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "Final mismatch bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "sections": "History-dependent optimal value"
         }
       ]
     }

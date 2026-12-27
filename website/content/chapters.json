@@ -13385,7 +13385,7 @@
       "learning_goals": [
         "Give every action equal weight.",
         "Form the log ratio.",
-        "Average the ratios."
+        "Average the log ratios."
       ],
       "module_globs": [
         "BanditRLProof/RL/UniformRowKL.lean"
@@ -13419,7 +13419,7 @@
     },
     {
       "slug": "rl-barrier-gradient",
-      "title": "Why does a rarely chosen action get a positive correction?",
+      "title": "When is the barrier correction positive?",
       "short_title": "Differentiate the log sum",
       "summary": "Vary one logit and sum the resulting scores. One indicator survives, while every action in the row contributes the same subtraction.",
       "audience": "Readers studying the coordinate and directional forms of the barrier gradient.",
@@ -13456,6 +13456,90 @@
       "completion_blockers": [],
       "open_gaps": [
         "This exact recurrence permits signed steps as an identity. It does not assert that every step improves the value."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-stationarity",
+      "title": "What stops a promising action from disappearing?",
+      "short_title": "Stationarity in one coordinate",
+      "summary": "A small full gradient bounds each coordinate. If the advantage is nonnegative and the barrier weight is positive, the action must carry at least half its uniform probability.",
+      "audience": "Readers studying the role of the barrier and the zero-weight endpoint.",
+      "completion_definition": "Establish the coordinate bound, the positive-weight floor and the scaled advantage estimate.",
+      "learning_goals": [
+        "Bound one entry.",
+        "Keep the upper side.",
+        "Use the sign of the advantage."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierStationarity.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The uniform mass must be nonnegative. A negative scalar in its place can invalidate the scaled inequality."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-coverage",
+      "title": "What can a gradient say about a state of zero training mass?",
+      "short_title": "Training mass and advantage",
+      "summary": "Multiplying the bound by the training mass avoids a division by zero. At an uncovered state the resulting inequality can provide no information about the advantage itself.",
+      "audience": "Readers studying why a value bound must account for coverage.",
+      "completion_definition": "Apply the verified gradient identity to bound every training-weighted advantage.",
+      "learning_goals": [
+        "Read the threshold.",
+        "Compare visits and starts.",
+        "Bound every action."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierCoverage.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This estimate concerns training-weighted advantages. The comparison for another starting law is a separate sum."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-state-mismatch",
+      "title": "What does a finite mismatch coefficient certify?",
+      "short_title": "Compare state weights",
+      "summary": "The largest absolute ratio is the least nonnegative multiplier that dominates the target weight at every state. Shared zeros do not contribute to the comparison.",
+      "audience": "Readers studying the support condition behind an occupancy ratio.",
+      "completion_definition": "Convert the pointwise advantage comparison into a bound on an entire weighted sum.",
+      "learning_goals": [
+        "Check for a missing state.",
+        "Compute the finite maximum.",
+        "Read the order condition."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/StateMismatch.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Only nonnegative weights and support containment are required. Individual advantages may be negative."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-barrier-optimality",
+      "title": "How does a training guarantee transfer to another starting law?",
+      "short_title": "Value under a target law",
+      "summary": "Use the comparator's visitation under the target law to weight the current advantages. Coverage and the small gradient then bound the gap in ordinary discounted return.",
+      "audience": "Readers studying near-optimality under a change of starting distribution.",
+      "completion_definition": "Prove the ordinary value comparison for covered competitors and recover the optimal benchmark under full training support.",
+      "learning_goals": [
+        "Fix the trained policy.",
+        "Choose the comparator.",
+        "Verify coverage."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/BarrierOptimality.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "For a given target, coverage of comparator visits is sufficient. The proof handles zero coefficient without claiming a probability floor."
       ],
       "status": "compiled"
     }

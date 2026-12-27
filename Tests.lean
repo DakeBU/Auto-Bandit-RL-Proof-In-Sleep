@@ -771,3 +771,7 @@ import Tests.UniformRowKL
 import Tests.BarrierObjective
 import Tests.BarrierGradient
 import Tests.BarrierAscent
+import Tests.BarrierStationarity
+import Tests.BarrierCoverage
+import Tests.StateMismatch
+import Tests.BarrierOptimality
