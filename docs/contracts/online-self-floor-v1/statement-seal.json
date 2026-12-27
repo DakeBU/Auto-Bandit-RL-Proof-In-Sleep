@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Consequences of Definition 4.26, printed p. 43 / PDF p. 55",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=55"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A proper loss with a real lower bound and a self-bound in a specified norm. For the minimum statement use finite dimension.",
+    "Require a global floor and nonnegative scale for relaxation. Require a global minimum for the singleton."
+  ],
+  "representation": [
+    "Existence or uniqueness of the minimizing point is separate. The conclusion identifies all slopes at a given minimum.",
+    "The finite-dimensional norm law converts a zero dual size to a zero vector."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.self_lower": {
+      "header": "theorem self_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (p : E → ℝ) (f : E → EReal) (V : Set E) (s : ℝ) (hf : SelfBoundedOn p f V s) (hs : 0 ≤ s)\n    (b : ℝ) (hb : ∀ y, (b : EReal) ≤ f y) (x : E) (hx : x ∈ V)\n    (g : E) (hg : g ∈ SourceSubdifferential f x) :\n    dualSize p g ^ 2 ≤ 2 * s * ((f x).toReal - b)",
+      "sha256": "9e4a70b3e2dc7a0165a2c5749fd940edd291ca5999ae18214ffe0e199e862c7d"
+    },
+    "BanditRL.OnlineSmallLoss.self_minimum": {
+      "header": "theorem self_minimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p : E → ℝ) (f : E → EReal) (V : Set E) (s : ℝ) (hf : SelfBoundedOn p f V s)\n    (x : E) (hx : x ∈ V) (hm : ∀ y, f x ≤ f y) :\n    SourceSubdifferential f x = {0}",
+      "sha256": "7cfef83ac4f603022bf92f62f1febc67a6151fcb36c557b120969bf65d349a0d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSelfFloor.lean": "2f06df9b16abb4c0a6c8052c1d5837dc6b41053177310f9db9cfdb1bbcc27452"
+  },
+  "blind_packet_sha256": "dc24bfb8184b40a5bccf3bdb96bf81fad3d68c57e06fa389e0a41edd2f5fc553",
+  "packet_digests": [
+    "dc24bfb8184b40a5bccf3bdb96bf81fad3d68c57e06fa389e0a41edd2f5fc553"
+  ],
+  "reviewed_statement": "theorem self_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (p : E → ℝ) (f : E → EReal) (V : Set E) (s : ℝ) (hf : SelfBoundedOn p f V s) (hs : 0 ≤ s)\n    (b : ℝ) (hb : ∀ y, (b : EReal) ≤ f y) (x : E) (hx : x ∈ V)\n    (g : E) (hg : g ∈ SourceSubdifferential f x) :\n    dualSize p g ^ 2 ≤ 2 * s * ((f x).toReal - b)\n\ntheorem self_minimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p : E → ℝ) (f : E → EReal) (V : Set E) (s : ℝ) (hf : SelfBoundedOn p f V s)\n    (x : E) (hx : x ∈ V) (hm : ∀ y, f x ≤ f y) :\n    SourceSubdifferential f x = {0}",
+  "correspondence": "A constrained minimum need not have a zero ambient slope."
+}

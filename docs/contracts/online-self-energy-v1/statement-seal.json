@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The energy substitution in Section 4.2.3, printed p. 44 / PDF p. 56",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=56"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite-dimensional real inner product space. A proper loss is self-bounded on V in the Euclidean norm.",
+    "Use global nonnegativity in the last step and keep the norm Euclidean."
+  ],
+  "representation": [
+    "Converting an energy bound into regret still requires a bound for the actual projected updates.",
+    "Apply the raw dual predicate through the proved Euclidean identity."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.self_euclidean": {
+      "header": "theorem self_euclidean {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal) (V : Set E) (s : ℝ) :\n    SelfBoundedOn (fun z => ‖z‖) f V s ↔\n      SourceProper f ∧ (∃ b : ℝ, ∀ y, (b : EReal) ≤ f y) ∧\n      (∀ x ∈ V, (SourceSubdifferential f x).Nonempty) ∧\n      ∀ x ∈ V, ∀ g ∈ SourceSubdifferential f x,\n        ‖g‖ ^ 2 ≤ 2 * s * ((f x).toReal - (⨅ y, f y).toReal)",
+      "sha256": "91bc8920a5e6950c40c7ae4a8a59264cdee12aee53abf2f2d860951a943c6291"
+    },
+    "BanditRL.OnlineSmallLoss.self_energy": {
+      "header": "theorem self_energy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal) (V : Set E) (s : ℝ) (hf : SelfBoundedOn (fun z => ‖z‖) f V s)\n    (hs : 0 ≤ s) (hn : ∀ y, 0 ≤ f y) (x : E) (hx : x ∈ V)\n    (g : E) (hg : g ∈ SourceSubdifferential f x) :\n    ‖g‖ ^ 2 ≤ 2 * s * (f x).toReal",
+      "sha256": "e9bd15501c74599fa70bf9232dc4ad1056c1cf8c795afa3f25ca3d541d33f9e4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSelfEnergy.lean": "7507a19c70ade8c7547ea68505fa174f7cb1b53148d0caa95cacc4ca7fc6aafd"
+  },
+  "blind_packet_sha256": "dc24bfb8184b40a5bccf3bdb96bf81fad3d68c57e06fa389e0a41edd2f5fc553",
+  "packet_digests": [
+    "dc24bfb8184b40a5bccf3bdb96bf81fad3d68c57e06fa389e0a41edd2f5fc553"
+  ],
+  "reviewed_statement": "theorem self_euclidean {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal) (V : Set E) (s : ℝ) :\n    SelfBoundedOn (fun z => ‖z‖) f V s ↔\n      SourceProper f ∧ (∃ b : ℝ, ∀ y, (b : EReal) ≤ f y) ∧\n      (∀ x ∈ V, (SourceSubdifferential f x).Nonempty) ∧\n      ∀ x ∈ V, ∀ g ∈ SourceSubdifferential f x,\n        ‖g‖ ^ 2 ≤ 2 * s * ((f x).toReal - (⨅ y, f y).toReal)\n\ntheorem self_energy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal) (V : Set E) (s : ℝ) (hf : SelfBoundedOn (fun z => ‖z‖) f V s)\n    (hs : 0 ≤ s) (hn : ∀ y, 0 ≤ f y) (x : E) (hx : x ∈ V)\n    (g : E) (hg : g ∈ SourceSubdifferential f x) :\n    ‖g‖ ^ 2 ≤ 2 * s * (f x).toReal",
+  "correspondence": "No global Lipschitz bound or differentiability is required."
+}

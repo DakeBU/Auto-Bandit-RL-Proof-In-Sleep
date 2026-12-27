@@ -759,3 +759,7 @@ import Tests.ZeroAscent
 import Tests.AscentScale
 import Tests.AscentProgress
 import Tests.SoftmaxConvergence
+import Tests.OnlineSelfBounded
+import Tests.OnlineSelfRestriction
+import Tests.OnlineSelfFloor
+import Tests.OnlineSelfEnergy

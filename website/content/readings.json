@@ -116563,9 +116563,9 @@
         "steps": [
           {
             "title": "Select a tail",
-            "detail": "Keep one action above a fixed positive threshold.",
+            "detail": "Fix one action coordinate with gain above the threshold throughout this tail.",
             "math": "b_{t,i}\\ge\\delta\\quad(t\\ge N)",
-            "fallback": "The same action is selected throughout."
+            "fallback": "Track the same action coordinate at every time. No sampling event is assumed."
           },
           {
             "title": "Compare reciprocals",
@@ -116973,7 +116973,7 @@
           "pages": "printed 121 / PDF 133",
           "pdf_page": 133,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
-          "math": "\\forall u,\\ g(u)\\ge0\\Rightarrow V^\\pi(s)\\le V^\\sigma(s)",
+          "math": "(\\forall u,\\ g(u)\\ge0)\\Rightarrow V^\\pi(s)\\le V^\\sigma(s)",
           "fallback": "Nonnegative gains in all rows improve every start.",
           "plain": "Nonnegative gains in all rows improve every start.",
           "relationship": "Apply the stationary difference to a point start.",
@@ -118501,7 +118501,7 @@
         "steps": [
           {
             "title": "Center",
-            "detail": "The old average vanishes.",
+            "detail": "Set both initial logits to zero. The old average vanishes.",
             "math": "(1-1)/2=0",
             "fallback": "The larger gain is available."
           },
@@ -118737,6 +118737,714 @@
           "pdf_page": 131,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
           "sections": "Training start and target evaluation"
+        }
+      ]
+    },
+    {
+      "slug": "online-self-bounded",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 43 / PDF p. 55",
+        "pdf_page": 55,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 4.26 and its global infimum"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Infimum over the whole space."
+        },
+        {
+          "term": "V",
+          "meaning": "Set where supports are required."
+        },
+        {
+          "term": "p*",
+          "meaning": "Dual of the chosen norm."
+        },
+        {
+          "term": "g",
+          "meaning": "Any global supporting slope at x."
+        }
+      ],
+      "algorithm": {
+        "title": "Decide which quantities are real",
+        "kind": "A finite global floor",
+        "steps": [
+          {
+            "title": "Bound the infimum",
+            "detail": "Choose a finite witness z from properness and a real lower bound b.",
+            "math": "b\\le m\\le f(z)<+\\infty",
+            "fallback": "The infimum lies between real numbers."
+          },
+          {
+            "title": "Test a slope",
+            "detail": "Apply the support at x to the same witness.",
+            "math": "f(x)+\\langle g,z-x\\rangle\\le f(z)",
+            "fallback": "An infinite value at x is impossible."
+          },
+          {
+            "title": "Read the self-bound",
+            "detail": "Use the real difference now justified, for every slope.",
+            "math": "p_*(g)^2\\le 2s(f(x)-m)",
+            "fallback": "The square of the dual size is at most twice s times the gap."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.finite_floor",
+        "BanditRL.OnlineSmallLoss.self_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Global infimum is finite",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "-\\infty<m<+\\infty",
+          "fallback": "The extended infimum survives real projection unchanged.",
+          "plain": "The extended infimum survives real projection unchanged.",
+          "relationship": "Sandwich it between the lower bound and a finite value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended-real function on a finite-dimensional real inner product space. It has a real global lower bound and supporting slopes at every tested point.",
+            "assumptions": "Proper function with a real lower bound.",
+            "parameters": "Any carrier and extended function.",
+            "guarantee": "The extended infimum survives real projection unchanged.",
+            "evaluation": "Calculate the infimum of a function finite at just one point and check which projections preserve it."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument needs no slope or topology."
+          }
+        },
+        {
+          "label": "Finite gap on the test set",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "m\\le f(x)<+\\infty",
+          "fallback": "Every tested point has a finite value above the global infimum.",
+          "plain": "Every tested point has a finite value above the global infimum.",
+          "relationship": "Evaluate a support at a finite witness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended-real function on a finite-dimensional real inner product space. It has a real global lower bound and supporting slopes at every tested point.",
+            "assumptions": "Proper lower-bounded loss with the self-bound.",
+            "parameters": "One point in the test set.",
+            "guarantee": "Every tested point has a finite value above the global infimum.",
+            "evaluation": "Calculate the infimum of a function finite at just one point and check which projections preserve it."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion concerns tested points."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An infinite cost off one point",
+        "intro": "Allow only the point zero in a real line problem.",
+        "steps": [
+          {
+            "title": "Define the cost",
+            "detail": "The cost is three at zero and infinite elsewhere.",
+            "math": "f(0)=3,\\quad f(1)=+\\infty",
+            "fallback": "The finite witness is zero."
+          },
+          {
+            "title": "Take the infimum",
+            "detail": "Three is a global lower bound and the witness attains it.",
+            "math": "\\inf_y f(y)=3",
+            "fallback": "The true infimum equals three."
+          },
+          {
+            "title": "Try converting first",
+            "detail": "In Lean the real projection assigns zero to positive infinity.",
+            "math": "\\operatorname{toReal}(f(1))=0",
+            "fallback": "This artificial zero is smaller than three."
+          }
+        ],
+        "takeaway": "Real projection before optimization can introduce values no feasible point attains.",
+        "boundary": "This checks the infimum operation alone. A singleton effective domain can admit many slopes at its minimum."
+      },
+      "proof_bridge": {
+        "title": "Exclude both infinities",
+        "summary": "The floor has its own finiteness argument. Finiteness of f on V also uses a supporting inequality.",
+        "steps": [
+          {
+            "title": "Exclude minus infinity",
+            "detail": "Use the same real lower bound at every point.",
+            "math": "-\\infty<b\\le m",
+            "fallback": "The infimum exceeds minus infinity."
+          },
+          {
+            "title": "Exclude plus infinity",
+            "detail": "Compare with the finite witness supplied by properness.",
+            "math": "m\\le f(z)<+\\infty",
+            "fallback": "The infimum is below plus infinity."
+          },
+          {
+            "title": "Compare finite values",
+            "detail": "At x the support inequality excludes positive infinity and properness excludes negative infinity.",
+            "math": "0\\le f(x)-m",
+            "fallback": "The gap is nonnegative."
+          }
+        ],
+        "boundary": "The infimum need not be attained. Properness remains part of the support convention even on an empty test set."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28",
+          "sections": "Proper functions and supports"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "sections": "The dual unit ball"
+        }
+      ]
+    },
+    {
+      "slug": "online-self-restriction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 43 / PDF p. 55",
+        "pdf_page": 55,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Restriction and Remark 4.27"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "Smaller test set."
+        },
+        {
+          "term": "m",
+          "meaning": "Infimum over the entire space."
+        },
+        {
+          "term": "s, r",
+          "meaning": "Original and enlarged scalars."
+        },
+        {
+          "term": "z",
+          "meaning": "Convex combination of two points."
+        }
+      ],
+      "algorithm": {
+        "title": "Restrict only the outer quantifier",
+        "kind": "Restriction and convexity",
+        "steps": [
+          {
+            "title": "Choose a smaller set",
+            "detail": "Every point to be checked was tested already.",
+            "math": "x\\in U\\subseteq V",
+            "fallback": "Each x in U lies in V."
+          },
+          {
+            "title": "Keep the gap",
+            "detail": "The same function on the entire space determines m.",
+            "math": "m=\\inf_{y\\in E} f(y)",
+            "fallback": "The ambient infimum stays fixed."
+          },
+          {
+            "title": "Enlarge the scalar",
+            "detail": "The nonnegative gap preserves the comparison of the two right sides.",
+            "math": "2s(f(x)-m)\\le 2r(f(x)-m)",
+            "fallback": "Any larger scalar also works."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.self_mono",
+        "BanditRL.OnlineSmallLoss.self_chord"
+      ],
+      "source_theorems": [
+        {
+          "label": "Restrict and enlarge",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "U\\subseteq V,\\quad r\\ge s",
+          "fallback": "The same loss is self-bounded on U with the larger scalar r.",
+          "plain": "The same loss is self-bounded on U with the larger scalar r.",
+          "relationship": "Use the original supports and nonnegative gaps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper extended loss with a support at every point of V and a common squared dual bound.",
+            "assumptions": "Self-bound on V and subset inclusion.",
+            "parameters": "Any larger scalar.",
+            "guarantee": "The same loss is self-bounded on U with the larger scalar r.",
+            "evaluation": "Restrict a quadratic to a singleton and compare the local and global infima."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss and norm are unchanged."
+          }
+        },
+        {
+          "label": "Convexity on V",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "f(z)\\le tf(x)+(1-t)f(y)",
+          "fallback": "On convex V the values are finite and the restriction is convex.",
+          "plain": "On convex V the values are finite and the restriction is convex.",
+          "relationship": "Apply the support inequality at the mixture z = tx + (1 − t)y.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A proper extended loss with a support at every point of V and a common squared dual bound.",
+            "assumptions": "Convex V and a self-bound there.",
+            "parameters": "Two feasible points and a mixture.",
+            "guarantee": "On convex V the values are finite and the restriction is convex.",
+            "evaluation": "Restrict a quadratic to a singleton and compare the local and global infima."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof uses nonempty supports, independently of the numerical cap."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A singleton inside a quadratic",
+        "intro": "Use the square function on the real line. Its unique supporting slope at one equals two.",
+        "steps": [
+          {
+            "title": "Check equality",
+            "detail": "For scalar two the energy bound is tight.",
+            "math": "2^2=2\\cdot2(1-0)",
+            "fallback": "The global gap equals one."
+          },
+          {
+            "title": "Restrict the test",
+            "detail": "Only the point one needs checking.",
+            "math": "U=\\{1\\},\\qquad m=0",
+            "fallback": "The infimum still comes from zero."
+          },
+          {
+            "title": "Try a different infimum",
+            "detail": "Minimizing on the singleton removes the entire gap.",
+            "math": "\\inf_{y\\in U}f(y)=1",
+            "fallback": "The resulting zero right side is too small."
+          }
+        ],
+        "takeaway": "The set names the locations where all supporting slopes must pass a test.",
+        "boundary": "Replacing the loss by a function infinite outside U could also change its supporting slopes."
+      },
+      "proof_bridge": {
+        "title": "Use a support at the mixture",
+        "summary": "If V is convex, its mixtures have supports. The same slope works against both endpoints.",
+        "steps": [
+          {
+            "title": "Form the mixture",
+            "detail": "Take two feasible points and a coefficient between zero and one.",
+            "math": "z=tx+(1-t)y",
+            "fallback": "The mixture is feasible."
+          },
+          {
+            "title": "Test both endpoints",
+            "detail": "For either endpoint w the support inequality holds.",
+            "math": "f(w)\\ge f(z)+\\langle g,w-z\\rangle",
+            "fallback": "One slope supports both comparisons."
+          },
+          {
+            "title": "Cancel displacements",
+            "detail": "Weight the inequalities by t and one minus t. The linear terms sum to zero.",
+            "math": "f(z)\\le tf(x)+(1-t)f(y)",
+            "fallback": "The finite values satisfy the convex chord bound."
+          }
+        ],
+        "boundary": "This proves convexity on V. Outside V, projecting infinite values to zero has no convexity guarantee."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=29",
+          "sections": "Supports imply convexity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28",
+          "sections": "Global supports"
+        }
+      ]
+    },
+    {
+      "slug": "online-self-floor",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 43 / PDF p. 55",
+        "pdf_page": 55,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Consequences of Definition 4.26"
+      },
+      "notation": [
+        {
+          "term": "b",
+          "meaning": "A known real lower bound."
+        },
+        {
+          "term": "m",
+          "meaning": "True global infimum."
+        },
+        {
+          "term": "p*",
+          "meaning": "Dual norm."
+        },
+        {
+          "term": "x",
+          "meaning": "Tested point."
+        }
+      ],
+      "algorithm": {
+        "title": "Use a certified lower bound",
+        "kind": "Lower bounds and minimizers",
+        "steps": [
+          {
+            "title": "Check all points",
+            "detail": "A pointwise lower bound implies an infimum bound.",
+            "math": "b\\le m",
+            "fallback": "The lower bound is no larger than the infimum."
+          },
+          {
+            "title": "Compare gaps",
+            "detail": "Subtract b from the same finite value.",
+            "math": "f(x)-m\\le f(x)-b",
+            "fallback": "A smaller lower bound creates a larger gap."
+          },
+          {
+            "title": "Keep the sign",
+            "detail": "A nonnegative scalar preserves the comparison.",
+            "math": "p_*(g)^2\\le 2s(f(x)-b)",
+            "fallback": "The energy estimate remains valid."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.self_lower",
+        "BanditRL.OnlineSmallLoss.self_minimum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Relax the global floor",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "p_*(g)^2\\le2s(f(x)-b)",
+          "fallback": "A real lower bound may be used in the energy cap for nonnegative s.",
+          "plain": "A real lower bound may be used in the energy cap for nonnegative s.",
+          "relationship": "Compare b with the actual infimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper loss with a real lower bound and a self-bound in a specified norm. For the minimum statement use finite dimension.",
+            "assumptions": "Nonnegative scalar and a self-bound.",
+            "parameters": "Every global support at a tested point.",
+            "guarantee": "A real lower bound may be used in the energy cap for nonnegative s.",
+            "evaluation": "Compare a loose floor with the true minimum and test a restricted minimizer with a nonzero slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The floor must hold on the whole space."
+          }
+        },
+        {
+          "label": "All slopes vanish",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "\\partial f(x)=\\{0\\}",
+          "fallback": "At a global minimum in V the only supporting slope is zero.",
+          "plain": "At a global minimum in V the only supporting slope is zero.",
+          "relationship": "The squared dual norm is bounded by the zero gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper loss with a real lower bound and a self-bound in a specified norm. For the minimum statement use finite dimension.",
+            "assumptions": "Finite dimension and a self-bound.",
+            "parameters": "Any tested global minimizer.",
+            "guarantee": "At a global minimum in V the only supporting slope is zero.",
+            "evaluation": "Compare a loose floor with the true minimum and test a restricted minimizer with a nonzero slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conclusion does not require a sign restriction on s."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One point, two valid floors",
+        "intro": "For the real square function at one use s equal to two.",
+        "steps": [
+          {
+            "title": "Find the energy",
+            "detail": "The slope is two.",
+            "math": "g^2=4",
+            "fallback": "Its square equals four."
+          },
+          {
+            "title": "Use the exact minimum",
+            "detail": "Zero is attained at zero.",
+            "math": "2s(1-0)=4",
+            "fallback": "The cap is exact."
+          },
+          {
+            "title": "Use a lower floor",
+            "detail": "Minus one is also valid everywhere.",
+            "math": "2s(1-(-1))=8",
+            "fallback": "The cap doubles."
+          }
+        ],
+        "takeaway": "A loose lower bound preserves validity but can lose sharpness.",
+        "boundary": "A minimizer over the test set alone can have a nonzero ambient supporting slope."
+      },
+      "proof_bridge": {
+        "title": "Identify the whole subdifferential",
+        "summary": "The exact floor is useful at a global minimizer lying in V.",
+        "steps": [
+          {
+            "title": "Set the gap to zero",
+            "detail": "Compare the infimum with the value at this point in both directions.",
+            "math": "m=f(x)",
+            "fallback": "The minimum is attained at x."
+          },
+          {
+            "title": "Eliminate other slopes",
+            "detail": "The squared dual size is at most zero. Definiteness then forces g to vanish.",
+            "math": "p_*(g)^2\\le0",
+            "fallback": "Any global supporting slope must vanish."
+          },
+          {
+            "title": "Include the origin",
+            "detail": "The minimum property supplies the supporting inequality with zero linear part.",
+            "math": "\\partial f(x)=\\{0\\}",
+            "fallback": "Zero is the only slope."
+          }
+        ],
+        "boundary": "Existence or uniqueness of the minimizing point is separate. The conclusion identifies all slopes at a given minimum."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "Nonnegative costs"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "sections": "Dual size"
+        }
+      ]
+    },
+    {
+      "slug": "online-self-energy",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 44 / PDF p. 56",
+        "pdf_page": 56,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The energy substitution in Section 4.2.3"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Any selected global supporting slope."
+        },
+        {
+          "term": "s",
+          "meaning": "Self-bound scalar."
+        },
+        {
+          "term": "m",
+          "meaning": "Global infimum of the loss."
+        },
+        {
+          "term": "G",
+          "meaning": "Sum of squared feedback norms."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the definition in Euclidean coordinates",
+        "kind": "Euclidean feedback energy",
+        "steps": [
+          {
+            "title": "Identify the dual",
+            "detail": "A unit vector in the direction of g attains the supremum when g is nonzero.",
+            "math": "\\|g\\|_*=\\|g\\|_2",
+            "fallback": "The two norms agree."
+          },
+          {
+            "title": "Substitute into the gap",
+            "detail": "Keep the properness and support requirements unchanged.",
+            "math": "\\|g\\|_2^2\\le2s(f(x)-m)",
+            "fallback": "Only the notation for the norm has changed."
+          },
+          {
+            "title": "Use nonnegativity",
+            "detail": "For nonnegative costs and s the zero floor is valid.",
+            "math": "\\|g\\|_2^2\\le2s f(x)",
+            "fallback": "Every permitted slope satisfies this cap."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSmallLoss.self_euclidean",
+        "BanditRL.OnlineSmallLoss.self_energy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Euclidean specialization",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "\\|g\\|_2^2\\le2s(f(x)-m)",
+          "fallback": "In the Euclidean case the ordinary norm gives the equivalent all-support condition.",
+          "plain": "In the Euclidean case the ordinary norm gives the equivalent all-support condition.",
+          "relationship": "Apply the Euclidean dual identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space. A proper loss is self-bounded on V in the Euclidean norm.",
+            "assumptions": "Finite-dimensional real inner product space.",
+            "parameters": "Any loss, set and scalar.",
+            "guarantee": "In the Euclidean case the ordinary norm gives the equivalent all-support condition.",
+            "evaluation": "Check equality on a quadratic and rule out a smaller scalar with one legal slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Properness, lower boundedness and nonempty supports remain part of the criterion."
+          }
+        },
+        {
+          "label": "Pointwise energy",
+          "pages": "printed 44 / PDF 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "math": "\\|g\\|_2^2\\le2s f(x)",
+          "fallback": "The squared norm is at most twice s times the current loss.",
+          "plain": "The squared norm is at most twice s times the current loss.",
+          "relationship": "Apply the zero floor to the general dual inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite-dimensional real inner product space. A proper loss is self-bounded on V in the Euclidean norm.",
+            "assumptions": "Self-bound in the Euclidean norm and nonnegative s.",
+            "parameters": "Every eligible point and support.",
+            "guarantee": "The squared norm is at most twice s times the current loss.",
+            "evaluation": "Check equality on a quadratic and rule out a smaller scalar with one legal slope."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss is globally nonnegative and the point is feasible."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "How small can the scalar be?",
+        "intro": "Test the square function at the point one.",
+        "steps": [
+          {
+            "title": "Select its slope",
+            "detail": "A tangent at one has slope two.",
+            "math": "g=2,\\qquad f(1)=1",
+            "fallback": "The cost is one."
+          },
+          {
+            "title": "Test the scalar two",
+            "detail": "The true infimum is zero.",
+            "math": "4\\le 2\\cdot2\\cdot1",
+            "fallback": "Equality holds."
+          },
+          {
+            "title": "Try the scalar one",
+            "detail": "The same legal slope exceeds the new cap.",
+            "math": "4>2\\cdot1\\cdot1",
+            "fallback": "Scalar one fails."
+          }
+        ],
+        "takeaway": "The all-slope requirement makes a single violation conclusive.",
+        "boundary": "This calculation calibrates one loss. Other losses can have a different optimal scalar."
+      },
+      "proof_bridge": {
+        "title": "Control a realized update",
+        "summary": "The bound concerns a chosen slope at a feasible point, without making the learner differentiable.",
+        "steps": [
+          {
+            "title": "Check feasibility",
+            "detail": "The learner plays a point where supports exist.",
+            "math": "x_t\\in V",
+            "fallback": "The self-bound applies at the played point."
+          },
+          {
+            "title": "Check legality",
+            "detail": "The actual selected slope belongs to the full supporting set.",
+            "math": "g_t\\in\\partial f_t(x_t)",
+            "fallback": "The chosen slope passes the global test."
+          },
+          {
+            "title": "Charge its energy",
+            "detail": "Apply the pointwise bound to this slope.",
+            "math": "\\|g_t\\|^2\\le2s f_t(x_t)",
+            "fallback": "The cost controls the added energy."
+          }
+        ],
+        "boundary": "Converting an energy bound into regret still requires a bound for the actual projected updates."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "sections": "Euclidean duality"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-bounded functions"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 45 / PDF p. 57",
+          "pdf_page": 57,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
+          "sections": "Adaptive loss estimates"
         }
       ]
     }

@@ -1372,3 +1372,7 @@ import BanditRLProof.RL.ZeroAscent
 import BanditRLProof.RL.AscentScale
 import BanditRLProof.RL.AscentProgress
 import BanditRLProof.RL.SoftmaxConvergence
+import BanditRLProof.OnlineSelfBounded
+import BanditRLProof.OnlineSelfRestriction
+import BanditRLProof.OnlineSelfFloor
+import BanditRLProof.OnlineSelfEnergy

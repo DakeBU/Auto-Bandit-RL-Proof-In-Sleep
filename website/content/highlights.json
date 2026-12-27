@@ -43735,7 +43735,7 @@
       "teaching_order": 1,
       "source_match": "consumer",
       "plain": "Nonnegative gains in all rows improve every start.",
-      "math": "\\forall u,\\ g(u)\\ge0\\Rightarrow V^\\pi(s)\\le V^\\sigma(s)",
+      "math": "(\\forall u,\\ g(u)\\ge0)\\Rightarrow V^\\pi(s)\\le V^\\sigma(s)",
       "intuition": "Apply the stationary difference to a point start.",
       "why": "Compare the new and old policy from a single chosen start. The performance difference weighs the old advantage with the new joint occupancy. Nonnegative average gains in each new row make every state value increase weakly.",
       "position": "Statewise improvement",
@@ -44173,6 +44173,150 @@
         "BanditRLProof.PolicyGradient.advantage_limit",
         "BanditRLProof.PolicyGradient.covered_limit_nonpos",
         "BanditRLProof.PolicyGradient.limiting_optimality"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.finite_floor",
+      "title": "Global infimum is finite",
+      "chapter": "online-self-bounded",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The extended infimum survives real projection unchanged.",
+      "math": "-\\infty<m<+\\infty",
+      "intuition": "Sandwich it between the lower bound and a finite value.",
+      "why": "Take the infimum before projecting extended values to the reals. A finite witness controls one side and a lower bound controls the other.",
+      "position": "Global infimum is finite",
+      "proof_idea": "Sandwich it between the lower bound and a finite value.",
+      "lean_notes": "The argument needs no slope or topology.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.self_gap",
+      "title": "Finite gap on the test set",
+      "chapter": "online-self-bounded",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every tested point has a finite value above the global infimum.",
+      "math": "m\\le f(x)<+\\infty",
+      "intuition": "Evaluate a support at a finite witness.",
+      "why": "Take the infimum before projecting extended values to the reals. A finite witness controls one side and a lower bound controls the other.",
+      "position": "Finite gap on the test set",
+      "proof_idea": "Evaluate a support at a finite witness.",
+      "lean_notes": "The conclusion concerns tested points.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.finite_floor",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.self_mono",
+      "title": "Restrict and enlarge",
+      "chapter": "online-self-restriction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The same loss is self-bounded on U with the larger scalar r.",
+      "math": "U\\subseteq V,\\quad r\\ge s",
+      "intuition": "Use the original supports and nonnegative gaps.",
+      "why": "Fewer points need to pass the test, while the ambient supports and the infimum stay fixed. Convexity on V follows by testing one slope twice.",
+      "position": "Restrict and enlarge",
+      "proof_idea": "Use the original supports and nonnegative gaps.",
+      "lean_notes": "The loss and norm are unchanged.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.self_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.self_chord",
+      "title": "Convexity on V",
+      "chapter": "online-self-restriction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "On convex V the values are finite and the restriction is convex.",
+      "math": "f(z)\\le tf(x)+(1-t)f(y)",
+      "intuition": "Apply the support inequality at the mixture z = tx + (1 − t)y.",
+      "why": "Fewer points need to pass the test, while the ambient supports and the infimum stay fixed. Convexity on V follows by testing one slope twice.",
+      "position": "Convexity on V",
+      "proof_idea": "Apply the support inequality at the mixture z = tx + (1 − t)y.",
+      "lean_notes": "The proof uses nonempty supports, independently of the numerical cap.",
+      "dependencies": [
+        "BanditRL.OnlineBregman.finitePart_convex_of_subdifferentiable"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.self_lower",
+      "title": "Relax the global floor",
+      "chapter": "online-self-floor",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A real lower bound may be used in the energy cap for nonnegative s.",
+      "math": "p_*(g)^2\\le2s(f(x)-b)",
+      "intuition": "Compare b with the actual infimum.",
+      "why": "For a nonnegative scalar any real global lower bound enlarges the allowed gap. At a global minimum the original gap vanishes and only the zero slope remains.",
+      "position": "Relax the global floor",
+      "proof_idea": "Compare b with the actual infimum.",
+      "lean_notes": "The floor must hold on the whole space.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.finite_floor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.self_minimum",
+      "title": "All slopes vanish",
+      "chapter": "online-self-floor",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At a global minimum in V the only supporting slope is zero.",
+      "math": "\\partial f(x)=\\{0\\}",
+      "intuition": "The squared dual norm is bounded by the zero gap.",
+      "why": "For a nonnegative scalar any real global lower bound enlarges the allowed gap. At a global minimum the original gap vanishes and only the zero slope remains.",
+      "position": "All slopes vanish",
+      "proof_idea": "The squared dual norm is bounded by the zero gap.",
+      "lean_notes": "This conclusion does not require a sign restriction on s.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.dual_norm_law"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.self_euclidean",
+      "title": "Euclidean specialization",
+      "chapter": "online-self-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "In the Euclidean case the ordinary norm gives the equivalent all-support condition.",
+      "math": "\\|g\\|_2^2\\le2s(f(x)-m)",
+      "intuition": "Apply the Euclidean dual identity.",
+      "why": "The Euclidean norm equals its dual. For nonnegative losses the squared norm of every legal slope is controlled by the loss at the current prediction.",
+      "position": "Euclidean specialization",
+      "proof_idea": "Apply the Euclidean dual identity.",
+      "lean_notes": "Properness, lower boundedness and nonempty supports remain part of the criterion.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.euclidean_dual"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSmallLoss.self_energy",
+      "title": "Pointwise energy",
+      "chapter": "online-self-energy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The squared norm is at most twice s times the current loss.",
+      "math": "\\|g\\|_2^2\\le2s f(x)",
+      "intuition": "Apply the zero floor to the general dual inequality.",
+      "why": "The Euclidean norm equals its dual. For nonnegative losses the squared norm of every legal slope is controlled by the loss at the current prediction.",
+      "position": "Pointwise energy",
+      "proof_idea": "Apply the zero floor to the general dual inequality.",
+      "lean_notes": "The loss is globally nonnegative and the point is feasible.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.self_lower",
+        "BanditRL.OnlineConvex.euclidean_dual"
       ]
     }
   ]
