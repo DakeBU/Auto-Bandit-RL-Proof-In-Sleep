@@ -1467,3 +1467,6 @@ import BanditRLProof.RL.NaturalBudgetDrop
 import BanditRLProof.RL.NaturalPath
 import BanditRLProof.RL.NaturalRate
 import BanditRLProof.RL.NaturalAccuracy
+import BanditRLProof.OnlineVectorSquare
+import BanditRLProof.OnlineVectorDescent
+import BanditRLProof.OnlineVectorResidual

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.2 and Definition 4.1, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The loss is the full squared distance to an arbitrary point in a real inner product space. The domain used to test convexity can be any convex subset.",
+    "The target is arbitrary. The function is finite on the whole space."
+  ],
+  "representation": [
+    "The loss is defined on the whole space. A loss modified to be infinite outside a constraint set can have a different subdifferential.",
+    "The source uses the full square, without a leading half."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.vector_square_plane": {
+      "header": "theorem vector_square_plane {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z x u : E) :\n    ‖u-z‖^2 = ‖x-z‖^2 + inner ℝ ((2:ℝ) • (x-z)) (u-x) + ‖u-x‖^2",
+      "sha256": "929afd8bbac65cb2ffb9a65a6251a46cb4fd85f65a9c543564d34750bdb9b26b"
+    },
+    "BanditRL.OnlineSubgradientPolicy.vector_square_support": {
+      "header": "theorem vector_square_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : ℕ → E) (t : ℕ) (x g : E) :\n    g ∈ SourceSubdifferential (vectorSquare z t) x ↔ g = (2:ℝ) • (x-z t)",
+      "sha256": "e073c80d4c26caf9c721556321e9e2c6156d989ccb086bb9ca9682a882bf39c2"
+    },
+    "BanditRL.OnlineSubgradientPolicy.vector_square_modulus": {
+      "header": "theorem vector_square_modulus {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : ℕ → E) (t : ℕ)\n    (C : Set E) (hC : Convex ℝ C) :\n    SourceProper (vectorSquare z t) ∧ curvature (vectorSquare z t) C 2",
+      "sha256": "241e6f0bfe727f347d31975fdab81473e2729e1a443f5a6cadfc9750add1f44e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineVectorSquare.lean": "58da416b29af9a7b7012231b656ea63f5e495384ab9a1b2e8a48550586eb2755"
+  },
+  "blind_packet_sha256": "492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f",
+  "packet_digests": [
+    "492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f"
+  ],
+  "reviewed_statement": "theorem vector_square_plane {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z x u : E) :\n    ‖u-z‖^2 = ‖x-z‖^2 + inner ℝ ((2:ℝ) • (x-z)) (u-x) + ‖u-x‖^2\n\ntheorem vector_square_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : ℕ → E) (t : ℕ) (x g : E) :\n    g ∈ SourceSubdifferential (vectorSquare z t) x ↔ g = (2:ℝ) • (x-z t)\n\ntheorem vector_square_modulus {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : ℕ → E) (t : ℕ)\n    (C : Set E) (hC : Convex ℝ C) :\n    SourceProper (vectorSquare z t) ∧ curvature (vectorSquare z t) C 2",
+  "correspondence": "The geometry is valid even in dimension zero."
+}

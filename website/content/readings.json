@@ -136698,15 +136698,15 @@
           "pdf_page": 139,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
           "math": "J_T\\ge J^*-\\frac{\\log n}{\\eta T}-\\frac1{\\delta^2T}",
-          "fallback": "The comparator can attain the unrestricted optimum.",
-          "plain": "The comparator can attain the unrestricted optimum.",
+          "fallback": "After T updates, the final policy is within log(n)/(ηT) + 1/(δ²T) of the optimal return.",
+          "plain": "After T updates, the final policy is within log(n)/(ηT) + 1/(δ²T) of the optimal return.",
           "relationship": "Use the greedy deterministic kernel from discounted optimality.",
-          "statement_provenance": "derived-support",
+          "statement_provenance": "source-restatement",
           "contract": {
             "model": "Use finite state and nonempty action sets, rewards in the unit interval and discount γ from zero inclusive to one exclusive. Train and evaluate from any probability law ρ. Apply T exact updates from zero logits, with the same positive rate η.",
             "assumptions": "Finite discounted model with rewards in the unit interval and a positive step size.",
             "parameters": "Any initial probability and every integer T at least one.",
-            "guarantee": "The comparator can attain the unrestricted optimum.",
+            "guarantee": "After T updates, the final policy is within log(n)/(ηT) + 1/(δ²T) of the optimal return.",
             "evaluation": "Why is a comparison against stationary policies enough?"
           },
           "local_status": {
@@ -136982,6 +136982,627 @@
           "pdf_page": 137,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
           "sections": "Natural gradient update"
+        }
+      ]
+    },
+    {
+      "slug": "online-vector-square",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.2 and Definition 4.1"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "The target of the current loss."
+        },
+        {
+          "term": "x",
+          "meaning": "The base point of the expansion."
+        },
+        {
+          "term": "u",
+          "meaning": "A point at which to evaluate the same loss."
+        },
+        {
+          "term": "g",
+          "meaning": "A candidate global subgradient."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the modulus from an expansion",
+        "kind": "The remainder is an entire squared distance.",
+        "steps": [
+          {
+            "title": "Split the residual",
+            "detail": "Resolve the new error into the old error and a displacement.",
+            "math": "u-z=(x-z)+(u-x)",
+            "fallback": "This identity is valid in every dimension."
+          },
+          {
+            "title": "Expand the square",
+            "detail": "The cross term supplies the linear part of the loss.",
+            "math": "g=2(x-z)",
+            "fallback": "The remainder is the squared displacement."
+          },
+          {
+            "title": "Read the coefficient",
+            "detail": "The strong-convexity convention puts half the modulus in front of the square.",
+            "math": "\\mu/2=1",
+            "fallback": "The full squared norm has modulus two."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_plane",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_support",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_modulus"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact quadratic expansion",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\begin{gathered}f(u)=f(x)+\\langle2(x-z),u-x\\rangle\\\\{}+\\|u-x\\|^2\\end{gathered}",
+          "fallback": "The squared distance equals its base value plus a linear term and a squared displacement.",
+          "plain": "The squared distance equals its base value plus a linear term and a squared displacement.",
+          "relationship": "Expand the inner product of the residual with itself.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The loss is the full squared distance to an arbitrary point in a real inner product space. The domain used to test convexity can be any convex subset.",
+            "assumptions": "The norm comes from a real inner product.",
+            "parameters": "Any target, base point and comparison point.",
+            "guarantee": "The squared distance equals its base value plus a linear term and a squared displacement.",
+            "evaluation": "Does a support at a boundary point acquire extra directions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No finite-dimensional hypothesis is needed."
+          }
+        },
+        {
+          "label": "Unique global support",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "g\\in\\partial f(x)\\iff g=2(x-z)",
+          "fallback": "The only subgradient of the full loss is twice its residual.",
+          "plain": "The only subgradient of the full loss is twice its residual.",
+          "relationship": "Test any proposed support at half its slope discrepancy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The loss is the full squared distance to an arbitrary point in a real inner product space. The domain used to test convexity can be any convex subset.",
+            "assumptions": "The loss is finite everywhere.",
+            "parameters": "Any target stream and time.",
+            "guarantee": "The only subgradient of the full loss is twice its residual.",
+            "evaluation": "Does a support at a boundary point acquire extra directions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The supporting inequality ranges over the whole space."
+          }
+        },
+        {
+          "label": "Strong convexity",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\mu=2",
+          "fallback": "The loss is proper and satisfies the modulus-two chord inequality on every convex set.",
+          "plain": "The loss is proper and satisfies the modulus-two chord inequality on every convex set.",
+          "relationship": "Use the exact supporting plane and the standard chord criterion.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The loss is the full squared distance to an arbitrary point in a real inner product space. The domain used to test convexity can be any convex subset.",
+            "assumptions": "Use the ambient inner-product norm on a convex set.",
+            "parameters": "Every round and every target.",
+            "guarantee": "The loss is proper and satisfies the modulus-two chord inequality on every convex set.",
+            "evaluation": "Does a support at a boundary point acquire extra directions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The convex test set can be empty."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "At the edge of the interval",
+        "intro": "Consider the real line with target two and base point zero, the left endpoint of the decision domain.",
+        "steps": [
+          {
+            "title": "Evaluate the base loss",
+            "detail": "The target lies outside the unit interval.",
+            "math": "f(0)=4",
+            "fallback": "The global loss is still finite."
+          },
+          {
+            "title": "Find the support",
+            "detail": "Twice the residual gives minus four.",
+            "math": "g=2(0-2)=-4",
+            "fallback": "The slope refers to the original loss."
+          },
+          {
+            "title": "Check the expansion at one",
+            "detail": "The linear part exactly cancels the initial value.",
+            "math": "f(1)=4-4+1=1",
+            "fallback": "The quadratic remainder gives the entire final value."
+          }
+        ],
+        "takeaway": "Feasible decisions do not restrict which points can be used to test a global support.",
+        "boundary": "The claim gives a valid modulus on every convex set. It does not assert sharpness on a singleton."
+      },
+      "proof_bridge": {
+        "title": "Exclude every other support",
+        "summary": "A global lower plane can be tested in the direction where its slope differs from twice the residual.",
+        "steps": [
+          {
+            "title": "Take the slope difference",
+            "detail": "Call the discrepancy b.",
+            "math": "b=g-2(x-z)",
+            "fallback": "A different candidate has a nonzero discrepancy."
+          },
+          {
+            "title": "Choose a test displacement",
+            "detail": "Move by half of b and use the exact expansion.",
+            "math": "\\langle b,b/2\\rangle\\le\\|b/2\\|^2",
+            "fallback": "This forces b to vanish."
+          },
+          {
+            "title": "Recover the chord inequality",
+            "detail": "The exact quadratic lower planes exist at every point.",
+            "math": "f(u)-f(x)-\\langle g,u-x\\rangle=\\|u-x\\|^2",
+            "fallback": "Apply the quadratic-plane criterion with modulus two."
+          }
+        ],
+        "boundary": "The loss is defined on the whole space. A loss modified to be infinite outside a constraint set can have a different subdifferential."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "The definition of strong convexity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 38 / PDF p. 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "sections": "The scalar example"
+        }
+      ]
+    },
+    {
+      "slug": "online-vector-descent",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The projected update in Problem 4.2"
+      },
+      "notation": [
+        {
+          "term": "j",
+          "meaning": "The source round, starting at one."
+        },
+        {
+          "term": "x",
+          "meaning": "The prediction before the current loss is observed."
+        },
+        {
+          "term": "z",
+          "meaning": "The current target."
+        },
+        {
+          "term": "V",
+          "meaning": "The closed convex decision set."
+        }
+      ],
+      "algorithm": {
+        "title": "Predict, observe and project",
+        "kind": "Project the intermediate point.",
+        "steps": [
+          {
+            "title": "Use the current prediction",
+            "detail": "Select a support after the loss is available.",
+            "math": "g=2(x-z)",
+            "fallback": "The global support is unique."
+          },
+          {
+            "title": "Move toward the target",
+            "detail": "The factor two cancels the two in the schedule.",
+            "math": "y=x+(z-x)/j",
+            "fallback": "The first intermediate point is the first target."
+          },
+          {
+            "title": "Return to the domain",
+            "detail": "Use the closest feasible point.",
+            "math": "x^+=\\Pi_V(y)",
+            "fallback": "When y belongs to V, projection fixes it."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_available",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_canonical",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_slope",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_update"
+      ],
+      "source_theorems": [
+        {
+          "label": "Supports on the domain",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\forall x\\in V,\\ \\partial f_t(x)\\ne\\varnothing",
+          "fallback": "Each loss is proper and has a global support at every feasible point.",
+          "plain": "Each loss is proper and has a global support at every feasible point.",
+          "relationship": "Use the explicit supporting vector from the square expansion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The decision set is nonempty, closed and convex in a finite-dimensional real inner product space. On source round j take the step 1/(2j) after observing the squared loss.",
+            "assumptions": "The domain is closed, convex and nonempty.",
+            "parameters": "Any target stream and round.",
+            "guarantee": "Each loss is proper and has a global support at every feasible point.",
+            "evaluation": "When can the intermediate point be used without projection?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The target can be outside the domain."
+          }
+        },
+        {
+          "label": "A legal chooser",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "g_t\\in\\partial f_t(x_t)\\quad(t<T)",
+          "fallback": "The library support rule is legal at each played point.",
+          "plain": "The library support rule is legal at each played point.",
+          "relationship": "Apply the general oracle guarantee to the available supports.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The decision set is nonempty, closed and convex in a finite-dimensional real inner product space. On source round j take the step 1/(2j) after observing the squared loss.",
+            "assumptions": "Start inside the domain.",
+            "parameters": "Any horizon including zero.",
+            "guarantee": "The library support rule is legal at each played point.",
+            "evaluation": "When can the intermediate point be used without projection?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initial decision must be feasible for this guarantee."
+          }
+        },
+        {
+          "label": "The observed slope",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "g_t=2(x_t-z_t)",
+          "fallback": "Every legal feedback rule returns twice the residual.",
+          "plain": "Every legal feedback rule returns twice the residual.",
+          "relationship": "Use the characterization of the global support at the played point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The decision set is nonempty, closed and convex in a finite-dimensional real inner product space. On source round j take the step 1/(2j) after observing the squared loss.",
+            "assumptions": "Feedback is legal through the horizon.",
+            "parameters": "An index strictly before the horizon.",
+            "guarantee": "Every legal feedback rule returns twice the residual.",
+            "evaluation": "When can the intermediate point be used without projection?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a statement about the realized history."
+          }
+        },
+        {
+          "label": "The projected move",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "x_{t+1}=\\Pi_V(x_t+(z_t-x_t)/(t+1))",
+          "fallback": "Move one over t plus one of the way toward the current target and project.",
+          "plain": "Move one over t plus one of the way toward the current target and project.",
+          "relationship": "Substitute the support into the general transition.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The decision set is nonempty, closed and convex in a finite-dimensional real inner product space. On source round j take the step 1/(2j) after observing the squared loss.",
+            "assumptions": "The chosen support is legal along the path.",
+            "parameters": "Use rate one divided by twice the one-based round.",
+            "guarantee": "Move one over t plus one of the way toward the current target and project.",
+            "evaluation": "When can the intermediate point be used without projection?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Time t starts at zero in this display."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A move past each endpoint",
+        "intro": "Start at zero in the unit interval. The first two targets are two and minus three.",
+        "steps": [
+          {
+            "title": "Play zero",
+            "detail": "The first gradient is minus four.",
+            "math": "y_1=0-(-4)/2=2",
+            "fallback": "Projection returns one."
+          },
+          {
+            "title": "Play one",
+            "detail": "The second residual is four, hence the support is eight.",
+            "math": "y_2=1-8/4=-1",
+            "fallback": "The intermediate point crosses the other endpoint."
+          },
+          {
+            "title": "Project again",
+            "detail": "Clip the second point to the interval.",
+            "math": "x_3=\\Pi_{[0,1]}(-1)=0",
+            "fallback": "The next decision is zero."
+          }
+        ],
+        "takeaway": "The projected path is zero, one, zero even though neither target is feasible.",
+        "boundary": "A running mean without projection would give a different path in this example."
+      },
+      "proof_bridge": {
+        "title": "From a support to the transition",
+        "summary": "The proof uses the actual projected policy with its decision history.",
+        "steps": [
+          {
+            "title": "Establish availability",
+            "detail": "Every finite squared loss has a global support at every point.",
+            "math": "\\partial f_t(x)\\ne\\varnothing",
+            "fallback": "The canonical choice is legal at every prediction."
+          },
+          {
+            "title": "Use uniqueness on the path",
+            "detail": "Any choice satisfying the support condition returns the same vector.",
+            "math": "g_t=2(x_t-z_t)",
+            "fallback": "Only visited decision points matter for a particular rule."
+          },
+          {
+            "title": "Apply the step schedule",
+            "detail": "An internal index t counts observations already made.",
+            "math": "j=t+1,\\qquad \\eta_t=1/(2j)",
+            "fallback": "Apply projection to the simplified intermediate point."
+          }
+        ],
+        "boundary": "A step toward a point outside the domain may leave the decision set. The update keeps its projection."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 20 / PDF p. 32",
+          "pdf_page": 32,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=32",
+          "sections": "Projected subgradient descent"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "Curvature-dependent rates"
+        }
+      ]
+    },
+    {
+      "slug": "online-vector-residual",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Regret for Problem 4.2"
+      },
+      "notation": [
+        {
+          "term": "r",
+          "meaning": "Distance between a prediction and the target on that round."
+        },
+        {
+          "term": "u",
+          "meaning": "One fixed feasible comparator."
+        },
+        {
+          "term": "R",
+          "meaning": "An optional uniform upper bound on realized residual norms."
+        },
+        {
+          "term": "T",
+          "meaning": "The number of charged predictions."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the regret budget",
+        "kind": "Weight each squared residual by the reciprocal round.",
+        "steps": [
+          {
+            "title": "Square the support norm",
+            "detail": "The observed slope is twice the residual vector.",
+            "math": "\\|g_j\\|^2=4r_j^2",
+            "fallback": "The numerator carries a factor four."
+          },
+          {
+            "title": "Add up the moduli",
+            "detail": "Every one of the first j losses contributes two.",
+            "math": "\\sum_{i=1}^j\\mu_i=2j",
+            "fallback": "The theorem adds another factor one half."
+          },
+          {
+            "title": "Simplify each summand",
+            "detail": "The constants cancel exactly.",
+            "math": "\\tfrac12\\frac{4r_j^2}{2j}=\\frac{r_j^2}{j}",
+            "fallback": "Sum the realized terms across rounds."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_regret",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_bounded",
+        "BanditRL.OnlineSubgradientPolicy.problem_4_2"
+      ],
+      "source_theorems": [
+        {
+          "label": "Realized squared residuals",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\mathrm{Reg}_T(u)\\le\\sum_{j=1}^T r_j^2/j",
+          "fallback": "Regret against every fixed feasible choice is bounded by the weighted squared residuals.",
+          "plain": "Regret against every fixed feasible choice is bounded by the weighted squared residuals.",
+          "relationship": "Use the cumulative modulus and the observed support norm.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use projected subgradient descent with legal feedback, a feasible initial point and a fixed feasible comparator. Index rounds by j starting from one. Write r for the norm of a realized residual.",
+            "assumptions": "The initial point and comparator are feasible. The feedback is legal.",
+            "parameters": "Any finite horizon and target stream.",
+            "guarantee": "Regret against every fixed feasible choice is bounded by the weighted squared residuals.",
+            "evaluation": "Can the logarithmic estimate use a constant independent of the targets?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This bound needs no uniform residual cap."
+          }
+        },
+        {
+          "label": "A bounded-residual consequence",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\mathrm{Reg}_T(u)\\le R^2(1+\\log T)",
+          "fallback": "A common residual bound yields a logarithmic regret guarantee.",
+          "plain": "A common residual bound yields a logarithmic regret guarantee.",
+          "relationship": "Use the gradient bound twice R in the harmonic estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use projected subgradient descent with legal feedback, a feasible initial point and a fixed feasible comparator. Index rounds by j starting from one. Write r for the norm of a realized residual.",
+            "assumptions": "Every realized residual norm is at most R and both fixed points are feasible.",
+            "parameters": "A legal run and a real upper bound.",
+            "guarantee": "A common residual bound yields a logarithmic regret guarantee.",
+            "evaluation": "Can the logarithmic estimate use a constant independent of the targets?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At T equal to zero the sum is empty and Lean sets log zero to zero."
+          }
+        },
+        {
+          "label": "Problem 4.2",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\begin{gathered}\\mu=2,\\quad \\eta_j=1/(2j),\\\\\\mathrm{Reg}_T(u)\\le\\sum_j r_j^2/j\\end{gathered}",
+          "fallback": "For the canonical rule the squared loss has modulus two, the projected move is explicit and the realized regret bound holds.",
+          "plain": "For the canonical rule the squared loss has modulus two, the projected move is explicit and the realized regret bound holds.",
+          "relationship": "Combine legal choice, the projected transition and the regret calculation.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use projected subgradient descent with legal feedback, a feasible initial point and a fixed feasible comparator. Index rounds by j starting from one. Write r for the norm of a realized residual.",
+            "assumptions": "Use a finite-dimensional real inner product space and a nonempty closed convex decision set.",
+            "parameters": "A feasible start and comparator and any target stream.",
+            "guarantee": "For the canonical rule the squared loss has modulus two, the projected move is explicit and the realized regret bound holds.",
+            "evaluation": "Can the logarithmic estimate use a constant independent of the targets?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The logarithmic consequence needs its separate assumption."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two losses against the zero comparator",
+        "intro": "In the unit interval take initial zero and targets two and minus three. The two predictions are zero and one.",
+        "steps": [
+          {
+            "title": "Calculate the actual losses",
+            "detail": "The squared residuals are four and sixteen.",
+            "math": "4+16=20",
+            "fallback": "The state after the second update is not charged."
+          },
+          {
+            "title": "Evaluate the comparator",
+            "detail": "The fixed zero guess has loss four plus nine.",
+            "math": "20-(4+9)=7",
+            "fallback": "The regret against this comparator is seven."
+          },
+          {
+            "title": "Evaluate the guarantee",
+            "detail": "The second residual gets weight one half.",
+            "math": "7\\le4+16/2=12",
+            "fallback": "The realized upper bound is twelve."
+          }
+        ],
+        "takeaway": "The data-dependent expression can be evaluated on a run even when target magnitudes were unknown in advance.",
+        "boundary": "This example does not require the comparator to minimize the cumulative loss."
+      },
+      "proof_bridge": {
+        "title": "Recover the harmonic estimate separately",
+        "summary": "Only the second argument introduces a bound R on every realized residual.",
+        "steps": [
+          {
+            "title": "Apply the general inequality",
+            "detail": "Use a positive modulus of two for each round.",
+            "math": "\\mathrm{Reg}_T(u)\\le\\sum_{j=1}^T r_j^2/j",
+            "fallback": "No bound on the decision-set diameter is needed."
+          },
+          {
+            "title": "Bound all residuals if possible",
+            "detail": "Replace each squared residual by the same upper bound.",
+            "math": "\\sum_{j=1}^T r_j^2/j\\le R^2 H_T",
+            "fallback": "H is the harmonic sum."
+          },
+          {
+            "title": "Use the harmonic estimate",
+            "detail": "For a positive horizon bound the sum by one plus the logarithm.",
+            "math": "H_T\\le1+\\log T",
+            "fallback": "The empty run is treated separately."
+          }
+        ],
+        "boundary": "The problem imposes no uniform target or residual bound. A horizon-independent logarithmic coefficient requires extra control."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "The strong-convexity sum"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 38 / PDF p. 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "sections": "The harmonic estimate"
         }
       ]
     }

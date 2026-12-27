@@ -48923,8 +48923,8 @@
       "chapter": "rl-natural-rate",
       "featured": true,
       "teaching_order": 2,
-      "source_match": "consumer",
-      "plain": "The comparator can attain the unrestricted optimum.",
+      "source_match": "closest-source",
+      "plain": "After T updates, the final policy is within log(n)/(ηT) + 1/(δ²T) of the optimal return.",
       "math": "J_T\\ge J^*-\\frac{\\log n}{\\eta T}-\\frac1{\\delta^2T}",
       "intuition": "Use the greedy deterministic kernel from discounted optimality.",
       "why": "The entropy cost depends on the action count. The remaining value cost depends on the discount. Neither term contains a factor for the number of states.",
@@ -48988,6 +48988,197 @@
       "lean_notes": "An integer threshold needs no extra step.",
       "dependencies": [
         "BanditRLProof.PolicyGradient.natural_tolerance"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_plane",
+      "title": "Exact quadratic expansion",
+      "chapter": "online-vector-square",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared distance equals its base value plus a linear term and a squared displacement.",
+      "math": "\\begin{gathered}f(u)=f(x)+\\langle2(x-z),u-x\\rangle\\\\{}+\\|u-x\\|^2\\end{gathered}",
+      "intuition": "Expand the inner product of the residual with itself.",
+      "why": "The squared error has an exact expansion about any point. Its only global supporting vector is twice the residual, and the coefficient on the quadratic remainder gives modulus two.",
+      "position": "Exact quadratic expansion",
+      "proof_idea": "Expand the inner product of the residual with itself.",
+      "lean_notes": "No finite-dimensional hypothesis is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_support",
+      "title": "Unique global support",
+      "chapter": "online-vector-square",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The only subgradient of the full loss is twice its residual.",
+      "math": "g\\in\\partial f(x)\\iff g=2(x-z)",
+      "intuition": "Test any proposed support at half its slope discrepancy.",
+      "why": "The squared error has an exact expansion about any point. Its only global supporting vector is twice the residual, and the coefficient on the quadratic remainder gives modulus two.",
+      "position": "Unique global support",
+      "proof_idea": "Test any proposed support at half its slope discrepancy.",
+      "lean_notes": "The supporting inequality ranges over the whole space.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_plane"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_modulus",
+      "title": "Strong convexity",
+      "chapter": "online-vector-square",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The loss is proper and satisfies the modulus-two chord inequality on every convex set.",
+      "math": "\\mu=2",
+      "intuition": "Use the exact supporting plane and the standard chord criterion.",
+      "why": "The squared error has an exact expansion about any point. Its only global supporting vector is twice the residual, and the coefficient on the quadratic remainder gives modulus two.",
+      "position": "Strong convexity",
+      "proof_idea": "Use the exact supporting plane and the standard chord criterion.",
+      "lean_notes": "The convex test set can be empty.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_plane",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_support",
+        "BanditRL.OnlineConvex.curvature_of_quadratic_planes"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_available",
+      "title": "Supports on the domain",
+      "chapter": "online-vector-descent",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each loss is proper and has a global support at every feasible point.",
+      "math": "\\forall x\\in V,\\ \\partial f_t(x)\\ne\\varnothing",
+      "intuition": "Use the explicit supporting vector from the square expansion.",
+      "why": "The support equals twice the residual. The step moves a fraction 1/j toward the observed target before applying the metric projection. The library chooser supplies a legal run from any feasible start.",
+      "position": "Supports on the domain",
+      "proof_idea": "Use the explicit supporting vector from the square expansion.",
+      "lean_notes": "The target can be outside the domain.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_modulus",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_support"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_canonical",
+      "title": "A legal chooser",
+      "chapter": "online-vector-descent",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The library support rule is legal at each played point.",
+      "math": "g_t\\in\\partial f_t(x_t)\\quad(t<T)",
+      "intuition": "Apply the general oracle guarantee to the available supports.",
+      "why": "The support equals twice the residual. The step moves a fraction 1/j toward the observed target before applying the metric projection. The library chooser supplies a legal run from any feasible start.",
+      "position": "A legal chooser",
+      "proof_idea": "Apply the general oracle guarantee to the available supports.",
+      "lean_notes": "The initial decision must be feasible for this guarantee.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_available",
+        "BanditRL.OnlineSubgradientPolicy.canonicalPolicy_legal",
+        "BanditRL.OnlineSubgradientPolicy.oracle_feedback"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_slope",
+      "title": "The observed slope",
+      "chapter": "online-vector-descent",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every legal feedback rule returns twice the residual.",
+      "math": "g_t=2(x_t-z_t)",
+      "intuition": "Use the characterization of the global support at the played point.",
+      "why": "The support equals twice the residual. The step moves a fraction 1/j toward the observed target before applying the metric projection. The library chooser supplies a legal run from any feasible start.",
+      "position": "The observed slope",
+      "proof_idea": "Use the characterization of the global support at the played point.",
+      "lean_notes": "This is a statement about the realized history.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_support"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_update",
+      "title": "The projected move",
+      "chapter": "online-vector-descent",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "Move one over t plus one of the way toward the current target and project.",
+      "math": "x_{t+1}=\\Pi_V(x_t+(z_t-x_t)/(t+1))",
+      "intuition": "Substitute the support into the general transition.",
+      "why": "The support equals twice the residual. The step moves a fraction 1/j toward the observed target before applying the metric projection. The library chooser supplies a legal run from any feasible start.",
+      "position": "The projected move",
+      "proof_idea": "Substitute the support into the general transition.",
+      "lean_notes": "Time t starts at zero in this display.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_slope",
+        "BanditRL.OnlineSubgradientPolicy.output_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_regret",
+      "title": "Realized squared residuals",
+      "chapter": "online-vector-residual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Regret against every fixed feasible choice is bounded by the weighted squared residuals.",
+      "math": "\\mathrm{Reg}_T(u)\\le\\sum_{j=1}^T r_j^2/j",
+      "intuition": "Use the cumulative modulus and the observed support norm.",
+      "why": "The general strong-convexity bound reduces to a weighted sum of the observed squared errors. A uniform residual bound gives the familiar logarithmic consequence.",
+      "position": "Realized squared residuals",
+      "proof_idea": "Use the cumulative modulus and the observed support norm.",
+      "lean_notes": "This bound needs no uniform residual cap.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.theorem_4_7",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_slope",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_modulus",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_available"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.vector_square_bounded",
+      "title": "A bounded-residual consequence",
+      "chapter": "online-vector-residual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A common residual bound yields a logarithmic regret guarantee.",
+      "math": "\\mathrm{Reg}_T(u)\\le R^2(1+\\log T)",
+      "intuition": "Use the gradient bound twice R in the harmonic estimate.",
+      "why": "The general strong-convexity bound reduces to a weighted sum of the observed squared errors. A uniform residual bound gives the familiar logarithmic consequence.",
+      "position": "A bounded-residual consequence",
+      "proof_idea": "Use the gradient bound twice R in the harmonic estimate.",
+      "lean_notes": "At T equal to zero the sum is empty and Lean sets log zero to zero.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.bounded_regret",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_slope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.problem_4_2",
+      "title": "Problem 4.2",
+      "chapter": "online-vector-residual",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For the canonical rule the squared loss has modulus two, the projected move is explicit and the realized regret bound holds.",
+      "math": "\\begin{gathered}\\mu=2,\\quad \\eta_j=1/(2j),\\\\\\mathrm{Reg}_T(u)\\le\\sum_j r_j^2/j\\end{gathered}",
+      "intuition": "Combine legal choice, the projected transition and the regret calculation.",
+      "why": "The general strong-convexity bound reduces to a weighted sum of the observed squared errors. A uniform residual bound gives the familiar logarithmic consequence.",
+      "position": "Problem 4.2",
+      "proof_idea": "Combine legal choice, the projected transition and the regret calculation.",
+      "lean_notes": "The logarithmic consequence needs its separate assumption.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_modulus",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_canonical",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_update",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_regret"
       ]
     }
   ]

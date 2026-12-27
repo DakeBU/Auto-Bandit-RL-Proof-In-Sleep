@@ -854,3 +854,6 @@ import Tests.NaturalBudgetDrop
 import Tests.NaturalPath
 import Tests.NaturalRate
 import Tests.NaturalAccuracy
+import Tests.OnlineVectorSquare
+import Tests.OnlineVectorDescent
+import Tests.OnlineVectorResidual
