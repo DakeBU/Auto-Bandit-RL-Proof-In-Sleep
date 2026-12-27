@@ -882,3 +882,6 @@ import Tests.DirectRecovery
 import Tests.ChainCandidate
 import Tests.ChainBenchmark
 import Tests.ChainValueClause
+import Tests.ChainStrip
+import Tests.ChainInterpolation
+import Tests.ChainExtension

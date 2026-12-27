@@ -50555,6 +50555,235 @@
         "BanditRLProof.PolicyGradient.chain_direct_exists",
         "BanditRLProof.PolicyGradient.chain_direct_gap"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_right_smooth",
+      "title": "A smooth coordinate",
+      "chapter": "rl-chain-strip",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first coordinate is smooth on the whole space.",
+      "math": "p_i(x)=x_{i,1}",
+      "intuition": "Use the continuous linear coordinate projection.",
+      "why": "Giving the starting state value one determines a sequence of relative values. Its recursion divides only by the discount and the interior first entries. Restricting the first entry of every row gives an open domain.",
+      "position": "A smooth coordinate",
+      "proof_idea": "Use the continuous linear coordinate projection.",
+      "lean_notes": "Lean indexes the first action by zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_index_nat"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_strip_open",
+      "title": "An open strip",
+      "chapter": "rl-chain-strip",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The domain that restricts first entries is open.",
+      "math": "U=\\bigcap_i p_i^{-1}((0,1))",
+      "intuition": "Intersect the finitely many open coordinate conditions.",
+      "why": "Giving the starting state value one determines a sequence of relative values. Its recursion divides only by the discount and the interior first entries. Restricting the first entry of every row gives an open domain.",
+      "position": "An open strip",
+      "proof_idea": "Intersect the finitely many open coordinate conditions.",
+      "lean_notes": "No row sum is imposed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_right_smooth"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_discount_positive",
+      "title": "Positive discount",
+      "chapter": "rl-chain-strip",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The discount is positive for a positive horizon parameter.",
+      "math": "0<c=H/(H+1)",
+      "intuition": "Divide a positive numerator by a positive denominator.",
+      "why": "Giving the starting state value one determines a sequence of relative values. Its recursion divides only by the discount and the interior first entries. Restricting the first entry of every row gives an open domain.",
+      "position": "Positive discount",
+      "proof_idea": "Divide a positive numerator by a positive denominator.",
+      "lean_notes": "H equal to zero would give zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_discount_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_basis_rise",
+      "title": "Increasing basis",
+      "chapter": "rl-chain-strip",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The normalized values never decrease up to the last position.",
+      "math": "1\\le B_i\\le B_{i+1}",
+      "intuition": "Induct using the positive right coefficient and c below one.",
+      "why": "Giving the starting state value one determines a sequence of relative values. Its recursion divides only by the discount and the interior first entries. Restricting the first entry of every row gives an open domain.",
+      "position": "Increasing basis",
+      "proof_idea": "Induct using the positive right coefficient and c below one.",
+      "lean_notes": "The first jump is forced for all four actions.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_discount_positive",
+        "BanditRLProof.PolicyGradient.chain_discount_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_basis_positive",
+      "title": "No zero divisor",
+      "chapter": "rl-chain-interpolation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every normalized entry through the terminal state is positive.",
+      "math": "B_i>0",
+      "intuition": "Apply growth from one and include the final position.",
+      "why": "The terminal entry in the normalized recursion is positive. Divide by that entry and multiply by the terminal return. This gives smooth functions that satisfy the start, interior and terminal equations on the open strip.",
+      "position": "No zero divisor",
+      "proof_idea": "Apply growth from one and include the final position.",
+      "lean_notes": "Only indices through H+1 are asserted.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_basis_rise"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_basis_smooth",
+      "title": "Smooth basis",
+      "chapter": "rl-chain-interpolation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The normalized value is smooth on the open strip.",
+      "math": "B_i\\in C^{\\infty}(U)",
+      "intuition": "Induct through the recurrence using positive first entries.",
+      "why": "The terminal entry in the normalized recursion is positive. Divide by that entry and multiply by the terminal return. This gives smooth functions that satisfy the start, interior and terminal equations on the open strip.",
+      "position": "Smooth basis",
+      "proof_idea": "Induct through the recurrence using positive first entries.",
+      "lean_notes": "Smoothness concerns the whole parameter table.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_right_smooth",
+        "BanditRLProof.PolicyGradient.chain_discount_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_extension_smooth",
+      "title": "Smooth extension",
+      "chapter": "rl-chain-interpolation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The scaled value is smooth on the same open set.",
+      "math": "F_i\\in C^{\\infty}(U)",
+      "intuition": "Combine smooth factors and the positive divisor.",
+      "why": "The terminal entry in the normalized recursion is positive. Divide by that entry and multiply by the terminal return. This gives smooth functions that satisfy the start, interior and terminal equations on the open strip.",
+      "position": "Smooth extension",
+      "proof_idea": "Combine smooth factors and the positive divisor.",
+      "lean_notes": "A table in this set need not define a probability law.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_basis_positive",
+        "BanditRLProof.PolicyGradient.chain_basis_smooth",
+        "BanditRLProof.PolicyGradient.chain_right_smooth"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_extension_left",
+      "title": "Forced first step",
+      "chapter": "rl-chain-interpolation",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The scaled sequence obeys the start equation.",
+      "math": "F_0=cF_1",
+      "intuition": "Cancel the reciprocal discount in the first basis step.",
+      "why": "The terminal entry in the normalized recursion is positive. Divide by that entry and multiply by the terminal return. This gives smooth functions that satisfy the start, interior and terminal equations on the open strip.",
+      "position": "Forced first step",
+      "proof_idea": "Cancel the reciprocal discount in the first basis step.",
+      "lean_notes": "The initial weight uses no choice of action.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_discount_positive",
+        "BanditRLProof.PolicyGradient.chain_move_start"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_extension_middle",
+      "title": "Interior step",
+      "chapter": "rl-chain-interpolation",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The scaled entries satisfy the two-neighbor relation.",
+      "math": "F_i=c(p_i F_{i+1}+(1-p_i)F_{i-1})",
+      "intuition": "Multiply the defining recursion by its nonzero divisor and rescale.",
+      "why": "The terminal entry in the normalized recursion is positive. Divide by that entry and multiply by the terminal return. This gives smooth functions that satisfy the start, interior and terminal equations on the open strip.",
+      "position": "Interior step",
+      "proof_idea": "Multiply the defining recursion by its nonzero divisor and rescale.",
+      "lean_notes": "The two neighbors exist for precisely these indices.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_basis_positive",
+        "BanditRLProof.PolicyGradient.chain_discount_positive",
+        "BanditRLProof.PolicyGradient.chain_move_middle"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_extension_terminal",
+      "title": "Terminal step",
+      "chapter": "rl-chain-interpolation",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "The extension at the final state is its discounted first-action return.",
+      "math": "F_m=(H+1)p_m",
+      "intuition": "Cancel the last entry of the basis.",
+      "why": "The terminal entry in the normalized recursion is positive. Divide by that entry and multiply by the terminal return. This gives smooth functions that satisfy the start, interior and terminal equations on the open strip.",
+      "position": "Terminal step",
+      "proof_idea": "Cancel the last entry of the basis.",
+      "lean_notes": "Only the first terminal action earns the unit reward.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_basis_positive",
+        "BanditRLProof.PolicyGradient.chain_action_stream"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_scaled_basis",
+      "title": "Determined up to scale",
+      "chapter": "rl-chain-extension",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The left and interior equations fix each entry up to the starting value.",
+      "math": "V_i=V_0 B_i",
+      "intuition": "Use the positive right coefficient to isolate each next term.",
+      "why": "The first equation and the two-neighbor recurrence determine a sequence up to its initial scale. The terminal payoff fixes that scale. A stationary policy gives exactly this sequence when it matches the first probabilities.",
+      "position": "Determined up to scale",
+      "proof_idea": "Use the positive right coefficient to isolate each next term.",
+      "lean_notes": "This scalar argument needs no terminal assumption.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_basis_positive",
+        "BanditRLProof.PolicyGradient.chain_discount_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_extension_agrees",
+      "title": "Agreement with a policy",
+      "chapter": "rl-chain-extension",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The extension equals the state value at every position.",
+      "math": "F_i=V^\\pi(s_i)",
+      "intuition": "Use the chain equations and the paid terminal action to fix the scale.",
+      "why": "The first equation and the two-neighbor recurrence determine a sequence up to its initial scale. The terminal payoff fixes that scale. A stationary policy gives exactly this sequence when it matches the first probabilities.",
+      "position": "Agreement with a policy",
+      "proof_idea": "Use the chain equations and the paid terminal action to fix the scale.",
+      "lean_notes": "The policy must match the first coordinates. Its other action probabilities can vary.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_scaled_basis",
+        "BanditRLProof.PolicyGradient.chain_basis_positive",
+        "BanditRLProof.PolicyGradient.chain_initial_step",
+        "BanditRLProof.PolicyGradient.chain_interior_step",
+        "BanditRLProof.PolicyGradient.chain_action_stream"
+      ]
     }
   ]
 }

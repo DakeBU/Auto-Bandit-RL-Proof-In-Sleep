@@ -1495,3 +1495,6 @@ import BanditRLProof.RL.DirectRecovery
 import BanditRLProof.RL.ChainCandidate
 import BanditRLProof.RL.ChainBenchmark
 import BanditRLProof.RL.ChainValueClause
+import BanditRLProof.RL.ChainStrip
+import BanditRLProof.RL.ChainInterpolation
+import BanditRLProof.RL.ChainExtension

@@ -142412,6 +142412,651 @@
           "sections": "The three free probabilities"
         }
       ]
+    },
+    {
+      "slug": "rl-chain-strip",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1 and the domain of differentiation in Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "pᵢ",
+          "meaning": "First free entry at state i."
+        },
+        {
+          "term": "c",
+          "meaning": "Discount H/(H+1)."
+        },
+        {
+          "term": "Bᵢ",
+          "meaning": "Relative value at state i."
+        },
+        {
+          "term": "U",
+          "meaning": "Tables satisfying 0 < pᵢ < 1 for every state."
+        }
+      ],
+      "algorithm": {
+        "title": "Start the normalized recursion",
+        "kind": "Normalize the chain at the start",
+        "steps": [
+          {
+            "title": "Fix a scale",
+            "detail": "Give the first position unit value.",
+            "math": "B_0=1",
+            "fallback": "Start from one."
+          },
+          {
+            "title": "Use the forced jump",
+            "detail": "Before any choice matters the chain reaches state one.",
+            "math": "B_1=1/c",
+            "fallback": "The next entry is the reciprocal discount."
+          },
+          {
+            "title": "Recover the next position",
+            "detail": "Move the left-neighbor term across the equation.",
+            "math": "p_i B_{i+1}=B_i/c-(1-p_i)B_{i-1}",
+            "fallback": "Divide by the positive right probability."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_right_smooth",
+        "BanditRLProof.PolicyGradient.chain_strip_open",
+        "BanditRLProof.PolicyGradient.chain_discount_positive",
+        "BanditRLProof.PolicyGradient.chain_basis_rise"
+      ],
+      "source_theorems": [
+        {
+          "label": "A smooth coordinate",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "p_i(x)=x_{i,1}",
+          "fallback": "The first coordinate is smooth on the whole space.",
+          "plain": "The first coordinate is smooth on the whole space.",
+          "relationship": "Use the continuous linear coordinate projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A row has three free real entries. Write pᵢ for its first entry. In the four-action chain all actions at zero go to one. At an interior state only the first action moves right.",
+            "assumptions": "Any Euclidean table with three entries per state.",
+            "parameters": "A natural position and chain length.",
+            "guarantee": "The first coordinate is smooth on the whole space.",
+            "evaluation": "Could a row belong to this open set even though its fourth probability would be negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean indexes the first action by zero."
+          }
+        },
+        {
+          "label": "An open strip",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "U=\\bigcap_i p_i^{-1}((0,1))",
+          "fallback": "The domain that restricts first entries is open.",
+          "plain": "The domain that restricts first entries is open.",
+          "relationship": "Intersect the finitely many open coordinate conditions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A row has three free real entries. Write pᵢ for its first entry. In the four-action chain all actions at zero go to one. At an interior state only the first action moves right.",
+            "assumptions": "The indices run through the terminal state.",
+            "parameters": "Any natural H.",
+            "guarantee": "The domain that restricts first entries is open.",
+            "evaluation": "Could a row belong to this open set even though its fourth probability would be negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No row sum is imposed."
+          }
+        },
+        {
+          "label": "Positive discount",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "0<c=H/(H+1)",
+          "fallback": "The discount is positive for a positive horizon parameter.",
+          "plain": "The discount is positive for a positive horizon parameter.",
+          "relationship": "Divide a positive numerator by a positive denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A row has three free real entries. Write pᵢ for its first entry. In the four-action chain all actions at zero go to one. At an interior state only the first action moves right.",
+            "assumptions": "H is at least one.",
+            "parameters": "The stated chain discount.",
+            "guarantee": "The discount is positive for a positive horizon parameter.",
+            "evaluation": "Could a row belong to this open set even though its fourth probability would be negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "H equal to zero would give zero."
+          }
+        },
+        {
+          "label": "Increasing basis",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "1\\le B_i\\le B_{i+1}",
+          "fallback": "The normalized values never decrease up to the last position.",
+          "plain": "The normalized values never decrease up to the last position.",
+          "relationship": "Induct using the positive right coefficient and c below one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A row has three free real entries. Write pᵢ for its first entry. In the four-action chain all actions at zero go to one. At an interior state only the first action moves right.",
+            "assumptions": "Positive H and a table in the strip.",
+            "parameters": "Any position from zero to H.",
+            "guarantee": "The normalized values never decrease up to the last position.",
+            "evaluation": "Could a row belong to this open set even though its fourth probability would be negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first jump is forced for all four actions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three rows near the boundary",
+        "intro": "Set the other states to interior probabilities. Compare three alternatives for a single row.",
+        "steps": [
+          {
+            "title": "Zero residual",
+            "detail": "All three entries are positive and sum to one.",
+            "math": "(1/2,1/4,1/4)",
+            "fallback": "The fourth action has probability zero."
+          },
+          {
+            "title": "An illegal row",
+            "detail": "The first entry is unchanged but the sum is too large.",
+            "math": "1-3/2=-1/2",
+            "fallback": "The formula still has a valid first coordinate."
+          },
+          {
+            "title": "An excluded row",
+            "detail": "A deterministic first action gives a legal probability row.",
+            "math": "(1,0,0)",
+            "fallback": "The strict upper bound excludes this row."
+          }
+        ],
+        "takeaway": "The first two alternatives lie in the strip. The last two show why neither set contains the other.",
+        "boundary": "The illegal row uses three equal entries of one half. No policy has those three probabilities."
+      },
+      "proof_bridge": {
+        "title": "Why can the recursion continue?",
+        "summary": "Positive H makes the reciprocal discount finite and greater than one. Compare each successive pair.",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "Check the first two entries.",
+            "math": "1=B_0\\le B_1",
+            "fallback": "The first comparison is immediate."
+          },
+          {
+            "title": "Control the numerator",
+            "detail": "Suppose the current value dominates its predecessor.",
+            "math": "B_i/c-(1-p_i)B_{i-1}\\ge p_i B_i",
+            "fallback": "Both the discount and the left coefficient help."
+          },
+          {
+            "title": "Divide",
+            "detail": "The first coordinate is strictly positive.",
+            "math": "B_i\\le B_{i+1}",
+            "fallback": "The induction reaches the last state."
+          }
+        ],
+        "boundary": "The strip is open in the full real table. Only its intersection with feasible rows has the intended probability interpretation for all displayed entries."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Displayed action coordinates"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-interpolation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1 and the value extension used for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Terminal position H+1."
+        },
+        {
+          "term": "Bᵢ",
+          "meaning": "The relative value with B₀ equal to one."
+        },
+        {
+          "term": "T",
+          "meaning": "Discounted return at the final state."
+        },
+        {
+          "term": "Fᵢ",
+          "meaning": "The extension evaluated at state i."
+        }
+      ],
+      "algorithm": {
+        "title": "Scale at the terminal state",
+        "kind": "Rescale the normalized values",
+        "steps": [
+          {
+            "title": "Compute the payoff stream",
+            "detail": "The chance to collect a unit at each terminal step is its first probability.",
+            "math": "T=(H+1)p_m",
+            "fallback": "Multiply the per-step payoff by the discount sum."
+          },
+          {
+            "title": "Read the divisor",
+            "detail": "The normalized sequence starts at one and never decreases.",
+            "math": "B_m\\ge 1",
+            "fallback": "The final normalized entry is positive."
+          },
+          {
+            "title": "Apply the scale",
+            "detail": "Use the same multiplier for every position.",
+            "math": "F_i=T B_i/B_m",
+            "fallback": "The final entry now has the prescribed value."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_basis_positive",
+        "BanditRLProof.PolicyGradient.chain_basis_smooth",
+        "BanditRLProof.PolicyGradient.chain_extension_smooth",
+        "BanditRLProof.PolicyGradient.chain_extension_left",
+        "BanditRLProof.PolicyGradient.chain_extension_middle",
+        "BanditRLProof.PolicyGradient.chain_extension_terminal"
+      ],
+      "source_theorems": [
+        {
+          "label": "No zero divisor",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "B_i>0",
+          "fallback": "Every normalized entry through the terminal state is positive.",
+          "plain": "Every normalized entry through the terminal state is positive.",
+          "relationship": "Apply growth from one and include the final position.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive H and first entries strictly between zero and one. Every terminal action stays at the last state. A reward of one is paid only for its first action. Write m = H+1 for the terminal index.",
+            "assumptions": "Positive H and membership in the strip.",
+            "parameters": "A state index at most H+1.",
+            "guarantee": "Every normalized entry through the terminal state is positive.",
+            "evaluation": "What keeps the denominator of the extension away from zero at each table in the strip?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only indices through H+1 are asserted."
+          }
+        },
+        {
+          "label": "Smooth basis",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "B_i\\in C^{\\infty}(U)",
+          "fallback": "The normalized value is smooth on the open strip.",
+          "plain": "The normalized value is smooth on the open strip.",
+          "relationship": "Induct through the recurrence using positive first entries.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive H and first entries strictly between zero and one. Every terminal action stays at the last state. A reward of one is paid only for its first action. Write m = H+1 for the terminal index.",
+            "assumptions": "Positive H.",
+            "parameters": "A state index at most H+1.",
+            "guarantee": "The normalized value is smooth on the open strip.",
+            "evaluation": "What keeps the denominator of the extension away from zero at each table in the strip?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Smoothness concerns the whole parameter table."
+          }
+        },
+        {
+          "label": "Smooth extension",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F_i\\in C^{\\infty}(U)",
+          "fallback": "The scaled value is smooth on the same open set.",
+          "plain": "The scaled value is smooth on the same open set.",
+          "relationship": "Combine smooth factors and the positive divisor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive H and first entries strictly between zero and one. Every terminal action stays at the last state. A reward of one is paid only for its first action. Write m = H+1 for the terminal index.",
+            "assumptions": "Positive H.",
+            "parameters": "A state index at most H+1.",
+            "guarantee": "The scaled value is smooth on the same open set.",
+            "evaluation": "What keeps the denominator of the extension away from zero at each table in the strip?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A table in this set need not define a probability law."
+          }
+        },
+        {
+          "label": "Forced first step",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F_0=cF_1",
+          "fallback": "The scaled sequence obeys the start equation.",
+          "plain": "The scaled sequence obeys the start equation.",
+          "relationship": "Cancel the reciprocal discount in the first basis step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive H and first entries strictly between zero and one. Every terminal action stays at the last state. A reward of one is paid only for its first action. Write m = H+1 for the terminal index.",
+            "assumptions": "Positive H and a table in the strip.",
+            "parameters": "The start and the next state.",
+            "guarantee": "The scaled sequence obeys the start equation.",
+            "evaluation": "What keeps the denominator of the extension away from zero at each table in the strip?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initial weight uses no choice of action."
+          }
+        },
+        {
+          "label": "Interior step",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F_i=c(p_i F_{i+1}+(1-p_i)F_{i-1})",
+          "fallback": "The scaled entries satisfy the two-neighbor relation.",
+          "plain": "The scaled entries satisfy the two-neighbor relation.",
+          "relationship": "Multiply the defining recursion by its nonzero divisor and rescale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive H and first entries strictly between zero and one. Every terminal action stays at the last state. A reward of one is paid only for its first action. Write m = H+1 for the terminal index.",
+            "assumptions": "Positive H and a table in the strip.",
+            "parameters": "An interior state from one through H.",
+            "guarantee": "The scaled entries satisfy the two-neighbor relation.",
+            "evaluation": "What keeps the denominator of the extension away from zero at each table in the strip?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two neighbors exist for precisely these indices."
+          }
+        },
+        {
+          "label": "Terminal step",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F_m=(H+1)p_m",
+          "fallback": "The extension at the final state is its discounted first-action return.",
+          "plain": "The extension at the final state is its discounted first-action return.",
+          "relationship": "Cancel the last entry of the basis.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take positive H and first entries strictly between zero and one. Every terminal action stays at the last state. A reward of one is paid only for its first action. Write m = H+1 for the terminal index.",
+            "assumptions": "Positive H and a table in the strip.",
+            "parameters": "The last state m equal to H+1.",
+            "guarantee": "The extension at the final state is its discounted first-action return.",
+            "evaluation": "What keeps the denominator of the extension away from zero at each table in the strip?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the first terminal action earns the unit reward."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three states with equal first probabilities",
+        "intro": "Set H to one, so c equals one half, and put one quarter in every displayed coordinate.",
+        "steps": [
+          {
+            "title": "Start from the left",
+            "detail": "One forced jump fixes the second entry.",
+            "math": "B_0=1,\\quad B_1=2",
+            "fallback": "The second entry is two."
+          },
+          {
+            "title": "Use the middle row",
+            "detail": "Solve for the last entry with a right weight of one quarter.",
+            "math": "B_2=4(4-3/4)=13",
+            "fallback": "The left weight is three quarters."
+          },
+          {
+            "title": "Match the payoff",
+            "detail": "The terminal value is one half.",
+            "math": "(F_0,F_1,F_2)=(1/26,1/13,1/2)",
+            "fallback": "Multiply the normalized sequence by one twenty-sixth."
+          }
+        ],
+        "takeaway": "A terminal state visited forever still pays only half a unit in expected discounted return in this example.",
+        "boundary": "First probability equal to one quarter is allowed here. Proposition 10.1 uses a strict inequality."
+      },
+      "proof_bridge": {
+        "title": "A smooth quotient with the right equations",
+        "summary": "The two uses of division have separate justifications. The first comes from the open domain, the second from the growth of the basis.",
+        "steps": [
+          {
+            "title": "Follow the recursion",
+            "detail": "Use sums, products and quotients of smooth functions.",
+            "math": "p_i>0,\\quad c>0",
+            "fallback": "The recurrence uses no zero denominator."
+          },
+          {
+            "title": "Scale the result",
+            "detail": "Divide by a smooth positive final function.",
+            "math": "F_i=(T/B_m)B_i",
+            "fallback": "Each scaled entry is smooth."
+          },
+          {
+            "title": "Keep the equations",
+            "detail": "A common multiplier preserves both homogeneous equations.",
+            "math": "F_0=cF_1,\\quad F_m=T",
+            "fallback": "Cancellation fixes the terminal equation."
+          }
+        ],
+        "boundary": "The construction gives smoothness on the open strip. It does not bound any particular derivative."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Chain discount and initial state"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-extension",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Figure 10.1 and a stationary value for Proposition 10.1"
+      },
+      "notation": [
+        {
+          "term": "Vᵢ",
+          "meaning": "Actual discounted value at position i."
+        },
+        {
+          "term": "Bᵢ",
+          "meaning": "Basis normalized at the left endpoint."
+        },
+        {
+          "term": "Fᵢ",
+          "meaning": "Smooth extension on the strip."
+        },
+        {
+          "term": "m",
+          "meaning": "Terminal index H+1."
+        }
+      ],
+      "algorithm": {
+        "title": "Identify the starting scale",
+        "kind": "Identify the stationary value",
+        "steps": [
+          {
+            "title": "Use the first jump",
+            "detail": "State zero moves to one regardless of the action.",
+            "math": "V_1=V_0/c",
+            "fallback": "The first two entries have the same ratio as the basis."
+          },
+          {
+            "title": "Propagate",
+            "detail": "The positive right probability determines each next entry.",
+            "math": "V_i=V_0B_i",
+            "fallback": "The start value multiplies the whole sequence."
+          },
+          {
+            "title": "Close the system",
+            "detail": "The terminal action stream gives the final entry.",
+            "math": "V_0=(H+1)p_m/B_m",
+            "fallback": "The positive final basis fixes the initial scale."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_scaled_basis",
+        "BanditRLProof.PolicyGradient.chain_extension_agrees"
+      ],
+      "source_theorems": [
+        {
+          "label": "Determined up to scale",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V_i=V_0 B_i",
+          "fallback": "The left and interior equations fix each entry up to the starting value.",
+          "plain": "The left and interior equations fix each entry up to the starting value.",
+          "relationship": "Use the positive right coefficient to isolate each next term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first entry pᵢ lies between zero and one at every state. A matching stationary policy chooses the first action with this probability. The other three actions have the same effect at each state. Only the first action earns a unit at the absorbing end.",
+            "assumptions": "Positive H, the strip condition and both recurrences.",
+            "parameters": "Any real sequence and any state through the terminal index.",
+            "guarantee": "The left and interior equations fix each entry up to the starting value.",
+            "evaluation": "Why can the other displayed coordinates be ignored for a matching policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This scalar argument needs no terminal assumption."
+          }
+        },
+        {
+          "label": "Agreement with a policy",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "F_i=V^\\pi(s_i)",
+          "fallback": "The extension equals the state value at every position.",
+          "plain": "The extension equals the state value at every position.",
+          "relationship": "Use the chain equations and the paid terminal action to fix the scale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The first entry pᵢ lies between zero and one at every state. A matching stationary policy chooses the first action with this probability. The other three actions have the same effect at each state. Only the first action earns a unit at the absorbing end.",
+            "assumptions": "Positive H, membership in the strip, the specified deterministic transitions and a matching stationary policy.",
+            "parameters": "Any index from zero through H+1.",
+            "guarantee": "The extension equals the state value at every position.",
+            "evaluation": "Why can the other displayed coordinates be ignored for a matching policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy must match the first coordinates. Its other action probabilities can vary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Changing the second and third entries",
+        "intro": "Take H equal to one. In every state compare two rows with the same first probability but different residuals.",
+        "steps": [
+          {
+            "title": "A positive residual",
+            "detail": "All three displayed entries equal one quarter.",
+            "math": "1-3/4=1/4",
+            "fallback": "The fourth action has positive probability."
+          },
+          {
+            "title": "A zero residual",
+            "detail": "Use the entries one quarter, one half and one quarter.",
+            "math": "1-(1/4+1/2+1/4)=0",
+            "fallback": "The first probability has not changed."
+          },
+          {
+            "title": "Compare returns",
+            "detail": "Only the first probability enters the recurrence and terminal payoff.",
+            "math": "V_0=1/26",
+            "fallback": "Both policies have the same initial value."
+          }
+        ],
+        "takeaway": "Changing the split between the other three actions preserves the expected return in this chain.",
+        "boundary": "The example lies on the quarter threshold. It checks the identity without testing the strict bound in the proposition."
+      },
+      "proof_bridge": {
+        "title": "From a recurrence to a policy value",
+        "summary": "One argument uses only scalars. The other verifies that the shared model supplies exactly those scalars.",
+        "steps": [
+          {
+            "title": "Solve forward",
+            "detail": "Use positivity of each right weight to isolate the next term.",
+            "math": "V_{i+1}=V_0B_{i+1}",
+            "fallback": "Induct up to the final state."
+          },
+          {
+            "title": "Substitute the policy",
+            "detail": "The mass of the first terminal action fixes the terminal stream.",
+            "math": "(1-c)V_m=p_m",
+            "fallback": "The other actions at the terminal state have zero reward."
+          },
+          {
+            "title": "Compare",
+            "detail": "Replace the last entry by its scaled basis expression.",
+            "math": "F_i=V_i",
+            "fallback": "The extension agrees with the actual return."
+          }
+        ],
+        "boundary": "Agreement uses a matching first probability at every state. It does not turn an arbitrary table in the strip into a policy with those three displayed entries."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Policy parameters and starting state"
+        }
+      ]
     }
   ]
 }
