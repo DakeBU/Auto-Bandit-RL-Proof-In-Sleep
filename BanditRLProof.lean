@@ -1369,3 +1369,6 @@ import BanditRLProof.RL.TableGradient
 import BanditRLProof.RL.GradientTrajectory
 import BanditRLProof.RL.PayingRow
 import BanditRLProof.RL.ZeroAscent
+import BanditRLProof.RL.AscentScale
+import BanditRLProof.RL.AscentProgress
+import BanditRLProof.RL.SoftmaxConvergence

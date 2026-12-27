@@ -756,3 +756,6 @@ import Tests.TableGradient
 import Tests.GradientTrajectory
 import Tests.PayingRow
 import Tests.ZeroAscent
+import Tests.AscentScale
+import Tests.AscentProgress
+import Tests.SoftmaxConvergence

@@ -118218,6 +118218,527 @@
           "sections": "Displayed step bound"
         }
       ]
+    },
+    {
+      "slug": "rl-ascent-scale",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The row coefficient of (10.3)"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Normalized state visit mass."
+        },
+        {
+          "term": "c",
+          "meaning": "Shared scale of a row update."
+        },
+        {
+          "term": "μ",
+          "meaning": "Training start distribution."
+        },
+        {
+          "term": "η",
+          "meaning": "Constant step."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate state and action weights",
+        "kind": "A lower bound for each covered row",
+        "steps": [
+          {
+            "title": "Collect the row factor",
+            "detail": "The step and visits are common across actions.",
+            "math": "c_s=\\eta d_s/(1-\\gamma)",
+            "fallback": "The remaining weight depends on the action."
+          },
+          {
+            "title": "Retain time zero",
+            "detail": "Later visits contribute nonnegative mass.",
+            "math": "c_s\\ge\\eta\\mu(s)",
+            "fallback": "This bound uses a nonnegative step."
+          },
+          {
+            "title": "Bound the total",
+            "detail": "No singleton mass exceeds one.",
+            "math": "c_s\\le\\eta/(1-\\gamma)",
+            "fallback": "The discount gap is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.ascent_scale",
+        "BanditRLProof.PolicyGradient.ascent_row_entry"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bracket the row scale",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\eta\\mu(s)\\le c_s\\le\\eta/(1-\\gamma)",
+          "fallback": "A first visit bounds the state coefficient from below.",
+          "plain": "A first visit bounds the state coefficient from below.",
+          "relationship": "Multiply the mass bounds by the nonnegative factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted process, a fixed training law and a stationary policy for the coefficient bound. The iteration uses free logits and the exact training return.",
+            "assumptions": "A nonnegative step.",
+            "parameters": "Every stationary policy and state.",
+            "guarantee": "A first visit bounds the state coefficient from below.",
+            "evaluation": "Use two absorbing states at zero discount. Check the reached coefficient and prove that the other row never changes."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Cancel the positive discount gap."
+          }
+        },
+        {
+          "label": "Identify the complete row",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "z_{t+1,s}=z_{t,s}+c_{t,s}(\\pi_{t,s}\\odot A_{t,s})",
+          "fallback": "The trajectory satisfies the deterministic row recursion.",
+          "plain": "The trajectory satisfies the deterministic row recursion.",
+          "relationship": "Evaluate at an arbitrary action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite discounted process, a fixed training law and a stationary policy for the coefficient bound. The iteration uses free logits and the exact training return.",
+            "assumptions": "Any real step.",
+            "parameters": "All times and states.",
+            "guarantee": "The trajectory satisfies the deterministic row recursion.",
+            "evaluation": "Use two absorbing states at zero discount. Check the reached coefficient and prove that the other row never changes."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the true coordinate derivative."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two absorbing states at zero discount",
+        "intro": "Train only from the first state and set the step to one eighth.",
+        "steps": [
+          {
+            "title": "Look at the first state",
+            "detail": "Its visit mass is one.",
+            "math": "c_1=1/8",
+            "fallback": "Training affects this row."
+          },
+          {
+            "title": "Look at the second",
+            "detail": "No mass starts there.",
+            "math": "c_2=0",
+            "fallback": "No entry moves there."
+          },
+          {
+            "title": "Change the horizon",
+            "detail": "Repeat the training step as often as desired.",
+            "math": "z_{t,2}=z_{0,2}",
+            "fallback": "The missing row stays fixed."
+          }
+        ],
+        "takeaway": "Positive initial mass and a positive step control the common row scale.",
+        "boundary": "The lower bound can vanish at an uncovered state. Later visits might still make the actual coefficient positive."
+      },
+      "proof_bridge": {
+        "title": "Use normalization only once",
+        "summary": "Start from the normalized discounted state mass.",
+        "steps": [
+          {
+            "title": "Apply visit bounds",
+            "detail": "Bracket the normalized mass.",
+            "math": "(1-\\gamma)\\mu(s)\\le d_s\\le 1",
+            "fallback": "Use time zero on the left."
+          },
+          {
+            "title": "Rescale",
+            "detail": "Multiply by a nonnegative quantity.",
+            "math": "\\eta/(1-\\gamma)\\ge 0",
+            "fallback": "The gap cancels on the left."
+          },
+          {
+            "title": "Identify the row",
+            "detail": "Apply the entry formula to each action.",
+            "math": "z^+_a=z_a+c_s\\pi_a A_a",
+            "fallback": "Function extensionality gives the full row."
+          }
+        ],
+        "boundary": "The coefficient floor controls one state. It provides no uniform lower bound for the actions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Discounted visit lower bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "sections": "Tabular softmax"
+        }
+      ]
+    },
+    {
+      "slug": "rl-ascent-progress",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A monotonicity argument for Theorem 10.3"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "Current policy."
+        },
+        {
+          "term": "σ",
+          "meaning": "Policy after one update."
+        },
+        {
+          "term": "A",
+          "meaning": "Advantage under the current policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep old and new rows in order",
+        "kind": "From one row to every value",
+        "steps": [
+          {
+            "title": "Start centered",
+            "detail": "Average the advantage under its own policy.",
+            "math": "\\sum_a\\pi_a A_a=0",
+            "fallback": "This is stationary consistency."
+          },
+          {
+            "title": "Shift the weights",
+            "detail": "Use the updated softmax in the average.",
+            "math": "\\sum_a\\sigma_a A_a\\ge 0",
+            "fallback": "The advantage itself stays fixed."
+          },
+          {
+            "title": "Average over visits",
+            "detail": "Use visits generated by the updated policy.",
+            "math": "V^\\sigma(s)\\ge V^\\pi(s)",
+            "fallback": "This applies at every point start."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.ascent_row_improvement",
+        "BanditRLProof.PolicyGradient.monotone_ascent_values"
+      ],
+      "source_theorems": [
+        {
+          "label": "Improvement in one row",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "\\sum_a\\pi_{t+1}(a\\mid s)A_t(s,a)\\ge0",
+          "fallback": "The old advantage is nonnegative on average under the next row.",
+          "plain": "The old advantage is nonnegative on average under the next row.",
+          "relationship": "Combine centering and the coefficient bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Exact tabular ascent in a finite discounted model, unit-interval rewards and any nonnegative fixed step. The training distribution may omit states.",
+            "assumptions": "A nonnegative step.",
+            "parameters": "All rows, including uncovered ones.",
+            "guarantee": "The old advantage is nonnegative on average under the next row.",
+            "evaluation": "Check monotonicity at a covered state and a constant suboptimal value at a missed state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the exact updated row."
+          }
+        },
+        {
+          "label": "Monotone state values",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "V_{t+1}(s)\\ge V_t(s)",
+          "fallback": "Every point start shares the monotonicity guarantee.",
+          "plain": "Every point start shares the monotonicity guarantee.",
+          "relationship": "Apply the performance comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Exact tabular ascent in a finite discounted model, unit-interval rewards and any nonnegative fixed step. The training distribution may omit states.",
+            "assumptions": "The same nonnegative step.",
+            "parameters": "Any state and iteration.",
+            "guarantee": "Every point start shares the monotonicity guarantee.",
+            "evaluation": "Check monotonicity at a covered state and a constant suboptimal value at a missed state."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Consecutive inequalities imply monotonicity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Equal weights and opposite gains",
+        "intro": "Choose gains one and minus one and start from equal logits.",
+        "steps": [
+          {
+            "title": "Center",
+            "detail": "The old average vanishes.",
+            "math": "(1-1)/2=0",
+            "fallback": "The larger gain is available."
+          },
+          {
+            "title": "Take a nonnegative step",
+            "detail": "Let the common coefficient be c.",
+            "math": "z^+=(c/2,-c/2)",
+            "fallback": "The first probability cannot decrease."
+          },
+          {
+            "title": "Read the average",
+            "detail": "Subtract the two new probabilities.",
+            "math": "(e^c-1)/(e^c+1)\\ge0",
+            "fallback": "At zero the average stays zero."
+          }
+        ],
+        "takeaway": "Nonnegative row gains imply improvement or equality everywhere.",
+        "boundary": "A row with zero coefficient can retain a strictly positive action advantage forever."
+      },
+      "proof_bridge": {
+        "title": "Evaluate from a point start",
+        "summary": "The training law determines the step. A point start evaluates the result.",
+        "steps": [
+          {
+            "title": "Convert masses",
+            "detail": "Use the table probability formula.",
+            "math": "\\pi(a\\mid u)=\\mathrm{softmax}(z_u)_a",
+            "fallback": "This exposes the finite row comparison."
+          },
+          {
+            "title": "Read signs",
+            "detail": "The row coefficient is nonnegative.",
+            "math": "c_u\\ge \\eta\\mu(u)\\ge0",
+            "fallback": "Apply the row inequality."
+          },
+          {
+            "title": "Compare values",
+            "detail": "Average the old advantage under new visits.",
+            "math": "(1-\\gamma)(V^\\sigma-V^\\pi)\\ge0",
+            "fallback": "Apply at consecutive iterations."
+          }
+        ],
+        "boundary": "A bounded monotone value sequence can converge below the optimum without additional hypotheses."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 19 / PDF p. 31",
+          "pdf_page": 31,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31",
+          "sections": "Performance difference"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "Tabular update"
+        }
+      ]
+    },
+    {
+      "slug": "rl-softmax-convergence",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 10.3 with the positive-step convention made explicit"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "Pointwise limit of the state values."
+        },
+        {
+          "term": "b",
+          "meaning": "Limit of one action advantage."
+        },
+        {
+          "term": "Z",
+          "meaning": "Sum of exponentiated logits within one row."
+        },
+        {
+          "term": "V*",
+          "meaning": "Optimal value over full-history randomized policies."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate existence from identification",
+        "kind": "Global convergence of state values",
+        "steps": [
+          {
+            "title": "Get a value limit",
+            "detail": "The values increase and stay bounded.",
+            "math": "V_t(s)\\to v(s)",
+            "fallback": "The dynamics are fixed."
+          },
+          {
+            "title": "Pass to advantages",
+            "detail": "Apply consistency at each pair.",
+            "math": "A_t(s,a)\\to r(s,a)+\\gamma P_{sa}v-v(s)",
+            "fallback": "All expectations here are finite sums."
+          },
+          {
+            "title": "Compare with an optimizer",
+            "detail": "Each limiting advantage is nonpositive.",
+            "math": "V^*(s)-v(s)\\le0",
+            "fallback": "The opposite inequality holds at every iterate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.covered_limit_nonpos",
+        "BanditRLProof.PolicyGradient.theorem_10_3"
+      ],
+      "source_theorems": [
+        {
+          "label": "Sign of a covered limit",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "A_t(s,a)\\to b,\\ \\mu(s)>0\\ \\Longrightarrow\\ b\\le0",
+          "fallback": "A positive limiting advantage cannot survive the exact updates.",
+          "plain": "A positive limiting advantage cannot survive the exact updates.",
+          "relationship": "Use the positive row floor and the bounded advantages.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Finite tabular softmax policies, exact gradients of discounted returns, rewards in the unit interval, arbitrary initial logits and a fixed full-support training law. The step is positive and at most one eighth of the cubed discount gap.",
+            "assumptions": "A positive step and positive mass at this state.",
+            "parameters": "A fixed action whose advantage converges.",
+            "guarantee": "A positive limiting advantage cannot survive the exact updates.",
+            "evaluation": "On a singleton at discount one half, test the upper endpoint of the allowed positive steps. Show the value starts at one and tends to two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Apply the reciprocal argument to the centered row."
+          }
+        },
+        {
+          "label": "Theorem 10.3 with positive steps",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "math": "V^{\\pi_t}(s)\\to V^*(s)",
+          "fallback": "Every state value converges to its unrestricted optimum.",
+          "plain": "Every state value converges to its unrestricted optimum.",
+          "relationship": "Monotonicity yields state limits and consistency yields advantage limits.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Finite tabular softmax policies, exact gradients of discounted returns, rewards in the unit interval, arbitrary initial logits and a fixed full-support training law. The step is positive and at most one eighth of the cubed discount gap.",
+            "assumptions": "Full support and the positive step interval.",
+            "parameters": "Any initial real logits and any state.",
+            "guarantee": "Every state value converges to its unrestricted optimum.",
+            "evaluation": "On a singleton at discount one half, test the upper endpoint of the allowed positive steps. Show the value starts at one and tends to two."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the covered sign in every row, then compare with a fixed optimizer."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The step at the printed upper endpoint",
+        "intro": "Start the single-state process with equal logits. One action pays one and the other pays zero.",
+        "steps": [
+          {
+            "title": "Set the step",
+            "detail": "The discount is one half.",
+            "math": "\\eta=(1-1/2)^3/8=1/64",
+            "fallback": "This endpoint is included."
+          },
+          {
+            "title": "Check the start",
+            "detail": "Each action initially has probability one half.",
+            "math": "V_0=1",
+            "fallback": "Always taking the paying action gives two."
+          },
+          {
+            "title": "Take the limit",
+            "detail": "The training law covers the only state.",
+            "math": "V_t\\to 2",
+            "fallback": "Finite-time attainment is unnecessary."
+          }
+        ],
+        "takeaway": "Full state support supplies the coefficient floor. The reciprocal comparison handles actions whose probabilities become small.",
+        "boundary": "At step zero the same example stays at one forever. This is why the lower endpoint is open."
+      },
+      "proof_bridge": {
+        "title": "A persistent positive advantage leads to a contradiction",
+        "summary": "The book states the result without a proof. The following argument uses the exact update.",
+        "steps": [
+          {
+            "title": "Suppose a positive limit",
+            "detail": "One action would eventually have a fixed positive gain.",
+            "math": "A_t(s,a)\\ge\\delta>0",
+            "fallback": "The reciprocal of its exponential weight loses at least a positive constant divided by Z."
+          },
+          {
+            "title": "Bound the denominator",
+            "detail": "Compare all reciprocal weights with that decreasing one.",
+            "math": "\\sup_t Z_t<\\infty",
+            "fallback": "A fixed sum of logits converts their lower bounds to upper bounds. A fixed positive loss forever is impossible."
+          },
+          {
+            "title": "Hold the comparator fixed",
+            "detail": "Use its visits to average the limiting advantages.",
+            "math": "V^*(s)=v(s)",
+            "fallback": "No limit of the training policies is needed."
+          }
+        ],
+        "boundary": "The book prints an upper bound. This result states the positive-step convention explicitly and retains that ceiling. It gives no rate or convergence statement for the logits or policies."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 6 / PDF p. 18",
+          "pdf_page": 18,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=18",
+          "sections": "Optimal values over history policies"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Training start and target evaluation"
+        }
+      ]
     }
   ]
 }

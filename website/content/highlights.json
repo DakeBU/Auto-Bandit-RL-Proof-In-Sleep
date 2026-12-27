@@ -44051,6 +44051,129 @@
         "BanditRLProof.PolicyGradient.uniform_paying_value",
         "BanditRLProof.PolicyGradient.better_paying_action"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.ascent_scale",
+      "title": "Bracket the row scale",
+      "chapter": "rl-ascent-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A first visit bounds the state coefficient from below.",
+      "math": "\\eta\\mu(s)\\le c_s\\le\\eta/(1-\\gamma)",
+      "intuition": "Multiply the mass bounds by the nonnegative factor.",
+      "why": "The first discounted visit provides a lower bound on the coefficient shared by one row. An individual action can still have arbitrarily small probability.",
+      "position": "Bracket the row scale",
+      "proof_idea": "Multiply the mass bounds by the nonnegative factor.",
+      "lean_notes": "Cancel the positive discount gap.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.visit_lower",
+        "BanditRLProof.PolicyGradient.visit_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.ascent_row_entry",
+      "title": "Identify the complete row",
+      "chapter": "rl-ascent-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The trajectory satisfies the deterministic row recursion.",
+      "math": "z_{t+1,s}=z_{t,s}+c_{t,s}(\\pi_{t,s}\\odot A_{t,s})",
+      "intuition": "Evaluate at an arbitrary action.",
+      "why": "The first discounted visit provides a lower bound on the coefficient shared by one row. An individual action can still have arbitrarily small probability.",
+      "position": "Identify the complete row",
+      "proof_idea": "Evaluate at an arbitrary action.",
+      "lean_notes": "Use the true coordinate derivative.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.gradient_trajectory_entry",
+        "BanditRLProof.PolicyGradient.ascentRow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.ascent_row_improvement",
+      "title": "Improvement in one row",
+      "chapter": "rl-ascent-progress",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The old advantage is nonnegative on average under the next row.",
+      "math": "\\sum_a\\pi_{t+1}(a\\mid s)A_t(s,a)\\ge0",
+      "intuition": "Combine centering and the coefficient bound.",
+      "why": "In each row the new policy puts a nonnegative average on the old advantages. Starting at any single state, the performance identity combines these averages with nonnegative weights.",
+      "position": "Improvement in one row",
+      "proof_idea": "Combine centering and the coefficient bound.",
+      "lean_notes": "Use the exact updated row.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.advantage_center",
+        "BanditRLProof.PolicyGradient.ascent_scale",
+        "BanditRLProof.PolicyGradient.ascent_row_entry",
+        "BanditRLProof.PolicyGradient.ascent_row_gain",
+        "BanditRLProof.PolicyGradient.softmax_table_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.monotone_ascent_values",
+      "title": "Monotone state values",
+      "chapter": "rl-ascent-progress",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every point start shares the monotonicity guarantee.",
+      "math": "V_{t+1}(s)\\ge V_t(s)",
+      "intuition": "Apply the performance comparison.",
+      "why": "In each row the new policy puts a nonnegative average on the old advantages. Starting at any single state, the performance identity combines these averages with nonnegative weights.",
+      "position": "Monotone state values",
+      "proof_idea": "Apply the performance comparison.",
+      "lean_notes": "Consecutive inequalities imply monotonicity.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.state_gain",
+        "BanditRLProof.PolicyGradient.ascent_row_improvement"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.covered_limit_nonpos",
+      "title": "Sign of a covered limit",
+      "chapter": "rl-softmax-convergence",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A positive limiting advantage cannot survive the exact updates.",
+      "math": "A_t(s,a)\\to b,\\ \\mu(s)>0\\ \\Longrightarrow\\ b\\le0",
+      "intuition": "Use the positive row floor and the bounded advantages.",
+      "why": "Every state value has a limit. Persistent positive advantages would force a positive reciprocal weight to fall below zero. A fixed optimal comparator then identifies each limiting value.",
+      "position": "Sign of a covered limit",
+      "proof_idea": "Use the positive row floor and the bounded advantages.",
+      "lean_notes": "Apply the reciprocal argument to the centered row.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.row_limit_nonpos",
+        "BanditRLProof.PolicyGradient.ascent_scale",
+        "BanditRLProof.PolicyGradient.advantage_bound",
+        "BanditRLProof.PolicyGradient.advantage_center",
+        "BanditRLProof.PolicyGradient.ascent_row_entry"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.theorem_10_3",
+      "title": "Theorem 10.3 with positive steps",
+      "chapter": "rl-softmax-convergence",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Every state value converges to its unrestricted optimum.",
+      "math": "V^{\\pi_t}(s)\\to V^*(s)",
+      "intuition": "Monotonicity yields state limits and consistency yields advantage limits.",
+      "why": "Every state value has a limit. Persistent positive advantages would force a positive reciprocal weight to fall below zero. A fixed optimal comparator then identifies each limiting value.",
+      "position": "Theorem 10.3 with positive steps",
+      "proof_idea": "Monotonicity yields state limits and consistency yields advantage limits.",
+      "lean_notes": "Use the covered sign in every row, then compare with a fixed optimizer.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.state_limit",
+        "BanditRLProof.PolicyGradient.monotone_ascent_values",
+        "BanditRLProof.PolicyGradient.advantage_limit",
+        "BanditRLProof.PolicyGradient.covered_limit_nonpos",
+        "BanditRLProof.PolicyGradient.limiting_optimality"
+      ]
     }
   ]
 }

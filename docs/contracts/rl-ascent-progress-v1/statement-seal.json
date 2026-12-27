@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A monotonicity argument for Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Exact tabular ascent in a finite discounted model, unit-interval rewards and any nonnegative fixed step. The training distribution may omit states.",
+    "Full support is unnecessary for these signs."
+  ],
+  "representation": [
+    "A bounded monotone value sequence can converge below the optimum without additional hypotheses.",
+    "Use the old advantage with the new policy occupation."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.ascent_row_improvement": {
+      "header": "theorem ascent_row_improvement {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (he : 0 ≤ η) (θ : S → A → ℝ) (t : ℕ) (s : S) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    0 ≤ ∑ a, (softmaxTable (z (t+1)) s).real {a} *\n      advantage P r γ (softmaxTable (z t)) (s,a)",
+      "sha256": "55e373115e612ef8a4fec5cfa080b7e7a9eee312a2c922884bfde2b202550826"
+    },
+    "BanditRLProof.PolicyGradient.monotone_ascent_values": {
+      "header": "theorem monotone_ascent_values {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (he : 0 ≤ η) (θ : S → A → ℝ) (s : S) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    Monotone (fun t => stateValue P (softmaxTable (z t)) r γ s)",
+      "sha256": "5358f4c086755f77692ac1946528cee5e1380dc33eedbe12dcf582d1bacf940c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AscentProgress.lean": "9486dd99fa2ee186fdd06fb3b23f2e7253d0adb801af092e1aa45cfd4b5fd064"
+  },
+  "blind_packet_sha256": "859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e",
+  "packet_digests": [
+    "859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e"
+  ],
+  "reviewed_statement": "theorem ascent_row_improvement {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (he : 0 ≤ η) (θ : S → A → ℝ) (t : ℕ) (s : S) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    0 ≤ ∑ a, (softmaxTable (z (t+1)) s).real {a} *\n      advantage P r γ (softmaxTable (z t)) (s,a)\n\ntheorem monotone_ascent_values {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (he : 0 ≤ η) (θ : S → A → ℝ) (s : S) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    Monotone (fun t => stateValue P (softmaxTable (z t)) r γ s)",
+  "correspondence": "A zero step gives equality throughout."
+}
