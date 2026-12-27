@@ -12,9 +12,34 @@ except ImportError:
 PATH = 'proof-finder/index.html'
 
 
+def practice_goal(text):
+    """Typeset the numeric assumptions without modifying the sealed input bundle."""
+    replacements = {
+        'of length T.': r'of length \(T\).',
+        'K positive and delta nonnegative': r'\(K>0\) and \(\delta\ge 0\)',
+        'time n starting at zero': r'time \(n\ge 0\)',
+        'delta divided by K times 2 to the power n+1, with both factors in the denominator':
+            r'\(\frac{\delta}{K\,2^{n+1}}\)',
+        'right side delta.': r'right side \(\delta\).',
+        'K at least one and delta nonnegative': r'\(K\ge 1\) and \(\delta\ge 0\)',
+        'at time n for each arm': r'at time \(n\) for each arm',
+        'delta / (K * 2^(n+1)), for n starting at zero': r'\(\frac{\delta}{K\,2^{n+1}}\) for \(n\ge 0\)',
+        'union by delta.': r'union by \(\delta\).',
+    }
+    for phrase, math in replacements.items():
+        text = text.replace(phrase, math)
+    return escape(text)
+
+
 def diagnostic(bench):
     packages = sorted((bench / 'tasks').glob('BRB-FIND-*/task.json'))
     rows = ['<p class="bench-edition">Public dev · Draft references · No model scores</p>']
+    inputs = {name: json.loads((bench / 'retrieval' / (name + '.json')).read_bytes())
+              for name in ('catalog', 'edges')}
+    payload = json.dumps(inputs, ensure_ascii=False).replace('<', r'\u003c')
+    rows.append(f'<script type="application/json" id="practice-catalog">{payload}</script>')
+    rows.append('''<p>Try a pair locally. Choose a theorem, then turn on the graph filter to see which
+lemmas its proof uses. Your choices stay in this page. For scored retrieval, use the separate runs below.</p>''')
     for entry in packages:
         folder = entry.parent
         instruction = (folder / 'instruction.md').read_text(encoding='utf-8')
@@ -24,9 +49,23 @@ def diagnostic(bench):
             key = graph_index()['declaration:' + answer[role]]
             links.append(f'<p><a href="../../proof-finder/index.html#{key}">{role.title()} · {STEPS[key].title} →</a></p>')
         rows.append(f'''<details class="task-browser"><summary>{entry.parent.name} · {escape(instruction.splitlines()[0])}</summary>
-<article class="bench-task"><p>{escape(instruction.splitlines()[2])}</p>
+<article class="bench-task" id="{folder.name}"><p>{practice_goal(instruction.splitlines()[2])}</p>
 <p>{escape(instruction.splitlines()[4])}</p>
-<details><summary>Check your choices</summary>{''.join(links)}<p>{escape(answer['why'])}</p>
+<div class="practice" hidden data-goal="{escape(answer['goal'])}" data-premise="{escape(answer['premise'])}">
+<div class="practice-pair">
+<button type="button" data-role="goal">1. Goal<span>Choose a theorem</span></button>
+<button type="button" data-role="premise">2. Premise<span>Choose a lemma</span></button>
+</div>
+<label class="practice-filter"><input type="checkbox" disabled> Filter premises by direct references</label>
+<label><span class="visually-hidden">Find a declaration by name or signature</span>
+<input type="search" placeholder="Search declarations or hypotheses" autocomplete="off"></label>
+<p data-count role="status"></p>
+<div class="practice-options" role="group" aria-label="Matching declarations"></div>
+<p class="practice-statement"></p>
+<button type="button" class="button primary" data-check disabled>Check pair</button>
+<output aria-live="polite"></output>
+</div>
+<details><summary>Read the solution and inspect the proof</summary>{''.join(links)}<p>{escape(answer['why'])}</p>
 <p><strong>Near miss</strong> {escape(answer['contrast'])}</p></details></article></details>''')
     rows.append('''<details class="reader-depth"><summary>What did the graph change?</summary>
 <p>We ranked 37 declarations for six questions. The second search uses the same word scores and limits pairs to the 29 direct references within the catalog.</p>

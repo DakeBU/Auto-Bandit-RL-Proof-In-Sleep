@@ -203,7 +203,26 @@ def main():
             page.locator('.lean-graph-node.is-selected[data-node-id="declaration:BanditRLProof.ExpectationBochnerSums.integral_univ_sum"]').wait_for()
             page.goto(base + '/banditrlbench/retrieval/index.html', wait_until='domcontentloaded')
             assert page.locator('.task-browser').count() == 6
+            page.wait_for_function('Boolean(window.MathJax?.typesetPromise)')
+            page.evaluate('async () => { await MathJax.startup.promise; }')
+            for key in ('BRB-FIND-003', 'BRB-FIND-004'):
+                assert page.locator(f'#{key} mjx-mfrac').count() == 1
             page.locator('.task-browser > summary').first.click()
+            pair = page.locator('#BRB-FIND-001 .practice')
+            assert pair.locator('[data-name]').count() == 37
+            pair.locator('input[type=search]').fill('realMeanRegret_eq_sum_gap')
+            pair.locator('[data-name="BanditRLProof.realMeanRegret_eq_sum_gap_mul_pullCount"]').click()
+            pair.locator('input[type=checkbox]').check()
+            assert pair.locator('[data-name]').count() == 2
+            pair.locator('[data-name$=".realMeanRegret_eq_finset_sum_gap"]').click()
+            pair.locator('[data-check]').click()
+            assert 'The goal matches' in pair.locator('output').inner_text()
+            pair.locator('[data-name$=".pullCount_eq_finset_filter_card"]').click()
+            pair.locator('[data-check]').click()
+            assert 'Both choices match' in pair.locator('output').inner_text()
+            page.set_viewport_size({'width': 390, 'height': 900})
+            assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+            page.set_viewport_size({'width': 1280, 'height': 900})
             page.locator('.task-browser[open] .bench-task summary').click()
             page.locator('.task-browser[open] a[href$="#count"]').click()
             page.locator('#count:visible').wait_for()

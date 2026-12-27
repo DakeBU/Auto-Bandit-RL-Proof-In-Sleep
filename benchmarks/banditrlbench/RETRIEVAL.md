@@ -12,6 +12,12 @@ Suppose you need expected regret in terms of expected arm counts. Search for **e
 
 An arrow means that the premise occurs directly in the elaborated proof value. The diagram includes only selected references. A reference need not be logically necessary or unique. The mathematical explanations are editorial. The module graph also contains imports and containment, which cannot establish theorem usage.
 
+## Try the distinction in your browser
+
+Open [question 003](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/retrieval/#BRB-FIND-003). Search the headers, choose the theorem bounding all failures and then select **Filter premises by direct references**. Two lemmas remain. One combines bad events and the other adds a numerical series. Question 004 asks for the other role in the same proof. **Check pair** gives separate feedback on the conclusion and the step. The solution links lead to the relevant proof nodes and call sites.
+
+The web exercise is open-book practice. It keeps choices in page memory, includes public solutions and lets readers switch filters. Use clean, separate input directories for the two scored conditions below.
+
 ## Frozen question and access contract
 
 The six `BRB-FIND-*` packages are public reasoning **drafts** in the [task intake](TASK_PROTOCOL.md). Their automatic diagnostic scores two retrieval decisions only. For each question, rank the exact catalog names for the concluding theorem (`goal`) and the specific role in its proof (`premise`). Give zero to three distinct names per role in descending order. An empty list means abstention. A different valid proof or an explanation needs separate expert assessment.
