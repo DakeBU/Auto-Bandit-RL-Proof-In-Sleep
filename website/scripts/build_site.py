@@ -19,8 +19,10 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from . import proof_finder
     from .book_registry import build_registry, membership_index
 except ImportError:  # Direct script execution.
+    import proof_finder
     from book_registry import build_registry, membership_index
 
 try:
@@ -71,7 +73,7 @@ PAPER_TITLE = (
 PRIMARY_TEXTBOOK_TITLE = "Bandit Algorithms"
 PRIMARY_TEXTBOOK_AUTHORS = "Tor Lattimore and Csaba Szepesvári"
 PRIMARY_TEXTBOOK_URL = "https://tor-lattimore.com/downloads/book/book.pdf"
-ASSET_VERSION = "20261105-bench-hierarchy"
+ASSET_VERSION = "20261227-proof-practice"
 CATALOG_PAGE_SIZE = 20
 MILESTONE_PAGE_SIZE = 12
 MODULE_PAGE_SIZE = 30
@@ -814,6 +816,7 @@ def layout(
         ("installation", "Installation", "installation/index.html"),
     ]
     library_items = [
+        ("proof-finder", "Find a proof", proof_finder.PATH),
         ("catalog", "Lean declarations", "declarations/index.html"),
         ("map", "Implementation map", "implementation-map/index.html"),
         ("lean-graph", "Lean Graph", "lean-graph/index.html"),
@@ -942,7 +945,7 @@ def layout(
                     "banditrlwiki-progress",
                 },
             ),
-            nav_group("library", "Library", library_nav, current in {"catalog", "map", "lean-graph", "proof-lab"}),
+            nav_group("library", "Library", library_nav, current in {"catalog", "map", "lean-graph", "proof-lab", "proof-finder"}),
             nav_group("formalize", "Formalize", formalize_nav, current in {"ide", "workflow"}),
             nav_group(
                 "community",
@@ -2349,6 +2352,7 @@ def build_index(
   <p class="lede">Read sequential-learning mathematics. Explore its Lean structure. Evaluate mathematical AI.</p>
   <div class="hero-actions">
     <a class="button primary" href="{href_from(page_path, 'books/index.html')}">Explore the Books</a>
+    <a class="button primary" href="{href_from(page_path, proof_finder.PATH)}">Find a proof</a>
     <a class="button primary" href="{href_from(page_path, 'banditrlbench/index.html')}">Explore BanditRLBench</a>
     <a class="button" href="{href_from(page_path, 'banditrlwiki/colt/index.html')}">COLT problem atlas</a>
     <a class="button" href="{href_from(page_path, 'lean-graph/index.html')}">Lean Graph</a>
@@ -3227,6 +3231,9 @@ def build_module_pages(
                 else '<p class="empty">No declaration docstring is present; use the chapter context and exact statement below.</p>'
             )
             private = '<span class="status source">Internal helper</span>' if declaration["private"] else ""
+            step = proof_finder.graph_index().get("declaration:" + declaration["full_name"])
+            guide = (f'<a href="{href_from(page_path, proof_finder.PATH)}#{step}">See this proof in context</a>'
+                     if step else "")
             declarations_html.append(
                 f"""
 <details class="declaration" id="{declaration['anchor']}">
@@ -3241,6 +3248,7 @@ def build_module_pages(
     <pre class="lean-code"><code>{highlight_lean(declaration['statement'])}</code></pre>
     <div class="source-links">
       <a href="{source_url(declaration['file'], declaration['line'])}">Source line {declaration['line']}</a>
+      {guide}
       {teaching_link}
       <a href="{href_from(page_path, f"chapters/{chapter['slug']}/index.html")}">Chapter context: {html.escape(chapter['short_title'])}</a>
     </div>
@@ -5148,7 +5156,9 @@ def build_lean_graph(
 <section class="hero lean-graph-hero" id="lean-graph">
   <p class="eyebrow">Generated library topology · progressive disclosure</p>
   <h1 class="page-title">Underlying Lean Graph of BanditRLlib</h1>
-  <p class="lede">Start with the library trunk, then open one curriculum, source chapter, module, milestone, or declaration branch at a time. Search can jump directly to any of the {len(declarations):,} indexed Lean declarations without drawing the whole library at once.</p>
+  <div class="hero-actions"><a class="button primary" href="../proof-finder/index.html">Find a proof by question →</a>
+  <a class="button" href="#explorer">Browse {len(declarations):,} Lean declarations</a></div>
+  <details class="reader-depth"><summary>Graph coverage and reading rules</summary>
   <div class="stats-grid lean-graph-stats">
     <div class="stat"><span class="stat-value">{len(chapters)}</span><span class="stat-label">Book Map chapters</span></div>
     <div class="stat"><span class="stat-value">{len(spine_chapters)}</span><span class="stat-label">Part IV source chapters</span></div>
@@ -5156,10 +5166,11 @@ def build_lean_graph(
     <div class="stat"><span class="stat-value">{len(declarations):,}</span><span class="stat-label">indexed declarations</span></div>
   </div>
   <div class="callout"><strong>Reading rule.</strong> Formal module/import/declaration structure and reviewed compiled evidence remain distinct from conceptual overlays. The <em>Settings ↔ techniques</em> view is deliberately dashed: it explains why different bandit settings need different mathematical moves, but it does not turn those teaching/research links into Lean theorem dependencies. Whole-chapter status and individual compiled declarations remain separate.</div>
+  </details>
 </section>
 
 <section id="explorer">
-  <div class="lean-graph-app" data-lean-graph data-graph-overview-source="overview.json" data-graph-search-source="search-index.json">
+  <div class="lean-graph-app" data-lean-graph data-proof-index="{html.escape(json.dumps(proof_finder.graph_index()))}" data-graph-overview-source="overview.json" data-graph-search-source="search-index.json">
     <header class="lean-graph-toolbar">
       <div class="lean-graph-views" role="group" aria-label="Lean Graph view">
         <button type="button" data-graph-view="overview" data-graph-view-source="overview.json" aria-pressed="true">Overview</button>
@@ -6170,6 +6181,10 @@ def main() -> int:
         generated_at=generated_at,
     )
     build_roadmap(output, results, roadmap, decl_by_name, args.lean_verified, generated_at)
+    finder = proof_finder.body(decl_by_name, source_url, declaration_href, render_math_statement, args.lean_verified)
+    write_page(output, proof_finder.PATH, layout(
+        proof_finder.PATH, "Find a proof", finder, [], "proof-finder", args.lean_verified,
+        generated_at, extra_scripts=("static/proof-finder.js",), wide=True))
     lean_graph_counts = build_lean_graph(
         output,
         modules,

@@ -92,8 +92,10 @@ def build_pages(data, output, verified, generated_at, layout, write_page):
     replay_results = {r['core_id']: r for r in replay['results']}
     locations = {r['core_id']: r for r in graph_locations(data, output)}
     try:
+        from . import proof_finder
         from .bench_visuals import landing, fold_sections, protocol_page
     except ImportError:
+        import proof_finder
         from bench_visuals import landing, fold_sections, protocol_page
     def emit(path, title, body):
         if path.endswith('/run/index.html') or path.endswith('/review/index.html'):
@@ -104,6 +106,9 @@ def build_pages(data, output, verified, generated_at, layout, write_page):
     warning = '<p class="bench-edition">Public dev · 4 cores · 2 Lean warmups · Gold admission and held-out tests pending</p>'
     nav = '<nav aria-label="Benchmark"><a href="../index.html">Overview</a> · <a href="../non-lean/index.html">Natural-language QA</a> · <a href="../lean/index.html">Lean QA</a> · <a href="../run/index.html">Run and train</a> · <a href="../review/index.html">Expert review</a> · <a href="../protocol/index.html">Task protocol</a></nav>'
     emit('banditrlbench/index.html', 'BanditRLBench', landing())
+    emit('banditrlbench/retrieval/index.html', 'BanditRLBench · Proof retrieval',
+         hero('Find the missing lemma', 'Choose the result that closes the goal, then identify one lemma its proof uses.') +
+         nav + proof_finder.diagnostic(BENCH))
     emit('banditrlbench/protocol/index.html', 'BanditRLBench · Task protocol', protocol_page())
     for track, title in [('non-lean', 'Natural-language QA'), ('lean', 'Lean QA')]:
         listing = '<p class="bench-toc">Jump to: ' + ' · '.join(f'<a href="#{c["core_id"]}">{c["core_id"]}</a>' for c in data['cores'] if track == 'non-lean' or c['core_id'] in targets) + '</p>'
@@ -125,6 +130,9 @@ def build_pages(data, output, verified, generated_at, layout, write_page):
                 listing += '<section class="bench-proof-step"><h3>' + esc(heading) + '</h3><div>' + p(paragraph) + '</div></section>'
             listing += '</div><h3>Assessment criteria for the natural-language task</h3><ol>' + ''.join('<li>' + p(r) + '</li>' for r in core['rubric']) + '</ol></details>'
             listing += '<section class="bench-location"><h3>Locate this mathematics</h3><p><a href="../../lean-graph/index.html?node=' + quote(loc['node_id'], safe='') + '">Open exact Lean Graph node →</a> · <a href="../../lean-graph/' + esc(loc['reader_url']) + '">Read the declaration →</a></p><p><code>' + esc(core['source_declaration']) + '</code></p><p>Relation: <strong>' + loc['source_relation'] + '</strong>. ' + ('This is context for an original counterexample, not a proof of its answer.' if cid == 'BRB-004' else 'The declaration anchors this core; formal companion scope is stated separately.') + '</p></section>'
+            step = proof_finder.graph_index().get(loc['node_id'])
+            if step and loc['source_relation'] != 'context-only':
+                listing += f'<p><a class="button" href="../../proof-finder/index.html#{step}">Explore the proof step by step →</a></p>'
             if cid in replay_results:
                 measured = replay_results[cid]
                 actual = [name for name in measured['dependencies']['value_constants'] if name.startswith('BanditRLProof.')]

@@ -5,13 +5,14 @@
 **Understand proofs, reuse verified mathematics, and develop training and evaluation tasks for bandit and reinforcement-learning models.**
 
 [**Read BanditRLlib**](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/) ·
-[**Explore BanditRLBench**](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/)
+[**Explore BanditRLBench**](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/) ·
+[**Find a proof by question**](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/proof-finder/)
 
 [**Without Lean**](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/non-lean/) ·
 [**Lean companion**](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/lean/) ·
 [**Dataset and contribution guide**](benchmarks/banditrlbench/)
 
-BanditRLBench starts with four public development cores and two bounded Lean companions. Independent gold admission, broader RL coverage and measured model evaluation remain future work. **ABRL / Auto-Bandit-RL-Proof-In-Sleep** is the proof-gated construction system behind the library.
+BanditRLBench has four public development cores and two bounded Lean companions. A separate [retrieval diagnostic](benchmarks/banditrlbench/RETRIEVAL.md) compares text and graph search on six draft questions. Independent gold admission and model evaluation remain open. **ABRL / Auto-Bandit-RL-Proof-In-Sleep** is the proof-gated construction system behind the library.
 
 ## 🧠 A Target-Faithful Automated Theorem Proving System for Bandit and Reinforcement Learning Theory
 

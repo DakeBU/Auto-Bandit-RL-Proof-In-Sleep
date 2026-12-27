@@ -3,6 +3,7 @@
 
   const app = document.querySelector("[data-lean-graph]");
   if (!app) return;
+  const proofIndex = JSON.parse(app.dataset.proofIndex || "{}");
 
   const svg = app.querySelector("[data-graph-svg]");
   const canvas = app.querySelector("[data-graph-canvas]");
@@ -391,6 +392,11 @@
     }
 
     const actions = create("div", "lean-graph-detail-actions");
+    if (proofIndex[node.id]) {
+      const guide = create("a", "button primary", "See this proof in context");
+      guide.href = "../proof-finder/index.html#" + proofIndex[node.id];
+      actions.append(guide);
+    }
     if (node.url) {
       const link = create("a", "button primary", "Open reader / Lean card ↗");
       link.href = node.url;

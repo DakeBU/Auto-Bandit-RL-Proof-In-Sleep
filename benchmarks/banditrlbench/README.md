@@ -2,7 +2,9 @@
 
 Source-bound QA for training and evaluating bandit and reinforcement-learning knowledge and mathematical reasoning.
 
-**0.0.1 development seed:** four mathematical cores, four natural-language views and two authored, compiler-checked Lean subtargets. This is a starting point, not an independently admitted gold dataset, full-library benchmark or measured model evaluation. RL question coverage is future work.
+**0.0.1 development seed** includes four mathematical cores, four natural-language views and two authored, compiler-checked Lean subtargets. Independent gold admission, full-library coverage and model evaluation remain open.
+
+**Proof retrieval pilot** compares text and graph access on six additional public drafts spanning regret, confidence and finite-horizon RL. [Try the questions](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/retrieval/) · [Reproduce the diagnostic](RETRIEVAL.md) · [Find a proof by question](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/proof-finder/)
 
 - [Read the benchmark](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/)
 - [Without Lean](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/non-lean/) · [track guide](tracks/non-lean/README.md)
