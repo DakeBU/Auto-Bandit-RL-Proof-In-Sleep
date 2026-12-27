@@ -129896,6 +129896,603 @@
           "sections": "The natural update"
         }
       ]
+    },
+    {
+      "slug": "rl-vector-policy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Log scores in Euclidean coordinates"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "A vector of logits indexed by state and action."
+        },
+        {
+          "term": "p",
+          "meaning": "Action probabilities in the selected row."
+        },
+        {
+          "term": "h",
+          "meaning": "Gradient of one log probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Read one derivative",
+        "kind": "Read a policy score one coordinate at a time.",
+        "steps": [
+          {
+            "title": "Index the vector",
+            "detail": "The parameter table is read at the corresponding pair.",
+            "math": "x_{s,a}=\\theta_{s,a}",
+            "fallback": "One vector entry holds one logit."
+          },
+          {
+            "title": "Take the log mass",
+            "detail": "Softmax gives every action a positive probability.",
+            "math": "h_{sa}=\\nabla_x\\log p_{sa}",
+            "fallback": "The score is a true gradient."
+          },
+          {
+            "title": "Change one entry",
+            "detail": "A coordinate in a different row does nothing.",
+            "math": "h_{sa}(u,b)=\\mathbf{1}_{s=u}(\\mathbf{1}_{a=b}-p_{sb})",
+            "fallback": "The chosen indicator is centered on its own row."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.table_objective_differentiable",
+        "BanditRLProof.PolicyGradient.vector_log_gradient",
+        "BanditRLProof.PolicyGradient.vector_score_coordinate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Differentiability after unpacking",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "\\widetilde J(x)=J(Tx)",
+          "fallback": "A differentiable table objective stays differentiable after unpacking Euclidean coordinates.",
+          "plain": "A differentiable table objective stays differentiable after unpacking Euclidean coordinates.",
+          "relationship": "Compose the objective with the coordinate projections.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Flatten a finite table into one Euclidean vector indexed by state-action pairs. The action law in each state is the existing softmax kernel.",
+            "assumptions": "The objective is differentiable at the selected table.",
+            "parameters": "The index sets are finite.",
+            "guarantee": "A differentiable table objective stays differentiable after unpacking Euclidean coordinates.",
+            "evaluation": "Which coordinates respond to a change in the log probability of one action?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only differentiability at the table is needed."
+          }
+        },
+        {
+          "label": "The actual log gradient",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "math": "h_{sa}=\\nabla_x\\log p_{sa}",
+          "fallback": "The Riesz vector of the supported score is the ordinary log probability gradient.",
+          "plain": "The Riesz vector of the supported score is the ordinary log probability gradient.",
+          "relationship": "Use the strictly positive mass of the selected softmax action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Flatten a finite table into one Euclidean vector indexed by state-action pairs. The action law in each state is the existing softmax kernel.",
+            "assumptions": "The action set is nonempty and singletons are measurable.",
+            "parameters": "The observation is a single state-action pair.",
+            "guarantee": "The Riesz vector of the supported score is the ordinary log probability gradient.",
+            "evaluation": "Which coordinates respond to a change in the log probability of one action?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The Euclidean norm uses all state-action entries."
+          }
+        },
+        {
+          "label": "Entries of the score",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "h_{sa}(u,b)=\\mathbf{1}_{s=u}(\\mathbf{1}_{a=b}-p_{sb})",
+          "fallback": "All other rows vanish. The active row contains a centered action indicator.",
+          "plain": "All other rows vanish. The active row contains a centered action indicator.",
+          "relationship": "Read the corresponding coordinate derivative of the log probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Flatten a finite table into one Euclidean vector indexed by state-action pairs. The action law in each state is the existing softmax kernel.",
+            "assumptions": "The policy uses unconstrained softmax logits.",
+            "parameters": "The row and action indices admit equality tests.",
+            "guarantee": "All other rows vanish. The active row contains a centered action indicator.",
+            "evaluation": "Which coordinates respond to a change in the log probability of one action?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no state visitation factor in one score."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Observe a less likely action",
+        "intro": "Suppose the two probabilities are three quarters and one quarter. Observe the second action.",
+        "steps": [
+          {
+            "title": "Differentiate the first logit",
+            "detail": "It appears only in the normalizer for this observation.",
+            "math": "h_1=-3/4",
+            "fallback": "The first component is negative."
+          },
+          {
+            "title": "Differentiate the second logit",
+            "detail": "It affects both the numerator and the normalizer.",
+            "math": "h_2=1-1/4=3/4",
+            "fallback": "The second component is positive."
+          },
+          {
+            "title": "Shift both together",
+            "detail": "A common change leaves the probability unchanged.",
+            "math": "h_1+h_2=0",
+            "fallback": "The two components cancel."
+          }
+        ],
+        "takeaway": "A local action score carries information about one row.",
+        "boundary": "The measurable kernel and the coordinate calculation give the same mass."
+      },
+      "proof_bridge": {
+        "title": "Move the derivative to the Euclidean space",
+        "summary": "Differentiate before evaluating along a single coordinate.",
+        "steps": [
+          {
+            "title": "Unpack the vector",
+            "detail": "Projection onto each coordinate is linear and continuous.",
+            "math": "T(x)_{sa}=x_{sa}",
+            "fallback": "The unpacking map is differentiable."
+          },
+          {
+            "title": "Use positivity",
+            "detail": "The existing supported score gives the gradient of the log mass.",
+            "math": "p_{sa}>0",
+            "fallback": "Every softmax action is supported."
+          },
+          {
+            "title": "Read a coordinate",
+            "detail": "The coordinate line moves only one logit.",
+            "math": "\\partial_{ub}\\log p_{sa}=h_{sa}(u,b)",
+            "fallback": "The line derivative gives the selected gradient entry."
+          }
+        ],
+        "boundary": "Full support for actions does not imply state visitation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "The log probability derivative"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "The score pairing"
+        }
+      ]
+    },
+    {
+      "slug": "rl-fisher-action",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A row of the Fisher operator"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "A direction in the Euclidean table."
+        },
+        {
+          "term": "p",
+          "meaning": "The action law in one row."
+        },
+        {
+          "term": "d",
+          "meaning": "One real weight for each state."
+        },
+        {
+          "term": "F_d",
+          "meaning": "The weighted score second moment."
+        }
+      ],
+      "algorithm": {
+        "title": "Apply the operator",
+        "kind": "An average of outer products becomes a rowwise centering operation.",
+        "steps": [
+          {
+            "title": "Center the direction",
+            "detail": "Compute the mean separately at each state.",
+            "math": "\\bar w_s=\\sum_a p_{sa} w_{sa}",
+            "fallback": "Use the current action probabilities."
+          },
+          {
+            "title": "Pair the score",
+            "detail": "Subtract that mean from the chosen component.",
+            "math": "h_{sa}^\\top w=w_{sa}-\\bar w_s",
+            "fallback": "A common row shift cancels."
+          },
+          {
+            "title": "Weight the entry",
+            "detail": "Multiply by the two averaging weights.",
+            "math": "(F_d w)_{sa}=d_s p_{sa}(w_{sa}-\\bar w_s)",
+            "fallback": "The output uses the state weight and the action probability."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.vector_score_inner",
+        "BanditRLProof.PolicyGradient.logit_row_center",
+        "BanditRLProof.PolicyGradient.fisher_action"
+      ],
+      "source_theorems": [
+        {
+          "label": "A directional log score",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "h_{sa}^\\top w=w_{sa}-\\bar w_s",
+          "fallback": "Pairing a score with a direction subtracts the action-weighted mean.",
+          "plain": "Pairing a score with a direction subtracts the action-weighted mean.",
+          "relationship": "Sum the coordinate formula over state-action pairs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Average rank-one operators built from the true softmax scores. Weight actions by their probabilities and states by real numbers d. The book takes d to be normalized discounted visitation.",
+            "assumptions": "The policy is a softmax of finite logits.",
+            "parameters": "The direction is arbitrary.",
+            "guarantee": "Pairing a score with a direction subtracts the action-weighted mean.",
+            "evaluation": "Why is there only one row mean left in the final expression?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the sampled state contributes."
+          }
+        },
+        {
+          "label": "A vanishing row mean",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\sum_a p_{sa}(w_{sa}-\\bar w_s)=0",
+          "fallback": "A centered row has zero mean under its own action law.",
+          "plain": "A centered row has zero mean under its own action law.",
+          "relationship": "Collect the mean and use total probability one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Average rank-one operators built from the true softmax scores. Weight actions by their probabilities and states by real numbers d. The book takes d to be normalized discounted visitation.",
+            "assumptions": "Each softmax row is a probability law.",
+            "parameters": "The row can have one action.",
+            "guarantee": "A centered row has zero mean under its own action law.",
+            "evaluation": "Why is there only one row mean left in the final expression?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No state weights enter yet."
+          }
+        },
+        {
+          "label": "Action of the second moment",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "(F_d w)_{sa}=d_s p_{sa}(w_{sa}-\\bar w_s)",
+          "fallback": "Apply the weighted sum of score outer products using one centered coordinate.",
+          "plain": "Apply the weighted sum of score outer products using one centered coordinate.",
+          "relationship": "Expand the indicator and use the vanishing row mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Average rank-one operators built from the true softmax scores. Weight actions by their probabilities and states by real numbers d. The book takes d to be normalized discounted visitation.",
+            "assumptions": "Scores are Euclidean log gradients.",
+            "parameters": "The action formula permits real state weights.",
+            "guarantee": "Apply the weighted sum of score outer products using one centered coordinate.",
+            "evaluation": "Why is there only one row mean left in the final expression?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The Fisher matrix in the book uses discounted state visitation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two different action weights",
+        "intro": "Take probabilities three quarters and one quarter and direction entries three and one. Give this state weight one.",
+        "steps": [
+          {
+            "title": "Find the mean",
+            "detail": "Weight the two entries before subtracting.",
+            "math": "\\bar w=3(3/4)+1(1/4)=5/2",
+            "fallback": "The weighted mean is two and a half."
+          },
+          {
+            "title": "Center both entries",
+            "detail": "The differences have unequal magnitudes.",
+            "math": "w-\\bar w=(1/2,-3/2)",
+            "fallback": "The second difference is three times as large in magnitude."
+          },
+          {
+            "title": "Apply the probabilities",
+            "detail": "The two weighted differences cancel.",
+            "math": "F_d w=(3/8,-3/8)",
+            "fallback": "The two output components have opposite signs and equal size."
+          }
+        ],
+        "takeaway": "The input is centered under the action probabilities. The output entries sum to zero without further weighting.",
+        "boundary": "A zero state weight removes the entire output row."
+      },
+      "proof_bridge": {
+        "title": "Expand a single outer product",
+        "summary": "Fix the output action b. Every observed action contributes a centered scalar times its score at b.",
+        "steps": [
+          {
+            "title": "Write the scalar",
+            "detail": "Name the centered coordinate of the observed action.",
+            "math": "c_a=w_{sa}-\\bar w_s",
+            "fallback": "The action-weighted mean of c vanishes."
+          },
+          {
+            "title": "Use the indicator",
+            "detail": "Only the term for the output action survives in the indicator part.",
+            "math": "\\sum_a p_{sa}c_a\\mathbf{1}_{a=b}=p_{sb}c_b",
+            "fallback": "The indicator picks one summand."
+          },
+          {
+            "title": "Remove the other term",
+            "detail": "The remaining multiple of the centered mean is zero.",
+            "math": "p_{sb}\\sum_a p_{sa}c_a=0",
+            "fallback": "The second part cancels before state weighting."
+          }
+        ],
+        "boundary": "An arbitrary signed weighting need not define a Fisher information matrix."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The outer product average"
+        }
+      ]
+    },
+    {
+      "slug": "rl-fisher-kernel",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Which directions disappear?"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "Difference between an entry and its row mean."
+        },
+        {
+          "term": "d",
+          "meaning": "State weights, possibly zero."
+        },
+        {
+          "term": "p",
+          "meaning": "Positive action probabilities."
+        }
+      ],
+      "algorithm": {
+        "title": "Characterize a null direction",
+        "kind": "The kernel depends on the state weights.",
+        "steps": [
+          {
+            "title": "Read the coordinate",
+            "detail": "Each component is the product of three factors.",
+            "math": "d_s p_{sa} c_{sa}=0",
+            "fallback": "A zero product constrains the centered term only when the other factors survive."
+          },
+          {
+            "title": "Inspect a nonzero row",
+            "detail": "Cancel the nonzero weight and the positive probability.",
+            "math": "d_s\\ne0\\implies w_{sa}=\\bar w_s",
+            "fallback": "Every entry then equals the same mean."
+          },
+          {
+            "title": "Inspect a zero row",
+            "detail": "The action vanishes whatever the entries are.",
+            "math": "d_s=0\\implies (F_d w)_{sa}=0",
+            "fallback": "No equality between entries follows."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.fisher_product",
+        "BanditRLProof.PolicyGradient.fisher_symmetric",
+        "BanditRLProof.PolicyGradient.fisher_nonnegative",
+        "BanditRLProof.PolicyGradient.fisher_kernel_iff"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bilinear form",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\begin{gathered}\\langle u,F_d w\\rangle\\\\ =\\sum_{s,a}d_s p_{sa} c_{sa}(u)c_{sa}(w)\\end{gathered}",
+          "fallback": "The inner product averages products of two centered coordinates.",
+          "plain": "The inner product averages products of two centered coordinates.",
+          "relationship": "Expand each rank-one operator and pair with the first vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For real state weights d the softmax score operator is symmetric. For nonnegative d its quadratic form is a sum of weighted row variances.",
+            "assumptions": "The logits are finite.",
+            "parameters": "State weights can have either sign.",
+            "guarantee": "The inner product averages products of two centered coordinates.",
+            "evaluation": "How does an unvisited state affect the kernel?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two directions use the same probability law."
+          }
+        },
+        {
+          "label": "Self-adjointness",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\langle F_d u,w\\rangle=\\langle u,F_d w\\rangle",
+          "fallback": "Exchanging directions preserves the bilinear form.",
+          "plain": "Exchanging directions preserves the bilinear form.",
+          "relationship": "Commute the two centered real factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For real state weights d the softmax score operator is symmetric. For nonnegative d its quadratic form is a sum of weighted row variances.",
+            "assumptions": "The scalar field is real.",
+            "parameters": "Both directions are arbitrary.",
+            "guarantee": "Exchanging directions preserves the bilinear form.",
+            "evaluation": "How does an unvisited state affect the kernel?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Symmetry alone gives no positivity."
+          }
+        },
+        {
+          "label": "Nonnegative quadratic form",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\langle w,F_d w\\rangle\\ge0",
+          "fallback": "The operator is positive semidefinite for nonnegative state weights.",
+          "plain": "The operator is positive semidefinite for nonnegative state weights.",
+          "relationship": "Each summand is a nonnegative weight times a square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For real state weights d the softmax score operator is symmetric. For nonnegative d its quadratic form is a sum of weighted row variances.",
+            "assumptions": "Each state weight is nonnegative.",
+            "parameters": "No normalization is needed.",
+            "guarantee": "The operator is positive semidefinite for nonnegative state weights.",
+            "evaluation": "How does an unvisited state affect the kernel?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A negative weight can break the inequality."
+          }
+        },
+        {
+          "label": "The exact kernel",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "math": "\\begin{gathered}F_d w=0\\iff{}\\\\ \\forall s,\\ d_s\\ne0\\Rightarrow w_s\\text{ is constant}\\end{gathered}",
+          "fallback": "Null directions are constant on nonzero-weight rows and arbitrary on all remaining rows.",
+          "plain": "Null directions are constant on nonzero-weight rows and arbitrary on all remaining rows.",
+          "relationship": "Cancel the positive action probability and a nonzero state weight. Conversely a constant row equals its mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For real state weights d the softmax score operator is symmetric. For nonnegative d its quadratic form is a sum of weighted row variances.",
+            "assumptions": "Every action mass is positive.",
+            "parameters": "Only nonzero state weights constrain their rows.",
+            "guarantee": "Null directions are constant on nonzero-weight rows and arbitrary on all remaining rows.",
+            "evaluation": "How does an unvisited state affect the kernel?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No cancellation is valid on a zero-weight row."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Change only the state weight",
+        "intro": "Choose a direction with coordinates one and minus one on one row and zeros elsewhere. Use a uniform policy.",
+        "steps": [
+          {
+            "title": "Center the row",
+            "detail": "The two entries already average to zero.",
+            "math": "\\bar w_s=0",
+            "fallback": "The direction has visible variation."
+          },
+          {
+            "title": "Assign zero weight",
+            "detail": "The operator sees no variation in the row.",
+            "math": "d_s=0\\implies (F_d w)_s=(0,0)",
+            "fallback": "The direction lies in the kernel."
+          },
+          {
+            "title": "Assign unit weight",
+            "detail": "Both output components become nonzero.",
+            "math": "d_s=1\\implies (F_d w)_s=(1/2,-1/2)",
+            "fallback": "The direction leaves the kernel."
+          }
+        ],
+        "takeaway": "Softmax gives positive action probabilities in both experiments. The change in state visitation decides whether the direction is visible.",
+        "boundary": "With one action all rows are automatically constant."
+      },
+      "proof_bridge": {
+        "title": "Separate positivity from invertibility",
+        "summary": "The bilinear form describes the sign of the operator. The coordinate rule describes its kernel even for signed weights.",
+        "steps": [
+          {
+            "title": "Use two directions",
+            "detail": "Center each direction with the same action law.",
+            "math": "c_{sa}(w)=w_{sa}-\\bar w_s",
+            "fallback": "Each score pairing is a centered coordinate."
+          },
+          {
+            "title": "Compare the two orders",
+            "detail": "Each summand is unchanged when the directions swap.",
+            "math": "c_{sa}(u)c_{sa}(w)=c_{sa}(w)c_{sa}(u)",
+            "fallback": "The operator is symmetric."
+          },
+          {
+            "title": "Use one direction twice",
+            "detail": "The product is a square and the weights determine the sign.",
+            "math": "\\begin{gathered}\\langle w,F_d w\\rangle\\\\ =\\sum_{s,a}d_s p_{sa} c_{sa}(w)^2\\end{gathered}",
+            "fallback": "Nonnegative weights give a nonnegative quadratic form."
+          }
+        ],
+        "boundary": "A positive action law gives no guarantee of state coverage or invertibility."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The state weighting"
+        }
+      ]
     }
   ]
 }

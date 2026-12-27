@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Log scores in Euclidean coordinates, printed p. 125 / PDF p. 137",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Flatten a finite table into one Euclidean vector indexed by state-action pairs. The action law in each state is the existing softmax kernel.",
+    "The probability model uses finite states and nonempty finite actions."
+  ],
+  "representation": [
+    "Full support for actions does not imply state visitation.",
+    "Pair coordinates preserve the Euclidean table representation."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.table_objective_differentiable": {
+      "header": "theorem table_objective_differentiable {S A : Type*} [Fintype S] [Fintype A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ) (h : DifferentiableAt ℝ J θ) :\n    DifferentiableAt ℝ (tableObjective J) (tableVector θ)",
+      "sha256": "632fa826b759f47cd77fd3b8e5f8c34f974379049df764c81ab881e9df21a780"
+    },
+    "BanditRLProof.PolicyGradient.vector_log_gradient": {
+      "header": "theorem vector_log_gradient {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (θ : S → A → ℝ) (s : S) (a : A) :\n    HasGradientAt (tableObjective (fun z => Real.log (softmaxProbability (z s) a)))\n      (scoreVector vectorPolicy (tableVector θ) (s,a)) (tableVector θ)",
+      "sha256": "e1df04d45b9a53cb68f68c8c79f35cb49d5577bdba76226b0c5553148ea7fd07"
+    },
+    "BanditRLProof.PolicyGradient.vector_score_coordinate": {
+      "header": "theorem vector_score_coordinate {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (s : S) (a : A) (u : S) (b : A) :\n    (scoreVector vectorPolicy (tableVector θ) (s,a)) (u,b) =\n      if s = u then (if a = b then 1 else 0) - softmaxProbability (θ s) b else 0",
+      "sha256": "39f59ade5803105a97e32888779a13ea90c6b996b2415d27bfcc2d1407a1a002"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VectorPolicy.lean": "effdef60dcbf30db34e338ccb20498071ef48ffe88b10f637a8d8fe4349a20b1"
+  },
+  "blind_packet_sha256": "573a2674d6237a65a8c1109e8aee0ef6e4d366acb74fcdcbbf307ad9ce23a87d",
+  "packet_digests": [
+    "573a2674d6237a65a8c1109e8aee0ef6e4d366acb74fcdcbbf307ad9ce23a87d"
+  ],
+  "reviewed_statement": "theorem table_objective_differentiable {S A : Type*} [Fintype S] [Fintype A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ) (h : DifferentiableAt ℝ J θ) :\n    DifferentiableAt ℝ (tableObjective J) (tableVector θ)\n\ntheorem vector_log_gradient {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (θ : S → A → ℝ) (s : S) (a : A) :\n    HasGradientAt (tableObjective (fun z => Real.log (softmaxProbability (z s) a)))\n      (scoreVector vectorPolicy (tableVector θ) (s,a)) (tableVector θ)\n\ntheorem vector_score_coordinate {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (s : S) (a : A) (u : S) (b : A) :\n    (scoreVector vectorPolicy (tableVector θ) (s,a)) (u,b) =\n      if s = u then (if a = b then 1 else 0) - softmaxProbability (θ s) b else 0",
+  "correspondence": "The state weights enter in the averaging step."
+}

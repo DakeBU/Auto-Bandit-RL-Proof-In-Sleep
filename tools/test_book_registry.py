@@ -4309,6 +4309,31 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_fisher_outer_product_action_and_zero_weight_kernel_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-vector-policy", (
+                "table_objective_differentiable", "vector_log_gradient", "vector_score_coordinate",
+                "vectorPolicy",
+            )),
+            ("rl-fisher-action", (
+                "vector_score_inner", "logit_row_center", "fisher_action",
+                "logitRowMean", "logitFisher",
+            )),
+            ("rl-fisher-kernel", (
+                "fisher_product", "fisher_symmetric", "fisher_nonnegative",
+                "fisher_kernel_iff",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

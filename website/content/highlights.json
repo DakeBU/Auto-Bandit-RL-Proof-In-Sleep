@@ -46949,6 +46949,193 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.penrose_unique"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.table_objective_differentiable",
+      "title": "Differentiability after unpacking",
+      "chapter": "rl-vector-policy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A differentiable table objective stays differentiable after unpacking Euclidean coordinates.",
+      "math": "\\widetilde J(x)=J(Tx)",
+      "intuition": "Compose the objective with the coordinate projections.",
+      "why": "Changing the logits of a different state has no effect. Inside the selected row the score subtracts the action probability from the indicator of the observed action.",
+      "position": "Differentiability after unpacking",
+      "proof_idea": "Compose the objective with the coordinate projections.",
+      "lean_notes": "Only differentiability at the table is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_log_gradient",
+      "title": "The actual log gradient",
+      "chapter": "rl-vector-policy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The Riesz vector of the supported score is the ordinary log probability gradient.",
+      "math": "h_{sa}=\\nabla_x\\log p_{sa}",
+      "intuition": "Use the strictly positive mass of the selected softmax action.",
+      "why": "Changing the logits of a different state has no effect. Inside the selected row the score subtracts the action probability from the indicator of the observed action.",
+      "position": "The actual log gradient",
+      "proof_idea": "Use the strictly positive mass of the selected softmax action.",
+      "lean_notes": "The Euclidean norm uses all state-action entries.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.table_objective_differentiable",
+        "BanditRLProof.PolicyGradient.log_gradient",
+        "BanditRLProof.PolicyGradient.tabular_policy",
+        "BanditRLProof.PolicyGradient.softmax_table_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_score_coordinate",
+      "title": "Entries of the score",
+      "chapter": "rl-vector-policy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "All other rows vanish. The active row contains a centered action indicator.",
+      "math": "h_{sa}(u,b)=\\mathbf{1}_{s=u}(\\mathbf{1}_{a=b}-p_{sb})",
+      "intuition": "Read the corresponding coordinate derivative of the log probability.",
+      "why": "Changing the logits of a different state has no effect. Inside the selected row the score subtracts the action probability from the indicator of the observed action.",
+      "position": "Entries of the score",
+      "proof_idea": "Read the corresponding coordinate derivative of the log probability.",
+      "lean_notes": "There is no state visitation factor in one score.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.vector_log_gradient",
+        "BanditRLProof.PolicyGradient.gradient_table_vector",
+        "BanditRLProof.PolicyGradient.logit_log_derivative"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_score_inner",
+      "title": "A directional log score",
+      "chapter": "rl-fisher-action",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Pairing a score with a direction subtracts the action-weighted mean.",
+      "math": "h_{sa}^\\top w=w_{sa}-\\bar w_s",
+      "intuition": "Sum the coordinate formula over state-action pairs.",
+      "why": "Pair each score with the direction. The resulting centered action values have mean zero, so one term in the outer product sum vanishes.",
+      "position": "A directional log score",
+      "proof_idea": "Sum the coordinate formula over state-action pairs.",
+      "lean_notes": "Only the sampled state contributes.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.vector_score_coordinate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.logit_row_center",
+      "title": "A vanishing row mean",
+      "chapter": "rl-fisher-action",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A centered row has zero mean under its own action law.",
+      "math": "\\sum_a p_{sa}(w_{sa}-\\bar w_s)=0",
+      "intuition": "Collect the mean and use total probability one.",
+      "why": "Pair each score with the direction. The resulting centered action values have mean zero, so one term in the outer product sum vanishes.",
+      "position": "A vanishing row mean",
+      "proof_idea": "Collect the mean and use total probability one.",
+      "lean_notes": "No state weights enter yet.",
+      "dependencies": [
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fisher_action",
+      "title": "Action of the second moment",
+      "chapter": "rl-fisher-action",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Apply the weighted sum of score outer products using one centered coordinate.",
+      "math": "(F_d w)_{sa}=d_s p_{sa}(w_{sa}-\\bar w_s)",
+      "intuition": "Expand the indicator and use the vanishing row mean.",
+      "why": "Pair each score with the direction. The resulting centered action values have mean zero, so one term in the outer product sum vanishes.",
+      "position": "Action of the second moment",
+      "proof_idea": "Expand the indicator and use the vanishing row mean.",
+      "lean_notes": "The Fisher matrix in the book uses discounted state visitation.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.vector_score_inner",
+        "BanditRLProof.PolicyGradient.vector_score_coordinate",
+        "BanditRLProof.PolicyGradient.logit_row_center"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fisher_product",
+      "title": "Bilinear form",
+      "chapter": "rl-fisher-kernel",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The inner product averages products of two centered coordinates.",
+      "math": "\\begin{gathered}\\langle u,F_d w\\rangle\\\\ =\\sum_{s,a}d_s p_{sa} c_{sa}(u)c_{sa}(w)\\end{gathered}",
+      "intuition": "Expand each rank-one operator and pair with the first vector.",
+      "why": "A direction in the kernel must be constant across actions in every nonzero-weight state. On a zero-weight row every direction is invisible.",
+      "position": "Bilinear form",
+      "proof_idea": "Expand each rank-one operator and pair with the first vector.",
+      "lean_notes": "The two directions use the same probability law.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.vector_score_inner"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fisher_symmetric",
+      "title": "Self-adjointness",
+      "chapter": "rl-fisher-kernel",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Exchanging directions preserves the bilinear form.",
+      "math": "\\langle F_d u,w\\rangle=\\langle u,F_d w\\rangle",
+      "intuition": "Commute the two centered real factors.",
+      "why": "A direction in the kernel must be constant across actions in every nonzero-weight state. On a zero-weight row every direction is invisible.",
+      "position": "Self-adjointness",
+      "proof_idea": "Commute the two centered real factors.",
+      "lean_notes": "Symmetry alone gives no positivity.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fisher_product"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fisher_nonnegative",
+      "title": "Nonnegative quadratic form",
+      "chapter": "rl-fisher-kernel",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The operator is positive semidefinite for nonnegative state weights.",
+      "math": "\\langle w,F_d w\\rangle\\ge0",
+      "intuition": "Each summand is a nonnegative weight times a square.",
+      "why": "A direction in the kernel must be constant across actions in every nonzero-weight state. On a zero-weight row every direction is invisible.",
+      "position": "Nonnegative quadratic form",
+      "proof_idea": "Each summand is a nonnegative weight times a square.",
+      "lean_notes": "A negative weight can break the inequality.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fisher_product",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.fisher_kernel_iff",
+      "title": "The exact kernel",
+      "chapter": "rl-fisher-kernel",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Null directions are constant on nonzero-weight rows and arbitrary on all remaining rows.",
+      "math": "\\begin{gathered}F_d w=0\\iff{}\\\\ \\forall s,\\ d_s\\ne0\\Rightarrow w_s\\text{ is constant}\\end{gathered}",
+      "intuition": "Cancel the positive action probability and a nonzero state weight. Conversely a constant row equals its mean.",
+      "why": "A direction in the kernel must be constant across actions in every nonzero-weight state. On a zero-weight row every direction is invisible.",
+      "position": "The exact kernel",
+      "proof_idea": "Cancel the positive action probability and a nonzero state weight. Conversely a constant row equals its mean.",
+      "lean_notes": "No cancellation is valid on a zero-weight row.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.fisher_action",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability_pos"
+      ]
     }
   ]
 }

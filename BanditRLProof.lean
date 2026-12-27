@@ -1431,3 +1431,6 @@ import BanditRLProof.OnlineMatrixDual
 import BanditRLProof.RL.PenrosePair
 import BanditRLProof.RL.PenroseMinimum
 import BanditRLProof.RL.PenroseExistence
+import BanditRLProof.RL.VectorPolicy
+import BanditRLProof.RL.FisherAction
+import BanditRLProof.RL.FisherKernel

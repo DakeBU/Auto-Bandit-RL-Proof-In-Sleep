@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A row of the Fisher operator, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Average rank-one operators built from the true softmax scores. Weight actions by their probabilities and states by real numbers d. The book takes d to be normalized discounted visitation.",
+    "The action probabilities sum to one in each state."
+  ],
+  "representation": [
+    "An arbitrary signed weighting need not define a Fisher information matrix.",
+    "An outer product maps a direction to its score pairing times that score."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.vector_score_inner": {
+      "header": "theorem vector_score_inner {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (w : EuclideanSpace ℝ (S × A)) (s : S) (a : A) :\n    inner ℝ (scoreVector vectorPolicy (tableVector θ) (s,a)) w = w (s,a) - logitRowMean θ w s",
+      "sha256": "f0488a4bf8cac569a65e5131df71021bbf0e0ae2587fda02e6c2a9db7f2808dc"
+    },
+    "BanditRLProof.PolicyGradient.logit_row_center": {
+      "header": "theorem logit_row_center {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    (θ : S → A → ℝ) (w : EuclideanSpace ℝ (S × A)) (s : S) :\n    ∑ a, softmaxProbability (θ s) a * (w (s,a) - logitRowMean θ w s) = 0",
+      "sha256": "f3fa6f709d48e580d549ce9cbeb890932e17f09680465c6ad7c77801f4d5b23b"
+    },
+    "BanditRLProof.PolicyGradient.fisher_action": {
+      "header": "theorem fisher_action {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (w : EuclideanSpace ℝ (S × A)) (s : S) (a : A) :\n    logitFisher θ d w (s,a) = d s * softmaxProbability (θ s) a * (w (s,a) - logitRowMean θ w s)",
+      "sha256": "55fbdd9bcafbad416cae11f839fe6820f201eca7c2ef8fcfbd5d0ae0a284a381"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FisherAction.lean": "b4c35ab47ca2e7c8f2b48fb052897eb3b2b6b3c0b0d0704de82e1045048aae03"
+  },
+  "blind_packet_sha256": "573a2674d6237a65a8c1109e8aee0ef6e4d366acb74fcdcbbf307ad9ce23a87d",
+  "packet_digests": [
+    "573a2674d6237a65a8c1109e8aee0ef6e4d366acb74fcdcbbf307ad9ce23a87d"
+  ],
+  "reviewed_statement": "theorem vector_score_inner {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (w : EuclideanSpace ℝ (S × A)) (s : S) (a : A) :\n    inner ℝ (scoreVector vectorPolicy (tableVector θ) (s,a)) w = w (s,a) - logitRowMean θ w s\n\ntheorem logit_row_center {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    (θ : S → A → ℝ) (w : EuclideanSpace ℝ (S × A)) (s : S) :\n    ∑ a, softmaxProbability (θ s) a * (w (s,a) - logitRowMean θ w s) = 0\n\ntheorem fisher_action {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (w : EuclideanSpace ℝ (S × A)) (s : S) (a : A) :\n    logitFisher θ d w (s,a) = d s * softmaxProbability (θ s) a * (w (s,a) - logitRowMean θ w s)",
+  "correspondence": "Only the choice of normalized visitation gives the specific Fisher matrix."
+}

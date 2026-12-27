@@ -818,3 +818,6 @@ import Tests.OnlineMatrixDual
 import Tests.PenrosePair
 import Tests.PenroseMinimum
 import Tests.PenroseExistence
+import Tests.VectorPolicy
+import Tests.FisherAction
+import Tests.FisherKernel
