@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.3 under the Lipschitz condition of Corollary 4.8, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use globally nonnegative losses and a common closed convex decision domain in finite-dimensional Euclidean space. Each loss has strong convexity μ there, self-bound s there and Lipschitz constant L on an open neighborhood of the domain. Take μ positive and s nonnegative.",
+    "Use a common support cap and the coefficient 1/μ in the learning rate."
+  ],
+  "representation": [
+    "This uses an open neighborhood to bound arbitrary global supports. The coefficient of the inverse-time rate is fixed by the common curvature.",
+    "The neighborhood condition follows the convention in Corollary 4.8."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.problem_4_3": {
+      "header": "theorem problem_4_3 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hp : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (L : ℝ≥0) (ho : ∀ t < T, ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn (loss t) U L)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      curvedLogBound μ s (L : ℝ) (∑ t ∈ range T, (loss t u).toReal)",
+      "sha256": "2411b8a09bdd4c6f21947e4f04f31abd925ad6a56eae8750dba8c893f0b1b8e9"
+    },
+    "BanditRL.OnlineSubgradientPolicy.problem_4_3_large": {
+      "header": "theorem problem_4_3_large {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hp : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (L : ℝ≥0) (ho : ∀ t < T, ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn (loss t) U L)\n    (u : E) (hu : u ∈ V.carrier)\n    (huge : 1 ≤ (∑ t ∈ range T, (loss t u).toReal)) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      ((curvedLogBound μ s (L : ℝ) 0 / Real.log 2 + (L : ℝ)^2/μ) * Real.log (1+(∑ t ∈ range T, (loss t u).toReal)))",
+      "sha256": "e342767e8d03f5afbe8df12e7d6722eaf356e753e0f9d44dadb9bb951c29be47"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineCurvedLogarithm.lean": "2f8d8445246fe4efa30905a05df330bb726a87dfa6e56deed5affe17fcfc172b"
+  },
+  "blind_packet_sha256": "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5",
+  "packet_digests": [
+    "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5"
+  ],
+  "reviewed_statement": "theorem problem_4_3 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hp : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (L : ℝ≥0) (ho : ∀ t < T, ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn (loss t) U L)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      curvedLogBound μ s (L : ℝ) (∑ t ∈ range T, (loss t u).toReal)\n\ntheorem problem_4_3_large {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hp : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (L : ℝ≥0) (ho : ∀ t < T, ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn (loss t) U L)\n    (u : E) (hu : u ∈ V.carrier)\n    (huge : 1 ≤ (∑ t ∈ range T, (loss t u).toReal)) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      ((curvedLogBound μ s (L : ℝ) 0 / Real.log 2 + (L : ℝ)^2/μ) * Real.log (1+(∑ t ∈ range T, (loss t u).toReal)))",
+  "correspondence": "The estimate is an upper regret guarantee under the stated convention."
+}

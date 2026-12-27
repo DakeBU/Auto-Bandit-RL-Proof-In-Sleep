@@ -1470,3 +1470,8 @@ import BanditRLProof.RL.NaturalAccuracy
 import BanditRLProof.OnlineVectorSquare
 import BanditRLProof.OnlineVectorDescent
 import BanditRLProof.OnlineVectorResidual
+import BanditRLProof.OnlineLossBoundary
+import BanditRLProof.OnlineLossCharges
+import BanditRLProof.OnlineCurvedCost
+import BanditRLProof.OnlineCurvedEnergy
+import BanditRLProof.OnlineCurvedLogarithm

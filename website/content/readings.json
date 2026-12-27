@@ -137605,6 +137605,929 @@
           "sections": "The harmonic estimate"
         }
       ]
+    },
+    {
+      "slug": "online-loss-boundary",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.3, choosing a split for the proof"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "A nonnegative comparison cost."
+        },
+        {
+          "term": "B",
+          "meaning": "The real threshold used in the proof."
+        },
+        {
+          "term": "N",
+          "meaning": "The natural floor of B."
+        },
+        {
+          "term": "j",
+          "meaning": "A zero-based round index."
+        }
+      ],
+      "algorithm": {
+        "title": "Split the analysis",
+        "kind": "Use the comparator's cost in the proof alone.",
+        "steps": [
+          {
+            "title": "Set the scale",
+            "detail": "Include an offset so the threshold stays positive at M equal to zero.",
+            "math": "B=(1+2s/\\mu)(1+M)",
+            "fallback": "Both factors are at least one."
+          },
+          {
+            "title": "Round down",
+            "detail": "The indices before the split are zero through N minus one.",
+            "math": "N=\\lfloor B\\rfloor",
+            "fallback": "The prefix has N places."
+          },
+          {
+            "title": "Switch bounds",
+            "detail": "Every later one-based round is larger than B.",
+            "math": "j\\ge N\\implies j+1>B",
+            "fallback": "At equality of the indices use the later bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.loss_boundary_one",
+        "BanditRL.OnlineSubgradientPolicy.late_loss_charge",
+        "BanditRL.OnlineSubgradientPolicy.two_loss_charges"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive threshold",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "B\\ge1",
+          "fallback": "The real cutoff is at least one.",
+          "plain": "The real cutoff is at least one.",
+          "relationship": "Bound each factor below.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let μ be positive, s and M nonnegative. At index j the one-based round number is j+1. The played loss z is nonnegative. A support of size x has square at most 2sz and also at most G squared.",
+            "assumptions": "μ positive and s and M nonnegative.",
+            "parameters": "All such parameter triples.",
+            "guarantee": "The real cutoff is at least one.",
+            "evaluation": "Is the comparator cost known when making predictions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes s and M both zero."
+          }
+        },
+        {
+          "label": "Late round",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "x^2/d\\le z/(2(1+M))",
+          "fallback": "Charge only a fraction of the played loss.",
+          "plain": "Charge only a fraction of the played loss.",
+          "relationship": "Compare j+1 with the real threshold and multiply by nonnegative factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let μ be positive, s and M nonnegative. At index j the one-based round number is j+1. The played loss z is nonnegative. A support of size x has square at most 2sz and also at most G squared.",
+            "assumptions": "Nonnegative z and squared size at most 2sz.",
+            "parameters": "Any index at or above the floor.",
+            "guarantee": "Charge only a fraction of the played loss.",
+            "evaluation": "Is the comparator cost known when making predictions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Use the late rule at the floor itself."
+          }
+        },
+        {
+          "label": "Two charges",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "x^2/d\\le{\\bf1}_{j<N}G^2/d+\\frac z{2(1+M)}",
+          "fallback": "One inequality works on both sides of the split.",
+          "plain": "One inequality works on both sides of the split.",
+          "relationship": "Use the cap before the floor and the late argument afterwards.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let μ be positive, s and M nonnegative. At index j the one-based round number is j+1. The played loss z is nonnegative. A support of size x has square at most 2sz and also at most G squared.",
+            "assumptions": "Also bound the square by G squared.",
+            "parameters": "Every round index.",
+            "guarantee": "One inequality works on both sides of the split.",
+            "evaluation": "Is the comparator cost known when making predictions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss charge is allowed on every round."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fractional threshold",
+        "intro": "Take μ equal to four, s equal to one and comparator cost zero.",
+        "steps": [
+          {
+            "title": "Compute B",
+            "detail": "Zero comparator loss leaves only the first factor.",
+            "math": "B=1+2/4=3/2",
+            "fallback": "The threshold need not be an integer."
+          },
+          {
+            "title": "Read the prefix",
+            "detail": "Its only index is zero.",
+            "math": "N=1",
+            "fallback": "The first prediction uses a regular step."
+          },
+          {
+            "title": "Start the tail",
+            "detail": "Index one corresponds to the second prediction.",
+            "math": "2>3/2",
+            "fallback": "The self-bound now pays for the square."
+          }
+        ],
+        "takeaway": "The split appears in the analysis after the trajectory is available.",
+        "boundary": "If the run stops sooner, there is no tail."
+      },
+      "proof_bridge": {
+        "title": "The two charges",
+        "summary": "Write d for the actual denominator in the strong-convexity estimate.",
+        "steps": [
+          {
+            "title": "Read the denominator",
+            "detail": "Keep the factor of two from the regret inequality.",
+            "math": "d=2\\mu(j+1)",
+            "fallback": "The reciprocal rate itself lacks this factor."
+          },
+          {
+            "title": "Bound late terms",
+            "detail": "Use the self-bound and the cutoff comparison.",
+            "math": "x^2/d\\le z/(2(1+M))",
+            "fallback": "No division by s is needed."
+          },
+          {
+            "title": "Keep a single formula",
+            "detail": "For early terms allow an extra nonnegative charge.",
+            "math": "x^2/d\\le{\\bf1}_{j<N}G^2/d+\\frac z{2(1+M)}",
+            "fallback": "Summing the second term will use total played loss."
+          }
+        ],
+        "boundary": "The learner never uses this threshold to choose its rate. The argument relies on two different estimates of the same squared norm."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "Strongly convex regret"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 43 / PDF p. 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "sections": "Self-bounded losses"
+        }
+      ]
+    },
+    {
+      "slug": "online-loss-charges",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.3, adding the prefix and the tail"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "The truncated harmonic estimate."
+        },
+        {
+          "term": "Z",
+          "meaning": "The sum of normalized played losses."
+        },
+        {
+          "term": "M",
+          "meaning": "The comparator's total in the same units."
+        },
+        {
+          "term": "R",
+          "meaning": "The difference Z minus M."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound the sum",
+        "kind": "Move the part proportional to regret back to the left.",
+        "steps": [
+          {
+            "title": "Restrict the prefix",
+            "detail": "The retained indices form a subset of the first N indices.",
+            "math": "\\{t<T:t<N\\}\\subseteq\\{t<N\\}",
+            "fallback": "Only nonnegative terms are added by extension."
+          },
+          {
+            "title": "Use the harmonic estimate",
+            "detail": "Replace log N by log B.",
+            "math": "A=\\frac{G^2}{2\\mu}(1+\\log B)",
+            "fallback": "The floor is at least one."
+          },
+          {
+            "title": "Add the loss terms",
+            "detail": "Their denominator is constant in time.",
+            "math": "R\\le A+\\frac Z{2(1+M)}",
+            "fallback": "Here the last comparison uses the regret inequality."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.early_harmonic_cost",
+        "BanditRL.OnlineSubgradientPolicy.split_harmonic_cost",
+        "BanditRL.OnlineSubgradientPolicy.absorb_played_charge"
+      ],
+      "source_theorems": [
+        {
+          "label": "Early price",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\sum_{t<T,\\,t<N}\\frac{G^2}{2\\mu(t+1)}\\le A",
+          "fallback": "Limit the harmonic part by its cutoff.",
+          "plain": "Limit the harmonic part by its cutoff.",
+          "relationship": "Fill the truncated prefix up to N, then apply the harmonic bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Keep the threshold B and its natural floor N. A is the uniform cap cost through the first N places. The comparison cost M is nonnegative. The quantity R denotes signed regret.",
+            "assumptions": "A positive modulus and nonnegative s and M.",
+            "parameters": "Every horizon including zero.",
+            "guarantee": "Limit the harmonic part by its cutoff.",
+            "evaluation": "What if the comparator costs more than the learner?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no log of an empty horizon."
+          }
+        },
+        {
+          "label": "Sum of charges",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "\\sum_{t<T}\\frac{c_t^2}{2\\mu(t+1)}\\le A+\\frac Z{2(1+M)}",
+          "fallback": "The squared sizes are paid for by a prefix and the total played cost.",
+          "plain": "The squared sizes are paid for by a prefix and the total played cost.",
+          "relationship": "Sum the pointwise upper bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Keep the threshold B and its natural floor N. A is the uniform cap cost through the first N places. The comparison cost M is nonnegative. The quantity R denotes signed regret.",
+            "assumptions": "Nonnegative losses and both square bounds.",
+            "parameters": "Any finite sequences through T.",
+            "guarantee": "The squared sizes are paid for by a prefix and the total played cost.",
+            "evaluation": "What if the comparator costs more than the learner?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The self-bound is required at the actual points."
+          }
+        },
+        {
+          "label": "Eliminate Z",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "R\\le2A+1",
+          "fallback": "Remove the signed gap from the right side.",
+          "plain": "Remove the signed gap from the right side.",
+          "relationship": "Treat negative regret immediately and absorb the rest.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Keep the threshold B and its natural floor N. A is the uniform cap cost through the first N places. The comparison cost M is nonnegative. The quantity R denotes signed regret.",
+            "assumptions": "A and M are nonnegative and R satisfies the implicit inequality.",
+            "parameters": "Every real signed gap.",
+            "guarantee": "Remove the signed gap from the right side.",
+            "evaluation": "What if the comparator costs more than the learner?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient at zero cost is still only one half."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A learner that beats the comparator",
+        "intro": "Take M equal to two, Z equal to one and a nonnegative prefix bound.",
+        "steps": [
+          {
+            "title": "Subtract",
+            "detail": "The learner paid one less than the comparator.",
+            "math": "R=1-2=-1",
+            "fallback": "The signed gap can be negative."
+          },
+          {
+            "title": "Price the loss charge",
+            "detail": "Its numerator is still positive.",
+            "math": "Z/(2(1+M))=1/6",
+            "fallback": "The two signs serve different roles."
+          },
+          {
+            "title": "Use the final estimate",
+            "detail": "The proposed right side is nonnegative.",
+            "math": "-1\\le2A+1",
+            "fallback": "No lower bound on R was required."
+          }
+        ],
+        "takeaway": "Only positive regret can make the upper estimate difficult.",
+        "boundary": "An absolute-value bound on regret would require a different argument."
+      },
+      "proof_bridge": {
+        "title": "Absorb the positive part",
+        "summary": "Suppose first the signed regret is nonnegative. The negative case follows immediately.",
+        "steps": [
+          {
+            "title": "Substitute",
+            "detail": "The comparator appears once inside Z.",
+            "math": "Z=R+M",
+            "fallback": "There is no randomness in this identity."
+          },
+          {
+            "title": "Use the discount on Z",
+            "detail": "The regret contributes at most half itself.",
+            "math": "\\frac{R+M}{2(1+M)}\\le\\frac{R+1}2",
+            "fallback": "Nonnegative M controls both fractions."
+          },
+          {
+            "title": "Rearrange",
+            "detail": "Subtract half the regret and double.",
+            "math": "R\\le2A+1",
+            "fallback": "The added one comes from a uniform relaxation. At M equal to zero, direct absorption gives R at most twice A."
+          }
+        ],
+        "boundary": "The proof may overcount the early losses. This is safe because all these losses have been made nonnegative."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 38 / PDF p. 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "sections": "Harmonic bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "Played loss and regret"
+        }
+      ]
+    },
+    {
+      "slug": "online-curved-cost",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.3, the explicit logarithmic estimate"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "The explicit function of M in the guarantee."
+        },
+        {
+          "term": "C",
+          "meaning": "Its value at zero, determined by μ, s and G."
+        },
+        {
+          "term": "a",
+          "meaning": "G squared divided by μ."
+        },
+        {
+          "term": "M",
+          "meaning": "A nonnegative comparator cost."
+        }
+      ],
+      "algorithm": {
+        "title": "Identify the constant",
+        "kind": "Keep the constant before taking the large-cost limit.",
+        "steps": [
+          {
+            "title": "Expand the log",
+            "detail": "The two factors in B are positive.",
+            "math": "\\log B=\\log(1+2s/\\mu)+\\log(1+M)",
+            "fallback": "The first term is independent of M."
+          },
+          {
+            "title": "Group fixed terms",
+            "detail": "The offset includes the one from absorption.",
+            "math": "C=a(1+\\log(1+2s/\\mu))+1",
+            "fallback": "This constant is positive."
+          },
+          {
+            "title": "Keep the growing part",
+            "detail": "The resulting price depends on the comparator through one logarithm.",
+            "math": "K(M)=C+a\\log(1+M)",
+            "fallback": "No horizon appears here."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.curved_log_cost",
+        "BanditRL.OnlineSubgradientPolicy.curved_log_order"
+      ],
+      "source_theorems": [
+        {
+          "label": "Finite estimate",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "Z-M\\le K(M)",
+          "fallback": "The weighted estimate implies the complete comparator bound.",
+          "plain": "The weighted estimate implies the complete comparator bound.",
+          "relationship": "Insert the two charges and absorb Z minus M.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take μ positive, s and M nonnegative and write G for a bound on the support norms. The scalar regret is the played sum Z minus M. Suppose it is no greater than the weighted sum of squared support sizes.",
+            "assumptions": "The weighted sum dominates the signed gap.",
+            "parameters": "Any horizon with the stated square bounds.",
+            "guarantee": "The weighted estimate implies the complete comparator bound.",
+            "evaluation": "Can one constant times log of one plus M cover M equal to zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator need not minimize the losses."
+          }
+        },
+        {
+          "label": "Logarithmic growth",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "K(M)\\le(C/\\log 2+a)\\log(1+M)",
+          "fallback": "A pure logarithmic estimate suffices at large comparator cost.",
+          "plain": "A pure logarithmic estimate suffices at large comparator cost.",
+          "relationship": "Bound the constant by a multiple of log of one plus M.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take μ positive, s and M nonnegative and write G for a bound on the support norms. The scalar regret is the played sum Z minus M. Suppose it is no greater than the weighted sum of squared support sizes.",
+            "assumptions": "M at least one with fixed model constants.",
+            "parameters": "Every real cost in the stated range.",
+            "guarantee": "A pure logarithmic estimate suffices at large comparator cost.",
+            "evaluation": "Can one constant times log of one plus M cover M equal to zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate is one-sided."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An initial payment",
+        "intro": "Suppose the learner pays one in the first and only round. A comparator pays zero. Set G and μ and s all equal to two.",
+        "steps": [
+          {
+            "title": "Read the signed gap",
+            "detail": "The comparator has no loss to subtract.",
+            "math": "R=1-0=1",
+            "fallback": "A positive first-round cost is possible."
+          },
+          {
+            "title": "Evaluate the growing term",
+            "detail": "At M equal to zero it vanishes.",
+            "math": "2\\log(1+0)=0",
+            "fallback": "No finite coefficient changes this."
+          },
+          {
+            "title": "Evaluate the complete estimate",
+            "detail": "The constant covers the first payment.",
+            "math": "K(0)=2(1+\\log 3)+1",
+            "fallback": "A projected square example realizes this gap."
+          }
+        ],
+        "takeaway": "Large-cost growth and the zero-cost endpoint answer different questions.",
+        "boundary": "The coefficient in the pure logarithmic form depends on the model constants."
+      },
+      "proof_bridge": {
+        "title": "Pass to a pure logarithm",
+        "summary": "When M is at least one, the logarithm is bounded away from zero.",
+        "steps": [
+          {
+            "title": "Compare the logs",
+            "detail": "Use monotonicity on positive inputs.",
+            "math": "\\log 2\\le\\log(1+M)",
+            "fallback": "The lower bound is strictly positive."
+          },
+          {
+            "title": "Include the constant",
+            "detail": "Multiply by a nonnegative coefficient.",
+            "math": "C\\le\\frac C{\\log 2}\\log(1+M)",
+            "fallback": "This is the only step using M at least one."
+          },
+          {
+            "title": "Combine",
+            "detail": "Add the original logarithmic part.",
+            "math": "K(M)\\le(C/\\log 2+a)\\log(1+M)",
+            "fallback": "This gives a constant independent of both M and T."
+          }
+        ],
+        "boundary": "The bound controls signed regret from above. It gives an additive constant at zero loss."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "Cost of the comparator"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 38 / PDF p. 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "sections": "Common curvature"
+        }
+      ]
+    },
+    {
+      "slug": "online-curved-energy",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 43 / PDF p. 55",
+        "pdf_page": 55,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 4.26 and Theorem 4.7 applied to Problem 4.3"
+      },
+      "notation": [
+        {
+          "term": "bₜ",
+          "meaning": "A real global lower bound for loss t."
+        },
+        {
+          "term": "zₜ",
+          "meaning": "The played loss above its floor."
+        },
+        {
+          "term": "M",
+          "meaning": "The fixed decision's cumulative cost above the same floors."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "The vector actually selected at the played point."
+        }
+      ],
+      "algorithm": {
+        "title": "Normalize the costs",
+        "kind": "Subtract the same floor on both sides of each comparison.",
+        "steps": [
+          {
+            "title": "Choose a floor",
+            "detail": "Use any lower bound valid at every input.",
+            "math": "b_t\\le\\inf_x\\ell_t(x)",
+            "fallback": "It need not be attained."
+          },
+          {
+            "title": "Subtract it twice",
+            "detail": "Both adjusted losses are nonnegative.",
+            "math": "z_t=\\ell_t(x_t)-b_t",
+            "fallback": "Use the same b at the comparator."
+          },
+          {
+            "title": "Bound the selected support",
+            "detail": "Replace the infimum by the smaller floor.",
+            "math": "\\|g_t\\|^2\\le2s z_t",
+            "fallback": "The definition applies to every global support."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.curved_shifted_energy",
+        "BanditRL.OnlineSubgradientPolicy.curved_small_loss"
+      ],
+      "source_theorems": [
+        {
+          "label": "Energy above a floor",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "0\\le z_t,\\quad\\|g_t\\|^2\\le2s z_t",
+          "fallback": "The shifted played loss controls the selected support.",
+          "plain": "The shifted played loss controls the selected support.",
+          "relationship": "Use feasibility and the Euclidean dual identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set in finite-dimensional Euclidean space, proper self-bounded losses and a legal support at each played point. A real lower bound b applies to each entire loss function, and may vary by round.",
+            "assumptions": "A global per-round floor and legal feedback.",
+            "parameters": "Every index before the horizon.",
+            "guarantee": "The shifted played loss controls the selected support.",
+            "evaluation": "Does a baseline change the competitor cost used inside the logarithm?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Curvature is unnecessary for this step."
+          }
+        },
+        {
+          "label": "Pathwise cap",
+          "pages": "printed 43 / PDF 55",
+          "pdf_page": 55,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=55",
+          "math": "R\\le K(M)",
+          "fallback": "A cap on the selected supports is sufficient.",
+          "plain": "A cap on the selected supports is sufficient.",
+          "relationship": "Insert the common modulus into the weighted regret estimate and cancel identical offsets.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set in finite-dimensional Euclidean space, proper self-bounded losses and a legal support at each played point. A real lower bound b applies to each entire loss function, and may vary by round.",
+            "assumptions": "Common positive curvature and cap on the realized support norms.",
+            "parameters": "Every feasible fixed comparison point.",
+            "guarantee": "A cap on the selected supports is sufficient.",
+            "evaluation": "Does a baseline change the competitor cost used inside the logarithm?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No comparator data enter the selection policy."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two choices of floor",
+        "intro": "Take three copies of the real square loss and compare with zero.",
+        "steps": [
+          {
+            "title": "Use the exact floor",
+            "detail": "The loss at zero is zero.",
+            "math": "M=0",
+            "fallback": "Choose b equal to zero."
+          },
+          {
+            "title": "Use a lower floor",
+            "detail": "Subtract minus one from each loss.",
+            "math": "M=1+1+1=3",
+            "fallback": "The new comparator cost is larger."
+          },
+          {
+            "title": "Keep the gap",
+            "detail": "At any played point the offset cancels.",
+            "math": "(x^2+1)-(0+1)=x^2",
+            "fallback": "The bound changes even though regret does not."
+          }
+        ],
+        "takeaway": "A looser floor is safe and can increase the upper estimate.",
+        "boundary": "Only the proof needs these floor values. The update still uses the actual chosen support."
+      },
+      "proof_bridge": {
+        "title": "Use the actual path",
+        "summary": "The general weighted regret estimate already handles the legal realized supports.",
+        "steps": [
+          {
+            "title": "Verify feasibility",
+            "detail": "Every projected point lies in the domain.",
+            "math": "x_t\\in V",
+            "fallback": "The self-bound is available there."
+          },
+          {
+            "title": "Cancel the offsets",
+            "detail": "Let Z denote the sum of the played adjusted losses.",
+            "math": "R=Z-M",
+            "fallback": "Both trajectories in the comparison use the same sequence of floors."
+          },
+          {
+            "title": "Apply the scalar estimate",
+            "detail": "The selected vectors meet the cap and the self-bound.",
+            "math": "R\\le K(M)",
+            "fallback": "The time-dependent coefficient is exactly the inverse cumulative curvature."
+          }
+        ],
+        "boundary": "The floor must bound the function on the full ambient space. A minimum over only the feasible carrier can be higher."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 37 / PDF p. 49",
+          "pdf_page": 49,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=49",
+          "sections": "Weighted regret"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 49 / PDF p. 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "sections": "Problem 4.3"
+        }
+      ]
+    },
+    {
+      "slug": "online-curved-logarithm",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 49 / PDF p. 61",
+        "pdf_page": 61,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 4.3 under the Lipschitz condition of Corollary 4.8"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "A common Lipschitz constant on open neighborhoods."
+        },
+        {
+          "term": "μ",
+          "meaning": "A positive lower bound on the strong convexity moduli."
+        },
+        {
+          "term": "M",
+          "meaning": "The sum of the losses at one fixed feasible decision."
+        },
+        {
+          "term": "R",
+          "meaning": "The realized cumulative regret against that decision."
+        }
+      ],
+      "algorithm": {
+        "title": "Play before observing",
+        "kind": "The step knows only the round and the common curvature.",
+        "steps": [
+          {
+            "title": "Predict",
+            "detail": "Use the current point in the carrier.",
+            "math": "x_i\\in V",
+            "fallback": "The first one-based index is one."
+          },
+          {
+            "title": "Observe and select",
+            "detail": "Take a valid global subgradient at that point.",
+            "math": "g_i\\in\\partial\\ell_i(x_i)",
+            "fallback": "The policy can depend on past observations."
+          },
+          {
+            "title": "Project",
+            "detail": "Use the inverse of the summed curvature through this round.",
+            "math": "x_{i+1}=\\Pi_V(x_i-g_i/(\\mu i))",
+            "fallback": "This expression has no comparator cost."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineSubgradientPolicy.problem_4_3",
+        "BanditRL.OnlineSubgradientPolicy.problem_4_3_large"
+      ],
+      "source_theorems": [
+        {
+          "label": "Every nonnegative cost",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "R\\le K(M)",
+          "fallback": "A logarithmic term and a fixed offset bound the regret.",
+          "plain": "A logarithmic term and a fixed offset bound the regret.",
+          "relationship": "Use the open-set support lemma on the actual path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use globally nonnegative losses and a common closed convex decision domain in finite-dimensional Euclidean space. Each loss has strong convexity μ there, self-bound s there and Lipschitz constant L on an open neighborhood of the domain. Take μ positive and s nonnegative.",
+            "assumptions": "Global nonnegativity and the stated regularity.",
+            "parameters": "Any horizon with the reciprocal curvature rate.",
+            "guarantee": "A logarithmic term and a fixed offset bound the regret.",
+            "evaluation": "Which assumption bounds supports at a boundary point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "One bound holds for every feasible fixed comparator."
+          }
+        },
+        {
+          "label": "Large comparator cost",
+          "pages": "printed 49 / PDF 61",
+          "pdf_page": 61,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=61",
+          "math": "R\\le C_{\\rm large}\\log(1+M)",
+          "fallback": "An explicit coefficient suffices from cost one onwards.",
+          "plain": "An explicit coefficient suffices from cost one onwards.",
+          "relationship": "Absorb the constant using log two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use globally nonnegative losses and a common closed convex decision domain in finite-dimensional Euclidean space. Each loss has strong convexity μ there, self-bound s there and Lipschitz constant L on an open neighborhood of the domain. Take μ positive and s nonnegative.",
+            "assumptions": "The same assumptions and M at least one.",
+            "parameters": "Any feasible comparison decision.",
+            "guarantee": "An explicit coefficient suffices from cost one onwards.",
+            "evaluation": "Which assumption bounds supports at a boundary point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A hindsight choice of comparator is valid."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why an additive term remains",
+        "intro": "Take the squared loss on the unit interval and start at one. Choose zero as the comparator.",
+        "steps": [
+          {
+            "title": "Check regularity",
+            "detail": "The square has slope twice the point.",
+            "math": "g=2x,\\quad g^2=4x^2",
+            "fallback": "Curvature and the self-bound constant are both two."
+          },
+          {
+            "title": "Control the boundary",
+            "detail": "On the open interval from minus one to two the absolute slope stays below four.",
+            "math": "|g|\\le4",
+            "fallback": "The interval contains the entire carrier."
+          },
+          {
+            "title": "Pay before updating",
+            "detail": "The first loss is one and the comparator pays zero.",
+            "math": "R_1=1,\\quad M=0",
+            "fallback": "Any finite multiple of log of one plus zero would vanish."
+          }
+        ],
+        "takeaway": "The explicit finite bound also works when the comparator pays nothing.",
+        "boundary": "A Lipschitz bound on a closed set alone need not control every global support on its boundary."
+      },
+      "proof_bridge": {
+        "title": "Recover the exercise guarantee",
+        "summary": "Use the legal supports, with the same open-set convention as the earlier logarithmic regret result.",
+        "steps": [
+          {
+            "title": "Use the open set",
+            "detail": "Local perturbations around each played point are available.",
+            "math": "\\|g_i\\|\\le L",
+            "fallback": "The open set may vary with i."
+          },
+          {
+            "title": "Set all floors to zero",
+            "detail": "Apply the shifted bound with the unmodified comparator total.",
+            "math": "R\\le K(0)+(L^2/\\mu)\\log(1+M)",
+            "fallback": "The first term is independent of the horizon."
+          },
+          {
+            "title": "Read the order",
+            "detail": "When M is at least one, the offset fits into a logarithmic multiple.",
+            "math": "R\\le C_{\\rm large}\\log(1+M)",
+            "fallback": "The large-cost coefficient is K(0)/log 2 plus L squared divided by μ."
+          }
+        ],
+        "boundary": "This uses an open neighborhood to bound arbitrary global supports. The coefficient of the inverse-time rate is fixed by the common curvature."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 38 / PDF p. 50",
+          "pdf_page": 50,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=50",
+          "sections": "Lipschitz hypothesis"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 44 / PDF p. 56",
+          "pdf_page": 56,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
+          "sections": "Comparator normalization"
+        }
+      ]
     }
   ]
 }

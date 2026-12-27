@@ -15264,6 +15264,111 @@
         "The problem imposes no uniform target or residual bound. A horizon-independent logarithmic coefficient requires extra control."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-loss-boundary",
+      "title": "Where should the harmonic estimate stop?",
+      "short_title": "Use the comparator's cost in the proof alone.",
+      "summary": "A uniform bound is effective early in the run. The self-bound is more useful once the reciprocal step is small. A floor separates these two arguments.",
+      "audience": "Readers seeking a guarantee that can stay small over long horizons.",
+      "completion_definition": "Choose a proof threshold and bound each charge at and beyond its first late index.",
+      "learning_goals": [
+        "Set the scale.",
+        "Round down.",
+        "Switch bounds."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineLossBoundary.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The learner never uses this threshold to choose its rate. The argument relies on two different estimates of the same squared norm."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-loss-charges",
+      "title": "How do we remove the learner's own loss?",
+      "short_title": "Move the part proportional to regret back to the left.",
+      "summary": "The first charge is harmonic only up to the cutoff. The second depends on the learner's entire cost. Its coefficient is small enough to obtain a bound in terms of the comparator alone.",
+      "audience": "Readers tracking the learner cost on the right of a regret inequality.",
+      "completion_definition": "Sum the two charges and eliminate the learner cost without assuming nonnegative regret.",
+      "learning_goals": [
+        "Restrict the prefix.",
+        "Use the harmonic estimate.",
+        "Add the loss terms."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineLossCharges.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The proof may overcount the early losses. This is safe because all these losses have been made nonnegative."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-curved-cost",
+      "title": "What happens at zero comparator loss?",
+      "short_title": "Keep the constant before taking the large-cost limit.",
+      "summary": "The cutoff is a product of a parameter term and a comparator term. Expanding its logarithm separates a fixed cost from the part that grows with M.",
+      "audience": "Readers translating asymptotic notation into a finite inequality.",
+      "completion_definition": "Derive the full upper estimate and a pure logarithmic coefficient on the region M at least one.",
+      "learning_goals": [
+        "Expand the log.",
+        "Group fixed terms.",
+        "Keep the growing part."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineCurvedCost.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The bound controls signed regret from above. It gives an additive constant at zero loss."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-curved-energy",
+      "title": "Which losses may be shifted?",
+      "short_title": "Subtract the same floor on both sides of each comparison.",
+      "summary": "A global floor controls every support through self-boundedness. Subtracting that floor from both decisions leaves the realized regret unchanged.",
+      "audience": "Readers using losses whose global lower bounds are nonzero.",
+      "completion_definition": "Control the selected energy and prove a pathwise small-loss bound with round-specific floors.",
+      "learning_goals": [
+        "Choose a floor.",
+        "Subtract it twice.",
+        "Bound the selected support."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineCurvedEnergy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The floor must bound the function on the full ambient space. A minimum over only the feasible carrier can be higher."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-curved-logarithm",
+      "title": "How can the guarantee depend on the comparator without knowing it?",
+      "short_title": "The step knows only the round and the common curvature.",
+      "summary": "Projected descent uses the current feedback. The comparison cost enters the proof after play and controls how many terms need the uniform norm estimate.",
+      "audience": "Readers choosing a rate before seeing the losses.",
+      "completion_definition": "Prove the additive bound for every comparator cost and the logarithmic bound for cost at least one.",
+      "learning_goals": [
+        "Predict.",
+        "Observe and select.",
+        "Project."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineCurvedLogarithm.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This uses an open neighborhood to bound arbitrary global supports. The coefficient of the inverse-time rate is fixed by the common curvature."
+      ],
+      "status": "compiled"
     }
   ]
 }

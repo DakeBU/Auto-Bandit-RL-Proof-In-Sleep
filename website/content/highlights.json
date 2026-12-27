@@ -49180,6 +49180,224 @@
         "BanditRL.OnlineSubgradientPolicy.vector_square_update",
         "BanditRL.OnlineSubgradientPolicy.vector_square_regret"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.loss_boundary_one",
+      "title": "Positive threshold",
+      "chapter": "online-loss-boundary",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The real cutoff is at least one.",
+      "math": "B\\ge1",
+      "intuition": "Bound each factor below.",
+      "why": "A uniform bound is effective early in the run. The self-bound is more useful once the reciprocal step is small. A floor separates these two arguments.",
+      "position": "Positive threshold",
+      "proof_idea": "Bound each factor below.",
+      "lean_notes": "This includes s and M both zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.late_loss_charge",
+      "title": "Late round",
+      "chapter": "online-loss-boundary",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Charge only a fraction of the played loss.",
+      "math": "x^2/d\\le z/(2(1+M))",
+      "intuition": "Compare j+1 with the real threshold and multiply by nonnegative factors.",
+      "why": "A uniform bound is effective early in the run. The self-bound is more useful once the reciprocal step is small. A floor separates these two arguments.",
+      "position": "Late round",
+      "proof_idea": "Compare j+1 with the real threshold and multiply by nonnegative factors.",
+      "lean_notes": "Use the late rule at the floor itself.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.two_loss_charges",
+      "title": "Two charges",
+      "chapter": "online-loss-boundary",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "One inequality works on both sides of the split.",
+      "math": "x^2/d\\le{\\bf1}_{j<N}G^2/d+\\frac z{2(1+M)}",
+      "intuition": "Use the cap before the floor and the late argument afterwards.",
+      "why": "A uniform bound is effective early in the run. The self-bound is more useful once the reciprocal step is small. A floor separates these two arguments.",
+      "position": "Two charges",
+      "proof_idea": "Use the cap before the floor and the late argument afterwards.",
+      "lean_notes": "The loss charge is allowed on every round.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.late_loss_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.early_harmonic_cost",
+      "title": "Early price",
+      "chapter": "online-loss-charges",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Limit the harmonic part by its cutoff.",
+      "math": "\\sum_{t<T,\\,t<N}\\frac{G^2}{2\\mu(t+1)}\\le A",
+      "intuition": "Fill the truncated prefix up to N, then apply the harmonic bound.",
+      "why": "The first charge is harmonic only up to the cutoff. The second depends on the learner's entire cost. Its coefficient is small enough to obtain a bound in terms of the comparator alone.",
+      "position": "Early price",
+      "proof_idea": "Fill the truncated prefix up to N, then apply the harmonic bound.",
+      "lean_notes": "There is no log of an empty horizon.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.loss_boundary_one",
+        "BanditRL.OnlineSubgradientPolicy.harmonic_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.split_harmonic_cost",
+      "title": "Sum of charges",
+      "chapter": "online-loss-charges",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The squared sizes are paid for by a prefix and the total played cost.",
+      "math": "\\sum_{t<T}\\frac{c_t^2}{2\\mu(t+1)}\\le A+\\frac Z{2(1+M)}",
+      "intuition": "Sum the pointwise upper bounds.",
+      "why": "The first charge is harmonic only up to the cutoff. The second depends on the learner's entire cost. Its coefficient is small enough to obtain a bound in terms of the comparator alone.",
+      "position": "Sum of charges",
+      "proof_idea": "Sum the pointwise upper bounds.",
+      "lean_notes": "The self-bound is required at the actual points.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.early_harmonic_cost",
+        "BanditRL.OnlineSubgradientPolicy.two_loss_charges"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.absorb_played_charge",
+      "title": "Eliminate Z",
+      "chapter": "online-loss-charges",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Remove the signed gap from the right side.",
+      "math": "R\\le2A+1",
+      "intuition": "Treat negative regret immediately and absorb the rest.",
+      "why": "The first charge is harmonic only up to the cutoff. The second depends on the learner's entire cost. Its coefficient is small enough to obtain a bound in terms of the comparator alone.",
+      "position": "Eliminate Z",
+      "proof_idea": "Treat negative regret immediately and absorb the rest.",
+      "lean_notes": "The coefficient at zero cost is still only one half.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.curved_log_cost",
+      "title": "Finite estimate",
+      "chapter": "online-curved-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The weighted estimate implies the complete comparator bound.",
+      "math": "Z-M\\le K(M)",
+      "intuition": "Insert the two charges and absorb Z minus M.",
+      "why": "The cutoff is a product of a parameter term and a comparator term. Expanding its logarithm separates a fixed cost from the part that grows with M.",
+      "position": "Finite estimate",
+      "proof_idea": "Insert the two charges and absorb Z minus M.",
+      "lean_notes": "The comparator need not minimize the losses.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.split_harmonic_cost",
+        "BanditRL.OnlineSubgradientPolicy.absorb_played_charge",
+        "BanditRL.OnlineSubgradientPolicy.loss_boundary_one"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.curved_log_order",
+      "title": "Logarithmic growth",
+      "chapter": "online-curved-cost",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A pure logarithmic estimate suffices at large comparator cost.",
+      "math": "K(M)\\le(C/\\log 2+a)\\log(1+M)",
+      "intuition": "Bound the constant by a multiple of log of one plus M.",
+      "why": "The cutoff is a product of a parameter term and a comparator term. Expanding its logarithm separates a fixed cost from the part that grows with M.",
+      "position": "Logarithmic growth",
+      "proof_idea": "Bound the constant by a multiple of log of one plus M.",
+      "lean_notes": "The estimate is one-sided.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.curved_shifted_energy",
+      "title": "Energy above a floor",
+      "chapter": "online-curved-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The shifted played loss controls the selected support.",
+      "math": "0\\le z_t,\\quad\\|g_t\\|^2\\le2s z_t",
+      "intuition": "Use feasibility and the Euclidean dual identity.",
+      "why": "A global floor controls every support through self-boundedness. Subtracting that floor from both decisions leaves the realized regret unchanged.",
+      "position": "Energy above a floor",
+      "proof_idea": "Use feasibility and the Euclidean dual identity.",
+      "lean_notes": "Curvature is unnecessary for this step.",
+      "dependencies": [
+        "BanditRL.OnlineSmallLoss.self_gap",
+        "BanditRL.OnlineSmallLoss.self_lower",
+        "BanditRL.OnlineConvex.euclidean_dual"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.curved_small_loss",
+      "title": "Pathwise cap",
+      "chapter": "online-curved-energy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A cap on the selected supports is sufficient.",
+      "math": "R\\le K(M)",
+      "intuition": "Insert the common modulus into the weighted regret estimate and cancel identical offsets.",
+      "why": "A global floor controls every support through self-boundedness. Subtracting that floor from both decisions leaves the realized regret unchanged.",
+      "position": "Pathwise cap",
+      "proof_idea": "Insert the common modulus into the weighted regret estimate and cancel identical offsets.",
+      "lean_notes": "No comparator data enter the selection policy.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.curved_shifted_energy",
+        "BanditRL.OnlineSubgradientPolicy.theorem_4_7",
+        "BanditRL.OnlineSubgradientPolicy.curved_log_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.problem_4_3",
+      "title": "Every nonnegative cost",
+      "chapter": "online-curved-logarithm",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A logarithmic term and a fixed offset bound the regret.",
+      "math": "R\\le K(M)",
+      "intuition": "Use the open-set support lemma on the actual path.",
+      "why": "Projected descent uses the current feedback. The comparison cost enters the proof after play and controls how many terms need the uniform norm estimate.",
+      "position": "Every nonnegative cost",
+      "proof_idea": "Use the open-set support lemma on the actual path.",
+      "lean_notes": "One bound holds for every feasible fixed comparator.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.support_open",
+        "BanditRL.OnlineSubgradientPolicy.curved_small_loss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineSubgradientPolicy.problem_4_3_large",
+      "title": "Large comparator cost",
+      "chapter": "online-curved-logarithm",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "An explicit coefficient suffices from cost one onwards.",
+      "math": "R\\le C_{\\rm large}\\log(1+M)",
+      "intuition": "Absorb the constant using log two.",
+      "why": "Projected descent uses the current feedback. The comparison cost enters the proof after play and controls how many terms need the uniform norm estimate.",
+      "position": "Large comparator cost",
+      "proof_idea": "Absorb the constant using log two.",
+      "lean_notes": "A hindsight choice of comparator is valid.",
+      "dependencies": [
+        "BanditRL.OnlineSubgradientPolicy.problem_4_3",
+        "BanditRL.OnlineSubgradientPolicy.curved_log_order"
+      ]
     }
   ]
 }

@@ -857,3 +857,8 @@ import Tests.NaturalAccuracy
 import Tests.OnlineVectorSquare
 import Tests.OnlineVectorDescent
 import Tests.OnlineVectorResidual
+import Tests.OnlineLossBoundary
+import Tests.OnlineLossCharges
+import Tests.OnlineCurvedCost
+import Tests.OnlineCurvedEnergy
+import Tests.OnlineCurvedLogarithm

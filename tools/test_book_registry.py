@@ -78,6 +78,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-box-sample", "online-box-empirical", "online-box-sampling-rate", "online-box-convergence",
     "online-leader-cost", "online-leader-path",
     "online-vector-square", "online-vector-descent", "online-vector-residual",
+    "online-loss-boundary", "online-loss-charges", "online-curved-cost", "online-curved-energy", "online-curved-logarithm",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -4580,6 +4581,35 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-vector-residual", (
                 "vector_square_regret", "vector_square_bounded", "problem_4_2",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineSubgradientPolicy." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_logarithmic_comparator_cost_for_curved_projected_updates_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-loss-boundary", (
+                "loss_boundary_one", "late_loss_charge", "two_loss_charges",
+                "lossBoundary",
+            )),
+            ("online-loss-charges", (
+                "early_harmonic_cost", "split_harmonic_cost", "absorb_played_charge",
+            )),
+            ("online-curved-cost", (
+                "curved_log_cost", "curved_log_order", "curvedLogBound",
+            )),
+            ("online-curved-energy", (
+                "curved_shifted_energy", "curved_small_loss", "costAbove",
+            )),
+            ("online-curved-logarithm", (
+                "problem_4_3", "problem_4_3_large",
             )),
         ):
             chapter = "teaching:" + slug

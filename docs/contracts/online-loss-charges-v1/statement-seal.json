@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.3, adding the prefix and the tail, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Keep the threshold B and its natural floor N. A is the uniform cap cost through the first N places. The comparison cost M is nonnegative. The quantity R denotes signed regret.",
+    "Use a common nonnegative floor-adjusted loss convention."
+  ],
+  "representation": [
+    "The proof may overcount the early losses. This is safe because all these losses have been made nonnegative.",
+    "The scalar absorption has no horizon parameter."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.early_harmonic_cost": {
+      "header": "theorem early_harmonic_cost (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s) (G M : ℝ) (hM : 0 ≤ M) (T : ℕ) :\n    (∑ t ∈ range T, if t < ⌊lossBoundary μ s M⌋₊ then G^2 / (2*μ*((t:ℝ)+1)) else 0) ≤\n      G^2/(2*μ) * (1 + Real.log (lossBoundary μ s M))",
+      "sha256": "85376a1a2745c8ad29250d34e8ff87f9deb149f15f97d8ae783c52bbae9ddf5d"
+    },
+    "BanditRL.OnlineSubgradientPolicy.split_harmonic_cost": {
+      "header": "theorem split_harmonic_cost (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s) (G M : ℝ) (hM : 0 ≤ M)\n    (T : ℕ) (c z : ℕ → ℝ) (hz : ∀ t < T, 0 ≤ z t)\n    (hg : ∀ t < T, c t ^ 2 ≤ G^2) (he : ∀ t < T, c t ^ 2 ≤ 2*s*z t) :\n    (∑ t ∈ range T, c t ^ 2 / (2*μ*((t:ℝ)+1))) ≤\n      G^2/(2*μ) * (1 + Real.log (lossBoundary μ s M)) + (∑ t ∈ range T, z t) / (2*(1+M))",
+      "sha256": "99167aa586e28472cccd253e01410e06a7d63ca3aebac0fee2bd4eda6f25f92b"
+    },
+    "BanditRL.OnlineSubgradientPolicy.absorb_played_charge": {
+      "header": "theorem absorb_played_charge (A M R : ℝ) (ha : 0 ≤ A) (hM : 0 ≤ M)\n    (h : R ≤ A + (R+M)/(2*(1+M))) :\n    R ≤ 2*A + 1",
+      "sha256": "3db006d4defb53d463acdf55ee3e8d4d87b731a0c2598056ce7796ee581eb2a6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLossCharges.lean": "dc2509c7da30af6c3c52d79e47a213d736789b0706fa5087db13ef3f1868a9de"
+  },
+  "blind_packet_sha256": "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5",
+  "packet_digests": [
+    "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5"
+  ],
+  "reviewed_statement": "theorem early_harmonic_cost (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s) (G M : ℝ) (hM : 0 ≤ M) (T : ℕ) :\n    (∑ t ∈ range T, if t < ⌊lossBoundary μ s M⌋₊ then G^2 / (2*μ*((t:ℝ)+1)) else 0) ≤\n      G^2/(2*μ) * (1 + Real.log (lossBoundary μ s M))\n\ntheorem split_harmonic_cost (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s) (G M : ℝ) (hM : 0 ≤ M)\n    (T : ℕ) (c z : ℕ → ℝ) (hz : ∀ t < T, 0 ≤ z t)\n    (hg : ∀ t < T, c t ^ 2 ≤ G^2) (he : ∀ t < T, c t ^ 2 ≤ 2*s*z t) :\n    (∑ t ∈ range T, c t ^ 2 / (2*μ*((t:ℝ)+1))) ≤\n      G^2/(2*μ) * (1 + Real.log (lossBoundary μ s M)) + (∑ t ∈ range T, z t) / (2*(1+M))\n\ntheorem absorb_played_charge (A M R : ℝ) (ha : 0 ≤ A) (hM : 0 ≤ M)\n    (h : R ≤ A + (R+M)/(2*(1+M))) :\n    R ≤ 2*A + 1",
+  "correspondence": "The argument gives a deterministic upper bound on signed regret."
+}

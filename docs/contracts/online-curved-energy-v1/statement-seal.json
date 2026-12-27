@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 4.26 and Theorem 4.7 applied to Problem 4.3, printed p. 43 / PDF p. 55",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=55"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a nonempty closed convex set in finite-dimensional Euclidean space, proper self-bounded losses and a legal support at each played point. A real lower bound b applies to each entire loss function, and may vary by round.",
+    "Take a common curvature in the original projected step."
+  ],
+  "representation": [
+    "The floor must bound the function on the full ambient space. A minimum over only the feasible carrier can be higher.",
+    "The lower bound is global and the supports are global."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.curved_shifted_energy": {
+      "header": "theorem curved_shifted_energy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ s : ℝ) (_hm : 0 < μ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hp : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (b : ℕ → ℝ) (hb : ∀ t < T, ∀ y, (b t : EReal) ≤ loss t y)\n    (t : ℕ) (ht : t < T) :\n    0 ≤ (loss t (output V (curvedStep (fun _ => μ)) loss x₁ p t)).toReal - b t ∧\n    ‖selected V (curvedStep (fun _ => μ)) loss x₁ p t‖^2 ≤\n      2*s*((loss t (output V (curvedStep (fun _ => μ)) loss x₁ p t)).toReal - b t)",
+      "sha256": "71e714954d53c37d51c522763633a57651183e40e548ba9e4d1591a89aed2bed"
+    },
+    "BanditRL.OnlineSubgradientPolicy.curved_small_loss": {
+      "header": "theorem curved_small_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hp : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (b : ℕ → ℝ) (hb : ∀ t < T, ∀ y, (b t : EReal) ≤ loss t y)\n    (G : ℝ) (hg : ∀ t < T, ‖selected V (curvedStep (fun _ => μ)) loss x₁ p t‖ ≤ G)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      curvedLogBound μ s G (costAbove loss b u T)",
+      "sha256": "cc3ded3a7a63b40141883ceec2071a3d66990e31acd85803d5fe4c89d1cc9d74"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineCurvedEnergy.lean": "b531e5f57f8a78ce5a5e0f62a010826b2befa615d6efb1108fb5d7b2958bed75"
+  },
+  "blind_packet_sha256": "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5",
+  "packet_digests": [
+    "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5"
+  ],
+  "reviewed_statement": "theorem curved_shifted_energy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ s : ℝ) (_hm : 0 < μ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hp : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (b : ℕ → ℝ) (hb : ∀ t < T, ∀ y, (b t : EReal) ≤ loss t y)\n    (t : ℕ) (ht : t < T) :\n    0 ≤ (loss t (output V (curvedStep (fun _ => μ)) loss x₁ p t)).toReal - b t ∧\n    ‖selected V (curvedStep (fun _ => μ)) loss x₁ p t‖^2 ≤\n      2*s*((loss t (output V (curvedStep (fun _ => μ)) loss x₁ p t)).toReal - b t)\n\ntheorem curved_small_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hp : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (b : ℕ → ℝ) (hb : ∀ t < T, ∀ y, (b t : EReal) ≤ loss t y)\n    (G : ℝ) (hg : ∀ t < T, ‖selected V (curvedStep (fun _ => μ)) loss x₁ p t‖ ≤ G)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      curvedLogBound μ s G (costAbove loss b u T)",
+  "correspondence": "The result applies even if only the selected path has a norm cap."
+}
