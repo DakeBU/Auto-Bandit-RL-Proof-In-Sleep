@@ -50402,6 +50402,159 @@
         "BanditRLProof.PolicyGradient.direct_kernel_mass",
         "BanditRLProof.PolicyGradient.direct_injective"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_horizon_cost",
+      "title": "Inverse discount",
+      "chapter": "rl-chain-candidate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Identify the effective return scale.",
+      "math": "1/(1-c)=H+1",
+      "intuition": "Use the discount gap identity.",
+      "why": "An upper bound on terminal payoff suffices. The shared value equations then let us apply the scalar estimate to the actual candidate, even when some terminal visits earn nothing.",
+      "position": "Inverse discount",
+      "proof_idea": "Use the discount gap identity.",
+      "lean_notes": "This includes H equal to zero.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_discount_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_candidate_cap",
+      "title": "State range",
+      "chapter": "rl-chain-candidate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Bound the actual discounted value at any state.",
+      "math": "0\\le V(s)\\le H+1",
+      "intuition": "Apply the general stationary range.",
+      "why": "An upper bound on terminal payoff suffices. The shared value equations then let us apply the scalar estimate to the actual candidate, even when some terminal visits earn nothing.",
+      "position": "State range",
+      "proof_idea": "Apply the general stationary range.",
+      "lean_notes": "This needs the reward range but no special transition law.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_horizon_cost",
+        "BanditRLProof.PolicyGradient.chain_payoff_range",
+        "BanditRLProof.PolicyGradient.state_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_candidate_bound",
+      "title": "Policy estimate",
+      "chapter": "rl-chain-candidate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Control the starting value for an actual policy.",
+      "math": "V_0\\le(H+1)^2/3^H",
+      "intuition": "Use the scalar estimate with derived equations.",
+      "why": "An upper bound on terminal payoff suffices. The shared value equations then let us apply the scalar estimate to the actual candidate, even when some terminal visits earn nothing.",
+      "position": "Policy estimate",
+      "proof_idea": "Use the scalar estimate with derived equations.",
+      "lean_notes": "The terminal payoff need not be constant.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_candidate_cap",
+        "BanditRLProof.PolicyGradient.chain_initial_step",
+        "BanditRLProof.PolicyGradient.chain_interior_step",
+        "BanditRLProof.PolicyGradient.chain_value_upper"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_optimum_bound",
+      "title": "Benchmark",
+      "chapter": "rl-chain-benchmark",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Bound the optimal return from below.",
+      "math": "(H+1)/8\\le V^*(0)",
+      "intuition": "Use the forward witness and the lower discount estimate.",
+      "why": "A single attainable return supplies the lower estimate on the optimal value. Together with the candidate cap this gives the signed return gap.",
+      "position": "Benchmark",
+      "proof_idea": "Use the forward witness and the lower discount estimate.",
+      "lean_notes": "Unit payoff for action zero suffices.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_right_comparator",
+        "BanditRLProof.PolicyGradient.chain_forward_lower",
+        "BanditRLProof.PolicyGradient.chain_horizon_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_stationary_gap",
+      "title": "Stationary gap",
+      "chapter": "rl-chain-benchmark",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Subtract the stationary upper estimate.",
+      "math": "V^*(0)-V(0)\\ge L-B",
+      "intuition": "The two bounds are in opposite directions.",
+      "why": "A single attainable return supplies the lower estimate on the optimal value. Together with the candidate cap this gives the signed return gap.",
+      "position": "Stationary gap",
+      "proof_idea": "The two bounds are in opposite directions.",
+      "lean_notes": "Only interior forward probabilities are constrained.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_optimum_bound",
+        "BanditRLProof.PolicyGradient.chain_candidate_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_direct_exists",
+      "title": "Realizability",
+      "chapter": "rl-chain-value-clause",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A matching policy kernel exists.",
+      "math": "\\exists\\,\\pi,\\quad\\pi(i\\mid s)=z_i(s)\\ (i<3)",
+      "intuition": "Apply the exact coordinate criterion.",
+      "why": "Feasibility guarantees that the three coordinates describe a real policy. Every policy realizing them has the same forward probabilities and meets the stated return-gap bound.",
+      "position": "Realizability",
+      "proof_idea": "Apply the exact coordinate criterion.",
+      "lean_notes": "The residual need only be nonnegative.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.direct_kernel_criterion"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_direct_gap",
+      "title": "Every match",
+      "chapter": "rl-chain-value-clause",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Give the gap for any matching kernel.",
+      "math": "V^*(0)-V^\\pi(0)\\ge L-B",
+      "intuition": "Read the forward probability directly from its first singleton mass.",
+      "why": "Feasibility guarantees that the three coordinates describe a real policy. Every policy realizing them has the same forward probabilities and meets the stated return-gap bound.",
+      "position": "Every match",
+      "proof_idea": "Read the forward probability directly from its first singleton mass.",
+      "lean_notes": "This implication uses a supplied match.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_stationary_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.chain_value_clause",
+      "title": "Value clause",
+      "chapter": "rl-chain-value-clause",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Establish existence and the universal gap at the initial state.",
+      "math": "\\begin{gathered}\\exists\\,\\pi\\text{ matching }z\\\\\\forall\\,\\pi\\text{ matching }z,\\\\ V^*(0)-V^\\pi(0)\\ge L-B\\end{gathered}",
+      "intuition": "Choose the first-action reward and combine realization with the bound for all matches.",
+      "why": "Feasibility guarantees that the three coordinates describe a real policy. Every policy realizing them has the same forward probabilities and meets the stated return-gap bound.",
+      "position": "Value clause",
+      "proof_idea": "Choose the first-action reward and combine realization with the bound for all matches.",
+      "lean_notes": "The higher derivative estimate remains separate.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.chain_direct_exists",
+        "BanditRLProof.PolicyGradient.chain_direct_gap"
+      ]
     }
   ]
 }

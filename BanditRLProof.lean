@@ -1492,3 +1492,6 @@ import BanditRLProof.RL.DirectRow
 import BanditRLProof.RL.DirectResidual
 import BanditRLProof.RL.DirectKernel
 import BanditRLProof.RL.DirectRecovery
+import BanditRLProof.RL.ChainCandidate
+import BanditRLProof.RL.ChainBenchmark
+import BanditRLProof.RL.ChainValueClause

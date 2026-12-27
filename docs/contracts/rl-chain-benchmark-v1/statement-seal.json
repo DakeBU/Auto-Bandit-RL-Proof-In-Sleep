@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 10.1, the numerical value gap, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use positive H, the specified reflecting chain, and a bounded terminal profile that pays one for the first action. The candidate is stationary and its first-action probability is at most one quarter at every interior state. The benchmark may use history.",
+    "The witness is admissible under either terminal convention with first payment one."
+  ],
+  "representation": [
+    "The displayed lower bound is negative for lengths one, two and three. It gives no strict separation at those lengths.",
+    "The optimum in this statement allows history-dependent policies."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_optimum_bound": {
+      "header": "theorem chain_optimum_bound (H : ℕ) (h : 1 ≤ H) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1) (hone : q 0 = 1) :\n    ((H:ℝ)+1)/8 ≤ topV P (chainPayoff H q) (chainDiscount H) (chainIndex H 0)",
+      "sha256": "cbee335f6e7ce84c06583e7337695ef62f7bfcbf769bee48e8408d061d99fb67"
+    },
+    "BanditRLProof.PolicyGradient.chain_stationary_gap": {
+      "header": "theorem chain_stationary_gap (H : ℕ) (h : 1 ≤ H) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1) (hone : q 0 = 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hp : ∀ j < H, (π (chainIndex H (j+1))).real {0} ≤ 1/4) :\n    ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2 / 3^H ≤\n      topV P (chainPayoff H q) (chainDiscount H) (chainIndex H 0) - stateValue P π (chainPayoff H q) (chainDiscount H) (chainIndex H 0)",
+      "sha256": "ad33c77b11259fefa0c286c66c6a92b10f54959ccb7483266159d5244e5d3cef"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainBenchmark.lean": "bb36bfdb9af4b9d81e3022f23a001eb4c1c23bfe5a357764bc9765ffc2e3077c"
+  },
+  "blind_packet_sha256": "3c6fd9a212a1503c9f5a90d8dc54d9bbf1f2660a95dd040fa87272916c6e63e8",
+  "packet_digests": [
+    "3c6fd9a212a1503c9f5a90d8dc54d9bbf1f2660a95dd040fa87272916c6e63e8"
+  ],
+  "reviewed_statement": "theorem chain_optimum_bound (H : ℕ) (h : 1 ≤ H) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1) (hone : q 0 = 1) :\n    ((H:ℝ)+1)/8 ≤ topV P (chainPayoff H q) (chainDiscount H) (chainIndex H 0)\n\ntheorem chain_stationary_gap (H : ℕ) (h : 1 ≤ H) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1) (hone : q 0 = 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hp : ∀ j < H, (π (chainIndex H (j+1))).real {0} ≤ 1/4) :\n    ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2 / 3^H ≤\n      topV P (chainPayoff H q) (chainDiscount H) (chainIndex H 0) - stateValue P π (chainPayoff H q) (chainDiscount H) (chainIndex H 0)",
+  "correspondence": "The gap estimate is for discounted values."
+}

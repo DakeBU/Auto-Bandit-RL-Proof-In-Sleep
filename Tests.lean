@@ -879,3 +879,6 @@ import Tests.DirectRow
 import Tests.DirectResidual
 import Tests.DirectKernel
 import Tests.DirectRecovery
+import Tests.ChainCandidate
+import Tests.ChainBenchmark
+import Tests.ChainValueClause

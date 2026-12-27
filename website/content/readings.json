@@ -141863,6 +141863,555 @@
           "sections": "Stationary policies"
         }
       ]
+    },
+    {
+      "slug": "rl-chain-candidate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 10.1, bounding the candidate policy"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "The chain discount."
+        },
+        {
+          "term": "pᵢ",
+          "meaning": "The probability of the first action at i."
+        },
+        {
+          "term": "V",
+          "meaning": "The candidate's actual discounted return."
+        }
+      ],
+      "algorithm": {
+        "title": "Collect three inputs",
+        "kind": "Bound the actual starting value",
+        "steps": [
+          {
+            "title": "Fix the return scale",
+            "detail": "The largest possible immediate reward is one.",
+            "math": "(1-c)^{-1}=H+1",
+            "fallback": "The terminal value is at most H plus one."
+          },
+          {
+            "title": "Verify the starting equation",
+            "detail": "Every initial action goes to one.",
+            "math": "V_0=cV_1",
+            "fallback": "The first reward is zero."
+          },
+          {
+            "title": "Bound the interior weights",
+            "detail": "The probability kernel already ensures nonnegativity.",
+            "math": "0\\le p_i\\le1/4\\quad(1\\le i\\le H)",
+            "fallback": "The closed interval is sufficient."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_horizon_cost",
+        "BanditRLProof.PolicyGradient.chain_candidate_cap",
+        "BanditRLProof.PolicyGradient.chain_candidate_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Inverse discount",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "1/(1-c)=H+1",
+          "fallback": "Identify the effective return scale.",
+          "plain": "Identify the effective return scale.",
+          "relationship": "Use the discount gap identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take the four-action chain with the specified endpoint transitions. Its initial state is zero, its discount is H/(H+1), and the only immediate rewards are terminal action payoffs in the unit interval.",
+            "assumptions": "The specified chain discount.",
+            "parameters": "Any natural H.",
+            "guarantee": "Identify the effective return scale.",
+            "evaluation": "Which states need the probability restriction to prove the upper estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes H equal to zero."
+          }
+        },
+        {
+          "label": "State range",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "0\\le V(s)\\le H+1",
+          "fallback": "Bound the actual discounted value at any state.",
+          "plain": "Bound the actual discounted value at any state.",
+          "relationship": "Apply the general stationary range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take the four-action chain with the specified endpoint transitions. Its initial state is zero, its discount is H/(H+1), and the only immediate rewards are terminal action payoffs in the unit interval.",
+            "assumptions": "Any Markov transition, stationary policy and terminal payoff in the unit interval.",
+            "parameters": "A state of the finite model.",
+            "guarantee": "Bound the actual discounted value at any state.",
+            "evaluation": "Which states need the probability restriction to prove the upper estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This needs the reward range but no special transition law."
+          }
+        },
+        {
+          "label": "Policy estimate",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V_0\\le(H+1)^2/3^H",
+          "fallback": "Control the starting value for an actual policy.",
+          "plain": "Control the starting value for an actual policy.",
+          "relationship": "Use the scalar estimate with derived equations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take the four-action chain with the specified endpoint transitions. Its initial state is zero, its discount is H/(H+1), and the only immediate rewards are terminal action payoffs in the unit interval.",
+            "assumptions": "The specified chain transitions and at most a quarter forward probability on each interior row.",
+            "parameters": "A stationary candidate.",
+            "guarantee": "Control the starting value for an actual policy.",
+            "evaluation": "Which states need the probability restriction to prove the upper estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal payoff need not be constant."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A candidate in six states",
+        "intro": "Use H = 4 and a first-action probability of one eighth at every state.",
+        "steps": [
+          {
+            "title": "Compute the scale",
+            "detail": "Discount future rewards by four fifths.",
+            "math": "(1-4/5)^{-1}=5",
+            "fallback": "Five is a uniform upper cap."
+          },
+          {
+            "title": "Pay only the first action",
+            "detail": "The terminal value falls below the cap.",
+            "math": "V_5=5\\cdot(1/8)=5/8",
+            "fallback": "An unpaid visit is possible."
+          },
+          {
+            "title": "Apply the initial estimate",
+            "detail": "Insert the length into the simplified inequality.",
+            "math": "V_0\\le5^2/3^4=25/81",
+            "fallback": "The candidate starts with a small discounted value."
+          }
+        ],
+        "takeaway": "The estimate uses the cap of five and remains valid for the smaller terminal reward.",
+        "boundary": "The number five eighths here is the terminal value under the selected policy."
+      },
+      "proof_bridge": {
+        "title": "Use the finite comparison",
+        "summary": "The interior equation and endpoint cap now describe the actual return.",
+        "steps": [
+          {
+            "title": "Index the values",
+            "detail": "Read the stationary values along the state sequence.",
+            "math": "X_i=V^\\pi(C(i))",
+            "fallback": "This is a particular sequence."
+          },
+          {
+            "title": "Substitute the interior laws",
+            "detail": "Condition on the first action.",
+            "math": "X_i=c[p_iX_{i+1}+(1-p_i)X_{i-1}]",
+            "fallback": "The kernel gives the recurrence and nonnegative probabilities. The separate quarter bound controls the forward probability."
+          },
+          {
+            "title": "Compare",
+            "detail": "Evaluate the earlier scalar estimate at the start.",
+            "math": "X_0\\le(H+1)^2/3^H",
+            "fallback": "The bound now concerns the policy's return."
+          }
+        ],
+        "boundary": "The probability condition is needed on interior rows only for this estimate. Later statements retain the book's strict coordinate restrictions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Discount and initial state"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 5 / PDF p. 17",
+          "pdf_page": 17,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17",
+          "sections": "Value ranges"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-benchmark",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 10.1, the numerical value gap"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "The return from taking the first action everywhere."
+        },
+        {
+          "term": "V*",
+          "meaning": "The optimal return over history policies."
+        },
+        {
+          "term": "V",
+          "meaning": "The candidate return."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two different policies",
+        "kind": "A lower witness for the optimum",
+        "steps": [
+          {
+            "title": "Use the paid action",
+            "detail": "The forward path receives one at each terminal step.",
+            "math": "D_{H+1}=H+1",
+            "fallback": "The terminal equation is exact for this policy."
+          },
+          {
+            "title": "Count the discounts",
+            "detail": "The path reaches the terminal after H+1 transitions.",
+            "math": "D_0=c^{H+1}(H+1)",
+            "fallback": "Here c equals H divided by H plus one."
+          },
+          {
+            "title": "Bound the optimum",
+            "detail": "The stationary path supplies a lower witness.",
+            "math": "V^*(0)\\ge D_0\\ge (H+1)/8",
+            "fallback": "No optimality of the path is assumed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_optimum_bound",
+        "BanditRLProof.PolicyGradient.chain_stationary_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Benchmark",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "(H+1)/8\\le V^*(0)",
+          "fallback": "Bound the optimal return from below.",
+          "plain": "Bound the optimal return from below.",
+          "relationship": "Use the forward witness and the lower discount estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive H, the specified reflecting chain, and a bounded terminal profile that pays one for the first action. The candidate is stationary and its first-action probability is at most one quarter at every interior state. The benchmark may use history.",
+            "assumptions": "Positive H with the chosen transitions and first terminal action paying one.",
+            "parameters": "Any allowed terminal profile.",
+            "guarantee": "Bound the optimal return from below.",
+            "evaluation": "Which way should the candidate inequality point when the candidate is subtracted?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Unit payoff for action zero suffices."
+          }
+        },
+        {
+          "label": "Stationary gap",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V^*(0)-V(0)\\ge L-B",
+          "fallback": "Subtract the stationary upper estimate.",
+          "plain": "Subtract the stationary upper estimate.",
+          "relationship": "The two bounds are in opposite directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive H, the specified reflecting chain, and a bounded terminal profile that pays one for the first action. The candidate is stationary and its first-action probability is at most one quarter at every interior state. The benchmark may use history.",
+            "assumptions": "A positive length, the same reward and dynamics, and candidate interior probabilities at most a quarter.",
+            "parameters": "Any such stationary candidate.",
+            "guarantee": "Subtract the stationary upper estimate.",
+            "evaluation": "Which way should the candidate inequality point when the candidate is subtracted?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only interior forward probabilities are constrained."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The sign matters",
+        "intro": "For H equal to three and four, impose a forward probability of at most one quarter at every interior point.",
+        "steps": [
+          {
+            "title": "Short chain",
+            "detail": "At length three the candidate estimate exceeds the benchmark estimate.",
+            "math": "4/8-16/27=-5/54",
+            "fallback": "This lower bound is negative."
+          },
+          {
+            "title": "Add a state",
+            "detail": "At length four the exponential term has decayed further.",
+            "math": "5/8-25/81=205/648",
+            "fallback": "This lower bound is positive."
+          },
+          {
+            "title": "Conclude at four",
+            "detail": "A strictly positive lower estimate suffices.",
+            "math": "V(0)<V^*(0)",
+            "fallback": "The candidate is strictly suboptimal."
+          }
+        ],
+        "takeaway": "A negative estimate says little about the actual gap, which can be positive even then.",
+        "boundary": "The calculation gives a guarantee and need not equal the actual gap."
+      },
+      "proof_bridge": {
+        "title": "Why subtraction is safe",
+        "summary": "Write L for the witness lower bound and B for the candidate upper bound.",
+        "steps": [
+          {
+            "title": "First argument",
+            "detail": "The optimum dominates L.",
+            "math": "V^*(0)-V(0)\\ge L-V(0)",
+            "fallback": "Decreasing the first argument reduces the difference."
+          },
+          {
+            "title": "Second argument",
+            "detail": "The candidate is at most B.",
+            "math": "L-V(0)\\ge L-B",
+            "fallback": "Increasing the subtracted quantity also reduces the difference."
+          },
+          {
+            "title": "Insert the estimates",
+            "detail": "Use the same H in both.",
+            "math": "L-B=(H+1)/8-(H+1)^2/3^H",
+            "fallback": "Both estimates use the same model and discount."
+          }
+        ],
+        "boundary": "The displayed lower bound is negative for lengths one, two and three. It gives no strict separation at those lengths."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "Initial objective"
+        }
+      ]
+    },
+    {
+      "slug": "rl-chain-value-clause",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Proposition 10.1, the value clause with direct coordinates"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "The table of three free action probabilities."
+        },
+        {
+          "term": "π",
+          "meaning": "An action kernel matching those probabilities."
+        },
+        {
+          "term": "q",
+          "meaning": "The terminal reward indicator for the first action."
+        },
+        {
+          "term": "L, B",
+          "meaning": "The lower estimate (H+1)/8 and the upper estimate (H+1)²/3^H."
+        }
+      ],
+      "algorithm": {
+        "title": "Realize before comparing",
+        "kind": "Existence and the value clause",
+        "steps": [
+          {
+            "title": "Check all rows",
+            "detail": "The free entries are positive and their sum respects the probability budget.",
+            "math": "\\sum_{i=0}^2 z_i(s)\\le1",
+            "fallback": "The residual may be zero."
+          },
+          {
+            "title": "Get a policy",
+            "detail": "The row criterion gives a matching kernel.",
+            "math": "\\pi(i\\mid s)=z_i(s)\\quad(i<3)",
+            "fallback": "Existence is part of the conclusion."
+          },
+          {
+            "title": "Recover the first entry",
+            "detail": "Every matching law has the required bound.",
+            "math": "\\pi(0\\mid s)=z_0(s)<1/4",
+            "fallback": "The first probability is now fixed throughout the chain."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.chain_direct_exists",
+        "BanditRLProof.PolicyGradient.chain_direct_gap",
+        "BanditRLProof.PolicyGradient.chain_value_clause"
+      ],
+      "source_theorems": [
+        {
+          "label": "Realizability",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\exists\\,\\pi,\\quad\\pi(i\\mid s)=z_i(s)\\ (i<3)",
+          "fallback": "A matching policy kernel exists.",
+          "plain": "A matching policy kernel exists.",
+          "relationship": "Apply the exact coordinate criterion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a valid direct policy with all three input probabilities strictly between zero and one in each state. The first is below one quarter everywhere. Use the four-action completion of the two endpoint transitions. At H+1 only the first action pays one.",
+            "assumptions": "All input coordinates are strictly between zero and one and each row sum is at most one.",
+            "parameters": "The three-column table.",
+            "guarantee": "A matching policy kernel exists.",
+            "evaluation": "Why give both a matching policy and a statement for every matching policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The residual need only be nonnegative."
+          }
+        },
+        {
+          "label": "Every match",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "V^*(0)-V^\\pi(0)\\ge L-B",
+          "fallback": "Give the gap for any matching kernel.",
+          "plain": "Give the gap for any matching kernel.",
+          "relationship": "Read the forward probability directly from its first singleton mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a valid direct policy with all three input probabilities strictly between zero and one in each state. The first is below one quarter everywhere. Use the four-action completion of the two endpoint transitions. At H+1 only the first action pays one.",
+            "assumptions": "A positive length with the specified transition law, first terminal payoff one, a matching policy and the strict first-coordinate limit.",
+            "parameters": "A valid kernel and its matching table.",
+            "guarantee": "Give the gap for any matching kernel.",
+            "evaluation": "Why give both a matching policy and a statement for every matching policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This implication uses a supplied match."
+          }
+        },
+        {
+          "label": "Value clause",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132",
+          "math": "\\begin{gathered}\\exists\\,\\pi\\text{ matching }z\\\\\\forall\\,\\pi\\text{ matching }z,\\\\ V^*(0)-V^\\pi(0)\\ge L-B\\end{gathered}",
+          "fallback": "Establish existence and the universal gap at the initial state.",
+          "plain": "Establish existence and the universal gap at the initial state.",
+          "relationship": "Choose the first-action reward and combine realization with the bound for all matches.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a valid direct policy with all three input probabilities strictly between zero and one in each state. The first is below one quarter everywhere. Use the four-action completion of the two endpoint transitions. At H+1 only the first action pays one.",
+            "assumptions": "Positive length, the specified four-action endpoints, feasible direct triples and the printed strict coordinate bounds.",
+            "parameters": "The caption payoff and starting state zero.",
+            "guarantee": "Establish existence and the universal gap at the initial state.",
+            "evaluation": "Why give both a matching policy and a statement for every matching policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The higher derivative estimate remains separate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A legal boundary table",
+        "intro": "Use H = 4. At every state supply one eighth, three eighths and one half.",
+        "steps": [
+          {
+            "title": "Check the sum",
+            "detail": "The strict input coordinates use the full budget.",
+            "math": "1/8+3/8+1/2=1",
+            "fallback": "The fourth probability is zero."
+          },
+          {
+            "title": "Check the first entry",
+            "detail": "The given strict bound holds.",
+            "math": "1/8<1/4",
+            "fallback": "This includes the endpoints."
+          },
+          {
+            "title": "Apply the guarantee",
+            "detail": "For every matching policy the starting gap is positive.",
+            "math": "V^*(0)-V^\\pi(0)\\ge205/648",
+            "fallback": "The example has a matching probability kernel."
+          }
+        ],
+        "takeaway": "A zero residual need not prevent the value comparison.",
+        "boundary": "An argument using derivatives at a boundary may require an explicitly chosen extension."
+      },
+      "proof_bridge": {
+        "title": "Match the caption's reward",
+        "summary": "Complete all endpoint transitions by sending every action at zero to one and keeping every action at the terminal in place.",
+        "steps": [
+          {
+            "title": "Specify the payment",
+            "detail": "Use zero-based action indices.",
+            "math": "q(a)=\\mathbf1_{a=0}",
+            "fallback": "Only the first action at the terminal pays."
+          },
+          {
+            "title": "Control the candidate",
+            "detail": "In the interior the strict inequality implies the required weak one.",
+            "math": "p_i<1/4\\ \\Rightarrow\\ p_i\\le1/4",
+            "fallback": "The terminal value still needs only an upper cap."
+          },
+          {
+            "title": "Combine",
+            "detail": "Use the same starting state and discount for the optimum.",
+            "math": "V^*(0)-V^\\pi(0)\\ge\\frac{H+1}8-\\frac{(H+1)^2}{3^H}",
+            "fallback": "This recovers the numerical claim for each matching law."
+          }
+        ],
+        "boundary": "The proposition also bounds high-order derivatives. That assertion is not supplied by a comparison of discounted values."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131",
+          "sections": "The three free probabilities"
+        }
+      ]
     }
   ]
 }

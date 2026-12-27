@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 10.1, the value clause with direct coordinates, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take a valid direct policy with all three input probabilities strictly between zero and one in each state. The first is below one quarter everywhere. Use the four-action completion of the two endpoint transitions. At H+1 only the first action pays one.",
+    "The first action earns the only terminal reward."
+  ],
+  "representation": [
+    "The proposition also bounds high-order derivatives. That assertion is not supplied by a comparison of discounted values.",
+    "The general gap statement treats any matching stationary kernel."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_direct_exists": {
+      "header": "theorem chain_direct_exists (H : ℕ) (z : Fin (H+2) → Fin 3 → ℝ)\n    (hz : ∀ s i, z s i ∈ Set.Ioo (0:ℝ) 1)\n    (hs : ∀ s, ∑ i, z s i ≤ 1) :\n    ∃ π : Kernel (Fin (H+2)) (Fin 4), IsMarkovKernel π ∧\n      ∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i",
+      "sha256": "8e883f2e3549cef78ff38f127761f7a8f041ca1b1e59def003b8f4066d292e93"
+    },
+    "BanditRLProof.PolicyGradient.chain_direct_gap": {
+      "header": "theorem chain_direct_gap (H : ℕ) (h : 1 ≤ H) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1) (hone : q 0 = 1)\n    (z : Fin (H+2) → Fin 3 → ℝ) (hf : ∀ s, z s 0 < 1/4)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hm : ∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i) :\n    ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2 / 3^H ≤\n      topV P (chainPayoff H q) (chainDiscount H) (chainIndex H 0) - stateValue P π (chainPayoff H q) (chainDiscount H) (chainIndex H 0)",
+      "sha256": "b4beec9a17c3764f49fcc98257c24565bd6761575a500b4a9e45a4418681ead4"
+    },
+    "BanditRLProof.PolicyGradient.chain_value_clause": {
+      "header": "theorem chain_value_clause (H : ℕ) (h : 1 ≤ H) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (z : Fin (H+2) → Fin 3 → ℝ)\n    (hz : ∀ s i, z s i ∈ Set.Ioo (0:ℝ) 1)\n    (hs : ∀ s, ∑ i, z s i ≤ 1) (hf : ∀ s, z s 0 < 1/4) :\n    (∃ π : Kernel (Fin (H+2)) (Fin 4), IsMarkovKernel π ∧\n      ∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i) ∧\n    (∀ (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π],\n      (∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i) →\n      ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2 / 3^H ≤\n        topV P (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0) -\n        stateValue P π (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0))",
+      "sha256": "f0e5c6bc938d707a25818b8ed9f6f714a030f8073b1505c9aaa63cdf1b5411c1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainValueClause.lean": "6c93c02ed997081f43ce2787cdbbea820005ffefa378d5787fd4a52c9723f771"
+  },
+  "blind_packet_sha256": "3c6fd9a212a1503c9f5a90d8dc54d9bbf1f2660a95dd040fa87272916c6e63e8",
+  "packet_digests": [
+    "3c6fd9a212a1503c9f5a90d8dc54d9bbf1f2660a95dd040fa87272916c6e63e8"
+  ],
+  "reviewed_statement": "theorem chain_direct_exists (H : ℕ) (z : Fin (H+2) → Fin 3 → ℝ)\n    (hz : ∀ s i, z s i ∈ Set.Ioo (0:ℝ) 1)\n    (hs : ∀ s, ∑ i, z s i ≤ 1) :\n    ∃ π : Kernel (Fin (H+2)) (Fin 4), IsMarkovKernel π ∧\n      ∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i\n\ntheorem chain_direct_gap (H : ℕ) (h : 1 ≤ H) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1) (hone : q 0 = 1)\n    (z : Fin (H+2) → Fin 3 → ℝ) (hf : ∀ s, z s 0 < 1/4)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hm : ∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i) :\n    ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2 / 3^H ≤\n      topV P (chainPayoff H q) (chainDiscount H) (chainIndex H 0) - stateValue P π (chainPayoff H q) (chainDiscount H) (chainIndex H 0)\n\ntheorem chain_value_clause (H : ℕ) (h : 1 ≤ H) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (z : Fin (H+2) → Fin 3 → ℝ)\n    (hz : ∀ s i, z s i ∈ Set.Ioo (0:ℝ) 1)\n    (hs : ∀ s, ∑ i, z s i ≤ 1) (hf : ∀ s, z s 0 < 1/4) :\n    (∃ π : Kernel (Fin (H+2)) (Fin 4), IsMarkovKernel π ∧\n      ∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i) ∧\n    (∀ (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π],\n      (∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i) →\n      ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2 / 3^H ≤\n        topV P (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0) -\n        stateValue P π (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0))",
+  "correspondence": "This proof covers the numerical suboptimality bound under the stated endpoint convention."
+}
