@@ -849,3 +849,8 @@ import Tests.NaturalLogPartition
 import Tests.NaturalGainAverage
 import Tests.NaturalImprovement
 import Tests.CoveredImprovement
+import Tests.NaturalRowBudget
+import Tests.NaturalBudgetDrop
+import Tests.NaturalPath
+import Tests.NaturalRate
+import Tests.NaturalAccuracy

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Performance difference in Theorem 10.8, printed p. 127 / PDF p. 139",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use one training law ρ and one stationary comparator π throughout. Write d for the normalized discounted state frequencies of π from ρ. The current and next softmax tables are θ and θ′.",
+    "Use the normalized discounted occupancy of the comparator."
+  ],
+  "representation": [
+    "Support inclusion depends on the common starting law. No lower bound on the ratio of the two visit probabilities is needed.",
+    "Vanishing comparator weights need no conditional policy division."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.comparator_budget_bounds": {
+      "header": "theorem comparator_budget_bounds {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (θ : S → A → ℝ) :\n    0 ≤ comparatorBudget P ρ γ r η π θ ∧\n      comparatorBudget P ρ γ r η π 0 ≤ Real.log (Fintype.card A : ℝ) / η + 1 / (1-γ)^2",
+      "sha256": "f5da5e0d249784c9a89685e3c7ba04302c57c87a6c3d96612618cc5e27548f0b"
+    },
+    "BanditRLProof.PolicyGradient.natural_budget_drop": {
+      "header": "theorem natural_budget_drop {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (θ : S → A → ℝ) :\n    primalCost ρ (stateValue P π r γ) - logitReturn P ρ γ r θ ≤\n      comparatorBudget P ρ γ r η π θ -\n        comparatorBudget P ρ γ r η π (naturalStep P ρ γ r η θ)",
+      "sha256": "3f1f673aced02061246e175a7efcb20947598688f99f3e5ea008316b8fa95aeb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalBudgetDrop.lean": "a95a9a5d678502fe6da72fe95f8acf44ffd4b38f5e72ddbb5c1d5aafb5694447"
+  },
+  "blind_packet_sha256": "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8",
+  "packet_digests": [
+    "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8"
+  ],
+  "reviewed_statement": "theorem comparator_budget_bounds {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (θ : S → A → ℝ) :\n    0 ≤ comparatorBudget P ρ γ r η π θ ∧\n      comparatorBudget P ρ γ r η π 0 ≤ Real.log (Fintype.card A : ℝ) / η + 1 / (1-γ)^2\n\ntheorem natural_budget_drop {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (θ : S → A → ℝ) :\n    primalCost ρ (stateValue P π r γ) - logitReturn P ρ γ r θ ≤\n      comparatorBudget P ρ γ r η π θ -\n        comparatorBudget P ρ γ r η π (naturalStep P ρ γ r η θ)",
+  "correspondence": "The weighted estimate holds for all stationary comparators from the same start."
+}

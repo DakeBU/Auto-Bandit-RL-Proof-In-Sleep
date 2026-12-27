@@ -136013,6 +136013,977 @@
           "sections": "The comparator start"
         }
       ]
+    },
+    {
+      "slug": "rl-natural-row-budget",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 127 / PDF p. 139",
+        "pdf_page": 139,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The state comparison inside the proof of Theorem 10.8"
+      },
+      "notation": [
+        {
+          "term": "δ",
+          "meaning": "One minus the discount."
+        },
+        {
+          "term": "K",
+          "meaning": "Relative entropy from the comparator row to the current row."
+        },
+        {
+          "term": "V",
+          "meaning": "The current value at this state."
+        },
+        {
+          "term": "U",
+          "meaning": "K divided by the rate plus the value shortfall divided by δ."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the potential",
+        "kind": "Track two quantities at the same state.",
+        "steps": [
+          {
+            "title": "Choose the direction",
+            "detail": "The comparator supplies the weights. A zero weight contributes zero.",
+            "math": "K=D_{\\rm KL}(\\pi_s\\Vert p_s)",
+            "fallback": "The reverse divergence could be infinite."
+          },
+          {
+            "title": "Use the reward ceiling",
+            "detail": "A reward of at most one leaves a nonnegative shortfall.",
+            "math": "0\\le\\delta^{-1}-V",
+            "fallback": "The same ceiling applies to the updated value."
+          },
+          {
+            "title": "Add the two costs",
+            "detail": "Scale the shortfall so its decrease can absorb the log partition.",
+            "math": "U=K/\\eta+(\\delta^{-1}-V)/\\delta",
+            "fallback": "Keep both comparator and state fixed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.action_budget_nonneg",
+        "BanditRLProof.PolicyGradient.action_budget_initial",
+        "BanditRLProof.PolicyGradient.natural_comparator_row"
+      ],
+      "source_theorems": [
+        {
+          "label": "Room below the ceiling",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "0\\le U",
+          "fallback": "Every row cost is nonnegative.",
+          "plain": "Every row cost is nonnegative.",
+          "relationship": "Combine nonnegative relative entropy and the discounted reward ceiling.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stationary comparator π in a finite discounted model with rewards between zero and one. Let θ be the old softmax table, η a positive step size and δ the positive discount gap. Write p for the current policy.",
+            "assumptions": "A positive rate and rewards in the unit interval.",
+            "parameters": "All score tables and states.",
+            "guarantee": "Every row cost is nonnegative.",
+            "evaluation": "Which term pays for the log partition in the comparison?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Even a deterministic comparator is allowed."
+          }
+        },
+        {
+          "label": "Zero-score row",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "U_0\\le\\log |A|/\\eta+\\delta^{-2}",
+          "fallback": "Uniform initial probabilities control the first term.",
+          "plain": "Uniform initial probabilities control the first term.",
+          "relationship": "Use the zero-row entropy estimate and the lower value bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stationary comparator π in a finite discounted model with rewards between zero and one. Let θ be the old softmax table, η a positive step size and δ the positive discount gap. Write p for the current policy.",
+            "assumptions": "All initial scores vanish.",
+            "parameters": "Every stationary comparator and state.",
+            "guarantee": "Uniform initial probabilities control the first term.",
+            "evaluation": "Which term pays for the log partition in the comparison?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero reward row can attain both estimates."
+          }
+        },
+        {
+          "label": "Pay the row gap",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "b/\\delta\\le U-U'",
+          "fallback": "The drop controls the scaled mean advantage.",
+          "plain": "The drop controls the scaled mean advantage.",
+          "relationship": "Use the signed tilt identity and the covered value increment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stationary comparator π in a finite discounted model with rewards between zero and one. Let θ be the old softmax table, η a positive step size and δ the positive discount gap. Write p for the current policy.",
+            "assumptions": "Training visits this state with positive discounted probability.",
+            "parameters": "One exact update from an arbitrary finite table.",
+            "guarantee": "The drop controls the scaled mean advantage.",
+            "evaluation": "Which term pays for the log partition in the comparison?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator may omit actions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A state where the initial bound is tight",
+        "intro": "Use two actions, discount one half, step one and a deterministic comparator. At this absorbing state both actions pay zero forever.",
+        "steps": [
+          {
+            "title": "Start at zero scores",
+            "detail": "Both actions have probability one half.",
+            "math": "p=(1/2,1/2)",
+            "fallback": "The comparator always chooses the second action."
+          },
+          {
+            "title": "Compute the divergence",
+            "detail": "Only the second term has positive weight.",
+            "math": "K=\\log 2",
+            "fallback": "This is the largest possible divergence to the uniform row."
+          },
+          {
+            "title": "Add the shortfall",
+            "detail": "The value is zero and its ceiling is two.",
+            "math": "U=\\log 2+4",
+            "fallback": "This calculation does not require training to reach the state."
+          }
+        ],
+        "takeaway": "The two parts of the initial upper bound can both be tight at a single state.",
+        "boundary": "A positive objective gap is unnecessary for this potential to be nonzero."
+      },
+      "proof_bridge": {
+        "title": "Eliminate the normalizer",
+        "summary": "Let a prime indicate the new policy and let b denote the mean old advantage under the comparator at this state.",
+        "steps": [
+          {
+            "title": "Use the exact tilt",
+            "detail": "On a visited row the log ratio gives the change in directed divergence.",
+            "math": "\\eta b/\\delta=K-K'+\\log Z",
+            "fallback": "This uses the normalized tilt."
+          },
+          {
+            "title": "Use state improvement",
+            "detail": "The actual updated value pays for the extra log term.",
+            "math": "\\log Z/\\eta\\le(V'-V)/\\delta",
+            "fallback": "Evaluate the repaired improvement bound from this one state."
+          },
+          {
+            "title": "Cancel the ceiling",
+            "detail": "Combine the two inequalities and subtract the identical ceilings.",
+            "math": "b/\\delta\\le U-U'",
+            "fallback": "The mean advantage can be negative."
+          }
+        ],
+        "boundary": "The row comparison needs positive training visitation. Both bounds on the potential itself also hold on unvisited rows."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138",
+          "sections": "Natural update and coverage"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Closing the average"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-budget-drop",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 127 / PDF p. 139",
+        "pdf_page": 139,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Performance difference in Theorem 10.8"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "State frequencies under the comparator, with total mass one."
+        },
+        {
+          "term": "b",
+          "meaning": "Old advantage averaged over the comparator's action at this state."
+        },
+        {
+          "term": "U",
+          "meaning": "Relative entropy cost plus scaled value shortfall at one state."
+        },
+        {
+          "term": "B",
+          "meaning": "Average of U with weights d."
+        }
+      ],
+      "algorithm": {
+        "title": "Average the row comparison",
+        "kind": "Use one set of weights for the whole argument.",
+        "steps": [
+          {
+            "title": "Fix the weights",
+            "detail": "Compute them with the comparator and the training start.",
+            "math": "B=\\sum_s d_s U_s",
+            "fallback": "Use the same weights before and after the update."
+          },
+          {
+            "title": "Bound the total",
+            "detail": "Nonnegative normalized weights preserve the initial bound.",
+            "math": "B_0\\le\\log|A|/\\eta+\\delta^{-2}",
+            "fallback": "The discount gap δ is positive."
+          },
+          {
+            "title": "Read the gap",
+            "detail": "The performance difference is an average under these weights.",
+            "math": "J_\\pi-J_\\theta=\\sum_s d_s b_s/\\delta",
+            "fallback": "All return comparisons begin at ρ."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.comparator_budget_bounds",
+        "BanditRLProof.PolicyGradient.natural_budget_drop"
+      ],
+      "source_theorems": [
+        {
+          "label": "Average the two bounds",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "0\\le B,\\quad B_0\\le C",
+          "fallback": "C is the initial row bound. The current budget is nonnegative.",
+          "plain": "C is the initial row bound. The current budget is nonnegative.",
+          "relationship": "Use normalized nonnegative comparator weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one training law ρ and one stationary comparator π throughout. Write d for the normalized discounted state frequencies of π from ρ. The current and next softmax tables are θ and θ′.",
+            "assumptions": "Discount below one and a probability start.",
+            "parameters": "Every comparison kernel and finite score table.",
+            "guarantee": "C is the initial row bound. The current budget is nonnegative.",
+            "evaluation": "Why do states missing from training cause no error in this average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "These weights do not depend on the softmax scores."
+          }
+        },
+        {
+          "label": "Whole return drop",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "J_\\pi-J_\\theta\\le B-B'",
+          "fallback": "The signed objective gap is at most the drop in the comparator budget.",
+          "plain": "The signed objective gap is at most the drop in the comparator budget.",
+          "relationship": "Factor the pair occupancy and keep only positive state weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one training law ρ and one stationary comparator π throughout. Write d for the normalized discounted state frequencies of π from ρ. The current and next softmax tables are θ and θ′.",
+            "assumptions": "Compare both policies from the training law.",
+            "parameters": "Any stationary comparator and one exact update.",
+            "guarantee": "The signed objective gap is at most the drop in the comparator budget.",
+            "evaluation": "Why do states missing from training cause no error in this average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The change of weights uses support inclusion."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two absorbing states",
+        "intro": "Start in the rewarding state. At this state only the second action pays one. The comparator always takes that action. Let the discount be one half and the initial scores vanish.",
+        "steps": [
+          {
+            "title": "Price the comparator",
+            "detail": "A reward of one repeats forever.",
+            "math": "J_\\pi=2",
+            "fallback": "The other state has zero comparator weight."
+          },
+          {
+            "title": "Price the current policy",
+            "detail": "The softmax row selects each action half the time.",
+            "math": "J_0=1",
+            "fallback": "The current return is half the comparator return."
+          },
+          {
+            "title": "Pay the difference",
+            "detail": "For a step of one, the budget must drop by at least one.",
+            "math": "1\\le B_0-B_1",
+            "fallback": "No term from the unreachable state is needed."
+          }
+        ],
+        "takeaway": "An unreachable row may carry a large cost and still have no effect on this comparison.",
+        "boundary": "With different starts even two stationary policies can live on disjoint sets of states."
+      },
+      "proof_bridge": {
+        "title": "Use only the rows with positive weight",
+        "summary": "The row drop is available where the current training policy visits. The performance difference formula weights rows by the comparator.",
+        "steps": [
+          {
+            "title": "Check coverage",
+            "detail": "Full action support gives inclusion of visited sets.",
+            "math": "d_s>0\\implies D_\\theta(s)>0",
+            "fallback": "Here D denotes the training frequencies."
+          },
+          {
+            "title": "Keep zero weights",
+            "detail": "Both sides of the weighted inequality vanish at a missed comparator state.",
+            "math": "0\\cdot b_s=0",
+            "fallback": "There is no division by the visit mass."
+          },
+          {
+            "title": "Sum the row bounds",
+            "detail": "Every positive term has the required row identity.",
+            "math": "J_\\pi-J_\\theta\\le B-B'",
+            "fallback": "This also holds if the comparator is worse."
+          }
+        ],
+        "boundary": "Support inclusion depends on the common starting law. No lower bound on the ratio of the two visit probabilities is needed."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29",
+          "sections": "Discounted balance"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Averaging improvement"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-path",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 128 / PDF p. 140",
+        "pdf_page": 140,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "From the update in (10.7) to the final iterate in Theorem 10.8"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "The true gradient step with the Fisher pseudoinverse."
+        },
+        {
+          "term": "θₜ",
+          "meaning": "The scores after t updates."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "Comparator return minus the current return."
+        },
+        {
+          "term": "fₜ",
+          "meaning": "Any sequence that pays for the gap with its drop."
+        }
+      ],
+      "algorithm": {
+        "title": "Count the updates",
+        "kind": "The last gap is no larger than any earlier one.",
+        "steps": [
+          {
+            "title": "Initialize",
+            "detail": "The zero table produces uniform action probabilities.",
+            "math": "\\theta_0=0",
+            "fallback": "This precedes the first update."
+          },
+          {
+            "title": "Apply one map",
+            "detail": "Both gradient and Fisher use the current table and the same initial distribution.",
+            "math": "\\theta_{t+1}=F(\\theta_t)",
+            "fallback": "No separate exponential update is imposed."
+          },
+          {
+            "title": "Read the final return",
+            "detail": "A positive step preserves or increases the objective.",
+            "math": "J_t\\le J_{t+1}",
+            "fallback": "The value of the fixed comparator does not change."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.natural_iterate_zero",
+        "BanditRLProof.PolicyGradient.natural_iterate_succ",
+        "BanditRLProof.PolicyGradient.natural_return_mono",
+        "BanditRLProof.PolicyGradient.last_gap_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "Zero updates",
+          "pages": "printed 128 / PDF 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "math": "\\theta_0=0",
+          "fallback": "No step has been taken.",
+          "plain": "No step has been taken.",
+          "relationship": "Unfold the zero iterate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with the all-zero score table. Apply the same natural update at every round using the training law ρ. For monotonicity assume unit-interval rewards, a valid discount and a positive step size.",
+            "assumptions": "A fixed update map.",
+            "parameters": "Time zero.",
+            "guarantee": "No step has been taken.",
+            "evaluation": "Do we need to return a random or averaged policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The recursion also makes sense outside the probabilistic assumptions."
+          }
+        },
+        {
+          "label": "Next iterate",
+          "pages": "printed 128 / PDF 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "math": "\\theta_{t+1}=F(\\theta_t)",
+          "fallback": "A successor applies the actual map once more.",
+          "plain": "A successor applies the actual map once more.",
+          "relationship": "Use function iteration at a successor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with the all-zero score table. Apply the same natural update at every round using the training law ρ. For monotonicity assume unit-interval rewards, a valid discount and a positive step size.",
+            "assumptions": "The pseudoinverse update on score tables.",
+            "parameters": "Any natural time.",
+            "guarantee": "A successor applies the actual map once more.",
+            "evaluation": "Do we need to return a random or averaged policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two occurrences use the same start law."
+          }
+        },
+        {
+          "label": "Monotone returns",
+          "pages": "printed 128 / PDF 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "math": "J_t\\le J_{t+1}",
+          "fallback": "The sequence of returns is nondecreasing.",
+          "plain": "The sequence of returns is nondecreasing.",
+          "relationship": "Apply one-step monotonicity after the recursion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with the all-zero score table. Apply the same natural update at every round using the training law ρ. For monotonicity assume unit-interval rewards, a valid discount and a positive step size.",
+            "assumptions": "A positive rate and the discounted model.",
+            "parameters": "Every pair of ordered times.",
+            "guarantee": "The sequence of returns is nondecreasing.",
+            "evaluation": "Do we need to return a random or averaged policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equal values are possible."
+          }
+        },
+        {
+          "label": "Last gap",
+          "pages": "printed 128 / PDF 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "math": "Tg_T\\le f_0-f_T",
+          "fallback": "A signed gap is controlled by a potential difference.",
+          "plain": "A signed gap is controlled by a potential difference.",
+          "relationship": "Compare all T summands and telescope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with the all-zero score table. Apply the same natural update at every round using the training law ρ. For monotonicity assume unit-interval rewards, a valid discount and a positive step size.",
+            "assumptions": "An antitone real sequence bounded by consecutive drops.",
+            "parameters": "Every natural horizon.",
+            "guarantee": "A signed gap is controlled by a potential difference.",
+            "evaluation": "Do we need to return a random or averaged policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "T may be zero in this undivided statement."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One exact step at the rewarding state",
+        "intro": "In a two-action absorbing state only the second action pays one. With discount one half, start in that state and take a step of log two.",
+        "steps": [
+          {
+            "title": "Center the two rewards",
+            "detail": "The uniform policy has value one.",
+            "math": "A=(-1/2,1/2)",
+            "fallback": "The two signals have opposite signs."
+          },
+          {
+            "title": "Use the visited-row tilt",
+            "detail": "The exponential factors are one half and two.",
+            "math": "p'_2=\\frac{1}{1/2+2}\\,2=\\frac45",
+            "fallback": "The common initial action weights cancel."
+          },
+          {
+            "title": "Evaluate again",
+            "detail": "The new expected reward per step is four fifths.",
+            "math": "J_1=(4/5)/(1/2)=8/5",
+            "fallback": "The other absorbing state remains unreachable."
+          }
+        ],
+        "takeaway": "The return at the end is evaluated after the final update.",
+        "boundary": "A result for the expected value at a uniformly sampled earlier round would have a different conclusion."
+      },
+      "proof_bridge": {
+        "title": "A last-term telescope",
+        "summary": "This argument also works for signed real gaps and zero-length sums.",
+        "steps": [
+          {
+            "title": "Use order",
+            "detail": "Every term before time T dominates the final gap.",
+            "math": "t<T\\implies g_T\\le g_t",
+            "fallback": "The gap may pass through zero."
+          },
+          {
+            "title": "Compare term by term",
+            "detail": "Assume each earlier gap is paid for by a drop.",
+            "math": "g_t\\le f_t-f_{t+1}",
+            "fallback": "No sign condition is placed on f."
+          },
+          {
+            "title": "Cancel adjacent terms",
+            "detail": "Sum from zero through T minus one.",
+            "math": "Tg_T\\le f_0-f_T",
+            "fallback": "Divide only after establishing T is positive."
+          }
+        ],
+        "boundary": "The recursion alone imposes no sign on the step. Monotonicity here uses a positive step size and the stochastic model assumptions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "The actual update"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 127 / PDF p. 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "sections": "The theorem statement"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 127 / PDF p. 139",
+        "pdf_page": 139,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 10.8, global convergence for natural policy gradient"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "A positive integer number of completed updates."
+        },
+        {
+          "term": "n",
+          "meaning": "The number of actions."
+        },
+        {
+          "term": "δ",
+          "meaning": "One minus the discount."
+        },
+        {
+          "term": "J*",
+          "meaning": "The integral against ρ of the optimal state-value function."
+        }
+      ],
+      "algorithm": {
+        "title": "Use a fixed comparison",
+        "kind": "Two initial costs determine the guarantee.",
+        "steps": [
+          {
+            "title": "Keep one comparator",
+            "detail": "Choose any stationary π before starting the telescope.",
+            "math": "g_t=J_\\pi-J_t",
+            "fallback": "Its discounted visits remain fixed."
+          },
+          {
+            "title": "Recover the two costs",
+            "detail": "The initial scores vanish and the final budget is nonnegative.",
+            "math": "Tg_T\\le\\log n/\\eta+1/\\delta^2",
+            "fallback": "One discount factor comes from each of two value estimates."
+          },
+          {
+            "title": "Apply optimality",
+            "detail": "A deterministic stationary selector attains the optimal value in every state.",
+            "math": "J_\\pi=J^*",
+            "fallback": "Integrate the same statewise equality under ρ."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.natural_comparator_rate",
+        "BanditRLProof.PolicyGradient.theorem_10_8"
+      ],
+      "source_theorems": [
+        {
+          "label": "Any stationary comparator",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "g_T\\le\\frac{\\log n}{\\eta T}+\\frac1{\\delta^2T}",
+          "fallback": "This rate holds even if the fixed comparator is worse than the final iterate.",
+          "plain": "This rate holds even if the fixed comparator is worse than the final iterate.",
+          "relationship": "Use the signed last-gap inequality and both budget estimates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite state and nonempty action sets, rewards in the unit interval and discount γ from zero inclusive to one exclusive. Train and evaluate from any probability law ρ. Apply T exact updates from zero logits, with the same positive rate η.",
+            "assumptions": "Use zero scores initially and a fixed positive rate.",
+            "parameters": "Any stationary comparator and T at least one.",
+            "guarantee": "This rate holds even if the fixed comparator is worse than the final iterate.",
+            "evaluation": "Why is a comparison against stationary policies enough?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The outcome is evaluated after the update at time T minus one."
+          }
+        },
+        {
+          "label": "Theorem 10.8",
+          "pages": "printed 127 / PDF 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "math": "J_T\\ge J^*-\\frac{\\log n}{\\eta T}-\\frac1{\\delta^2T}",
+          "fallback": "The comparator can attain the unrestricted optimum.",
+          "plain": "The comparator can attain the unrestricted optimum.",
+          "relationship": "Use the greedy deterministic kernel from discounted optimality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use finite state and nonempty action sets, rewards in the unit interval and discount γ from zero inclusive to one exclusive. Train and evaluate from any probability law ρ. Apply T exact updates from zero logits, with the same positive rate η.",
+            "assumptions": "Finite discounted model with rewards in the unit interval and a positive step size.",
+            "parameters": "Any initial probability and every integer T at least one.",
+            "guarantee": "The comparator can attain the unrestricted optimum.",
+            "evaluation": "Why is a comparison against stationary policies enough?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All comparisons start from the same law as training."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Reading the two terms",
+        "intro": "Take two actions, discount one half, a unit rate and sixteen updates.",
+        "steps": [
+          {
+            "title": "Compute the entropy term",
+            "detail": "Zero scores give a uniform action distribution.",
+            "math": "\\frac{\\log 2}{16}",
+            "fallback": "The term shrinks when η increases."
+          },
+          {
+            "title": "Compute the value term",
+            "detail": "The discount gap is one half.",
+            "math": "\\frac{1}{(1/2)^2\\,16}=\\frac14",
+            "fallback": "This term stays when the rate grows."
+          },
+          {
+            "title": "Add the errors",
+            "detail": "Together they control the final return shortfall.",
+            "math": "J^*-J_{16}\\le\\frac{4+\\log 2}{16}",
+            "fallback": "The right side is about 0.2933."
+          }
+        ],
+        "takeaway": "The bound applies directly to the last policy.",
+        "boundary": "With one action the entropy cost vanishes. The remaining bound can still be loose."
+      },
+      "proof_bridge": {
+        "title": "Reach the optimal benchmark",
+        "summary": "Use the same comparison theorem twice conceptually, once for the general kernel and once at the optimum.",
+        "steps": [
+          {
+            "title": "Telescope",
+            "detail": "The ordered gap at time T is paid for T times.",
+            "math": "Tg_T\\le B_0-B_T",
+            "fallback": "The two adjacent budgets use identical comparator weights."
+          },
+          {
+            "title": "Divide",
+            "detail": "T is positive, so the order is preserved.",
+            "math": "g_T\\le\\frac{\\log n}{\\eta T}+\\frac1{\\delta^2T}",
+            "fallback": "The rate η appears only in the first denominator."
+          },
+          {
+            "title": "Use one optimal kernel",
+            "detail": "Take a greedy selector for the optimal action value.",
+            "math": "V_\\pi(s)=V^*(s)",
+            "fallback": "The common kernel attains the unrestricted optimal function."
+          }
+        ],
+        "boundary": "This statement bounds the return averaged over ρ. Other initial laws may give different returns for the trained policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "Exact natural policy gradient"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 128 / PDF p. 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "sections": "Averaging the proof"
+        }
+      ]
+    },
+    {
+      "slug": "rl-natural-accuracy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 128 / PDF p. 140",
+        "pdf_page": 140,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The sufficient iteration count following Theorem 10.8"
+      },
+      "notation": [
+        {
+          "term": "ε",
+          "meaning": "A positive tolerance on the final return gap."
+        },
+        {
+          "term": "τ",
+          "meaning": "The real threshold obtained by solving the inequality."
+        },
+        {
+          "term": "T",
+          "meaning": "A chosen integer number of updates."
+        },
+        {
+          "term": "δ",
+          "meaning": "The positive discount gap."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a sufficient horizon",
+        "kind": "Round the sufficient real threshold upward.",
+        "steps": [
+          {
+            "title": "Compare the two costs",
+            "detail": "Keep the positive rate condition even when there is just one action.",
+            "math": "\\eta\\ge\\delta^2\\log n",
+            "fallback": "This is a lower threshold for η."
+          },
+          {
+            "title": "Double the larger term",
+            "detail": "The entropy contribution is no larger than the value contribution.",
+            "math": "J^*-J_T\\le2/(\\delta^2 T)",
+            "fallback": "Here T must be positive."
+          },
+          {
+            "title": "Solve for T",
+            "detail": "The tolerance and the discount gap are strictly positive.",
+            "math": "T\\ge\\tau=2/(\\delta^2\\varepsilon)",
+            "fallback": "Every integer above this threshold is sufficient."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.natural_large_step",
+        "BanditRLProof.PolicyGradient.natural_tolerance",
+        "BanditRLProof.PolicyGradient.natural_ceiling"
+      ],
+      "source_theorems": [
+        {
+          "label": "Large enough step",
+          "pages": "printed 128 / PDF 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "math": "J_T\\ge J^*-\\frac2{\\delta^2T}",
+          "fallback": "Combine both terms of the theorem under the rate condition.",
+          "plain": "Combine both terms of the theorem under the rate condition.",
+          "relationship": "Bound the entropy term by the value term before adding.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the exact zero-start iteration of Theorem 10.8. Let n count actions and write δ for one minus the discount. Fix a positive step η at least δ squared times log n.",
+            "assumptions": "Positive η at least δ squared times the logarithm of the action count.",
+            "parameters": "T at least one.",
+            "guarantee": "Combine both terms of the theorem under the rate condition.",
+            "evaluation": "Which side of the real threshold is certified by the estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rate can equal the lower threshold when positive."
+          }
+        },
+        {
+          "label": "Sufficient horizons",
+          "pages": "printed 128 / PDF 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "math": "T\\ge\\tau\\implies J_T\\ge J^*-\\varepsilon",
+          "fallback": "Every qualifying natural count gives the requested accuracy.",
+          "plain": "Every qualifying natural count gives the requested accuracy.",
+          "relationship": "Multiply by the positive denominator and apply the simplified bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the exact zero-start iteration of Theorem 10.8. Let n count actions and write δ for one minus the discount. Fix a positive step η at least δ squared times log n.",
+            "assumptions": "The stated step threshold and a positive tolerance.",
+            "parameters": "Any qualifying natural number.",
+            "guarantee": "Every qualifying natural count gives the requested accuracy.",
+            "evaluation": "Which side of the real threshold is certified by the estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The threshold already implies positivity of T."
+          }
+        },
+        {
+          "label": "An explicit integer choice",
+          "pages": "printed 128 / PDF 140",
+          "pdf_page": 140,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140",
+          "math": "J_{\\lceil\\tau\\rceil}\\ge J^*-\\varepsilon",
+          "fallback": "The natural ceiling gives a concrete policy with the requested return guarantee.",
+          "plain": "The natural ceiling gives a concrete policy with the requested return guarantee.",
+          "relationship": "Apply the sufficient-horizon theorem and the ceiling inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the exact zero-start iteration of Theorem 10.8. Let n count actions and write δ for one minus the discount. Fix a positive step η at least δ squared times log n.",
+            "assumptions": "A positive step above or at the threshold and a positive accuracy tolerance.",
+            "parameters": "Every admissible training start.",
+            "guarantee": "The natural ceiling gives a concrete policy with the requested return guarantee.",
+            "evaluation": "Which side of the real threshold is certified by the estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An integer threshold needs no extra step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When rounding matters",
+        "intro": "Take two actions, unit step, discount one half and tolerance three halves. The chosen rate is large enough.",
+        "steps": [
+          {
+            "title": "Compute the threshold",
+            "detail": "The squared discount gap is one quarter.",
+            "math": "\\tau=\\frac{2}{(1/4)(3/2)}=\\frac{16}3",
+            "fallback": "The threshold lies strictly between five and six."
+          },
+          {
+            "title": "Check the previous integer",
+            "detail": "At five the simplified bound is still too large.",
+            "math": "8/5>3/2",
+            "fallback": "At five the original two-term bound is already about 0.939."
+          },
+          {
+            "title": "Take the ceiling",
+            "detail": "At six the bound suffices.",
+            "math": "8/6=4/3\\le3/2",
+            "fallback": "Larger integer horizons work too."
+          }
+        ],
+        "takeaway": "The ceiling is an explicit choice that works even for a nonintegral threshold.",
+        "boundary": "An upper bound on worst-case effort does not say that every earlier policy attains the tolerance."
+      },
+      "proof_bridge": {
+        "title": "Track the direction of each inequality",
+        "summary": "The last-return bound decreases with the number of steps. A positive accuracy target makes the threshold positive.",
+        "steps": [
+          {
+            "title": "Divide by the rate",
+            "detail": "The rate hypothesis gives a bound on the initial entropy cost.",
+            "math": "\\log n/\\eta\\le1/\\delta^2",
+            "fallback": "This step still uses strict positivity of η."
+          },
+          {
+            "title": "Multiply by positive quantities",
+            "detail": "The horizon condition yields exactly the needed comparison.",
+            "math": "2\\le\\varepsilon\\delta^2 T",
+            "fallback": "It also implies that a natural T is at least one."
+          },
+          {
+            "title": "Choose a whole count",
+            "detail": "A natural ceiling is no smaller than its real argument.",
+            "math": "\\tau\\le\\lceil\\tau\\rceil",
+            "fallback": "The final gap is at most ε."
+          }
+        ],
+        "boundary": "The unrounded upper-bound wording on p. 128 is a complexity statement. The proof below certifies a sufficient integer choice. It does not identify the first time the policy reaches a given accuracy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 127 / PDF p. 139",
+          "pdf_page": 139,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139",
+          "sections": "Two-term estimate"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137",
+          "sections": "Natural gradient update"
+        }
+      ]
     }
   ]
 }

@@ -15096,6 +15096,111 @@
         "The example refutes an unrestricted lower bound. It does not refute convergence from the training law."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-natural-row-budget",
+      "title": "What pays for an advantage at one state?",
+      "short_title": "Track two quantities at the same state.",
+      "summary": "The comparator can choose one action with certainty. Its relative entropy to a softmax row is finite. Combine that cost with the remaining room below the largest possible discounted value.",
+      "audience": "Readers deriving a single-state inequality before averaging.",
+      "completion_definition": "Bound the initial cost and prove a one-step comparison on each visited training state.",
+      "learning_goals": [
+        "Choose the direction.",
+        "Use the reward ceiling.",
+        "Add the two costs."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NaturalRowBudget.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The row comparison needs positive training visitation. Both bounds on the potential itself also hold on unvisited rows."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-natural-budget-drop",
+      "title": "Why can we compare with a policy that visits different states?",
+      "short_title": "Use one set of weights for the whole argument.",
+      "summary": "The comparator determines where the current policy’s advantages are averaged. On those states the current softmax policy has positive training visits, even if the starting law misses them.",
+      "audience": "Readers checking the change from the training law to the comparator visits.",
+      "completion_definition": "Prove the two bounds on the averaged potential and pay the whole signed return difference with its drop.",
+      "learning_goals": [
+        "Fix the weights.",
+        "Bound the total.",
+        "Read the gap."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NaturalBudgetDrop.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Support inclusion depends on the common starting law. No lower bound on the ratio of the two visit probabilities is needed."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-natural-path",
+      "title": "How can a sum control the very last policy?",
+      "short_title": "The last gap is no larger than any earlier one.",
+      "summary": "The time index counts updates already performed. With a fixed comparator the signed gap decreases as the return increases. A telescoping inequality then controls the gap at time T.",
+      "audience": "Readers comparing last-iterate and average guarantees.",
+      "completion_definition": "Check the exact recurrence, then connect a decreasing real gap to a drop in a second sequence.",
+      "learning_goals": [
+        "Initialize.",
+        "Apply one map.",
+        "Read the final return."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NaturalPath.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The recursion alone imposes no sign on the step. Monotonicity here uses a positive step size and the stochastic model assumptions."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-natural-rate",
+      "title": "How close is the final return to the optimum?",
+      "short_title": "Two initial costs determine the guarantee.",
+      "summary": "The entropy cost depends on the action count. The remaining value cost depends on the discount. Neither term contains a factor for the number of states.",
+      "audience": "Readers checking the constants and the scope of the optimum.",
+      "completion_definition": "Recover both error terms for the policy after T updates. Compare first to a fixed stationary kernel, then to the unrestricted optimum.",
+      "learning_goals": [
+        "Keep one comparator.",
+        "Recover the two costs.",
+        "Apply optimality."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NaturalRate.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This statement bounds the return averaged over ρ. Other initial laws may give different returns for the trained policy."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-natural-accuracy",
+      "title": "How many whole updates suffice?",
+      "short_title": "Round the sufficient real threshold upward.",
+      "summary": "Choosing a large enough positive rate lets the second error term dominate the first. For a requested accuracy, solve the resulting inequality for the number of completed updates.",
+      "audience": "Readers turning the return estimate into a stopping budget.",
+      "completion_definition": "Prove the simplified error bound, the sufficient horizon condition and the explicit choice of a natural ceiling.",
+      "learning_goals": [
+        "Compare the two costs.",
+        "Double the larger term.",
+        "Solve for T."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/NaturalAccuracy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The unrounded upper-bound wording on p. 128 is a complexity statement. The proof below certifies a sufficient integer choice. It does not identify the first time the policy reaches a given accuracy."
+      ],
+      "status": "compiled"
     }
   ]
 }

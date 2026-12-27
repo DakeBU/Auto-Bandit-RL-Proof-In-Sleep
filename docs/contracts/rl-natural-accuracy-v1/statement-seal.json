@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The sufficient iteration count following Theorem 10.8, printed p. 128 / PDF p. 140",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the exact zero-start iteration of Theorem 10.8. Let n count actions and write δ for one minus the discount. Fix a positive step η at least δ squared times log n.",
+    "Retain the strictly positive step-size premise."
+  ],
+  "representation": [
+    "The unrounded upper-bound wording on p. 128 is a complexity statement. The proof below certifies a sufficient integer choice. It does not identify the first time the policy reaches a given accuracy.",
+    "A natural ceiling is a sufficient horizon."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.natural_large_step": {
+      "header": "theorem natural_large_step {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η)\n    (hstep : (1-γ)^2 * Real.log (Fintype.card A : ℝ) ≤ η) (T : ℕ) (hT : 1 ≤ T) :\n    primalCost ρ (topV P r γ) - 2 / ((1-γ)^2 * T) ≤\n      logitReturn P ρ γ r (naturalIterate P ρ γ r η T)",
+      "sha256": "a902ac26d1f492ef1d572aa369c7485453f89fcbdd2692e5a02edceb473dc57e"
+    },
+    "BanditRLProof.PolicyGradient.natural_tolerance": {
+      "header": "theorem natural_tolerance {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η)\n    (hstep : (1-γ)^2 * Real.log (Fintype.card A : ℝ) ≤ η)\n    (ε : ℝ) (hε : 0 < ε) (T : ℕ) (hT : 2 / ((1-γ)^2 * ε) ≤ (T : ℝ)) :\n    primalCost ρ (topV P r γ) - ε ≤ logitReturn P ρ γ r (naturalIterate P ρ γ r η T)",
+      "sha256": "9763fb9e3c35b84b2ca3203360d4e78743259702931cea1de5d675ee35313738"
+    },
+    "BanditRLProof.PolicyGradient.natural_ceiling": {
+      "header": "theorem natural_ceiling {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η)\n    (hstep : (1-γ)^2 * Real.log (Fintype.card A : ℝ) ≤ η)\n    (ε : ℝ) (hε : 0 < ε) :\n    primalCost ρ (topV P r γ) - ε ≤\n      logitReturn P ρ γ r (naturalIterate P ρ γ r η ⌈2 / ((1-γ)^2 * ε)⌉₊)",
+      "sha256": "9a2b14eb47125d4e07748edb78028e791e288b1a8c5f7fc2388c9515a3d4ad33"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalAccuracy.lean": "8ae9965967237f8429709561c559b984075b6e8204cce0792d5dd86ce5ab71bf"
+  },
+  "blind_packet_sha256": "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8",
+  "packet_digests": [
+    "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8"
+  ],
+  "reviewed_statement": "theorem natural_large_step {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η)\n    (hstep : (1-γ)^2 * Real.log (Fintype.card A : ℝ) ≤ η) (T : ℕ) (hT : 1 ≤ T) :\n    primalCost ρ (topV P r γ) - 2 / ((1-γ)^2 * T) ≤\n      logitReturn P ρ γ r (naturalIterate P ρ γ r η T)\n\ntheorem natural_tolerance {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η)\n    (hstep : (1-γ)^2 * Real.log (Fintype.card A : ℝ) ≤ η)\n    (ε : ℝ) (hε : 0 < ε) (T : ℕ) (hT : 2 / ((1-γ)^2 * ε) ≤ (T : ℝ)) :\n    primalCost ρ (topV P r γ) - ε ≤ logitReturn P ρ γ r (naturalIterate P ρ γ r η T)\n\ntheorem natural_ceiling {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η)\n    (hstep : (1-γ)^2 * Real.log (Fintype.card A : ℝ) ≤ η)\n    (ε : ℝ) (hε : 0 < ε) :\n    primalCost ρ (topV P r γ) - ε ≤\n      logitReturn P ρ γ r (naturalIterate P ρ γ r η ⌈2 / ((1-γ)^2 * ε)⌉₊)",
+  "correspondence": "The time chosen by this estimate need not be the first success."
+}

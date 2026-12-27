@@ -4534,6 +4534,36 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_exact_natural_iteration_last_return_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-natural-row-budget", (
+                "action_budget_nonneg", "action_budget_initial", "natural_comparator_row",
+                "actionBudget",
+            )),
+            ("rl-natural-budget-drop", (
+                "comparator_budget_bounds", "natural_budget_drop", "comparatorBudget",
+            )),
+            ("rl-natural-path", (
+                "natural_iterate_zero", "natural_iterate_succ", "natural_return_mono",
+                "last_gap_budget", "naturalIterate",
+            )),
+            ("rl-natural-rate", (
+                "natural_comparator_rate", "theorem_10_8",
+            )),
+            ("rl-natural-accuracy", (
+                "natural_large_step", "natural_tolerance", "natural_ceiling",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

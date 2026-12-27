@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The state comparison inside the proof of Theorem 10.8, printed p. 127 / PDF p. 139",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a stationary comparator π in a finite discounted model with rewards between zero and one. Let θ be the old softmax table, η a positive step size and δ the positive discount gap. Write p for the current policy.",
+    "Keep the start distribution in both parts of the natural step."
+  ],
+  "representation": [
+    "The row comparison needs positive training visitation. Both bounds on the potential itself also hold on unvisited rows.",
+    "The zero-weight convention allows deterministic comparison."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.action_budget_nonneg": {
+      "header": "theorem action_budget_nonneg {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (θ : S → A → ℝ) (s : S) :\n    0 ≤ actionBudget P γ r η π θ s",
+      "sha256": "51184b68b2309036e4cccfa1d1d18613bae3f147be56b6ff99e8b5d988f2cee3"
+    },
+    "BanditRLProof.PolicyGradient.action_budget_initial": {
+      "header": "theorem action_budget_initial {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (s : S) :\n    actionBudget P γ r η π 0 s ≤ Real.log (Fintype.card A : ℝ) / η + 1 / (1-γ)^2",
+      "sha256": "56c5a2f45b501faceecce842e4e904d5fec3e628480e994a1caf6cbd4ffa4bb9"
+    },
+    "BanditRLProof.PolicyGradient.natural_comparator_row": {
+      "header": "theorem natural_comparator_row {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (π : Kernel S A) [IsMarkovKernel π]\n    (s : S) (hs : 0 < policyVisits P ρ γ θ s) :\n    letI := softmax_table_markov θ\n    (∑ a, (π s).real {a} * advantage P r γ (softmaxTable θ) (s,a)) / (1-γ) ≤\n      actionBudget P γ r η π θ s - actionBudget P γ r η π (naturalStep P ρ γ r η θ) s",
+      "sha256": "fdd1bbaa8c7204751f82b9a8f0d8ef7118e68ac13b9fc3dfc150313fe47686e3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalRowBudget.lean": "1e5f3b6d76ebb80a24d753d6291295864b112bcf32c6739d34f64a0053ac4074"
+  },
+  "blind_packet_sha256": "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8",
+  "packet_digests": [
+    "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8"
+  ],
+  "reviewed_statement": "theorem action_budget_nonneg {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (θ : S → A → ℝ) (s : S) :\n    0 ≤ actionBudget P γ r η π θ s\n\ntheorem action_budget_initial {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (s : S) :\n    actionBudget P γ r η π 0 s ≤ Real.log (Fintype.card A : ℝ) / η + 1 / (1-γ)^2\n\ntheorem natural_comparator_row {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (π : Kernel S A) [IsMarkovKernel π]\n    (s : S) (hs : 0 < policyVisits P ρ γ θ s) :\n    letI := softmax_table_markov θ\n    (∑ a, (π s).real {a} * advantage P r γ (softmaxTable θ) (s,a)) / (1-γ) ≤\n      actionBudget P γ r η π θ s - actionBudget P γ r η π (naturalStep P ρ γ r η θ) s",
+  "correspondence": "This is a derived one-row form of the proof."
+}

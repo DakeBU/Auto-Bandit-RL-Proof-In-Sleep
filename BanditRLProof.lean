@@ -1462,3 +1462,8 @@ import BanditRLProof.RL.NaturalLogPartition
 import BanditRLProof.RL.NaturalGainAverage
 import BanditRLProof.RL.NaturalImprovement
 import BanditRLProof.RL.CoveredImprovement
+import BanditRLProof.RL.NaturalRowBudget
+import BanditRLProof.RL.NaturalBudgetDrop
+import BanditRLProof.RL.NaturalPath
+import BanditRLProof.RL.NaturalRate
+import BanditRLProof.RL.NaturalAccuracy

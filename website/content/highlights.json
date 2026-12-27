@@ -48728,6 +48728,267 @@
       "dependencies": [
         "BanditRLProof.PolicyGradient.locked_improvement_obstruction"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.action_budget_nonneg",
+      "title": "Room below the ceiling",
+      "chapter": "rl-natural-row-budget",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every row cost is nonnegative.",
+      "math": "0\\le U",
+      "intuition": "Combine nonnegative relative entropy and the discounted reward ceiling.",
+      "why": "The comparator can choose one action with certainty. Its relative entropy to a softmax row is finite. Combine that cost with the remaining room below the largest possible discounted value.",
+      "position": "Room below the ceiling",
+      "proof_idea": "Combine nonnegative relative entropy and the discounted reward ceiling.",
+      "lean_notes": "Even a deterministic comparator is allowed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.actionKL_nonneg",
+        "BanditRLProof.PolicyGradient.state_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.action_budget_initial",
+      "title": "Zero-score row",
+      "chapter": "rl-natural-row-budget",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Uniform initial probabilities control the first term.",
+      "math": "U_0\\le\\log |A|/\\eta+\\delta^{-2}",
+      "intuition": "Use the zero-row entropy estimate and the lower value bound.",
+      "why": "The comparator can choose one action with certainty. Its relative entropy to a softmax row is finite. Combine that cost with the remaining room below the largest possible discounted value.",
+      "position": "Zero-score row",
+      "proof_idea": "Use the zero-row entropy estimate and the lower value bound.",
+      "lean_notes": "A zero reward row can attain both estimates.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.actionKL_initial_bound",
+        "BanditRLProof.PolicyGradient.state_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_comparator_row",
+      "title": "Pay the row gap",
+      "chapter": "rl-natural-row-budget",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The drop controls the scaled mean advantage.",
+      "math": "b/\\delta\\le U-U'",
+      "intuition": "Use the signed tilt identity and the covered value increment.",
+      "why": "The comparator can choose one action with certainty. Its relative entropy to a softmax row is finite. Combine that cost with the remaining room below the largest possible discounted value.",
+      "position": "Pay the row gap",
+      "proof_idea": "Use the signed tilt identity and the covered value increment.",
+      "lean_notes": "The comparator may omit actions.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.tilt_comparator_identity",
+        "BanditRLProof.PolicyGradient.natural_policy_supported",
+        "BanditRLProof.PolicyGradient.natural_state_gain"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.comparator_budget_bounds",
+      "title": "Average the two bounds",
+      "chapter": "rl-natural-budget-drop",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "C is the initial row bound. The current budget is nonnegative.",
+      "math": "0\\le B,\\quad B_0\\le C",
+      "intuition": "Use normalized nonnegative comparator weights.",
+      "why": "The comparator determines where the current policy’s advantages are averaged. On those states the current softmax policy has positive training visits, even if the starting law misses them.",
+      "position": "Average the two bounds",
+      "proof_idea": "Use normalized nonnegative comparator weights.",
+      "lean_notes": "These weights do not depend on the softmax scores.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.action_budget_nonneg",
+        "BanditRLProof.PolicyGradient.action_budget_initial",
+        "BanditRLProof.DiscountedRL.average_flow"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_budget_drop",
+      "title": "Whole return drop",
+      "chapter": "rl-natural-budget-drop",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The signed objective gap is at most the drop in the comparator budget.",
+      "math": "J_\\pi-J_\\theta\\le B-B'",
+      "intuition": "Factor the pair occupancy and keep only positive state weights.",
+      "why": "The comparator determines where the current policy’s advantages are averaged. On those states the current softmax policy has positive training visits, even if the starting law misses them.",
+      "position": "Whole return drop",
+      "proof_idea": "Factor the pair occupancy and keep only positive state weights.",
+      "lean_notes": "The change of weights uses support inclusion.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_comparator_row",
+        "BanditRLProof.PolicyGradient.comparator_visits_supported",
+        "BanditRLProof.DiscountedRL.stationary_difference",
+        "BanditRLProof.PolicyGradient.discounted_factor"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_iterate_zero",
+      "title": "Zero updates",
+      "chapter": "rl-natural-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "No step has been taken.",
+      "math": "\\theta_0=0",
+      "intuition": "Unfold the zero iterate.",
+      "why": "The time index counts updates already performed. With a fixed comparator the signed gap decreases as the return increases. A telescoping inequality then controls the gap at time T.",
+      "position": "Zero updates",
+      "proof_idea": "Unfold the zero iterate.",
+      "lean_notes": "The recursion also makes sense outside the probabilistic assumptions.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_iterate_succ",
+      "title": "Next iterate",
+      "chapter": "rl-natural-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A successor applies the actual map once more.",
+      "math": "\\theta_{t+1}=F(\\theta_t)",
+      "intuition": "Use function iteration at a successor.",
+      "why": "The time index counts updates already performed. With a fixed comparator the signed gap decreases as the return increases. A telescoping inequality then controls the gap at time T.",
+      "position": "Next iterate",
+      "proof_idea": "Use function iteration at a successor.",
+      "lean_notes": "The two occurrences use the same start law.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_return_mono",
+      "title": "Monotone returns",
+      "chapter": "rl-natural-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sequence of returns is nondecreasing.",
+      "math": "J_t\\le J_{t+1}",
+      "intuition": "Apply one-step monotonicity after the recursion.",
+      "why": "The time index counts updates already performed. With a fixed comparator the signed gap decreases as the return increases. A telescoping inequality then controls the gap at time T.",
+      "position": "Monotone returns",
+      "proof_idea": "Apply one-step monotonicity after the recursion.",
+      "lean_notes": "Equal values are possible.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_iterate_succ",
+        "BanditRLProof.PolicyGradient.natural_monotone"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.last_gap_budget",
+      "title": "Last gap",
+      "chapter": "rl-natural-path",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A signed gap is controlled by a potential difference.",
+      "math": "Tg_T\\le f_0-f_T",
+      "intuition": "Compare all T summands and telescope.",
+      "why": "The time index counts updates already performed. With a fixed comparator the signed gap decreases as the return increases. A telescoping inequality then controls the gap at time T.",
+      "position": "Last gap",
+      "proof_idea": "Compare all T summands and telescope.",
+      "lean_notes": "T may be zero in this undivided statement.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_comparator_rate",
+      "title": "Any stationary comparator",
+      "chapter": "rl-natural-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "This rate holds even if the fixed comparator is worse than the final iterate.",
+      "math": "g_T\\le\\frac{\\log n}{\\eta T}+\\frac1{\\delta^2T}",
+      "intuition": "Use the signed last-gap inequality and both budget estimates.",
+      "why": "The entropy cost depends on the action count. The remaining value cost depends on the discount. Neither term contains a factor for the number of states.",
+      "position": "Any stationary comparator",
+      "proof_idea": "Use the signed last-gap inequality and both budget estimates.",
+      "lean_notes": "The outcome is evaluated after the update at time T minus one.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_budget_drop",
+        "BanditRLProof.PolicyGradient.comparator_budget_bounds",
+        "BanditRLProof.PolicyGradient.natural_iterate_succ",
+        "BanditRLProof.PolicyGradient.natural_return_mono",
+        "BanditRLProof.PolicyGradient.last_gap_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.theorem_10_8",
+      "title": "Theorem 10.8",
+      "chapter": "rl-natural-rate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The comparator can attain the unrestricted optimum.",
+      "math": "J_T\\ge J^*-\\frac{\\log n}{\\eta T}-\\frac1{\\delta^2T}",
+      "intuition": "Use the greedy deterministic kernel from discounted optimality.",
+      "why": "The entropy cost depends on the action count. The remaining value cost depends on the discount. Neither term contains a factor for the number of states.",
+      "position": "Theorem 10.8",
+      "proof_idea": "Use the greedy deterministic kernel from discounted optimality.",
+      "lean_notes": "All comparisons start from the same law as training.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_comparator_rate",
+        "BanditRLProof.DiscountedRL.bounded_criterion"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_large_step",
+      "title": "Large enough step",
+      "chapter": "rl-natural-accuracy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Combine both terms of the theorem under the rate condition.",
+      "math": "J_T\\ge J^*-\\frac2{\\delta^2T}",
+      "intuition": "Bound the entropy term by the value term before adding.",
+      "why": "Choosing a large enough positive rate lets the second error term dominate the first. For a requested accuracy, solve the resulting inequality for the number of completed updates.",
+      "position": "Large enough step",
+      "proof_idea": "Bound the entropy term by the value term before adding.",
+      "lean_notes": "The rate can equal the lower threshold when positive.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.theorem_10_8"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_tolerance",
+      "title": "Sufficient horizons",
+      "chapter": "rl-natural-accuracy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every qualifying natural count gives the requested accuracy.",
+      "math": "T\\ge\\tau\\implies J_T\\ge J^*-\\varepsilon",
+      "intuition": "Multiply by the positive denominator and apply the simplified bound.",
+      "why": "Choosing a large enough positive rate lets the second error term dominate the first. For a requested accuracy, solve the resulting inequality for the number of completed updates.",
+      "position": "Sufficient horizons",
+      "proof_idea": "Multiply by the positive denominator and apply the simplified bound.",
+      "lean_notes": "The threshold already implies positivity of T.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_large_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.natural_ceiling",
+      "title": "An explicit integer choice",
+      "chapter": "rl-natural-accuracy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The natural ceiling gives a concrete policy with the requested return guarantee.",
+      "math": "J_{\\lceil\\tau\\rceil}\\ge J^*-\\varepsilon",
+      "intuition": "Apply the sufficient-horizon theorem and the ceiling inequality.",
+      "why": "Choosing a large enough positive rate lets the second error term dominate the first. For a requested accuracy, solve the resulting inequality for the number of completed updates.",
+      "position": "An explicit integer choice",
+      "proof_idea": "Apply the sufficient-horizon theorem and the ceiling inequality.",
+      "lean_notes": "An integer threshold needs no extra step.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.natural_tolerance"
+      ]
     }
   ]
 }
