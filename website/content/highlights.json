@@ -44651,7 +44651,7 @@
       "featured": true,
       "teaching_order": 2,
       "source_match": "closest-source",
-      "plain": "With positive q a nonnegative advantage forces p above half uniform mass.",
+      "plain": "For positive q a nonnegative advantage forces p to be at least half the uniform mass.",
       "math": "p\\ge u/2",
       "intuition": "Drop the nonnegative value term.",
       "why": "A small full gradient bounds each coordinate. If the advantage is nonnegative and the barrier weight is positive, the action must carry at least half its uniform probability.",
@@ -44873,7 +44873,7 @@
       "why": "The corner prevents differentiability. A self-bound still holds on the whole real line, and the largest corner slope determines its least coefficient.",
       "position": "Failure of differentiability",
       "proof_idea": "A derivative would imply differentiability of absolute value at zero.",
-      "lean_notes": "There is no smoothness conclusion.",
+      "lean_notes": "Nondifferentiability rules out smoothness directly. No separate smoothness theorem is needed.",
       "dependencies": []
     },
     {
@@ -45108,7 +45108,7 @@
       "featured": true,
       "teaching_order": 1,
       "source_match": "consumer",
-      "plain": "The total squared feedback is bounded by the total cost.",
+      "plain": "The sum of squared feedback norms is at most 2s times the total loss paid.",
       "math": "\\sum_t\\|g_t\\|^2\\le2sX",
       "intuition": "Apply the self-bound at the feasible output on each round and sum.",
       "why": "At each projected play, the global self-bound controls the actual squared support by the current loss. The usual projected regret inequality then has the played cost on both sides.",
@@ -45297,6 +45297,148 @@
         "BanditRL.OnlineSmallLoss.fixed_half",
         "BanditRL.OnlineSmallLoss.oracle_feasible",
         "BanditRL.OnlineSmallLoss.oracle_envelope"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.table_vector_norm",
+      "title": "Whole-table magnitude",
+      "chapter": "rl-table-vector",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The vector norm equals the prescribed table magnitude.",
+      "math": "\\|F\\theta\\|_2=N(\\theta)",
+      "intuition": "Split the sum over ordered pairs into two finite sums.",
+      "why": "Flattening gives a Euclidean vector with the same entries. The norm uses every component, a single-entry perturbation becomes a coordinate line, and every objective value is still available.",
+      "position": "Whole-table magnitude",
+      "proof_idea": "Split the sum over ordered pairs into two finite sums.",
+      "lean_notes": "No dimension factor occurs.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_coordinate_line",
+      "title": "Single-coordinate perturbation",
+      "chapter": "rl-table-vector",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A coordinate update becomes a straight vector line.",
+      "math": "F(\\theta+tE_{sa})=F\\theta+te_{(s,a)}",
+      "intuition": "Compare the displaced entry and every other entry separately.",
+      "why": "Flattening gives a Euclidean vector with the same entries. The norm uses every component, a single-entry perturbation becomes a coordinate line, and every objective value is still available.",
+      "position": "Single-coordinate perturbation",
+      "proof_idea": "Compare the displaced entry and every other entry separately.",
+      "lean_notes": "Other coordinates remain unchanged.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.table_objective_range",
+      "title": "Range of the objective",
+      "chapter": "rl-table-vector",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Unpacking vectors represents every possible table.",
+      "math": "\\mathrm{ran}\\,\\widetilde J=\\mathrm{ran}\\,J",
+      "intuition": "Use a preimage in each direction.",
+      "why": "Flattening gives a Euclidean vector with the same entries. The norm uses every component, a single-entry perturbation becomes a coordinate line, and every objective value is still available.",
+      "position": "Range of the objective",
+      "proof_idea": "Use a preimage in each direction.",
+      "lean_notes": "The result does not require an optimizer or continuity.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.gradient_table_vector",
+      "title": "Gradient identity",
+      "chapter": "rl-table-derivative",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The true vector gradient equals the entire table of directional derivatives.",
+      "math": "\\nabla\\widetilde J(F\\theta)=FG(\\theta)",
+      "intuition": "Use the chain rule at zero and evaluate the Riesz representative on the coordinate vector.",
+      "why": "The derivative along a unit coordinate line reads exactly one component of the Euclidean gradient. Combining all of them transfers the synchronous update without changing the trajectory.",
+      "position": "Gradient identity",
+      "proof_idea": "Use the chain rule at zero and evaluate the Riesz representative on the coordinate vector.",
+      "lean_notes": "Pointwise differentiability suffices.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.vector_coordinate_line"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.vector_trajectory_step",
+      "title": "Synchronous trajectory",
+      "chapter": "rl-table-derivative",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every table update is the corresponding vector update.",
+      "math": "Fz_{t+1}=Fz_t+\\eta\\nabla\\widetilde J(Fz_t)",
+      "intuition": "Substitute the gradient identity into the defining recursion.",
+      "why": "The derivative along a unit coordinate line reads exactly one component of the Euclidean gradient. Combining all of them transfers the synchronous update without changing the trajectory.",
+      "position": "Synchronous trajectory",
+      "proof_idea": "Substitute the gradient identity into the defining recursion.",
+      "lean_notes": "All entries use the same time-t table.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.gradient_table_vector"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tabular_ascent_minimum",
+      "title": "A minimum in table coordinates",
+      "chapter": "rl-table-ascent",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The exact smooth-ascent minimum bound holds for the original table updates.",
+      "math": "\\min_{t<T}N(G(z_t))^2\\le2\\beta\\Delta/T",
+      "intuition": "Transfer the step identity and preserve both the norm and the objective range.",
+      "why": "The gradient bound applies to the points used for the first T updates. A uniform upper bound on improvement gives a sufficient horizon for at least one small gradient.",
+      "position": "A minimum in table coordinates",
+      "proof_idea": "Transfer the step identity and preserve both the norm and the objective range.",
+      "lean_notes": "The supremum need not be attained.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.table_vector_norm",
+        "BanditRLProof.PolicyGradient.table_objective_range",
+        "BanditRLProof.PolicyGradient.gradient_table_vector",
+        "BanditRLProof.PolicyGradient.vector_trajectory_step",
+        "BanditRLProof.PolicyGradient.lemma_9_8"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tabular_ascent_witness",
+      "title": "An index with small energy",
+      "chapter": "rl-table-ascent",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Some index below T satisfies the squared gradient bound.",
+      "math": "N(G(z_t))^2\\le 2\\beta B/T",
+      "intuition": "Bound the supremum gap and use attainment of the finite minimum.",
+      "why": "The gradient bound applies to the points used for the first T updates. A uniform upper bound on improvement gives a sufficient horizon for at least one small gradient.",
+      "position": "An index with small energy",
+      "proof_idea": "Bound the supremum gap and use attainment of the finite minimum.",
+      "lean_notes": "Zero initial gap is allowed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.tabular_ascent_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.PolicyGradient.tabular_ascent_threshold",
+      "title": "A tolerance certificate",
+      "chapter": "rl-table-ascent",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "This horizon suffices for a prefix gradient norm at most τ.",
+      "math": "T\\ge 2\\beta B/\\tau^2",
+      "intuition": "Clear the two positive denominators and compare the squares.",
+      "why": "The gradient bound applies to the points used for the first T updates. A uniform upper bound on improvement gives a sufficient horizon for at least one small gradient.",
+      "position": "A tolerance certificate",
+      "proof_idea": "Clear the two positive denominators and compare the squares.",
+      "lean_notes": "Equality in the sufficient condition is allowed.",
+      "dependencies": [
+        "BanditRLProof.PolicyGradient.tabular_ascent_witness"
       ]
     }
   ]

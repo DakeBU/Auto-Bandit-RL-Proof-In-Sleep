@@ -120984,15 +120984,15 @@
           "pdf_page": 135,
           "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
           "math": "p\\ge u/2",
-          "fallback": "With positive q a nonnegative advantage forces p above half uniform mass.",
-          "plain": "With positive q a nonnegative advantage forces p above half uniform mass.",
+          "fallback": "For positive q a nonnegative advantage forces p to be at least half the uniform mass.",
+          "plain": "For positive q a nonnegative advantage forces p to be at least half the uniform mass.",
           "relationship": "Drop the nonnegative value term.",
           "statement_provenance": "source-restatement",
           "contract": {
             "model": "A real finite table measured by its Euclidean norm. A coordinate has a value term and a uniform barrier correction.",
             "assumptions": "Nonnegative w, p and B, positive q and the upper coordinate inequality.",
             "parameters": "Any admissible row.",
-            "guarantee": "With positive q a nonnegative advantage forces p above half uniform mass.",
+            "guarantee": "For positive q a nonnegative advantage forces p to be at least half the uniform mass.",
             "evaluation": "Test the probability floor at equality and find why it fails for a zero barrier."
           },
           "local_status": {
@@ -121027,7 +121027,7 @@
       ],
       "worked_example": {
         "title": "A floor that can be tight",
-        "intro": "Take two actions, q equal to two and B equal to zero.",
+        "intro": "Test only the scalar coordinate inequality with two actions, q equal to two and B equal to zero. Equality here need not satisfy the full gradient bound.",
         "steps": [
           {
             "title": "Choose a rare action",
@@ -121400,7 +121400,7 @@
             "fallback": "The factor n cancels."
           }
         ],
-        "boundary": "Only nonnegative weights and support containment are required. Individual advantages may be negative."
+        "boundary": "For the weights assume nonnegativity and coverage. The advantage estimate also requires κ ≥ 0 and the per-action bound m(s)B(s,a) ≤ 2κ/n, with n the number of states. Individual advantages may be negative."
       },
       "companions": [
         {
@@ -122049,7 +122049,7 @@
           "local_status": {
             "status": "compiled",
             "label": "Reviewed statement",
-            "boundary": "There is no smoothness conclusion."
+            "boundary": "Nondifferentiability rules out smoothness directly. No separate smoothness theorem is needed."
           }
         },
         {
@@ -122981,15 +122981,15 @@
           "pdf_page": 56,
           "url": "https://arxiv.org/pdf/1912.13213v10#page=56",
           "math": "\\sum_t\\|g_t\\|^2\\le2sX",
-          "fallback": "The total squared feedback is bounded by the total cost.",
-          "plain": "The total squared feedback is bounded by the total cost.",
+          "fallback": "The sum of squared feedback norms is at most 2s times the total loss paid.",
+          "plain": "The sum of squared feedback norms is at most 2s times the total loss paid.",
           "relationship": "Apply the self-bound at the feasible output on each round and sum.",
           "statement_provenance": "derived-support",
           "contract": {
             "model": "Fix a positive constant rate, an initial feasible play and an arbitrary comparator in a closed convex domain. Losses are globally nonnegative and self-bounded on that domain for the Euclidean norm.",
             "assumptions": "Nonnegative self-bounded losses and realized legal feedback.",
             "parameters": "Any real constant rate and any finite horizon.",
-            "guarantee": "The total squared feedback is bounded by the total cost.",
+            "guarantee": "The sum of squared feedback norms is at most 2s times the total loss paid.",
             "evaluation": "Check a square loss, the initial support and the empty horizon."
           },
           "local_status": {
@@ -123187,7 +123187,7 @@
           "statement_provenance": "derived-support",
           "contract": {
             "model": "Let X and U be the cumulative played and comparator losses. Set A to the squared initial distance and r to the positive rate times the nonnegative self-bound coefficient.",
-            "assumptions": "C and U are nonnegative.",
+            "assumptions": "Assume X − U ≤ C + rX, with C and U nonnegative.",
             "parameters": "The product r lies in the interval from zero through one half.",
             "guarantee": "A reciprocal factor of two is enough.",
             "evaluation": "Test the boundary one half, the singular point one and a larger product."
@@ -123643,7 +123643,7 @@
           }
         ],
         "takeaway": "The two oracle comparisons use different rates and can produce different plays.",
-        "boundary": "A fixed rate chosen independently of the comparator still gives the half-rate estimate against every feasible point."
+        "boundary": "Any fixed rate η > 0 with ηs ≤ 1/2 gives the half-rate estimate against every feasible comparator under the same loss assumptions."
       },
       "proof_bridge": {
         "title": "How the rate enters the result",
@@ -123657,7 +123657,7 @@
           },
           {
             "title": "Evaluate the first branch",
-            "detail": "The square-root choice balances the two terms.",
+            "detail": "The square-root choice gives both terms a common factor √(2sL). For positive L they are equal only if α² = A.",
             "math": "M_1=(A/\\alpha+\\alpha)q",
             "fallback": "The first bound scales with the square root of the comparator loss."
           },
@@ -123686,6 +123686,579 @@
           "pdf_page": 57,
           "url": "https://arxiv.org/pdf/1912.13213v10#page=57",
           "sections": "Adaptive regret"
+        }
+      ]
+    },
+    {
+      "slug": "rl-table-vector",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 10.5, the parameter space"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Map taking a table to a vector."
+        },
+        {
+          "term": "J",
+          "meaning": "Original objective on tables."
+        },
+        {
+          "term": "\\widetilde",
+          "meaning": "J Objective evaluated after unpacking the vector."
+        },
+        {
+          "term": "N",
+          "meaning": "Square root of the sum of squared table entries."
+        }
+      ],
+      "algorithm": {
+        "title": "Change the representation",
+        "kind": "One vector coordinate per state-action pair",
+        "steps": [
+          {
+            "title": "Pair the indices",
+            "detail": "Each state-action pair receives one coordinate. No averaging or normalization enters.",
+            "math": "(F\\theta)_{(s,a)}=\\theta_{sa}",
+            "fallback": "A paired coordinate has the original entry."
+          },
+          {
+            "title": "Measure all changes",
+            "detail": "Square every component and sum before taking the square root.",
+            "math": "N(\\theta)^2=\\sum_s\\sum_a\\theta_{sa}^2",
+            "fallback": "Use the full sum of squares."
+          },
+          {
+            "title": "Evaluate the same function",
+            "detail": "Unpack the vector by reading its paired coordinates.",
+            "math": "\\widetilde J(F\\theta)=J(\\theta)",
+            "fallback": "The objective value survives the conversion."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.table_vector_norm",
+        "BanditRLProof.PolicyGradient.vector_coordinate_line",
+        "BanditRLProof.PolicyGradient.table_objective_range"
+      ],
+      "source_theorems": [
+        {
+          "label": "Whole-table magnitude",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "\\|F\\theta\\|_2=N(\\theta)",
+          "fallback": "The vector norm equals the prescribed table magnitude.",
+          "plain": "The vector norm equals the prescribed table magnitude.",
+          "relationship": "Split the sum over ordered pairs into two finite sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The parameters are real tables with a finite state axis and a finite action axis. Flatten each pair to one coordinate in Euclidean space. No transition law is needed for these identities.",
+            "assumptions": "Finite coordinate sets.",
+            "parameters": "The axes may be empty for this identity.",
+            "guarantee": "The vector norm equals the prescribed table magnitude.",
+            "evaluation": "Check a row with entries three and four, a coordinate move and an empty axis."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No dimension factor occurs."
+          }
+        },
+        {
+          "label": "Single-coordinate perturbation",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "F(\\theta+tE_{sa})=F\\theta+te_{(s,a)}",
+          "fallback": "A coordinate update becomes a straight vector line.",
+          "plain": "A coordinate update becomes a straight vector line.",
+          "relationship": "Compare the displaced entry and every other entry separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The parameters are real tables with a finite state axis and a finite action axis. Flatten each pair to one coordinate in Euclidean space. No transition law is needed for these identities.",
+            "assumptions": "The two index types have decidable equality.",
+            "parameters": "Every coordinate and real displacement.",
+            "guarantee": "A coordinate update becomes a straight vector line.",
+            "evaluation": "Check a row with entries three and four, a coordinate move and an empty axis."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Other coordinates remain unchanged."
+          }
+        },
+        {
+          "label": "Range of the objective",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "\\mathrm{ran}\\,\\widetilde J=\\mathrm{ran}\\,J",
+          "fallback": "Unpacking vectors represents every possible table.",
+          "plain": "Unpacking vectors represents every possible table.",
+          "relationship": "Use a preimage in each direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The parameters are real tables with a finite state axis and a finite action axis. Flatten each pair to one coordinate in Euclidean space. No transition law is needed for these identities.",
+            "assumptions": "Real functions on finite tables.",
+            "parameters": "Arbitrary table objectives.",
+            "guarantee": "Unpacking vectors represents every possible table.",
+            "evaluation": "Check a row with entries three and four, a coordinate move and an empty axis."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result does not require an optimizer or continuity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A row that distinguishes the norms",
+        "intro": "Consider one state and two actions with entries three and four.",
+        "steps": [
+          {
+            "title": "Calculate the sum of squares",
+            "detail": "Both actions contribute even though one entry is larger.",
+            "math": "3^2+4^2=25",
+            "fallback": "The square sum is twenty-five."
+          },
+          {
+            "title": "Take the Euclidean norm",
+            "detail": "The largest coordinate alone would give four.",
+            "math": "\\|(3,4)\\|_2=5",
+            "fallback": "The Euclidean norm is five."
+          },
+          {
+            "title": "Shift only the second entry",
+            "detail": "The first entry stays three after any displacement of the second.",
+            "math": "(3,4)+t(0,1)=(3,4+t)",
+            "fallback": "Only the requested entry moves."
+          }
+        ],
+        "takeaway": "The two spaces use the same coordinates but the norm must be specified.",
+        "boundary": "The finite table representation in Lean carries a sup norm by default."
+      },
+      "proof_bridge": {
+        "title": "Transport a coordinate line",
+        "summary": "Write E for the table with one selected entry equal to one and all others zero.",
+        "steps": [
+          {
+            "title": "Identify the selected coordinate",
+            "detail": "The corresponding vector is the usual unit vector.",
+            "math": "FE_{sa}=e_{(s,a)}",
+            "fallback": "The unit table maps to a single coordinate."
+          },
+          {
+            "title": "Check the other coordinates",
+            "detail": "Their perturbations are zero for every scalar displacement.",
+            "math": "(FE_{sa})_j=0\\quad(j\\ne(s,a))",
+            "fallback": "Every other coordinate is fixed."
+          },
+          {
+            "title": "Read the same objective values",
+            "detail": "Unpacking recovers every table, so the two ranges agree.",
+            "math": "\\mathrm{ran}\\,\\widetilde J=\\mathrm{ran}\\,J",
+            "fallback": "The sets of objective values coincide."
+          }
+        ],
+        "boundary": "The raw sup norm cannot be substituted for the Euclidean norm in the later gradient estimate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "sections": "Smoothness in Euclidean space"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "Tabular logits"
+        }
+      ]
+    },
+    {
+      "slug": "rl-table-derivative",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 10.5, identifying the gradient"
+      },
+      "notation": [
+        {
+          "term": "G",
+          "meaning": "Table of coordinate derivatives."
+        },
+        {
+          "term": "F",
+          "meaning": "Conversion to a vector."
+        },
+        {
+          "term": "e",
+          "meaning": "Unit vector at the selected coordinate."
+        },
+        {
+          "term": "z_t",
+          "meaning": "Table at time t."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the derivative on a line",
+        "kind": "One component at a time",
+        "steps": [
+          {
+            "title": "Choose one coordinate",
+            "detail": "Displace that logit by a real amount t while leaving every other entry fixed.",
+            "math": "c(t)=F\\theta+te",
+            "fallback": "Use the vector form of the coordinate line."
+          },
+          {
+            "title": "Differentiate at zero",
+            "detail": "The derivative of the line is its direction. Apply the derivative of the objective to it.",
+            "math": "c'(0)=e",
+            "fallback": "The derivative is the unit direction."
+          },
+          {
+            "title": "Extract the component",
+            "detail": "The inner product of the gradient with the unit vector is the requested component.",
+            "math": "\\langle g,e_i\\rangle=g_i",
+            "fallback": "Read the component at index i."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.gradient_table_vector",
+        "BanditRLProof.PolicyGradient.vector_trajectory_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Gradient identity",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "\\nabla\\widetilde J(F\\theta)=FG(\\theta)",
+          "fallback": "The true vector gradient equals the entire table of directional derivatives.",
+          "plain": "The true vector gradient equals the entire table of directional derivatives.",
+          "relationship": "Use the chain rule at zero and evaluate the Riesz representative on the coordinate vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a real objective J on a finite table and its Euclidean representation. The pointwise identity needs differentiability only at the table in question. The recursion uses differentiability at every point.",
+            "assumptions": "The vector objective is differentiable at the converted table.",
+            "parameters": "Any finite table with decidable index equality.",
+            "guarantee": "The true vector gradient equals the entire table of directional derivatives.",
+            "evaluation": "Differentiate a negative square and verify the exact first update and a zero step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Pointwise differentiability suffices."
+          }
+        },
+        {
+          "label": "Synchronous trajectory",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "Fz_{t+1}=Fz_t+\\eta\\nabla\\widetilde J(Fz_t)",
+          "fallback": "Every table update is the corresponding vector update.",
+          "plain": "Every table update is the corresponding vector update.",
+          "relationship": "Substitute the gradient identity into the defining recursion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a real objective J on a finite table and its Euclidean representation. The pointwise identity needs differentiability only at the table in question. The recursion uses differentiability at every point.",
+            "assumptions": "The vector objective is globally differentiable.",
+            "parameters": "Any fixed real rate, starting table and update index.",
+            "guarantee": "Every table update is the corresponding vector update.",
+            "evaluation": "Differentiate a negative square and verify the exact first update and a zero step."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All entries use the same time-t table."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A one-coordinate concave quadratic",
+        "intro": "Consider a one-entry table with objective equal to minus the square of its entry.",
+        "steps": [
+          {
+            "title": "Compute the slope",
+            "detail": "Differentiate the negative square in its only coordinate.",
+            "math": "J'(x)=-2x",
+            "fallback": "The only component is minus twice the entry."
+          },
+          {
+            "title": "Apply the update",
+            "detail": "Starting at one with rate one half sends the next entry to zero.",
+            "math": "1+\\tfrac12(-2)=0",
+            "fallback": "The first step reaches zero."
+          },
+          {
+            "title": "Compare a zero rate",
+            "detail": "A zero step leaves the same nonzero gradient at the initial point.",
+            "math": "1+0(-2)=1",
+            "fallback": "The point stays at one."
+          }
+        ],
+        "takeaway": "The update identity is valid even for zero rate.",
+        "boundary": "The reciprocal-step guarantee later uses a positive smoothness constant."
+      },
+      "proof_bridge": {
+        "title": "Why the trajectories coincide",
+        "summary": "The same input table produces all the derivatives of a single update.",
+        "steps": [
+          {
+            "title": "Use the same scalar function",
+            "detail": "The pulled-back objective on the line agrees with the perturbed table objective at every displacement.",
+            "math": "\\widetilde J(c(t))=J(\\theta+tE_i)",
+            "fallback": "The scalar functions coincide everywhere."
+          },
+          {
+            "title": "Combine all coordinates",
+            "detail": "The vector of derivatives is exactly the gradient at the converted point.",
+            "math": "FG(\\theta)=\\nabla\\widetilde J(F\\theta)",
+            "fallback": "The converted coordinate table is the gradient."
+          },
+          {
+            "title": "Transport the sum",
+            "detail": "Coordinatewise addition and scalar multiplication commute with conversion.",
+            "math": "Fz_{t+1}=Fz_t+\\eta FG(z_t)",
+            "fallback": "The converted update agrees at every index."
+          }
+        ],
+        "boundary": "This equality alone gives no progress estimate. A zero rate is a simple counterexample to that interpretation."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133",
+          "sections": "Tabular coordinates"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134",
+          "sections": "Regularized ascent update"
+        }
+      ]
+    },
+    {
+      "slug": "rl-table-ascent",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Corollary 10.5, the call to Lemma 9.8"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Upper bound on any improvement over the initial value."
+        },
+        {
+          "term": "G",
+          "meaning": "Table of directional derivatives."
+        },
+        {
+          "term": "N",
+          "meaning": "Euclidean magnitude of the table."
+        },
+        {
+          "term": "\\tau",
+          "meaning": "Positive target gradient norm."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the smooth ascent estimate",
+        "kind": "A minimum over the actual table trajectory",
+        "steps": [
+          {
+            "title": "Choose the prescribed step",
+            "detail": "A positive smoothness coefficient makes the reciprocal well defined.",
+            "math": "\\eta=1/\\beta",
+            "fallback": "Use the reciprocal of the smoothness constant."
+          },
+          {
+            "title": "Look at the update inputs",
+            "detail": "The first update uses index zero. The update at index T is outside this estimate.",
+            "math": "0\\le t<T",
+            "fallback": "Use the first T indices."
+          },
+          {
+            "title": "Compare with the tolerance",
+            "detail": "A sufficiently long sequence has an index with squared gradient at most the squared tolerance.",
+            "math": "2\\beta B/T\\le\\tau^2",
+            "fallback": "The squared upper bound meets the squared tolerance."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.PolicyGradient.tabular_ascent_minimum",
+        "BanditRLProof.PolicyGradient.tabular_ascent_witness",
+        "BanditRLProof.PolicyGradient.tabular_ascent_threshold"
+      ],
+      "source_theorems": [
+        {
+          "label": "A minimum in table coordinates",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "\\min_{t<T}N(G(z_t))^2\\le2\\beta\\Delta/T",
+          "fallback": "The exact smooth-ascent minimum bound holds for the original table updates.",
+          "plain": "The exact smooth-ascent minimum bound holds for the original table updates.",
+          "relationship": "Transfer the step identity and preserve both the norm and the objective range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume the Euclidean version of the table objective is differentiable and its gradient is β-Lipschitz with β positive. Use the reciprocal step and a positive integer horizon T.",
+            "assumptions": "Positive smoothness coefficient, globally smooth objective and bounded range above.",
+            "parameters": "Positive horizon and reciprocal step.",
+            "guarantee": "The exact smooth-ascent minimum bound holds for the original table updates.",
+            "evaluation": "Test horizon one, exact threshold equality, the next update and zero initial gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The supremum need not be attained."
+          }
+        },
+        {
+          "label": "An index with small energy",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "N(G(z_t))^2\\le 2\\beta B/T",
+          "fallback": "Some index below T satisfies the squared gradient bound.",
+          "plain": "Some index below T satisfies the squared gradient bound.",
+          "relationship": "Bound the supremum gap and use attainment of the finite minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume the Euclidean version of the table objective is differentiable and its gradient is β-Lipschitz with β positive. Use the reciprocal step and a positive integer horizon T.",
+            "assumptions": "All improvements over the start are at most B.",
+            "parameters": "The index includes zero and is strictly below T.",
+            "guarantee": "Some index below T satisfies the squared gradient bound.",
+            "evaluation": "Test horizon one, exact threshold equality, the next update and zero initial gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero initial gap is allowed."
+          }
+        },
+        {
+          "label": "A tolerance certificate",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136",
+          "math": "T\\ge 2\\beta B/\\tau^2",
+          "fallback": "This horizon suffices for a prefix gradient norm at most τ.",
+          "plain": "This horizon suffices for a prefix gradient norm at most τ.",
+          "relationship": "Clear the two positive denominators and compare the squares.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume the Euclidean version of the table objective is differentiable and its gradient is β-Lipschitz with β positive. Use the reciprocal step and a positive integer horizon T.",
+            "assumptions": "Positive tolerance, positive horizon and the global improvement bound.",
+            "parameters": "There exists an eligible iterate. Its location need not be known in advance.",
+            "guarantee": "This horizon suffices for a prefix gradient norm at most τ.",
+            "evaluation": "Test horizon one, exact threshold equality, the next update and zero initial gap."
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality in the sufficient condition is allowed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The initial point can attain the bound",
+        "intro": "Let the objective be minus the square on a single coordinate. Start at one, take β equal to two and B equal to one.",
+        "steps": [
+          {
+            "title": "Take a one-point prefix",
+            "detail": "The only eligible point is the start, with gradient magnitude two.",
+            "math": "N(G(z_0))^2=4",
+            "fallback": "The initial squared gradient is four."
+          },
+          {
+            "title": "Compare the bound",
+            "detail": "The squared bound for this prefix is also four.",
+            "math": "2\\beta B/1=4",
+            "fallback": "At tolerance two the test holds with equality."
+          },
+          {
+            "title": "Look one step later",
+            "detail": "The update with rate one half reaches zero. That point enters only a longer prefix.",
+            "math": "N(G(z_1))=0",
+            "fallback": "The next gradient vanishes."
+          }
+        ],
+        "takeaway": "For the one-point prefix the guarantee uses the initial point even though the first update already improves it.",
+        "boundary": "The conclusion does not select the final iterate."
+      },
+      "proof_bridge": {
+        "title": "From the true supremum to a witness",
+        "summary": "Write Δ for the supremum of the objective minus its initial value.",
+        "steps": [
+          {
+            "title": "Apply Lemma 9.8",
+            "detail": "Use the converted trajectory, its true gradient and the identical objective range.",
+            "math": "\\min_{t<T}N(G(z_t))^2\\le2\\beta\\Delta/T",
+            "fallback": "The prefix minimum is bounded by the scaled gap."
+          },
+          {
+            "title": "Bound the gap",
+            "detail": "If every improvement is at most B then the supremum gap has the same upper bound.",
+            "math": "\\Delta\\le B",
+            "fallback": "A uniform bound on improvements is enough."
+          },
+          {
+            "title": "Attain the finite minimum",
+            "detail": "Choose an index giving the finite minimum. Compare squared quantities and use the positive tolerance.",
+            "math": "N(G(z_t))\\le\\tau",
+            "fallback": "One prefix gradient is within tolerance."
+          }
+        ],
+        "boundary": "The specialized barrier objective still needs its improvement bound and the stated smoothness assumption before this gives a value guarantee."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 116 / PDF p. 128",
+          "pdf_page": 128,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128",
+          "sections": "The parent ascent lemma"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135",
+          "sections": "Smoothness in Corollary 10.5"
         }
       ]
     }

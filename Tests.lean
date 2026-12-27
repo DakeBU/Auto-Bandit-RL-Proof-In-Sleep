@@ -786,3 +786,6 @@ import Tests.OnlineFixedPlayed
 import Tests.OnlineFixedAbsorb
 import Tests.OnlineOracleCap
 import Tests.OnlineFixedOracle
+import Tests.TableVector
+import Tests.TableDerivative
+import Tests.TableAscent

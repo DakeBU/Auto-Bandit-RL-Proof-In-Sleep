@@ -13518,7 +13518,7 @@
       ],
       "completion_blockers": [],
       "open_gaps": [
-        "Only nonnegative weights and support containment are required. Individual advantages may be negative."
+        "For the weights assume nonnegativity and coverage. The advantage estimate also requires κ ≥ 0 and the per-action bound m(s)B(s,a) ≤ 2κ/n, with n the number of states. Individual advantages may be negative."
       ],
       "status": "compiled"
     },
@@ -13771,6 +13771,69 @@
       "completion_blockers": [],
       "open_gaps": [
         "The tuned result does not equip the learner with future information. It analyzes a run whose rate already depends on that information."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-table-vector",
+      "title": "Which norm belongs on a table of logits?",
+      "short_title": "One vector coordinate per state-action pair",
+      "summary": "Flattening gives a Euclidean vector with the same entries. The norm uses every component, a single-entry perturbation becomes a coordinate line, and every objective value is still available.",
+      "audience": "Readers studying the geometric step behind the use of Lemma 9.8.",
+      "completion_definition": "Recover the exact Euclidean norm and objective range after changing representations.",
+      "learning_goals": [
+        "Pair the indices.",
+        "Measure all changes.",
+        "Evaluate the same function."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TableVector.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The raw sup norm cannot be substituted for the Euclidean norm in the later gradient estimate."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-table-derivative",
+      "title": "Why does a table of directional derivatives give the vector gradient?",
+      "short_title": "One component at a time",
+      "summary": "The derivative along a unit coordinate line reads exactly one component of the Euclidean gradient. Combining all of them transfers the synchronous update without changing the trajectory.",
+      "audience": "Readers studying coordinate derivatives and simultaneous ascent.",
+      "completion_definition": "Relate the existing coordinate recursion to an ordinary Euclidean gradient step.",
+      "learning_goals": [
+        "Choose one coordinate.",
+        "Differentiate at zero.",
+        "Extract the component."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TableDerivative.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This equality alone gives no progress estimate. A zero rate is a simple counterexample to that interpretation."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-table-ascent",
+      "title": "Which iterate has a small gradient?",
+      "short_title": "A minimum over the actual table trajectory",
+      "summary": "The gradient bound applies to the points used for the first T updates. A uniform upper bound on improvement gives a sufficient horizon for at least one small gradient.",
+      "audience": "Readers studying the passage from smoothness to an approximate stationary point.",
+      "completion_definition": "Find an iterate before T with the requested gradient tolerance.",
+      "learning_goals": [
+        "Choose the prescribed step.",
+        "Look at the update inputs.",
+        "Compare with the tolerance."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TableAscent.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The specialized barrier objective still needs its improvement bound and the stated smoothness assumption before this gives a value guarantee."
       ],
       "status": "compiled"
     }

@@ -4069,6 +4069,29 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
 
+    def test_euclidean_table_ascent_gradient_and_prefix_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-table-vector", (
+                "table_vector_norm", "vector_coordinate_line", "table_objective_range",
+                "tableVector", "tableObjective",
+            )),
+            ("rl-table-derivative", (
+                "gradient_table_vector", "vector_trajectory_step",
+            )),
+            ("rl-table-ascent", (
+                "tabular_ascent_minimum", "tabular_ascent_witness", "tabular_ascent_threshold",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.PolicyGradient." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

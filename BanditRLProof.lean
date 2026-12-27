@@ -1399,3 +1399,6 @@ import BanditRLProof.OnlineFixedPlayed
 import BanditRLProof.OnlineFixedAbsorb
 import BanditRLProof.OnlineOracleCap
 import BanditRLProof.OnlineFixedOracle
+import BanditRLProof.RL.TableVector
+import BanditRLProof.RL.TableDerivative
+import BanditRLProof.RL.TableAscent
