@@ -1,5 +1,7 @@
 # BanditRLBench
 
+[Isolated Agentic Lean replay](AGENTIC.md) · [Independent review and private intake](agent/REVIEW.md) · [Proof transfer experiments](MECHANISM.md)
+
 Source-bound QA for training and evaluating bandit and reinforcement-learning knowledge and mathematical reasoning.
 
 **0.0.1 development seed** includes four mathematical cores, four natural-language views and two authored, compiler-checked Lean subtargets. Independent gold admission, full-library coverage and model evaluation remain open.

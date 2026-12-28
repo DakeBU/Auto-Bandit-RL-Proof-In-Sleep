@@ -319,15 +319,15 @@ def is_external(value: str) -> bool:
 def check_proof_calls(calls: list[tuple[str, str]], commit: str) -> list[str]:
     """Check proof-body line links separately from the one header link per declaration."""
     try:
-        from .proof_paths import MODULES, STEPS
+        from .proof_paths import READER_MODULES, STEPS
         from .build_site import scan_module
     except ImportError:
-        from proof_paths import MODULES, STEPS
+        from proof_paths import READER_MODULES, STEPS
         from build_site import scan_module
     expected = {f'{key}/{p}' for key, s in STEPS.items() for p in s.uses}
     if len(calls) != len(expected) or {key for key, _ in calls} != expected:
         return ['proof-finder: missing, duplicate or unknown call sites']
-    declarations = {d['full_name']: d for m in MODULES
+    declarations = {d['full_name']: d for m in READER_MODULES
                     for d in scan_module(ROOT / 'BanditRLProof' / (m.replace('.', '/') + '.lean'))['declarations']}
     errors = []
     for key, url in calls:

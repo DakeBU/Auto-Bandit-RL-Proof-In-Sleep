@@ -31,7 +31,11 @@ The timeout bounds one compiler process's wall time; it is not a process-tree,
 memory, CPU, filesystem or network isolation guarantee. No untrusted predictions
 are replayed by the repository workflow: CI uses bundled reference/negative data.
 
-## Container and Harbor release gate (not implemented)
+## Isolated development probe
+
+A separate [Agentic Lean probe](AGENTIC.md) runs the UCB exercise in disposable Linux containers. This does not change the trusted-local commands above.
+
+## Container and Harbor release gate (open)
 
 An untrusted-code release must isolate the agent from verifier/solution files;
 freeze the toolchain, package revisions, base image digest and task data; run
@@ -39,10 +43,7 @@ as an unprivileged user with a read-only base and bounded writable scratch;
 disable credentials/network; cap the entire process tree's CPU, memory and time;
 and collect artifact hashes outside the sandbox. Test good proofs, no-op,
 wrong-type proofs, axiom/command injection, output spoofing, timeouts and solution
-leakage. Replicate oracle and no-op trials before publishing results. Docker is
-not available in the current development environment, so no image or Harbor
-compatibility is claimed. A checked-in Dockerfile without an executed image
-would not close this gate.
+leakage. Replicate oracle and no-op trials before publishing results. The public probe exercises a pinned image and separate roles. General hostile-code admission and Harbor compatibility remain open.
 
 Design references: [Harbor task anatomy](https://docs.harborframework.com/tasks/overview)
 and [Terminal-Bench contribution guide](https://github.com/harbor-framework/terminal-bench/blob/main/CONTRIBUTING.md),

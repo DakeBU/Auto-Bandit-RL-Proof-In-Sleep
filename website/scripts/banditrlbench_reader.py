@@ -92,10 +92,10 @@ def build_pages(data, output, verified, generated_at, layout, write_page):
     replay_results = {r['core_id']: r for r in replay['results']}
     locations = {r['core_id']: r for r in graph_locations(data, output)}
     try:
-        from . import proof_finder
+        from . import proof_finder, agent_replay
         from .bench_visuals import landing, fold_sections, protocol_page
     except ImportError:
-        import proof_finder
+        import proof_finder, agent_replay
         from bench_visuals import landing, fold_sections, protocol_page
     def emit(path, title, body):
         if path.endswith('/run/index.html') or path.endswith('/review/index.html'):
@@ -104,11 +104,14 @@ def build_pages(data, output, verified, generated_at, layout, write_page):
     def hero(title, lede):
         return f'<section class="hero"><p class="eyebrow">BanditRLBench · public development edition</p><h1 class="page-title">{title}</h1><p class="lede">{lede}</p></section>'
     warning = '<p class="bench-edition">Public dev · 4 cores · 2 Lean warmups · Gold admission and held-out tests pending</p>'
-    nav = '<nav aria-label="Benchmark"><a href="../index.html">Overview</a> · <a href="../non-lean/index.html">Natural-language QA</a> · <a href="../lean/index.html">Lean QA</a> · <a href="../run/index.html">Run and train</a> · <a href="../review/index.html">Expert review</a> · <a href="../protocol/index.html">Task protocol</a></nav>'
+    nav = '<nav aria-label="Benchmark"><a href="../index.html">Overview</a> · <a href="../non-lean/index.html">Natural-language QA</a> · <a href="../lean/index.html">Lean QA</a> · <a href="../run/index.html">Run and train</a> · <a href="../review/index.html">Expert review</a> · <a href="../agentic/index.html">Agentic Lean</a> · <a href="../protocol/index.html">Task protocol</a></nav>'
     emit('banditrlbench/index.html', 'BanditRLBench', landing())
     emit('banditrlbench/retrieval/index.html', 'BanditRLBench · Proof retrieval',
          hero('Find the missing lemma', 'Choose the result that closes the goal, then identify one lemma its proof uses.') +
          nav + proof_finder.diagnostic(BENCH))
+    emit('banditrlbench/agentic/index.html', 'BanditRLBench · Agentic Lean',
+         hero('Repair a UCB proof', 'Three lemmas match the search. Which one handles every round?') +
+         agent_replay.render(BENCH, REPO))
     emit('banditrlbench/protocol/index.html', 'BanditRLBench · Task protocol', protocol_page())
     for track, title in [('non-lean', 'Natural-language QA'), ('lean', 'Lean QA')]:
         listing = '<p class="bench-toc">Jump to: ' + ' · '.join(f'<a href="#{c["core_id"]}">{c["core_id"]}</a>' for c in data['cores'] if track == 'non-lean' or c['core_id'] in targets) + '</p>'

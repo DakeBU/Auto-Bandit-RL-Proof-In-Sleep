@@ -55,6 +55,8 @@ This repository has two connected contributions:
 
 ## 📰 News
 
+- **2026-12-28** · [Watch an isolated Lean proof repair](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlbench/agentic/) and [explore seven guided proofs](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/proof-finder/). The scripted replay is a development check.
+
 - **2026-12-15 — [COLT problem atlas](https://dakebu.github.io/Auto-Bandit-RL-Proof-In-Sleep/banditrlwiki/colt/).** Compare original questions with later bounds, [take a proof task](research-wiki/colt/) or [inspect upstream changes](https://github.com/DakeBU/Auto-Bandit-RL-Proof-In-Sleep/actions/workflows/colt-watch.yml).
 
 - **2026-11-04 — BanditRLBench workflows.** Readable formula proofs, exact Lean Graph locations, prompt-only run bundles, expert-review packets and trusted-local Lean replay with positive/negative canaries. Public dev only; isolated untrusted-code evaluation and held-out tests remain open.

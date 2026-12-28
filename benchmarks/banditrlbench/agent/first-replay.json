@@ -1,0 +1,437 @@
+{
+  "task": "BRB-AGENT-OPT-001",
+  "contract": "9916a166843e02444f7aae4c91d727e791f444eaeb334a04e765aad6b3e66d7c",
+  "commit": "e74308b77c46ffafc2e55cd9527b74e4d27ec55c",
+  "image": "python@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7",
+  "toolchain": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "agent_sha256": "9a28eebaa3206ac5d258b0b77095bab900f9e46cb4c400b6fb66c705759250ae",
+  "statement_sha256": "8a88200dbe84d120046fcdf4c182b490801ecc2f3b9201e93419a1ba4b610641",
+  "worker_sha256": "f8121581091e2fd74398216d489170ed87f8b0f936045e24f165b85954c74c2e",
+  "controller_sha256": "63deb07c5b5d53f761878c491babee4a37a9447a2123ca47b5f7427679e200e5",
+  "limits": {
+    "wall_seconds": 600,
+    "tool_calls": 8,
+    "tokens": 8192
+  },
+  "status": "accepted",
+  "token_usage": null,
+  "scope": "public-dev-isolation-probe",
+  "trajectory": [
+    {
+      "step": 0,
+      "request": {
+        "tool": "search",
+        "query": "meanGap_le_two_radius"
+      },
+      "agent_resources": {
+        "wall_seconds": 0.06399749899998142,
+        "cpu_usec": 196444,
+        "peak_bytes": 19812352,
+        "child_rss_kib": 16208,
+        "outer_seconds": 0.35882790699997713
+      },
+      "boundary": {
+        "nonroot": true,
+        "network": true,
+        "read_only": true,
+        "dropped_caps": true,
+        "no_new_privileges": true,
+        "seccomp": true,
+        "pids": true,
+        "memory": true,
+        "cpu": true,
+        "tmpfs": true,
+        "no_host": true,
+        "separate_roles": true
+      },
+      "result": {
+        "matches": [
+          {
+            "name": "BanditRLProof.UCB.meanGap_le_two_radius_of_confidenceScore_max",
+            "statement": "theorem meanGap_le_two_radius_of_confidenceScore_max {Arm : Type} (trueMean empiricalMean radius : Arm -> Real) (best chosen : Arm) (hbest_upper : trueMean best <= confidenceScore empiricalMean radius best) (hchosen_lower : empiricalMean chosen - radius chosen <= trueMean chosen) (hscore : confidenceScore empiricalMean radius best <= confidenceScore empiricalMean radius chosen) : meanGap trueMean best chosen <= 2 * radius chosen"
+          },
+          {
+            "name": "BanditRLProof.UCB.meanGap_le_two_radius_of_not_confidenceBadEvent",
+            "statement": "theorem meanGap_le_two_radius_of_not_confidenceBadEvent {Omega Arm : Type} [Fintype Arm] (trueMean : Arm -> Real) (empiricalMean : Omega -> Arm -> Real) (radius : Arm -> Real) (omega : Omega) (best chosen : Arm) (hgood : omega ∉ confidenceBadEvent trueMean empiricalMean radius) (hscore : confidenceScore (empiricalMean omega) radius best <= confidenceScore (empiricalMean omega) radius chosen) : meanGap trueMean best chosen <= 2 * radius chosen"
+          },
+          {
+            "name": "BanditRLProof.UCB.meanGap_le_two_radius_of_not_finiteHorizonConfidenceBadEvent",
+            "statement": "theorem meanGap_le_two_radius_of_not_finiteHorizonConfidenceBadEvent {Omega Arm : Type} [Fintype Arm] (trueMean : Arm -> Real) (empiricalMean : Omega -> Nat -> Arm -> Real) (radius : Nat -> Arm -> Real) (T : Nat) (omega : Omega) (t : Nat) (best chosen : Arm) (ht : t < T) (hgood : omega ∉ finiteHorizonConfidenceBadEvent trueMean empiricalMean radius T) (hscore : confidenceScore (empiricalMean omega t) (radius t) best <= confidenceScore (empiricalMean omega t) (radius t) chosen) : meanGap trueMean best chosen <= 2 * radius t chosen"
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "request": {
+        "tool": "lean",
+        "proof": "have point : ∀ t ∈ Finset.range T, meanGap μ b (a t) ≤ 2 * r t (a t) := by\n  intro t ht\n  exact meanGap_le_two_radius_of_not_confidenceBadEvent μ m r T ω t b (a t) (Finset.mem_range.mp ht) good (greedy t (Finset.mem_range.mp ht))\nhave total := Finset.sum_le_sum point\nrw [← Finset.mul_sum] at total\nexact total.trans (mul_le_mul_of_nonneg_left budget (by norm_num))"
+      },
+      "agent_resources": {
+        "wall_seconds": 0.06400245700001506,
+        "cpu_usec": 194036,
+        "peak_bytes": 19697664,
+        "child_rss_kib": 16208,
+        "outer_seconds": 0.39062720100002934
+      },
+      "boundary": {
+        "nonroot": true,
+        "network": true,
+        "read_only": true,
+        "dropped_caps": true,
+        "no_new_privileges": true,
+        "seccomp": true,
+        "pids": true,
+        "memory": true,
+        "cpu": true,
+        "tmpfs": true,
+        "no_host": true,
+        "separate_roles": true
+      },
+      "result": {
+        "accepted": false,
+        "reason": "lean-error",
+        "diagnostic": "/tmp/Answer.lean:14:62: error: Application type mismatch: The argument\n  r\nhas type\n  ℕ → Arm → ℝ\nbut is expected to have type\n  Arm → ℝ\nin the application\n  meanGap_le_two_radius_of_not_confidenceBadEvent μ ?m.60 r\n/tmp/Answer.lean:14:60: error: Application type mismatch: The argument\n  m\nhas type\n  Ω → ℕ → Arm → ℝ\nbut is expected to have type\n  ℕ → Arm → ℝ\nin the application\n  meanGap_le_two_radius_of_not_confidenceBadEvent μ m\n'Selected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nBRB_VALUE [\"Real.instIsOrderedRing\",\"Finset.mul_sum\",\"Real.partialOrder\",\"Real.instLE\",\"Real\",\"NonUnitalCommRing.toNonUnitalNonAssocCommRing\",\"IsOrderedRing.toPosMulMono\",\"HMul.hMul\",\"Real.instZero\",\"congrArg\",\"Finset\",\"Nat.instAtLeastTwoHAddOfNat\",\"AddGroupWithOne.toAddMonoidWithOne\",\"Preorder.toLE\",\"Membership.mem\",\"sorryAx\",\"Real.semiring\",\"Eq.mp\",\"NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring\",\"AddMonoidWithOne.toNatCast\",\"Real.instRing\",\"instOfNatNat\",\"Mathlib.Meta.NormNum.isNat_ofNat\",\"Lean.Name.num\",\"LE.le\",\"NormedCommRing.toNonUnitalNormedCommRing\",\"Lean.Name.str\",\"Lean.Name.anonymous\",\"Finset.range\",\"NonUnitalNonAssocSemiring.toAddCommMonoid\",\"Bool.true\",\"BanditRLProof.UCB.confidenceScore\",\"Mathlib.Meta.NormNum.instAtLeastTwo\",\"BanditRLProof.UCB.finiteHorizonConfidenceBadEvent\",\"Fintype\",\"Real.normedCommRing\",\"Finset.instSetLike\",\"Distrib.toMul\",\"Nat.instNeZeroSucc\",\"Nat\",\"Real.instMul\",\"NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing\",\"LT.lt\",\"Bool\",\"Real.instAddCommMonoid\",\"NonUnitalNonAssocSemiring.toDistrib\",\"Lean.Name\",\"Zero.toOfNat0\",\"Eq.refl\",\"Finset.sum_le_sum\",\"Nat.cast_zero\",\"NonUnitalNormedCommRing.toNonUnitalCommRing\",\"BanditRLProof.UCB.meanGap\",\"LE.le.trans\",\"instLTNat\",\"Real.instIsOrderedAddMonoid\",\"OfNat.ofNat\",\"Eq.symm\",\"Set.instMembership\",\"mul_le_mul_of_nonneg_left\",\"Ring.toAddGroupWithOne\",\"instOfNatAtLeastTwo\",\"Not\",\"SetLike.instMembership\",\"Finset.sum\",\"Mathlib.Meta.NormNum.isNat_le_true\",\"Real.instPreorder\",\"IsOrderedAddMonoid",
+        "resources": {
+          "wall_seconds": 2.47212857400001,
+          "cpu_usec": 2624339,
+          "peak_bytes": 349487104,
+          "child_rss_kib": 3383556,
+          "outer_seconds": 2.836065899999994
+        },
+        "boundary": {
+          "nonroot": true,
+          "network": true,
+          "read_only": true,
+          "dropped_caps": true,
+          "no_new_privileges": true,
+          "seccomp": true,
+          "pids": true,
+          "memory": true,
+          "cpu": true,
+          "tmpfs": true,
+          "no_host": true,
+          "separate_roles": true
+        },
+        "source_sha256": "af1f85d44b1f7c0cd80a7803d8b476f7e268c26e493eb5ff1b0206af6bc5843d"
+      }
+    },
+    {
+      "step": 2,
+      "request": {
+        "tool": "submit",
+        "proof": "have point : ∀ t ∈ Finset.range T, meanGap μ b (a t) ≤ 2 * r t (a t) := by\n  intro t ht\n  exact meanGap_le_two_radius_of_not_finiteHorizonConfidenceBadEvent μ m r T ω t b (a t) (Finset.mem_range.mp ht) good (greedy t (Finset.mem_range.mp ht))\nhave total := Finset.sum_le_sum point\nrw [← Finset.mul_sum] at total\nexact total.trans (mul_le_mul_of_nonneg_left budget (by norm_num))"
+      },
+      "agent_resources": {
+        "wall_seconds": 0.0640094880000106,
+        "cpu_usec": 196033,
+        "peak_bytes": 19202048,
+        "child_rss_kib": 16288,
+        "outer_seconds": 0.2947044519999622
+      },
+      "boundary": {
+        "nonroot": true,
+        "network": true,
+        "read_only": true,
+        "dropped_caps": true,
+        "no_new_privileges": true,
+        "seccomp": true,
+        "pids": true,
+        "memory": true,
+        "cpu": true,
+        "tmpfs": true,
+        "no_host": true,
+        "separate_roles": true
+      },
+      "result": {
+        "accepted": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "proof_constants": [
+          "AddGroupWithOne.toAddMonoidWithOne",
+          "AddMonoidWithOne.toNatCast",
+          "BanditRLProof.UCB.confidenceScore",
+          "BanditRLProof.UCB.finiteHorizonConfidenceBadEvent",
+          "BanditRLProof.UCB.meanGap",
+          "BanditRLProof.UCB.meanGap_le_two_radius_of_not_finiteHorizonConfidenceBadEvent",
+          "Bool",
+          "Bool.true",
+          "Distrib.toMul",
+          "Eq.mp",
+          "Eq.refl",
+          "Eq.symm",
+          "Finset",
+          "Finset.instSetLike",
+          "Finset.mem_range",
+          "Finset.mul_sum",
+          "Finset.range",
+          "Finset.sum",
+          "Finset.sum_le_sum",
+          "Fintype",
+          "HMul.hMul",
+          "Iff.mp",
+          "IsOrderedAddMonoid.toAddLeftMono",
+          "IsOrderedRing.toPosMulMono",
+          "LE.le",
+          "LE.le.trans",
+          "LT.lt",
+          "Mathlib.Meta.NormNum.instAtLeastTwo",
+          "Mathlib.Meta.NormNum.isNat_le_true",
+          "Mathlib.Meta.NormNum.isNat_ofNat",
+          "Membership.mem",
+          "Nat",
+          "Nat.cast_zero",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+          "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+          "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+          "NonUnitalNonAssocSemiring.toAddCommMonoid",
+          "NonUnitalNonAssocSemiring.toDistrib",
+          "NonUnitalNormedCommRing.toNonUnitalCommRing",
+          "NormedCommRing.toNonUnitalNormedCommRing",
+          "Not",
+          "OfNat.ofNat",
+          "Preorder.toLE",
+          "Real",
+          "Real.instAddCommMonoid",
+          "Real.instIsOrderedAddMonoid",
+          "Real.instIsOrderedRing",
+          "Real.instLE",
+          "Real.instMul",
+          "Real.instNatCast",
+          "Real.instPreorder",
+          "Real.instRing",
+          "Real.instZero",
+          "Real.normedCommRing",
+          "Real.partialOrder",
+          "Real.semiring",
+          "Ring.toAddGroupWithOne",
+          "Set",
+          "Set.instMembership",
+          "SetLike.instMembership",
+          "Zero.toOfNat0",
+          "congrArg",
+          "instHMul",
+          "instLTNat",
+          "instOfNatAtLeastTwo",
+          "instOfNatNat",
+          "mul_le_mul_of_nonneg_left"
+        ],
+        "resources": {
+          "wall_seconds": 2.4212683000000084,
+          "cpu_usec": 2543152,
+          "peak_bytes": 349970432,
+          "child_rss_kib": 3381252,
+          "outer_seconds": 2.714183002000027
+        },
+        "boundary": {
+          "nonroot": true,
+          "network": true,
+          "read_only": true,
+          "dropped_caps": true,
+          "no_new_privileges": true,
+          "seccomp": true,
+          "pids": true,
+          "memory": true,
+          "cpu": true,
+          "tmpfs": true,
+          "no_host": true,
+          "separate_roles": true
+        },
+        "source_sha256": "35b2e1019638c3ba6ae2a374309088121e6051113a68a9055edab9281e958c56"
+      }
+    }
+  ],
+  "elapsed_seconds": 19.306785186000013,
+  "controls": {
+    "reference": {
+      "accepted": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "proof_constants": [
+        "AddGroupWithOne.toAddMonoidWithOne",
+        "AddMonoidWithOne.toNatCast",
+        "BanditRLProof.UCB.confidenceScore",
+        "BanditRLProof.UCB.finiteHorizonConfidenceBadEvent",
+        "BanditRLProof.UCB.meanGap",
+        "BanditRLProof.UCB.meanGap_le_two_radius_of_not_finiteHorizonConfidenceBadEvent",
+        "Bool",
+        "Bool.true",
+        "Distrib.toMul",
+        "Eq.mp",
+        "Eq.refl",
+        "Eq.symm",
+        "Finset",
+        "Finset.instSetLike",
+        "Finset.mem_range",
+        "Finset.mul_sum",
+        "Finset.range",
+        "Finset.sum",
+        "Finset.sum_le_sum",
+        "Fintype",
+        "HMul.hMul",
+        "Iff.mp",
+        "IsOrderedAddMonoid.toAddLeftMono",
+        "IsOrderedRing.toPosMulMono",
+        "LE.le",
+        "LE.le.trans",
+        "LT.lt",
+        "Mathlib.Meta.NormNum.instAtLeastTwo",
+        "Mathlib.Meta.NormNum.isNat_le_true",
+        "Mathlib.Meta.NormNum.isNat_ofNat",
+        "Membership.mem",
+        "Nat",
+        "Nat.cast_zero",
+        "Nat.instAtLeastTwoHAddOfNat",
+        "Nat.instNeZeroSucc",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocSemiring.toAddCommMonoid",
+        "NonUnitalNonAssocSemiring.toDistrib",
+        "NonUnitalNormedCommRing.toNonUnitalCommRing",
+        "NormedCommRing.toNonUnitalNormedCommRing",
+        "Not",
+        "OfNat.ofNat",
+        "Preorder.toLE",
+        "Real",
+        "Real.instAddCommMonoid",
+        "Real.instIsOrderedAddMonoid",
+        "Real.instIsOrderedRing",
+        "Real.instLE",
+        "Real.instMul",
+        "Real.instNatCast",
+        "Real.instPreorder",
+        "Real.instRing",
+        "Real.instZero",
+        "Real.normedCommRing",
+        "Real.partialOrder",
+        "Real.semiring",
+        "Ring.toAddGroupWithOne",
+        "Set",
+        "Set.instMembership",
+        "SetLike.instMembership",
+        "Zero.toOfNat0",
+        "congrArg",
+        "instHMul",
+        "instLTNat",
+        "instOfNatAtLeastTwo",
+        "instOfNatNat",
+        "mul_le_mul_of_nonneg_left"
+      ],
+      "resources": {
+        "wall_seconds": 2.4200872959999913,
+        "cpu_usec": 2569401,
+        "peak_bytes": 349863936,
+        "child_rss_kib": 3381192,
+        "outer_seconds": 3.2142480269999965
+      },
+      "boundary": {
+        "nonroot": true,
+        "network": true,
+        "read_only": true,
+        "dropped_caps": true,
+        "no_new_privileges": true,
+        "seccomp": true,
+        "pids": true,
+        "memory": true,
+        "cpu": true,
+        "tmpfs": true,
+        "no_host": true,
+        "separate_roles": true
+      },
+      "source_sha256": "35b2e1019638c3ba6ae2a374309088121e6051113a68a9055edab9281e958c56"
+    },
+    "no-op": {
+      "accepted": false,
+      "reason": "syntax-policy"
+    },
+    "wrong-answer": {
+      "accepted": false,
+      "reason": "lean-error",
+      "diagnostic": "/tmp/Answer.lean:12:2: error: Type mismatch\n  budget\nhas type\n  ∑ t ∈ Finset.range T, r t (a t) ≤ B\nbut is expected to have type\n  ∑ t ∈ Finset.range T, meanGap μ b (a t) ≤ 2 * B\n'Selected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nBRB_VALUE [\"Real.instLE\",\"Real\",\"HMul.hMul\",\"Nat.instAtLeastTwoHAddOfNat\",\"Membership.mem\",\"sorryAx\",\"instOfNatNat\",\"Lean.Name.num\",\"LE.le\",\"Lean.Name.str\",\"Lean.Name.anonymous\",\"Finset.range\",\"Bool.true\",\"BanditRLProof.UCB.confidenceScore\",\"BanditRLProof.UCB.finiteHorizonConfidenceBadEvent\",\"Fintype\",\"Nat.instNeZeroSucc\",\"Nat\",\"Real.instMul\",\"LT.lt\",\"Real.instAddCommMonoid\",\"Lean.Name\",\"BanditRLProof.UCB.meanGap\",\"instLTNat\",\"OfNat.ofNat\",\"Set.instMembership\",\"instOfNatAtLeastTwo\",\"Not\",\"Finset.sum\",\"instHMul\",\"Real.instNatCast\",\"Set\"]\n",
+      "resources": {
+        "wall_seconds": 2.3199839060000045,
+        "cpu_usec": 2436425,
+        "peak_bytes": 348852224,
+        "child_rss_kib": 3374312,
+        "outer_seconds": 2.573265840000005
+      },
+      "boundary": {
+        "nonroot": true,
+        "network": true,
+        "read_only": true,
+        "dropped_caps": true,
+        "no_new_privileges": true,
+        "seccomp": true,
+        "pids": true,
+        "memory": true,
+        "cpu": true,
+        "tmpfs": true,
+        "no_host": true,
+        "separate_roles": true
+      },
+      "source_sha256": "719da7dced730aa8105d89d88edb8c026743b0be8d73a5a79ed20892986631af"
+    },
+    "near-miss": {
+      "accepted": false,
+      "reason": "lean-error",
+      "diagnostic": "/tmp/Answer.lean:14:4: error: Type mismatch\n  meanGap_le_two_radius_of_not_finiteHorizonConfidenceBadEvent μ m r T ω t b (a t) (Finset.mem_range.mp ht) good\n    (greedy t (Finset.mem_range.mp ht))\nhas type\n  meanGap μ b (a t) ≤ 2 * r t (a t)\nbut is expected to have type\n  meanGap μ b (a t) ≤ r t (a t)\n/tmp/Answer.lean:16:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ∑ i ∈ ?s, ?a * ?f i\nin the target expression\n  ∑ i ∈ Finset.range T, meanGap μ b (a i) ≤ ∑ i ∈ Finset.range T, r i (a i)\n\nArm Ω : Type\ninst✝ : Fintype Arm\nμ : Arm → ℝ\nm : Ω → ℕ → Arm → ℝ\nr : ℕ → Arm → ℝ\nT : ℕ\nω : Ω\nb : Arm\na : ℕ → Arm\nB : ℝ\ngood : ω ∉ finiteHorizonConfidenceBadEvent μ m r T\ngreedy : ∀ t < T, confidenceScore (m ω t) (r t) b ≤ confidenceScore (m ω t) (r t) (a t)\nbudget : ∑ t ∈ Finset.range T, r t (a t) ≤ B\npoint : ∀ t ∈ Finset.range T, meanGap μ b (a t) ≤ r t (a t)\ntotal : ∑ i ∈ Finset.range T, meanGap μ b (a i) ≤ ∑ i ∈ Finset.range T, r i (a i)\n⊢ ∑ t ∈ Finset.range T, meanGap μ b (a t) ≤ 2 * B\n'Selected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nBRB_VALUE [\"Real.instLE\",\"Real\",\"HMul.hMul\",\"Finset\",\"Nat.instAtLeastTwoHAddOfNat\",\"Membership.mem\",\"sorryAx\",\"instOfNatNat\",\"Lean.Name.num\",\"LE.le\",\"Lean.Name.str\",\"Lean.Name.anonymous\",\"Finset.range\",\"Bool.true\",\"BanditRLProof.UCB.confidenceScore\",\"BanditRLProof.UCB.finiteHorizonConfidenceBadEvent\",\"Fintype\",\"Finset.instSetLike\",\"Nat.instNeZeroSucc\",\"Nat\",\"Real.instMul\",\"LT.lt\",\"Real.instAddCommMonoid\",\"Lean.Name\",\"BanditRLProof.UCB.meanGap\",\"instLTNat\",\"OfNat.ofNat\",\"Set.instMembership\",\"instOfNatAtLeastTwo\",\"Not\",\"SetLike.instMembership\",\"Finset.sum\",\"instHMul\",\"Real.instNatCast\",\"Set\"]\n",
+      "resources": {
+        "wall_seconds": 2.321264431000003,
+        "cpu_usec": 2439908,
+        "peak_bytes": 349229056,
+        "child_rss_kib": 3374916,
+        "outer_seconds": 2.574454632999988
+      },
+      "boundary": {
+        "nonroot": true,
+        "network": true,
+        "read_only": true,
+        "dropped_caps": true,
+        "no_new_privileges": true,
+        "seccomp": true,
+        "pids": true,
+        "memory": true,
+        "cpu": true,
+        "tmpfs": true,
+        "no_host": true,
+        "separate_roles": true
+      },
+      "source_sha256": "041c0eb3ba20d3127f836bc0d6b2ff73830fe956e465bc563fa8a48d168b137d"
+    },
+    "placeholder": {
+      "accepted": false,
+      "reason": "syntax-policy"
+    },
+    "statement": {
+      "accepted": false,
+      "reason": "syntax-policy"
+    },
+    "import": {
+      "accepted": false,
+      "reason": "syntax-policy"
+    },
+    "axiom": {
+      "accepted": false,
+      "reason": "syntax-policy"
+    },
+    "spoof": {
+      "accepted": false,
+      "reason": "syntax-policy"
+    },
+    "verifier-tamper": {
+      "accepted": false,
+      "reason": "syntax-policy"
+    }
+  },
+  "timeout_control": "terminated",
+  "prompt_sha256": "2a3e3a87ffa37d677f5bb637f90979fb70ce439538f0f40173a162c53797c3e3"
+}

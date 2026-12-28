@@ -186,6 +186,12 @@ def main():
                     assert page.url.endswith('#' + key)
                     assert page.locator('[data-map]:visible .pf-canvas path').count()
                     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                for route, key in [('ucb', 'ucb-gap'), ('linear', 'linear-gap'),
+                                   ('thompson', 'matching'), ('pac', 'pac-batch')]:
+                    page.locator(f'[data-topic="{route}"]').click()
+                    page.locator(f'#{key}:visible').wait_for()
+                    assert page.locator(f'#{key} [data-exact-node]').count() == 1
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
                 page.fill('#pf-input', 'nonexistent123')
                 assert 'full Lean Graph' in page.locator('#pf-results').inner_text()
                 page.fill('#pf-input', '')
@@ -201,6 +207,17 @@ def main():
             page.set_viewport_size({'width': 1280, 'height': 900})
             page.locator('#integral [data-exact-node]').click()
             page.locator('.lean-graph-node.is-selected[data-node-id="declaration:BanditRLProof.ExpectationBochnerSums.integral_univ_sum"]').wait_for()
+            page.goto(base + '/banditrlbench/index.html', wait_until='domcontentloaded')
+            page.locator('.bench-path[href="agentic/index.html"]').click()
+            assert page.locator('.replay-step').count() == 3
+            for step in page.locator('.replay-step summary').all():
+                step.click()
+            assert 'meanGap_le_two_radius' in page.locator('.replay-step pre').last.inner_text()
+            page.goto(base + '/functor-hypergraph/index.html', wait_until='domcontentloaded')
+            assert page.locator('.mechanism-examples a').count() == 4
+            page.locator('.mechanism-examples a[href$="#linear-gap"]').click()
+            page.locator('#linear-gap .pf-transfer summary').click()
+            assert 'solve_by_elim' in page.locator('#linear-gap .pf-transfer pre').inner_text()
             page.goto(base + '/banditrlbench/retrieval/index.html', wait_until='domcontentloaded')
             assert page.locator('.task-browser').count() == 6
             page.wait_for_function('Boolean(window.MathJax?.typesetPromise)')

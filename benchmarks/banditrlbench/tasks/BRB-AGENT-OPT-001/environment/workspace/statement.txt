@@ -1,0 +1,8 @@
+{Arm Ω : Type} [Fintype Arm]
+    (μ : Arm → ℝ) (m : Ω → ℕ → Arm → ℝ) (r : ℕ → Arm → ℝ)
+    (T : ℕ) (ω : Ω) (b : Arm) (a : ℕ → Arm) (B : ℝ)
+    (good : ω ∉ finiteHorizonConfidenceBadEvent μ m r T)
+    (greedy : ∀ t < T, confidenceScore (m ω t) (r t) b ≤
+      confidenceScore (m ω t) (r t) (a t))
+    (budget : ∑ t ∈ Finset.range T, r t (a t) ≤ B) :
+    ∑ t ∈ Finset.range T, meanGap μ b (a t) ≤ 2 * B

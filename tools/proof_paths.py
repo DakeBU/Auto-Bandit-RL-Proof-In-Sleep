@@ -10,15 +10,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from website.scripts.proof_paths import MODULES, STEPS
+from website.scripts.proof_paths import READER_MODULES, STEPS
 from tools.bench_retrieval import GRAPH, CATALOG, encode
 
 CATALOG_NAMES = sorted(json.loads(CATALOG.read_bytes()))
+PROBE_NAMES = sorted(set(CATALOG_NAMES) | {step.full_name for step in STEPS.values()})
 
 
 def probe():
-    lines = ['import BanditRLProof.' + m for m in MODULES] + ['import Lean.Util.FoldConsts']
-    for key, name in enumerate(CATALOG_NAMES):
+    lines = ['import BanditRLProof.' + m for m in READER_MODULES] + ['import Lean.Util.FoldConsts']
+    for key, name in enumerate(PROBE_NAMES):
         lines.append(f'''#print axioms {name}
 run_cmd do
   let info ← Lean.getConstInfo `{name}
@@ -30,7 +31,7 @@ run_cmd do
 
 def check(log):
     rows = {}
-    for key, name in enumerate(CATALOG_NAMES):
+    for key, name in enumerate(PROBE_NAMES):
         decl = re.escape("'" + name + "'")
         hits = re.findall(decl + r' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)', log)
         refs = re.findall(r'PROOF_PATH ' + str(key) + r' (\[.*\])', log)
@@ -40,7 +41,7 @@ def check(log):
         if set(axioms) - {'propext', 'Classical.choice', 'Quot.sound'}:
             raise ValueError(f'Unexpected axioms in {key}: {axioms}')
         names = set(json.loads(refs[0]))
-        rows[name] = dict(direct=sorted(names.intersection(CATALOG_NAMES)), axioms=axioms)
+        rows[name] = dict(direct=sorted(names.intersection(PROBE_NAMES)), axioms=axioms)
     for key, step in STEPS.items():
         missing = {STEPS[p].full_name for p in step.uses} - set(rows[step.full_name]['direct'])
         if missing:
@@ -62,7 +63,7 @@ def main():
         if run.returncode:
             sys.exit(run.stdout + run.stderr)
         rows = check(run.stdout)
-    graph = {name: row['direct'] for name, row in rows.items()}
+    graph = {n: sorted(set(rows[n]['direct']).intersection(CATALOG_NAMES)) for n in CATALOG_NAMES}
     if args.export:
         with args.export.open('xb') as out:
             out.write(encode(graph))

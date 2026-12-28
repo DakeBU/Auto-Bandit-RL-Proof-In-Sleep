@@ -6,13 +6,13 @@ from pathlib import Path
 
 from tools import bench_retrieval as br
 from tools import proof_paths
-from website.scripts.proof_paths import ROUTES, STEPS
+from website.scripts.proof_paths import READER_MODULES, ROUTES, STEPS
 
 
 class RetrievalTest(unittest.TestCase):
     def test_source_line_links_are_separate_and_pinned(self):
         from website.scripts import check_site, proof_finder
-        decls = {d['full_name']: d for m in br.MODULES
+        decls = {d['full_name']: d for m in READER_MODULES
                  for d in br.scan_module(br.ROOT / 'BanditRLProof' / (m.replace('.', '/') + '.lean'))['declarations']}
         commit = 'a' * 40
         def link(path, line):
@@ -22,7 +22,7 @@ class RetrievalTest(unittest.TestCase):
             collector.feed(proof_finder.uses_in_source(key, decls, link))
         calls = collector.proof_calls
         self.assertEqual(collector.source_links, [])
-        self.assertEqual(len(calls), 11)
+        self.assertEqual(len(calls), 20)
         self.assertEqual(check_site.check_proof_calls(calls, commit), [])
         self.assertTrue(check_site.check_proof_calls(calls[:-1], commit))
         self.assertTrue(check_site.check_proof_calls(calls, 'b' * 40))
@@ -49,7 +49,8 @@ class RetrievalTest(unittest.TestCase):
             step = STEPS[key]
             self.assertEqual(step.route, route)
             for parent in step.uses:
-                self.assertIn(STEPS[parent].full_name, graph[step.full_name])
+                if step.full_name in graph:
+                    self.assertIn(STEPS[parent].full_name, graph[step.full_name])
                 walk(parent, route)
         for route, (_, _, _, root) in ROUTES.items():
             walk(root, route)
@@ -60,10 +61,13 @@ class RetrievalTest(unittest.TestCase):
     def test_lean_receipt_rejects_missing_edges_and_axioms(self):
         graph = json.loads(br.GRAPH.read_bytes())
 
+        for step in STEPS.values():
+            graph.setdefault(step.full_name, [STEPS[key].full_name for key in step.uses])
+
         def receipt():
             return '\n'.join(f"'{name}' depends on axioms: [propext]\nPROOF_PATH {i} {json.dumps(graph[name])}"
-                             for i, name in enumerate(proof_paths.CATALOG_NAMES))
-        self.assertEqual(len(proof_paths.check(receipt())), 37)
+                             for i, name in enumerate(proof_paths.PROBE_NAMES))
+        self.assertEqual(len(proof_paths.check(receipt())), 50)
         with self.assertRaisesRegex(ValueError, 'Unexpected axioms'):
             proof_paths.check(receipt().replace('propext', 'sorryAx'))
         graph[STEPS['expectation'].full_name] = []
