@@ -119,6 +119,23 @@ class LeanGraphSearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             site.indexed_graph_edges(nodes, [dict(edges[0], note="extra")])
 
+    def test_chapter_view_omits_only_exact_default_routes(self):
+        base = {"id": "chapter:rl-risk", "kind": "book chapter", "label": "Risk", "order": 7}
+        node = dict(base, url="../chapters/rl-risk/index.html", parent="group:book-map",
+                    shard="views/book.json", statement="")
+        original = node.copy()
+        self.assertEqual(site.compact_chapter_route(node), dict(base, chapter_route=True))
+        self.assertEqual(node, original)
+        for change in ({"url": "../custom/"}, {"parent": "group:custom"}, {"statement": "a ≤ b"},
+                       {"shard": "chapters/risk.json"}, {"kind": "Lean module"}, {"chapter_route": False},
+                       {"id": "chapter:../rl-risk", "url": "../chapters/../rl-risk/index.html"}):
+            other = dict(node, **change)
+            self.assertEqual(site.compact_chapter_route(other), other)
+        for key in ("url", "parent", "shard", "statement"):
+            other = node.copy()
+            del other[key]
+            self.assertEqual(site.compact_chapter_route(other), other)
+
     def test_indexed_view_rejects_unknown_positions_and_malformed_rows(self):
         nodes = [{"id": "module:Z"}]
         for row in ([-1, 0, "a"], [0, 1, "b"], [False, 0, "a"], ["0", 0, "b"],
@@ -5133,6 +5150,28 @@ class BookRegistryTests(unittest.TestCase):
             ("rl-stopped-risk", (
                 "exponential_update", "loss_update", "stopped_risk",
                 "square_conversion",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.FixedPrior." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_scalar_policy_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-scalar-probe", (
+                "compact_actions", "active_choice", "admissible_choice",
+                "balance_prefix", "observed_choice", "rawBalance",
+                "scalarAction",
+            )),
+            ("rl-scalar-test-policy", (
+                "balance_measurable", "choice_measurable", "orient_value",
+                "reorient_step", "successful_choice", "choice_loss",
             )),
         ):
             chapter = "teaching:" + slug

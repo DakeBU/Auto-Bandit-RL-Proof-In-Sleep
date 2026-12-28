@@ -1544,3 +1544,5 @@ import BanditRLProof.RL.StoppedObservation
 import BanditRLProof.RL.FixedPriorAverage
 import BanditRLProof.RL.StoppedResidual
 import BanditRLProof.RL.StoppedRisk
+import BanditRLProof.RL.ScalarProbe
+import BanditRLProof.RL.ScalarTestPolicy

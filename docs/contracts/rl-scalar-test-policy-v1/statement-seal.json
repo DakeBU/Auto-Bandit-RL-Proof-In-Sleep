@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The policy uses only the product of the known probe and the observed balance. For the analysis, fix a scalar parameter and multiply the balance by a unit sign that makes the probe mean nonnegative.",
+    "The comparator lies between the endpoints. Its magnitude and both endpoint magnitudes are bounded by that of the probe. The threshold is positive."
+  ],
+  "representation": [
+    "This bound concerns the deterministic difference of mean rewards. It does not bound the observed noise itself.",
+    "The orientation has absolute value one and multiplies the probe mean into its absolute value."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.balance_measurable": {
+      "header": "theorem balance_measurable {Ω : Type*} [MeasurableSpace Ω] (b : ℝ) (r : ℕ → Ω → ℝ)\n    (hr : ∀ t, Measurable (r t)) (i : ℕ) :\n    Measurable (fun ω => rawBalance b (fun t => r t ω) i)",
+      "sha256": "0a729bb248b9ebdba3662208cf958cddead8b1388cb9d8d4771b99efcea6acd4"
+    },
+    "BanditRLProof.RL.FixedPrior.choice_measurable": {
+      "header": "theorem choice_measurable (a l h b : ℝ) :\n    Measurable (scalarAction a l h b)",
+      "sha256": "4789a5a7cbc3abbbca8acccb6e4accdd0d16e4eabf0afcfd395f62c8a85d035d"
+    },
+    "BanditRLProof.RL.FixedPrior.orient_value": {
+      "header": "theorem orient_value (m a : ℝ) :\n    ∃ e : ℝ, |e| = 1 ∧ e*(m*a) = |m*a|",
+      "sha256": "586e15e02a1510ffa9dae19a031a45bb8d3a6011a289c9e36a9940dd998951ae"
+    },
+    "BanditRLProof.RL.FixedPrior.reorient_step": {
+      "header": "theorem reorient_step (b s z e : ℝ) (he : |e| = 1) :\n    e * stoppedAdd b s z = stoppedAdd b (e*s) (e*z)",
+      "sha256": "67605a4932b3fac93a186107732087b034ad2ce8c546b52fc2a4e862b1b5e69e"
+    },
+    "BanditRLProof.RL.FixedPrior.successful_choice": {
+      "header": "theorem successful_choice (m a l h y b s e : ℝ)\n    (hl : l ≤ y) (hh : y ≤ h) (ha : |y| ≤ |a|)\n    (hal : |l| ≤ |a|) (hah : |h| ≤ |a|)\n    (hb : 0 < b) (he : |e| = 1) (ho : e*(m*a) = |m*a|) (hs : b ≤ e*s) :\n    m*y ≤ m * scalarAction a l h b s",
+      "sha256": "8c2e27d2178734458b3af0bec9183e3cef0e621ee9ea31bc0fdfcc7aaec5ef6b"
+    },
+    "BanditRLProof.RL.FixedPrior.choice_loss": {
+      "header": "theorem choice_loss (m a l h y b s e : ℝ)\n    (hl : l ≤ y) (hh : y ≤ h) (ha : |y| ≤ |a|)\n    (hal : |l| ≤ |a|) (hah : |h| ≤ |a|)\n    (hb : 0 < b) (he : |e| = 1) (ho : e*(m*a) = |m*a|) :\n    m*y - m * scalarAction a l h b s ≤ lossCeiling b |m*a| (e*s)",
+      "sha256": "76a71da7f006e7ac5fe5ba601c1889f90ab91801136f3ed47ce110be246327da"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarTestPolicy.lean": "f3f563612f645ea7ab6fd548269ffda2664c1bec9d77a8af296f69841fbdf76e"
+  },
+  "blind_packet_sha256": "f1942921d76aa3511632ac2dd311191294a1877d4783bcb6d201e9d0bdab2b44",
+  "packet_digests": [
+    "f1942921d76aa3511632ac2dd311191294a1877d4783bcb6d201e9d0bdab2b44"
+  ],
+  "reviewed_statement": "theorem balance_measurable {Ω : Type*} [MeasurableSpace Ω] (b : ℝ) (r : ℕ → Ω → ℝ)\n    (hr : ∀ t, Measurable (r t)) (i : ℕ) :\n    Measurable (fun ω => rawBalance b (fun t => r t ω) i)\n\ntheorem choice_measurable (a l h b : ℝ) :\n    Measurable (scalarAction a l h b)\n\ntheorem orient_value (m a : ℝ) :\n    ∃ e : ℝ, |e| = 1 ∧ e*(m*a) = |m*a|\n\ntheorem reorient_step (b s z e : ℝ) (he : |e| = 1) :\n    e * stoppedAdd b s z = stoppedAdd b (e*s) (e*z)\n\ntheorem successful_choice (m a l h y b s e : ℝ)\n    (hl : l ≤ y) (hh : y ≤ h) (ha : |y| ≤ |a|)\n    (hal : |l| ≤ |a|) (hah : |h| ≤ |a|)\n    (hb : 0 < b) (he : |e| = 1) (ho : e*(m*a) = |m*a|) (hs : b ≤ e*s) :\n    m*y ≤ m * scalarAction a l h b s\n\ntheorem choice_loss (m a l h y b s e : ℝ)\n    (hl : l ≤ y) (hh : y ≤ h) (ha : |y| ≤ |a|)\n    (hal : |l| ≤ |a|) (hah : |h| ≤ |a|)\n    (hb : 0 < b) (he : |e| = 1) (ho : e*(m*a) = |m*a|) :\n    m*y - m * scalarAction a l h b s ≤ lossCeiling b |m*a| (e*s)",
+  "correspondence": "The claim is a one-round comparison. No prior or observation law is selected."
+}

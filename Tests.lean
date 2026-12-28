@@ -931,3 +931,5 @@ import Tests.StoppedObservation
 import Tests.FixedPriorAverage
 import Tests.StoppedResidual
 import Tests.StoppedRisk
+import Tests.ScalarProbe
+import Tests.ScalarTestPolicy

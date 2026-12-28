@@ -151911,6 +151911,508 @@
           "sections": "Conditional mean and the decision set"
         }
       ]
+    },
+    {
+      "slug": "rl-scalar-probe",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Probe of maximal absolute value."
+        },
+        {
+          "term": "l,h",
+          "meaning": "Left and right endpoints of the decision set."
+        },
+        {
+          "term": "S_i",
+          "meaning": "Stopped balance just before round i."
+        },
+        {
+          "term": "b",
+          "meaning": "Threshold for the testing phase."
+        }
+      ],
+      "algorithm": {
+        "title": "Probe until the first exit",
+        "kind": "A stopped scalar probe",
+        "steps": [
+          {
+            "title": "Pick the probe",
+            "detail": "Compactness gives all three actions.",
+            "math": "\\lvert a\\rvert=\\max_{y\\in D}\\lvert y\\rvert",
+            "fallback": "Either sign is allowed."
+          },
+          {
+            "title": "Read the balance",
+            "detail": "Inside the interval choose the same probe again.",
+            "math": "\\lvert S_i\\rvert<b\\ \\Longrightarrow\\ J_i=a",
+            "fallback": "Equality already ends the test."
+          },
+          {
+            "title": "Choose an endpoint",
+            "detail": "After the test use the upper endpoint only when the product is positive.",
+            "math": "J_i=\\begin{cases}h&aS_i>0\\\\l&aS_i\\le 0\\end{cases}",
+            "fallback": "The test has already stopped."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.compact_actions",
+        "BanditRLProof.RL.FixedPrior.active_choice",
+        "BanditRLProof.RL.FixedPrior.admissible_choice",
+        "BanditRLProof.RL.FixedPrior.balance_prefix",
+        "BanditRLProof.RL.FixedPrior.observed_choice"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compact extrema",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "l\\le y\\le h,\\quad\\lvert y\\rvert\\le\\lvert a\\rvert",
+          "fallback": "A compact nonempty action set supplies endpoints and a largest-magnitude probe.",
+          "plain": "A compact nonempty action set supplies endpoints and a largest-magnitude probe.",
+          "relationship": "Attain the extrema of the identity and absolute value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of the real line. Pick one action of largest absolute value and the two endpoints. The observed balance starts at zero.",
+            "assumptions": "D is nonempty and compact.",
+            "parameters": "A set of real actions.",
+            "guarantee": "A compact nonempty action set supplies endpoints and a largest-magnitude probe.",
+            "evaluation": "Can two reward paths that first differ on round i produce different actions on that round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The chosen probe need not be unique."
+          }
+        },
+        {
+          "label": "Action before exit",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\lvert s\\rvert<b\\Rightarrow J(s)=a",
+          "fallback": "Testing continues exactly inside the threshold interval.",
+          "plain": "Testing continues exactly inside the threshold interval.",
+          "relationship": "Read the first branch of the decision.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of the real line. Pick one action of largest absolute value and the two endpoints. The observed balance starts at zero.",
+            "assumptions": "The magnitude of s is below b.",
+            "parameters": "Real action constants, threshold and state.",
+            "guarantee": "Testing continues exactly inside the threshold interval.",
+            "evaluation": "Can two reward paths that first differ on round i produce different actions on that round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A boundary hit takes the other branch."
+          }
+        },
+        {
+          "label": "Feasible play",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "a,l,h\\in D\\Rightarrow J(s)\\in D",
+          "fallback": "The decision always returns an admissible action.",
+          "plain": "The decision always returns an admissible action.",
+          "relationship": "Check membership in each branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of the real line. Pick one action of largest absolute value and the two endpoints. The observed balance starts at zero.",
+            "assumptions": "All three candidates are in D.",
+            "parameters": "A real action set and a scalar state.",
+            "guarantee": "The decision always returns an admissible action.",
+            "evaluation": "Can two reward paths that first differ on round i produce different actions on that round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No convexity assumption is needed."
+          }
+        },
+        {
+          "label": "Identical balance",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "r_{<i}=q_{<i}\\Rightarrow S_i(r)=S_i(q)",
+          "fallback": "Matching earlier observations give the same balance.",
+          "plain": "Matching earlier observations give the same balance.",
+          "relationship": "Use induction on the number of updates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of the real line. Pick one action of largest absolute value and the two endpoints. The observed balance starts at zero.",
+            "assumptions": "The two histories agree before i.",
+            "parameters": "Real sequences and a natural time.",
+            "guarantee": "Matching earlier observations give the same balance.",
+            "evaluation": "Can two reward paths that first differ on round i produce different actions on that round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The observation at i is unrestricted."
+          }
+        },
+        {
+          "label": "Identical decision",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "r_{<i}=q_{<i}\\Rightarrow J_i(r)=J_i(q)",
+          "fallback": "The action at i only needs the strict past.",
+          "plain": "The action at i only needs the strict past.",
+          "relationship": "Apply the deterministic rule to equal balances.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action set is a nonempty compact subset of the real line. Pick one action of largest absolute value and the two endpoints. The observed balance starts at zero.",
+            "assumptions": "The histories agree before i.",
+            "parameters": "A fixed threshold, actions and two reward streams.",
+            "guarantee": "The action at i only needs the strict past.",
+            "evaluation": "Can two reward paths that first differ on round i produce different actions on that round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two sequences may later diverge."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative probe at the boundary",
+        "intro": "Take the two actions −3 and 1. Use the probe −3 and a threshold of one. The first reward equals −1.",
+        "steps": [
+          {
+            "title": "Start",
+            "detail": "There are no earlier observations.",
+            "math": "S_0=0,\\quad J_0=-3",
+            "fallback": "The first action is the probe."
+          },
+          {
+            "title": "Touch the boundary",
+            "detail": "Add only the first observed reward.",
+            "math": "S_1=0-1=-1",
+            "fallback": "Its magnitude reaches one."
+          },
+          {
+            "title": "Decide",
+            "detail": "The probe and balance have the same sign.",
+            "math": "aS_1=3,\\quad J_1=h=1",
+            "fallback": "No second reward was needed."
+          }
+        ],
+        "takeaway": "The negative probe reverses the sign of the evidence.",
+        "boundary": "The constants illustrate the deterministic rule. Rewards and parameters must also satisfy the model assumptions in a stochastic application."
+      },
+      "proof_bridge": {
+        "title": "An induction on past rewards",
+        "summary": "The only changing state is a stopped sum. Equality of two prefixes can therefore be checked one update at a time.",
+        "steps": [
+          {
+            "title": "Empty histories",
+            "detail": "The recursion starts from a constant.",
+            "math": "S_0(r)=S_0(q)=0",
+            "fallback": "There is no history to inspect."
+          },
+          {
+            "title": "One more observation",
+            "detail": "Both histories use the same stopped update on the same reward.",
+            "math": "\\begin{aligned} S_i(r)&=S_i(q),\\quad r_i=q_i\\\\ \\Rightarrow S_{i+1}(r)&=S_{i+1}(q)\\end{aligned}",
+            "fallback": "A stopped sum also stays equal."
+          },
+          {
+            "title": "Apply the decision",
+            "detail": "Equal balances enter the same deterministic rule.",
+            "math": "J(S_i(r))=J(S_i(q))",
+            "fallback": "Only the prefix ending before i is needed."
+          }
+        ],
+        "boundary": "No conditional distribution is used in the construction."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-test-policy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Unknown scalar reward parameter."
+        },
+        {
+          "term": "e",
+          "meaning": "Sign used only to analyze the probe mean."
+        },
+        {
+          "term": "x",
+          "meaning": "Absolute value of the probe mean."
+        },
+        {
+          "term": "s",
+          "meaning": "Raw balance before a particular round."
+        }
+      ],
+      "algorithm": {
+        "title": "Orient the balance after defining the policy",
+        "kind": "Regret at the two exits",
+        "steps": [
+          {
+            "title": "Take the magnitude",
+            "detail": "The probe determines the largest possible absolute mean.",
+            "math": "x=\\lvert ma\\rvert",
+            "fallback": "This quantity need not be known during play."
+          },
+          {
+            "title": "Choose a sign",
+            "detail": "Orient the drift using either unit sign when the mean is zero.",
+            "math": "\\lvert e\\rvert=1,\\quad e ma=x",
+            "fallback": "The learner does not receive this sign."
+          },
+          {
+            "title": "Preserve the stopping event",
+            "detail": "A sign change leaves the distance from zero fixed.",
+            "math": "\\lvert es\\rvert=\\lvert s\\rvert",
+            "fallback": "Both processes stop on the same round."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.balance_measurable",
+        "BanditRLProof.RL.FixedPrior.choice_measurable",
+        "BanditRLProof.RL.FixedPrior.orient_value",
+        "BanditRLProof.RL.FixedPrior.reorient_step",
+        "BanditRLProof.RL.FixedPrior.successful_choice",
+        "BanditRLProof.RL.FixedPrior.choice_loss"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable balance",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\omega\\mapsto S_i(\\omega)\\text{ is measurable}",
+          "fallback": "Every fixed-time stopped sum of measurable observations is measurable.",
+          "plain": "Every fixed-time stopped sum of measurable observations is measurable.",
+          "relationship": "Induct through measurable updates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy uses only the product of the known probe and the observed balance. For the analysis, fix a scalar parameter and multiply the balance by a unit sign that makes the probe mean nonnegative.",
+            "assumptions": "Every reward coordinate is measurable.",
+            "parameters": "A measurable space, a threshold and a time.",
+            "guarantee": "Every fixed-time stopped sum of measurable observations is measurable.",
+            "evaluation": "Why can an observation of −1 give the larger action when the unknown parameter is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The underlying sample space can be arbitrary."
+          }
+        },
+        {
+          "label": "Measurable action",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "s\\mapsto J(s)\\text{ is measurable}",
+          "fallback": "The action is measurable in the raw balance.",
+          "plain": "The action is measurable in the raw balance.",
+          "relationship": "Use measurable sets for both branch conditions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy uses only the product of the known probe and the observed balance. For the analysis, fix a scalar parameter and multiply the balance by a unit sign that makes the probe mean nonnegative.",
+            "assumptions": "No distributional assumption is needed.",
+            "parameters": "A real probe, endpoints and threshold.",
+            "guarantee": "The action is measurable in the raw balance.",
+            "evaluation": "Why can an observation of −1 give the larger action when the unknown parameter is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action constants are fixed."
+          }
+        },
+        {
+          "label": "Orientation",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "e ma=\\lvert ma\\rvert,\\quad\\lvert e\\rvert=1",
+          "fallback": "A unit sign can orient the probe mean.",
+          "plain": "A unit sign can orient the probe mean.",
+          "relationship": "Choose the sign according to the product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy uses only the product of the known probe and the observed balance. For the analysis, fix a scalar parameter and multiply the balance by a unit sign that makes the probe mean nonnegative.",
+            "assumptions": "No nonzero assumption is needed.",
+            "parameters": "Real parameter and probe.",
+            "guarantee": "A unit sign can orient the probe mean.",
+            "evaluation": "Why can an observation of −1 give the larger action when the unknown parameter is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At zero either sign works."
+          }
+        },
+        {
+          "label": "Stopped sign update",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "e F_b(s,z)=F_b(es,ez)",
+          "fallback": "The stopped update commutes with the sign change.",
+          "plain": "The stopped update commutes with the sign change.",
+          "relationship": "Use the invariance of absolute value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy uses only the product of the known probe and the observed balance. For the analysis, fix a scalar parameter and multiply the balance by a unit sign that makes the probe mean nonnegative.",
+            "assumptions": "The sign has magnitude one.",
+            "parameters": "A real threshold, balance and observation.",
+            "guarantee": "The stopped update commutes with the sign change.",
+            "evaluation": "Why can an observation of −1 give the larger action when the unknown parameter is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "F denotes the update that freezes the balance after exit."
+          }
+        },
+        {
+          "label": "Successful exit",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "es\\ge b\\Rightarrow my\\le mJ(s)",
+          "fallback": "A successful exit is at least as good as the comparator.",
+          "plain": "A successful exit is at least as good as the comparator.",
+          "relationship": "Determine the sign of the product of the probe and balance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy uses only the product of the known probe and the observed balance. For the analysis, fix a scalar parameter and multiply the balance by a unit sign that makes the probe mean nonnegative.",
+            "assumptions": "Positive threshold, valid orientation and comparator between the two endpoints, with all three magnitudes bounded by that of the probe.",
+            "parameters": "Real state, actions, parameter and sign.",
+            "guarantee": "A successful exit is at least as good as the comparator.",
+            "evaluation": "Why can an observation of −1 give the larger action when the unknown parameter is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "If the probe mean vanishes, the magnitude bound removes any possible advantage."
+          }
+        },
+        {
+          "label": "One-round envelope",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "my-mJ(s)\\le C_b(x,es)",
+          "fallback": "The cost is at most twice the absolute probe mean during testing and after the wrong exit, and at most zero otherwise.",
+          "plain": "The cost is at most twice the absolute probe mean during testing and after the wrong exit, and at most zero otherwise.",
+          "relationship": "Combine the magnitude bounds with the successful-exit comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy uses only the product of the known probe and the observed balance. For the analysis, fix a scalar parameter and multiply the balance by a unit sign that makes the probe mean nonnegative.",
+            "assumptions": "Positive threshold, valid orientation and comparator between endpoints, with all three magnitudes bounded by that of the probe.",
+            "parameters": "Here x is the absolute probe mean and C is the one-step loss ceiling.",
+            "guarantee": "The cost is at most twice the absolute probe mean during testing and after the wrong exit, and at most zero otherwise.",
+            "evaluation": "Why can an observation of −1 give the larger action when the unknown parameter is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The state in the ceiling is oriented and the decision uses the raw state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A wrong exit can cost less than the allowance",
+        "intro": "Take the actions −3 and 1 with probe −3, parameter one quarter and positive threshold one. Compare to the action 1.",
+        "steps": [
+          {
+            "title": "Compute the mean",
+            "detail": "The probe has negative mean despite the positive parameter.",
+            "math": "ma=-3/4,\\quad e=-1",
+            "fallback": "The observed balance stays in raw units."
+          },
+          {
+            "title": "Check both possibilities",
+            "detail": "At either boundary the product of the balance and probe determines the decision.",
+            "math": "J(-1)=1,\\quad J(1)=-3",
+            "fallback": "The two actions are interchanged relative to the balance sign."
+          },
+          {
+            "title": "Price a mistake",
+            "detail": "At raw balance one the worse endpoint is selected.",
+            "math": "m(1-J(1))=1\\le 2x=3/2",
+            "fallback": "At the other exit the cost is zero."
+          }
+        ],
+        "takeaway": "An observed balance of +1 here selects the worse endpoint, even though a positive parameter favors the larger action.",
+        "boundary": "A zero threshold can force a premature endpoint choice at the initial tie. The exit comparison assumes a positive threshold."
+      },
+      "proof_bridge": {
+        "title": "Two regions that can incur cost",
+        "summary": "Allow a cost of twice the absolute probe mean while the test is active or after an unfavorable exit. At the other exit the chosen action is optimal.",
+        "steps": [
+          {
+            "title": "Bound the magnitudes",
+            "detail": "The comparator and chosen action have means with magnitude at most x.",
+            "math": "\\lvert my\\rvert,\\lvert mJ(s)\\rvert\\le x",
+            "fallback": "The sum of the two bounds is available everywhere."
+          },
+          {
+            "title": "Recognize success",
+            "detail": "On a positive oriented exit the endpoint maximizes the mean.",
+            "math": "es\\ge b\\Rightarrow my-mJ(s)\\le 0",
+            "fallback": "This uses a strictly positive threshold."
+          },
+          {
+            "title": "Combine the regions",
+            "detail": "Only testing and the other exit need a positive allowance.",
+            "math": "my-mJ(s)\\le 2x\\,\\mathbf 1_{\\{\\lvert s\\rvert<b\\ \\lor\\ es\\le -b\\}}",
+            "fallback": "Both boundary hits have specified outcomes."
+          }
+        ],
+        "boundary": "This bound concerns the deterministic difference of mean rewards. It does not bound the observed noise itself."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
     }
   ]
 }

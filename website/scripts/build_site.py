@@ -4598,6 +4598,24 @@ def compact_module_names(node: dict[str, Any]) -> dict[str, Any]:
     return node
 
 
+def compact_chapter_route(node: dict[str, Any]) -> dict[str, Any]:
+    """Store the default chapter link and location once in the viewer."""
+    if node.get("kind") != "book chapter" or "chapter_route" in node:
+        return node
+    slug = node["id"].removeprefix("chapter:")
+    if node["id"] == slug or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", slug):
+        return node
+    defaults = {
+        "url": f"../chapters/{slug}/index.html",
+        "parent": "group:book-map",
+        "shard": "views/book.json",
+        "statement": "",
+    }
+    if any(node.get(k) != v for k, v in defaults.items()):
+        return node
+    return {**{k: v for k, v in node.items() if k not in defaults}, "chapter_route": True}
+
+
 def indexed_graph_edges(nodes: list[dict], edges: list[dict]) -> list[list]:
     """Encode both endpoints by position in the same slice, preserving edge order."""
     positions = {node["id"]: i for i, node in enumerate(nodes)}
@@ -5085,7 +5103,7 @@ def build_lean_graph(
         # The teaching view includes every module. Keep its IDs, links, parent
         # and order intact without transmitting each Lean name three times.
         if relative_path == "views/book.json":
-            sliced_nodes = [compact_module_names(node) for node in sliced_nodes]
+            sliced_nodes = [compact_chapter_route(compact_module_names(node)) for node in sliced_nodes]
 
         def encode_slice(indexed: bool) -> str:
             return json.dumps(

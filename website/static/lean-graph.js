@@ -599,6 +599,20 @@
       return { source: ids[row[0]], target: ids[row[1]], relation: row[2] };
     });
     const nodes = payload.nodes.map((node) => {
+      if (node.kind === "book chapter" && node.chapter_route === true) {
+        const match = /^chapter:([a-z0-9][a-z0-9_-]*)$/.exec(node.id);
+        if (!match || ["url", "parent", "shard", "statement"].some((key) => key in node)) {
+          throw new Error("Invalid chapter route");
+        }
+        const { chapter_route, ...chapter } = node;
+        return {
+          ...chapter,
+          url: `../chapters/${match[1]}/index.html`,
+          parent: "group:book-map",
+          shard: "views/book.json",
+          statement: "",
+        };
+      }
       if (node.kind !== "Lean module" || !node.id.startsWith("module:") ||
           node.label !== undefined || node.subtitle !== undefined) return node;
       const subtitle = node.id.slice("module:".length);
