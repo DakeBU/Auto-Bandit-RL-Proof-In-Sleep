@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a nonempty compact scalar action set and a probability measure on parameters. Almost every parameter must be legal for every action. Consider integrable risks Rₖ represented by the stated observation experiments on a common nonempty measurable space.",
+    "The single prior must be legal simultaneously for every action almost everywhere."
+  ],
+  "representation": [
+    "A moving prior would require its own argument. The conditional witnesses need not form a measurable kernel in this statement.",
+    "Laws and reward functions can be chosen separately at each horizon and parameter."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.scalar_prior_test": {
+      "header": "theorem scalar_prior_test {Ω : Type*} [MeasurableSpace Ω] [Nonempty Ω]\n    (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, (∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h) ∧\n      ∀ R : ℕ → ℝ → ℝ, (∀ k, Integrable (R k) π) →\n      (∀ k : ℕ, 16 ≤ k → ∀ᵐ m ∂π,\n        ∃ y ∈ D, (∀ z ∈ D, m*z ≤ m*y) ∧ ∃ μ : Measure Ω, IsProbabilityMeasure μ ∧\n          ∃ r : ℕ → Ω → ℝ, (∀ i, Measurable (r i)) ∧\n          (∀ i < k^2, ∀ᵐ ω ∂μ, |r i ω| ≤ 1) ∧\n          (∀ i < k^2, observedMean μ m a l h ((k:ℝ)/10000)\n            (beforeSum ((k:ℝ)/10000) r i) (r i)) ∧\n          R k m = ∑ i ∈ Finset.range (k^2), ∫ ω,\n            comparatorCost m a l h ((k:ℝ)/10000) y r i ω ∂μ) →\n      ∀ᶠ k : ℕ in atTop, 16 ≤ k ∧ (∫ m, R k m ∂π) < Real.sqrt ((k:ℝ)^2)/2500",
+      "sha256": "683644aacfa4e50aa78a328796aece7ddeb1413f8715576cfeb7ce667f224823"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarRisk.lean": "5e5b517d1ee0684670c7a6d54c2e589f752f27766291f0748be3b8f7c5efe3a2"
+  },
+  "blind_packet_sha256": "3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7",
+  "packet_digests": [
+    "3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7"
+  ],
+  "reviewed_statement": "theorem scalar_prior_test {Ω : Type*} [MeasurableSpace Ω] [Nonempty Ω]\n    (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, (∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h) ∧\n      ∀ R : ℕ → ℝ → ℝ, (∀ k, Integrable (R k) π) →\n      (∀ k : ℕ, 16 ≤ k → ∀ᵐ m ∂π,\n        ∃ y ∈ D, (∀ z ∈ D, m*z ≤ m*y) ∧ ∃ μ : Measure Ω, IsProbabilityMeasure μ ∧\n          ∃ r : ℕ → Ω → ℝ, (∀ i, Measurable (r i)) ∧\n          (∀ i < k^2, ∀ᵐ ω ∂μ, |r i ω| ≤ 1) ∧\n          (∀ i < k^2, observedMean μ m a l h ((k:ℝ)/10000)\n            (beforeSum ((k:ℝ)/10000) r i) (r i)) ∧\n          R k m = ∑ i ∈ Finset.range (k^2), ∫ ω,\n            comparatorCost m a l h ((k:ℝ)/10000) y r i ω ∂μ) →\n      ∀ᶠ k : ℕ in atTop, 16 ≤ k ∧ (∫ m, R k m ∂π) < Real.sqrt ((k:ℝ)^2)/2500",
+  "correspondence": "The implication concerns represented risks for a fixed scalar prior and a common compact action set."
+}

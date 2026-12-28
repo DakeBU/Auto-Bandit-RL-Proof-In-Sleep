@@ -152413,6 +152413,555 @@
           "sections": "Decision set and conditional rewards"
         }
       ]
+    },
+    {
+      "slug": "rl-scalar-drift",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "J(s)",
+          "meaning": "Action chosen from state s."
+        },
+        {
+          "term": "e",
+          "meaning": "Orientation sign fixed in the analysis."
+        },
+        {
+          "term": "x",
+          "meaning": "Absolute probe mean."
+        },
+        {
+          "term": "v",
+          "meaning": "Nonnegative rate for testing drift."
+        }
+      ],
+      "algorithm": {
+        "title": "Test the observed error",
+        "kind": "Two tests of drift",
+        "steps": [
+          {
+            "title": "Orient the probe",
+            "detail": "The sign turns the probe mean nonnegative.",
+            "math": "x=\\lvert ma\\rvert=e\\,ma",
+            "fallback": "The probe is a known action."
+          },
+          {
+            "title": "Keep only testing states",
+            "detail": "Set the multiplier to zero once the balance hits the threshold.",
+            "math": "w_v(s)=e\\exp(-v(es))\\mathbf 1_{\\{\\lvert s\\rvert<b\\}}",
+            "fallback": "The sign e appears in the analysis."
+          },
+          {
+            "title": "Select two rates",
+            "detail": "One test recovers each required moment.",
+            "math": "v\\in\\{0,x\\}",
+            "fallback": "Both use the same drift condition."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.weight_measurable",
+        "BanditRLProof.RL.FixedPrior.weight_bound",
+        "BanditRLProof.RL.FixedPrior.tested_identity",
+        "BanditRLProof.RL.FixedPrior.projected_drift"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable multiplier",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "w_v:\\mathbb R\\to\\mathbb R\\ \\text{measurable}",
+          "fallback": "The multiplier is measurable in the raw balance.",
+          "plain": "The multiplier is measurable in the raw balance.",
+          "relationship": "Combine two measurable branches on the open interval and its complement.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S denote the balance before a reward Z. The observed action J(S) has proposed mean mJ(S). The drift condition requires integrability and zero integral of f(S)(Z−mJ(S)) for every bounded measurable f.",
+            "assumptions": "All three constants are real.",
+            "parameters": "Threshold, orientation and rate.",
+            "guarantee": "The multiplier is measurable in the raw balance.",
+            "evaluation": "Why is the multiplier bounded even when the raw state space is unbounded?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No probability law is needed."
+          }
+        },
+        {
+          "label": "Bounded multiplier",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\lvert w_v(s)\\rvert\\le\\exp(vb)",
+          "fallback": "The multiplier is uniformly bounded over all states.",
+          "plain": "The multiplier is uniformly bounded over all states.",
+          "relationship": "Use the active interval and the zero value elsewhere.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S denote the balance before a reward Z. The observed action J(S) has proposed mean mJ(S). The drift condition requires integrability and zero integral of f(S)(Z−mJ(S)) for every bounded measurable f.",
+            "assumptions": "The orientation has magnitude one and the rate is nonnegative.",
+            "parameters": "Real threshold and raw state.",
+            "guarantee": "The multiplier is uniformly bounded over all states.",
+            "evaluation": "Why is the multiplier bounded even when the raw state space is unbounded?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This remains valid for an empty testing interval."
+          }
+        },
+        {
+          "label": "Prediction error identity",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\exp(-v(es))D=w_v(s)(z-mJ(s))",
+          "fallback": "The weighted residual equals a multiplier times the observed error.",
+          "plain": "The weighted residual equals a multiplier times the observed error.",
+          "relationship": "Inside the interval use the probe. Outside, both sides vanish.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S denote the balance before a reward Z. The observed action J(S) has proposed mean mJ(S). The drift condition requires integrability and zero integral of f(S)(Z−mJ(S)) for every bounded measurable f.",
+            "assumptions": "The sign e has magnitude one and e m a equals the absolute probe mean.",
+            "parameters": "Action constants, parameter, state, reward and rate.",
+            "guarantee": "The weighted residual equals a multiplier times the observed error.",
+            "evaluation": "Why is the multiplier bounded even when the raw state space is unbounded?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sign is used only in the calculation."
+          }
+        },
+        {
+          "label": "Projected drift",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\begin{aligned} \\exp(-veS)D&\\in L^1\\\\ \\int\\exp(-veS)D\\,d\\mu&=0\\end{aligned}",
+          "fallback": "The weighted residual is integrable and has zero integral.",
+          "plain": "The weighted residual is integrable and has zero integral.",
+          "relationship": "Use the observed mean test with the bounded measurable multiplier.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S denote the balance before a reward Z. The observed action J(S) has proposed mean mJ(S). The drift condition requires integrability and zero integral of f(S)(Z−mJ(S)) for every bounded measurable f.",
+            "assumptions": "All bounded measurable tests of the prediction error are integrable and centered. The sign orients the probe and the rate is nonnegative.",
+            "parameters": "A measure and real state and observation functions.",
+            "guarantee": "The weighted residual is integrable and has zero integral.",
+            "evaluation": "Why is the multiplier bounded even when the raw state space is unbounded?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rate can be zero or the absolute probe mean."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why the exact boundary matters",
+        "intro": "Take probe a=−3, parameter m=1/4, sign e=−1 and threshold b=1.",
+        "steps": [
+          {
+            "title": "Inside",
+            "detail": "The initial state is zero.",
+            "math": "w_v(0)=-1",
+            "fallback": "The sign reverses the error."
+          },
+          {
+            "title": "A zero reward",
+            "detail": "The raw prediction error equals three quarters.",
+            "math": "(-1)(0-(-3/4))=-3/4",
+            "fallback": "This is the oriented residual at state zero."
+          },
+          {
+            "title": "Exactly on the boundary",
+            "detail": "Consider a different path whose state already equals one.",
+            "math": "w_v(1)=0",
+            "fallback": "The current observation cannot change this state."
+          }
+        ],
+        "takeaway": "The weight depends on the state just before the reward.",
+        "boundary": "These values illustrate the pointwise identity. An integral statement also needs the drift assumption."
+      },
+      "proof_bridge": {
+        "title": "Why bounded tests suffice",
+        "summary": "During testing the action equals the probe. After stopping the oriented residual and the multiplier both vanish. The raw prediction error may still be nonzero.",
+        "steps": [
+          {
+            "title": "Control the exponent",
+            "detail": "On the active interval the oriented state has magnitude below b.",
+            "math": "-v(es)\\le vb",
+            "fallback": "Use the nonnegative rate."
+          },
+          {
+            "title": "Relate the errors",
+            "detail": "Write D for the test residual with oriented state es, reward ez and mean x.",
+            "math": "\\exp(-v(es))D=w_v(s)(z-mJ(s))",
+            "fallback": "The identity holds on both branches."
+          },
+          {
+            "title": "Integrate",
+            "detail": "Use the bounded measurable multiplier as the test.",
+            "math": "\\int \\exp(-v(eS))D\\,d\\mu=0",
+            "fallback": "The same test ensures integrability."
+          }
+        ],
+        "boundary": "Only functions of the current balance enter the observed drift test."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-expected-cost",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "S_i",
+          "meaning": "Raw stopped sum before reward i."
+        },
+        {
+          "term": "J_i",
+          "meaning": "Decision as a function of that balance."
+        },
+        {
+          "term": "C_i",
+          "meaning": "Mean at the comparator minus the mean at the decision."
+        },
+        {
+          "term": "x",
+          "meaning": "Absolute probe mean."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare expected rewards",
+        "kind": "Cost against a comparator",
+        "steps": [
+          {
+            "title": "Update the stopped state",
+            "detail": "Until the first exit add the current reward.",
+            "math": "S_{i+1}=S_i+r_i\\mathbf 1_{\\{\\lvert S_i\\rvert<b\\}}",
+            "fallback": "The initial balance is zero."
+          },
+          {
+            "title": "Compare linear means",
+            "detail": "Use the action before the update.",
+            "math": "C_i=my-mJ_i",
+            "fallback": "A suboptimal comparator can give a negative cost."
+          },
+          {
+            "title": "Integrate and sum",
+            "detail": "Use expectation under one law for this parameter.",
+            "math": "R_n=\\sum_{i<n}\\int C_i\\,d\\mu",
+            "fallback": "A finite sum requires no limiting exchange."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.raw_bound",
+        "BanditRLProof.RL.FixedPrior.comparator_integrable",
+        "BanditRLProof.RL.FixedPrior.scalar_expected_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Raw overshoot",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "i\\le n\\ \\Longrightarrow\\ \\lvert S_i\\rvert\\le b+1\\quad\\text{a.e.}",
+          "fallback": "Through time n, the absolute balance is almost surely at most the threshold plus one.",
+          "plain": "Through time n, the absolute balance is almost surely at most the threshold plus one.",
+          "relationship": "Induct on the prefix length using the stopped update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Under a probability law, let each reward be measurable. The action depends only on the stopped sum of earlier rewards. Compare its linear mean with the mean at a fixed scalar y.",
+            "assumptions": "The threshold is positive and rewards before n have magnitude at most one almost everywhere.",
+            "parameters": "A measure, a reward sequence and an index through n.",
+            "guarantee": "Through time n, the absolute balance is almost surely at most the threshold plus one.",
+            "evaluation": "Which assumptions give integrability, and which ones enter the numerical estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No independence or drift condition enters this estimate."
+          }
+        },
+        {
+          "label": "Integrable comparator cost",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "C_i\\in L^1(\\mu)",
+          "fallback": "Each comparator cost is integrable under a probability law.",
+          "plain": "Each comparator cost is integrable under a probability law.",
+          "relationship": "Compose the measurable balance and decision. Bound the finite action range by a constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Under a probability law, let each reward be measurable. The action depends only on the stopped sum of earlier rewards. Compare its linear mean with the mean at a fixed scalar y.",
+            "assumptions": "All rewards are measurable on a probability space.",
+            "parameters": "Fixed action constants, parameter and comparator.",
+            "guarantee": "Each comparator cost is integrable under a probability law.",
+            "evaluation": "Which assumptions give integrability, and which ones enter the numerical estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Reward boundedness is unnecessary for this step."
+          }
+        },
+        {
+          "label": "Expected cost",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R_n\\le 2(b+1)+2nx\\exp(-xb)",
+          "fallback": "The sum of expected comparator costs is bounded by the overshoot contribution and the discounted error term.",
+          "plain": "The sum of expected comparator costs is bounded by the overshoot contribution and the discounted error term.",
+          "relationship": "Orient the state, verify the cost ceiling and use the two projected residuals in the stopped estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Under a probability law, let each reward be measurable. The action depends only on the stopped sum of earlier rewards. Compare its linear mean with the mean at a fixed scalar y.",
+            "assumptions": "The comparator lies between the endpoints. The probe dominates all three magnitudes and its mean has magnitude at most one. Take b positive, measurable rewards bounded by one through the horizon and the observed mean tests at each round.",
+            "parameters": "A probability law, parameter, comparator, probe, endpoints and finite horizon.",
+            "guarantee": "The sum of expected comparator costs is bounded by the overshoot contribution and the discounted error term.",
+            "evaluation": "Which assumptions give integrability, and which ones enter the numerical estimate?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator can be any admissible y within these extremal constraints."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Switching after one observation",
+        "intro": "Take actions −3 and 1, probe −3, comparator 1, parameter 1/4 and threshold 1/2. Each reward equals its mean.",
+        "steps": [
+          {
+            "title": "Probe",
+            "detail": "The first action is −3.",
+            "math": "r_0=-3/4,\\quad C_0=1/4+3/4=1",
+            "fallback": "Testing costs one."
+          },
+          {
+            "title": "Switch",
+            "detail": "The balance has crossed the lower barrier and the probe is negative.",
+            "math": "(-3)(-3/4)>0,\\quad J_1=1",
+            "fallback": "The upper endpoint now wins."
+          },
+          {
+            "title": "Compare",
+            "detail": "The second cost is zero, so the total is one.",
+            "math": "1\\le 3+3\\exp(-3/8)",
+            "fallback": "The right side is about 5.06."
+          }
+        ],
+        "takeaway": "The chosen action can change even on a deterministic reward path.",
+        "boundary": "This example uses a positive threshold and a legal probe mean. The general estimate also permits random rewards."
+      },
+      "proof_bridge": {
+        "title": "From observed to oriented rewards",
+        "summary": "Choose a sign that sends the probe mean to its magnitude. The learner still sees the raw process.",
+        "steps": [
+          {
+            "title": "Control the state",
+            "detail": "A final bounded increment can overshoot by at most one.",
+            "math": "\\lvert eS_i\\rvert\\le b+1",
+            "fallback": "The exponential of this bounded state is integrable."
+          },
+          {
+            "title": "Center both errors",
+            "detail": "Apply the drift projection at rates zero and x.",
+            "math": "\\mathbb E[D_i]=\\mathbb E[\\exp(-xeS_i)D_i]=0",
+            "fallback": "Here D is the oriented residual."
+          },
+          {
+            "title": "Use the stopped risk estimate",
+            "detail": "The cost ceiling and the two centered errors give the expected total.",
+            "math": "R_n\\le 2(b+1)+2nx\\exp(-xb)",
+            "fallback": "The exponential factor discounts wrong exits."
+          }
+        ],
+        "boundary": "The action bounds are deterministic. For each i below n the reward bound holds almost surely under the given trajectory law. The observed mean tests are also required."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-risk",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "One compact set of admissible real actions."
+        },
+        {
+          "term": "π",
+          "meaning": "One probability distribution of parameters."
+        },
+        {
+          "term": "R_k(m)",
+          "meaning": "Represented cost for parameter m at horizon k squared."
+        },
+        {
+          "term": "x(m)",
+          "meaning": "Magnitude of m times the fixed probe."
+        }
+      ],
+      "algorithm": {
+        "title": "Apply the risk comparison",
+        "kind": "A represented prior risk",
+        "steps": [
+          {
+            "title": "Fix the actions",
+            "detail": "Choose a largest-magnitude probe and both endpoints before selecting a risk family.",
+            "math": "\\lvert a\\rvert=\\max_{z\\in D}\\lvert z\\rvert",
+            "fallback": "The action set is common to all parameters."
+          },
+          {
+            "title": "Choose a horizon",
+            "detail": "For k at least sixteen use a positive barrier.",
+            "math": "n=k^2,\\qquad b=k/10000",
+            "fallback": "The strategy may depend on the horizon."
+          },
+          {
+            "title": "Average",
+            "detail": "Integrate the represented cost under the same prior at every k.",
+            "math": "\\int R_k(m)\\,d\\pi(m)",
+            "fallback": "The conditional law may depend on both k and m."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.scalar_prior_test"
+      ],
+      "source_theorems": [
+        {
+          "label": "Eventual prior comparison",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\begin{gathered}\\exists\\,a,l,h\\in D,\\ \\forall R\\ \\text{as specified}\\\\ \\int R_k\\,d\\pi<k/2500\\ \\text{eventually}\\end{gathered}",
+          "fallback": "There are fixed extrema and a largest-magnitude probe such that every represented integrable risk family falls strictly below the comparison level on all sufficiently large square horizons after averaging.",
+          "plain": "There are fixed extrema and a largest-magnitude probe such that every represented integrable risk family falls strictly below the comparison level on all sufficiently large square horizons after averaging.",
+          "relationship": "Use the finite expected cost at almost every parameter and the fixed-prior convergence estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a nonempty compact scalar action set and a probability measure on parameters. Almost every parameter must be legal for every action. Consider integrable risks Rₖ represented by the stated observation experiments on a common nonempty measurable space.",
+            "assumptions": "One nonempty compact action set and one prior legal almost everywhere for all actions. Each risk is integrable. For every k at least sixteen and almost every parameter it is the expected total cost against an optimum in a probability experiment with measurable rewards, bounded by one for k squared rounds, and the observed mean tests.",
+            "parameters": "A common nonempty measurable sample space. The maximizing action, probability law and reward process in the representation may depend on k and the parameter.",
+            "guarantee": "There are fixed extrema and a largest-magnitude probe such that every represented integrable risk family falls strictly below the comparison level on all sufficiently large square horizons after averaging.",
+            "evaluation": "Which witnesses may depend on the parameter and horizon, and which ones must be fixed before the comparison?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The starting index may depend on the risk family. No unrestricted textbook correction follows."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A point mass as a check",
+        "intro": "Take the decision set and prior both supported at zero. Use a constant zero reward and the only available action.",
+        "steps": [
+          {
+            "title": "Legal means",
+            "detail": "The common probe, endpoints and comparator all equal zero.",
+            "math": "\\lvert ma\\rvert=0",
+            "fallback": "Every mean is legal."
+          },
+          {
+            "title": "Represent the risk",
+            "detail": "Every prediction error and comparator cost vanishes.",
+            "math": "R_k(m)=0",
+            "fallback": "Any probability law for the constant observation works."
+          },
+          {
+            "title": "Check strictness",
+            "detail": "At every k at least sixteen the right side is positive.",
+            "math": "\\int R_k\\,d\\delta_0=0<k/2500",
+            "fallback": "This example has an explicit starting point."
+          }
+        ],
+        "takeaway": "The simplest prior satisfies each part of the representation.",
+        "boundary": "The general comparison is eventual. The threshold sixteen only marks where the representation is required."
+      },
+      "proof_bridge": {
+        "title": "The fixed probe makes convergence possible",
+        "summary": "The choice of the probe fixes a measurable signal for the whole sequence.",
+        "steps": [
+          {
+            "title": "Apply the finite bound",
+            "detail": "Use a maximizing comparator and the supplied law at almost every parameter.",
+            "math": "R_k(m)\\le 2(b+1)+2k^2x e^{-bx}",
+            "fallback": "All actions have legal means on the required set."
+          },
+          {
+            "title": "Rescale",
+            "detail": "Divide the second term by twice k.",
+            "math": "g_k(x)=kx\\exp(-kx/10000)",
+            "fallback": "At any fixed nonnegative x this tends to zero."
+          },
+          {
+            "title": "Take the average",
+            "detail": "The charges are bounded by 10000, so their prior average tends to zero.",
+            "math": "\\int R_k\\,d\\pi<k/2500\\quad\\text{eventually}",
+            "fallback": "The first term divided by k tends to 1/5000."
+          }
+        ],
+        "boundary": "A moving prior would require its own argument. The conditional witnesses need not form a measurable kernel in this statement."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
     }
   ]
 }

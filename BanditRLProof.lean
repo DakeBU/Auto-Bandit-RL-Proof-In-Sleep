@@ -1546,3 +1546,6 @@ import BanditRLProof.RL.StoppedResidual
 import BanditRLProof.RL.StoppedRisk
 import BanditRLProof.RL.ScalarProbe
 import BanditRLProof.RL.ScalarTestPolicy
+import BanditRLProof.RL.ScalarDrift
+import BanditRLProof.RL.ScalarExpectedCost
+import BanditRLProof.RL.ScalarRisk

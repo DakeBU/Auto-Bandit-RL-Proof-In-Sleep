@@ -53527,6 +53527,157 @@
       "dependencies": [
         "BanditRLProof.RL.FixedPrior.successful_choice"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.weight_measurable",
+      "title": "Measurable multiplier",
+      "chapter": "rl-scalar-drift",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The multiplier is measurable in the raw balance.",
+      "math": "w_v:\\mathbb R\\to\\mathbb R\\ \\text{measurable}",
+      "intuition": "Combine two measurable branches on the open interval and its complement.",
+      "why": "A multiplier supported inside the testing interval turns the prediction error into the oriented residual. Two choices of the exponent give the moments used in the risk calculation.",
+      "position": "Measurable multiplier",
+      "proof_idea": "Combine two measurable branches on the open interval and its complement.",
+      "lean_notes": "No probability law is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.weight_bound",
+      "title": "Bounded multiplier",
+      "chapter": "rl-scalar-drift",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The multiplier is uniformly bounded over all states.",
+      "math": "\\lvert w_v(s)\\rvert\\le\\exp(vb)",
+      "intuition": "Use the active interval and the zero value elsewhere.",
+      "why": "A multiplier supported inside the testing interval turns the prediction error into the oriented residual. Two choices of the exponent give the moments used in the risk calculation.",
+      "position": "Bounded multiplier",
+      "proof_idea": "Use the active interval and the zero value elsewhere.",
+      "lean_notes": "This remains valid for an empty testing interval.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.tested_identity",
+      "title": "Prediction error identity",
+      "chapter": "rl-scalar-drift",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The weighted residual equals a multiplier times the observed error.",
+      "math": "\\exp(-v(es))D=w_v(s)(z-mJ(s))",
+      "intuition": "Inside the interval use the probe. Outside, both sides vanish.",
+      "why": "A multiplier supported inside the testing interval turns the prediction error into the oriented residual. Two choices of the exponent give the moments used in the risk calculation.",
+      "position": "Prediction error identity",
+      "proof_idea": "Inside the interval use the probe. Outside, both sides vanish.",
+      "lean_notes": "The sign is used only in the calculation.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.projected_drift",
+      "title": "Projected drift",
+      "chapter": "rl-scalar-drift",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The weighted residual is integrable and has zero integral.",
+      "math": "\\begin{aligned} \\exp(-veS)D&\\in L^1\\\\ \\int\\exp(-veS)D\\,d\\mu&=0\\end{aligned}",
+      "intuition": "Use the observed mean test with the bounded measurable multiplier.",
+      "why": "A multiplier supported inside the testing interval turns the prediction error into the oriented residual. Two choices of the exponent give the moments used in the risk calculation.",
+      "position": "Projected drift",
+      "proof_idea": "Use the observed mean test with the bounded measurable multiplier.",
+      "lean_notes": "The rate can be zero or the absolute probe mean.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.tested_identity",
+        "BanditRLProof.RL.FixedPrior.weight_measurable",
+        "BanditRLProof.RL.FixedPrior.weight_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.raw_bound",
+      "title": "Raw overshoot",
+      "chapter": "rl-scalar-expected-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Through time n, the absolute balance is almost surely at most the threshold plus one.",
+      "math": "i\\le n\\ \\Longrightarrow\\ \\lvert S_i\\rvert\\le b+1\\quad\\text{a.e.}",
+      "intuition": "Induct on the prefix length using the stopped update.",
+      "why": "The stopped sum stays in a bounded interval. Each action is one of three constants, so the comparator cost is integrable. Two applications of the observed drift test then give the risk bound.",
+      "position": "Raw overshoot",
+      "proof_idea": "Induct on the prefix length using the stopped update.",
+      "lean_notes": "No independence or drift condition enters this estimate.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.barrier_overshoot"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.comparator_integrable",
+      "title": "Integrable comparator cost",
+      "chapter": "rl-scalar-expected-cost",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each comparator cost is integrable under a probability law.",
+      "math": "C_i\\in L^1(\\mu)",
+      "intuition": "Compose the measurable balance and decision. Bound the finite action range by a constant.",
+      "why": "The stopped sum stays in a bounded interval. Each action is one of three constants, so the comparator cost is integrable. Two applications of the observed drift test then give the risk bound.",
+      "position": "Integrable comparator cost",
+      "proof_idea": "Compose the measurable balance and decision. Bound the finite action range by a constant.",
+      "lean_notes": "Reward boundedness is unnecessary for this step.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.balance_measurable",
+        "BanditRLProof.RL.FixedPrior.choice_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.scalar_expected_cost",
+      "title": "Expected cost",
+      "chapter": "rl-scalar-expected-cost",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sum of expected comparator costs is bounded by the overshoot contribution and the discounted error term.",
+      "math": "R_n\\le 2(b+1)+2nx\\exp(-xb)",
+      "intuition": "Orient the state, verify the cost ceiling and use the two projected residuals in the stopped estimate.",
+      "why": "The stopped sum stays in a bounded interval. Each action is one of three constants, so the comparator cost is integrable. Two applications of the observed drift test then give the risk bound.",
+      "position": "Expected cost",
+      "proof_idea": "Orient the state, verify the cost ceiling and use the two projected residuals in the stopped estimate.",
+      "lean_notes": "The comparator can be any admissible y within these extremal constraints.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.orient_value",
+        "BanditRLProof.RL.FixedPrior.balance_measurable",
+        "BanditRLProof.RL.FixedPrior.raw_bound",
+        "BanditRLProof.RL.FixedPrior.projected_drift",
+        "BanditRLProof.RL.FixedPrior.stopped_risk",
+        "BanditRLProof.RL.FixedPrior.comparator_integrable",
+        "BanditRLProof.RL.FixedPrior.reorient_step",
+        "BanditRLProof.RL.FixedPrior.choice_loss"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.scalar_prior_test",
+      "title": "Eventual prior comparison",
+      "chapter": "rl-scalar-risk",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There are fixed extrema and a largest-magnitude probe such that every represented integrable risk family falls strictly below the comparison level on all sufficiently large square horizons after averaging.",
+      "math": "\\begin{gathered}\\exists\\,a,l,h\\in D,\\ \\forall R\\ \\text{as specified}\\\\ \\int R_k\\,d\\pi<k/2500\\ \\text{eventually}\\end{gathered}",
+      "intuition": "Use the finite expected cost at almost every parameter and the fixed-prior convergence estimate.",
+      "why": "Choose the probe and both endpoints once. Apply the pointwise cost bound at square horizons. A dominated convergence argument then gives an eventual strict comparison for the same prior.",
+      "position": "Eventual prior comparison",
+      "proof_idea": "Use the finite expected cost at almost every parameter and the fixed-prior convergence estimate.",
+      "lean_notes": "The starting index may depend on the risk family. No unrestricted textbook correction follows.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.compact_actions",
+        "BanditRLProof.RL.FixedPrior.below_square_target",
+        "BanditRLProof.RL.FixedPrior.square_conversion",
+        "BanditRLProof.RL.FixedPrior.scalar_expected_cost"
+      ]
     }
   ]
 }

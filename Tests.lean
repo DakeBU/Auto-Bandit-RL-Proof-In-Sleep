@@ -933,3 +933,6 @@ import Tests.StoppedResidual
 import Tests.StoppedRisk
 import Tests.ScalarProbe
 import Tests.ScalarTestPolicy
+import Tests.ScalarDrift
+import Tests.ScalarExpectedCost
+import Tests.ScalarRisk

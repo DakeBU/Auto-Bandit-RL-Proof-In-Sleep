@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let S denote the balance before a reward Z. The observed action J(S) has proposed mean mJ(S). The drift condition requires integrability and zero integral of f(S)(Z−mJ(S)) for every bounded measurable f.",
+    "Require the drift equation for every bounded measurable function of the balance."
+  ],
+  "representation": [
+    "Only functions of the current balance enter the observed drift test.",
+    "The test includes integrability on a general measure space."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.weight_measurable": {
+      "header": "theorem weight_measurable (b e v : ℝ) :\n    Measurable (driftWeight b e v)",
+      "sha256": "e683504d905d0c19d8aeef83e3b6ea632d178197b5b72de8065dc48b31127d81"
+    },
+    "BanditRLProof.RL.FixedPrior.weight_bound": {
+      "header": "theorem weight_bound (b e v s : ℝ) (he : |e| = 1) (hv : 0 ≤ v) :\n    |driftWeight b e v s| ≤ Real.exp (v*b)",
+      "sha256": "5aba2ad4dcddd9e587e8a3663ba825d571eec3745f4ff65f37a8f6b8be350931"
+    },
+    "BanditRLProof.RL.FixedPrior.tested_identity": {
+      "header": "theorem tested_identity (m a l h b s z e v : ℝ) (he : |e| = 1)\n    (ho : e*(m*a) = |m*a|) :\n    Real.exp (-v*(e*s))*testResidual b |m*a| (e*s) (e*z) =\n      driftWeight b e v s * (z-m*scalarAction a l h b s)",
+      "sha256": "ce40b9b9e077a0a7fc552bad67088bb6f8aa6bc6701340c354f269c693361994"
+    },
+    "BanditRLProof.RL.FixedPrior.projected_drift": {
+      "header": "theorem projected_drift {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (m a l h b e v : ℝ) (S Z : Ω → ℝ) (he : |e| = 1)\n    (ho : e*(m*a) = |m*a|) (hv : 0 ≤ v) (hm : observedMean μ m a l h b S Z) :\n    Integrable (fun ω => Real.exp (-v*(e*S ω)) *\n      testResidual b |m*a| (e*S ω) (e*Z ω)) μ ∧\n    (∫ ω, Real.exp (-v*(e*S ω)) * testResidual b |m*a| (e*S ω) (e*Z ω) ∂μ) = 0",
+      "sha256": "75607138cd4e5728225d6a14f9e110b9c80e249a45477d40e2e6d03915e495dc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarDrift.lean": "0cf535383a62fdfdc7317cccf46586c5269047ecbbc1a475eab56181efadf977"
+  },
+  "blind_packet_sha256": "3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7",
+  "packet_digests": [
+    "3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7"
+  ],
+  "reviewed_statement": "theorem weight_measurable (b e v : ℝ) :\n    Measurable (driftWeight b e v)\n\ntheorem weight_bound (b e v s : ℝ) (he : |e| = 1) (hv : 0 ≤ v) :\n    |driftWeight b e v s| ≤ Real.exp (v*b)\n\ntheorem tested_identity (m a l h b s z e v : ℝ) (he : |e| = 1)\n    (ho : e*(m*a) = |m*a|) :\n    Real.exp (-v*(e*s))*testResidual b |m*a| (e*s) (e*z) =\n      driftWeight b e v s * (z-m*scalarAction a l h b s)\n\ntheorem projected_drift {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (m a l h b e v : ℝ) (S Z : Ω → ℝ) (he : |e| = 1)\n    (ho : e*(m*a) = |m*a|) (hv : 0 ≤ v) (hm : observedMean μ m a l h b S Z) :\n    Integrable (fun ω => Real.exp (-v*(e*S ω)) *\n      testResidual b |m*a| (e*S ω) (e*Z ω)) μ ∧\n    (∫ ω, Real.exp (-v*(e*S ω)) * testResidual b |m*a| (e*S ω) (e*Z ω) ∂μ) = 0",
+  "correspondence": "The observed test suffices for these two identities."
+}

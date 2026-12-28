@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Under a probability law, let each reward be measurable. The action depends only on the stopped sum of earlier rewards. Compare its linear mean with the mean at a fixed scalar y.",
+    "The balance bound and the numerical estimate use a positive threshold."
+  ],
+  "representation": [
+    "The action bounds are deterministic. For each i below n the reward bound holds almost surely under the given trajectory law. The observed mean tests are also required.",
+    "The cost is the difference of linear means. Integrate it under the law at the fixed parameter."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.raw_bound": {
+      "header": "theorem raw_bound {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (b : ℝ) (hb : 0 < b) (n : ℕ) (r : ℕ → Ω → ℝ) (hz : ∀ i < n, ∀ᵐ ω ∂μ, |r i ω| ≤ 1)\n    (i : ℕ) (hi : i ≤ n) :\n    ∀ᵐ ω ∂μ, |beforeSum b r i ω| ≤ b+1",
+      "sha256": "9c2d72e98345c51710b80424485658d0b116c7ab365050462091fc60c941e5d6"
+    },
+    "BanditRLProof.RL.FixedPrior.comparator_integrable": {
+      "header": "theorem comparator_integrable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m a l h b y : ℝ) (r : ℕ → Ω → ℝ)\n    (hr : ∀ i, Measurable (r i)) (i : ℕ) :\n    Integrable (comparatorCost m a l h b y r i) μ",
+      "sha256": "854294ce85415d9486792bc6255f284b79fa8db15c095a1360e25687b26bafec"
+    },
+    "BanditRLProof.RL.FixedPrior.scalar_expected_cost": {
+      "header": "theorem scalar_expected_cost {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m a l h y b : ℝ) (n : ℕ)\n    (hl : l ≤ y) (hh : y ≤ h) (ha : |y| ≤ |a|)\n    (hal : |l| ≤ |a|) (hah : |h| ≤ |a|) (hb : 0 < b) (hu : |m*a| ≤ 1)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i))\n    (hz : ∀ i < n, ∀ᵐ ω ∂μ, |r i ω| ≤ 1)\n    (hm : ∀ i < n, observedMean μ m a l h b (beforeSum b r i) (r i)) :\n    (∑ i ∈ Finset.range n, ∫ ω, comparatorCost m a l h b y r i ω ∂μ) ≤\n      2*(b+1)+n*(2*|m*a| * Real.exp (-|m*a| * b))",
+      "sha256": "bd48eb1f47ab507a5e4e5ad0afc35780d60a4ce14754206295b19eb1eed3a1e0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarExpectedCost.lean": "23e74051c9a8fa27aed0f79cfc16d4d5dabb8c56710f13ff1022869b39b34091"
+  },
+  "blind_packet_sha256": "3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7",
+  "packet_digests": [
+    "3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7"
+  ],
+  "reviewed_statement": "theorem raw_bound {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (b : ℝ) (hb : 0 < b) (n : ℕ) (r : ℕ → Ω → ℝ) (hz : ∀ i < n, ∀ᵐ ω ∂μ, |r i ω| ≤ 1)\n    (i : ℕ) (hi : i ≤ n) :\n    ∀ᵐ ω ∂μ, |beforeSum b r i ω| ≤ b+1\n\ntheorem comparator_integrable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m a l h b y : ℝ) (r : ℕ → Ω → ℝ)\n    (hr : ∀ i, Measurable (r i)) (i : ℕ) :\n    Integrable (comparatorCost m a l h b y r i) μ\n\ntheorem scalar_expected_cost {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m a l h y b : ℝ) (n : ℕ)\n    (hl : l ≤ y) (hh : y ≤ h) (ha : |y| ≤ |a|)\n    (hal : |l| ≤ |a|) (hah : |h| ≤ |a|) (hb : 0 < b) (hu : |m*a| ≤ 1)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i))\n    (hz : ∀ i < n, ∀ᵐ ω ∂μ, |r i ω| ≤ 1)\n    (hm : ∀ i < n, observedMean μ m a l h b (beforeSum b r i) (r i)) :\n    (∑ i ∈ Finset.range n, ∫ ω, comparatorCost m a l h b y r i ω ∂μ) ≤\n      2*(b+1)+n*(2*|m*a| * Real.exp (-|m*a| * b))",
+  "correspondence": "The expected bound is conditional on the observed drift tests and explicit boundedness assumptions."
+}
