@@ -148484,6 +148484,591 @@
           "sections": "The bounded online linear problem"
         }
       ]
+    },
+    {
+      "slug": "online-fair-entropy",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, the fair Bernoulli divergence"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Probability of a positive outcome."
+        },
+        {
+          "term": "d",
+          "meaning": "Displacement from one half."
+        },
+        {
+          "term": "M",
+          "meaning": "Quartic polynomial minus divergence."
+        },
+        {
+          "term": "r",
+          "meaning": "Change of curvature on the right half."
+        }
+      ],
+      "algorithm": {
+        "title": "Locate the bend",
+        "kind": "The entropy gap",
+        "steps": [
+          {
+            "title": "Center the probability",
+            "detail": "Subtract the reference probability.",
+            "math": "d=p-1/2",
+            "fallback": "The endpoints correspond to displacements of magnitude one half."
+          },
+          {
+            "title": "Express the divergence",
+            "detail": "Use the fair reference.",
+            "math": "D=\\ln 2-H(p)",
+            "fallback": "The two log-two contributions add to a constant."
+          },
+          {
+            "title": "Measure the gap",
+            "detail": "Use the decimal as a rational number.",
+            "math": "M=2d^2+\\tfrac{31}{10}d^4-D",
+            "fallback": "We want the gap to stay nonnegative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.fair_entropy_gap",
+        "BanditRL.OnlineBinomial.quartic_turn_spec",
+        "BanditRL.OnlineBinomial.quartic_margin_deriv",
+        "BanditRL.OnlineBinomial.quartic_slope_deriv"
+      ],
+      "source_theorems": [
+        {
+          "label": "Divergence from the fair coin",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "D(p\\|1/2)=\\ln 2-H(p)",
+          "fallback": "The fair divergence is the deficit in entropy relative to a fair coin.",
+          "plain": "The fair divergence is the deficit in entropy relative to a fair coin.",
+          "relationship": "Expand both logarithmic contributions, separating zero weights before using the product rule for logs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A coin lands positive with probability p. The reference coin is fair. H denotes binary entropy in natural units.",
+            "assumptions": "The reference parameter is one half. Zero weights contribute zero.",
+            "parameters": "A real argument p.",
+            "guarantee": "The fair divergence is the deficit in entropy relative to a fair coin.",
+            "evaluation": "Why would using convexity all the way from one half to one be unsafe?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The real identity extends algebraically outside the probability interval. Only probabilities have the stated statistical meaning."
+          }
+        },
+        {
+          "label": "The interior switch",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "(r-1/2)^2=53/372",
+          "fallback": "The positive-side switch lies strictly between one half and one.",
+          "plain": "The positive-side switch lies strictly between one half and one.",
+          "relationship": "Square the nonnegative root and compare it with one half.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A coin lands positive with probability p. The reference coin is fair. H denotes binary entropy in natural units.",
+            "assumptions": "The cut is defined by adding a positive square root to one half.",
+            "parameters": "The coefficient is exactly 31/10.",
+            "guarantee": "The positive-side switch lies strictly between one half and one.",
+            "evaluation": "Why would using convexity all the way from one half to one be unsafe?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The other side will be recovered by reflection."
+          }
+        },
+        {
+          "label": "Slope of the gap",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "M'(p)=S(p)",
+          "fallback": "The derivative is the difference of the two logs plus a linear and a cubic term.",
+          "plain": "The derivative is the difference of the two logs plus a linear and a cubic term.",
+          "relationship": "Differentiate entropy and the two powers at the same interior point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A coin lands positive with probability p. The reference coin is fair. H denotes binary entropy in natural units.",
+            "assumptions": "The probability is strictly between zero and one.",
+            "parameters": "Differentiate with respect to p.",
+            "guarantee": "The derivative is the difference of the two logs plus a linear and a cubic term.",
+            "evaluation": "Why would using convexity all the way from one half to one be unsafe?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "S is a total formula, with this derivative interpretation only in the open interval."
+          }
+        },
+        {
+          "label": "Sign of the curvature",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "S'=\\frac{d^2(5.3-37.2d^2)}{p(1-p)}",
+          "fallback": "The signed quadratic factor determines the curvature away from the center.",
+          "plain": "The signed quadratic factor determines the curvature away from the center.",
+          "relationship": "Combine the two reciprocal terms and use p times one minus p equal to one quarter minus the squared offset.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A coin lands positive with probability p. The reference coin is fair. H denotes binary entropy in natural units.",
+            "assumptions": "An interior probability.",
+            "parameters": "The variable is p and d is its centered offset.",
+            "guarantee": "The signed quadratic factor determines the curvature away from the center.",
+            "evaluation": "Why would using convexity all the way from one half to one be unsafe?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The denominator stays positive throughout the open interval."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two interior probabilities",
+        "intro": "The sign of the second derivative away from the center is controlled by a single quadratic expression.",
+        "steps": [
+          {
+            "title": "Start at the center",
+            "detail": "The entropy terms have equal slopes.",
+            "math": "M(1/2)=M'(1/2)=0",
+            "fallback": "The tangent here is horizontal."
+          },
+          {
+            "title": "Move to three quarters",
+            "detail": "The second derivative is positive.",
+            "math": "(1/4)^2<53/372",
+            "fallback": "The slope is increasing here."
+          },
+          {
+            "title": "Try fifteen sixteenths",
+            "detail": "The second derivative has changed sign.",
+            "math": "(7/16)^2>53/372",
+            "fallback": "Extending convexity to this point would fail."
+          }
+        ],
+        "takeaway": "The switch lies strictly inside the interval.",
+        "boundary": "This test uses interior points only."
+      },
+      "proof_bridge": {
+        "title": "Differentiate in the interior",
+        "summary": "Let S be the derivative of the gap and collect its logarithmic and polynomial parts.",
+        "steps": [
+          {
+            "title": "Use the entropy derivative",
+            "detail": "The logarithms subtract.",
+            "math": "H'(p)=\\ln(1-p)-\\ln p",
+            "fallback": "Both arguments of the logarithm are positive."
+          },
+          {
+            "title": "Combine the terms",
+            "detail": "Multiply the second derivative by a positive factor.",
+            "math": "p(1-p)S'=d^2(5.3-37.2d^2)",
+            "fallback": "The sign is visible without dividing."
+          },
+          {
+            "title": "Solve for the switch",
+            "detail": "Use the positive root.",
+            "math": "r=1/2+\\sqrt{53/372}",
+            "fallback": "The right-hand change occurs between seven eighths and nine tenths."
+          }
+        ],
+        "boundary": "Both derivative formulas require an interior probability. At an endpoint the entropy itself is still continuous."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The two wealth estimates"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 297 / PDF p. 309",
+          "pdf_page": 309,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=309",
+          "sections": "Endpoint convention for the divergence"
+        }
+      ]
+    },
+    {
+      "slug": "online-quartic-margin",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, proof of the scalar comparison"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "Difference between the proposed bound and the divergence."
+        },
+        {
+          "term": "S",
+          "meaning": "Interior derivative of M."
+        },
+        {
+          "term": "r",
+          "meaning": "Point where the curvature switches sign."
+        }
+      ],
+      "algorithm": {
+        "title": "Split the interval",
+        "kind": "Two parts of the gap",
+        "steps": [
+          {
+            "title": "Start at equality",
+            "detail": "Check the value and the slope.",
+            "math": "M(1/2)=S(1/2)=0",
+            "fallback": "Both vanish."
+          },
+          {
+            "title": "Follow the tangent",
+            "detail": "The central interval is convex.",
+            "math": "1/2\\le p\\le r",
+            "fallback": "A convex function stays above its tangent."
+          },
+          {
+            "title": "Join the endpoints",
+            "detail": "Use concavity from the cut to one.",
+            "math": "r\\le p\\le1",
+            "fallback": "The chord stays above the smaller of its two endpoint values."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.quartic_margin_convex",
+        "BanditRL.OnlineBinomial.quartic_margin_concave",
+        "BanditRL.OnlineBinomial.quartic_margin_nonneg"
+      ],
+      "source_theorems": [
+        {
+          "label": "Central convexity",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "M''\\ge0\\quad(1/2<p<r)",
+          "fallback": "The gap is convex from one half to the cut, endpoints included.",
+          "plain": "The gap is convex from one half to the cut, endpoints included.",
+          "relationship": "The factored second derivative is nonnegative in the interior and the gap is continuous up to its endpoints.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The gap M is the quartic polynomial minus the fair Bernoulli divergence. The cut r lies between one half and one.",
+            "assumptions": "The gap uses the fixed quartic coefficient.",
+            "parameters": "The interval runs from one half to r.",
+            "guarantee": "The gap is convex from one half to the cut, endpoints included.",
+            "evaluation": "Which part of the argument allows the slope to become unbounded at the endpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The closed interval is justified by continuity."
+          }
+        },
+        {
+          "label": "Concavity near certainty",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "M''\\le0\\quad(r<p<1)",
+          "fallback": "The gap is concave from the cut to one.",
+          "plain": "The gap is concave from the cut to one.",
+          "relationship": "Beyond the cut the squared displacement reverses the sign of the curvature.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The gap M is the quartic polynomial minus the fair Bernoulli divergence. The cut r lies between one half and one.",
+            "assumptions": "The gap is continuous on the full interval.",
+            "parameters": "The interval runs from r to one.",
+            "guarantee": "The gap is concave from the cut to one.",
+            "evaluation": "Which part of the argument allows the slope to become unbounded at the endpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No derivative at one is used."
+          }
+        },
+        {
+          "label": "A closed right half",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "M(p)\\ge0\\quad(1/2\\le p\\le1)",
+          "fallback": "The proposed bound dominates the divergence for every nonnegative offset.",
+          "plain": "The proposed bound dominates the divergence for every nonnegative offset.",
+          "relationship": "Use the supporting tangent up to r and the endpoint chord after r.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The gap M is the quartic polynomial minus the fair Bernoulli divergence. The cut r lies between one half and one.",
+            "assumptions": "One half is at most p and p is at most one.",
+            "parameters": "Both endpoints are allowed.",
+            "guarantee": "The proposed bound dominates the divergence for every nonnegative offset.",
+            "evaluation": "Which part of the argument allows the slope to become unbounded at the endpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This uses a strict numerical bound on the natural log of two."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What happens at a deterministic outcome?",
+        "intro": "Set the probability of the positive outcome to one.",
+        "steps": [
+          {
+            "title": "Evaluate the entropy",
+            "detail": "The outcome is certain.",
+            "math": "H(1)=0",
+            "fallback": "The divergence is log two."
+          },
+          {
+            "title": "Evaluate the polynomial",
+            "detail": "Insert a displacement of one half.",
+            "math": "1/2+31/160=111/160",
+            "fallback": "This is 0.69375."
+          },
+          {
+            "title": "Subtract log two",
+            "detail": "Use a strict upper bound on the log.",
+            "math": "M(1)=111/160-\\ln2>0",
+            "fallback": "The slack is a little over six ten-thousandths."
+          }
+        ],
+        "takeaway": "The endpoint has positive slack, although the central tangent alone cannot establish it.",
+        "boundary": "Continuity at one suffices."
+      },
+      "proof_bridge": {
+        "title": "What must hold at the cut?",
+        "summary": "The two pieces share the value M(r).",
+        "steps": [
+          {
+            "title": "Check the left curvature",
+            "detail": "The quadratic factor is nonnegative.",
+            "math": "d^2\\le53/372",
+            "fallback": "The tangent at the center supports the graph."
+          },
+          {
+            "title": "Pass the shared endpoint",
+            "detail": "Apply the central estimate to r.",
+            "math": "M(r)\\ge0",
+            "fallback": "This supplies one end of the chord."
+          },
+          {
+            "title": "Bound the entire chord",
+            "detail": "Take the smaller endpoint value.",
+            "math": "M(p)\\ge\\min\\{M(r),M(1)\\}",
+            "fallback": "The curve stays above zero throughout the final interval."
+          }
+        ],
+        "boundary": "The argument up to this point only treats nonnegative offsets. Negative offsets require reflection."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "First and second wealth estimates"
+        }
+      ]
+    },
+    {
+      "slug": "online-fair-quartic",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, final inequality in the proof"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Signed offset from a fair coin."
+        },
+        {
+          "term": "D",
+          "meaning": "Divergence to a fair coin."
+        },
+        {
+          "term": "n",
+          "meaning": "Positive scale, later the horizon."
+        },
+        {
+          "term": "q",
+          "meaning": "Nonnegative offset count at most n/2."
+        }
+      ],
+      "algorithm": {
+        "title": "Use both signs",
+        "kind": "The fair-coin quartic bound",
+        "steps": [
+          {
+            "title": "Reflect the coin",
+            "detail": "Swapping the two outcomes preserves entropy.",
+            "math": "H(1/2+x)=H(1/2-x)",
+            "fallback": "The reference coin is fair."
+          },
+          {
+            "title": "Evaluate at a nonnegative offset",
+            "detail": "The right-half estimate applies.",
+            "math": "M(1/2+|x|)\\ge0",
+            "fallback": "The closed interval includes both extremes after reflection."
+          },
+          {
+            "title": "Remove the absolute value",
+            "detail": "Even powers ignore the sign.",
+            "math": "|x|^2=x^2,\\quad |x|^4=x^4",
+            "fallback": "The same polynomial bounds the original divergence."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.fair_kl_quartic",
+        "BanditRL.OnlineBinomial.fair_kl_quartic_exp"
+      ],
+      "source_theorems": [
+        {
+          "label": "Quartic bound in the proof of Theorem 5.5",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "D(1/2+x\\|1/2)\\le2x^2+3.1x^4",
+          "fallback": "For any real bias of absolute value at most one half, the fair divergence is at most the stated quartic.",
+          "plain": "For any real bias of absolute value at most one half, the fair divergence is at most the stated quartic.",
+          "relationship": "Reflect the entropy, evaluate the right-hand gap and cancel the signs in even powers.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The bias x is added to one half. The fair divergence uses natural logarithms and is defined at both degenerate distributions.",
+            "assumptions": "Natural logarithms, a fair reference and a bias between minus one half and one half.",
+            "parameters": "The variable x is real.",
+            "guarantee": "For any real bias of absolute value at most one half, the fair divergence is at most the stated quartic.",
+            "evaluation": "How does the fourth power of q acquire a cubic denominator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The closed interval includes both endpoints. The source states this estimate without its derivation."
+          }
+        },
+        {
+          "label": "Comparison after exponentiation",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "e^{nD}\\le e^{2q^2/n+3.1q^4/n^3}",
+          "fallback": "The first exponential in the wealth bound is at most the second at the same scale and bias.",
+          "plain": "The first exponential in the wealth bound is at most the second at the same scale and bias.",
+          "relationship": "Insert q/n into the previous estimate, multiply through by n and exponentiate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The bias x is added to one half. The fair divergence uses natural logarithms and is defined at both degenerate distributions.",
+            "assumptions": "Positive n and real q between zero and n/2. The divergence uses bias q/n.",
+            "parameters": "Use n equal to T for the source application.",
+            "guarantee": "The first exponential in the wealth bound is at most the second at the same scale and bias.",
+            "evaluation": "How does the fourth power of q acquire a cubic denominator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebra extends to real inputs and q equal to zero. The original path theorem has positive integer q."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test two nearby decimals",
+        "intro": "At the largest displacement the divergence is exactly the natural logarithm of two.",
+        "steps": [
+          {
+            "title": "Try 3.09",
+            "detail": "Evaluate at a displacement of one half.",
+            "math": "1/2+3.09/16=0.693125",
+            "fallback": "This value is below log two."
+          },
+          {
+            "title": "Use the printed coefficient",
+            "detail": "Keep 31/10 exactly.",
+            "math": "1/2+3.1/16=0.69375",
+            "fallback": "This value is above log two."
+          },
+          {
+            "title": "Check an interior pair",
+            "detail": "Use either sign of one quarter.",
+            "math": "2x^2+3.1x^4=351/2560",
+            "fallback": "Swapping the two outcomes changes neither side."
+          }
+        ],
+        "takeaway": "Rounding 3.1 down to 3.09 would break the bound.",
+        "boundary": "These checks do not determine the best possible coefficient."
+      },
+      "proof_bridge": {
+        "title": "Recover the exponent",
+        "summary": "Fix a positive scale n and an offset q between zero and n/2.",
+        "steps": [
+          {
+            "title": "Substitute the ratio",
+            "detail": "This lies in the permitted interval.",
+            "math": "x=q/n\\le1/2",
+            "fallback": "Bias and count have different units."
+          },
+          {
+            "title": "Multiply by the horizon",
+            "detail": "Collect the powers of n.",
+            "math": "nD\\le2q^2/n+3.1q^4/n^3",
+            "fallback": "Multiplication cancels one denominator factor."
+          },
+          {
+            "title": "Apply the exponential",
+            "detail": "For n equal to four and q equal to one the upper exponent is rational.",
+            "math": "\\exp(4D)\\le\\exp(351/640)",
+            "fallback": "Monotonicity preserves the comparison."
+          }
+        ],
+        "boundary": "The exponential comparison is deterministic. Finding a path with bounded wealth requires a separate counting argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The upper bound on wealth"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 297 / PDF p. 309",
+          "pdf_page": 309,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=309",
+          "sections": "Divergence and its endpoint convention"
+        }
+      ]
     }
   ]
 }

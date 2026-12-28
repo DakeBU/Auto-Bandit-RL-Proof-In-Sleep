@@ -914,3 +914,6 @@ import Tests.OnlineLinearLower
 import Tests.OnlineSeedPolicy
 import Tests.OnlineMeanRegret
 import Tests.OnlineSeedLower
+import Tests.OnlineFairEntropy
+import Tests.OnlineQuarticMargin
+import Tests.OnlineFairQuartic

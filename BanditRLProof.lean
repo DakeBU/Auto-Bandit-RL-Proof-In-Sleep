@@ -1527,3 +1527,6 @@ import BanditRLProof.OnlineLinearLower
 import BanditRLProof.OnlineSeedPolicy
 import BanditRLProof.OnlineMeanRegret
 import BanditRLProof.OnlineSeedLower
+import BanditRLProof.OnlineFairEntropy
+import BanditRLProof.OnlineQuarticMargin
+import BanditRLProof.OnlineFairQuartic

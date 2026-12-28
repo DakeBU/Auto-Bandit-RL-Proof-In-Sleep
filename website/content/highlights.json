@@ -52332,6 +52332,178 @@
         "BanditRL.OnlineLower.policy_seed_integrable",
         "BanditRL.OnlineLower.seeded_linear_legal"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.fair_entropy_gap",
+      "title": "Divergence from the fair coin",
+      "chapter": "online-fair-entropy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The fair divergence is the deficit in entropy relative to a fair coin.",
+      "math": "D(p\\|1/2)=\\ln 2-H(p)",
+      "intuition": "Expand both logarithmic contributions, separating zero weights before using the product rule for logs.",
+      "why": "Subtracting the divergence from the proposed polynomial produces an error that vanishes at the fair coin. Its second derivative changes sign before the deterministic endpoint.",
+      "position": "Divergence from the fair coin",
+      "proof_idea": "Expand both logarithmic contributions, separating zero weights before using the product rule for logs.",
+      "lean_notes": "The real identity extends algebraically outside the probability interval. Only probabilities have the stated statistical meaning.",
+      "dependencies": [
+        "BanditRLProof.KLUCB.bernoulliKLCore"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.quartic_turn_spec",
+      "title": "The interior switch",
+      "chapter": "online-fair-entropy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The positive-side switch lies strictly between one half and one.",
+      "math": "(r-1/2)^2=53/372",
+      "intuition": "Square the nonnegative root and compare it with one half.",
+      "why": "Subtracting the divergence from the proposed polynomial produces an error that vanishes at the fair coin. Its second derivative changes sign before the deterministic endpoint.",
+      "position": "The interior switch",
+      "proof_idea": "Square the nonnegative root and compare it with one half.",
+      "lean_notes": "The other side will be recovered by reflection.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.quarticTurn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.quartic_margin_deriv",
+      "title": "Slope of the gap",
+      "chapter": "online-fair-entropy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The derivative is the difference of the two logs plus a linear and a cubic term.",
+      "math": "M'(p)=S(p)",
+      "intuition": "Differentiate entropy and the two powers at the same interior point.",
+      "why": "Subtracting the divergence from the proposed polynomial produces an error that vanishes at the fair coin. Its second derivative changes sign before the deterministic endpoint.",
+      "position": "Slope of the gap",
+      "proof_idea": "Differentiate entropy and the two powers at the same interior point.",
+      "lean_notes": "S is a total formula, with this derivative interpretation only in the open interval.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fair_entropy_gap",
+        "BanditRL.OnlineBinomial.quarticMargin",
+        "BanditRL.OnlineBinomial.quarticSlope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.quartic_slope_deriv",
+      "title": "Sign of the curvature",
+      "chapter": "online-fair-entropy",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The signed quadratic factor determines the curvature away from the center.",
+      "math": "S'=\\frac{d^2(5.3-37.2d^2)}{p(1-p)}",
+      "intuition": "Combine the two reciprocal terms and use p times one minus p equal to one quarter minus the squared offset.",
+      "why": "Subtracting the divergence from the proposed polynomial produces an error that vanishes at the fair coin. Its second derivative changes sign before the deterministic endpoint.",
+      "position": "Sign of the curvature",
+      "proof_idea": "Combine the two reciprocal terms and use p times one minus p equal to one quarter minus the squared offset.",
+      "lean_notes": "The denominator stays positive throughout the open interval.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.quartic_margin_deriv",
+        "BanditRL.OnlineBinomial.quartic_turn_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.quartic_margin_convex",
+      "title": "Central convexity",
+      "chapter": "online-quartic-margin",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The gap is convex from one half to the cut, endpoints included.",
+      "math": "M''\\ge0\\quad(1/2<p<r)",
+      "intuition": "The factored second derivative is nonnegative in the interior and the gap is continuous up to its endpoints.",
+      "why": "A horizontal tangent controls the central part of the interval. A chord then connects the value at the cut to the still positive endpoint.",
+      "position": "Central convexity",
+      "proof_idea": "The factored second derivative is nonnegative in the interior and the gap is continuous up to its endpoints.",
+      "lean_notes": "The closed interval is justified by continuity.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.quartic_margin_deriv",
+        "BanditRL.OnlineBinomial.quartic_slope_deriv",
+        "BanditRL.OnlineBinomial.quartic_turn_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.quartic_margin_concave",
+      "title": "Concavity near certainty",
+      "chapter": "online-quartic-margin",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The gap is concave from the cut to one.",
+      "math": "M''\\le0\\quad(r<p<1)",
+      "intuition": "Beyond the cut the squared displacement reverses the sign of the curvature.",
+      "why": "A horizontal tangent controls the central part of the interval. A chord then connects the value at the cut to the still positive endpoint.",
+      "position": "Concavity near certainty",
+      "proof_idea": "Beyond the cut the squared displacement reverses the sign of the curvature.",
+      "lean_notes": "No derivative at one is used.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.quartic_turn_spec",
+        "BanditRL.OnlineBinomial.quartic_margin_deriv",
+        "BanditRL.OnlineBinomial.quartic_slope_deriv"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.quartic_margin_nonneg",
+      "title": "A closed right half",
+      "chapter": "online-quartic-margin",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The proposed bound dominates the divergence for every nonnegative offset.",
+      "math": "M(p)\\ge0\\quad(1/2\\le p\\le1)",
+      "intuition": "Use the supporting tangent up to r and the endpoint chord after r.",
+      "why": "A horizontal tangent controls the central part of the interval. A chord then connects the value at the cut to the still positive endpoint.",
+      "position": "A closed right half",
+      "proof_idea": "Use the supporting tangent up to r and the endpoint chord after r.",
+      "lean_notes": "This uses a strict numerical bound on the natural log of two.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.quartic_margin_convex",
+        "BanditRL.OnlineBinomial.quartic_margin_concave",
+        "BanditRL.OnlineBinomial.quartic_margin_deriv"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.fair_kl_quartic",
+      "title": "Quartic bound in the proof of Theorem 5.5",
+      "chapter": "online-fair-quartic",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For any real bias of absolute value at most one half, the fair divergence is at most the stated quartic.",
+      "math": "D(1/2+x\\|1/2)\\le2x^2+3.1x^4",
+      "intuition": "Reflect the entropy, evaluate the right-hand gap and cancel the signs in even powers.",
+      "why": "Reflection handles negative bias. A substitution by q divided by the horizon then gives the second exponential factor in the wealth estimate.",
+      "position": "Quartic bound in the proof of Theorem 5.5",
+      "proof_idea": "Reflect the entropy, evaluate the right-hand gap and cancel the signs in even powers.",
+      "lean_notes": "The closed interval includes both endpoints. The source states this estimate without its derivation.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fair_entropy_gap",
+        "BanditRL.OnlineBinomial.quartic_margin_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.fair_kl_quartic_exp",
+      "title": "Comparison after exponentiation",
+      "chapter": "online-fair-quartic",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The first exponential in the wealth bound is at most the second at the same scale and bias.",
+      "math": "e^{nD}\\le e^{2q^2/n+3.1q^4/n^3}",
+      "intuition": "Insert q/n into the previous estimate, multiply through by n and exponentiate.",
+      "why": "Reflection handles negative bias. A substitution by q divided by the horizon then gives the second exponential factor in the wealth estimate.",
+      "position": "Comparison after exponentiation",
+      "proof_idea": "Insert q/n into the previous estimate, multiply through by n and exponentiate.",
+      "lean_notes": "The algebra extends to real inputs and q equal to zero. The original path theorem has positive integer q.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fair_kl_quartic"
+      ]
     }
   ]
 }
