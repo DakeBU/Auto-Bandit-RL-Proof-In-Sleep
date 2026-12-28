@@ -159485,6 +159485,603 @@
           "sections": "The bracket and maximization argument"
         }
       ]
+    },
+    {
+      "slug": "online-penalty-limit",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the fixed-scale limit"
+      },
+      "notation": [
+        {
+          "term": "Gₙ(C)",
+          "meaning": "The ratio 2W₊(C√n)/ln n."
+        },
+        {
+          "term": "C",
+          "meaning": "A fixed positive scale for the limit."
+        },
+        {
+          "term": "y",
+          "meaning": "The argument C√n, which eventually exceeds one."
+        },
+        {
+          "term": "ln",
+          "meaning": "The natural logarithm."
+        }
+      ],
+      "algorithm": {
+        "title": "Factor the ratio for large n",
+        "kind": "the fixed-scale limit",
+        "steps": [
+          {
+            "title": "Grow the argument",
+            "detail": "Keep C fixed and positive.",
+            "math": "C\\sqrt n\\to+\\infty",
+            "fallback": "The argument eventually exceeds one."
+          },
+          {
+            "title": "Use Theorem A.4",
+            "detail": "Apply the appendix result along y.",
+            "math": "W(y)/\\ln y\\to1",
+            "fallback": "The first factor now has its limit."
+          },
+          {
+            "title": "Evaluate the logarithms",
+            "detail": "Isolate the constant scale.",
+            "math": "\\frac{2\\ln y}{\\ln n}=1+\\frac{2\\ln C}{\\ln n}\\to1",
+            "fallback": "The two factors multiply to Gₙ(C) for large n."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.root_scale_top",
+        "BanditRL.OnlineLower.log_root_scale",
+        "BanditRL.OnlineLower.penalty_limit",
+        "BanditRL.OnlineLower.penalty_order"
+      ],
+      "source_theorems": [
+        {
+          "label": "Growth of the argument",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "C\\sqrt n\\to+\\infty",
+          "fallback": "The nonnegative argument fed to W diverges at every fixed positive scale.",
+          "plain": "The nonnegative argument fed to W diverges at every fixed positive scale.",
+          "relationship": "Combine divergence of √n with multiplication by C.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let n grow through the natural numbers. For fixed C > 0 set y = C√n. Write W for the nonnegative solution of W(y) exp(W(y)) = y and W₊(x) = W(max(x,0)).",
+            "assumptions": "Fixed C > 0.",
+            "parameters": "Natural n tends to infinity.",
+            "guarantee": "The nonnegative argument fed to W diverges at every fixed positive scale.",
+            "evaluation": "Where is the asymptotic formula for W used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conversion to a nonnegative real leaves the argument unchanged."
+          }
+        },
+        {
+          "label": "The logarithmic factor",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "2\\ln(C\\sqrt n)/\\ln n\\to1",
+          "fallback": "Twice the logarithm at the scaled square root is asymptotic to ln n.",
+          "plain": "Twice the logarithm at the scaled square root is asymptotic to ln n.",
+          "relationship": "Expand the logarithm for n > 1 and divide the constant term by ln n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let n grow through the natural numbers. For fixed C > 0 set y = C√n. Write W for the nonnegative solution of W(y) exp(W(y)) = y and W₊(x) = W(max(x,0)).",
+            "assumptions": "Fixed C > 0.",
+            "parameters": "Natural n tends to infinity.",
+            "guarantee": "Twice the logarithm at the scaled square root is asymptotic to ln n.",
+            "evaluation": "Where is the asymptotic formula for W used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only eventual identities are needed."
+          }
+        },
+        {
+          "label": "The fixed-scale W ratio",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "G_n(C)\\to1",
+          "fallback": "The normalized W term tends to one at every fixed positive scale.",
+          "plain": "The normalized W term tends to one at every fixed positive scale.",
+          "relationship": "Multiply the appendix limit by the logarithmic factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let n grow through the natural numbers. For fixed C > 0 set y = C√n. Write W for the nonnegative solution of W(y) exp(W(y)) = y and W₊(x) = W(max(x,0)).",
+            "assumptions": "Fixed C > 0.",
+            "parameters": "Natural n tends to infinity.",
+            "guarantee": "The normalized W term tends to one at every fixed positive scale.",
+            "evaluation": "Where is the asymptotic formula for W used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The common factor ln(C√n) is nonzero for all sufficiently large n."
+          }
+        },
+        {
+          "label": "Order in the scale",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "a\\le b\\ \\Longrightarrow\\ G_n(a)\\le G_n(b)",
+          "fallback": "Increasing the scale cannot lower this ratio for n > 1.",
+          "plain": "Increasing the scale cannot lower this ratio for n > 1.",
+          "relationship": "Use monotonicity of clipping and W and positivity of ln n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let n grow through the natural numbers. For fixed C > 0 set y = C√n. Write W for the nonnegative solution of W(y) exp(W(y)) = y and W₊(x) = W(max(x,0)).",
+            "assumptions": "Natural n > 1 and real a ≤ b.",
+            "parameters": "Two real scales at one index.",
+            "guarantee": "Increasing the scale cannot lower this ratio for n > 1.",
+            "evaluation": "Where is the asymptotic formula for W used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positivity of a or b is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A constant scale of two",
+        "intro": "Take C = 2 and use n = 4 to check just the logarithmic factor.",
+        "steps": [
+          {
+            "title": "Compute the argument",
+            "detail": "The scale doubles the square root.",
+            "math": "y=2\\sqrt4=4",
+            "fallback": "The logarithm is positive."
+          },
+          {
+            "title": "Evaluate the ratio",
+            "detail": "Both logarithms coincide.",
+            "math": "2\\ln 4/\\ln4=2",
+            "fallback": "At this index the ratio is two."
+          },
+          {
+            "title": "Vary n",
+            "detail": "Keep C fixed.",
+            "math": "1+2\\ln2/\\ln n\\to1",
+            "fallback": "The constant correction vanishes."
+          }
+        ],
+        "takeaway": "The logarithmic factor approaches one without being identically one.",
+        "boundary": "The factorization uses nonzero logarithms only eventually. At n = 1 the denominator ln n vanishes."
+      },
+      "proof_bridge": {
+        "title": "Monotonicity for the squeeze",
+        "summary": "For n > 1 compare the values for any real a ≤ b. This order statement also accommodates nonpositive inputs.",
+        "steps": [
+          {
+            "title": "Order the arguments",
+            "detail": "Scale by a nonnegative number.",
+            "math": "a\\sqrt n\\le b\\sqrt n",
+            "fallback": "Clipping at zero preserves this inequality."
+          },
+          {
+            "title": "Order the values",
+            "detail": "W is increasing on nonnegative inputs.",
+            "math": "W_+(a\\sqrt n)\\le W_+(b\\sqrt n)",
+            "fallback": "The order need not be strict after clipping."
+          },
+          {
+            "title": "Scale the inequality",
+            "detail": "The denominator is positive.",
+            "math": "G_n(a)\\le G_n(b)",
+            "fallback": "The next step will vary the budget with n."
+          }
+        ],
+        "boundary": "The fixed-scale limit requires C > 0. The separate order lemma accepts arbitrary real scales because it uses W₊."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The proof of the limit"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "sections": "The asymptotic formula for W in Theorem A.4"
+        }
+      ]
+    },
+    {
+      "slug": "online-budget-limit",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the variable budget"
+      },
+      "notation": [
+        {
+          "term": "K₁",
+          "meaning": "Uniform positive lower bound on the budget."
+        },
+        {
+          "term": "K₂",
+          "meaning": "Uniform finite upper bound on the budget."
+        },
+        {
+          "term": "Dₙ",
+          "meaning": "Normalizing denominator for the finite expression."
+        },
+        {
+          "term": "Cₙ",
+          "meaning": "Scale that occurs in the argument of W."
+        }
+      ],
+      "algorithm": {
+        "title": "Control both terms with the same bounds",
+        "kind": "the variable budget",
+        "steps": [
+          {
+            "title": "Invert the bounds",
+            "detail": "All quantities being inverted are positive.",
+            "math": "\\frac{UL}{5K_2}\\le C_n\\le\\frac{UL}{5K_1}",
+            "fallback": "The two endpoints are constant and positive."
+          },
+          {
+            "title": "Use monotonicity",
+            "detail": "For n > 1 apply Gₙ to the inequalities.",
+            "math": "G_n(C_n)\\to1",
+            "fallback": "Both fixed-scale endpoint sequences tend to one."
+          },
+          {
+            "title": "Bound the remainder",
+            "detail": "Use boundedness of the numerator and growth of Dₙ.",
+            "math": "\\frac{\\epsilon_n-2UL}{D_n}\\to0",
+            "fallback": "No limit for εₙ is required."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.bounded_balance_limit",
+        "BanditRL.OnlineLower.rate_scale_top",
+        "BanditRL.OnlineLower.bounded_remainder"
+      ],
+      "source_theorems": [
+        {
+          "label": "The W ratio for variable budgets",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "G_n(UL/(5\\epsilon_n))\\to1",
+          "fallback": "The W term still tends to one for a budget between two fixed positive constants.",
+          "plain": "The W term still tends to one for a budget between two fixed positive constants.",
+          "relationship": "Squeeze between the fixed scales obtained from K₂ and K₁.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0 and constants 0 < K₁ ≤ K₂. For every natural n suppose K₁ ≤ εₙ ≤ K₂. Put Cₙ = UL/(5εₙ), Gₙ(C) = 2W(C√n)/ln n for C > 0, and Dₙ = UL√(n ln n).",
+            "assumptions": "Fixed U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂ for all n.",
+            "parameters": "A real budget sequence indexed by the natural numbers.",
+            "guarantee": "The W term still tends to one for a budget between two fixed positive constants.",
+            "evaluation": "Why does the larger budget give the smaller scale?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The larger budget yields the lower scale."
+          }
+        },
+        {
+          "label": "Divergence of the normalizer",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "UL\\sqrt{n\\ln n}\\to+\\infty",
+          "fallback": "The denominator tends to infinity.",
+          "plain": "The denominator tends to infinity.",
+          "relationship": "Multiply n by ln n, take the square root and multiply by UL.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0 and constants 0 < K₁ ≤ K₂. For every natural n suppose K₁ ≤ εₙ ≤ K₂. Put Cₙ = UL/(5εₙ), Gₙ(C) = 2W(C√n)/ln n for C > 0, and Dₙ = UL√(n ln n).",
+            "assumptions": "Fixed U and L positive.",
+            "parameters": "Natural n tends to infinity.",
+            "guarantee": "The denominator tends to infinity.",
+            "evaluation": "Why does the larger budget give the smaller scale?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step uses no budget sequence."
+          }
+        },
+        {
+          "label": "The additive remainder",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "(\\epsilon_n-2UL)/D_n\\to0",
+          "fallback": "Both additive corrections together vanish after normalization.",
+          "plain": "Both additive corrections together vanish after normalization.",
+          "relationship": "Bound the numerator by constants on either side and divide by Dₙ.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0 and constants 0 < K₁ ≤ K₂. For every natural n suppose K₁ ≤ εₙ ≤ K₂. Put Cₙ = UL/(5εₙ), Gₙ(C) = 2W(C√n)/ln n for C > 0, and Dₙ = UL√(n ln n).",
+            "assumptions": "Fixed U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂ for all n.",
+            "parameters": "A real budget sequence indexed by the natural numbers.",
+            "guarantee": "Both additive corrections together vanish after normalization.",
+            "evaluation": "Why does the larger budget give the smaller scale?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here Dₙ = UL√(n ln n)."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Alternating budgets",
+        "intro": "Set U = L = 1. Use budget one at even n and three at odd n.",
+        "steps": [
+          {
+            "title": "Check the uniform bounds",
+            "detail": "The values recur infinitely often.",
+            "math": "1\\le\\epsilon_n\\le3",
+            "fallback": "The budget fails to converge."
+          },
+          {
+            "title": "Locate both scales",
+            "detail": "Inverting the budgets reverses their order.",
+            "math": "1/15\\le C_n\\le1/5",
+            "fallback": "Both endpoints remain positive."
+          },
+          {
+            "title": "Compute the numerator",
+            "detail": "Subtract two from each budget.",
+            "math": "\\epsilon_n-2\\in\\{-1,1\\}",
+            "fallback": "Dividing by Dₙ sends both values to zero."
+          }
+        ],
+        "takeaway": "The argument covers the entire alternating sequence at once.",
+        "boundary": "A positive budget tending to zero has no uniform positive lower bound. The two-scale argument here does not apply to it."
+      },
+      "proof_bridge": {
+        "title": "A separate estimate for the offsets",
+        "summary": "Work at n > 1 so Dₙ is positive. The denominator grows without bound.",
+        "steps": [
+          {
+            "title": "Grow the product",
+            "detail": "Both factors diverge.",
+            "math": "n\\ln n\\to+\\infty",
+            "fallback": "The square root still diverges."
+          },
+          {
+            "title": "Normalize by a positive constant",
+            "detail": "Use fixed U and L.",
+            "math": "D_n\\to+\\infty",
+            "fallback": "A fixed numerator divided by Dₙ tends to zero."
+          },
+          {
+            "title": "Squeeze the remainder",
+            "detail": "The numerator stays in a fixed interval.",
+            "math": "-2UL\\le\\epsilon_n-2UL\\le2K_2",
+            "fallback": "After division both bounds tend to zero."
+          }
+        ],
+        "boundary": "The bounds on εₙ are fixed for the entire sequence. The proof makes no assertion about a policy or a gradient path."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The proof of the limit"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "sections": "The asymptotic formula for W in Theorem A.4"
+        }
+      ]
+    },
+    {
+      "slug": "online-rate-limit",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the normalized lower bound"
+      },
+      "notation": [
+        {
+          "term": "Fₙ",
+          "meaning": "Numerical expression appearing in the lower bound."
+        },
+        {
+          "term": "Dₙ",
+          "meaning": "Its leading scale UL√(n ln n)."
+        },
+        {
+          "term": "Bₙ",
+          "meaning": "Lambert W evaluated at the argument with denominator 5εₙ."
+        },
+        {
+          "term": "W₊(x)",
+          "meaning": "W applied to the maximum of x and zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Divide into three terms for n > 1",
+        "kind": "the normalized lower bound",
+        "steps": [
+          {
+            "title": "Normalize the radical",
+            "detail": "Use continuity of the square root.",
+            "math": "\\sqrt{2B_n/\\ln n}\\to1",
+            "fallback": "The W ratio tends to one."
+          },
+          {
+            "title": "Normalize the outside subtraction",
+            "detail": "Cancel the factor UL√n.",
+            "math": "1/\\sqrt{\\ln n}\\to0",
+            "fallback": "The subtraction remains outside the radical."
+          },
+          {
+            "title": "Normalize the offsets",
+            "detail": "Use the bounded remainder.",
+            "math": "\\frac{\\epsilon_n-2UL}{D_n}\\to0",
+            "fallback": "Combining the limits gives one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.rate_decomposition",
+        "BanditRL.OnlineLower.theorem_5_8_limit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact quotient at n greater than one",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\begin{gathered}F_n/D_n=\\sqrt{2B_n/\\ln n}\\\\{}-1/\\sqrt{\\ln n}+(\\epsilon_n-2UL)/D_n\\end{gathered}",
+          "fallback": "The normalized expression splits into the W term, a subtraction and an additive remainder.",
+          "plain": "The normalized expression splits into the W term, a subtraction and an additive remainder.",
+          "relationship": "Use √(n ln n) = √n √(ln n) and cancel the positive factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write Bₙ = W₊(√n UL/(5εₙ)), Dₙ = UL√(n ln n) and Fₙ = UL√n (√(2Bₙ)−1) − 2UL + εₙ. Fix U, L > 0. Assume 0 < K₁ ≤ εₙ ≤ K₂ for every n with fixed finite K₂.",
+            "assumptions": "Natural n > 1 and positive U and L.",
+            "parameters": "One real budget at this index.",
+            "guarantee": "The normalized expression splits into the W term, a subtraction and an additive remainder.",
+            "evaluation": "Can we take this limit through odd as well as even horizons?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For this identity alone Lean permits any real budget with division by zero set to zero and W₊ clipping negative inputs."
+          }
+        },
+        {
+          "label": "Theorem 5.8 for the lower bound",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\lim_{n\\to\\infty}\\frac{F_n}{UL\\sqrt{n\\ln n}}=1",
+          "fallback": "The printed lower bound divided by its leading scale tends to one along all natural indices.",
+          "plain": "The printed lower bound divided by its leading scale tends to one along all natural indices.",
+          "relationship": "Take the square root of the squeezed W limit and combine the two vanishing corrections.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Write Bₙ = W₊(√n UL/(5εₙ)), Dₙ = UL√(n ln n) and Fₙ = UL√n (√(2Bₙ)−1) − 2UL + εₙ. Fix U, L > 0. Assume 0 < K₁ ≤ εₙ ≤ K₂ for every n with fixed finite K₂.",
+            "assumptions": "Fixed positive U and L and fixed constants with 0 < K₁ ≤ εₙ ≤ K₂ for every n.",
+            "parameters": "One real budget sequence on the natural numbers.",
+            "guarantee": "The printed lower bound divided by its leading scale tends to one along all natural indices.",
+            "evaluation": "Can we take this limit through odd as well as even horizons?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The numerator is the explicit finite expression. The budget may oscillate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Both parities in one formula",
+        "intro": "Let U = L = 1. Keep εₙ = 1 for even n and εₙ = 3 for odd n.",
+        "steps": [
+          {
+            "title": "Read the even numerator",
+            "detail": "The additive term is negative.",
+            "math": "\\epsilon_{2m}-2=-1",
+            "fallback": "Its normalized value tends to zero."
+          },
+          {
+            "title": "Read the odd numerator",
+            "detail": "The sign reverses.",
+            "math": "\\epsilon_{2m+1}-2=1",
+            "fallback": "Its normalized value also tends to zero."
+          },
+          {
+            "title": "Use the full limit",
+            "detail": "Both budgets lie between one and three.",
+            "math": "F_n/D_n\\to1",
+            "fallback": "The scalar limit applies at all large natural indices."
+          }
+        ],
+        "takeaway": "The scalar expression can be evaluated at odd indices as well.",
+        "boundary": "The finite construction of a gradient path in Theorem 5.8 still requires even T and the parameter window."
+      },
+      "proof_bridge": {
+        "title": "Check the exact decomposition",
+        "summary": "Expand the quotient at n > 1 before passing to any limit.",
+        "steps": [
+          {
+            "title": "Cancel the common factor",
+            "detail": "Use positivity of U, L and ln n.",
+            "math": "\\frac{UL\\sqrt n}{D_n}=\\frac1{\\sqrt{\\ln n}}",
+            "fallback": "This leaves a logarithmic denominator."
+          },
+          {
+            "title": "Divide the square root",
+            "detail": "Bring the positive denominator inside.",
+            "math": "\\frac{\\sqrt{2B_n}}{\\sqrt{\\ln n}}=\\sqrt{\\frac{2B_n}{\\ln n}}",
+            "fallback": "The outside unit is handled separately."
+          },
+          {
+            "title": "Collect all three terms",
+            "detail": "The signs give one minus zero plus zero.",
+            "math": "\\begin{gathered}F_n/D_n=\\sqrt{2B_n/\\ln n}\\\\{}-1/\\sqrt{\\ln n}+(\\epsilon_n-2UL)/D_n\\end{gathered}",
+            "fallback": "The identity holds eventually, which suffices for the limit."
+          }
+        ],
+        "boundary": "A limit for the normalized lower bound does not imply that any learner’s normalized realized regret converges. The limit has no parity restriction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The proof of the limit"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 291 / PDF p. 303",
+          "pdf_page": 303,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=303",
+          "sections": "The asymptotic formula for W in Theorem A.4"
+        }
+      ]
     }
   ]
 }

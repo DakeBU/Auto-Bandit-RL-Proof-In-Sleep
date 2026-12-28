@@ -969,3 +969,6 @@ import Tests.OnlineRateRoots
 import Tests.OnlineBracketObjective
 import Tests.OnlineRateComparison
 import Tests.OnlineUnconstrainedRate
+import Tests.OnlinePenaltyLimit
+import Tests.OnlineBudgetLimit
+import Tests.OnlineRateLimit

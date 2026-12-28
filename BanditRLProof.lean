@@ -1582,3 +1582,6 @@ import BanditRLProof.OnlineRateRoots
 import BanditRLProof.OnlineBracketObjective
 import BanditRLProof.OnlineRateComparison
 import BanditRLProof.OnlineUnconstrainedRate
+import BanditRLProof.OnlinePenaltyLimit
+import BanditRLProof.OnlineBudgetLimit
+import BanditRLProof.OnlineRateLimit

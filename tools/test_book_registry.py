@@ -94,6 +94,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-lambert-order", "online-penalty-point", "online-penalty-maximum",
     "online-bracket-price", "online-target-witness",
     "online-rate-roots", "online-bracket-objective", "online-rate-comparison", "online-unconstrained-rate",
+    "online-penalty-limit", "online-budget-limit", "online-rate-limit",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -5468,6 +5469,29 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-unconstrained-rate", (
                 "finite_rate_witness", "theorem_5_8_finite",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_ratelimit_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-penalty-limit", (
+                "root_scale_top", "log_root_scale", "penalty_limit",
+                "penalty_order", "normalizedPenalty",
+            )),
+            ("online-budget-limit", (
+                "bounded_balance_limit", "rate_scale_top", "bounded_remainder",
+            )),
+            ("online-rate-limit", (
+                "rate_decomposition", "theorem_5_8_limit",
             )),
         ):
             chapter = "teaching:" + slug

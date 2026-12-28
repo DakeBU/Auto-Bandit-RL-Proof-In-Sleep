@@ -55565,6 +55565,167 @@
       "dependencies": [
         "BanditRL.OnlineLower.finite_rate_witness"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.root_scale_top",
+      "title": "Growth of the argument",
+      "chapter": "online-penalty-limit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The nonnegative argument fed to W diverges at every fixed positive scale.",
+      "math": "C\\sqrt n\\to+\\infty",
+      "intuition": "Combine divergence of √n with multiplication by C.",
+      "why": "The factor two compensates for taking the square root of n inside a logarithm. Theorem A.4 provides the corresponding asymptotic formula for W.",
+      "position": "Growth of the argument",
+      "proof_idea": "Combine divergence of √n with multiplication by C.",
+      "lean_notes": "The conversion to a nonnegative real leaves the argument unchanged.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.log_root_scale",
+      "title": "The logarithmic factor",
+      "chapter": "online-penalty-limit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Twice the logarithm at the scaled square root is asymptotic to ln n.",
+      "math": "2\\ln(C\\sqrt n)/\\ln n\\to1",
+      "intuition": "Expand the logarithm for n > 1 and divide the constant term by ln n.",
+      "why": "The factor two compensates for taking the square root of n inside a logarithm. Theorem A.4 provides the corresponding asymptotic formula for W.",
+      "position": "The logarithmic factor",
+      "proof_idea": "Expand the logarithm for n > 1 and divide the constant term by ln n.",
+      "lean_notes": "Only eventual identities are needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_limit",
+      "title": "The fixed-scale W ratio",
+      "chapter": "online-penalty-limit",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The normalized W term tends to one at every fixed positive scale.",
+      "math": "G_n(C)\\to1",
+      "intuition": "Multiply the appendix limit by the logarithmic factor.",
+      "why": "The factor two compensates for taking the square root of n inside a logarithm. Theorem A.4 provides the corresponding asymptotic formula for W.",
+      "position": "The fixed-scale W ratio",
+      "proof_idea": "Multiply the appendix limit by the logarithmic factor.",
+      "lean_notes": "The common factor ln(C√n) is nonzero for all sufficiently large n.",
+      "dependencies": [
+        "BanditRL.OnlineLower.log_root_scale",
+        "BanditRL.OnlineLower.root_scale_top",
+        "BanditRL.OnlineConvex.lambert_limit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_order",
+      "title": "Order in the scale",
+      "chapter": "online-penalty-limit",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Increasing the scale cannot lower this ratio for n > 1.",
+      "math": "a\\le b\\ \\Longrightarrow\\ G_n(a)\\le G_n(b)",
+      "intuition": "Use monotonicity of clipping and W and positivity of ln n.",
+      "why": "The factor two compensates for taking the square root of n inside a logarithm. Theorem A.4 provides the corresponding asymptotic formula for W.",
+      "position": "Order in the scale",
+      "proof_idea": "Use monotonicity of clipping and W and positivity of ln n.",
+      "lean_notes": "No positivity of a or b is required.",
+      "dependencies": [
+        "BanditRL.OnlineLower.nonnegative_lambert_order"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.bounded_balance_limit",
+      "title": "The W ratio for variable budgets",
+      "chapter": "online-budget-limit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The W term still tends to one for a budget between two fixed positive constants.",
+      "math": "G_n(UL/(5\\epsilon_n))\\to1",
+      "intuition": "Squeeze between the fixed scales obtained from K₂ and K₁.",
+      "why": "Two constant scales bracket every Cₙ. Their normalized W values have the same limit, so the budget may vary without converging.",
+      "position": "The W ratio for variable budgets",
+      "proof_idea": "Squeeze between the fixed scales obtained from K₂ and K₁.",
+      "lean_notes": "The larger budget yields the lower scale.",
+      "dependencies": [
+        "BanditRL.OnlineLower.penalty_limit",
+        "BanditRL.OnlineLower.penalty_order"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.rate_scale_top",
+      "title": "Divergence of the normalizer",
+      "chapter": "online-budget-limit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The denominator tends to infinity.",
+      "math": "UL\\sqrt{n\\ln n}\\to+\\infty",
+      "intuition": "Multiply n by ln n, take the square root and multiply by UL.",
+      "why": "Two constant scales bracket every Cₙ. Their normalized W values have the same limit, so the budget may vary without converging.",
+      "position": "Divergence of the normalizer",
+      "proof_idea": "Multiply n by ln n, take the square root and multiply by UL.",
+      "lean_notes": "This step uses no budget sequence.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.bounded_remainder",
+      "title": "The additive remainder",
+      "chapter": "online-budget-limit",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Both additive corrections together vanish after normalization.",
+      "math": "(\\epsilon_n-2UL)/D_n\\to0",
+      "intuition": "Bound the numerator by constants on either side and divide by Dₙ.",
+      "why": "Two constant scales bracket every Cₙ. Their normalized W values have the same limit, so the budget may vary without converging.",
+      "position": "The additive remainder",
+      "proof_idea": "Bound the numerator by constants on either side and divide by Dₙ.",
+      "lean_notes": "Here Dₙ = UL√(n ln n).",
+      "dependencies": [
+        "BanditRL.OnlineLower.rate_scale_top"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.rate_decomposition",
+      "title": "Exact quotient at n greater than one",
+      "chapter": "online-rate-limit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The normalized expression splits into the W term, a subtraction and an additive remainder.",
+      "math": "\\begin{gathered}F_n/D_n=\\sqrt{2B_n/\\ln n}\\\\{}-1/\\sqrt{\\ln n}+(\\epsilon_n-2UL)/D_n\\end{gathered}",
+      "intuition": "Use √(n ln n) = √n √(ln n) and cancel the positive factors.",
+      "why": "The ratio Fₙ/Dₙ tends to one. This is a statement about the formula on the right of the finite bound. No algorithm or gradient sequence occurs in the limit.",
+      "position": "Exact quotient at n greater than one",
+      "proof_idea": "Use √(n ln n) = √n √(ln n) and cancel the positive factors.",
+      "lean_notes": "For this identity alone Lean permits any real budget with division by zero set to zero and W₊ clipping negative inputs.",
+      "dependencies": [
+        "BanditRL.OnlineLower.unconstrainedRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.theorem_5_8_limit",
+      "title": "Theorem 5.8 for the lower bound",
+      "chapter": "online-rate-limit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The printed lower bound divided by its leading scale tends to one along all natural indices.",
+      "math": "\\lim_{n\\to\\infty}\\frac{F_n}{UL\\sqrt{n\\ln n}}=1",
+      "intuition": "Take the square root of the squeezed W limit and combine the two vanishing corrections.",
+      "why": "The ratio Fₙ/Dₙ tends to one. This is a statement about the formula on the right of the finite bound. No algorithm or gradient sequence occurs in the limit.",
+      "position": "Theorem 5.8 for the lower bound",
+      "proof_idea": "Take the square root of the squeezed W limit and combine the two vanishing corrections.",
+      "lean_notes": "The numerator is the explicit finite expression. The budget may oscillate.",
+      "dependencies": [
+        "BanditRL.OnlineLower.bounded_balance_limit",
+        "BanditRL.OnlineLower.bounded_remainder",
+        "BanditRL.OnlineLower.rate_decomposition"
+      ]
     }
   ]
 }

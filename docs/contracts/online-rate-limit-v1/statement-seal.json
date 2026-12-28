@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the normalized lower bound, printed p. 57 / PDF p. 69",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=69"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Write Bₙ = W₊(√n UL/(5εₙ)), Dₙ = UL√(n ln n) and Fₙ = UL√n (√(2Bₙ)−1) − 2UL + εₙ. Fix U, L > 0. Assume 0 < K₁ ≤ εₙ ≤ K₂ for every n with fixed finite K₂.",
+    "Fixed positive U and L and fixed constants with 0 < K₁ ≤ εₙ ≤ K₂ for every n."
+  ],
+  "representation": [
+    "A limit for the normalized lower bound does not imply that any learner’s normalized realized regret converges. The limit has no parity restriction.",
+    "The numerator is the explicit finite expression. The budget may oscillate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.rate_decomposition": {
+      "header": "theorem rate_decomposition (n : ℕ) (hn : 1 < n) (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℝ) :\n    unconstrainedRate n U L ε/(U*L*Real.sqrt (n*Real.log n)) =\n      Real.sqrt (2*(lambertW (Real.sqrt n*U*L/(5*ε)).toNNReal : ℝ)/Real.log n) - 1/Real.sqrt (Real.log n) +\n        (ε - 2*U*L)/(U*L*Real.sqrt (n*Real.log n))",
+      "sha256": "3c95632113d0d2e280cb35ed4edbdf82db90a10f752cffbda34292e52270a000"
+    },
+    "BanditRL.OnlineLower.theorem_5_8_limit": {
+      "header": "theorem theorem_5_8_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hle : K₁ ≤ K₂) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => unconstrainedRate n U L (ε n)/(U*L*Real.sqrt (n*Real.log n))) atTop (𝓝 1)",
+      "sha256": "3526cbfdcd4a8ce22ec36fdd09deb9ebc833fd956ef7c049aeb514e4c7c754d7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRateLimit.lean": "525f8590b7f3349a52795b22b4eeb90f61623cbe2773f6d841e9902097e5564a"
+  },
+  "blind_packet_sha256": "f9832857f4a24e2619655e44a1288ecd6906afa9e09300145a440104d9aaab40",
+  "packet_digests": [
+    "f9832857f4a24e2619655e44a1288ecd6906afa9e09300145a440104d9aaab40"
+  ],
+  "reviewed_statement": "theorem rate_decomposition (n : ℕ) (hn : 1 < n) (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℝ) :\n    unconstrainedRate n U L ε/(U*L*Real.sqrt (n*Real.log n)) =\n      Real.sqrt (2*(lambertW (Real.sqrt n*U*L/(5*ε)).toNNReal : ℝ)/Real.log n) - 1/Real.sqrt (Real.log n) +\n        (ε - 2*U*L)/(U*L*Real.sqrt (n*Real.log n))\n\ntheorem theorem_5_8_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hle : K₁ ≤ K₂) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => unconstrainedRate n U L (ε n)/(U*L*Real.sqrt (n*Real.log n))) atTop (𝓝 1)",
+  "correspondence": "This proves the scalar limit on page 57 using the appendix result cited on page 58. The separate finite theorem keeps its own hypotheses."
+}
