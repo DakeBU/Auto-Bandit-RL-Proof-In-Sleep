@@ -1,0 +1,6 @@
+have point : ∀ t ∈ Finset.range T, meanGap μ b (a t) ≤ 2 * r t (a t) := by
+  intro t ht
+  exact meanGap_le_two_radius_of_not_finiteHorizonConfidenceBadEvent μ m r T ω t b (a t) (Finset.mem_range.mp ht) good (greedy t (Finset.mem_range.mp ht))
+have total := Finset.sum_le_sum point
+rw [← Finset.mul_sum] at total
+exact total.trans (mul_le_mul_of_nonneg_left budget (by norm_num))

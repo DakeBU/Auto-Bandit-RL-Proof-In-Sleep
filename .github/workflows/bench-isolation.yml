@@ -1,0 +1,54 @@
+name: BanditRLBench isolated Lean replay
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/bench-isolation.yml"
+      - "benchmarks/banditrlbench/**"
+      - "tools/bench_*.py"
+      - "tools/test_bench_*.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/bench-isolation.yml"
+      - "benchmarks/banditrlbench/**"
+      - "tools/bench_*.py"
+      - "tools/test_bench_*.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bench-isolation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  public-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Lean and fetch dependencies
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: true
+          use-mathlib-cache: true
+      - name: Build the task import and pull the pinned Linux image
+        run: |
+          lake build BanditRLProof.Algorithms.UCB
+          docker pull "$(python3 -c 'from tools.bench_isolated import IMAGE; print(IMAGE)')"
+      - name: Run the offline agent and compile each attempt separately
+        run: |
+          python3 tools/bench_isolated.py --controls --agent benchmarks/banditrlbench/agent/probe.py --output _out/isolated
+          python3 tools/bench_receipt.py _out/isolated/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-lean-probe
+          path: _out/isolated/receipt.json
+          retention-days: 30
+          if-no-files-found: warn
