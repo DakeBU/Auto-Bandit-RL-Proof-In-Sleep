@@ -157726,6 +157726,619 @@
           "sections": "The scalar maximization in the proof"
         }
       ]
+    },
+    {
+      "slug": "online-lambert-order",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, order on the nonnegative branch"
+      },
+      "notation": [
+        {
+          "term": "F(t)",
+          "meaning": "Product of t and its exponential."
+        },
+        {
+          "term": "W(u)",
+          "meaning": "Nonnegative inverse value for u."
+        },
+        {
+          "term": "e",
+          "meaning": "Exponential of one."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the defining equation twice",
+        "kind": "order on the nonnegative branch",
+        "steps": [
+          {
+            "title": "Start with ordered inputs",
+            "detail": "Let u and v be nonnegative.",
+            "math": "u\\le v",
+            "fallback": "The two inverse values are also nonnegative."
+          },
+          {
+            "title": "Expose the products",
+            "detail": "Apply the defining equation to each argument.",
+            "math": "F(W(u))\\le F(W(v))",
+            "fallback": "Each product equals its original argument."
+          },
+          {
+            "title": "Reflect the order",
+            "detail": "Use strict increase of F on the nonnegative half-line.",
+            "math": "W(u)\\le W(v)",
+            "fallback": "An inequality in the inputs suffices."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.product_exp_order",
+        "BanditRL.OnlineLower.nonnegative_lambert_order",
+        "BanditRL.OnlineLower.root_e_eq"
+      ],
+      "source_theorems": [
+        {
+          "label": "Order of the defining product",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "xe^x\\le ye^y\\iff x\\le y",
+          "fallback": "The product with the exponential preserves and reflects order on the nonnegative half-line.",
+          "plain": "The product with the exponential preserves and reflects order on the nonnegative half-line.",
+          "relationship": "Compare factors and exclude the reversed strict inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a nonnegative argument u write W(u) for the nonnegative solution of w exp(w) = u. Let F(t) = t exp(t).",
+            "assumptions": "Both x and y are nonnegative.",
+            "parameters": "Two real numbers.",
+            "guarantee": "The product with the exponential preserves and reflects order on the nonnegative half-line.",
+            "evaluation": "How can we compare inverse values without differentiating the inverse?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both directions are proved for real variables."
+          }
+        },
+        {
+          "label": "Order of the inverse",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "u\\le v\\Rightarrow W(u)\\le W(v)",
+          "fallback": "Increasing the input cannot decrease the nonnegative Lambert W value.",
+          "plain": "Increasing the input cannot decrease the nonnegative Lambert W value.",
+          "relationship": "Apply the equation for W to both inputs and reflect the order of the products.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a nonnegative argument u write W(u) for the nonnegative solution of w exp(w) = u. Let F(t) = t exp(t).",
+            "assumptions": "The two nonnegative inputs satisfy u ≤ v.",
+            "parameters": "Any two nonnegative real inputs.",
+            "guarantee": "Increasing the input cannot decrease the nonnegative Lambert W value.",
+            "evaluation": "How can we compare inverse values without differentiating the inverse?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Inputs use nonnegative reals. The comparison coerces the outputs to real numbers."
+          }
+        },
+        {
+          "label": "Exponential at one half",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\sqrt e=e^{1/2}",
+          "fallback": "The square root of the exponential of one equals the exponential of one half.",
+          "plain": "The square root of the exponential of one equals the exponential of one half.",
+          "relationship": "Use positivity and the exponential addition formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a nonnegative argument u write W(u) for the nonnegative solution of w exp(w) = u. Let F(t) = t exp(t).",
+            "assumptions": "No hypotheses.",
+            "parameters": "A scalar identity.",
+            "guarantee": "The square root of the exponential of one equals the exponential of one half.",
+            "evaluation": "How can we compare inverse values without differentiating the inverse?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The square root is the nonnegative real one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two exact inverse values",
+        "intro": "Compare zero and √e/2.",
+        "steps": [
+          {
+            "title": "Evaluate the left endpoint",
+            "detail": "At zero the product vanishes.",
+            "math": "F(0)=0",
+            "fallback": "Thus W at zero is zero."
+          },
+          {
+            "title": "Evaluate a half",
+            "detail": "The exponential at one half is the square root of e.",
+            "math": "F(1/2)=\\sqrt e/2",
+            "fallback": "The second inverse value is one half."
+          },
+          {
+            "title": "Compare",
+            "detail": "The inputs are ordered.",
+            "math": "W(0)=0<1/2=W(\\sqrt e/2)",
+            "fallback": "These two values fix the boundary cases."
+          }
+        ],
+        "takeaway": "The threshold argument can be made exactly, without numerical approximation.",
+        "boundary": "The order argument for F uses nonnegative inputs throughout."
+      },
+      "proof_bridge": {
+        "title": "Why the product is strictly increasing",
+        "summary": "Take two real numbers with 0 ≤ x < y.",
+        "steps": [
+          {
+            "title": "Increase the first factor",
+            "detail": "The exponential is strictly positive.",
+            "math": "xe^x<ye^x",
+            "fallback": "Strictness already follows here."
+          },
+          {
+            "title": "Increase the second factor",
+            "detail": "Multiplying by y preserves the order.",
+            "math": "ye^x\\le ye^y",
+            "fallback": "The factors remain nonnegative."
+          },
+          {
+            "title": "Conclude",
+            "detail": "Read the chain in the nonnegative domain.",
+            "math": "F(x)<F(y)",
+            "fallback": "A reversed input inequality would reverse the strict image inequality."
+          }
+        ],
+        "boundary": "The inverse is the nonnegative branch defined in the shared library. This result does not concern other real branches."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "Rounding and comparator choice"
+        }
+      ]
+    },
+    {
+      "slug": "online-penalty-point",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the stationarity equation"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Coefficient of the linear term."
+        },
+        {
+          "term": "w",
+          "meaning": "Inverse value at a√e/2 for a nonnegative a."
+        },
+        {
+          "term": "z",
+          "meaning": "Proposed maximizer, √(2w−1)."
+        }
+      ],
+      "algorithm": {
+        "title": "Solve for the nonnegative point",
+        "kind": "the stationarity equation",
+        "steps": [
+          {
+            "title": "Write the equation",
+            "detail": "The objective has derivative zero at the proposed point.",
+            "math": "(1+z^2)e^{z^2/2}=a",
+            "fallback": "The factor one plus the square matters."
+          },
+          {
+            "title": "Introduce w",
+            "detail": "Combine that factor with the exponent.",
+            "math": "we^w=a\\sqrt e/2",
+            "fallback": "Take w equal to half of one plus the square."
+          },
+          {
+            "title": "Recover the point",
+            "detail": "Choose the nonnegative root.",
+            "math": "z=\\sqrt{2w-1}",
+            "fallback": "The threshold a ≥ 1 makes the radicand nonnegative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.penalty_equation",
+        "BanditRL.OnlineLower.penalty_threshold",
+        "BanditRL.OnlineLower.penalty_stationary"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equation for the inverse value",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "we^w=a\\sqrt e/2",
+          "fallback": "The level w solves the scaled product equation.",
+          "plain": "The level w solves the scaled product equation.",
+          "relationship": "Use the nonnegative input and the existing inverse identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a ≥ 1 consider f(x) = ax − x exp(x²/2) on x ≥ 0. Write w = W(a√e/2) and z = √(2w−1).",
+            "assumptions": "a is nonnegative.",
+            "parameters": "Any real coefficient a.",
+            "guarantee": "The level w solves the scaled product equation.",
+            "evaluation": "Why is there a minus one under the square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The definition uses conversion to a nonnegative real, which does not change this input."
+          }
+        },
+        {
+          "label": "Threshold for a real candidate",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "1/2\\le w\\iff1\\le a",
+          "fallback": "The level is at least one half exactly when the coefficient is at least one.",
+          "plain": "The level is at least one half exactly when the coefficient is at least one.",
+          "relationship": "Compare the products for w and one half.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a ≥ 1 consider f(x) = ax − x exp(x²/2) on x ≥ 0. Write w = W(a√e/2) and z = √(2w−1).",
+            "assumptions": "a is nonnegative.",
+            "parameters": "A real coefficient a.",
+            "guarantee": "The level is at least one half exactly when the coefficient is at least one.",
+            "evaluation": "Why is there a minus one under the square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both endpoints are included."
+          }
+        },
+        {
+          "label": "Equation at the candidate",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "(1+z^2)e^{z^2/2}=a",
+          "fallback": "The proposed square root satisfies the stationarity equation.",
+          "plain": "The proposed square root satisfies the stationarity equation.",
+          "relationship": "Rewrite its square as 2w minus one and substitute the product equation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a ≥ 1 consider f(x) = ax − x exp(x²/2) on x ≥ 0. Write w = W(a√e/2) and z = √(2w−1).",
+            "assumptions": "The coefficient a is at least one.",
+            "parameters": "A real coefficient a and its associated candidate z.",
+            "guarantee": "The proposed square root satisfies the stationarity equation.",
+            "evaluation": "Why is there a minus one under the square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an algebraic equality. Global optimality needs a comparison at arbitrary x."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A point inside the domain",
+        "intro": "Set a = 2√e.",
+        "steps": [
+          {
+            "title": "Compute the inverse input",
+            "detail": "Multiply by half the square root of e.",
+            "math": "a\\sqrt e/2=e",
+            "fallback": "The inverse value is one."
+          },
+          {
+            "title": "Find z",
+            "detail": "Insert w = 1 under the radical.",
+            "math": "z=\\sqrt{2-1}=1",
+            "fallback": "This point is positive."
+          },
+          {
+            "title": "Verify directly",
+            "detail": "Evaluate the product at one.",
+            "math": "(1+1)e^{1/2}=2\\sqrt e",
+            "fallback": "The equation gives exactly the prescribed a."
+          }
+        ],
+        "takeaway": "This checks the normalization by two as well as the placement of the minus one.",
+        "boundary": "At a = 1, w = 1/2 and z = 0."
+      },
+      "proof_bridge": {
+        "title": "Check the threshold before squaring",
+        "summary": "Work first with a nonnegative a.",
+        "steps": [
+          {
+            "title": "Use a reference value",
+            "detail": "Half times its exponential is explicit.",
+            "math": "F(1/2)=\\sqrt e/2",
+            "fallback": "Here F(t) = t exp(t)."
+          },
+          {
+            "title": "Compare in the original variable",
+            "detail": "The common scale is positive.",
+            "math": "a\\sqrt e/2\\ge\\sqrt e/2\\iff a\\ge1",
+            "fallback": "This pins down the threshold."
+          },
+          {
+            "title": "Transfer the inequality",
+            "detail": "Use the equivalence for the defining product.",
+            "math": "w\\ge1/2\\iff a\\ge1",
+            "fallback": "This is precisely what the square root requires."
+          }
+        ],
+        "boundary": "For negative a the implementation truncates the input to zero. The displayed inverse equation assumes a nonnegative coefficient."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "Rounding and comparator choice"
+        }
+      ]
+    },
+    {
+      "slug": "online-penalty-maximum",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the unique maximum"
+      },
+      "notation": [
+        {
+          "term": "f(x)",
+          "meaning": "Linear payoff less the exponential penalty."
+        },
+        {
+          "term": "z",
+          "meaning": "Nonnegative candidate for a ≥ 1."
+        },
+        {
+          "term": "D(x,z)",
+          "meaning": "The quantity exp(z²/2) times (x−z)²(x+2z)/2."
+        },
+        {
+          "term": "w",
+          "meaning": "Inverse value W(a√e/2)."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the values directly",
+        "kind": "the unique maximum",
+        "steps": [
+          {
+            "title": "Use a tangent",
+            "detail": "Compare the two exponential penalties.",
+            "math": "e^s\\ge1+s,\\quad s=(x^2-z^2)/2",
+            "fallback": "The inequality holds even when x is smaller than z."
+          },
+          {
+            "title": "Insert the equation",
+            "detail": "The coefficient a equals the exponential times one plus the square.",
+            "math": "f(z)-f(x)\\ge D(x,z)",
+            "fallback": "The gap contains a squared difference."
+          },
+          {
+            "title": "Read off uniqueness",
+            "detail": "A distinct nonnegative x gives a strictly positive lower bound.",
+            "math": "x\\ne z\\Rightarrow f(x)<f(z)",
+            "fallback": "The maximizing point is unique."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.penalty_gap",
+        "BanditRL.OnlineLower.penalty_argmax",
+        "BanditRL.OnlineLower.penalty_unique",
+        "BanditRL.OnlineLower.penalty_max_value"
+      ],
+      "source_theorems": [
+        {
+          "label": "Quantitative comparison",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}D(x,z)\\le f(z)-f(x),\\\\D(x,z)=\\tfrac12e^{z^2/2}(x-z)^2(x+2z)\\end{gathered}",
+          "fallback": "The objective difference dominates an explicit factored expression.",
+          "plain": "The objective difference dominates an explicit factored expression.",
+          "relationship": "Multiply the exponential tangent inequality by the nonnegative quantity x exp(z²/2) and use the equation at z.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Define f(x) = ax − x exp(x²/2) for real x and maximize it over x ≥ 0. For a ≥ 1 put w = W(a√e/2) and z = √(2w−1).",
+            "assumptions": "x is nonnegative and (1 + z²) exp(z²/2) = a.",
+            "parameters": "Real a, z and x.",
+            "guarantee": "The objective difference dominates an explicit factored expression.",
+            "evaluation": "What rules out another maximum at the boundary?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The point z may be negative, in which case the lower bound may also be negative."
+          }
+        },
+        {
+          "label": "Global maximizer",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "f(x)\\le f(z)",
+          "fallback": "Every feasible value is at most the value at the proposed point.",
+          "plain": "Every feasible value is at most the value at the proposed point.",
+          "relationship": "Use nonnegativity of the gap for this nonnegative z.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Define f(x) = ax − x exp(x²/2) for real x and maximize it over x ≥ 0. For a ≥ 1 put w = W(a√e/2) and z = √(2w−1).",
+            "assumptions": "a ≥ 1 and x ≥ 0.",
+            "parameters": "Real a and x with z fixed by the formula.",
+            "guarantee": "Every feasible value is at most the value at the proposed point.",
+            "evaluation": "What rules out another maximum at the boundary?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The domain includes zero."
+          }
+        },
+        {
+          "label": "Uniqueness",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "f(x)=f(z)\\iff x=z",
+          "fallback": "Equality with the maximum forces the competitor to be the proposed point.",
+          "plain": "Equality with the maximum forces the competitor to be the proposed point.",
+          "relationship": "For distinct nonnegative x and z, the square is positive and x + 2z is positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Define f(x) = ax − x exp(x²/2) for real x and maximize it over x ≥ 0. For a ≥ 1 put w = W(a√e/2) and z = √(2w−1).",
+            "assumptions": "a ≥ 1 and x ≥ 0.",
+            "parameters": "Real a and x with z fixed by the formula.",
+            "guarantee": "Equality with the maximum forces the competitor to be the proposed point.",
+            "evaluation": "What rules out another maximum at the boundary?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The boundary z = 0 is included."
+          }
+        },
+        {
+          "label": "Value of the maximum",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "f(z)=az(1-1/(2w))",
+          "fallback": "The objective at its maximizing point has the stated closed form.",
+          "plain": "The objective at its maximizing point has the stated closed form.",
+          "relationship": "Solve for the exponential in the stationarity equation and collect terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Define f(x) = ax − x exp(x²/2) for real x and maximize it over x ≥ 0. For a ≥ 1 put w = W(a√e/2) and z = √(2w−1).",
+            "assumptions": "a is at least one.",
+            "parameters": "Any real coefficient a.",
+            "guarantee": "The objective at its maximizing point has the stated closed form.",
+            "evaluation": "What rules out another maximum at the boundary?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The threshold makes 2w positive."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A boundary optimum",
+        "intro": "Let a = 1. The inverse level is one half, so z = 0.",
+        "steps": [
+          {
+            "title": "Evaluate at zero",
+            "detail": "The linear and exponential terms both vanish.",
+            "math": "f(0)=0",
+            "fallback": "Zero is feasible."
+          },
+          {
+            "title": "Try the point one",
+            "detail": "The exponential exceeds one.",
+            "math": "f(1)=1-\\sqrt e",
+            "fallback": "This value is strictly negative."
+          },
+          {
+            "title": "Bound every competitor",
+            "detail": "Set z equal to zero in the gap estimate.",
+            "math": "f(0)-f(x)\\ge x^3/2",
+            "fallback": "Every positive x is strictly worse."
+          }
+        ],
+        "takeaway": "The gap proof covers the endpoint without a separate interior argument.",
+        "boundary": "The auxiliary inequality can use a signed stationary point. The argument from the gap to maximality uses z ≥ 0."
+      },
+      "proof_bridge": {
+        "title": "Identify the maximum value",
+        "summary": "Use the candidate equation after optimality is established.",
+        "steps": [
+          {
+            "title": "Recover a factor",
+            "detail": "Substitute the square of z.",
+            "math": "1+z^2=2w",
+            "fallback": "The right side is at least one."
+          },
+          {
+            "title": "Isolate the exponential",
+            "detail": "Divide the equation by a positive number.",
+            "math": "e^{z^2/2}=a/(2w)",
+            "fallback": "The denominator is nonzero."
+          },
+          {
+            "title": "Evaluate f",
+            "detail": "Collect a and z.",
+            "math": "f(z)=az(1-1/(2w))",
+            "fallback": "The correction factor vanishes at the boundary."
+          }
+        ],
+        "boundary": "The maximization domain is x ≥ 0 and the parameter range is a ≥ 1. The auxiliary gap estimate permits real z under its equation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "Rounding and comparator choice"
+        }
+      ]
     }
   ]
 }

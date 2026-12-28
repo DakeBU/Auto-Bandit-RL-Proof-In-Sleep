@@ -91,6 +91,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-origin-cost", "online-origin-probe", "online-origin-fraction",
     "online-target-bias", "online-rounded-bias", "online-rounded-price",
     "online-reversed-bet", "online-tape-price", "online-discrete-olo",
+    "online-lambert-order", "online-penalty-point", "online-penalty-maximum",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -5394,6 +5395,30 @@ class BookRegistryTests(unittest.TestCase):
             ("online-discrete-olo", (
                 "tape_comparator", "reverse_regret", "discrete_olo_witness",
                 "tapeComparator",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_penaltymaximum_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-lambert-order", (
+                "product_exp_order", "nonnegative_lambert_order", "root_e_eq",
+            )),
+            ("online-penalty-point", (
+                "penalty_equation", "penalty_threshold", "penalty_stationary",
+                "penaltyLevel",
+            )),
+            ("online-penalty-maximum", (
+                "penalty_gap", "penalty_argmax", "penalty_unique",
+                "penalty_max_value", "penaltyObjective",
             )),
         ):
             chapter = "teaching:" + slug

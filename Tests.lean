@@ -960,3 +960,6 @@ import Tests.OnlineRoundedPrice
 import Tests.OnlineReversedBet
 import Tests.OnlineTapePrice
 import Tests.OnlineDiscreteOLO
+import Tests.OnlineLambertOrder
+import Tests.OnlinePenaltyPoint
+import Tests.OnlinePenaltyMaximum

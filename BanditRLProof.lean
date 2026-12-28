@@ -1573,3 +1573,6 @@ import BanditRLProof.OnlineRoundedPrice
 import BanditRLProof.OnlineReversedBet
 import BanditRLProof.OnlineTapePrice
 import BanditRLProof.OnlineDiscreteOLO
+import BanditRLProof.OnlineLambertOrder
+import BanditRLProof.OnlinePenaltyPoint
+import BanditRLProof.OnlinePenaltyMaximum

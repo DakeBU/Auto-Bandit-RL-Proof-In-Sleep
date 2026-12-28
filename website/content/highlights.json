@@ -55084,6 +55084,188 @@
         "BanditRL.OnlineLower.reverse_regret",
         "BanditRL.OnlineLower.tape_comparator"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.product_exp_order",
+      "title": "Order of the defining product",
+      "chapter": "online-lambert-order",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The product with the exponential preserves and reflects order on the nonnegative half-line.",
+      "math": "xe^x\\le ye^y\\iff x\\le y",
+      "intuition": "Compare factors and exclude the reversed strict inequality.",
+      "why": "Comparing two nonnegative inputs is equivalent to comparing their images under F. This also orders the inverse values used to solve the optimization problem.",
+      "position": "Order of the defining product",
+      "proof_idea": "Compare factors and exclude the reversed strict inequality.",
+      "lean_notes": "Both directions are proved for real variables.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.nonnegative_lambert_order",
+      "title": "Order of the inverse",
+      "chapter": "online-lambert-order",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Increasing the input cannot decrease the nonnegative Lambert W value.",
+      "math": "u\\le v\\Rightarrow W(u)\\le W(v)",
+      "intuition": "Apply the equation for W to both inputs and reflect the order of the products.",
+      "why": "Comparing two nonnegative inputs is equivalent to comparing their images under F. This also orders the inverse values used to solve the optimization problem.",
+      "position": "Order of the inverse",
+      "proof_idea": "Apply the equation for W to both inputs and reflect the order of the products.",
+      "lean_notes": "Inputs use nonnegative reals. The comparison coerces the outputs to real numbers.",
+      "dependencies": [
+        "BanditRL.OnlineLower.product_exp_order",
+        "BanditRL.OnlineConvex.lambertW_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.root_e_eq",
+      "title": "Exponential at one half",
+      "chapter": "online-lambert-order",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The square root of the exponential of one equals the exponential of one half.",
+      "math": "\\sqrt e=e^{1/2}",
+      "intuition": "Use positivity and the exponential addition formula.",
+      "why": "Comparing two nonnegative inputs is equivalent to comparing their images under F. This also orders the inverse values used to solve the optimization problem.",
+      "position": "Exponential at one half",
+      "proof_idea": "Use positivity and the exponential addition formula.",
+      "lean_notes": "The square root is the nonnegative real one.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_equation",
+      "title": "Equation for the inverse value",
+      "chapter": "online-penalty-point",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The level w solves the scaled product equation.",
+      "math": "we^w=a\\sqrt e/2",
+      "intuition": "Use the nonnegative input and the existing inverse identity.",
+      "why": "Setting w = (1+z²)/2 turns the equation for z into the defining product equation for W. At a = 1 the proposed point lies at the boundary.",
+      "position": "Equation for the inverse value",
+      "proof_idea": "Use the nonnegative input and the existing inverse identity.",
+      "lean_notes": "The definition uses conversion to a nonnegative real, which does not change this input.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.lambertW_spec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_threshold",
+      "title": "Threshold for a real candidate",
+      "chapter": "online-penalty-point",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The level is at least one half exactly when the coefficient is at least one.",
+      "math": "1/2\\le w\\iff1\\le a",
+      "intuition": "Compare the products for w and one half.",
+      "why": "Setting w = (1+z²)/2 turns the equation for z into the defining product equation for W. At a = 1 the proposed point lies at the boundary.",
+      "position": "Threshold for a real candidate",
+      "proof_idea": "Compare the products for w and one half.",
+      "lean_notes": "Both endpoints are included.",
+      "dependencies": [
+        "BanditRL.OnlineLower.penalty_equation",
+        "BanditRL.OnlineLower.product_exp_order",
+        "BanditRL.OnlineLower.root_e_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_stationary",
+      "title": "Equation at the candidate",
+      "chapter": "online-penalty-point",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The proposed square root satisfies the stationarity equation.",
+      "math": "(1+z^2)e^{z^2/2}=a",
+      "intuition": "Rewrite its square as 2w minus one and substitute the product equation.",
+      "why": "Setting w = (1+z²)/2 turns the equation for z into the defining product equation for W. At a = 1 the proposed point lies at the boundary.",
+      "position": "Equation at the candidate",
+      "proof_idea": "Rewrite its square as 2w minus one and substitute the product equation.",
+      "lean_notes": "This is an algebraic equality. Global optimality needs a comparison at arbitrary x.",
+      "dependencies": [
+        "BanditRL.OnlineLower.penalty_equation",
+        "BanditRL.OnlineLower.penalty_threshold",
+        "BanditRL.OnlineLower.root_e_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_gap",
+      "title": "Quantitative comparison",
+      "chapter": "online-penalty-maximum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The objective difference dominates an explicit factored expression.",
+      "math": "\\begin{gathered}D(x,z)\\le f(z)-f(x),\\\\D(x,z)=\\tfrac12e^{z^2/2}(x-z)^2(x+2z)\\end{gathered}",
+      "intuition": "Multiply the exponential tangent inequality by the nonnegative quantity x exp(z²/2) and use the equation at z.",
+      "why": "An explicit lower bound on f(z) − f(x) proves maximality and strictness away from z. It also applies when the optimizer is zero.",
+      "position": "Quantitative comparison",
+      "proof_idea": "Multiply the exponential tangent inequality by the nonnegative quantity x exp(z²/2) and use the equation at z.",
+      "lean_notes": "The point z may be negative, in which case the lower bound may also be negative.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_argmax",
+      "title": "Global maximizer",
+      "chapter": "online-penalty-maximum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Every feasible value is at most the value at the proposed point.",
+      "math": "f(x)\\le f(z)",
+      "intuition": "Use nonnegativity of the gap for this nonnegative z.",
+      "why": "An explicit lower bound on f(z) − f(x) proves maximality and strictness away from z. It also applies when the optimizer is zero.",
+      "position": "Global maximizer",
+      "proof_idea": "Use nonnegativity of the gap for this nonnegative z.",
+      "lean_notes": "The domain includes zero.",
+      "dependencies": [
+        "BanditRL.OnlineLower.penalty_gap",
+        "BanditRL.OnlineLower.penalty_stationary"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_unique",
+      "title": "Uniqueness",
+      "chapter": "online-penalty-maximum",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Equality with the maximum forces the competitor to be the proposed point.",
+      "math": "f(x)=f(z)\\iff x=z",
+      "intuition": "For distinct nonnegative x and z, the square is positive and x + 2z is positive.",
+      "why": "An explicit lower bound on f(z) − f(x) proves maximality and strictness away from z. It also applies when the optimizer is zero.",
+      "position": "Uniqueness",
+      "proof_idea": "For distinct nonnegative x and z, the square is positive and x + 2z is positive.",
+      "lean_notes": "The boundary z = 0 is included.",
+      "dependencies": [
+        "BanditRL.OnlineLower.penalty_gap",
+        "BanditRL.OnlineLower.penalty_stationary"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.penalty_max_value",
+      "title": "Value of the maximum",
+      "chapter": "online-penalty-maximum",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The objective at its maximizing point has the stated closed form.",
+      "math": "f(z)=az(1-1/(2w))",
+      "intuition": "Solve for the exponential in the stationarity equation and collect terms.",
+      "why": "An explicit lower bound on f(z) − f(x) proves maximality and strictness away from z. It also applies when the optimizer is zero.",
+      "position": "Value of the maximum",
+      "proof_idea": "Solve for the exponential in the stationarity equation and collect terms.",
+      "lean_notes": "The threshold makes 2w positive.",
+      "dependencies": [
+        "BanditRL.OnlineLower.penalty_stationary",
+        "BanditRL.OnlineLower.penalty_threshold"
+      ]
     }
   ]
 }
