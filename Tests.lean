@@ -954,3 +954,6 @@ import Tests.OnlineFixedFraction
 import Tests.OnlineOriginCost
 import Tests.OnlineOriginProbe
 import Tests.OnlineOrigin
+import Tests.OnlineTargetBias
+import Tests.OnlineRoundedBias
+import Tests.OnlineRoundedPrice

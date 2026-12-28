@@ -156468,6 +156468,643 @@
           "sections": "The zero comparator in the lower bound"
         }
       ]
+    },
+    {
+      "slug": "online-target-bias",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, choosing a real target"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Natural horizon."
+        },
+        {
+          "term": "A",
+          "meaning": "Parameter in the closed window."
+        },
+        {
+          "term": "x",
+          "meaning": "Real target before taking the floor."
+        }
+      ],
+      "algorithm": {
+        "title": "Use both ends of the window",
+        "kind": "choosing a real target",
+        "steps": [
+          {
+            "title": "Start at the lower end",
+            "detail": "Since A is at least one, the second square root is at least one.",
+            "math": "1\\le\\sqrt{2A-1}",
+            "fallback": "This gives a lower bound on x."
+          },
+          {
+            "title": "Use the upper end",
+            "detail": "The second square root has a smaller upper bound than √T.",
+            "math": "2A-1\\le\\sqrt T",
+            "fallback": "Its own square root is at most the fourth root of T."
+          },
+          {
+            "title": "Combine the two roots",
+            "detail": "Multiply by half the square root of the horizon.",
+            "math": "x=\\tfrac12\\sqrt T\\sqrt{2A-1}",
+            "fallback": "The product grows at most as half of T to the power three quarters."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.horizon_minimum",
+        "BanditRL.OnlineLower.nested_power",
+        "BanditRL.OnlineLower.target_interval"
+      ],
+      "source_theorems": [
+        {
+          "label": "Smallest possible horizon",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "4\\le T",
+          "fallback": "The admissible interval forces at least four rounds.",
+          "plain": "The admissible interval forces at least four rounds.",
+          "relationship": "Square the inequality between two and the square root of T.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let T be the number of rounds. Write A for a real number from 1 to √T/2 and x for the real target used before rounding.",
+            "assumptions": "One is at most A and A is at most √T/2.",
+            "parameters": "Natural T and real A.",
+            "guarantee": "The admissible interval forces at least four rounds.",
+            "evaluation": "Why does a fourth root enter a bound about square roots?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion is an inequality of natural numbers."
+          }
+        },
+        {
+          "label": "Combining nested roots",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\sqrt t\\sqrt{\\sqrt t}=t^{3/4}",
+          "fallback": "The product of the square root and the fourth root gives the three-quarter power.",
+          "plain": "The product of the square root and the fourth root gives the three-quarter power.",
+          "relationship": "Write both roots as real powers and add exponents.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let T be the number of rounds. Write A for a real number from 1 to √T/2 and x for the real target used before rounding.",
+            "assumptions": "The base t is nonnegative.",
+            "parameters": "Any real t.",
+            "guarantee": "The product of the square root and the fourth root gives the three-quarter power.",
+            "evaluation": "Why does a fourth root enter a bound about square roots?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The exponent is real and zero is allowed as a base."
+          }
+        },
+        {
+          "label": "Bounds for the real target",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "1\\le x\\le T^{3/4}/2",
+          "fallback": "The real target is at least one and at most half the three-quarter power of T.",
+          "plain": "The real target is at least one and at most half the three-quarter power of T.",
+          "relationship": "Bound the two square roots separately and multiply.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let T be the number of rounds. Write A for a real number from 1 to √T/2 and x for the real target used before rounding.",
+            "assumptions": "The closed window 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real A.",
+            "guarantee": "The real target is at least one and at most half the three-quarter power of T.",
+            "evaluation": "Why does a fourth root enter a bound about square roots?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The quantity x is targetBias before flooring."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A window with just one point",
+        "intro": "Take T = 4.",
+        "steps": [
+          {
+            "title": "Find the right endpoint",
+            "detail": "Half the square root of four is one.",
+            "math": "\\sqrt 4/2=1",
+            "fallback": "There is exactly one allowed A."
+          },
+          {
+            "title": "Evaluate the real target",
+            "detail": "Set A to one.",
+            "math": "x=\\sqrt 4\\sqrt 1/2=1",
+            "fallback": "The target reaches its lower endpoint."
+          },
+          {
+            "title": "Compare with the upper estimate",
+            "detail": "The bound is larger than the actual target.",
+            "math": "4^{3/4}/2=\\sqrt 2",
+            "fallback": "The upper estimate leaves slack even in this case."
+          }
+        ],
+        "takeaway": "The window may shrink to a point while the bounds on the target differ.",
+        "boundary": "No A meets both conditions at T = 3."
+      },
+      "proof_bridge": {
+        "title": "Where the three quarters comes from",
+        "summary": "All quantities under these roots are nonnegative.",
+        "steps": [
+          {
+            "title": "Get room for one count",
+            "detail": "Compare the endpoints of the interval.",
+            "math": "1\\le A\\le\\sqrt T/2",
+            "fallback": "The horizon must be at least four."
+          },
+          {
+            "title": "Control the inner root",
+            "detail": "Use monotonicity twice.",
+            "math": "\\sqrt{2A-1}\\le\\sqrt{\\sqrt T}",
+            "fallback": "The fourth root is enough."
+          },
+          {
+            "title": "Multiply the powers",
+            "detail": "The exponents add.",
+            "math": "T^{1/2}T^{1/4}=T^{3/4}",
+            "fallback": "The factor one half stays outside."
+          }
+        ],
+        "boundary": "The target estimates hold for every natural horizon with a nonempty window. The later common-path witness requires a positive even horizon."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The window in the theorem statement"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The scalar maximization in the proof"
+        }
+      ]
+    },
+    {
+      "slug": "online-rounded-bias",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the floor in (5.1)"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Target before rounding."
+        },
+        {
+          "term": "q",
+          "meaning": "Natural floor of x."
+        },
+        {
+          "term": "r",
+          "meaning": "Ratio of twice x to the square root of T."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the integer and real arguments",
+        "kind": "the floor in (5.1)",
+        "steps": [
+          {
+            "title": "Round down",
+            "detail": "Take the natural floor of a number at least one.",
+            "math": "q=\\lfloor x\\rfloor",
+            "fallback": "At least one count survives."
+          },
+          {
+            "title": "Keep the upper bound",
+            "detail": "The floor cannot push the target above the half horizon.",
+            "math": "q\\le x\\le T^{3/4}/2\\le T/2",
+            "fallback": "The rightmost inequality uses T at least one."
+          },
+          {
+            "title": "Recover the ratio",
+            "detail": "The original target cancels the horizon factor.",
+            "math": "r=2x/\\sqrt T=\\sqrt{2A-1}",
+            "fallback": "Use x in the last identity."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.eq_5_1",
+        "BanditRL.OnlineLower.rounded_legal",
+        "BanditRL.OnlineLower.target_ratio",
+        "BanditRL.OnlineLower.target_exponent"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equation (5.1)",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "q\\le x\\le T^{3/4}/2\\le T/2",
+          "fallback": "The integer, target and two horizon bounds occur in this order.",
+          "plain": "The integer, target and two horizon bounds occur in this order.",
+          "relationship": "Combine the floor bound with the real target interval and compare powers.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Set x = √T √(2A−1)/2 and take q to be its floor in the natural numbers. The counting bound needs a strictly positive integer no larger than half the horizon.",
+            "assumptions": "The closed window 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real A.",
+            "guarantee": "The integer, target and two horizon bounds occur in this order.",
+            "evaluation": "Can an odd horizon satisfy equation (5.1)?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The integer is coerced to a real for the chain."
+          }
+        },
+        {
+          "label": "Admissible count and rounding loss",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\begin{gathered}0<q,\\quad 2q\\le T,\\\\x-1\\le q\\end{gathered}",
+          "fallback": "The integer is positive, fits the counting range and loses at most one from the target.",
+          "plain": "The integer is positive, fits the counting range and loses at most one from the target.",
+          "relationship": "Use x at least one and both inequalities for its floor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Set x = √T √(2A−1)/2 and take q to be its floor in the natural numbers. The counting bound needs a strictly positive integer no larger than half the horizon.",
+            "assumptions": "The closed window 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real A.",
+            "guarantee": "The integer is positive, fits the counting range and loses at most one from the target.",
+            "evaluation": "Can an odd horizon satisfy equation (5.1)?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The counting inequalities are in the naturals. The loss estimate is real."
+          }
+        },
+        {
+          "label": "Normalized target",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "1\\le 2x/\\sqrt T=\\sqrt{2A-1}",
+          "fallback": "Twice the target divided by the square root of T equals the second root and is at least one.",
+          "plain": "Twice the target divided by the square root of T equals the second root and is at least one.",
+          "relationship": "Cancel the positive square root of T.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Set x = √T √(2A−1)/2 and take q to be its floor in the natural numbers. The counting bound needs a strictly positive integer no larger than half the horizon.",
+            "assumptions": "The closed window 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real A.",
+            "guarantee": "Twice the target divided by the square root of T equals the second root and is at least one.",
+            "evaluation": "Can an odd horizon satisfy equation (5.1)?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The positivity follows from the window."
+          }
+        },
+        {
+          "label": "Quadratic exponent",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "2x^2/T=A-1/2",
+          "fallback": "The quadratic exponent of the real target is A minus one half.",
+          "plain": "The quadratic exponent of the real target is A minus one half.",
+          "relationship": "Square the normalized ratio or expand both square roots.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Set x = √T √(2A−1)/2 and take q to be its floor in the natural numbers. The counting bound needs a strictly positive integer no larger than half the horizon.",
+            "assumptions": "The closed window 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real A.",
+            "guarantee": "The quadratic exponent of the real target is A minus one half.",
+            "evaluation": "Can an odd horizon satisfy equation (5.1)?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This evaluates the real target only."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A half count is lost",
+        "intro": "Set T = 9 and A = 1.",
+        "steps": [
+          {
+            "title": "Evaluate the target",
+            "detail": "The second root equals one.",
+            "math": "x=3/2",
+            "fallback": "The target lies strictly between two integers."
+          },
+          {
+            "title": "Take the floor",
+            "detail": "Discard the fractional part.",
+            "math": "q=1",
+            "fallback": "Two q is at most nine."
+          },
+          {
+            "title": "Compare the exponents",
+            "detail": "At this horizon the two exponents differ.",
+            "math": "2q^2/T=2/9<1/2=2x^2/T",
+            "fallback": "Using the integer would change the real maximization."
+          }
+        ],
+        "takeaway": "The floor and exponent bounds work on this odd horizon.",
+        "boundary": "The later binary witness uses an even horizon. This example checks only the scalar inequalities."
+      },
+      "proof_bridge": {
+        "title": "Recovering the rounding loss",
+        "summary": "The regret estimate later multiplies the integer count by twice U times L.",
+        "steps": [
+          {
+            "title": "Apply the floor inequalities",
+            "detail": "Use the lower and upper bounds on a real floor.",
+            "math": "x-1\\le q\\le x",
+            "fallback": "At most one count is lost in this bound."
+          },
+          {
+            "title": "Multiply by a nonnegative factor",
+            "detail": "Here U and L denote positive comparator magnitude and payoff size.",
+            "math": "2ULq\\ge 2ULx-2UL",
+            "fallback": "This is the source of the additive loss."
+          },
+          {
+            "title": "Evaluate the real exponent",
+            "detail": "Square the normalized target.",
+            "math": "2x^2/T=A-1/2",
+            "fallback": "This step has no floor error."
+          }
+        ],
+        "boundary": "The stated bound is x − 1 ≤ q ≤ x. Equality q = x occurs for integral targets."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The window in the theorem statement"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The scalar maximization in the proof"
+        }
+      ]
+    },
+    {
+      "slug": "online-rounded-price",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the exponential estimate"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Exponential at the integer count with the quartic correction."
+        },
+        {
+          "term": "E",
+          "meaning": "Quadratic exponential at the real target."
+        },
+        {
+          "term": "r",
+          "meaning": "Normalized real target, at least one."
+        },
+        {
+          "term": "P",
+          "meaning": "Price at the integer count with starting balance ε."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the two prices",
+        "kind": "the exponential estimate",
+        "steps": [
+          {
+            "title": "Control the fourth power",
+            "detail": "Raise the upper bound on q to the fourth power.",
+            "math": "q^4/T^3\\le 1/16",
+            "fallback": "The power of T cancels."
+          },
+          {
+            "title": "Separate the correction",
+            "detail": "Monotonicity controls both parts of H.",
+            "math": "H\\le E\\exp(31/160)",
+            "fallback": "The first exponential uses the real target."
+          },
+          {
+            "title": "Collect constants",
+            "detail": "The linear factor is at most twice r.",
+            "math": "P\\le(3/2)(4/3)2\\epsilon rE",
+            "fallback": "The new coefficient is four."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.quartic_cap",
+        "BanditRL.OnlineLower.exp_correction",
+        "BanditRL.OnlineLower.rounded_exponential",
+        "BanditRL.OnlineLower.rounded_price"
+      ],
+      "source_theorems": [
+        {
+          "label": "Fourth power of the count",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "q^4/T^3\\le1/16",
+          "fallback": "The quartic correction before its coefficient is at most one sixteenth.",
+          "plain": "The quartic correction before its coefficient is at most one sixteenth.",
+          "relationship": "Take fourth powers in the bound q ≤ T^(3/4)/2 and cancel T cubed.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be the real target and q its floor. Write r = 2x/√T, E = exp(2x²/T) and H = exp(2q²/T + 3.1q⁴/T³). The discrete price is P = (3ε/2)(2q/√T + 1)H.",
+            "assumptions": "The closed window 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real A.",
+            "guarantee": "The quartic correction before its coefficient is at most one sixteenth.",
+            "evaluation": "How does the factor three halves become four?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The displayed ratio uses the floor as a real number."
+          }
+        },
+        {
+          "label": "Constant correction",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "e^{31/160}\\le4/3",
+          "fallback": "The exponential of the worst quartic contribution is at most four thirds.",
+          "plain": "The exponential of the worst quartic contribution is at most four thirds.",
+          "relationship": "Apply the tangent bound to the negative exponent and invert.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be the real target and q its floor. Write r = 2x/√T, E = exp(2x²/T) and H = exp(2q²/T + 3.1q⁴/T³). The discrete price is P = (3ε/2)(2q/√T + 1)H.",
+            "assumptions": "No hypotheses.",
+            "parameters": "A numerical inequality.",
+            "guarantee": "The exponential of the worst quartic contribution is at most four thirds.",
+            "evaluation": "How does the factor three halves become four?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient 3.1 is represented by the rational 31/10."
+          }
+        },
+        {
+          "label": "Exponential comparison",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "H\\le(4/3)E",
+          "fallback": "The discrete exponential is bounded by four thirds times the real quadratic exponential.",
+          "plain": "The discrete exponential is bounded by four thirds times the real quadratic exponential.",
+          "relationship": "Bound the quadratic and quartic contributions separately.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let x be the real target and q its floor. Write r = 2x/√T, E = exp(2x²/T) and H = exp(2q²/T + 3.1q⁴/T³). The discrete price is P = (3ε/2)(2q/√T + 1)H.",
+            "assumptions": "The closed window 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real A.",
+            "guarantee": "The discrete exponential is bounded by four thirds times the real quadratic exponential.",
+            "evaluation": "How does the factor three halves become four?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The target remains real on the right side."
+          }
+        },
+        {
+          "label": "Price after rounding",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "P\\le4\\epsilon rE",
+          "fallback": "The full discrete price is at most four times the starting balance times the normalized target and its quadratic exponential.",
+          "plain": "The full discrete price is at most four times the starting balance times the normalized target and its quadratic exponential.",
+          "relationship": "Bound the linear factor by twice r and collect the constants.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be the real target and q its floor. Write r = 2x/√T, E = exp(2x²/T) and H = exp(2q²/T + 3.1q⁴/T³). The discrete price is P = (3ε/2)(2q/√T + 1)H.",
+            "assumptions": "The closed window 1 ≤ A ≤ √T/2 and ε nonnegative.",
+            "parameters": "Natural T and real A and ε.",
+            "guarantee": "The full discrete price is at most four times the starting balance times the normalized target and its quadratic exponential.",
+            "evaluation": "How does the factor three halves become four?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result is a price bound. Later the price enters regret with a minus sign."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The smallest horizon",
+        "intro": "Use T = 4, A = 1 and ε = 1. Both x and q equal one.",
+        "steps": [
+          {
+            "title": "Evaluate the small term",
+            "detail": "The cube of the horizon is sixty-four.",
+            "math": "q^4/T^3=1/64",
+            "fallback": "This is below one sixteenth."
+          },
+          {
+            "title": "Find the discrete price",
+            "detail": "The normalized integer count is one.",
+            "math": "P=3\\exp(1/2+31/640)",
+            "fallback": "The correction uses the fourth power."
+          },
+          {
+            "title": "Compare with the real price",
+            "detail": "The normalized target is also one.",
+            "math": "P\\le4\\exp(1/2)",
+            "fallback": "One common exponential remains."
+          }
+        ],
+        "takeaway": "The bound can have slack even when rounding is exact.",
+        "boundary": "At zero initial capital both price expressions are zero."
+      },
+      "proof_bridge": {
+        "title": "A rational bound on the exponential",
+        "summary": "Use the tangent inequality exp(y) ≥ 1 + y at a negative argument.",
+        "steps": [
+          {
+            "title": "Negate the exponent",
+            "detail": "Apply the tangent at zero.",
+            "math": "e^{-31/160}\\ge 129/160",
+            "fallback": "The right side is positive."
+          },
+          {
+            "title": "Round the rational bound down",
+            "detail": "Use a convenient fraction.",
+            "math": "129/160\\ge3/4",
+            "fallback": "This keeps enough slack."
+          },
+          {
+            "title": "Invert",
+            "detail": "Take reciprocals of positive numbers.",
+            "math": "e^{31/160}\\le4/3",
+            "fallback": "Multiply by the remaining exponential."
+          }
+        ],
+        "boundary": "The price inequality assumes a nonnegative initial balance. Its later use in the Lambert W parameter requires strict positivity."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The window in the theorem statement"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The scalar maximization in the proof"
+        }
+      ]
     }
   ]
 }

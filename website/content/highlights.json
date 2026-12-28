@@ -54694,6 +54694,205 @@
         "BanditRL.OnlineOrigin.terminal_fraction",
         "BanditRL.OnlineLinearization.LinearPolicy"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.horizon_minimum",
+      "title": "Smallest possible horizon",
+      "chapter": "online-target-bias",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The admissible interval forces at least four rounds.",
+      "math": "4\\le T",
+      "intuition": "Square the inequality between two and the square root of T.",
+      "why": "The possible values of A force T to be at least four. The same interval places x between one and half of T to the power three quarters.",
+      "position": "Smallest possible horizon",
+      "proof_idea": "Square the inequality between two and the square root of T.",
+      "lean_notes": "The conclusion is an inequality of natural numbers.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.nested_power",
+      "title": "Combining nested roots",
+      "chapter": "online-target-bias",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The product of the square root and the fourth root gives the three-quarter power.",
+      "math": "\\sqrt t\\sqrt{\\sqrt t}=t^{3/4}",
+      "intuition": "Write both roots as real powers and add exponents.",
+      "why": "The possible values of A force T to be at least four. The same interval places x between one and half of T to the power three quarters.",
+      "position": "Combining nested roots",
+      "proof_idea": "Write both roots as real powers and add exponents.",
+      "lean_notes": "The exponent is real and zero is allowed as a base.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.target_interval",
+      "title": "Bounds for the real target",
+      "chapter": "online-target-bias",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The real target is at least one and at most half the three-quarter power of T.",
+      "math": "1\\le x\\le T^{3/4}/2",
+      "intuition": "Bound the two square roots separately and multiply.",
+      "why": "The possible values of A force T to be at least four. The same interval places x between one and half of T to the power three quarters.",
+      "position": "Bounds for the real target",
+      "proof_idea": "Bound the two square roots separately and multiply.",
+      "lean_notes": "The quantity x is targetBias before flooring.",
+      "dependencies": [
+        "BanditRL.OnlineLower.nested_power"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.eq_5_1",
+      "title": "Equation (5.1)",
+      "chapter": "online-rounded-bias",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The integer, target and two horizon bounds occur in this order.",
+      "math": "q\\le x\\le T^{3/4}/2\\le T/2",
+      "intuition": "Combine the floor bound with the real target interval and compare powers.",
+      "why": "The floor is used only for counting and the discrete price. Retain x in both identities that feed the real maximization.",
+      "position": "Equation (5.1)",
+      "proof_idea": "Combine the floor bound with the real target interval and compare powers.",
+      "lean_notes": "The integer is coerced to a real for the chain.",
+      "dependencies": [
+        "BanditRL.OnlineLower.horizon_minimum",
+        "BanditRL.OnlineLower.target_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.rounded_legal",
+      "title": "Admissible count and rounding loss",
+      "chapter": "online-rounded-bias",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The integer is positive, fits the counting range and loses at most one from the target.",
+      "math": "\\begin{gathered}0<q,\\quad 2q\\le T,\\\\x-1\\le q\\end{gathered}",
+      "intuition": "Use x at least one and both inequalities for its floor.",
+      "why": "The floor is used only for counting and the discrete price. Retain x in both identities that feed the real maximization.",
+      "position": "Admissible count and rounding loss",
+      "proof_idea": "Use x at least one and both inequalities for its floor.",
+      "lean_notes": "The counting inequalities are in the naturals. The loss estimate is real.",
+      "dependencies": [
+        "BanditRL.OnlineLower.eq_5_1",
+        "BanditRL.OnlineLower.target_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.target_ratio",
+      "title": "Normalized target",
+      "chapter": "online-rounded-bias",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Twice the target divided by the square root of T equals the second root and is at least one.",
+      "math": "1\\le 2x/\\sqrt T=\\sqrt{2A-1}",
+      "intuition": "Cancel the positive square root of T.",
+      "why": "The floor is used only for counting and the discrete price. Retain x in both identities that feed the real maximization.",
+      "position": "Normalized target",
+      "proof_idea": "Cancel the positive square root of T.",
+      "lean_notes": "The positivity follows from the window.",
+      "dependencies": [
+        "BanditRL.OnlineLower.horizon_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.target_exponent",
+      "title": "Quadratic exponent",
+      "chapter": "online-rounded-bias",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The quadratic exponent of the real target is A minus one half.",
+      "math": "2x^2/T=A-1/2",
+      "intuition": "Square the normalized ratio or expand both square roots.",
+      "why": "The floor is used only for counting and the discrete price. Retain x in both identities that feed the real maximization.",
+      "position": "Quadratic exponent",
+      "proof_idea": "Square the normalized ratio or expand both square roots.",
+      "lean_notes": "This evaluates the real target only.",
+      "dependencies": [
+        "BanditRL.OnlineLower.horizon_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.quartic_cap",
+      "title": "Fourth power of the count",
+      "chapter": "online-rounded-price",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The quartic correction before its coefficient is at most one sixteenth.",
+      "math": "q^4/T^3\\le1/16",
+      "intuition": "Take fourth powers in the bound q ≤ T^(3/4)/2 and cancel T cubed.",
+      "why": "The power bound in (5.1) caps q⁴/T³ independently of T. The resulting exponential factor costs at most four thirds. The extra one in the price costs another factor of two.",
+      "position": "Fourth power of the count",
+      "proof_idea": "Take fourth powers in the bound q ≤ T^(3/4)/2 and cancel T cubed.",
+      "lean_notes": "The displayed ratio uses the floor as a real number.",
+      "dependencies": [
+        "BanditRL.OnlineLower.eq_5_1",
+        "BanditRL.OnlineLower.horizon_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.exp_correction",
+      "title": "Constant correction",
+      "chapter": "online-rounded-price",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The exponential of the worst quartic contribution is at most four thirds.",
+      "math": "e^{31/160}\\le4/3",
+      "intuition": "Apply the tangent bound to the negative exponent and invert.",
+      "why": "The power bound in (5.1) caps q⁴/T³ independently of T. The resulting exponential factor costs at most four thirds. The extra one in the price costs another factor of two.",
+      "position": "Constant correction",
+      "proof_idea": "Apply the tangent bound to the negative exponent and invert.",
+      "lean_notes": "The coefficient 3.1 is represented by the rational 31/10.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.rounded_exponential",
+      "title": "Exponential comparison",
+      "chapter": "online-rounded-price",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The discrete exponential is bounded by four thirds times the real quadratic exponential.",
+      "math": "H\\le(4/3)E",
+      "intuition": "Bound the quadratic and quartic contributions separately.",
+      "why": "The power bound in (5.1) caps q⁴/T³ independently of T. The resulting exponential factor costs at most four thirds. The extra one in the price costs another factor of two.",
+      "position": "Exponential comparison",
+      "proof_idea": "Bound the quadratic and quartic contributions separately.",
+      "lean_notes": "The target remains real on the right side.",
+      "dependencies": [
+        "BanditRL.OnlineLower.eq_5_1",
+        "BanditRL.OnlineLower.exp_correction",
+        "BanditRL.OnlineLower.quartic_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.rounded_price",
+      "title": "Price after rounding",
+      "chapter": "online-rounded-price",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The full discrete price is at most four times the starting balance times the normalized target and its quadratic exponential.",
+      "math": "P\\le4\\epsilon rE",
+      "intuition": "Bound the linear factor by twice r and collect the constants.",
+      "why": "The power bound in (5.1) caps q⁴/T³ independently of T. The resulting exponential factor costs at most four thirds. The extra one in the price costs another factor of two.",
+      "position": "Price after rounding",
+      "proof_idea": "Bound the linear factor by twice r and collect the constants.",
+      "lean_notes": "The result is a price bound. Later the price enters regret with a minus sign.",
+      "dependencies": [
+        "BanditRL.OnlineLower.eq_5_1",
+        "BanditRL.OnlineLower.rounded_exponential",
+        "BanditRL.OnlineLower.target_ratio"
+      ]
     }
   ]
 }

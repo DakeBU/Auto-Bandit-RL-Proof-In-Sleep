@@ -1567,3 +1567,6 @@ import BanditRLProof.OnlineFixedFraction
 import BanditRLProof.OnlineOriginCost
 import BanditRLProof.OnlineOriginProbe
 import BanditRLProof.OnlineOrigin
+import BanditRLProof.OnlineTargetBias
+import BanditRLProof.OnlineRoundedBias
+import BanditRLProof.OnlineRoundedPrice
