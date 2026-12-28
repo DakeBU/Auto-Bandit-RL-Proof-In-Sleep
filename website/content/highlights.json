@@ -52694,6 +52694,199 @@
       "dependencies": [
         "BanditRL.OnlineBinomial.outer_signs_capacity"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.coin_tape_support",
+      "title": "Support up to the horizon",
+      "chapter": "online-scaled-coin",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every played outcome equals one of the two prescribed values.",
+      "math": "c_t\\in\\{-L,L\\}\\quad(t<n)",
+      "intuition": "Unfold the finite tape and split the bit at position t.",
+      "why": "Scale each unit sign to an actual coin. Agreement before a coordinate forces identical stakes at that coordinate.",
+      "position": "Support up to the horizon",
+      "proof_idea": "Unfold the finite tape and split the bit at position t.",
+      "lean_notes": "The helper works for any real scale. The game requires L positive.",
+      "dependencies": [
+        "BanditRL.OnlineLower.coinTape",
+        "BanditRL.OnlineBetting.signedOutcome"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.coin_tape_sum",
+      "title": "Recover the signed total",
+      "chapter": "online-scaled-coin",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The prefix sum is exactly L times the unit-sign sum.",
+      "math": "\\sum_{t<n}c_t=L\\sum_i e_i",
+      "intuition": "Convert the initial natural range into finite indices and pull out L.",
+      "why": "Scale each unit sign to an actual coin. Agreement before a coordinate forces identical stakes at that coordinate.",
+      "position": "Recover the signed total",
+      "proof_idea": "Convert the initial natural range into finite indices and pull out L.",
+      "lean_notes": "Entries after n never occur in this sum.",
+      "dependencies": [
+        "BanditRL.OnlineLower.coinTape",
+        "BanditRL.OnlineKT.ktPrefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.stake_before_coin",
+      "title": "Stakes are predictable",
+      "chapter": "online-scaled-coin",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A pair of words with a shared strict past has identical stakes at the next position.",
+      "math": "w_{<i}=v_{<i}\\ \\Rightarrow X_i(w)=X_i(v)",
+      "intuition": "Identify the two functions on the earlier indices and pass equal inputs to the rule.",
+      "why": "Scale each unit sign to an actual coin. Agreement before a coordinate forces identical stakes at that coordinate.",
+      "position": "Stakes are predictable",
+      "proof_idea": "Identify the two functions on the earlier indices and pass equal inputs to the rule.",
+      "lean_notes": "This allows arbitrary dependence on the strict past.",
+      "dependencies": [
+        "BanditRL.OnlineLower.coinTape",
+        "BanditRL.OnlineExperts.stake"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fair_stake_total",
+      "title": "A predictable payment cancels",
+      "chapter": "online-fair-bank",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At each played time the signed gain totals zero over all tapes.",
+      "math": "\\sum_w c_t(w)X_t(w)=0",
+      "intuition": "Use strict-prefix cancellation on the scale times the actual signed stake.",
+      "why": "Pair tapes separately for each coordinate. Each pair has equal stakes and opposite current outcomes, so that round contributes zero to total gain.",
+      "position": "A predictable payment cancels",
+      "proof_idea": "Use strict-prefix cancellation on the scale times the actual signed stake.",
+      "lean_notes": "The hypothesis concerns what the rule sees before the current outcome.",
+      "dependencies": [
+        "BanditRL.OnlineLower.stake_before_coin",
+        "BanditRL.OnlineLower.cube_prefix_cancels"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fair_bank_total",
+      "title": "Exact terminal budget",
+      "chapter": "online-fair-bank",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Total terminal wealth over all n-bit tapes equals the number of tapes times the initial wealth.",
+      "math": "\\sum_w W_n(w)=2^n\\epsilon",
+      "intuition": "Interchange the two finite sums and cancel each time separately.",
+      "why": "Pair tapes separately for each coordinate. Each pair has equal stakes and opposite current outcomes, so that round contributes zero to total gain.",
+      "position": "Exact terminal budget",
+      "proof_idea": "Interchange the two finite sums and cancel each time separately.",
+      "lean_notes": "No nonnegativity assumption is used in this identity.",
+      "dependencies": [
+        "BanditRL.OnlineLower.fair_stake_total",
+        "BanditRL.OnlineExperts.betBank"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fraction_stakes_at",
+      "title": "The signed amount",
+      "chapter": "online-fraction-stakes",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The fraction adapter bets the chosen fraction of the preceding product wealth.",
+      "math": "X_t=\\beta_t\\epsilon\\prod_{i<t}(1+c_i\\beta_i)",
+      "intuition": "Use the strict initial segment of the current history whenever an earlier fraction is evaluated.",
+      "why": "A product of all preceding factors implements the current signed amount. The resulting wealth formula remains valid even if a factor becomes zero.",
+      "position": "The signed amount",
+      "proof_idea": "Use the strict initial segment of the current history whenever an earlier fraction is evaluated.",
+      "lean_notes": "The rule never uses the current outcome.",
+      "dependencies": [
+        "BanditRL.OnlineLower.fractionStakes",
+        "BanditRL.OnlineExperts.stake"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fraction_bank_product",
+      "title": "Product identity",
+      "chapter": "online-fraction-stakes",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The additive wealth ledger agrees exactly with the product of the one-step factors.",
+      "math": "W_T=\\epsilon\\prod_{t<T}(1+c_t\\beta_t)",
+      "intuition": "Use the formula for the current stake and append the last factor by induction.",
+      "why": "A product of all preceding factors implements the current signed amount. The resulting wealth formula remains valid even if a factor becomes zero.",
+      "position": "Product identity",
+      "proof_idea": "Use the formula for the current stake and append the last factor by induction.",
+      "lean_notes": "This identity does not divide by a potentially empty balance.",
+      "dependencies": [
+        "BanditRL.OnlineLower.fraction_stakes_at",
+        "BanditRL.OnlineExperts.betBank"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fraction_bank_safe",
+      "title": "Safety for each legal path",
+      "chapter": "online-fraction-stakes",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A legal sequence of bounded signed fractions keeps terminal wealth nonnegative.",
+      "math": "|\\beta_t|\\le1/L\\ \\Rightarrow W_T\\ge0",
+      "intuition": "Check both outcomes against the fraction bound. Multiply the nonnegative factors.",
+      "why": "A product of all preceding factors implements the current signed amount. The resulting wealth formula remains valid even if a factor becomes zero.",
+      "position": "Safety for each legal path",
+      "proof_idea": "Check both outcomes against the fraction bound. Multiply the nonnegative factors.",
+      "lean_notes": "The conclusion allows zero wealth.",
+      "dependencies": [
+        "BanditRL.OnlineLower.fraction_bank_product"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.theorem_5_5",
+      "title": "Theorem 5.5",
+      "chapter": "online-coin-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For the given rule there is one legal tape with absolute total at least 2qL and final wealth at most the KL cap, itself at most the quartic cap.",
+      "math": "\\begin{gathered}|\\sum c_t|\\ge2qL\\\\W\\le Ke^{TD}\\le Ke^U\\end{gathered}",
+      "intuition": "Use cancellation for the exact budget, obtain one tape from the finite witness, and apply the exponent comparison to the same q and T.",
+      "why": "A uniform sign budget gives one imbalanced tape with a small balance. On that tape the quartic estimate enlarges the same cap without choosing a new path.",
+      "position": "Theorem 5.5",
+      "proof_idea": "Use cancellation for the exact budget, obtain one tape from the finite witness, and apply the exponent comparison to the same q and T.",
+      "lean_notes": "The statement uses signed amounts and assumes nonnegative terminal wealth on every legal path.",
+      "dependencies": [
+        "BanditRL.OnlineLower.fair_bank_total",
+        "BanditRL.OnlineLower.coin_tape_support",
+        "BanditRL.OnlineLower.coin_tape_sum",
+        "BanditRL.OnlineBinomial.outer_signs_witness",
+        "BanditRL.OnlineBinomial.fair_kl_quartic_exp"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fraction_path_bound",
+      "title": "Bounded signed fractions",
+      "chapter": "online-coin-lower",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The same two bounds and imbalance hold for the product wealth of a causal fraction strategy.",
+      "math": "\\begin{gathered}|\\sum c_t|\\ge2qL\\\\\\epsilon\\prod_{t<T}(1+c_t\\beta_t)\\\\{}\\le Ke^{TD}\\le Ke^U\\end{gathered}",
+      "intuition": "Apply the signed-stake result to the fraction adapter. Use factor safety and exact product equality.",
+      "why": "A uniform sign budget gives one imbalanced tape with a small balance. On that tape the quartic estimate enlarges the same cap without choosing a new path.",
+      "position": "Bounded signed fractions",
+      "proof_idea": "Apply the signed-stake result to the fraction adapter. Use factor safety and exact product equality.",
+      "lean_notes": "The threshold includes q equal to half the horizon and the fraction constraint includes both endpoints.",
+      "dependencies": [
+        "BanditRL.OnlineLower.theorem_5_5",
+        "BanditRL.OnlineLower.fraction_bank_safe",
+        "BanditRL.OnlineLower.fraction_bank_product"
+      ]
     }
   ]
 }

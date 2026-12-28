@@ -149690,6 +149690,746 @@
           "sections": "Lemma A.17, including the endpoint"
         }
       ]
+    },
+    {
+      "slug": "online-scaled-coin",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 54 / PDF p. 66",
+        "pdf_page": 66,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, the scaled coin experiment"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "A Boolean sign tape."
+        },
+        {
+          "term": "L",
+          "meaning": "Size of an outcome."
+        },
+        {
+          "term": "c",
+          "meaning": "The sequence of actual coin outcomes."
+        },
+        {
+          "term": "X",
+          "meaning": "The signed amount at risk."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct the tape",
+        "kind": "Coins and strict histories",
+        "steps": [
+          {
+            "title": "Assign signs",
+            "detail": "A true bit has positive unit sign.",
+            "math": "e_i\\in\\{-1,1\\}",
+            "fallback": "There is one bit per round."
+          },
+          {
+            "title": "Set the scale",
+            "detail": "Multiply by the positive scale L.",
+            "math": "c_i=L e_i",
+            "fallback": "The two possible coin values are opposite."
+          },
+          {
+            "title": "Cut the history",
+            "detail": "The rule sees only earlier outcomes.",
+            "math": "X_i=B(\\epsilon,i,c_{<i})",
+            "fallback": "The current sign has not been revealed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.coin_tape_support",
+        "BanditRL.OnlineLower.coin_tape_sum",
+        "BanditRL.OnlineLower.stake_before_coin"
+      ],
+      "source_theorems": [
+        {
+          "label": "Support up to the horizon",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "c_t\\in\\{-L,L\\}\\quad(t<n)",
+          "fallback": "Every played outcome equals one of the two prescribed values.",
+          "plain": "Every played outcome equals one of the two prescribed values.",
+          "relationship": "Unfold the finite tape and split the bit at position t.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The player sees previous outcomes before choosing the next signed stake. Each coin is either minus L or plus L.",
+            "assumptions": "The index lies in the finite tape.",
+            "parameters": "A word of length n and real L.",
+            "guarantee": "Every played outcome equals one of the two prescribed values.",
+            "evaluation": "Could two tapes with different current signs lead to different current stakes when all previous coins agree?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The helper works for any real scale. The game requires L positive."
+          }
+        },
+        {
+          "label": "Recover the signed total",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "\\sum_{t<n}c_t=L\\sum_i e_i",
+          "fallback": "The prefix sum is exactly L times the unit-sign sum.",
+          "plain": "The prefix sum is exactly L times the unit-sign sum.",
+          "relationship": "Convert the initial natural range into finite indices and pull out L.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The player sees previous outcomes before choosing the next signed stake. Each coin is either minus L or plus L.",
+            "assumptions": "The comparison ends at the tape length.",
+            "parameters": "Any real scale and finite tape.",
+            "guarantee": "The prefix sum is exactly L times the unit-sign sum.",
+            "evaluation": "Could two tapes with different current signs lead to different current stakes when all previous coins agree?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Entries after n never occur in this sum."
+          }
+        },
+        {
+          "label": "Stakes are predictable",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "w_{<i}=v_{<i}\\ \\Rightarrow X_i(w)=X_i(v)",
+          "fallback": "A pair of words with a shared strict past has identical stakes at the next position.",
+          "plain": "A pair of words with a shared strict past has identical stakes at the next position.",
+          "relationship": "Identify the two functions on the earlier indices and pass equal inputs to the rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The player sees previous outcomes before choosing the next signed stake. Each coin is either minus L or plus L.",
+            "assumptions": "The rule takes initial capital, time and the list of preceding coins.",
+            "parameters": "Any valid position i on the two tapes.",
+            "guarantee": "A pair of words with a shared strict past has identical stakes at the next position.",
+            "evaluation": "Could two tapes with different current signs lead to different current stakes when all previous coins agree?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This allows arbitrary dependence on the strict past."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A stake chosen after one coin",
+        "intro": "Take L equal to three. Compare the two words that start positive.",
+        "steps": [
+          {
+            "title": "Observe the prefix",
+            "detail": "Both histories begin with a positive outcome.",
+            "math": "c_0=3",
+            "fallback": "The first stake was fixed on the empty history."
+          },
+          {
+            "title": "Bet the previous sum",
+            "detail": "The next decision equals three.",
+            "math": "X_1(+,+)=X_1(+,-)=3",
+            "fallback": "The second sign is still unknown."
+          },
+          {
+            "title": "Reveal the sign",
+            "detail": "The two gains have opposite signs.",
+            "math": "c_1 X_1\\in\\{-9,9\\}",
+            "fallback": "The decision itself remained the same."
+          }
+        ],
+        "takeaway": "A decision may change with an earlier outcome even though it cannot see the current one.",
+        "boundary": "API time zero represents the first round in the book."
+      },
+      "proof_bridge": {
+        "title": "Transfer the imbalance",
+        "summary": "Only the first n entries are used.",
+        "steps": [
+          {
+            "title": "Sum the prefix",
+            "detail": "The indices range from zero to n−1.",
+            "math": "S_c=\\sum_{i<n}c_i",
+            "fallback": "The finite prefix is the played sequence."
+          },
+          {
+            "title": "Extract the scale",
+            "detail": "Linearity gives the actual signed total.",
+            "math": "S_c=L\\sum_i e_i",
+            "fallback": "The signs need no rounding."
+          },
+          {
+            "title": "Take absolute values",
+            "detail": "For positive L the inequality is preserved.",
+            "math": "|S_c|\\ge2qL",
+            "fallback": "The original imbalance threshold is recovered."
+          }
+        ],
+        "boundary": "The suffix after the horizon is only a representation convention. Later outcomes cannot change earlier stakes."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 53 / PDF p. 65",
+          "pdf_page": 65,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=65",
+          "sections": "Rules of the betting game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "sections": "Passage back to the realized sequence"
+        }
+      ]
+    },
+    {
+      "slug": "online-fair-bank",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 54 / PDF p. 66",
+        "pdf_page": 66,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, budget under fair signs"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Stake chosen from the past."
+        },
+        {
+          "term": "c",
+          "meaning": "Outcome revealed after the stake."
+        },
+        {
+          "term": "W",
+          "meaning": "Terminal wealth."
+        },
+        {
+          "term": "ε",
+          "meaning": "Initial wealth."
+        }
+      ],
+      "algorithm": {
+        "title": "Cancel one round at a time",
+        "kind": "The fair wealth budget",
+        "steps": [
+          {
+            "title": "Pair words",
+            "detail": "Flip just the current sign.",
+            "math": "X_i(w)=X_i(v)",
+            "fallback": "The prefixes agree."
+          },
+          {
+            "title": "Compare gains",
+            "detail": "Only the current outcome changes sign.",
+            "math": "c_i(w)X_i(w)+c_i(v)X_i(v)=0",
+            "fallback": "The cancellation is at a fixed time."
+          },
+          {
+            "title": "Add the rounds",
+            "detail": "Only the initial balances remain.",
+            "math": "\\sum_w W(w)=2^n\\epsilon",
+            "fallback": "The stakes need not be independent."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.fair_stake_total",
+        "BanditRL.OnlineLower.fair_bank_total"
+      ],
+      "source_theorems": [
+        {
+          "label": "A predictable payment cancels",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "\\sum_w c_t(w)X_t(w)=0",
+          "fallback": "At each played time the signed gain totals zero over all tapes.",
+          "plain": "At each played time the signed gain totals zero over all tapes.",
+          "relationship": "Use strict-prefix cancellation on the scale times the actual signed stake.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each round a signed stake may be any real function of initial wealth, time and the preceding coin outcomes.",
+            "assumptions": "A deterministic policy takes a strict history and a fixed initial amount.",
+            "parameters": "Any round t less than n.",
+            "guarantee": "At each played time the signed gain totals zero over all tapes.",
+            "evaluation": "What goes wrong if a strategy can borrow enough to finish with a negative balance?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The hypothesis concerns what the rule sees before the current outcome."
+          }
+        },
+        {
+          "label": "Exact terminal budget",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "\\sum_w W_n(w)=2^n\\epsilon",
+          "fallback": "Total terminal wealth over all n-bit tapes equals the number of tapes times the initial wealth.",
+          "plain": "Total terminal wealth over all n-bit tapes equals the number of tapes times the initial wealth.",
+          "relationship": "Interchange the two finite sums and cancel each time separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each round a signed stake may be any real function of initial wealth, time and the preceding coin outcomes.",
+            "assumptions": "The same policy and initial value are used throughout.",
+            "parameters": "Any natural horizon including zero.",
+            "guarantee": "Total terminal wealth over all n-bit tapes equals the number of tapes times the initial wealth.",
+            "evaluation": "What goes wrong if a strategy can borrow enough to finish with a negative balance?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No nonnegativity assumption is used in this identity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The budget survives borrowing",
+        "intro": "Start at one and bet the sum of earlier outcomes for two rounds.",
+        "steps": [
+          {
+            "title": "Compute terminal wealth",
+            "detail": "Only the second payment is nonzero.",
+            "math": "W=1+c_0c_1",
+            "fallback": "The first stake uses an empty sum."
+          },
+          {
+            "title": "Take scale three",
+            "detail": "The constant tapes and mixed tapes give two distinct values.",
+            "math": "10-8-8+10=4",
+            "fallback": "The two tails alone sum to twenty."
+          },
+          {
+            "title": "Take scale four",
+            "detail": "The only two tapes at maximal imbalance both pay seventeen.",
+            "math": "17-15-15+17=4",
+            "fallback": "Each exceeds both caps of approximately 14.4853 and 14.5028."
+          }
+        ],
+        "takeaway": "Full-cube cancellation survives a negative balance. Charging a subset to that budget can then fail.",
+        "boundary": "At scale three the two final numerical caps still exceed ten. Scale four shows their failure without safety."
+      },
+      "proof_bridge": {
+        "title": "Pass from a mean to a total",
+        "summary": "At a fixed time the weighted sign average is zero.",
+        "steps": [
+          {
+            "title": "Expose a multiplier",
+            "detail": "Combine the scale with the stake.",
+            "math": "c_i X_i=e_i(LX_i)",
+            "fallback": "The multiplier is determined before bit i."
+          },
+          {
+            "title": "Undo normalization",
+            "detail": "The cube has positive cardinality.",
+            "math": "\\sum_w c_i(w)X_i(w)=0",
+            "fallback": "The finite mean has a nonzero denominator."
+          },
+          {
+            "title": "Swap finite sums",
+            "detail": "Add the zero totals over time.",
+            "math": "\\sum_i\\sum_w c_i X_i=0",
+            "fallback": "Initial wealth appears once on each tape."
+          }
+        ],
+        "boundary": "Equality of the mean does not establish terminal safety. Nonnegativity must be checked separately."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "sections": "The conditional average on the tails"
+        }
+      ]
+    },
+    {
+      "slug": "online-fraction-stakes",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 54 / PDF p. 66",
+        "pdf_page": 66,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, from fractions to amounts"
+      },
+      "notation": [
+        {
+          "term": "β",
+          "meaning": "Signed fraction chosen before the round."
+        },
+        {
+          "term": "X",
+          "meaning": "Actual amount at risk."
+        },
+        {
+          "term": "W",
+          "meaning": "Balance before the current stake."
+        },
+        {
+          "term": "L",
+          "meaning": "Magnitude of each coin."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute without division",
+        "kind": "Wealth from fractions",
+        "steps": [
+          {
+            "title": "Read past factors",
+            "detail": "Use only the outcomes before t.",
+            "math": "W_t=\\epsilon\\prod_{i<t}(1+c_i\\beta_i)",
+            "fallback": "The empty product equals one."
+          },
+          {
+            "title": "Set the stake",
+            "detail": "Multiply the chosen fraction by the balance.",
+            "math": "X_t=\\beta_tW_t",
+            "fallback": "This is zero if the bank is empty."
+          },
+          {
+            "title": "Update the balance",
+            "detail": "Add the gain from the revealed outcome.",
+            "math": "W_{t+1}=W_t(1+c_t\\beta_t)",
+            "fallback": "The recurrence is valid through a zero factor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.fraction_stakes_at",
+        "BanditRL.OnlineLower.fraction_bank_product",
+        "BanditRL.OnlineLower.fraction_bank_safe"
+      ],
+      "source_theorems": [
+        {
+          "label": "The signed amount",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "X_t=\\beta_t\\epsilon\\prod_{i<t}(1+c_i\\beta_i)",
+          "fallback": "The fraction adapter bets the chosen fraction of the preceding product wealth.",
+          "plain": "The fraction adapter bets the chosen fraction of the preceding product wealth.",
+          "relationship": "Use the strict initial segment of the current history whenever an earlier fraction is evaluated.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with positive wealth. A signed fraction β is chosen from the strict past and multiplied by the wealth available before the round.",
+            "assumptions": "Positive initial capital and any causal fraction rule.",
+            "parameters": "Any real outcome sequence at time t.",
+            "guarantee": "The fraction adapter bets the chosen fraction of the preceding product wealth.",
+            "evaluation": "Which step would break if the derivation divided by current wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rule never uses the current outcome."
+          }
+        },
+        {
+          "label": "Product identity",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "W_T=\\epsilon\\prod_{t<T}(1+c_t\\beta_t)",
+          "fallback": "The additive wealth ledger agrees exactly with the product of the one-step factors.",
+          "plain": "The additive wealth ledger agrees exactly with the product of the one-step factors.",
+          "relationship": "Use the formula for the current stake and append the last factor by induction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with positive wealth. A signed fraction β is chosen from the strict past and multiplied by the wealth available before the round.",
+            "assumptions": "Positive initial capital and a fixed strictly causal fraction rule.",
+            "parameters": "Any horizon T, including zero.",
+            "guarantee": "The additive wealth ledger agrees exactly with the product of the one-step factors.",
+            "evaluation": "Which step would break if the derivation divided by current wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity does not divide by a potentially empty balance."
+          }
+        },
+        {
+          "label": "Safety for each legal path",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "|\\beta_t|\\le1/L\\ \\Rightarrow W_T\\ge0",
+          "fallback": "A legal sequence of bounded signed fractions keeps terminal wealth nonnegative.",
+          "plain": "A legal sequence of bounded signed fractions keeps terminal wealth nonnegative.",
+          "relationship": "Check both outcomes against the fraction bound. Multiply the nonnegative factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with positive wealth. A signed fraction β is chosen from the strict past and multiplied by the wealth available before the round.",
+            "assumptions": "Initial wealth and L are positive. Every played outcome is ±L and the fractions on that tape have magnitude at most 1/L.",
+            "parameters": "Any finite horizon T.",
+            "guarantee": "A legal sequence of bounded signed fractions keeps terminal wealth nonnegative.",
+            "evaluation": "Which step would break if the derivation divided by current wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion allows zero wealth."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An all-in bet at scale two",
+        "intro": "Take ε=1, L=2 and β=1/2 at every round.",
+        "steps": [
+          {
+            "title": "First outcome positive",
+            "detail": "Multiply by two.",
+            "math": "W_1=1(1+2/2)=2",
+            "fallback": "The next stake is one."
+          },
+          {
+            "title": "Second outcome positive",
+            "detail": "Double once more.",
+            "math": "W_2=4",
+            "fallback": "This gives the all-positive tape."
+          },
+          {
+            "title": "First outcome negative",
+            "detail": "The very first factor vanishes.",
+            "math": "1-2/2=0",
+            "fallback": "All subsequent stakes and balances vanish."
+          }
+        ],
+        "takeaway": "Positive outcomes double a live balance. Once the product reaches zero it remains zero.",
+        "boundary": "The boundary fraction is allowed, so bankruptcy cannot be removed from the proof."
+      },
+      "proof_bridge": {
+        "title": "Show each factor is legal",
+        "summary": "Use the original absolute bound on the fraction.",
+        "steps": [
+          {
+            "title": "Scale the fraction",
+            "detail": "Multiply by the positive outcome size.",
+            "math": "L|\\beta_t|\\le1",
+            "fallback": "The admissible interval scales with L."
+          },
+          {
+            "title": "Apply either sign",
+            "detail": "The gain multiplier is bounded below.",
+            "math": "c_t\\beta_t\\ge-1",
+            "fallback": "The direction of the stake can also change."
+          },
+          {
+            "title": "Multiply nonnegative factors",
+            "detail": "Begin with positive capital.",
+            "math": "\\epsilon\\prod_{t<T}(1+c_t\\beta_t)\\ge0",
+            "fallback": "A zero factor is allowed."
+          }
+        ],
+        "boundary": "The product identity holds for general fractions. Safety also requires the scale and fraction restrictions."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 53 / PDF p. 65",
+          "pdf_page": 65,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=65",
+          "sections": "The order of play"
+        }
+      ]
+    },
+    {
+      "slug": "online-coin-lower",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 54 / PDF p. 66",
+        "pdf_page": 66,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, both wealth bounds"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Divergence to the fair coin at bias q/T."
+        },
+        {
+          "term": "K",
+          "meaning": "The common prefactor (3ε/2)(2q/√T+1)."
+        },
+        {
+          "term": "U",
+          "meaning": "The exponent 2q²/T + 3.1q⁴/T³."
+        },
+        {
+          "term": "W",
+          "meaning": "Final balance of the chosen strategy."
+        }
+      ],
+      "algorithm": {
+        "title": "Fix the game before choosing the path",
+        "kind": "Theorem 5.5 on one path",
+        "steps": [
+          {
+            "title": "Evaluate the strategy on fair words",
+            "detail": "Use the full budget and safety.",
+            "math": "0\\le W(w),\\quad\\sum_w W(w)=2^T\\epsilon",
+            "fallback": "The function is now fixed."
+          },
+          {
+            "title": "Choose one tape",
+            "detail": "Apply the two-tail estimate and restore L.",
+            "math": "|\\sum c_t|\\ge2qL,\\quad W\\le Ke^{TD}",
+            "fallback": "The same tape satisfies the imbalance and the first bound."
+          },
+          {
+            "title": "Compare the caps",
+            "detail": "Apply the scalar inequality with bias q/T.",
+            "math": "Ke^{TD}\\le Ke^U",
+            "fallback": "This step does not depend on a new outcome sequence."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.theorem_5_5",
+        "BanditRL.OnlineLower.fraction_path_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Theorem 5.5",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "\\begin{gathered}|\\sum c_t|\\ge2qL\\\\W\\le Ke^{TD}\\le Ke^U\\end{gathered}",
+          "fallback": "For the given rule there is one legal tape with absolute total at least 2qL and final wealth at most the KL cap, itself at most the quartic cap.",
+          "plain": "For the given rule there is one legal tape with absolute total at least 2qL and final wealth at most the KL cap, itself at most the quartic cap.",
+          "relationship": "Use cancellation for the exact budget, obtain one tape from the finite witness, and apply the exponent comparison to the same q and T.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a causal betting rule, positive scale L, positive capital ε, a positive even horizon T and an integer q from one through T/2. Every legal tape consists of outcomes ±L.",
+            "assumptions": "Positive ε and L. The stake depends only on the past and every legal path ends with nonnegative wealth.",
+            "parameters": "Positive even T and integer 1≤q≤T/2.",
+            "guarantee": "For the given rule there is one legal tape with absolute total at least 2qL and final wealth at most the KL cap, itself at most the quartic cap.",
+            "evaluation": "Which quantities are fixed before choosing the path, and where is the same witness used again?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement uses signed amounts and assumes nonnegative terminal wealth on every legal path."
+          }
+        },
+        {
+          "label": "Bounded signed fractions",
+          "pages": "printed 54 / PDF 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "math": "\\begin{gathered}|\\sum c_t|\\ge2qL\\\\\\epsilon\\prod_{t<T}(1+c_t\\beta_t)\\\\{}\\le Ke^{TD}\\le Ke^U\\end{gathered}",
+          "fallback": "The same two bounds and imbalance hold for the product wealth of a causal fraction strategy.",
+          "plain": "The same two bounds and imbalance hold for the product wealth of a causal fraction strategy.",
+          "relationship": "Apply the signed-stake result to the fraction adapter. Use factor safety and exact product equality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a causal betting rule, positive scale L, positive capital ε, a positive even horizon T and an integer q from one through T/2. Every legal tape consists of outcomes ±L.",
+            "assumptions": "Positive ε and L. On every legal tape each fraction depends only on earlier outcomes and has magnitude at most 1/L.",
+            "parameters": "Positive even T and integer 1≤q≤T/2.",
+            "guarantee": "The same two bounds and imbalance hold for the product wealth of a causal fraction strategy.",
+            "evaluation": "Which quantities are fixed before choosing the path, and where is the same witness used again?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The threshold includes q equal to half the horizon and the fraction constraint includes both endpoints."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds and the maximum offset",
+        "intro": "Take ε=1, L=2, T=2 and q=1. Always stake half the current balance.",
+        "steps": [
+          {
+            "title": "Choose the negative tape",
+            "detail": "Both outcomes are minus two.",
+            "math": "|-2-2|=4=2qL",
+            "fallback": "Only two constant paths have this imbalance."
+          },
+          {
+            "title": "Evaluate the balance",
+            "detail": "The first multiplier is zero.",
+            "math": "W=1(1-2/2)^2=0",
+            "fallback": "Bankruptcy satisfies nonnegativity."
+          },
+          {
+            "title": "Compare exponents",
+            "detail": "The endpoint has divergence log two.",
+            "math": "2\\ln2\\le111/80",
+            "fallback": "The two caps are about 14.4853 and 14.5028."
+          }
+        ],
+        "takeaway": "On the all-negative path the final balance is zero and the absolute total is four.",
+        "boundary": "The witness is allowed to depend on the rule. Other rules can favor the opposite outcome."
+      },
+      "proof_bridge": {
+        "title": "Which result supplies which premise?",
+        "summary": "A fair budget, a tail count and one deterministic comparison are distinct requirements.",
+        "steps": [
+          {
+            "title": "Handle the upper endpoint",
+            "detail": "Use the second estimate of A.17 at q=T/2.",
+            "math": "\\Pr(S=T)=2^{-T}",
+            "fallback": "The first expression has a vanishing denominator."
+          },
+          {
+            "title": "Restore the coin units",
+            "detail": "Use the signed-sum identity.",
+            "math": "|\\sum c_t|=L|S|",
+            "fallback": "The absolute threshold scales by L."
+          },
+          {
+            "title": "Specialize the policy",
+            "detail": "Legal signed fractions produce a safe product.",
+            "math": "W=\\epsilon\\prod_{t<T}(1+c_t\\beta_t)",
+            "fallback": "No additional safety premise is needed in the fraction version."
+          }
+        ],
+        "boundary": "The path depends on the fixed policy. No common tape over distinct policies or hidden random seeds is asserted."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 53 / PDF p. 65",
+          "pdf_page": 65,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=65",
+          "sections": "The coin game and positive capital"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "sections": "Choice of a path and the quartic comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 298 / PDF p. 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "sections": "The endpoint of Lemma A.17"
+        }
+      ]
     }
   ]
 }

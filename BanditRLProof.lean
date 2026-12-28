@@ -1533,3 +1533,7 @@ import BanditRLProof.OnlineFairQuartic
 import BanditRLProof.OnlineSignCount
 import BanditRLProof.OnlineSignTails
 import BanditRLProof.OnlineTailWitness
+import BanditRLProof.OnlineScaledCoin
+import BanditRLProof.OnlineFairBank
+import BanditRLProof.OnlineFractionStakes
+import BanditRLProof.OnlineCoinLower

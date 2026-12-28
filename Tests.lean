@@ -920,3 +920,7 @@ import Tests.OnlineFairQuartic
 import Tests.OnlineSignCount
 import Tests.OnlineSignTails
 import Tests.OnlineTailWitness
+import Tests.OnlineScaledCoin
+import Tests.OnlineFairBank
+import Tests.OnlineFractionStakes
+import Tests.OnlineCoinLower
