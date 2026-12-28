@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent scalar analysis of the rounded horizon index, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For a positive integer n let k = ⌊√n⌋. Fix a probe a, slope m and target δ > 0. Use the barrier b = δk/4 in the probe and stop rule for all n rounds. Write x = |ma| and Hₖ = δ/2 + 2/k + 8kx exp(−δkx/4).",
+    "Real a and m are arbitrary in the estimate. The target coefficient and the horizon must be positive."
+  ],
+  "representation": [
+    "The arithmetic estimate gives a bound on the expression. Applying it to risk still requires a compatible observation law.",
+    "Only the integer index is rounded. The cumulative comparison still spans n decisions."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.root_span": {
+      "header": "theorem root_span (n : ℕ) (hn : 0 < n) :\n    0 < rootIndex n ∧ (rootIndex n : ℝ) ≤ Real.sqrt n ∧\n      (n:ℝ) ≤ 4*(rootIndex n : ℝ)^2",
+      "sha256": "45d12ab7d34853fdf0a60f9a96730de3bab6ef8f860a59d492e048eecc822fc1"
+    },
+    "BanditRLProof.RL.FixedPrior.root_diverges": {
+      "header": "theorem root_diverges : Tendsto rootIndex atTop atTop",
+      "sha256": "a38d041044486b90345fabfa91d2509c39b583069c80b747e472ec07a840bc64"
+    },
+    "BanditRLProof.RL.FixedPrior.rescaled_path": {
+      "header": "theorem rescaled_path (a δ m : ℝ) (hδ : 0 < δ) (n : ℕ) (hn : 0 < n) :\n    2*((δ/4 * (rootIndex n : ℝ))+1)+n*(2*|m*a| *Real.exp (-|m*a| *(δ/4 * (rootIndex n : ℝ)))) ≤\n      (rootIndex n : ℝ)*scaledEnvelope a δ (rootIndex n) m",
+      "sha256": "3d78f5cacf395330ee6ceffc24bd5b29516513cc3f2e7a579126d749a91280ba"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarRootIndex.lean": "a8b6f59c56d358cf3055cc89f215ecfc7c91ec13d5d1385fd1953110b1f04a55"
+  },
+  "blind_packet_sha256": "cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156",
+  "packet_digests": [
+    "cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156"
+  ],
+  "reviewed_statement": "theorem root_span (n : ℕ) (hn : 0 < n) :\n    0 < rootIndex n ∧ (rootIndex n : ℝ) ≤ Real.sqrt n ∧\n      (n:ℝ) ≤ 4*(rootIndex n : ℝ)^2\n\ntheorem root_diverges : Tendsto rootIndex atTop atTop\n\ntheorem rescaled_path (a δ m : ℝ) (hδ : 0 < δ) (n : ℕ) (hn : 0 < n) :\n    2*((δ/4 * (rootIndex n : ℝ))+1)+n*(2*|m*a| *Real.exp (-|m*a| *(δ/4 * (rootIndex n : ℝ)))) ≤\n      (rootIndex n : ℝ)*scaledEnvelope a δ (rootIndex n) m",
+  "correspondence": "This is an auxiliary estimate for the scalar interpretation."
+}

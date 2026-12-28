@@ -972,3 +972,6 @@ import Tests.OnlineUnconstrainedRate
 import Tests.OnlinePenaltyLimit
 import Tests.OnlineBudgetLimit
 import Tests.OnlineRateLimit
+import Tests.ScalarRootIndex
+import Tests.ScalarScaledEnvelope
+import Tests.ScalarAllHorizons

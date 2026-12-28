@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent scalar analysis of all sufficiently large scalar horizons, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a compact nonempty D in ℝ and one probability law π on m. Almost every m satisfies |mz| ≤ 1 for all z in D. Let a maximize absolute value in D and let l and h be the minimum and maximum of D. For target δ > 0 and horizon n set k = ⌊√n⌋ and b = δk/4. Starting at S = 0, play a and add its reward while |S| < b. As soon as |S| ≥ b, freeze S and play h if aS > 0, otherwise l. The expected cumulative pseudo-regret at m is Qₙ(m).",
+    "The reward and conditional-mean assumptions apply under K(m) for almost every m, at every round before n."
+  ],
+  "representation": [
+    "The rule depends on δ and n. The threshold may depend on the prior. This result alone gives no single rule with a vanishing normalized risk, no uniform threshold over priors and no higher-dimensional conclusion.",
+    "The law is a Markov kernel from the slope to trajectories on a measurable space. The fixed common set D is one-dimensional."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.all_horizon_envelope": {
+      "header": "theorem all_horizon_envelope (π : Measure ℝ) [IsProbabilityMeasure π] (a δ : ℝ) (hδ : 0 < δ) :\n    ∀ᶠ n : ℕ in atTop, 0 < n ∧\n      (∫ m, (rootIndex n : ℝ)*scaledEnvelope a δ (rootIndex n) m ∂π) < δ * Real.sqrt n",
+      "sha256": "4b61ae885c02693160fa598f7d8c5169916aaa263af8b3760a0a2f358331b65b"
+    },
+    "BanditRLProof.RL.FixedPrior.all_horizon_risk": {
+      "header": "theorem all_horizon_risk {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K] (D : Set ℝ) (m a l h δ : ℝ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (he : ∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) (hδ : 0 < δ) (n : ℕ) (hn : 0 < n)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i))\n    (law : compatibleLaw K a l h (δ/4 * (rootIndex n : ℝ)) r n m) :\n    scalarRisk K a l h (δ/4 * (rootIndex n : ℝ)) r n m ≤\n      (rootIndex n : ℝ)*scaledEnvelope a δ (rootIndex n) m",
+      "sha256": "e150a34113db35e002bb2489f3c4cd25db0cc2bae8e0c63c3c8bf35e07ae8507"
+    },
+    "BanditRLProof.RL.FixedPrior.prior_all_horizons": {
+      "header": "theorem prior_all_horizons (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, (∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h) ∧\n      ∀ δ : ℝ, 0 < δ → ∀ᶠ n : ℕ in atTop, 0 < n ∧\n        ∀ (Ω : Type*) [MeasurableSpace Ω] (K : Kernel ℝ Ω) [IsMarkovKernel K]\n          (r : ℕ → Ω → ℝ), (∀ i, Measurable (r i)) →\n          (∀ᵐ m ∂π, compatibleLaw K a l h (δ/4 * (rootIndex n : ℝ)) r n m) →\n          (∫ m, scalarRisk K a l h (δ/4 * (rootIndex n : ℝ)) r n m ∂π) < δ * Real.sqrt n",
+      "sha256": "b05648c1078c91a62427c61184de4de50b423ec4cd988675d0ee7acf49fe105e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarAllHorizons.lean": "936d6a164776fe6db724482975bf61114c71449cd094533243c9215e8ab40a37"
+  },
+  "blind_packet_sha256": "cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156",
+  "packet_digests": [
+    "cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156"
+  ],
+  "reviewed_statement": "theorem all_horizon_envelope (π : Measure ℝ) [IsProbabilityMeasure π] (a δ : ℝ) (hδ : 0 < δ) :\n    ∀ᶠ n : ℕ in atTop, 0 < n ∧\n      (∫ m, (rootIndex n : ℝ)*scaledEnvelope a δ (rootIndex n) m ∂π) < δ * Real.sqrt n\n\ntheorem all_horizon_risk {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K] (D : Set ℝ) (m a l h δ : ℝ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (he : ∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) (hδ : 0 < δ) (n : ℕ) (hn : 0 < n)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i))\n    (law : compatibleLaw K a l h (δ/4 * (rootIndex n : ℝ)) r n m) :\n    scalarRisk K a l h (δ/4 * (rootIndex n : ℝ)) r n m ≤\n      (rootIndex n : ℝ)*scaledEnvelope a δ (rootIndex n) m\n\ntheorem prior_all_horizons (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, (∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h) ∧\n      ∀ δ : ℝ, 0 < δ → ∀ᶠ n : ℕ in atTop, 0 < n ∧\n        ∀ (Ω : Type*) [MeasurableSpace Ω] (K : Kernel ℝ Ω) [IsMarkovKernel K]\n          (r : ℕ → Ω → ℝ), (∀ i, Measurable (r i)) →\n          (∀ᵐ m ∂π, compatibleLaw K a l h (δ/4 * (rootIndex n : ℝ)) r n m) →\n          (∫ m, scalarRisk K a l h (δ/4 * (rootIndex n : ℝ)) r n m ∂π) < δ * Real.sqrt n",
+  "correspondence": "The strict comparison applies at every sufficiently large integer n for each fixed prior and positive coefficient."
+}

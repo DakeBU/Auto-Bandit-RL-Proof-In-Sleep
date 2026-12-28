@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent scalar analysis of the mean of the scaled envelope, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a probability law π on the real slope m, a probe a and δ > 0. Write y = 2500δ|ma| and Cₖ(y) = ky exp(−ky/10000). The scaled envelope is Hₖ(m) = δ/2 + 2/k + 8Cₖ(y)/(2500δ).",
+    "The measure is a fixed probability on real slopes. No density or first moment is required."
+  ],
+  "representation": [
+    "A prior depending on k can move its mass toward the largest charge. The proof fixes π before taking the limit.",
+    "This step concerns a real envelope and uses no sampling kernel."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.scaled_charge_integrable": {
+      "header": "theorem scaled_charge_integrable (π : Measure ℝ) [IsProbabilityMeasure π] (a δ : ℝ) (hδ : 0 < δ) (k : ℕ) :\n    Integrable (fun m : ℝ => errorCharge k (2500*δ*|m*a|)) π",
+      "sha256": "ab5f0a3f85cdc067a1d3673e6fcb37ecef47dc20b3f1f89221649eeefc627560"
+    },
+    "BanditRLProof.RL.FixedPrior.scaled_integrable": {
+      "header": "theorem scaled_integrable (π : Measure ℝ) [IsProbabilityMeasure π] (a δ : ℝ) (hδ : 0 < δ) (k : ℕ) :\n    Integrable (scaledEnvelope a δ k) π",
+      "sha256": "6b027232cfde782b6f09a738c3745b4f01e8a641fd01e96826ce7a8d6a2cb4e9"
+    },
+    "BanditRLProof.RL.FixedPrior.scaled_average": {
+      "header": "theorem scaled_average (π : Measure ℝ) [IsProbabilityMeasure π] (a δ : ℝ) (hδ : 0 < δ) :\n    Tendsto (fun k : ℕ => ∫ m, scaledEnvelope a δ k m ∂π) atTop (𝓝 (δ/2))",
+      "sha256": "c60d1580cfeef3e598a6eafc9419b6d6a351d0f570fa0e8b2408866909159311"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarScaledEnvelope.lean": "e823cd3cdba63a266a88666887f30834f01a8ccf57bb9c661df94429f14223b4"
+  },
+  "blind_packet_sha256": "cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156",
+  "packet_digests": [
+    "cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156"
+  ],
+  "reviewed_statement": "theorem scaled_charge_integrable (π : Measure ℝ) [IsProbabilityMeasure π] (a δ : ℝ) (hδ : 0 < δ) (k : ℕ) :\n    Integrable (fun m : ℝ => errorCharge k (2500*δ*|m*a|)) π\n\ntheorem scaled_integrable (π : Measure ℝ) [IsProbabilityMeasure π] (a δ : ℝ) (hδ : 0 < δ) (k : ℕ) :\n    Integrable (scaledEnvelope a δ k) π\n\ntheorem scaled_average (π : Measure ℝ) [IsProbabilityMeasure π] (a δ : ℝ) (hδ : 0 < δ) :\n    Tendsto (fun k : ℕ => ∫ m, scaledEnvelope a δ k m ∂π) atTop (𝓝 (δ/2))",
+  "correspondence": "Only the envelope has been averaged at this stage."
+}

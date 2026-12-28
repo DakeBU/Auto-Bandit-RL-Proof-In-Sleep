@@ -160082,6 +160082,579 @@
           "sections": "The asymptotic formula for W in Theorem A.4"
         }
       ]
+    },
+    {
+      "slug": "rl-scalar-root-index",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent scalar analysis of the rounded horizon index"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of decisions."
+        },
+        {
+          "term": "k",
+          "meaning": "Floor of the square root of n."
+        },
+        {
+          "term": "b",
+          "meaning": "Positive stopping threshold δk/4."
+        },
+        {
+          "term": "x",
+          "meaning": "Magnitude of the expected probe reward."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound the cost between consecutive squares",
+        "kind": "the rounded horizon index",
+        "steps": [
+          {
+            "title": "Locate the index",
+            "detail": "Bracket the square root between adjacent integers.",
+            "math": "k\\le\\sqrt n<k+1",
+            "fallback": "The floor can stay the same as n increases."
+          },
+          {
+            "title": "Control the horizon",
+            "detail": "Positive n implies k is at least one.",
+            "math": "k+1\\le 2k,\\qquad n\\le 4k^2",
+            "fallback": "The upper bound even covers the last round before the next square."
+          },
+          {
+            "title": "Bound the error cost",
+            "detail": "Apply the new bound to the nonnegative error term only.",
+            "math": "2nx e^{-bx}\\le8k^2x e^{-bx}",
+            "fallback": "The rule still observes n rounds."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.root_span",
+        "BanditRLProof.RL.FixedPrior.root_diverges",
+        "BanditRLProof.RL.FixedPrior.rescaled_path"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive rounded index",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "1\\le k\\le\\sqrt n,\\qquad n\\le4k^2",
+          "fallback": "For every positive n the index is positive and controls n from above after squaring.",
+          "plain": "For every positive n the index is positive and controls n from above after squaring.",
+          "relationship": "Combine the floor inequalities with k + 1 ≤ 2k.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a positive integer n let k = ⌊√n⌋. Fix a probe a, slope m and target δ > 0. Use the barrier b = δk/4 in the probe and stop rule for all n rounds. Write x = |ma| and Hₖ = δ/2 + 2/k + 8kx exp(−δkx/4).",
+            "assumptions": "Take an integer n ≥ 1.",
+            "parameters": "The index is fixed by n.",
+            "guarantee": "For every positive n the index is positive and controls n from above after squaring.",
+            "evaluation": "What is lost when n is replaced by an upper bound in the error term?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The positivity premise excludes k = 0."
+          }
+        },
+        {
+          "label": "The index diverges",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\lfloor\\sqrt n\\rfloor\\to\\infty",
+          "fallback": "The integer index tends to infinity over all natural horizons.",
+          "plain": "The integer index tends to infinity over all natural horizons.",
+          "relationship": "Compose the natural cast, square root and floor limits.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a positive integer n let k = ⌊√n⌋. Fix a probe a, slope m and target δ > 0. Use the barrier b = δk/4 in the probe and stop rule for all n rounds. Write x = |ma| and Hₖ = δ/2 + 2/k + 8kx exp(−δkx/4).",
+            "assumptions": "Let n increase through the natural numbers.",
+            "parameters": "The index uses the natural floor.",
+            "guarantee": "The integer index tends to infinity over all natural horizons.",
+            "evaluation": "What is lost when n is replaced by an upper bound in the error term?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Repeating a value over a finite interval is compatible with divergence."
+          }
+        },
+        {
+          "label": "Scaled trajectory estimate",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "2(b+1)+2nx e^{-bx}\\le kH_k(m)",
+          "fallback": "The full length error and the probe cost fit inside k times the scaled envelope.",
+          "plain": "The full length error and the probe cost fit inside k times the scaled envelope.",
+          "relationship": "Use n ≤ 4k² and rewrite the exponential as the existing charge.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a positive integer n let k = ⌊√n⌋. Fix a probe a, slope m and target δ > 0. Use the barrier b = δk/4 in the probe and stop rule for all n rounds. Write x = |ma| and Hₖ = δ/2 + 2/k + 8kx exp(−δkx/4).",
+            "assumptions": "Take real a and m, δ > 0 and integer n ≥ 1.",
+            "parameters": "Set x = |ma| and b = δk/4.",
+            "guarantee": "The full length error and the probe cost fit inside k times the scaled envelope.",
+            "evaluation": "What is lost when n is replaced by an upper bound in the error term?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mean magnitude x can be zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The next square changes the barrier",
+        "intro": "Take δ = 1/2500. The barrier is k/10000.",
+        "steps": [
+          {
+            "title": "At a square",
+            "detail": "The index equals the square root.",
+            "math": "n=256,\\quad k=16,\\quad b=0.0016",
+            "fallback": "Sixteen squared is 256."
+          },
+          {
+            "title": "Just before the next square",
+            "detail": "All additional observations count.",
+            "math": "n=288,\\quad k=16,\\quad b=0.0016",
+            "fallback": "The horizon has grown by 32 rounds."
+          },
+          {
+            "title": "At the next square",
+            "detail": "The index increases by one.",
+            "math": "n=289,\\quad k=17,\\quad b=0.0017",
+            "fallback": "The threshold changes at 289."
+          }
+        ],
+        "takeaway": "Two experiments can have the same threshold and different lengths.",
+        "boundary": "These three horizons illustrate rounding only. The eventual risk comparison may require a larger horizon."
+      },
+      "proof_bridge": {
+        "title": "Extract the common factor k",
+        "summary": "The existing trajectory estimate separates the cost of probing from the cost of making a wrong decision.",
+        "steps": [
+          {
+            "title": "Collect the probe cost",
+            "detail": "Substitute the threshold and use k > 0.",
+            "math": "2(b+1)=k(\\delta/2+2/k)",
+            "fallback": "The overshoot contributes the constant two."
+          },
+          {
+            "title": "Reuse the charge",
+            "detail": "Put y = 2500δx and Cₖ(y) = ky exp(−ky/10000).",
+            "math": "\\frac{8 C_k(y)}{2500\\delta}=8kx e^{-\\delta kx/4}",
+            "fallback": "The identity also holds at x = 0."
+          },
+          {
+            "title": "Restore the factor",
+            "detail": "Add the two costs.",
+            "math": "2(b+1)+2nx e^{-bx}\\le kH_k(m)",
+            "fallback": "This gives an envelope that can be averaged before choosing an experiment."
+          }
+        ],
+        "boundary": "The arithmetic estimate gives a bound on the expression. Applying it to risk still requires a compatible observation law."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-scaled-envelope",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent scalar analysis of the mean of the scaled envelope"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "One probability law, held fixed as k grows."
+        },
+        {
+          "term": "y",
+          "meaning": "Nonnegative rescaled mean magnitude."
+        },
+        {
+          "term": "Cₖ",
+          "meaning": "A bounded exponential charge."
+        },
+        {
+          "term": "Hₖ",
+          "meaning": "The cost envelope after removing a factor of k."
+        }
+      ],
+      "algorithm": {
+        "title": "Average three terms",
+        "kind": "the mean of the scaled envelope",
+        "steps": [
+          {
+            "title": "Keep the constant",
+            "detail": "Integrate with respect to a probability measure.",
+            "math": "\\int \\delta/2\\,d\\pi=\\delta/2",
+            "fallback": "The first term is independent of k and m."
+          },
+          {
+            "title": "Remove the overshoot",
+            "detail": "Let the rounded index increase.",
+            "math": "2/k\\to0",
+            "fallback": "The additive cost becomes negligible."
+          },
+          {
+            "title": "Average the error",
+            "detail": "Use the fixed-prior limit for the scaled argument.",
+            "math": "\\int C_k(2500\\delta|ma|)\\,\\pi(dm)\\to0",
+            "fallback": "The prefactor is finite for fixed δ > 0."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.scaled_charge_integrable",
+        "BanditRLProof.RL.FixedPrior.scaled_integrable",
+        "BanditRLProof.RL.FixedPrior.scaled_average"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrable error term",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "C_k(2500\\delta|ma|)\\in L^1(\\pi(dm))",
+          "fallback": "The rescaled charge is integrable against any probability law on the slope.",
+          "plain": "The rescaled charge is integrable against any probability law on the slope.",
+          "relationship": "Use measurability and the constant bound 10000.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a probability law π on the real slope m, a probe a and δ > 0. Write y = 2500δ|ma| and Cₖ(y) = ky exp(−ky/10000). The scaled envelope is Hₖ(m) = δ/2 + 2/k + 8Cₖ(y)/(2500δ).",
+            "assumptions": "Fix δ > 0, a real probe a and a probability law π on ℝ.",
+            "parameters": "The index k is any natural number.",
+            "guarantee": "The rescaled charge is integrable against any probability law on the slope.",
+            "evaluation": "Can the prior put mass at zero or have infinite first moment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument is nonnegative for every slope."
+          }
+        },
+        {
+          "label": "Integrable envelope",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "H_k\\in L^1(\\pi)",
+          "fallback": "Every scaled envelope has a finite prior integral.",
+          "plain": "Every scaled envelope has a finite prior integral.",
+          "relationship": "Add a constant to a constant multiple of the integrable charge.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a probability law π on the real slope m, a probe a and δ > 0. Write y = 2500δ|ma| and Cₖ(y) = ky exp(−ky/10000). The scaled envelope is Hₖ(m) = δ/2 + 2/k + 8Cₖ(y)/(2500δ).",
+            "assumptions": "Fix δ > 0 and a probability law π.",
+            "parameters": "Take any a and nonnegative integer k.",
+            "guarantee": "Every scaled envelope has a finite prior integral.",
+            "evaluation": "Can the prior put mass at zero or have infinite first moment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean defines division at k = 0. The application to positive horizons uses k ≥ 1."
+          }
+        },
+        {
+          "label": "Half of the target",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\lim_{k\\to\\infty}\\int H_k\\,d\\pi=\\delta/2",
+          "fallback": "The mean envelope tends to half the target coefficient.",
+          "plain": "The mean envelope tends to half the target coefficient.",
+          "relationship": "Apply the existing prior decay result to the measurable rescaled signal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a probability law π on the real slope m, a probe a and δ > 0. Write y = 2500δ|ma| and Cₖ(y) = ky exp(−ky/10000). The scaled envelope is Hₖ(m) = δ/2 + 2/k + 8Cₖ(y)/(2500δ).",
+            "assumptions": "The probe, positive target and probability law remain fixed.",
+            "parameters": "The limit runs along the natural numbers.",
+            "guarantee": "The mean envelope tends to half the target coefficient.",
+            "evaluation": "Can the prior put mass at zero or have infinite first moment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No moment assumption enters the bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A point mass at the origin",
+        "intro": "Choose π concentrated at m = 0 and take δ = 1/2500. The probe can be any real number.",
+        "steps": [
+          {
+            "title": "Compute the signal",
+            "detail": "A zero slope gives no expected reward.",
+            "math": "y=2500\\delta|0\\cdot a|=0",
+            "fallback": "The distribution has no mass away from zero."
+          },
+          {
+            "title": "Evaluate the charge",
+            "detail": "There is no division by y.",
+            "math": "C_k(0)=0",
+            "fallback": "The charge is exactly zero at every index."
+          },
+          {
+            "title": "Pass to the limit",
+            "detail": "Only the constant and overshoot terms remain.",
+            "math": "\\int H_k\\,d\\pi=1/5000+2/k\\to1/5000",
+            "fallback": "Half the target coefficient remains."
+          }
+        ],
+        "takeaway": "The proof covers a slope equal to zero without any density hypothesis.",
+        "boundary": "When the true risk is zero, the envelope can still be positive. The limit here is for the envelope."
+      },
+      "proof_bridge": {
+        "title": "A single bound for every slope",
+        "summary": "The parameter enters through the nonnegative quantity y. Its size can be arbitrarily large in this analytic step.",
+        "steps": [
+          {
+            "title": "Bound the charge",
+            "detail": "Use the scalar inequality for t = ky/10000.",
+            "math": "0\\le C_k(y)=10000te^{-t}\\le10000",
+            "fallback": "The same constant works for every k and m."
+          },
+          {
+            "title": "Check pointwise decay",
+            "detail": "For y > 0 the exponential factor dominates the linear one. At zero the charge vanishes.",
+            "math": "C_k(y)\\longrightarrow0\\quad(y\\ge0)",
+            "fallback": "This is pointwise decay for fixed y."
+          },
+          {
+            "title": "Apply dominated convergence",
+            "detail": "The constant bound is integrable against the fixed probability law.",
+            "math": "\\int H_k(m)\\,\\pi(dm)\\longrightarrow\\delta/2",
+            "fallback": "This gives an eventual strict comparison with δ."
+          }
+        ],
+        "boundary": "A prior depending on k can move its mass toward the largest charge. The proof fixes π before taking the limit."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-all-horizons",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent scalar analysis of all sufficiently large scalar horizons"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "A fixed prior on the real slope."
+        },
+        {
+          "term": "K(m)",
+          "meaning": "A probability law on trajectories at slope m."
+        },
+        {
+          "term": "Qₙ(m)",
+          "meaning": "Expected pseudo-regret against the optimal endpoint."
+        },
+        {
+          "term": "Hₖ(m)",
+          "meaning": "The scaled cost envelope with prior mean tending to δ/2."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the horizon threshold independently of the experiment",
+        "kind": "all sufficiently large scalar horizons",
+        "steps": [
+          {
+            "title": "Choose the actions",
+            "detail": "Use compactness to select the probe and two endpoints once.",
+            "math": "|z|\\le|a|,\\quad l\\le z\\le h\\quad (z\\in D)",
+            "fallback": "No sign information about m is used."
+          },
+          {
+            "title": "Choose the target and wait",
+            "detail": "Select a positive δ and use the limit of the mean envelope.",
+            "math": "\\int H_{\\lfloor\\sqrt n\\rfloor}\\,d\\pi<\\delta",
+            "fallback": "All sufficiently large integer n satisfy this."
+          },
+          {
+            "title": "Allow the experiment",
+            "detail": "For almost every m apply the trajectory estimate to any compatible law.",
+            "math": "Q_n(m)\\le k H_k(m)",
+            "fallback": "The bound on the right has no K or reward coordinates."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.all_horizon_envelope",
+        "BanditRLProof.RL.FixedPrior.all_horizon_risk",
+        "BanditRLProof.RL.FixedPrior.prior_all_horizons"
+      ],
+      "source_theorems": [
+        {
+          "label": "An eventual bound for the envelope",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int kH_k\\,d\\pi<\\delta\\sqrt n\\quad(n\\ge N)",
+          "fallback": "For fixed a, δ and π the integrated envelope eventually beats δ√n.",
+          "plain": "For fixed a, δ and π the integrated envelope eventually beats δ√n.",
+          "relationship": "Compose the envelope limit with divergence of k, then multiply by the positive index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a compact nonempty D in ℝ and one probability law π on m. Almost every m satisfies |mz| ≤ 1 for all z in D. Let a maximize absolute value in D and let l and h be the minimum and maximum of D. For target δ > 0 and horizon n set k = ⌊√n⌋ and b = δk/4. Starting at S = 0, play a and add its reward while |S| < b. As soon as |S| ≥ b, freeze S and play h if aS > 0, otherwise l. The expected cumulative pseudo-regret at m is Qₙ(m).",
+            "assumptions": "Fix a real probe, a positive coefficient and a probability on real slopes.",
+            "parameters": "Take k = ⌊√n⌋, with n eventually positive.",
+            "guarantee": "For fixed a, δ and π the integrated envelope eventually beats δ√n.",
+            "evaluation": "Which quantities can vary after the large-horizon threshold has been chosen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step does not yet compare actual risks."
+          }
+        },
+        {
+          "label": "Risk at one legal parameter",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "Q_n(m)\\le kH_k(m)",
+          "fallback": "At a legal parameter a compatible trajectory has risk bounded by the envelope for that horizon.",
+          "plain": "At a legal parameter a compatible trajectory has risk bounded by the envelope for that horizon.",
+          "relationship": "Compare against the best endpoint, apply the history estimate and rescale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a compact nonempty D in ℝ and one probability law π on m. Almost every m satisfies |mz| ≤ 1 for all z in D. Let a maximize absolute value in D and let l and h be the minimum and maximum of D. For target δ > 0 and horizon n set k = ⌊√n⌋ and b = δk/4. Starting at S = 0, play a and add its reward while |S| < b. As soon as |S| ≥ b, freeze S and play h if aS > 0, otherwise l. The expected cumulative pseudo-regret at m is Qₙ(m).",
+            "assumptions": "Assume a largest-magnitude probe and both endpoints are in D. Require all |mz| ≤ 1, measurable rewards bounded by one almost surely and conditional mean equal to m times the chosen action under K(m).",
+            "parameters": "Fix n ≥ 1, δ > 0, a Markov kernel and the slope m.",
+            "guarantee": "At a legal parameter a compatible trajectory has risk bounded by the envelope for that horizon.",
+            "evaluation": "Which quantities can vary after the large-horizon threshold has been chosen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For each round, conditioning information must reveal the strictly earlier rewards."
+          }
+        },
+        {
+          "label": "All sufficiently large horizons",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\begin{gathered}\\forall\\delta>0\\ \\exists N\\ \\forall n\\ge N,\\\\ \\int Q_n\\,d\\pi<\\delta\\sqrt n\\end{gathered}",
+          "fallback": "Fix the probe and endpoints first. For each target the same starting horizon works for every compatible experiment at any later integer horizon.",
+          "plain": "Fix the probe and endpoints first. For each target the same starting horizon works for every compatible experiment at any later integer horizon.",
+          "relationship": "Choose the threshold using only the envelope, then integrate the almost-everywhere risk comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a compact nonempty D in ℝ and one probability law π on m. Almost every m satisfies |mz| ≤ 1 for all z in D. Let a maximize absolute value in D and let l and h be the minimum and maximum of D. For target δ > 0 and horizon n set k = ⌊√n⌋ and b = δk/4. Starting at S = 0, play a and add its reward while |S| < b. As soon as |S| ≥ b, freeze S and play h if aS > 0, otherwise l. The expected cumulative pseudo-regret at m is Qₙ(m).",
+            "assumptions": "Take compact nonempty D and a fixed probability π legal for all actions almost everywhere. For π-almost every m the measurable reward coordinates under K(m) are bounded by one almost surely with the required conditional means given information seeing the strict past.",
+            "parameters": "After D and π choose a, l, h. After δ choose N. The space, kernel and rewards may vary with n ≥ N.",
+            "guarantee": "Fix the probe and endpoints first. For each target the same starting horizon works for every compatible experiment at any later integer horizon.",
+            "evaluation": "Which quantities can vary after the large-horizon threshold has been chosen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The target 1/2500 tests a scalar fixed-prior interpretation of the printed lower bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What happens with a negative probe?",
+        "intro": "Use D = [−2,1], a = −2, δ = 1 and n = 3. Here k = 1 and b = 1/4. Give the exact mean as the reward on each round.",
+        "steps": [
+          {
+            "title": "Observe the first sign",
+            "detail": "For m = 1/2 the probe produces a negative reward.",
+            "math": "S=-1,\\quad aS=2>0",
+            "fallback": "The rule now prefers the right endpoint."
+          },
+          {
+            "title": "Count the three rewards",
+            "detail": "The remaining decisions are both 1.",
+            "math": "\\begin{gathered} -1+1/2+1/2=0\\\\ Q_3(1/2)=3(1/2)-0=3/2\\end{gathered}",
+            "fallback": "Only the first round incurs pseudo-regret."
+          },
+          {
+            "title": "Reverse the slope",
+            "detail": "With m = −1/2 the probe returns 1 and remains optimal.",
+            "math": "S=1,\\quad aS=-2,\\quad Q_3(-1/2)=0",
+            "fallback": "Now the rule uses the left endpoint."
+          }
+        ],
+        "takeaway": "The sign test uses the probe times the accumulated reward. Reversing the sign of the probe reverses the interpretation of the reward.",
+        "boundary": "This example verifies the policy at a small nonsquare horizon. It gives no universal starting horizon."
+      },
+      "proof_bridge": {
+        "title": "The common envelope fixes the order of choices",
+        "summary": "The risk is integrable by a bound of 2n, and the envelope is integrable by the bounded charge argument.",
+        "steps": [
+          {
+            "title": "Intersect two full-measure sets",
+            "detail": "Use legality for every decision and compatibility at the chosen horizon.",
+            "math": "Q_n\\le k H_k\\quad \\pi\\text{-almost everywhere}",
+            "fallback": "The exceptional set may depend on the experiment."
+          },
+          {
+            "title": "Integrate the comparison",
+            "detail": "Apply monotonicity to the two integrable functions.",
+            "math": "\\int Q_n\\,d\\pi\\le k\\int H_k\\,d\\pi<k\\delta",
+            "fallback": "The last inequality uses k > 0."
+          },
+          {
+            "title": "Return to the horizon",
+            "detail": "Use the floor inequality.",
+            "math": "k\\delta\\le\\delta\\sqrt n",
+            "fallback": "This retains strictness and covers the integers between squares."
+          }
+        ],
+        "boundary": "The rule depends on δ and n. The threshold may depend on the prior. This result alone gives no single rule with a vanishing normalized risk, no uniform threshold over priors and no higher-dimensional conclusion."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
     }
   ]
 }

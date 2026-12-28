@@ -1,0 +1,181 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SCALAR-ROOT-INDEX-20261229",
+  "route": "reinforcement-learning/chapter-5/scalar-root-index",
+  "frontier_cell": "rl-scalar-root-index",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent scalar analysis of the rounded horizon index, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Round the square root of the horizon without changing the number of observations.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ScalarRootIndex.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.FixedPrior.root_span",
+    "BanditRLProof.RL.FixedPrior.root_diverges",
+    "BanditRLProof.RL.FixedPrior.rescaled_path"
+  ],
+  "source_assumptions": [
+    "For a positive integer n let k = ⌊√n⌋. Fix a probe a, slope m and target δ > 0. Use the barrier b = δk/4 in the probe and stop rule for all n rounds. Write x = |ma| and Hₖ = δ/2 + 2/k + 8kx exp(−δkx/4).",
+    "Real a and m are arbitrary in the estimate. The target coefficient and the horizon must be positive."
+  ],
+  "representation": [
+    "The arithmetic estimate gives a bound on the expression. Applying it to risk still requires a compatible observation law.",
+    "Only the integer index is rounded. The cumulative comparison still spans n decisions."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Bound n in terms of the rounded index, reuse the bounded error charge and integrate an envelope independent of the observation law."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.FixedPrior.rootIndex",
+      "BanditRLProof.RL.FixedPrior.root_span",
+      "BanditRLProof.RL.FixedPrior.scaledEnvelope",
+      "BanditRLProof.RL.FixedPrior.errorCharge"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.FixedPrior.root_span",
+      "BanditRLProof.RL.FixedPrior.root_diverges",
+      "BanditRLProof.RL.FixedPrior.rescaled_path",
+      "BanditRLProof.RL.FixedPrior.rootIndex",
+      "BanditRLProof.RL.FixedPrior.scaledEnvelope"
+    ],
+    "known_consumers": [
+      "Tests.ScalarRootIndexCanary.zero_index",
+      "Tests.ScalarRootIndexCanary.round_three",
+      "Tests.ScalarRootIndexCanary.last_before_seventeen",
+      "Tests.ScalarRootIndexCanary.at_seventeen",
+      "Tests.ScalarRootIndexCanary.positive_gap",
+      "Tests.ScalarRootIndexCanary.tail_sixteen",
+      "Tests.ScalarRootIndexCanary.zero_signal_estimate"
+    ],
+    "planned_consumers": [
+      "Next prove integrability for a fixed prior."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use a single index in both the barrier and the envelope."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-scalar-root-index",
+    "blind_decoder": "The independent reconstruction retains the full horizon, a fixed prior, the positive target coefficient and a threshold chosen before the trajectory kernel. Packet SHA256 values cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156",
+    "source_reviewer": "The independent review checked the rounding, integrability and order of choices. For each compatible experiment, the conditional risk bound holds for almost every slope. The exceptional set may depend on the experiment.",
+    "remaining_semantic_delta": "The arithmetic estimate gives a bound on the expression. Applying it to risk still requires a compatible observation law. Only the integer index is rounded. The cumulative comparison still spans n decisions."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "An estimate along squares leaves open the integer horizons between them. The stopping rule can round its barrier while retaining all n observations.",
+    "focus_targets": [
+      "BanditRLProof.RL.FixedPrior.root_span",
+      "BanditRLProof.RL.FixedPrior.root_diverges",
+      "BanditRLProof.RL.FixedPrior.rescaled_path"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can we round the threshold and still play all n rounds?",
+    "banditrlwiki": "no-change-with-reason: This auxiliary calculation extends the square-horizon argument for one fixed scalar prior. The rule knows the horizon and target coefficient. The eventual threshold can depend on the prior. Higher dimensions, moving priors and the full source claim remain separate.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This is an auxiliary estimate for the scalar interpretation.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ScalarRootIndex",
+      "python -B -m unittest tools.test_book_registry",
+      "What is lost when n is replaced by an upper bound in the error term?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ScalarRootIndex.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-scalar-root-index:cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156"
+      ],
+      "expected_information_gain": "Round the square root of the horizon without changing the number of observations.",
+      "shared_verified_context_digest": "cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Substitute the threshold and use k > 0.",
+      "selection_reason": "Use a single index in both the barrier and the envelope."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent scalar analysis of the rounded horizon index",
+        "Decision set and conditional rewards"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.FixedPrior.root_span",
+        "BanditRLProof.RL.FixedPrior.root_diverges",
+        "BanditRLProof.RL.FixedPrior.rescaled_path"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

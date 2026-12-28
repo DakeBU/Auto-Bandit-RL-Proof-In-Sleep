@@ -55726,6 +55726,183 @@
         "BanditRL.OnlineLower.bounded_remainder",
         "BanditRL.OnlineLower.rate_decomposition"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.root_span",
+      "title": "Positive rounded index",
+      "chapter": "rl-scalar-root-index",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For every positive n the index is positive and controls n from above after squaring.",
+      "math": "1\\le k\\le\\sqrt n,\\qquad n\\le4k^2",
+      "intuition": "Combine the floor inequalities with k + 1 ≤ 2k.",
+      "why": "The rounded index controls a threshold. Even when n lies between squares, the cost calculation includes each of the n rewards.",
+      "position": "Positive rounded index",
+      "proof_idea": "Combine the floor inequalities with k + 1 ≤ 2k.",
+      "lean_notes": "The positivity premise excludes k = 0.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.rootIndex"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.root_diverges",
+      "title": "The index diverges",
+      "chapter": "rl-scalar-root-index",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The integer index tends to infinity over all natural horizons.",
+      "math": "\\lfloor\\sqrt n\\rfloor\\to\\infty",
+      "intuition": "Compose the natural cast, square root and floor limits.",
+      "why": "The rounded index controls a threshold. Even when n lies between squares, the cost calculation includes each of the n rewards.",
+      "position": "The index diverges",
+      "proof_idea": "Compose the natural cast, square root and floor limits.",
+      "lean_notes": "Repeating a value over a finite interval is compatible with divergence.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.rootIndex"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.rescaled_path",
+      "title": "Scaled trajectory estimate",
+      "chapter": "rl-scalar-root-index",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The full length error and the probe cost fit inside k times the scaled envelope.",
+      "math": "2(b+1)+2nx e^{-bx}\\le kH_k(m)",
+      "intuition": "Use n ≤ 4k² and rewrite the exponential as the existing charge.",
+      "why": "The rounded index controls a threshold. Even when n lies between squares, the cost calculation includes each of the n rewards.",
+      "position": "Scaled trajectory estimate",
+      "proof_idea": "Use n ≤ 4k² and rewrite the exponential as the existing charge.",
+      "lean_notes": "The mean magnitude x can be zero.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.root_span",
+        "BanditRLProof.RL.FixedPrior.scaledEnvelope",
+        "BanditRLProof.RL.FixedPrior.errorCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.scaled_charge_integrable",
+      "title": "Integrable error term",
+      "chapter": "rl-scalar-scaled-envelope",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The rescaled charge is integrable against any probability law on the slope.",
+      "math": "C_k(2500\\delta|ma|)\\in L^1(\\pi(dm))",
+      "intuition": "Use measurability and the constant bound 10000.",
+      "why": "The charge is uniformly bounded even when the prior has heavy tails. Its average vanishes for every fixed probability law, leaving δ/2.",
+      "position": "Integrable error term",
+      "proof_idea": "Use measurability and the constant bound 10000.",
+      "lean_notes": "The argument is nonnegative for every slope.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.errorCharge",
+        "BanditRLProof.RL.FixedPrior.charge_uniform"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.scaled_integrable",
+      "title": "Integrable envelope",
+      "chapter": "rl-scalar-scaled-envelope",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every scaled envelope has a finite prior integral.",
+      "math": "H_k\\in L^1(\\pi)",
+      "intuition": "Add a constant to a constant multiple of the integrable charge.",
+      "why": "The charge is uniformly bounded even when the prior has heavy tails. Its average vanishes for every fixed probability law, leaving δ/2.",
+      "position": "Integrable envelope",
+      "proof_idea": "Add a constant to a constant multiple of the integrable charge.",
+      "lean_notes": "Lean defines division at k = 0. The application to positive horizons uses k ≥ 1.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.scaledEnvelope",
+        "BanditRLProof.RL.FixedPrior.scaled_charge_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.scaled_average",
+      "title": "Half of the target",
+      "chapter": "rl-scalar-scaled-envelope",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The mean envelope tends to half the target coefficient.",
+      "math": "\\lim_{k\\to\\infty}\\int H_k\\,d\\pi=\\delta/2",
+      "intuition": "Apply the existing prior decay result to the measurable rescaled signal.",
+      "why": "The charge is uniformly bounded even when the prior has heavy tails. Its average vanishes for every fixed probability law, leaving δ/2.",
+      "position": "Half of the target",
+      "proof_idea": "Apply the existing prior decay result to the measurable rescaled signal.",
+      "lean_notes": "No moment assumption enters the bound.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.scaledEnvelope",
+        "BanditRLProof.RL.FixedPrior.fixed_prior_decay",
+        "BanditRLProof.RL.FixedPrior.scaled_charge_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.all_horizon_envelope",
+      "title": "An eventual bound for the envelope",
+      "chapter": "rl-scalar-all-horizons",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For fixed a, δ and π the integrated envelope eventually beats δ√n.",
+      "math": "\\int kH_k\\,d\\pi<\\delta\\sqrt n\\quad(n\\ge N)",
+      "intuition": "Compose the envelope limit with divergence of k, then multiply by the positive index.",
+      "why": "Fix a positive coefficient. At every sufficiently large integer horizon the prior mean risk falls strictly below that coefficient times √n. This starting horizon is uniform over compatible measurable experiments.",
+      "position": "An eventual bound for the envelope",
+      "proof_idea": "Compose the envelope limit with divergence of k, then multiply by the positive index.",
+      "lean_notes": "This step does not yet compare actual risks.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.scaled_average",
+        "BanditRLProof.RL.FixedPrior.root_diverges",
+        "BanditRLProof.RL.FixedPrior.root_span"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.all_horizon_risk",
+      "title": "Risk at one legal parameter",
+      "chapter": "rl-scalar-all-horizons",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At a legal parameter a compatible trajectory has risk bounded by the envelope for that horizon.",
+      "math": "Q_n(m)\\le kH_k(m)",
+      "intuition": "Compare against the best endpoint, apply the history estimate and rescale.",
+      "why": "Fix a positive coefficient. At every sufficiently large integer horizon the prior mean risk falls strictly below that coefficient times √n. This starting horizon is uniform over compatible measurable experiments.",
+      "position": "Risk at one legal parameter",
+      "proof_idea": "Compare against the best endpoint, apply the history estimate and rescale.",
+      "lean_notes": "For each round, conditioning information must reveal the strictly earlier rewards.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.best_end_optimal",
+        "BanditRLProof.RL.FixedPrior.history_cost",
+        "BanditRLProof.RL.FixedPrior.root_span",
+        "BanditRLProof.RL.FixedPrior.rescaled_path"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.prior_all_horizons",
+      "title": "All sufficiently large horizons",
+      "chapter": "rl-scalar-all-horizons",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Fix the probe and endpoints first. For each target the same starting horizon works for every compatible experiment at any later integer horizon.",
+      "math": "\\begin{gathered}\\forall\\delta>0\\ \\exists N\\ \\forall n\\ge N,\\\\ \\int Q_n\\,d\\pi<\\delta\\sqrt n\\end{gathered}",
+      "intuition": "Choose the threshold using only the envelope, then integrate the almost-everywhere risk comparison.",
+      "why": "Fix a positive coefficient. At every sufficiently large integer horizon the prior mean risk falls strictly below that coefficient times √n. This starting horizon is uniform over compatible measurable experiments.",
+      "position": "All sufficiently large horizons",
+      "proof_idea": "Choose the threshold using only the envelope, then integrate the almost-everywhere risk comparison.",
+      "lean_notes": "The target 1/2500 tests a scalar fixed-prior interpretation of the printed lower bound.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.compact_actions",
+        "BanditRLProof.RL.FixedPrior.all_horizon_envelope",
+        "BanditRLProof.RL.FixedPrior.scalar_risk_integrable",
+        "BanditRLProof.RL.FixedPrior.scaled_integrable",
+        "BanditRLProof.RL.FixedPrior.all_horizon_risk"
+      ]
     }
   ]
 }

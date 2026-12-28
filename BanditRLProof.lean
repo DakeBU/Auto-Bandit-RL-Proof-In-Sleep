@@ -1585,3 +1585,6 @@ import BanditRLProof.OnlineUnconstrainedRate
 import BanditRLProof.OnlinePenaltyLimit
 import BanditRLProof.OnlineBudgetLimit
 import BanditRLProof.OnlineRateLimit
+import BanditRLProof.RL.ScalarRootIndex
+import BanditRLProof.RL.ScalarScaledEnvelope
+import BanditRLProof.RL.ScalarAllHorizons
