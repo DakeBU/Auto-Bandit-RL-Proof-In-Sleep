@@ -1552,3 +1552,6 @@ import BanditRLProof.RL.ScalarRisk
 import BanditRLProof.RL.ScalarPast
 import BanditRLProof.RL.ScalarPathCost
 import BanditRLProof.RL.ScalarHistory
+import BanditRLProof.RL.ScalarComparator
+import BanditRLProof.RL.ScalarRiskIntegral
+import BanditRLProof.RL.ScalarExperiment

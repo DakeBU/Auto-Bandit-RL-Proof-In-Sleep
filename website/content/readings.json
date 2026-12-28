@@ -153511,6 +153511,555 @@
           "sections": "Decision set and conditional rewards"
         }
       ]
+    },
+    {
+      "slug": "rl-scalar-comparator",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 67 / PDF p. 79",
+        "pdf_page": 79,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The regret comparator in Section 5.2"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Decision set."
+        },
+        {
+          "term": "l,h",
+          "meaning": "Attained lower and upper endpoints."
+        },
+        {
+          "term": "m",
+          "meaning": "Unknown scalar slope."
+        },
+        {
+          "term": "y(m)",
+          "meaning": "Maximizer selected for analysis."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the comparator",
+        "kind": "A measurable comparator",
+        "steps": [
+          {
+            "title": "Nonnegative slope",
+            "detail": "Choose the upper endpoint, including at a tie.",
+            "math": "m\\ge0\\ \\Rightarrow\\ y(m)=h",
+            "fallback": "All actions tie at zero."
+          },
+          {
+            "title": "Negative slope",
+            "detail": "Order reverses after multiplication.",
+            "math": "m<0\\ \\Rightarrow\\ y(m)=l",
+            "fallback": "Both endpoints might be positive."
+          },
+          {
+            "title": "Check the selection",
+            "detail": "The two branches are constants on measurable sets.",
+            "math": "y:\\mathbb R\\to\\mathbb R",
+            "fallback": "The parameter selects the branch."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.best_end_measurable",
+        "BanditRLProof.RL.FixedPrior.best_end_optimal"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable endpoint",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "y:\\mathbb R\\to\\mathbb R\\ \\text{measurable}",
+          "fallback": "Switching endpoints at slope zero defines a measurable real function.",
+          "plain": "Switching endpoints at slope zero defines a measurable real function.",
+          "relationship": "Use the measurable nonnegative half-line to separate two constant functions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real decision set D contains its lower and upper endpoints l and h. At parameter m its mean objective is the linear function z ↦ mz.",
+            "assumptions": "The two endpoint values are fixed real numbers.",
+            "parameters": "The input is the real parameter.",
+            "guarantee": "Switching endpoints at slope zero defines a measurable real function.",
+            "evaluation": "Why can the comparator depend on the parameter while the learner cannot use it as input?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The construction alone needs no order between the endpoints."
+          }
+        },
+        {
+          "label": "Optimal endpoint",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "y(m)\\in D,\\quad \\forall z\\in D,\\ mz\\le my(m)",
+          "fallback": "The selected endpoint belongs to the decision set and maximizes the linear mean.",
+          "plain": "The selected endpoint belongs to the decision set and maximizes the linear mean.",
+          "relationship": "For negative slopes reverse the lower bound. Otherwise use the upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real decision set D contains its lower and upper endpoints l and h. At parameter m its mean objective is the linear function z ↦ mz.",
+            "assumptions": "The proposed endpoints belong to D and bound all its members.",
+            "parameters": "A decision set of real numbers and a real parameter.",
+            "guarantee": "The selected endpoint belongs to the decision set and maximizes the linear mean.",
+            "evaluation": "Why can the comparator depend on the parameter while the learner cannot use it as input?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The upper endpoint is selected at zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Both actions are positive",
+        "intro": "Take endpoints 2 and 3 and consider the three possible slope signs.",
+        "steps": [
+          {
+            "title": "Increasing",
+            "detail": "The upper action has the larger mean.",
+            "math": "m=1/3,\\quad y(m)=3",
+            "fallback": "The optimal mean is one."
+          },
+          {
+            "title": "Decreasing",
+            "detail": "The lower action incurs a smaller negative mean in magnitude.",
+            "math": "m=-1/3,\\quad y(m)=2",
+            "fallback": "The optimal mean is −2/3."
+          },
+          {
+            "title": "Flat",
+            "detail": "At zero the tie rule selects the upper action.",
+            "math": "m=0,\\quad y(m)=3",
+            "fallback": "The best mean is zero."
+          }
+        ],
+        "takeaway": "The sign determines the better endpoint even when both endpoints are positive.",
+        "boundary": "The tie rule is a convention for the comparator."
+      },
+      "proof_bridge": {
+        "title": "An order argument",
+        "summary": "Use only membership of the endpoints and their bounds on every action.",
+        "steps": [
+          {
+            "title": "Bound the action",
+            "detail": "Each action lies between the two endpoints.",
+            "math": "l\\le z\\le h",
+            "fallback": "There is no interval or convexity requirement."
+          },
+          {
+            "title": "Multiply",
+            "detail": "In the increasing case preserve the inequality.",
+            "math": "0\\le m\\ \\Rightarrow\\ mz\\le mh",
+            "fallback": "The upper endpoint is admissible."
+          },
+          {
+            "title": "Reverse",
+            "detail": "In the decreasing case reverse the lower bound.",
+            "math": "m<0\\ \\Rightarrow\\ mz\\le ml",
+            "fallback": "The lower endpoint is admissible."
+          }
+        ],
+        "boundary": "Existence of actual endpoints is an assumption here. A nonempty compact set supplies them."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "sections": "Theorem 5.5"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-risk-integral",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "K(m)",
+          "meaning": "Probability law on trajectories indexed measurably by m."
+        },
+        {
+          "term": "L_n",
+          "meaning": "Comparison of linear means on one trajectory."
+        },
+        {
+          "term": "Q(m)",
+          "meaning": "Integral of that comparison under K(m)."
+        },
+        {
+          "term": "π",
+          "meaning": "Prior distribution of the parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Integrate in two stages",
+        "kind": "A measurable scalar risk",
+        "steps": [
+          {
+            "title": "Fix a parameter",
+            "detail": "The optimal endpoint is a measurable function of m.",
+            "math": "L_n(m,\\omega)=nmy(m)-\\sum_{i<n}mJ_i(\\omega)",
+            "fallback": "Rewards are functions of the trajectory coordinate."
+          },
+          {
+            "title": "Integrate over the trajectory",
+            "detail": "Use the probability law for that parameter.",
+            "math": "Q(m)=\\int L_n(m,\\omega)\\,K(m,d\\omega)",
+            "fallback": "A probability kernel here need not describe a Markov chain in time."
+          },
+          {
+            "title": "Integrate over the prior",
+            "detail": "Use the same legality condition for every chosen action.",
+            "math": "\\int Q(m)\\,\\pi(dm)",
+            "fallback": "The path bound controls the outer integral."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.joint_path_measurable",
+        "BanditRLProof.RL.FixedPrior.scalar_risk_measurable",
+        "BanditRLProof.RL.FixedPrior.path_cap",
+        "BanditRLProof.RL.FixedPrior.scalar_risk_cap",
+        "BanditRLProof.RL.FixedPrior.scalar_risk_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Joint path measurability",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(m,\\omega)\\mapsto L_n(m,\\omega)",
+          "fallback": "The path comparison against the selected endpoint is jointly measurable.",
+          "plain": "The path comparison against the selected endpoint is jointly measurable.",
+          "relationship": "Combine the two measurable projections with the endpoint and pre-observation decisions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let K(m) be a probability kernel from the parameter to a sample space. Measurable coordinates on that space supply the rewards. Each trajectory determines decisions through a common rule, while the comparator can depend on m.",
+            "assumptions": "Each reward coordinate is measurable.",
+            "parameters": "Fixed actions, threshold, horizon and a sample space.",
+            "guarantee": "The path comparison against the selected endpoint is jointly measurable.",
+            "evaluation": "How does a bound on action means replace a moment assumption on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This property does not require a trajectory law."
+          }
+        },
+        {
+          "label": "Measurable expected cost",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "m\\mapsto Q(m)\\ \\text{measurable}",
+          "fallback": "Integration under the parameter-indexed kernel gives a measurable risk.",
+          "plain": "Integration under the parameter-indexed kernel gives a measurable risk.",
+          "relationship": "Integrate the jointly measurable path expression against the probability kernel.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let K(m) be a probability kernel from the parameter to a sample space. Measurable coordinates on that space supply the rewards. Each trajectory determines decisions through a common rule, while the comparator can depend on m.",
+            "assumptions": "The law is a probability kernel and all rewards are measurable.",
+            "parameters": "A real parameter and a common trajectory space.",
+            "guarantee": "Integration under the parameter-indexed kernel gives a measurable risk.",
+            "evaluation": "How does a bound on action means replace a moment assumption on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step concerns measurability. A separate bound gives integrability."
+          }
+        },
+        {
+          "label": "Path cap",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\lvert L_n\\rvert\\le 2n",
+          "fallback": "For any admissible comparator, the absolute comparison is at most twice the horizon on each path.",
+          "plain": "For any admissible comparator, the absolute comparison is at most twice the horizon on each path.",
+          "relationship": "Bound both means by one at every decision and sum the absolute gaps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let K(m) be a probability kernel from the parameter to a sample space. Measurable coordinates on that space supply the rewards. Each trajectory determines decisions through a common rule, while the comparator can depend on m.",
+            "assumptions": "The probe, endpoints and comparator belong to D. Every action mean has magnitude at most one.",
+            "parameters": "Any scalar parameter, threshold, sequence and horizon.",
+            "guarantee": "For any admissible comparator, the absolute comparison is at most twice the horizon on each path.",
+            "evaluation": "How does a bound on action means replace a moment assumption on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No stochastic information is needed for this cap."
+          }
+        },
+        {
+          "label": "Kernel risk cap",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "L_n\\in L^1(K(m)),\\quad \\lvert Q(m)\\rvert\\le 2n",
+          "fallback": "The path comparison is integrable and its expectation has magnitude at most twice the horizon.",
+          "plain": "The path comparison is integrable and its expectation has magnitude at most twice the horizon.",
+          "relationship": "Apply the path cap under the probability kernel with a comparator equal to one of the two endpoints.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let K(m) be a probability kernel from the parameter to a sample space. Measurable coordinates on that space supply the rewards. Each trajectory determines decisions through a common rule, while the comparator can depend on m.",
+            "assumptions": "The probe and endpoints are in D. All action means are legal, every reward is measurable and K is a probability kernel.",
+            "parameters": "A parameter and a finite horizon.",
+            "guarantee": "The path comparison is integrable and its expectation has magnitude at most twice the horizon.",
+            "evaluation": "How does a bound on action means replace a moment assumption on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Optimality of the endpoint is unnecessary for this bound."
+          }
+        },
+        {
+          "label": "Prior integrability",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "Q\\in L^1(\\pi)",
+          "fallback": "The expected cost is integrable with respect to the prior.",
+          "plain": "The expected cost is integrable with respect to the prior.",
+          "relationship": "Use kernel measurability and the uniform bound on the prior-almost-everywhere set of legal means.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let K(m) be a probability kernel from the parameter to a sample space. Measurable coordinates on that space supply the rewards. Each trajectory determines decisions through a common rule, while the comparator can depend on m.",
+            "assumptions": "A probability prior makes all action means legal almost everywhere. The probe and endpoints belong to D, the kernel is a probability kernel and rewards are measurable.",
+            "parameters": "The threshold, measurable reward sequence and finite horizon.",
+            "guarantee": "The expected cost is integrable with respect to the prior.",
+            "evaluation": "How does a bound on action means replace a moment assumption on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No separate moment condition on the parameter is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A sharp one-round cap",
+        "intro": "Take D={−1,1}, probe 1, threshold one and parameter −1.",
+        "steps": [
+          {
+            "title": "Identify the comparator",
+            "detail": "The maximizing action is −1.",
+            "math": "my(m)=(-1)(-1)=1",
+            "fallback": "Its mean is one."
+          },
+          {
+            "title": "Test",
+            "detail": "The first action is 1.",
+            "math": "mJ_0=(-1)(1)=-1",
+            "fallback": "Its mean is minus one."
+          },
+          {
+            "title": "Compare",
+            "detail": "The gap attains the full bound.",
+            "math": "L_1=1-(-1)=2",
+            "fallback": "This value holds on every trajectory."
+          }
+        ],
+        "takeaway": "The absolute bound cannot be reduced uniformly for one round.",
+        "boundary": "For D={0} the opposite extreme occurs. Every mean and every comparison vanish for every real parameter."
+      },
+      "proof_bridge": {
+        "title": "Measurability and domination",
+        "summary": "The finite path sum is a function of the parameter and the trajectory. A measurable kernel integrates out the trajectory.",
+        "steps": [
+          {
+            "title": "Compose measurable functions",
+            "detail": "Use both coordinate projections and the measurable endpoint and actions.",
+            "math": "(m,\\omega)\\mapsto L_n(m,\\omega)",
+            "fallback": "Finite sums preserve measurability."
+          },
+          {
+            "title": "Bound the difference",
+            "detail": "Each legal action mean lies between −1 and 1.",
+            "math": "\\lvert my-mJ_i\\rvert\\le 2",
+            "fallback": "The bound applies separately at each time."
+          },
+          {
+            "title": "Bound both integrals",
+            "detail": "Sum and average the same pointwise estimate.",
+            "math": "\\lvert Q(m)\\rvert\\le\\int |L_n|\\,dK(m)\\le 2n",
+            "fallback": "A constant is integrable under the prior."
+          }
+        ],
+        "boundary": "Legality is required simultaneously for all actions for almost every parameter."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-experiment",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "K_k",
+          "meaning": "Trajectory kernel for horizon k squared."
+        },
+        {
+          "term": "r_{k,i}",
+          "meaning": "Reward coordinate for experiment k at round i."
+        },
+        {
+          "term": "Q_k",
+          "meaning": "Inner expected path comparison."
+        },
+        {
+          "term": "π",
+          "meaning": "Single fixed prior over scalar parameters."
+        }
+      ],
+      "algorithm": {
+        "title": "Set up the experiments",
+        "kind": "A kernel comparison",
+        "steps": [
+          {
+            "title": "Choose the actions",
+            "detail": "Use extrema of the same decision set at every horizon.",
+            "math": "\\lvert a\\rvert=\\max_{z\\in D}\\lvert z\\rvert",
+            "fallback": "Both endpoints are fixed as well."
+          },
+          {
+            "title": "Fix the family",
+            "detail": "For each k supply a probability kernel and measurable observation coordinates.",
+            "math": "K_k(m),\\qquad r_{k,i}(\\omega)",
+            "fallback": "The law may vary with m and k."
+          },
+          {
+            "title": "Verify the reward means",
+            "detail": "At every required round condition on information that contains all earlier rewards.",
+            "math": "\\mathbb E[r_{k,i}\\mid G_i]=mJ_i",
+            "fallback": "The rewards must also be bounded by one in magnitude."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.kernel_square_comparison"
+      ],
+      "source_theorems": [
+        {
+          "label": "Comparison for each family",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int Q_k\\,d\\pi<k/2500\\quad\\text{eventually}",
+          "fallback": "A fixed probe of largest magnitude and the two endpoints give an eventual strict comparison for each compatible family of experiments at square horizons.",
+          "plain": "A fixed probe of largest magnitude and the two endpoints give an eventual strict comparison for each compatible family of experiments at square horizons.",
+          "relationship": "Supply the associated risk, optimal comparator, path law and observed mean tests to the represented risk comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a common nonempty compact set of real actions and a probability prior legal for all actions almost everywhere. On one nonempty measurable space take a parameter-indexed probability kernel and measurable reward coordinates for each k. At horizon k squared use barrier b=k/10000.",
+            "assumptions": "Use the fixed compact set and legal prior above. For every k at least sixteen set b=k/10000. For almost every parameter and each i below k squared, rewards have magnitude at most one and conditional mean mJᵢ almost surely. The conditioning sigma algebra contains all preceding rewards.",
+            "parameters": "A common nonempty sample space, a probability kernel for each horizon and measurable reward coordinates.",
+            "guarantee": "A fixed probe of largest magnitude and the two endpoints give an eventual strict comparison for each compatible family of experiments at square horizons.",
+            "evaluation": "Can the starting point in this statement be chosen before the entire family of kernels?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The starting point is quantified after the experiment family."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A deterministic trajectory kernel",
+        "intro": "Let D={1}, let the prior concentrate on the interval [−1,1], and take the trajectory space to be the real line.",
+        "steps": [
+          {
+            "title": "Set the law",
+            "detail": "Concentrate every trajectory at the parameter.",
+            "math": "K_k(m)=\\delta_m",
+            "fallback": "This is a measurable probability kernel."
+          },
+          {
+            "title": "Use the identity coordinate",
+            "detail": "Every reward equals the parameter almost surely.",
+            "math": "r_{k,i}(\\omega)=\\omega=m\\quad K_k(m)\\text{-a.s.}",
+            "fallback": "The chosen action is always 1."
+          },
+          {
+            "title": "Check performance",
+            "detail": "Every available action is optimal.",
+            "math": "Q_k(m)=0",
+            "fallback": "The average comparison is strict for positive k."
+          }
+        ],
+        "takeaway": "The kernel supplies an actual family satisfying the required conditions.",
+        "boundary": "The action set here has just one member. This example does not establish feasibility for every action set."
+      },
+      "proof_bridge": {
+        "title": "Construct the witnesses",
+        "summary": "Use the probability law supplied by the kernel at the current parameter and horizon.",
+        "steps": [
+          {
+            "title": "Choose the comparator",
+            "detail": "The measurable endpoint maximizes the linear mean.",
+            "math": "my(m)=\\max_{z\\in D} mz",
+            "fallback": "This comparison is made by the analyst."
+          },
+          {
+            "title": "Identify the expectation",
+            "detail": "The path integral is the sum of expected comparator costs.",
+            "math": "Q_k(m)=\\sum_{i<k^2}\\int C_i\\,dK_k(m)",
+            "fallback": "Conditioning on the past gives the observed drift tests."
+          },
+          {
+            "title": "Average",
+            "detail": "Integrability permits the represented risk comparison.",
+            "math": "\\int Q_k\\,d\\pi<k/2500\\quad\\text{eventually}",
+            "fallback": "Hold the prior fixed."
+          }
+        ],
+        "boundary": "This proof takes the family as input before producing an eventual comparison. A uniform starting point needs an additional argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
     }
   ]
 }

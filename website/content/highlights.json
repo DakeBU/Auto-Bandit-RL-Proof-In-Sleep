@@ -53822,6 +53822,154 @@
         "BanditRLProof.RL.FixedPrior.scalar_expected_cost",
         "BanditRLProof.RL.FixedPrior.history_test"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.best_end_measurable",
+      "title": "Measurable endpoint",
+      "chapter": "rl-scalar-comparator",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Switching endpoints at slope zero defines a measurable real function.",
+      "math": "y:\\mathbb R\\to\\mathbb R\\ \\text{measurable}",
+      "intuition": "Use the measurable nonnegative half-line to separate two constant functions.",
+      "why": "A nonnegative slope selects the upper endpoint. A negative slope selects the lower endpoint. This piecewise rule gives a measurable comparator for the regret calculation.",
+      "position": "Measurable endpoint",
+      "proof_idea": "Use the measurable nonnegative half-line to separate two constant functions.",
+      "lean_notes": "The construction alone needs no order between the endpoints.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.best_end_optimal",
+      "title": "Optimal endpoint",
+      "chapter": "rl-scalar-comparator",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The selected endpoint belongs to the decision set and maximizes the linear mean.",
+      "math": "y(m)\\in D,\\quad \\forall z\\in D,\\ mz\\le my(m)",
+      "intuition": "For negative slopes reverse the lower bound. Otherwise use the upper bound.",
+      "why": "A nonnegative slope selects the upper endpoint. A negative slope selects the lower endpoint. This piecewise rule gives a measurable comparator for the regret calculation.",
+      "position": "Optimal endpoint",
+      "proof_idea": "For negative slopes reverse the lower bound. Otherwise use the upper bound.",
+      "lean_notes": "The upper endpoint is selected at zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.joint_path_measurable",
+      "title": "Joint path measurability",
+      "chapter": "rl-scalar-risk-integral",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The path comparison against the selected endpoint is jointly measurable.",
+      "math": "(m,\\omega)\\mapsto L_n(m,\\omega)",
+      "intuition": "Combine the two measurable projections with the endpoint and pre-observation decisions.",
+      "why": "First integrate the joint path cost at a fixed parameter. This gives a measurable risk function. For legal parameters the path cost has magnitude at most twice the horizon, so the outer integral exists under a legal prior.",
+      "position": "Joint path measurability",
+      "proof_idea": "Combine the two measurable projections with the endpoint and pre-observation decisions.",
+      "lean_notes": "This property does not require a trajectory law.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.action_past",
+        "BanditRLProof.RL.FixedPrior.best_end_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.scalar_risk_measurable",
+      "title": "Measurable expected cost",
+      "chapter": "rl-scalar-risk-integral",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Integration under the parameter-indexed kernel gives a measurable risk.",
+      "math": "m\\mapsto Q(m)\\ \\text{measurable}",
+      "intuition": "Integrate the jointly measurable path expression against the probability kernel.",
+      "why": "First integrate the joint path cost at a fixed parameter. This gives a measurable risk function. For legal parameters the path cost has magnitude at most twice the horizon, so the outer integral exists under a legal prior.",
+      "position": "Measurable expected cost",
+      "proof_idea": "Integrate the jointly measurable path expression against the probability kernel.",
+      "lean_notes": "This step concerns measurability. A separate bound gives integrability.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.joint_path_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.path_cap",
+      "title": "Path cap",
+      "chapter": "rl-scalar-risk-integral",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For any admissible comparator, the absolute comparison is at most twice the horizon on each path.",
+      "math": "\\lvert L_n\\rvert\\le 2n",
+      "intuition": "Bound both means by one at every decision and sum the absolute gaps.",
+      "why": "First integrate the joint path cost at a fixed parameter. This gives a measurable risk function. For legal parameters the path cost has magnitude at most twice the horizon, so the outer integral exists under a legal prior.",
+      "position": "Path cap",
+      "proof_idea": "Bound both means by one at every decision and sum the absolute gaps.",
+      "lean_notes": "No stochastic information is needed for this cap.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.path_cost_sum",
+        "BanditRLProof.RL.FixedPrior.admissible_choice"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.scalar_risk_cap",
+      "title": "Kernel risk cap",
+      "chapter": "rl-scalar-risk-integral",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The path comparison is integrable and its expectation has magnitude at most twice the horizon.",
+      "math": "L_n\\in L^1(K(m)),\\quad \\lvert Q(m)\\rvert\\le 2n",
+      "intuition": "Apply the path cap under the probability kernel with a comparator equal to one of the two endpoints.",
+      "why": "First integrate the joint path cost at a fixed parameter. This gives a measurable risk function. For legal parameters the path cost has magnitude at most twice the horizon, so the outer integral exists under a legal prior.",
+      "position": "Kernel risk cap",
+      "proof_idea": "Apply the path cap under the probability kernel with a comparator equal to one of the two endpoints.",
+      "lean_notes": "Optimality of the endpoint is unnecessary for this bound.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.path_integrable",
+        "BanditRLProof.RL.FixedPrior.path_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.scalar_risk_integrable",
+      "title": "Prior integrability",
+      "chapter": "rl-scalar-risk-integral",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The expected cost is integrable with respect to the prior.",
+      "math": "Q\\in L^1(\\pi)",
+      "intuition": "Use kernel measurability and the uniform bound on the prior-almost-everywhere set of legal means.",
+      "why": "First integrate the joint path cost at a fixed parameter. This gives a measurable risk function. For legal parameters the path cost has magnitude at most twice the horizon, so the outer integral exists under a legal prior.",
+      "position": "Prior integrability",
+      "proof_idea": "Use kernel measurability and the uniform bound on the prior-almost-everywhere set of legal means.",
+      "lean_notes": "No separate moment condition on the parameter is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.scalar_risk_measurable",
+        "BanditRLProof.RL.FixedPrior.scalar_risk_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.kernel_square_comparison",
+      "title": "Comparison for each family",
+      "chapter": "rl-scalar-experiment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A fixed probe of largest magnitude and the two endpoints give an eventual strict comparison for each compatible family of experiments at square horizons.",
+      "math": "\\int Q_k\\,d\\pi<k/2500\\quad\\text{eventually}",
+      "intuition": "Supply the associated risk, optimal comparator, path law and observed mean tests to the represented risk comparison.",
+      "why": "Select the actions before the experiment family. For each compatible family, the average of the scalar risk eventually lies below the comparison value on square horizons. The starting point may depend on the family in this result.",
+      "position": "Comparison for each family",
+      "proof_idea": "Supply the associated risk, optimal comparator, path law and observed mean tests to the represented risk comparison.",
+      "lean_notes": "The starting point is quantified after the experiment family.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.scalar_prior_test",
+        "BanditRLProof.RL.FixedPrior.scalar_risk_integrable",
+        "BanditRLProof.RL.FixedPrior.best_end_optimal",
+        "BanditRLProof.RL.FixedPrior.path_integral",
+        "BanditRLProof.RL.FixedPrior.history_test"
+      ]
     }
   ]
 }

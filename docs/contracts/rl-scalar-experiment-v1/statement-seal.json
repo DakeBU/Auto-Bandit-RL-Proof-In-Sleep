@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a common nonempty compact set of real actions and a probability prior legal for all actions almost everywhere. On one nonempty measurable space take a parameter-indexed probability kernel and measurable reward coordinates for each k. At horizon k squared use barrier b=k/10000.",
+    "Each family is defined on a single nonempty measurable sample space."
+  ],
+  "representation": [
+    "This proof takes the family as input before producing an eventual comparison. A uniform starting point needs an additional argument.",
+    "Use measurable reward coordinates on that space and a probability kernel in the parameter."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.kernel_square_comparison": {
+      "header": "theorem kernel_square_comparison {Ω : Type*} [mΩ : MeasurableSpace Ω] [Nonempty Ω]\n    (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, (∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h) ∧\n      ∀ K : ℕ → Kernel ℝ Ω, (∀ k, IsMarkovKernel (K k)) →\n      ∀ r : ℕ → ℕ → Ω → ℝ, (∀ k i, Measurable (r k i)) →\n      (∀ k : ℕ, 16 ≤ k → ∀ᵐ m ∂π, ∀ i < k^2,\n        (∀ᵐ ω ∂(K k m), |r k i ω| ≤ 1) ∧\n        ∃ G : MeasurableSpace Ω, G ≤ mΩ ∧ (∀ t < i, Measurable[G] (r k t)) ∧\n          ((K k m)[r k i | G] =ᵐ[K k m] fun ω =>\n            m*scalarAction a l h ((k:ℝ)/10000) (beforeSum ((k:ℝ)/10000) (r k) i ω))) →\n      ∀ᶠ k : ℕ in atTop, 16 ≤ k ∧\n        (∫ m, scalarRisk (K k) a l h ((k:ℝ)/10000) (r k) (k^2) m ∂π) <\n          Real.sqrt ((k:ℝ)^2)/2500",
+      "sha256": "2c6783cbde00322b1578a0146b3da9373ee0b8fa9e9499746a04a25abf922130"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarExperiment.lean": "e6760a97fa82b3ab5a0486740cc3068432b4893568670114d2a8cbc9b7589edf"
+  },
+  "blind_packet_sha256": "34d73ab5b775480a45141fc4327461cb64b9e2299102bf7d91bab0eaba77e388",
+  "packet_digests": [
+    "34d73ab5b775480a45141fc4327461cb64b9e2299102bf7d91bab0eaba77e388"
+  ],
+  "reviewed_statement": "theorem kernel_square_comparison {Ω : Type*} [mΩ : MeasurableSpace Ω] [Nonempty Ω]\n    (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, (∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h) ∧\n      ∀ K : ℕ → Kernel ℝ Ω, (∀ k, IsMarkovKernel (K k)) →\n      ∀ r : ℕ → ℕ → Ω → ℝ, (∀ k i, Measurable (r k i)) →\n      (∀ k : ℕ, 16 ≤ k → ∀ᵐ m ∂π, ∀ i < k^2,\n        (∀ᵐ ω ∂(K k m), |r k i ω| ≤ 1) ∧\n        ∃ G : MeasurableSpace Ω, G ≤ mΩ ∧ (∀ t < i, Measurable[G] (r k t)) ∧\n          ((K k m)[r k i | G] =ᵐ[K k m] fun ω =>\n            m*scalarAction a l h ((k:ℝ)/10000) (beforeSum ((k:ℝ)/10000) (r k) i ω))) →\n      ∀ᶠ k : ℕ in atTop, 16 ≤ k ∧\n        (∫ m, scalarRisk (K k) a l h ((k:ℝ)/10000) (r k) (k^2) m ∂π) <\n          Real.sqrt ((k:ℝ)^2)/2500",
+  "correspondence": "For every compatible family there is an eventual strict comparison along square horizons."
+}

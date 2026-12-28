@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let K(m) be a probability kernel from the parameter to a sample space. Measurable coordinates on that space supply the rewards. Each trajectory determines decisions through a common rule, while the comparator can depend on m.",
+    "For the prior integral require simultaneous legality of all decision means almost everywhere."
+  ],
+  "representation": [
+    "Legality is required simultaneously for all actions for almost every parameter.",
+    "Use a probability kernel to represent a trajectory law depending measurably on the parameter."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.joint_path_measurable": {
+      "header": "theorem joint_path_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (a l h b : ℝ) (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Measurable (fun p : ℝ × Ω => pathRegret p.1 a l h b (bestEnd l h p.1) r n p.2)",
+      "sha256": "aa49379c977808b8a234691fb33b61c2f7d225ae9c083d39fb659102d92f5fd9"
+    },
+    "BanditRLProof.RL.FixedPrior.scalar_risk_measurable": {
+      "header": "theorem scalar_risk_measurable {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K]\n    (a l h b : ℝ) (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Measurable (scalarRisk K a l h b r n)",
+      "sha256": "af16e8f99a429edcae326f866f17d8d00fbbd38d231ce934a043b4423f2c6bd5"
+    },
+    "BanditRLProof.RL.FixedPrior.path_cap": {
+      "header": "theorem path_cap {Ω : Type*} (D : Set ℝ) (m a l h b y : ℝ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D) (hy : y ∈ D)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) (r : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :\n    |pathRegret m a l h b y r n ω| ≤ 2*n",
+      "sha256": "35479ae1c5fd0725d507791061b1acab800bc2f3fea673a0938749a36da71d02"
+    },
+    "BanditRLProof.RL.FixedPrior.scalar_risk_cap": {
+      "header": "theorem scalar_risk_cap {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K]\n    (D : Set ℝ) (m a l h b : ℝ) (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) (r : ℕ → Ω → ℝ)\n    (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Integrable (pathRegret m a l h b (bestEnd l h m) r n) (K m) ∧\n      |scalarRisk K a l h b r n m| ≤ 2*n",
+      "sha256": "17b0142d46118b221dd1ae8e17e895f31c92a6c6d56dd59fcaf7bf4307aec58d"
+    },
+    "BanditRLProof.RL.FixedPrior.scalar_risk_integrable": {
+      "header": "theorem scalar_risk_integrable {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K]\n    (D : Set ℝ) (a l h b : ℝ) (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Integrable (scalarRisk K a l h b r n) π",
+      "sha256": "fe16dea30a17cad8c29268c807a8ffae9c44e5c862c5214c904564173ae8d1ff"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarRiskIntegral.lean": "6dbf7cf0b3425fefac258cf6089abfdb312c51d5c77ada760b8ed70e0ad75017"
+  },
+  "blind_packet_sha256": "34d73ab5b775480a45141fc4327461cb64b9e2299102bf7d91bab0eaba77e388",
+  "packet_digests": [
+    "34d73ab5b775480a45141fc4327461cb64b9e2299102bf7d91bab0eaba77e388"
+  ],
+  "reviewed_statement": "theorem joint_path_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (a l h b : ℝ) (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Measurable (fun p : ℝ × Ω => pathRegret p.1 a l h b (bestEnd l h p.1) r n p.2)\n\ntheorem scalar_risk_measurable {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K]\n    (a l h b : ℝ) (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Measurable (scalarRisk K a l h b r n)\n\ntheorem path_cap {Ω : Type*} (D : Set ℝ) (m a l h b y : ℝ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D) (hy : y ∈ D)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) (r : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :\n    |pathRegret m a l h b y r n ω| ≤ 2*n\n\ntheorem scalar_risk_cap {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K]\n    (D : Set ℝ) (m a l h b : ℝ) (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) (r : ℕ → Ω → ℝ)\n    (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Integrable (pathRegret m a l h b (bestEnd l h m) r n) (K m) ∧\n      |scalarRisk K a l h b r n m| ≤ 2*n\n\ntheorem scalar_risk_integrable {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K]\n    (D : Set ℝ) (a l h b : ℝ) (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Integrable (scalarRisk K a l h b r n) π",
+  "correspondence": "Measurability and integrability hold without requiring independent observations."
+}
