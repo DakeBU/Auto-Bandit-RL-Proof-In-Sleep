@@ -948,3 +948,6 @@ import Tests.ScalarCutoff
 import Tests.OnlineScaledSigns
 import Tests.OnlineScaledFraction
 import Tests.OnlineScaledPeak
+import Tests.OnlineOffsetWindow
+import Tests.OnlinePathPrice
+import Tests.OnlineFixedFraction

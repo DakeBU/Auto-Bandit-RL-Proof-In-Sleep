@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.6, two biases on one path, printed p. 56 / PDF p. 68",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=68"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Write S for the sum of T outcomes in {−L,L}. Write D(p) for the Bernoulli divergence from a fair coin. The required absolute sum is 2qL.",
+    "Positive horizon and scale, legal outcomes and absolute total at least 2qL."
+  ],
+  "representation": [
+    "The monotonicity claim is restricted to nonnegative displacements at most one half.",
+    "This implication allows q equal to zero and does not require even T."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.fair_gap_mono": {
+      "header": "theorem fair_gap_mono (x y : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1/2) :\n    bernoulliKLCore (1/2+x) (1/2) ≤ bernoulliKLCore (1/2+y) (1/2)",
+      "sha256": "4f95b07f32f85d754c2341c4c1aed3abbcebbe76bbddbc851402d237f2320a22"
+    },
+    "BanditRL.OnlineLower.scaled_prefix_cap": {
+      "header": "theorem scaled_prefix_cap (T : ℕ) (L : ℝ) (hL : 0 < L)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    |ktPrefix c T| ≤ L*T",
+      "sha256": "9725f34670213b788925f53eac5df5c7ae4bac391e1916f890921fdeb97fcc00"
+    },
+    "BanditRL.OnlineLower.offset_window": {
+      "header": "theorem offset_window (T q : ℕ) (ht : 1 ≤ T) (L : ℝ) (hL : 0 < L)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L)\n    (hg : 2*(q:ℝ)*L ≤ |ktPrefix c T|) :\n    (q:ℝ)/T ≤ |ktPrefix c T|/(2*L*T) ∧ |ktPrefix c T|/(2*L*T) ≤ 1/2",
+      "sha256": "9c8eb901257acf2c2d0b4be74aeba94661fcee0f27f7eb02a3978087cd36af6c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineOffsetWindow.lean": "0085a9c3b8bf03cda8628743ed0914644734c17ee9b5a26956b5d69294b95824"
+  },
+  "blind_packet_sha256": "6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1",
+  "packet_digests": [
+    "6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1"
+  ],
+  "reviewed_statement": "theorem fair_gap_mono (x y : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1/2) :\n    bernoulliKLCore (1/2+x) (1/2) ≤ bernoulliKLCore (1/2+y) (1/2)\n\ntheorem scaled_prefix_cap (T : ℕ) (L : ℝ) (hL : 0 < L)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    |ktPrefix c T| ≤ L*T\n\ntheorem offset_window (T q : ℕ) (ht : 1 ≤ T) (L : ℝ) (hL : 0 < L)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L)\n    (hg : 2*(q:ℝ)*L ≤ |ktPrefix c T|) :\n    (q:ℝ)/T ≤ |ktPrefix c T|/(2*L*T) ∧ |ktPrefix c T|/(2*L*T) ≤ 1/2",
+  "correspondence": "The interval and the monotonicity step explain the comparison on the second page of Remark 5.6."
+}

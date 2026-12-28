@@ -1561,3 +1561,6 @@ import BanditRLProof.RL.ScalarCutoff
 import BanditRLProof.OnlineScaledSigns
 import BanditRLProof.OnlineScaledFraction
 import BanditRLProof.OnlineScaledPeak
+import BanditRLProof.OnlineOffsetWindow
+import BanditRLProof.OnlinePathPrice
+import BanditRLProof.OnlineFixedFraction

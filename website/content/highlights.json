@@ -54332,6 +54332,156 @@
         "BanditRL.OnlineKT.rescale_signs",
         "BanditRL.OnlineKT.best_identity"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fair_gap_mono",
+      "title": "Increasing fair divergence",
+      "chapter": "online-offset-window",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On the right half of the probability interval, a larger displacement gives at least as much divergence.",
+      "math": "D(1/2+x)\\le D(1/2+y)",
+      "intuition": "Write the divergence as the entropy deficit and apply entropy monotonicity.",
+      "why": "The path may exceed the required imbalance. The realized displacement is at least q/T and cannot exceed one half. These bounds put both arguments in the increasing half of the divergence.",
+      "position": "Increasing fair divergence",
+      "proof_idea": "Write the divergence as the entropy deficit and apply entropy monotonicity.",
+      "lean_notes": "The right endpoint is allowed.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fair_entropy_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.scaled_prefix_cap",
+      "title": "Maximum absolute total",
+      "chapter": "online-offset-window",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A legal path has total magnitude at most L times its length.",
+      "math": "\\lvert S\\rvert\\le LT",
+      "intuition": "Sum the absolute values before simplifying.",
+      "why": "The path may exceed the required imbalance. The realized displacement is at least q/T and cannot exceed one half. These bounds put both arguments in the increasing half of the divergence.",
+      "position": "Maximum absolute total",
+      "proof_idea": "Sum the absolute values before simplifying.",
+      "lean_notes": "The statement uses ktPrefix for the sum. The empty path has zero total.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktPrefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.offset_window",
+      "title": "Range for the realized displacement",
+      "chapter": "online-offset-window",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The required offset lies below the realized displacement, which is at most one half.",
+      "math": "q/T\\le\\delta\\le 1/2",
+      "intuition": "Divide the threshold and the triangle bound by the same positive quantity.",
+      "why": "The path may exceed the required imbalance. The realized displacement is at least q/T and cannot exceed one half. These bounds put both arguments in the increasing half of the divergence.",
+      "position": "Range for the realized displacement",
+      "proof_idea": "Divide the threshold and the triangle bound by the same positive quantity.",
+      "lean_notes": "This implication allows q equal to zero and does not require even T.",
+      "dependencies": [
+        "BanditRL.OnlineLower.scaled_prefix_cap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.path_exponential",
+      "title": "Exponential versus product",
+      "chapter": "online-path-price",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The exponential at the prescribed displacement is at most the optimal factor on this path.",
+      "math": "E(q)\\le F_*",
+      "intuition": "Use the offset interval and the divergence formula for the optimal product.",
+      "why": "The bound from Theorem 5.5 involves a prescribed threshold q. Increasing the threshold to the realized imbalance bounds the exponential by F* and the prefactor by P(S).",
+      "position": "Exponential versus product",
+      "proof_idea": "Use the offset interval and the divergence formula for the optimal product.",
+      "lean_notes": "The path was supplied before this inequality was applied.",
+      "dependencies": [
+        "BanditRL.OnlineKT.empirical_kl_abs",
+        "BanditRL.OnlineLower.fair_gap_mono",
+        "BanditRL.OnlineLower.offset_window",
+        "BanditRL.OnlineKT.fixedFactor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.imbalance_price_bound",
+      "title": "Price at any large total",
+      "chapter": "online-path-price",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The realized price dominates the price at the threshold for any real total of sufficient magnitude.",
+      "math": "P(2qL)\\le P(s)",
+      "intuition": "Divide the magnitude inequality by L times the square root of T.",
+      "why": "The bound from Theorem 5.5 involves a prescribed threshold q. Increasing the threshold to the realized imbalance bounds the exponential by F* and the prefactor by P(S).",
+      "position": "Price at any large total",
+      "proof_idea": "Divide the magnitude inequality by L times the square root of T.",
+      "lean_notes": "This comparison needs no underlying sequence.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.path_wealth_comparison",
+      "title": "Comparison on a specified path",
+      "chapter": "online-path-price",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The threshold estimate is at most the realized price times the best fixed wealth.",
+      "math": "\\epsilon P(2qL)E(q)\\le P(S)(\\epsilon F_*)",
+      "intuition": "Combine the price and exponential bounds, preserving the initial balance.",
+      "why": "The bound from Theorem 5.5 involves a prescribed threshold q. Increasing the threshold to the realized imbalance bounds the exponential by F* and the prefactor by P(S).",
+      "position": "Comparison on a specified path",
+      "proof_idea": "Combine the price and exponential bounds, preserving the initial balance.",
+      "lean_notes": "Zero initial wealth is allowed in this algebraic step.",
+      "dependencies": [
+        "BanditRL.OnlineLower.imbalance_price_bound",
+        "BanditRL.OnlineLower.path_exponential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.remark_5_6",
+      "title": "Remark 5.6",
+      "chapter": "online-fixed-fraction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For the given rule, one legal path meets the threshold and bounds its wealth by the price times the optimal fixed wealth on that path. The empirical fraction is a legal maximizer.",
+      "math": "\\begin{gathered}\\exists c:\\ \\lvert S\\rvert\\ge2qL\\\\ M=\\epsilon F(c,\\beta_*)\\\\ W(c)\\le P(S)M\\end{gathered}",
+      "intuition": "Use the same path for the wealth estimate, the optimal constant fraction and the realized price.",
+      "why": "The path from Theorem 5.5 already gives the required imbalance. Evaluating the best fixed fraction on that path yields the comparison with W. One path satisfies both conclusions.",
+      "position": "Remark 5.6",
+      "proof_idea": "Use the same path for the wealth estimate, the optimal constant fraction and the realized price.",
+      "lean_notes": "F denotes the product of the one-round factors. The maximum includes ε.",
+      "dependencies": [
+        "BanditRL.OnlineKT.scaled_maximum",
+        "BanditRL.OnlineLower.path_wealth_comparison",
+        "BanditRL.OnlineLower.theorem_5_5"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fraction_hindsight_bound",
+      "title": "Causal signed fractions",
+      "chapter": "online-fixed-fraction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a causal fraction rule there is a legal path with absolute sum at least 2qL satisfying this comparison, with the empirical fraction attaining M.",
+      "math": "\\epsilon\\prod_{i<T}(1+c_i\\beta_i)\\le P(S)M",
+      "intuition": "Build causal amounts from current wealth and use the exact product and safety identities.",
+      "why": "The path from Theorem 5.5 already gives the required imbalance. Evaluating the best fixed fraction on that path yields the comparison with W. One path satisfies both conclusions.",
+      "position": "Causal signed fractions",
+      "proof_idea": "Build causal amounts from current wealth and use the exact product and safety identities.",
+      "lean_notes": "The bound allows either endpoint. A zero one-round factor needs no division by wealth.",
+      "dependencies": [
+        "BanditRL.OnlineLower.remark_5_6",
+        "BanditRL.OnlineLower.fraction_bank_product",
+        "BanditRL.OnlineLower.fraction_bank_safe"
+      ]
     }
   ]
 }

@@ -155250,6 +155250,579 @@
           "sections": "The optimum on a fixed path"
         }
       ]
+    },
+    {
+      "slug": "online-offset-window",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 56 / PDF p. 68",
+        "pdf_page": 68,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.6, two biases on one path"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "Required displacement in units of two signs."
+        },
+        {
+          "term": "S",
+          "meaning": "Realized total at scale L."
+        },
+        {
+          "term": "\\delta",
+          "meaning": "Absolute total divided by 2LT."
+        },
+        {
+          "term": "D",
+          "meaning": "Divergence from the fair coin."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the displacements",
+        "kind": "Two biases on one path",
+        "steps": [
+          {
+            "title": "Use the threshold",
+            "detail": "The chosen path satisfies a lower bound.",
+            "math": "\\lvert S\\rvert\\ge 2qL",
+            "fallback": "The threshold is measured at the original scale."
+          },
+          {
+            "title": "Use the triangle inequality",
+            "detail": "Each term has magnitude L.",
+            "math": "\\lvert S\\rvert\\le LT",
+            "fallback": "The largest magnitude comes from a constant path."
+          },
+          {
+            "title": "Divide the interval",
+            "detail": "The denominator is positive.",
+            "math": "q/T\\le\\delta\\le 1/2",
+            "fallback": "Both displacements lie in the required range."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.fair_gap_mono",
+        "BanditRL.OnlineLower.scaled_prefix_cap",
+        "BanditRL.OnlineLower.offset_window"
+      ],
+      "source_theorems": [
+        {
+          "label": "Increasing fair divergence",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "D(1/2+x)\\le D(1/2+y)",
+          "fallback": "On the right half of the probability interval, a larger displacement gives at least as much divergence.",
+          "plain": "On the right half of the probability interval, a larger displacement gives at least as much divergence.",
+          "relationship": "Write the divergence as the entropy deficit and apply entropy monotonicity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write S for the sum of T outcomes in {−L,L}. Write D(p) for the Bernoulli divergence from a fair coin. The required absolute sum is 2qL.",
+            "assumptions": "The offsets satisfy 0 ≤ x ≤ y ≤ 1/2.",
+            "parameters": "Two real offsets.",
+            "guarantee": "On the right half of the probability interval, a larger displacement gives at least as much divergence.",
+            "evaluation": "Why may the proof increase the argument of the divergence?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The right endpoint is allowed."
+          }
+        },
+        {
+          "label": "Maximum absolute total",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\lvert S\\rvert\\le LT",
+          "fallback": "A legal path has total magnitude at most L times its length.",
+          "plain": "A legal path has total magnitude at most L times its length.",
+          "relationship": "Sum the absolute values before simplifying.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write S for the sum of T outcomes in {−L,L}. Write D(p) for the Bernoulli divergence from a fair coin. The required absolute sum is 2qL.",
+            "assumptions": "L is positive and each of the first T outcomes is ±L.",
+            "parameters": "A natural horizon T and an outcome sequence.",
+            "guarantee": "A legal path has total magnitude at most L times its length.",
+            "evaluation": "Why may the proof increase the argument of the divergence?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement uses ktPrefix for the sum. The empty path has zero total."
+          }
+        },
+        {
+          "label": "Range for the realized displacement",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "q/T\\le\\delta\\le 1/2",
+          "fallback": "The required offset lies below the realized displacement, which is at most one half.",
+          "plain": "The required offset lies below the realized displacement, which is at most one half.",
+          "relationship": "Divide the threshold and the triangle bound by the same positive quantity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write S for the sum of T outcomes in {−L,L}. Write D(p) for the Bernoulli divergence from a fair coin. The required absolute sum is 2qL.",
+            "assumptions": "Positive horizon and scale, legal outcomes and absolute total at least 2qL.",
+            "parameters": "Natural q and T and a sequence c.",
+            "guarantee": "The required offset lies below the realized displacement, which is at most one half.",
+            "evaluation": "Why may the proof increase the argument of the divergence?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This implication allows q equal to zero and does not require even T."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Above the threshold",
+        "intro": "Take T = 6, L = 2 and q = 1.",
+        "steps": [
+          {
+            "title": "Count the signs",
+            "detail": "Use five gains and one loss.",
+            "math": "S=5(2)-2=8",
+            "fallback": "The threshold is four."
+          },
+          {
+            "title": "Compute the offset",
+            "detail": "Divide the absolute sum by 24.",
+            "math": "\\delta=8/24=1/3",
+            "fallback": "The minimum offset is one sixth."
+          },
+          {
+            "title": "Compare the probabilities",
+            "detail": "Add one half to each displacement.",
+            "math": "2/3\\le 5/6",
+            "fallback": "Both probabilities are on the increasing side."
+          }
+        ],
+        "takeaway": "Using the realized displacement can raise the divergence.",
+        "boundary": "A negative sum of the same magnitude gives the same comparison after reflection."
+      },
+      "proof_bridge": {
+        "title": "Monotonicity on a closed interval",
+        "summary": "Binary entropy decreases from its maximum at one half to zero at one.",
+        "steps": [
+          {
+            "title": "Center the argument",
+            "detail": "Take x between zero and one half.",
+            "math": "p=1/2+x",
+            "fallback": "The fair reference stays fixed."
+          },
+          {
+            "title": "Use entropy",
+            "detail": "Write divergence as the entropy deficit.",
+            "math": "D(p)=\\ln 2-H(p)",
+            "fallback": "A smaller entropy gives a larger deficit."
+          },
+          {
+            "title": "Include the endpoint",
+            "detail": "Use the closed interval.",
+            "math": "D(1)=\\ln 2",
+            "fallback": "The deterministic coin is included."
+          }
+        ],
+        "boundary": "The monotonicity claim is restricted to nonnegative displacements at most one half."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The imbalance witness in Theorem 5.5"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "sections": "The optimum on a fixed path"
+        }
+      ]
+    },
+    {
+      "slug": "online-path-price",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 56 / PDF p. 68",
+        "pdf_page": 68,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.6, the price of imbalance"
+      },
+      "notation": [
+        {
+          "term": "E(q)",
+          "meaning": "Exponential evaluated at the required offset."
+        },
+        {
+          "term": "P(s)",
+          "meaning": "Price at a real total s."
+        },
+        {
+          "term": "F_*",
+          "meaning": "Optimal product on this sequence."
+        },
+        {
+          "term": "\\epsilon",
+          "meaning": "Initial wealth."
+        }
+      ],
+      "algorithm": {
+        "title": "Replace two factors",
+        "kind": "The price of imbalance",
+        "steps": [
+          {
+            "title": "Evaluate the price at the threshold",
+            "detail": "Substitute the required total into P.",
+            "math": "P(2qL)=\\tfrac32(1+2q/\\sqrt T)",
+            "fallback": "The payoff scale cancels."
+          },
+          {
+            "title": "Increase the exponential",
+            "detail": "Use the exact optimal product.",
+            "math": "E(q)\\le F_*",
+            "fallback": "The empirical factor is large enough."
+          },
+          {
+            "title": "Keep capital in the wealth",
+            "detail": "Use the realized price and factor.",
+            "math": "\\epsilon P(2qL)E(q)\\le P(S)\\epsilon F_*",
+            "fallback": "Each side contains one factor ε."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.path_exponential",
+        "BanditRL.OnlineLower.imbalance_price_bound",
+        "BanditRL.OnlineLower.path_wealth_comparison"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exponential versus product",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "E(q)\\le F_*",
+          "fallback": "The exponential at the prescribed displacement is at most the optimal factor on this path.",
+          "plain": "The exponential at the prescribed displacement is at most the optimal factor on this path.",
+          "relationship": "Use the offset interval and the divergence formula for the optimal product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a legal sequence of length T write S for the sum and F* for its best fixed-fraction factor. Put P(s) = (3/2)(1 + |s|/(L√T)) and E(q) = exp(T D(1/2 + q/T)), with D the divergence from a fair coin.",
+            "assumptions": "Positive T and L, outcomes ±L and absolute sum at least 2qL.",
+            "parameters": "Natural q, horizon T and a legal sequence.",
+            "guarantee": "The exponential at the prescribed displacement is at most the optimal factor on this path.",
+            "evaluation": "Which part of the bound multiplies initial wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The path was supplied before this inequality was applied."
+          }
+        },
+        {
+          "label": "Price at any large total",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "P(2qL)\\le P(s)",
+          "fallback": "The realized price dominates the price at the threshold for any real total of sufficient magnitude.",
+          "plain": "The realized price dominates the price at the threshold for any real total of sufficient magnitude.",
+          "relationship": "Divide the magnitude inequality by L times the square root of T.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a legal sequence of length T write S for the sum and F* for its best fixed-fraction factor. Put P(s) = (3/2)(1 + |s|/(L√T)) and E(q) = exp(T D(1/2 + q/T)), with D the divergence from a fair coin.",
+            "assumptions": "Positive T and L and magnitude of s at least 2qL.",
+            "parameters": "Natural q and real s.",
+            "guarantee": "The realized price dominates the price at the threshold for any real total of sufficient magnitude.",
+            "evaluation": "Which part of the bound multiplies initial wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This comparison needs no underlying sequence."
+          }
+        },
+        {
+          "label": "Comparison on a specified path",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\epsilon P(2qL)E(q)\\le P(S)(\\epsilon F_*)",
+          "fallback": "The threshold estimate is at most the realized price times the best fixed wealth.",
+          "plain": "The threshold estimate is at most the realized price times the best fixed wealth.",
+          "relationship": "Combine the price and exponential bounds, preserving the initial balance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a legal sequence of length T write S for the sum and F* for its best fixed-fraction factor. Put P(s) = (3/2)(1 + |s|/(L√T)) and E(q) = exp(T D(1/2 + q/T)), with D the divergence from a fair coin.",
+            "assumptions": "Positive T and L, legal outcomes, absolute sum at least 2qL and ε ≥ 0.",
+            "parameters": "A natural q, the path and the initial capital.",
+            "guarantee": "The threshold estimate is at most the realized price times the best fixed wealth.",
+            "evaluation": "Which part of the bound multiplies initial wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero initial wealth is allowed in this algebraic step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A path at the threshold",
+        "intro": "Take T = 4, L = 2, q = 1 and three positive outcomes.",
+        "steps": [
+          {
+            "title": "Evaluate the price",
+            "detail": "The sum is four.",
+            "math": "P(4)=3",
+            "fallback": "The threshold is met with equality."
+          },
+          {
+            "title": "Evaluate the factor",
+            "detail": "The empirical fraction is one quarter.",
+            "math": "F_*=(3/2)^3(1/2)=27/16",
+            "fallback": "The path factor equals the threshold exponential."
+          },
+          {
+            "title": "Restore the initial balance",
+            "detail": "Start with sixteen units.",
+            "math": "\\epsilon F_*=27",
+            "fallback": "The right side of the comparison is 81."
+          }
+        ],
+        "takeaway": "The path factor, the best wealth and the final upper bound are three different numbers.",
+        "boundary": "This calculation compares two bounds on a given path. It does not choose a path for an arbitrary strategy."
+      },
+      "proof_bridge": {
+        "title": "Multiply the comparisons",
+        "summary": "Both comparisons use the same realized S.",
+        "steps": [
+          {
+            "title": "Bound the prefactor",
+            "detail": "Apply the lower bound on the magnitude of S.",
+            "math": "2qL\\le\\lvert S\\rvert",
+            "fallback": "The price increases with magnitude."
+          },
+          {
+            "title": "Bound the exponential",
+            "detail": "Monotonicity holds on the displacement interval.",
+            "math": "D(1/2+q/T)\\le D(1/2+\\delta)",
+            "fallback": "Exponentiation preserves the order."
+          },
+          {
+            "title": "Combine nonnegative factors",
+            "detail": "Multiply in a fixed order.",
+            "math": "P(2qL)E(q)\\le P(S)F_*",
+            "fallback": "Multiplication by nonnegative capital preserves the inequality."
+          }
+        ],
+        "boundary": "These pathwise comparisons assume the threshold. The existence argument also requires the hypotheses of Theorem 5.5."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The imbalance witness in Theorem 5.5"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "sections": "The optimum on a fixed path"
+        }
+      ]
+    },
+    {
+      "slug": "online-fixed-fraction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 56 / PDF p. 68",
+        "pdf_page": 68,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.6, one witness sequence"
+      },
+      "notation": [
+        {
+          "term": "W",
+          "meaning": "Final wealth of the given rule."
+        },
+        {
+          "term": "M",
+          "meaning": "Largest constant-fraction wealth on the same sequence."
+        },
+        {
+          "term": "P(S)",
+          "meaning": "Imbalance price."
+        },
+        {
+          "term": "\\beta_*",
+          "meaning": "Empirical fraction maximizing wealth."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose only one path",
+        "kind": "Remark 5.6 on one path",
+        "steps": [
+          {
+            "title": "Fix the rule",
+            "detail": "Check safety on every legal path.",
+            "math": "W(c)\\ge0",
+            "fallback": "For an amount rule, terminal safety suffices."
+          },
+          {
+            "title": "Select a path",
+            "detail": "Use the witness from Theorem 5.5.",
+            "math": "\\lvert S\\rvert\\ge 2qL",
+            "fallback": "Keep the sequence giving the wealth bound."
+          },
+          {
+            "title": "Evaluate hindsight",
+            "detail": "Find the optimal fixed fraction on that sequence.",
+            "math": "W\\le P(S)M",
+            "fallback": "The witness can depend on the rule."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.remark_5_6",
+        "BanditRL.OnlineLower.fraction_hindsight_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Remark 5.6",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\begin{gathered}\\exists c:\\ \\lvert S\\rvert\\ge2qL\\\\ M=\\epsilon F(c,\\beta_*)\\\\ W(c)\\le P(S)M\\end{gathered}",
+          "fallback": "For the given rule, one legal path meets the threshold and bounds its wealth by the price times the optimal fixed wealth on that path. The empirical fraction is a legal maximizer.",
+          "plain": "For the given rule, one legal path meets the threshold and bounds its wealth by the price times the optimal fixed wealth on that path. The empirical fraction is a legal maximizer.",
+          "relationship": "Use the same path for the wealth estimate, the optimal constant fraction and the realized price.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a causal betting rule and starting balance ε. Let W be its final wealth and S the sum of T outcomes. Write P(S) = (3/2)(1 + |S|/(L√T)) and M for the maximum final wealth over constant signed fractions with magnitude at most 1/L.",
+            "assumptions": "Positive L and ε. The causal amount rule has nonnegative terminal wealth on every legal sequence.",
+            "parameters": "Positive even T and an integer q with 1 ≤ q ≤ T/2.",
+            "guarantee": "For the given rule, one legal path meets the threshold and bounds its wealth by the price times the optimal fixed wealth on that path. The empirical fraction is a legal maximizer.",
+            "evaluation": "When is the outcome sequence chosen and when is the maximizing fraction chosen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "F denotes the product of the one-round factors. The maximum includes ε."
+          }
+        },
+        {
+          "label": "Causal signed fractions",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\epsilon\\prod_{i<T}(1+c_i\\beta_i)\\le P(S)M",
+          "fallback": "For a causal fraction rule there is a legal path with absolute sum at least 2qL satisfying this comparison, with the empirical fraction attaining M.",
+          "plain": "For a causal fraction rule there is a legal path with absolute sum at least 2qL satisfying this comparison, with the empirical fraction attaining M.",
+          "relationship": "Build causal amounts from current wealth and use the exact product and safety identities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a causal betting rule and starting balance ε. Let W be its final wealth and S the sum of T outcomes. Write P(S) = (3/2)(1 + |S|/(L√T)) and M for the maximum final wealth over constant signed fractions with magnitude at most 1/L.",
+            "assumptions": "Positive L and ε and a causal fraction of magnitude at most 1/L at every legal prefix.",
+            "parameters": "Positive even T and integer 1 ≤ q ≤ T/2.",
+            "guarantee": "For a causal fraction rule there is a legal path with absolute sum at least 2qL satisfying this comparison, with the empirical fraction attaining M.",
+            "evaluation": "When is the outcome sequence chosen and when is the maximizing fraction chosen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound allows either endpoint. A zero one-round factor needs no division by wealth."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fixed fraction at the boundary",
+        "intro": "Take two losses of size two, q = 1, and initial wealth seven. Let the learner abstain.",
+        "steps": [
+          {
+            "title": "Check the path",
+            "detail": "The sum equals minus four.",
+            "math": "\\lvert S\\rvert=2qL=4",
+            "fallback": "The path attains the required imbalance."
+          },
+          {
+            "title": "Maximize wealth",
+            "detail": "The fraction minus one half doubles wealth twice.",
+            "math": "M=7(2)(2)=28",
+            "fallback": "Both outcomes enter the same product."
+          },
+          {
+            "title": "Compare the learner",
+            "detail": "The abstaining learner keeps seven.",
+            "math": "7\\le \\tfrac32(1+\\sqrt2)28",
+            "fallback": "The wealth comparison holds on this path."
+          }
+        ],
+        "takeaway": "The maximum includes the starting balance.",
+        "boundary": "A general rule can require a different witness sequence."
+      },
+      "proof_bridge": {
+        "title": "From amounts to fractions",
+        "summary": "The fraction version constructs a stake by multiplying a causal signed fraction by the current bank.",
+        "steps": [
+          {
+            "title": "Start at ε",
+            "detail": "Every admissible one-round factor is nonnegative.",
+            "math": "1+c_i\\beta_i\\ge0",
+            "fallback": "An endpoint can give a zero factor."
+          },
+          {
+            "title": "Iterate the updates",
+            "detail": "Multiply the factors in order.",
+            "math": "W=\\epsilon\\prod_{i<T}(1+c_i\\beta_i)",
+            "fallback": "The bank remains nonnegative."
+          },
+          {
+            "title": "Apply the amount result",
+            "detail": "The induced stakes satisfy terminal safety.",
+            "math": "W\\le P(S)M",
+            "fallback": "The resulting sequence also works for the fractions."
+          }
+        ],
+        "boundary": "The theorem selects a path after fixing a deterministic rule. It makes no simultaneous assertion across random seeds."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The imbalance witness in Theorem 5.5"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "sections": "The optimum on a fixed path"
+        }
+      ]
     }
   ]
 }

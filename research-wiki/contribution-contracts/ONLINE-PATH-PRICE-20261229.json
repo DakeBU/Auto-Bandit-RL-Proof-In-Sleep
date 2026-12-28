@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-PATH-PRICE-20261229",
+  "route": "online-learning/chapter-5/path-price",
+  "frontier_cell": "online-path-price",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.6, the price of imbalance, printed p. 56 / PDF p. 68",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=68"
+  },
+  "target": "Bound both factors of the wealth estimate using the realized sum.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlinePathPrice.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLower.path_exponential",
+    "BanditRL.OnlineLower.imbalance_price_bound",
+    "BanditRL.OnlineLower.path_wealth_comparison"
+  ],
+  "source_assumptions": [
+    "For a legal sequence of length T write S for the sum and F* for its best fixed-fraction factor. Put P(s) = (3/2)(1 + |s|/(L√T)) and E(q) = exp(T D(1/2 + q/T)), with D the divergence from a fair coin.",
+    "Positive T and L, legal outcomes, absolute sum at least 2qL and ε ≥ 0."
+  ],
+  "representation": [
+    "These pathwise comparisons assume the threshold. The existence argument also requires the hypotheses of Theorem 5.5.",
+    "Zero initial wealth is allowed in this algebraic step."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the imbalanced path from Theorem 5.5 and the exact optimal factor on that path. Apply the product formula to a causal signed fraction as a separate instance."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineKT.empirical_kl_abs",
+      "BanditRL.OnlineLower.fair_gap_mono",
+      "BanditRL.OnlineLower.offset_window",
+      "BanditRL.OnlineKT.fixedFactor"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLower.path_exponential",
+      "BanditRL.OnlineLower.imbalance_price_bound",
+      "BanditRL.OnlineLower.path_wealth_comparison",
+      "BanditRL.OnlineLower.imbalancePrice"
+    ],
+    "known_consumers": [
+      "Tests.OnlinePathPriceCanary.alternating_bound",
+      "Tests.OnlinePathPriceCanary.full_price",
+      "Tests.OnlinePathPriceCanary.zero_price",
+      "Tests.OnlinePathPriceCanary.starting_balance",
+      "Tests.OnlinePathPriceCanary.optimal_product",
+      "Tests.OnlinePathPriceCanary.scale_matters"
+    ],
+    "planned_consumers": [
+      "Bound both factors of the wealth estimate using the realized sum."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Both comparisons use the same realized S."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-path-price",
+    "blind_decoder": "The independent reconstruction by neutral_n includes nonnegative terminal wealth for amounts, legal signed fractions, the closed optimizer interval and the same sequence throughout. Packet SHA256 values 6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1",
+    "source_reviewer": "The source reviewer repair_source and proof reviewer dual_source checked the initial capital in the maximum and the distinction between the path and the uniform safety condition.",
+    "remaining_semantic_delta": "These pathwise comparisons assume the threshold. The existence argument also requires the hypotheses of Theorem 5.5. Zero initial wealth is allowed in this algebraic step."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The comparison must refer to the sequence already chosen for the given causal rule. An unrelated sequence with more favorable hindsight wealth would change the claim.",
+    "focus_targets": [
+      "BanditRL.OnlineLower.path_exponential",
+      "BanditRL.OnlineLower.imbalance_price_bound",
+      "BanditRL.OnlineLower.path_wealth_comparison"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does the imbalance affect each factor?",
+    "banditrlwiki": "no-change-with-reason: Fix positive capital and scale, an even positive horizon T and an integer q between one and T/2. For each causal amount rule safe at the terminal time on all legal paths, one binary path has absolute total at least 2qL and wealth bounded by the imbalance price times the optimal constant-fraction wealth on that path. The comparison retains initial capital and both legal endpoints.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Both inequalities concern a given sequence. The existence claim is proved separately.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlinePathPrice",
+      "python -B -m unittest tools.test_book_registry",
+      "Which part of the bound multiplies initial wealth?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlinePathPrice.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-path-price:6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1"
+      ],
+      "expected_information_gain": "Bound both factors of the wealth estimate using the realized sum.",
+      "shared_verified_context_digest": "6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Apply the lower bound on the magnitude of S.",
+      "selection_reason": "Both comparisons use the same realized S."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Remark 5.6, the price of imbalance",
+        "The imbalance witness in Theorem 5.5",
+        "The optimum on a fixed path"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLower.path_exponential",
+        "BanditRL.OnlineLower.imbalance_price_bound",
+        "BanditRL.OnlineLower.path_wealth_comparison"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-FIXED-FRACTION-20261229",
+  "route": "online-learning/chapter-5/fixed-fraction",
+  "frontier_cell": "online-fixed-fraction",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.6, one witness sequence, printed p. 56 / PDF p. 68",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=68"
+  },
+  "target": "Compare the given policy with the best constant fraction on one witness sequence.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineFixedFraction.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLower.remark_5_6",
+    "BanditRL.OnlineLower.fraction_hindsight_bound"
+  ],
+  "source_assumptions": [
+    "Fix a causal betting rule and starting balance ε. Let W be its final wealth and S the sum of T outcomes. Write P(S) = (3/2)(1 + |S|/(L√T)) and M for the maximum final wealth over constant signed fractions with magnitude at most 1/L.",
+    "Positive L and ε and a causal fraction of magnitude at most 1/L at every legal prefix."
+  ],
+  "representation": [
+    "The theorem selects a path after fixing a deterministic rule. It makes no simultaneous assertion across random seeds.",
+    "The bound allows either endpoint. A zero one-round factor needs no division by wealth."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the imbalanced path from Theorem 5.5 and the exact optimal factor on that path. Apply the product formula to a causal signed fraction as a separate instance."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineKT.scaled_maximum",
+      "BanditRL.OnlineLower.path_wealth_comparison",
+      "BanditRL.OnlineLower.theorem_5_5",
+      "BanditRL.OnlineLower.fraction_bank_product",
+      "BanditRL.OnlineLower.fraction_bank_safe"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLower.remark_5_6",
+      "BanditRL.OnlineLower.fraction_hindsight_bound"
+    ],
+    "known_consumers": [
+      "Tests.OnlineFixedFractionCanary.zero_comparison",
+      "Tests.OnlineFixedFractionCanary.abstain",
+      "Tests.OnlineFixedFractionCanary.endpoint_witness",
+      "Tests.OnlineFixedFractionCanary.all_in_fraction"
+    ],
+    "planned_consumers": [
+      "Compare the given policy with the best constant fraction on one witness sequence."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The fraction version constructs a stake by multiplying a causal signed fraction by the current bank."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-fixed-fraction",
+    "blind_decoder": "The independent reconstruction by neutral_n includes nonnegative terminal wealth for amounts, legal signed fractions, the closed optimizer interval and the same sequence throughout. Packet SHA256 values 6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1",
+    "source_reviewer": "The source reviewer repair_source and proof reviewer dual_source checked the initial capital in the maximum and the distinction between the path and the uniform safety condition.",
+    "remaining_semantic_delta": "The theorem selects a path after fixing a deterministic rule. It makes no simultaneous assertion across random seeds. The bound allows either endpoint. A zero one-round factor needs no division by wealth."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The comparison must refer to the sequence already chosen for the given causal rule. An unrelated sequence with more favorable hindsight wealth would change the claim.",
+    "focus_targets": [
+      "BanditRL.OnlineLower.remark_5_6",
+      "BanditRL.OnlineLower.fraction_hindsight_bound"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can hindsight and the learner use the same outcomes?",
+    "banditrlwiki": "no-change-with-reason: Fix positive capital and scale, an even positive horizon T and an integer q between one and T/2. For each causal amount rule safe at the terminal time on all legal paths, one binary path has absolute total at least 2qL and wealth bounded by the imbalance price times the optimal constant-fraction wealth on that path. The comparison retains initial capital and both legal endpoints.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The main statement preserves the capital and the order of quantifiers in Remark 5.6. The fraction specialization supplies a separate corollary.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineFixedFraction",
+      "python -B -m unittest tools.test_book_registry",
+      "When is the outcome sequence chosen and when is the maximizing fraction chosen?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineFixedFraction.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-fixed-fraction:6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1"
+      ],
+      "expected_information_gain": "Compare the given policy with the best constant fraction on one witness sequence.",
+      "shared_verified_context_digest": "6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Every admissible one-round factor is nonnegative.",
+      "selection_reason": "The fraction version constructs a stake by multiplying a causal signed fraction by the current bank."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Remark 5.6, one witness sequence",
+        "The imbalance witness in Theorem 5.5",
+        "The optimum on a fixed path"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLower.remark_5_6",
+        "BanditRL.OnlineLower.fraction_hindsight_bound"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
