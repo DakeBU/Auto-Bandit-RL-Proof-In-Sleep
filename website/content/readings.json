@@ -157105,6 +157105,627 @@
           "sections": "The scalar maximization in the proof"
         }
       ]
+    },
+    {
+      "slug": "online-reversed-bet",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, negating observed outcomes"
+      },
+      "notation": [
+        {
+          "term": "c_t",
+          "meaning": "Binary outcome at time t."
+        },
+        {
+          "term": "g_t",
+          "meaning": "Gradient supplied after the action."
+        },
+        {
+          "term": "x_t",
+          "meaning": "Prediction on the negated past."
+        },
+        {
+          "term": "\\beta_t",
+          "meaning": "Fraction returned by reversedFraction."
+        }
+      ],
+      "algorithm": {
+        "title": "Translate the prefix",
+        "kind": "negating observed outcomes",
+        "steps": [
+          {
+            "title": "Set the signs",
+            "detail": "The gradients have the same magnitudes as the outcomes.",
+            "math": "g_i=-c_i",
+            "fallback": "Both are bounded by L on a legal path."
+          },
+          {
+            "title": "Restrict the history",
+            "detail": "A decision uses only the first t gradients.",
+            "math": "x_t=A_t((-c_i)_{i<t})",
+            "fallback": "The current outcome is unavailable."
+          },
+          {
+            "title": "Use the capital identity",
+            "detail": "Convert the action on this prefix.",
+            "math": "x_t=W_t\\beta_t",
+            "fallback": "The terminal cap enforces the fraction bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.real_regret_sum",
+        "BanditRL.OnlineLower.reverse_legal",
+        "BanditRL.OnlineLower.reverse_fraction"
+      ],
+      "source_theorems": [
+        {
+          "label": "Scalar regret",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "C_n(u)=\\sum_{t<n}g_t(x_t-u)",
+          "fallback": "Regret against a fixed real comparator is the sum of the scalar loss differences.",
+          "plain": "Regret against a fixed real comparator is the sum of the scalar loss differences.",
+          "relationship": "Expand the real inner product and distribute the comparator term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a scalar learner A. On an outcome sequence c use gradients g = −c. Write xₜ for the decision of A on these gradients, Cₙ(u) for its regret and Wₜ = ε − Cₜ(0) for its balance.",
+            "assumptions": "No gradient bound is required.",
+            "parameters": "A real causal policy, a real sequence, any comparator u and natural n.",
+            "guarantee": "Regret against a fixed real comparator is the sum of the scalar loss differences.",
+            "evaluation": "Does negating a sequence give the policy the current outcome?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity uses the predictions on the specified gradient history."
+          }
+        },
+        {
+          "label": "Legal gradients",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\lvert-c_i\\rvert=L\\quad(i<T)",
+          "fallback": "Each negated outcome has magnitude L before the horizon.",
+          "plain": "Each negated outcome has magnitude L before the horizon.",
+          "relationship": "Check the two possible signs separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a scalar learner A. On an outcome sequence c use gradients g = −c. Write xₜ for the decision of A on these gradients, Cₙ(u) for its regret and Wₜ = ε − Cₜ(0) for its balance.",
+            "assumptions": "L is nonnegative and each outcome before T equals L or −L.",
+            "parameters": "Natural T and real sequence c.",
+            "guarantee": "Each negated outcome has magnitude L before the horizon.",
+            "evaluation": "Does negating a sequence give the policy the current outcome?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero value of L also satisfies this statement."
+          }
+        },
+        {
+          "label": "Fractions on negated histories",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\begin{gathered}x_t=W_t\\beta_t,\\\\\\lvert\\beta_t\\rvert\\le 1/L\\end{gathered}",
+          "fallback": "On each legal binary prefix the learner action equals balance times a bounded fraction.",
+          "plain": "On each legal binary prefix the learner action equals balance times a bounded fraction.",
+          "relationship": "Invoke the terminal fraction lemma on g = −c and identify its input history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a scalar learner A. On an outcome sequence c use gradients g = −c. Write xₜ for the decision of A on these gradients, Cₙ(u) for its regret and Wₜ = ε − Cₜ(0) for its balance.",
+            "assumptions": "L is positive. The terminal regret at zero is at most ε on every legal gradient sequence. Each outcome before T is ±L.",
+            "parameters": "A fixed real causal policy, real ε and a time t strictly before T.",
+            "guarantee": "On each legal binary prefix the learner action equals balance times a bounded fraction.",
+            "evaluation": "Does negating a sequence give the policy the current outcome?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positive lower bound on the current balance is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A policy that recalls the first gradient",
+        "intro": "Let the first action be zero. At time one the learner repeats the first gradient. Set L = 2 and T = 2.",
+        "steps": [
+          {
+            "title": "Choose the initial outcome",
+            "detail": "The first outcome is +2. The initial stake is zero, so the gain is zero.",
+            "math": "c_0=2",
+            "fallback": "The gradient is minus two."
+          },
+          {
+            "title": "Recall the observation",
+            "detail": "The second action uses the first gradient.",
+            "math": "x_1=g_0=-2",
+            "fallback": "No value of the second coin was needed."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "The worst terminal loss is four, so use ε = 4.",
+            "math": "W_1=4,\\quad\\beta_1=-1/2",
+            "fallback": "The magnitude is exactly the fraction cap."
+          }
+        ],
+        "takeaway": "The same second action is used for both possible second outcomes.",
+        "boundary": "Using the coin history directly in the learner would change the prediction to positive two."
+      },
+      "proof_bridge": {
+        "title": "A terminal bound controls an earlier action",
+        "summary": "For a legal prefix retain all previous gradients and choose a worst next gradient. Fill the remaining positions with zeros.",
+        "steps": [
+          {
+            "title": "Preserve the decision",
+            "detail": "Changing a continuation leaves the current action unchanged.",
+            "math": "g_i' = g_i\\quad(i<t)",
+            "fallback": "The policy depends only on this shared prefix."
+          },
+          {
+            "title": "Charge for the action",
+            "detail": "The largest legal loss on that step is L times the absolute action.",
+            "math": "C_t(0)+L\\lvert x_t\\rvert\\le\\epsilon",
+            "fallback": "The terminal guarantee applies to the extended path."
+          },
+          {
+            "title": "Read off a fraction",
+            "detail": "Use the origin fraction rule on the negative history.",
+            "math": "\\lvert\\beta_t\\rvert\\le1/L",
+            "fallback": "A zero balance forces a zero action."
+          }
+        ],
+        "boundary": "The cap must hold on every legal gradient sequence at the chosen horizon. A cap on just the selected coin path cannot justify changing its continuation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The window in the theorem statement"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The scalar maximization in the proof"
+        }
+      ]
+    },
+    {
+      "slug": "online-tape-price",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, turning capital into a product"
+      },
+      "notation": [
+        {
+          "term": "B_n",
+          "meaning": "Cumulative gain on the negated gradient history."
+        },
+        {
+          "term": "W_n",
+          "meaning": "Wealth after n observations."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of the T outcomes."
+        },
+        {
+          "term": "K",
+          "meaning": "Discrete upper price for terminal wealth."
+        }
+      ],
+      "algorithm": {
+        "title": "Translate the terminal price",
+        "kind": "turning capital into a product",
+        "steps": [
+          {
+            "title": "Price the count",
+            "detail": "Include the starting balance and the linear factor.",
+            "math": "K=\\tfrac32\\epsilon(1+2q/\\sqrt T)H",
+            "fallback": "Here H is the corrected exponential."
+          },
+          {
+            "title": "Evaluate the exponential",
+            "detail": "Use q rather than its real precursor.",
+            "math": "H=\\exp(2q^2/T+3.1q^4/T^3)",
+            "fallback": "The factor is independent of the path."
+          },
+          {
+            "title": "Subtract the initial wealth",
+            "detail": "Apply the two conclusions to the same path.",
+            "math": "\\lvert S\\rvert\\ge 2qL,\\quad B_T\\le K-\\epsilon",
+            "fallback": "B measures profit above the initial balance."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.reverse_capital",
+        "BanditRL.OnlineLower.reverse_product",
+        "BanditRL.OnlineLower.tape_gain",
+        "BanditRL.OnlineLower.priced_tape"
+      ],
+      "source_theorems": [
+        {
+          "label": "One balance update",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "W_{t+1}=W_t+c_tx_t",
+          "fallback": "The next balance equals the current balance plus the gain at time t.",
+          "plain": "The next balance equals the current balance plus the gain at time t.",
+          "relationship": "Expand the finite cost sum at the successor time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For g = −c write Bₙ = ∑_{t<n} cₜxₜ for the gain, S for the sum of all T outcomes and Wₙ = ε − Cₙ(0). Write K for the discrete price at q.",
+            "assumptions": "No boundedness or sign constraint.",
+            "parameters": "A real causal policy, real sequence c, starting value ε and natural t.",
+            "guarantee": "The next balance equals the current balance plus the gain at time t.",
+            "evaluation": "Why does the gain bound subtract ε?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All decisions are evaluated on −c."
+          }
+        },
+        {
+          "label": "Prefix product",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "W_n=\\epsilon\\prod_{t<n}(1+c_t\\beta_t)",
+          "fallback": "Balance equals starting capital times the product of the observed factors.",
+          "plain": "Balance equals starting capital times the product of the observed factors.",
+          "relationship": "Substitute the action identity into the recurrence and induct on n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For g = −c write Bₙ = ∑_{t<n} cₜxₜ for the gain, S for the sum of all T outcomes and Wₙ = ε − Cₙ(0). Write K for the discrete price at q.",
+            "assumptions": "Positive L, the cap C_T(0) ≤ ε on all legal gradient paths and outcomes ±L before T.",
+            "parameters": "A real causal policy, real ε and any n ≤ T.",
+            "guarantee": "Balance equals starting capital times the product of the observed factors.",
+            "evaluation": "Why does the gain bound subtract ε?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The induction never divides by wealth. The fraction rule uses the zero-inverse convention when wealth is zero."
+          }
+        },
+        {
+          "label": "Sign of the gain",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "B_n=-C_n(0)",
+          "fallback": "Betting gain is the negative of regret relative to zero on the negated sequence.",
+          "plain": "Betting gain is the negative of regret relative to zero on the negated sequence.",
+          "relationship": "Replace g by −c in the loss formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For g = −c write Bₙ = ∑_{t<n} cₜxₜ for the gain, S for the sum of all T outcomes and Wₙ = ε − Cₙ(0). Write K for the discrete price at q.",
+            "assumptions": "No bound on the outcomes.",
+            "parameters": "A real causal policy, any real sequence and a natural prefix length.",
+            "guarantee": "Betting gain is the negative of regret relative to zero on the negated sequence.",
+            "evaluation": "Why does the gain bound subtract ε?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No initial capital enters this identity."
+          }
+        },
+        {
+          "label": "A common path",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\begin{gathered}\\exists c\\in\\{-L,L\\}^T:\\\\\\lvert S\\rvert\\ge 2qL,\\quad B_T\\le K-\\epsilon\\end{gathered}",
+          "fallback": "One binary path gives the specified absolute imbalance and gain bound together.",
+          "plain": "One binary path gives the specified absolute imbalance and gain bound together.",
+          "relationship": "Apply the fraction path inequality and translate wealth to gain.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For g = −c write Bₙ = ∑_{t<n} cₜxₜ for the gain, S for the sum of all T outcomes and Wₙ = ε − Cₙ(0). Write K for the discrete price at q.",
+            "assumptions": "Positive even T, 0 < 2q ≤ T, positive L and ε, and terminal regret at zero at most ε on every legal gradient path.",
+            "parameters": "Fix a real causal policy and a natural count q before selecting the path.",
+            "guarantee": "One binary path gives the specified absolute imbalance and gain bound together.",
+            "evaluation": "Why does the gain bound subtract ε?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal sequence is indexed by naturals. Only the first T terms are constrained."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An account that reaches zero",
+        "intro": "Start with ε = 2, take L = 1 and use action two on the first round and zero thereafter.",
+        "steps": [
+          {
+            "title": "Lose on the first coin",
+            "detail": "Set c₀ to minus one.",
+            "math": "W_1=2-2=0",
+            "fallback": "The first gain is minus two."
+          },
+          {
+            "title": "Take a second step",
+            "detail": "A zero stake leaves the balance unchanged.",
+            "math": "W_2=0+0=0",
+            "fallback": "This holds for either second outcome."
+          },
+          {
+            "title": "Compare with the product",
+            "detail": "The first factor is zero.",
+            "math": "W_2=2(1-1)(1+0)=0",
+            "fallback": "The cumulative gain remains minus two."
+          }
+        ],
+        "takeaway": "The product identity survives exhaustion.",
+        "boundary": "This example checks the recurrence. The theorem chooses its own path for the price comparison."
+      },
+      "proof_bridge": {
+        "title": "Derive the product one prefix at a time",
+        "summary": "Use the same learner and the same sequence on the two sides.",
+        "steps": [
+          {
+            "title": "Identify the sign",
+            "detail": "Regret at zero is minus the gain.",
+            "math": "B_n=-C_n(0)",
+            "fallback": "The initial balance is outside the gain."
+          },
+          {
+            "title": "Add the next reward",
+            "detail": "This is an exact recurrence.",
+            "math": "W_{t+1}=W_t+c_tx_t",
+            "fallback": "The stake comes from the observed prefix."
+          },
+          {
+            "title": "Substitute the fraction",
+            "detail": "Use the action identity, even at zero.",
+            "math": "W_{t+1}=W_t(1+c_t\\beta_t)",
+            "fallback": "Starting at ε yields the product by induction."
+          }
+        ],
+        "boundary": "A positive even horizon and an admissible positive integer q are required for the counting witness. The gain identity has no parity condition."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The window in the theorem statement"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The scalar maximization in the proof"
+        }
+      ]
+    },
+    {
+      "slug": "online-discrete-olo",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the discrete regret bound"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "Comparator magnitude."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of the binary outcomes."
+        },
+        {
+          "term": "B",
+          "meaning": "Gain on the reversed history."
+        },
+        {
+          "term": "K",
+          "meaning": "Wealth price from the preceding step."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose u after the path",
+        "kind": "the discrete regret bound",
+        "steps": [
+          {
+            "title": "Select a sign",
+            "detail": "Match the sign of the outcome sum.",
+            "math": "uS=U\\lvert S\\rvert",
+            "fallback": "The chosen magnitude is U even when S equals zero."
+          },
+          {
+            "title": "Expand regret",
+            "detail": "The learner contributes minus its betting gain.",
+            "math": "C_T(u)=U\\lvert S\\rvert-B",
+            "fallback": "The comparator accounts for the other term."
+          },
+          {
+            "title": "Use both inequalities",
+            "detail": "Insert the lower bound on imbalance and the upper bound on gain.",
+            "math": "C_T(u)\\ge 2UqL-K+\\epsilon",
+            "fallback": "The starting wealth has a positive sign."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.tape_comparator",
+        "BanditRL.OnlineLower.reverse_regret",
+        "BanditRL.OnlineLower.discrete_olo_witness"
+      ],
+      "source_theorems": [
+        {
+          "label": "Direction and size",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\lvert u\\rvert=U,\\quad uS=U\\lvert S\\rvert",
+          "fallback": "The comparator has the prescribed magnitude and realizes the absolute-sum contribution.",
+          "plain": "The comparator has the prescribed magnitude and realizes the absolute-sum contribution.",
+          "relationship": "Split on the sign of S.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S be the sum of c. The gradients sum to −S. For U ≥ 0 choose u = U when S is nonnegative and u = −U otherwise. Write B for the betting gain.",
+            "assumptions": "U is nonnegative.",
+            "parameters": "Any real sequence and natural T.",
+            "guarantee": "The comparator has the prescribed magnitude and realizes the absolute-sum contribution.",
+            "evaluation": "Which sign gives a positive contribution when all the outcomes are negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Choose the positive endpoint at a tie."
+          }
+        },
+        {
+          "label": "Regret and betting gain",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "C_T(u)=U\\lvert S\\rvert-B",
+          "fallback": "Regret at the chosen comparator is its aligned contribution minus the gain.",
+          "plain": "Regret at the chosen comparator is its aligned contribution minus the gain.",
+          "relationship": "Expand scalar regret and collect the two terms.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let S be the sum of c. The gradients sum to −S. For U ≥ 0 choose u = U when S is nonnegative and u = −U otherwise. Write B for the betting gain.",
+            "assumptions": "U is nonnegative.",
+            "parameters": "A real causal policy, any sequence c and horizon T with gradients −c.",
+            "guarantee": "Regret at the chosen comparator is its aligned contribution minus the gain.",
+            "evaluation": "Which sign gives a positive contribution when all the outcomes are negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity also covers a zero sum and a zero comparator."
+          }
+        },
+        {
+          "label": "One gradient path and comparator",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\begin{gathered}\\exists g,u:\\ \\lvert u\\rvert=U,\\quad\\lvert g_t\\rvert=L\\ (t<T),\\\\ C_T(u)\\ge2UqL-K+\\epsilon\\end{gathered}",
+          "fallback": "One gradient path and one comparator achieve the discrete lower estimate.",
+          "plain": "One gradient path and one comparator achieve the discrete lower estimate.",
+          "relationship": "Choose a priced outcome path, negate its entries and align u with the original sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let S be the sum of c. The gradients sum to −S. For U ≥ 0 choose u = U when S is nonnegative and u = −U otherwise. Write B for the betting gain.",
+            "assumptions": "Positive even T, 0 < 2q ≤ T, positive L and ε, nonnegative U and the terminal regret cap at zero for all legal paths.",
+            "parameters": "Fix the real learner, natural q and parameters before choosing the witnesses.",
+            "guarantee": "One gradient path and one comparator achieve the discrete lower estimate.",
+            "evaluation": "Which sign gives a positive contribution when all the outcomes are negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The price K equals (3ε/2)(1 + 2q/√T) exp(2q²/T + 3.1q⁴/T³)."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Check the sign in one round",
+        "intro": "Take c₀ = −3, x₀ = 1 and U = 2.",
+        "steps": [
+          {
+            "title": "Find the gradient",
+            "detail": "Negate the outcome.",
+            "math": "g_0=3",
+            "fallback": "The comparator is minus two."
+          },
+          {
+            "title": "Compute the loss difference",
+            "detail": "Compute regret using the gradient.",
+            "math": "3(1-(-2))=9",
+            "fallback": "This is positive."
+          },
+          {
+            "title": "Compute it from gain",
+            "detail": "The gain is minus three.",
+            "math": "2\\cdot 3-(-3)=9",
+            "fallback": "The two expressions agree."
+          }
+        ],
+        "takeaway": "The comparator points against the gradient sum.",
+        "boundary": "The one-round example checks an identity. The binary witness requires an even horizon."
+      },
+      "proof_bridge": {
+        "title": "Turn a price estimate into a lower bound",
+        "summary": "The sign reversal preserves legality. It also changes which term must be upper bounded.",
+        "steps": [
+          {
+            "title": "Start with the binary witness",
+            "detail": "The same c has both required properties.",
+            "math": "\\lvert S\\rvert\\ge 2qL,\\quad B\\le K-\\epsilon",
+            "fallback": "No further choice of path is needed."
+          },
+          {
+            "title": "Pass to gradients",
+            "detail": "The chosen path has maximum legal magnitude in every round.",
+            "math": "\\lvert g_t\\rvert=L\\quad(t<T)",
+            "fallback": "The learner still uses the same history."
+          },
+          {
+            "title": "Flip the inequality on gain",
+            "detail": "Subtract the upper bound from the comparator contribution.",
+            "math": "-B\\ge -K+\\epsilon",
+            "fallback": "This produces the lower bound on regret."
+          }
+        ],
+        "boundary": "The existence statement allows the comparator to depend on the selected path. The fixed learner cannot depend on future outcomes."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The window in the theorem statement"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The scalar maximization in the proof"
+        }
+      ]
     }
   ]
 }

@@ -54893,6 +54893,197 @@
         "BanditRL.OnlineLower.rounded_exponential",
         "BanditRL.OnlineLower.target_ratio"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.real_regret_sum",
+      "title": "Scalar regret",
+      "chapter": "online-reversed-bet",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Regret against a fixed real comparator is the sum of the scalar loss differences.",
+      "math": "C_n(u)=\\sum_{t<n}g_t(x_t-u)",
+      "intuition": "Expand the real inner product and distribute the comparator term.",
+      "why": "The learner is queried on the negative of the observed prefix. Its output is a stake. The terminal guarantee against zero controls the fraction represented by that stake.",
+      "position": "Scalar regret",
+      "proof_idea": "Expand the real inner product and distribute the comparator term.",
+      "lean_notes": "This identity uses the predictions on the specified gradient history.",
+      "dependencies": [
+        "BanditRL.OnlineOrigin.null_cost",
+        "BanditRL.OnlineOrigin.signed_regret",
+        "BanditRL.OnlineCombine.linearCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.reverse_legal",
+      "title": "Legal gradients",
+      "chapter": "online-reversed-bet",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each negated outcome has magnitude L before the horizon.",
+      "math": "\\lvert-c_i\\rvert=L\\quad(i<T)",
+      "intuition": "Check the two possible signs separately.",
+      "why": "The learner is queried on the negative of the observed prefix. Its output is a stake. The terminal guarantee against zero controls the fraction represented by that stake.",
+      "position": "Legal gradients",
+      "proof_idea": "Check the two possible signs separately.",
+      "lean_notes": "A zero value of L also satisfies this statement.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.reverse_fraction",
+      "title": "Fractions on negated histories",
+      "chapter": "online-reversed-bet",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "On each legal binary prefix the learner action equals balance times a bounded fraction.",
+      "math": "\\begin{gathered}x_t=W_t\\beta_t,\\\\\\lvert\\beta_t\\rvert\\le 1/L\\end{gathered}",
+      "intuition": "Invoke the terminal fraction lemma on g = −c and identify its input history.",
+      "why": "The learner is queried on the negative of the observed prefix. Its output is a stake. The terminal guarantee against zero controls the fraction represented by that stake.",
+      "position": "Fractions on negated histories",
+      "proof_idea": "Invoke the terminal fraction lemma on g = −c and identify its input history.",
+      "lean_notes": "No positive lower bound on the current balance is needed.",
+      "dependencies": [
+        "BanditRL.OnlineLower.reverse_legal",
+        "BanditRL.OnlineOrigin.terminal_fraction",
+        "BanditRL.OnlineOrigin.originFraction"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.reverse_capital",
+      "title": "One balance update",
+      "chapter": "online-tape-price",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The next balance equals the current balance plus the gain at time t.",
+      "math": "W_{t+1}=W_t+c_tx_t",
+      "intuition": "Expand the finite cost sum at the successor time.",
+      "why": "Each round adds the current outcome times the stake. The fraction representation turns that sum into a product. Theorem 5.5 then supplies both a large absolute sum and a small terminal wealth on a single path.",
+      "position": "One balance update",
+      "proof_idea": "Expand the finite cost sum at the successor time.",
+      "lean_notes": "All decisions are evaluated on −c.",
+      "dependencies": [
+        "BanditRL.OnlineLower.real_regret_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.reverse_product",
+      "title": "Prefix product",
+      "chapter": "online-tape-price",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Balance equals starting capital times the product of the observed factors.",
+      "math": "W_n=\\epsilon\\prod_{t<n}(1+c_t\\beta_t)",
+      "intuition": "Substitute the action identity into the recurrence and induct on n.",
+      "why": "Each round adds the current outcome times the stake. The fraction representation turns that sum into a product. Theorem 5.5 then supplies both a large absolute sum and a small terminal wealth on a single path.",
+      "position": "Prefix product",
+      "proof_idea": "Substitute the action identity into the recurrence and induct on n.",
+      "lean_notes": "The induction never divides by wealth. The fraction rule uses the zero-inverse convention when wealth is zero.",
+      "dependencies": [
+        "BanditRL.OnlineLower.real_regret_sum",
+        "BanditRL.OnlineLower.reverse_capital",
+        "BanditRL.OnlineLower.reverse_fraction"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tape_gain",
+      "title": "Sign of the gain",
+      "chapter": "online-tape-price",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Betting gain is the negative of regret relative to zero on the negated sequence.",
+      "math": "B_n=-C_n(0)",
+      "intuition": "Replace g by −c in the loss formula.",
+      "why": "Each round adds the current outcome times the stake. The fraction representation turns that sum into a product. Theorem 5.5 then supplies both a large absolute sum and a small terminal wealth on a single path.",
+      "position": "Sign of the gain",
+      "proof_idea": "Replace g by −c in the loss formula.",
+      "lean_notes": "No initial capital enters this identity.",
+      "dependencies": [
+        "BanditRL.OnlineLower.real_regret_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.priced_tape",
+      "title": "A common path",
+      "chapter": "online-tape-price",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One binary path gives the specified absolute imbalance and gain bound together.",
+      "math": "\\begin{gathered}\\exists c\\in\\{-L,L\\}^T:\\\\\\lvert S\\rvert\\ge 2qL,\\quad B_T\\le K-\\epsilon\\end{gathered}",
+      "intuition": "Apply the fraction path inequality and translate wealth to gain.",
+      "why": "Each round adds the current outcome times the stake. The fraction representation turns that sum into a product. Theorem 5.5 then supplies both a large absolute sum and a small terminal wealth on a single path.",
+      "position": "A common path",
+      "proof_idea": "Apply the fraction path inequality and translate wealth to gain.",
+      "lean_notes": "The formal sequence is indexed by naturals. Only the first T terms are constrained.",
+      "dependencies": [
+        "BanditRL.OnlineLower.reverse_fraction",
+        "BanditRL.OnlineLower.reverse_product",
+        "BanditRL.OnlineLower.tape_gain",
+        "BanditRL.OnlineLower.fraction_path_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tape_comparator",
+      "title": "Direction and size",
+      "chapter": "online-discrete-olo",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The comparator has the prescribed magnitude and realizes the absolute-sum contribution.",
+      "math": "\\lvert u\\rvert=U,\\quad uS=U\\lvert S\\rvert",
+      "intuition": "Split on the sign of S.",
+      "why": "The comparator contributes U times the magnitude of the outcome sum to regret. Subtracting the gain and applying the two bounds on the very same path gives the discrete lower bound.",
+      "position": "Direction and size",
+      "proof_idea": "Split on the sign of S.",
+      "lean_notes": "Choose the positive endpoint at a tie.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.reverse_regret",
+      "title": "Regret and betting gain",
+      "chapter": "online-discrete-olo",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Regret at the chosen comparator is its aligned contribution minus the gain.",
+      "math": "C_T(u)=U\\lvert S\\rvert-B",
+      "intuition": "Expand scalar regret and collect the two terms.",
+      "why": "The comparator contributes U times the magnitude of the outcome sum to regret. Subtracting the gain and applying the two bounds on the very same path gives the discrete lower bound.",
+      "position": "Regret and betting gain",
+      "proof_idea": "Expand scalar regret and collect the two terms.",
+      "lean_notes": "The identity also covers a zero sum and a zero comparator.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tape_comparator",
+        "BanditRL.OnlineLower.tape_gain",
+        "BanditRL.OnlineOrigin.signed_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.discrete_olo_witness",
+      "title": "One gradient path and comparator",
+      "chapter": "online-discrete-olo",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "One gradient path and one comparator achieve the discrete lower estimate.",
+      "math": "\\begin{gathered}\\exists g,u:\\ \\lvert u\\rvert=U,\\quad\\lvert g_t\\rvert=L\\ (t<T),\\\\ C_T(u)\\ge2UqL-K+\\epsilon\\end{gathered}",
+      "intuition": "Choose a priced outcome path, negate its entries and align u with the original sum.",
+      "why": "The comparator contributes U times the magnitude of the outcome sum to regret. Subtracting the gain and applying the two bounds on the very same path gives the discrete lower bound.",
+      "position": "One gradient path and comparator",
+      "proof_idea": "Choose a priced outcome path, negate its entries and align u with the original sum.",
+      "lean_notes": "The price K equals (3ε/2)(1 + 2q/√T) exp(2q²/T + 3.1q⁴/T³).",
+      "dependencies": [
+        "BanditRL.OnlineLower.priced_tape",
+        "BanditRL.OnlineLower.real_regret_sum",
+        "BanditRL.OnlineLower.reverse_legal",
+        "BanditRL.OnlineLower.reverse_regret",
+        "BanditRL.OnlineLower.tape_comparator"
+      ]
     }
   ]
 }

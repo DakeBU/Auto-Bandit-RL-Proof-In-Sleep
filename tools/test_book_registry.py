@@ -90,6 +90,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-offset-window", "online-path-price", "online-fixed-fraction",
     "online-origin-cost", "online-origin-probe", "online-origin-fraction",
     "online-target-bias", "online-rounded-bias", "online-rounded-price",
+    "online-reversed-bet", "online-tape-price", "online-discrete-olo",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -5368,6 +5369,31 @@ class BookRegistryTests(unittest.TestCase):
             ("online-rounded-price", (
                 "quartic_cap", "exp_correction", "rounded_exponential",
                 "rounded_price",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_discreteolo_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-reversed-bet", (
+                "real_regret_sum", "reverse_legal", "reverse_fraction",
+                "reversedFraction",
+            )),
+            ("online-tape-price", (
+                "reverse_capital", "reverse_product", "tape_gain",
+                "priced_tape",
+            )),
+            ("online-discrete-olo", (
+                "tape_comparator", "reverse_regret", "discrete_olo_witness",
+                "tapeComparator",
             )),
         ):
             chapter = "teaching:" + slug

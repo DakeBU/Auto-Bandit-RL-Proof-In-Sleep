@@ -1570,3 +1570,6 @@ import BanditRLProof.OnlineOrigin
 import BanditRLProof.OnlineTargetBias
 import BanditRLProof.OnlineRoundedBias
 import BanditRLProof.OnlineRoundedPrice
+import BanditRLProof.OnlineReversedBet
+import BanditRLProof.OnlineTapePrice
+import BanditRLProof.OnlineDiscreteOLO

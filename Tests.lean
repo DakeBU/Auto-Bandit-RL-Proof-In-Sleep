@@ -957,3 +957,6 @@ import Tests.OnlineOrigin
 import Tests.OnlineTargetBias
 import Tests.OnlineRoundedBias
 import Tests.OnlineRoundedPrice
+import Tests.OnlineReversedBet
+import Tests.OnlineTapePrice
+import Tests.OnlineDiscreteOLO
