@@ -150430,6 +150430,603 @@
           "sections": "The endpoint of Lemma A.17"
         }
       ]
+    },
+    {
+      "slug": "rl-binary-score-energy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Conditional reward mean with absolute value at most one half."
+        },
+        {
+          "term": "s",
+          "meaning": "Score before seeing the response."
+        },
+        {
+          "term": "v",
+          "meaning": "Derivative of the conditional mean in one direction."
+        },
+        {
+          "term": "E",
+          "meaning": "Weighted mean of the two squared new scores."
+        }
+      ],
+      "algorithm": {
+        "title": "Average the two branches",
+        "kind": "Two score moments",
+        "steps": [
+          {
+            "title": "Set the weights",
+            "detail": "Use the two probabilities determined by the mean.",
+            "math": "p_{\\pm}=(1\\pm u)/2",
+            "fallback": "Both weights are positive."
+          },
+          {
+            "title": "Shift the score",
+            "detail": "Use the same denominator in the increment and its weight.",
+            "math": "s_{\\pm}=s\\pm v/(1\\pm u)",
+            "fallback": "The expected increment is zero."
+          },
+          {
+            "title": "Average the squares",
+            "detail": "Keep the two denominators until the cross terms cancel.",
+            "math": "E=p_+s_+^2+p_-s_-^2",
+            "fallback": "This is a conditional second moment."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.binary_center",
+        "BanditRLProof.RL.AngularLower.binary_energy_eq",
+        "BanditRLProof.RL.AngularLower.tangent_chord",
+        "BanditRLProof.RL.AngularLower.binary_energy_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Weighted mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "p_+s_++p_-s_-=s",
+          "fallback": "The weighted score after one observation has the original mean.",
+          "plain": "The weighted score after one observation has the original mean.",
+          "relationship": "Multiplication by the corresponding probability cancels each score denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose the response takes values +1 and −1 with mean u. The respective score increments are v divided by 1+u and −v divided by 1−u. Start with score s.",
+            "assumptions": "The absolute mean is at most one half.",
+            "parameters": "Arbitrary real s and v.",
+            "guarantee": "The weighted score after one observation has the original mean.",
+            "evaluation": "Why does the cross term disappear even for a nonzero previous score?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound on the mean makes both denominators nonzero."
+          }
+        },
+        {
+          "label": "Exact increase",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "E=s^2+v^2/(1-u^2)",
+          "fallback": "The increase in the second moment is independent of the old score.",
+          "plain": "The increase in the second moment is independent of the old score.",
+          "relationship": "Expand the two squared scores and add the residual terms over a common denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose the response takes values +1 and −1 with mean u. The respective score increments are v divided by 1+u and −v divided by 1−u. Start with score s.",
+            "assumptions": "The absolute mean is at most one half.",
+            "parameters": "Real conditional mean, slope and old score.",
+            "guarantee": "The increase in the second moment is independent of the old score.",
+            "evaluation": "Why does the cross term disappear even for a nonzero previous score?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The energy definition has exactly two branches."
+          }
+        },
+        {
+          "label": "Tangent versus chord",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "y^2\\le 2(1-x)",
+          "fallback": "A nearly aligned pair has a small squared tangent coordinate.",
+          "plain": "A nearly aligned pair has a small squared tangent coordinate.",
+          "relationship": "Subtract the two sides and use nonnegativity of the square of one minus x.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose the response takes values +1 and −1 with mean u. The respective score increments are v divided by 1+u and −v divided by 1−u. Start with score s.",
+            "assumptions": "The pair satisfies x squared plus y squared equal to one.",
+            "parameters": "Real coordinates x and y.",
+            "guarantee": "A nearly aligned pair has a small squared tangent coordinate.",
+            "evaluation": "Why does the cross term disappear even for a nonzero previous score?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The hypothesis is the unit-circle equality."
+          }
+        },
+        {
+          "label": "Energy paid by misalignment",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "3m^2(E-s^2)\\le 2(1-x)",
+          "fallback": "For slope y divided by 2m the alignment deficit controls the energy increase.",
+          "plain": "For slope y divided by 2m the alignment deficit controls the energy increase.",
+          "relationship": "Combine the exact increase with the lower bound on its denominator and the chord inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose the response takes values +1 and −1 with mean u. The respective score increments are v divided by 1+u and −v divided by 1−u. Start with score s.",
+            "assumptions": "Positive m, absolute mean at most one half and a unit pair.",
+            "parameters": "The score increment uses slope y divided by 2m.",
+            "guarantee": "For slope y divided by 2m the alignment deficit controls the energy increase.",
+            "evaluation": "Why does the cross term disappear even for a nonzero previous score?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This argument does not require integer m."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A biased response from a neutral score",
+        "intro": "Take u equal to one half, v equal to one quarter and s equal to zero.",
+        "steps": [
+          {
+            "title": "Split the mass",
+            "detail": "The positive response has three times the negative mass.",
+            "math": "(p_+,p_-)=(3/4,1/4)",
+            "fallback": "Both signs can occur."
+          },
+          {
+            "title": "Compute the scores",
+            "detail": "The less likely outcome has a larger effect.",
+            "math": "(s_+,s_-)=(1/6,-1/2)",
+            "fallback": "The weighted mean is zero."
+          },
+          {
+            "title": "Average the squares",
+            "detail": "The two contributions add despite cancellation of the mean.",
+            "math": "E=1/48+1/16=1/12",
+            "fallback": "The increase equals the square of v divided by three quarters."
+          }
+        ],
+        "takeaway": "An unchanged mean score can coexist with a growing second moment.",
+        "boundary": "At a deterministic response one denominator can vanish. The assumed half interval excludes that case."
+      },
+      "proof_bridge": {
+        "title": "From the two branches to a chord",
+        "summary": "For one coordinate pair, write x for alignment and y for the tangent component. Set the slope to y divided by twice the number of pairs.",
+        "steps": [
+          {
+            "title": "Cancel the linear terms",
+            "detail": "Expanding the squares leaves a rational increment.",
+            "math": "E-s^2=v^2/(1-u^2)",
+            "fallback": "The initial score drops out."
+          },
+          {
+            "title": "Bound the denominator",
+            "detail": "The mean restriction prevents a large reciprocal.",
+            "math": "4(1-u^2)\\ge 3",
+            "fallback": "Inserting the slope now exposes the squared tangent."
+          },
+          {
+            "title": "Use the circle",
+            "detail": "Compare the tangent to the chord joining the two directions.",
+            "math": "y^2=(1-x)(1+x)\\le 2(1-x)",
+            "fallback": "The score energy can increase only at a cost in alignment."
+          }
+        ],
+        "boundary": "These are local two-point identities. The construction of a full trajectory distribution and the required angular moments is separate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Conditional mean and the decision set"
+        }
+      ]
+    },
+    {
+      "slug": "rl-angular-moments",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Differentiable weight with matching endpoint values."
+        },
+        {
+          "term": "q",
+          "meaning": "Continuous derivative of the weight."
+        },
+        {
+          "term": "J",
+          "meaning": "Energy at the start of each step."
+        },
+        {
+          "term": "r",
+          "meaning": "Cost incurred at a step."
+        }
+      ],
+      "algorithm": {
+        "title": "Transfer a derivative and bound its product",
+        "kind": "Transfer around a circle",
+        "steps": [
+          {
+            "title": "Differentiate the sine",
+            "detail": "The integration variable enters with a minus sign.",
+            "math": "\\frac{d}{dz}\\sin(a-z)=-\\cos(a-z)",
+            "fallback": "The sign matters when moving the derivative."
+          },
+          {
+            "title": "Check the endpoints",
+            "detail": "The sine repeats after a full turn and the two weights match.",
+            "math": "[p(z)\\sin(a-z)]_0^{2\\pi}=0",
+            "fallback": "No boundary contribution survives."
+          },
+          {
+            "title": "Integrate the product rule",
+            "detail": "Move the cosine term across the equality.",
+            "math": "\\int\\cos(a-z)p=\\int\\sin(a-z)q",
+            "fallback": "Both integrals run over one full turn."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angular_transfer",
+        "BanditRLProof.RL.AngularLower.weighted_mixed_term",
+        "BanditRLProof.RL.AngularLower.energy_prefix"
+      ],
+      "source_theorems": [
+        {
+          "label": "Angular transfer",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int\\cos(a-z)p=\\int\\sin(a-z)q",
+          "fallback": "The cosine average with weight p equals the sine average with derivative q on a full turn.",
+          "plain": "The cosine average with weight p equals the sine average with derivative q on a full turn.",
+          "relationship": "Integrate the product derivative and cancel both boundary values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Hold a real angle a fixed. Let p have continuous derivative q on the real line and equal endpoint values at zero and one full turn. The accompanying square and prefix bounds are separate scalar inequalities.",
+            "assumptions": "The derivative of p is continuous q and the endpoint weights agree.",
+            "parameters": "Real a and integration from zero to twice pi.",
+            "guarantee": "The cosine average with weight p equals the sine average with derivative q on a full turn.",
+            "evaluation": "Which endpoint values have to match, and which function must have a continuous derivative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The derivative and continuity hypotheses are global. The endpoint equality alone need not imply periodicity."
+          }
+        },
+        {
+          "label": "Mixed product",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "2bm\\,ys\\le b^2y^2+m^2s^2",
+          "fallback": "Two squared terms dominate the scaled cross term.",
+          "plain": "Two squared terms dominate the scaled cross term.",
+          "relationship": "Expand the square of by minus ms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Hold a real angle a fixed. Let p have continuous derivative q on the real line and equal endpoint values at zero and one full turn. The accompanying square and prefix bounds are separate scalar inequalities.",
+            "assumptions": "All four entries are real.",
+            "parameters": "Scales b and m and entries y and s.",
+            "guarantee": "Two squared terms dominate the scaled cross term.",
+            "evaluation": "Which endpoint values have to match, and which function must have a continuous derivative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There are no sign restrictions."
+          }
+        },
+        {
+          "label": "Energy at a prefix",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "3mJ_n\\le4\\sum_{i<n}r_i",
+          "fallback": "The sum of the one-step estimates bounds the final scaled energy.",
+          "plain": "The sum of the one-step estimates bounds the final scaled energy.",
+          "relationship": "Sum the increment inequality and cancel consecutive values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Hold a real angle a fixed. Let p have continuous derivative q on the real line and equal endpoint values at zero and one full turn. The accompanying square and prefix bounds are separate scalar inequalities.",
+            "assumptions": "Initial energy zero and each scaled increment at most four times its cost.",
+            "parameters": "Any natural prefix length and real scale.",
+            "guarantee": "The sum of the one-step estimates bounds the final scaled energy.",
+            "evaluation": "Which endpoint values have to match, and which function must have a continuous derivative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof never divides by m."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A nonconstant weight",
+        "intro": "Take a equal to zero and use a weight that is larger near angle zero.",
+        "steps": [
+          {
+            "title": "Choose the weight",
+            "detail": "It is nonnegative and agrees at the endpoints.",
+            "math": "p(z)=1+\\cos z",
+            "fallback": "Its derivative is negative sine."
+          },
+          {
+            "title": "Compute the left side",
+            "detail": "The cosine term alone integrates to zero over a full turn.",
+            "math": "\\int_0^{2\\pi}\\cos^2 z\\,dz=\\pi",
+            "fallback": "The constant part of the weight contributes zero."
+          },
+          {
+            "title": "Check the sign",
+            "detail": "Both factors in the transferred product are negative sine.",
+            "math": "\\int_0^{2\\pi}\\sin^2 z\\,dz=\\pi",
+            "fallback": "The two full integrals agree."
+          }
+        ],
+        "takeaway": "The two minus signs arise from different derivatives. Losing either one would change the answer.",
+        "boundary": "When the endpoint weights differ, the boundary term can survive for an angle with nonzero sine."
+      },
+      "proof_bridge": {
+        "title": "Two estimates for later averaging",
+        "summary": "An application to likelihoods must still supply the weights. The following estimates explain how a mixed moment and the energy accumulated before a given round will be used.",
+        "steps": [
+          {
+            "title": "Bound the cross term",
+            "detail": "Start from the square of the difference.",
+            "math": "(by-ms)^2\\ge0",
+            "fallback": "The two squares dominate twice the product."
+          },
+          {
+            "title": "Charge each increase",
+            "detail": "Suppose the energy increment is bounded by the current cost after scaling.",
+            "math": "3m(J_{i+1}-J_i)\\le4r_i",
+            "fallback": "The assumption holds for each index of the prefix."
+          },
+          {
+            "title": "Sum the differences",
+            "detail": "All internal terms cancel and the initial energy is zero.",
+            "math": "3mJ_n\\le4\\sum_{i<n}r_i",
+            "fallback": "The energy at n is controlled by earlier costs."
+          }
+        ],
+        "boundary": "The moving derivative identity and the two scalar inequalities do not yet verify a stochastic score recursion."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Conditional mean and the decision set"
+        }
+      ]
+    },
+    {
+      "slug": "rl-angular-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "The number of coordinate pairs in the final estimate."
+        },
+        {
+          "term": "r",
+          "meaning": "Nonnegative round cost with total R."
+        },
+        {
+          "term": "A",
+          "meaning": "Tangent second moment in the intended application."
+        },
+        {
+          "term": "J",
+          "meaning": "Energy before a round, initially zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Combine the three assumptions",
+        "kind": "Sum the angular cost",
+        "steps": [
+          {
+            "title": "Bound the tangent term",
+            "detail": "Use the current round cost.",
+            "math": "A_i\\le4mr_i",
+            "fallback": "This is a hypothesis on each step."
+          },
+          {
+            "title": "Bound the accumulated energy",
+            "detail": "Use the previous costs to control the scaled prefix energy.",
+            "math": "3m(J_{i+1}-J_i)\\le4r_i",
+            "fallback": "An increment estimate supplies the prefix bound."
+          },
+          {
+            "title": "Control alignment",
+            "detail": "Set b equal to the square root of n and assume the mixed estimate.",
+            "math": "2bm(m-2mr_i)\\le b^2 A_i+m^2J_i",
+            "fallback": "This route requires the mixed estimate from an actual instance."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.alignment_cost",
+        "BanditRLProof.RL.AngularLower.angular_budget",
+        "BanditRLProof.RL.AngularLower.angular_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Current and previous cost",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "3bm\\le6bmr+6b^2r+2R",
+          "fallback": "For a single round the current and prior costs dominate the scaled pair count.",
+          "plain": "For a single round the current and prior costs dominate the scaled pair count.",
+          "relationship": "Use the inequalities for A and J on the right side of the mixed inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider numerical sequences r, A and J. Costs r are nonnegative and J starts at zero. Assume a tangent bound, an energy increment bound and a mixed moment inequality at each step. These assumptions are the unresolved link to a bandit instance.",
+            "assumptions": "Positive m, A at most 4mr, 3mJ at most 4R and the mixed estimate stated above.",
+            "parameters": "Real b, m, r, A, J and prefix cost R.",
+            "guarantee": "For a single round the current and prior costs dominate the scaled pair count.",
+            "evaluation": "What distribution and moment estimates would complete this particular approach to the lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mixed inequality, tangent bound and prefix bound are explicit inputs."
+          }
+        },
+        {
+          "label": "Summed budget",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "3m n\\sqrt n\\le(6m\\sqrt n+8n)R",
+          "fallback": "The total cost R meets the accumulated moment budget.",
+          "plain": "The total cost R meets the accumulated moment budget.",
+          "relationship": "Bound each prefix by the full sum and collect the n copies of the previous-cost term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider numerical sequences r, A and J. Costs r are nonnegative and J starts at zero. Assume a tangent bound, an energy increment bound and a mixed moment inequality at each step. These assumptions are the unresolved link to a bandit instance.",
+            "assumptions": "Positive m, nonnegative r, zero initial J and the three round inequalities.",
+            "parameters": "A natural horizon n and three real sequences.",
+            "guarantee": "The total cost R meets the accumulated moment budget.",
+            "evaluation": "What distribution and moment estimates would complete this particular approach to the lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero initial energy is required. The estimate also allows n equal to zero."
+          }
+        },
+        {
+          "label": "Conditional angular rate",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R\\ge d\\sqrt n/20",
+          "fallback": "Under the three moment hypotheses the total cost is at least the dimension times the square root of the horizon divided by twenty.",
+          "plain": "Under the three moment hypotheses the total cost is at least the dimension times the square root of the horizon divided by twenty.",
+          "relationship": "Use the two bounds on the integer pair count before cancelling the positive horizon.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider numerical sequences r, A and J. Costs r are nonnegative and J starts at zero. Assume a tangent bound, an energy increment bound and a mixed moment inequality at each step. These assumptions are the unresolved link to a bandit instance.",
+            "assumptions": "All assumptions of the summed budget, dimension at least two, n positive and d squared at most 16n.",
+            "parameters": "The pair count is the floor of d divided by two.",
+            "guarantee": "Under the three moment hypotheses the total cost is at least the dimension times the square root of the horizon divided by twenty.",
+            "evaluation": "What distribution and moment estimates would complete this particular approach to the lower bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a conditional implication. The quantified instance distribution in the book is still missing."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Check the scales without choosing a prior",
+        "intro": "Let d equal four, n equal sixteen and m equal two. At every step take cost one sixth, tangent term four thirds and zero energy.",
+        "steps": [
+          {
+            "title": "Check the tangent term",
+            "detail": "The tangent inequality is tight.",
+            "math": "4mr_i=4/3",
+            "fallback": "Zero energy increments meet the cost bound."
+          },
+          {
+            "title": "Compare both sides",
+            "detail": "The left side and the tangent contribution are equal.",
+            "math": "2bm(m-2mr_i)=64/3=nA_i",
+            "fallback": "The mixed condition is met."
+          },
+          {
+            "title": "Read the total",
+            "detail": "Sixteen equal costs give the left quantity below.",
+            "math": "R=8/3\\ge4/5=d\\sqrt n/20",
+            "fallback": "This checks the scalar conclusion."
+          }
+        ],
+        "takeaway": "The scalar hypotheses are consistent. A sequence of numbers alone does not determine a reward process.",
+        "boundary": "With d equal to one there are no coordinate pairs. The positivity argument for m no longer applies."
+      },
+      "proof_bridge": {
+        "title": "Pay for each earlier round at most n times",
+        "summary": "For a single step write R for the cost before it. Substituting the tangent and prefix bounds into the mixed estimate gives the first line below. In the final two steps R denotes the full sum.",
+        "steps": [
+          {
+            "title": "Use both bounds",
+            "detail": "Divide by the positive pair count and simplify.",
+            "math": "3bm\\le6bmr+6b^2r+2R",
+            "fallback": "Only the prefix cost is carried from the past."
+          },
+          {
+            "title": "Sum the local bounds",
+            "detail": "Take b equal to the square root of n. Nonnegative costs make each prefix at most the total.",
+            "math": "3bmn\\le(6bm+8n)R",
+            "fallback": "The two contributions to 8n are 6n and 2n."
+          },
+          {
+            "title": "Compare the dimension",
+            "detail": "The floor gives d at most 3m and the horizon condition gives m at most twice b.",
+            "math": "6bm+8n\\le20n",
+            "fallback": "Since n is positive, cancellation gives the announced estimate."
+          }
+        ],
+        "boundary": "No fixed distribution of instances has been constructed here. The three inequalities for actual interaction histories and randomized policies are still needed for this approach to Theorem 5.5."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Conditional mean and the decision set"
+        }
+      ]
     }
   ]
 }

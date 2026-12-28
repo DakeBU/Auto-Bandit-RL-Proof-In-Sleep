@@ -924,3 +924,6 @@ import Tests.OnlineScaledCoin
 import Tests.OnlineFairBank
 import Tests.OnlineFractionStakes
 import Tests.OnlineCoinLower
+import Tests.BinaryScoreEnergy
+import Tests.AngularMoments
+import Tests.AngularRate
