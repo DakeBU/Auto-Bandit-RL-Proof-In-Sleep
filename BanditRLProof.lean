@@ -1576,3 +1576,5 @@ import BanditRLProof.OnlineDiscreteOLO
 import BanditRLProof.OnlineLambertOrder
 import BanditRLProof.OnlinePenaltyPoint
 import BanditRLProof.OnlinePenaltyMaximum
+import BanditRLProof.OnlineBracketPrice
+import BanditRLProof.OnlineTargetWitness

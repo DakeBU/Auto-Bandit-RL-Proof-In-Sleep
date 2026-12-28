@@ -92,6 +92,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-target-bias", "online-rounded-bias", "online-rounded-price",
     "online-reversed-bet", "online-tape-price", "online-discrete-olo",
     "online-lambert-order", "online-penalty-point", "online-penalty-maximum",
+    "online-bracket-price", "online-target-witness",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -5419,6 +5420,26 @@ class BookRegistryTests(unittest.TestCase):
             ("online-penalty-maximum", (
                 "penalty_gap", "penalty_argmax", "penalty_unique",
                 "penalty_max_value", "penaltyObjective",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_targetwitness_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-bracket-price", (
+                "rounded_gain", "bracket_cancel", "bracket_price",
+                "lowerBracket",
+            )),
+            ("online-target-witness", (
+                "bracket_witness", "eq_5_2",
             )),
         ):
             chapter = "teaching:" + slug

@@ -158339,6 +158339,380 @@
           "sections": "Rounding and comparator choice"
         }
       ]
+    },
+    {
+      "slug": "online-bracket-price",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the real and integer expressions"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "The price (3ε/2)(1+2q/√T) exp(2q²/T + 3.1q⁴/T³)."
+        },
+        {
+          "term": "H",
+          "meaning": "Real expression on the right side of (5.2)."
+        },
+        {
+          "term": "z",
+          "meaning": "Twice the real target divided by the square root of T."
+        },
+        {
+          "term": "a",
+          "meaning": "Coefficient √T UL/(4ε)."
+        }
+      ],
+      "algorithm": {
+        "title": "Lower the gain and cap the price",
+        "kind": "the real and integer expressions",
+        "steps": [
+          {
+            "title": "Use the floor",
+            "detail": "At most one count is lost.",
+            "math": "2UqL\\ge2UxL-2UL",
+            "fallback": "Multiply the count bound by nonnegative 2UL."
+          },
+          {
+            "title": "Control the term being subtracted",
+            "detail": "Use the rounded price estimate.",
+            "math": "K\\le4\\epsilon z e^{2x^2/T}",
+            "fallback": "An upper bound is needed here."
+          },
+          {
+            "title": "Put the expressions in order",
+            "detail": "Leave the starting balance unchanged.",
+            "math": "H\\le2UqL-K+\\epsilon",
+            "fallback": "The lower expression now uses the real target."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.rounded_gain",
+        "BanditRL.OnlineLower.bracket_cancel",
+        "BanditRL.OnlineLower.bracket_price"
+      ],
+      "source_theorems": [
+        {
+          "label": "Loss from flooring",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "2UxL-2UL\\le2UqL",
+          "fallback": "Replacing x by q costs at most twice U times L in the gain.",
+          "plain": "Replacing x by q costs at most twice U times L in the gain.",
+          "relationship": "Multiply x − 1 ≤ q by 2UL.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write x = √T √(2A−1)/2, q = ⌊x⌋, z = 2x/√T and a = √T UL/(4ε). Let K be the discrete price at q and H = 4ε[az − z exp(2x²/T)] − 2UL + ε.",
+            "assumptions": "The window 1 ≤ A ≤ √T/2 and nonnegative U and L.",
+            "parameters": "Natural T and real A, U and L.",
+            "guarantee": "Replacing x by q costs at most twice U times L in the gain.",
+            "evaluation": "Why is the rounding cost outside the brackets?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The count is converted to a real for this comparison."
+          }
+        },
+        {
+          "label": "Cancelling the normalizers",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}H=2UxL-2UL\\\\{}-4\\epsilon z e^{2x^2/T}+\\epsilon\\end{gathered}",
+          "fallback": "The real bracket expands into a gain, a loss from rounding, a price term and the initial balance.",
+          "plain": "The real bracket expands into a gain, a loss from rounding, a price term and the initial balance.",
+          "relationship": "Cancel the two positive normalization factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write x = √T √(2A−1)/2, q = ⌊x⌋, z = 2x/√T and a = √T UL/(4ε). Let K be the discrete price at q and H = 4ε[az − z exp(2x²/T)] − 2UL + ε.",
+            "assumptions": "T and ε are positive.",
+            "parameters": "Natural T and real U, L, ε and A.",
+            "guarantee": "The real bracket expands into a gain, a loss from rounding, a price term and the initial balance.",
+            "evaluation": "Why is the rounding cost outside the brackets?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity does not require the window for A. The real square root in Lean is zero on negative inputs."
+          }
+        },
+        {
+          "label": "From the integer price to the bracket",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "H\\le2UqL-K+\\epsilon",
+          "fallback": "The real expression is a lower bound for the discrete one.",
+          "plain": "The real expression is a lower bound for the discrete one.",
+          "relationship": "Combine the gain inequality and the reversed price inequality after cancellation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write x = √T √(2A−1)/2, q = ⌊x⌋, z = 2x/√T and a = √T UL/(4ε). Let K be the discrete price at q and H = 4ε[az − z exp(2x²/T)] − 2UL + ε.",
+            "assumptions": "The closed window for A, nonnegative U and positive L and ε.",
+            "parameters": "Natural T and real A, U, L and ε.",
+            "guarantee": "The real expression is a lower bound for the discrete one.",
+            "evaluation": "Why is the rounding cost outside the brackets?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison concerns two scalars. It asserts no path existence."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A nonintegral target",
+        "intro": "Set T = 9, A = 1 and U = L = ε = 1 for this algebraic comparison.",
+        "steps": [
+          {
+            "title": "Compute the counts",
+            "detail": "The normalized target equals one.",
+            "math": "x=3/2,\\quad q=1",
+            "fallback": "One half of a count is discarded."
+          },
+          {
+            "title": "Compare the gains",
+            "detail": "The loss bound is conservative.",
+            "math": "2x-2=1\\le 2q=2",
+            "fallback": "The bound charges for one full count."
+          },
+          {
+            "title": "Evaluate the real expression",
+            "detail": "Use z = 1 and 2x²/T = 1/2.",
+            "math": "H=2-4e^{1/2}",
+            "fallback": "The estimate may be negative."
+          }
+        ],
+        "takeaway": "Parity does not enter this scalar calculation.",
+        "boundary": "The example has odd T. It supplies no binary counting witness."
+      },
+      "proof_bridge": {
+        "title": "Recover the displayed bracket",
+        "summary": "Assume ε and T are positive. Expand the linear part of the objective.",
+        "steps": [
+          {
+            "title": "Insert the two ratios",
+            "detail": "Keep common factors visible.",
+            "math": "4\\epsilon az=4\\epsilon\\frac{\\sqrt T UL}{4\\epsilon}\\frac{2x}{\\sqrt T}",
+            "fallback": "The denominators are nonzero."
+          },
+          {
+            "title": "Cancel",
+            "detail": "Only the real gain remains.",
+            "math": "4\\epsilon az=2UxL",
+            "fallback": "No integer appears in this equality."
+          },
+          {
+            "title": "Restore the offsets",
+            "detail": "Both terms come from the earlier discrete estimate.",
+            "math": "H=2UxL-4\\epsilon z e^{2x^2/T}-2UL+\\epsilon",
+            "fallback": "The floor loss and initial capital keep opposite signs."
+          }
+        ],
+        "boundary": "Expanding H requires positive T and ε in this lemma. The full price comparison also assumes the window for A, positive L and nonnegative U."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window on the first page"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite bound and the limit"
+        }
+      ]
+    },
+    {
+      "slug": "online-target-witness",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the common witness"
+      },
+      "notation": [
+        {
+          "term": "R(g,u)",
+          "meaning": "Linear regret on gradient sequence g against u."
+        },
+        {
+          "term": "H",
+          "meaning": "The quantity 4ε[az − z exp(2x²/T)] − 2UL + ε."
+        },
+        {
+          "term": "D",
+          "meaning": "The discrete lower estimate 2UqL − K + ε with K = (3ε/2)(1+2q/√T) exp(2q²/T + 3.1q⁴/T³)."
+        },
+        {
+          "term": "q",
+          "meaning": "Natural floor of the real target x."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep one witness throughout",
+        "kind": "the common witness",
+        "steps": [
+          {
+            "title": "Verify the count",
+            "detail": "From the window obtain an allowed q.",
+            "math": "1\\le q,\\quad2q\\le T",
+            "fallback": "The horizon must also be even."
+          },
+          {
+            "title": "Apply the discrete witness",
+            "detail": "Use the terminal cap at zero.",
+            "math": "D\\le R(g,u)",
+            "fallback": "Every selected gradient has magnitude L and the comparator has magnitude U."
+          },
+          {
+            "title": "Apply the scalar bound",
+            "detail": "Only the numerical estimate changes.",
+            "math": "H\\le D\\le R(g,u)",
+            "fallback": "The same pair g and u proves the new claim."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.bracket_witness",
+        "BanditRL.OnlineLower.eq_5_2"
+      ],
+      "source_theorems": [
+        {
+          "label": "Existence at the real bracket",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}\\exists g,u:\\ \\lvert g_t\\rvert=L\\ (t<T),\\\\\\lvert u\\rvert=U,\\quad H\\le R(g,u)\\end{gathered}",
+          "fallback": "One endpoint-valued gradient path and one comparator of size U realize the bracket bound.",
+          "plain": "One endpoint-valued gradient path and one comparator of size U realize the bracket bound.",
+          "relationship": "Apply the discrete witness to the admissible floor and use the scalar comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a fixed learner let R(g,u) be the sum of gₜ(xₜ−u) over t < T. Here xₜ uses the gradients strictly before t. Put x = √T √(2A−1)/2, z = 2x/√T and a = √T UL/(4ε).",
+            "assumptions": "Even T, 1 ≤ A ≤ √T/2, positive L and ε, nonnegative U and terminal regret at zero at most ε on all legal paths.",
+            "parameters": "A real causal policy and the indicated parameters.",
+            "guarantee": "One endpoint-valued gradient path and one comparator of size U realize the bracket bound.",
+            "evaluation": "When can we reuse the same comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy is held fixed while choosing g and u."
+          }
+        },
+        {
+          "label": "Equation (5.2)",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}\\exists g,u:\\ \\lvert g_t\\rvert=L\\ (t<T),\\ \\lvert u\\rvert=U,\\\\R(g,u)\\ge4\\epsilon[az-ze^{2x^2/T}]\\\\{}-2UL+\\epsilon\\end{gathered}",
+          "fallback": "The witnesses satisfy equation (5.2) with the normalized real target and the two outside terms.",
+          "plain": "The witnesses satisfy equation (5.2) with the normalized real target and the two outside terms.",
+          "relationship": "Unfold the bracket in the preceding witness.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "For a fixed learner let R(g,u) be the sum of gₜ(xₜ−u) over t < T. Here xₜ uses the gradients strictly before t. Put x = √T √(2A−1)/2, z = 2x/√T and a = √T UL/(4ε).",
+            "assumptions": "Even T, 1 ≤ A ≤ √T/2, positive L and ε, nonnegative U and the universal terminal cap at zero.",
+            "parameters": "Fix the policy and parameters before selecting g and u.",
+            "guarantee": "The witnesses satisfy equation (5.2) with the normalized real target and the two outside terms.",
+            "evaluation": "When can we reuse the same comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here a = √T UL/(4ε) and z = 2x/√T. A need not yet be a Lambert W value."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative lower bound is still meaningful",
+        "intro": "Take T = 4, A = L = ε = 1 and U ≥ 0.",
+        "steps": [
+          {
+            "title": "Find the normalized target",
+            "detail": "Both endpoints of the parameter window equal one.",
+            "math": "x=q=z=1",
+            "fallback": "The exponent is one half."
+          },
+          {
+            "title": "Cancel comparator terms",
+            "detail": "The linear gain and rounding allowance agree.",
+            "math": "2UxL-2UL=0",
+            "fallback": "U disappears from the scalar expression."
+          },
+          {
+            "title": "Evaluate H",
+            "detail": "The price dominates the initial unit.",
+            "math": "H=1-4e^{1/2}<0",
+            "fallback": "This bound alone does not force positive regret."
+          }
+        ],
+        "takeaway": "The window can be satisfied even when the lower estimate is negative.",
+        "boundary": "The auxiliary result permits any A in the window. The book chooses its Lambert W level on page 57 and explains optimality on page 58."
+      },
+      "proof_bridge": {
+        "title": "Open the definition only at the end",
+        "summary": "Use a fixed real causal policy and its terminal guarantee on all legal paths.",
+        "steps": [
+          {
+            "title": "Select the witnesses",
+            "detail": "The discrete step gives the stronger endpoint property.",
+            "math": "\\lvert g_t\\rvert=L,\\quad\\lvert u\\rvert=U",
+            "fallback": "This choice already determines the regret."
+          },
+          {
+            "title": "Keep the pair",
+            "detail": "Lower the discrete estimate to H.",
+            "math": "R(g,u)\\ge H",
+            "fallback": "No second existence argument is needed."
+          },
+          {
+            "title": "Display the formula",
+            "detail": "Open the bracket at z = 2x/√T.",
+            "math": "\\begin{gathered}4\\epsilon[az-ze^{2x^2/T}]\\\\{}-2UL+\\epsilon\\le R(g,u)\\end{gathered}",
+            "fallback": "The outside terms remain intact."
+          }
+        ],
+        "boundary": "Both witnesses may depend on the fixed learner and parameters. One fixed value of A is used at a time. The result allows U = 0."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window on the first page"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite bound and the limit"
+        }
+      ]
     }
   ]
 }

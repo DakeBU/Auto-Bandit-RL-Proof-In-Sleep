@@ -55266,6 +55266,101 @@
         "BanditRL.OnlineLower.penalty_stationary",
         "BanditRL.OnlineLower.penalty_threshold"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.rounded_gain",
+      "title": "Loss from flooring",
+      "chapter": "online-bracket-price",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Replacing x by q costs at most twice U times L in the gain.",
+      "math": "2UxL-2UL\\le2UqL",
+      "intuition": "Multiply x − 1 ≤ q by 2UL.",
+      "why": "Rounding down may reduce the gain. The price also changes. A lower bound on gain and an upper bound on price put the continuous expression below the discrete one.",
+      "position": "Loss from flooring",
+      "proof_idea": "Multiply x − 1 ≤ q by 2UL.",
+      "lean_notes": "The count is converted to a real for this comparison.",
+      "dependencies": [
+        "BanditRL.OnlineLower.rounded_legal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.bracket_cancel",
+      "title": "Cancelling the normalizers",
+      "chapter": "online-bracket-price",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The real bracket expands into a gain, a loss from rounding, a price term and the initial balance.",
+      "math": "\\begin{gathered}H=2UxL-2UL\\\\{}-4\\epsilon z e^{2x^2/T}+\\epsilon\\end{gathered}",
+      "intuition": "Cancel the two positive normalization factors.",
+      "why": "Rounding down may reduce the gain. The price also changes. A lower bound on gain and an upper bound on price put the continuous expression below the discrete one.",
+      "position": "Cancelling the normalizers",
+      "proof_idea": "Cancel the two positive normalization factors.",
+      "lean_notes": "This identity does not require the window for A. The real square root in Lean is zero on negative inputs.",
+      "dependencies": [
+        "BanditRL.OnlineLower.targetBias"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.bracket_price",
+      "title": "From the integer price to the bracket",
+      "chapter": "online-bracket-price",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The real expression is a lower bound for the discrete one.",
+      "math": "H\\le2UqL-K+\\epsilon",
+      "intuition": "Combine the gain inequality and the reversed price inequality after cancellation.",
+      "why": "Rounding down may reduce the gain. The price also changes. A lower bound on gain and an upper bound on price put the continuous expression below the discrete one.",
+      "position": "From the integer price to the bracket",
+      "proof_idea": "Combine the gain inequality and the reversed price inequality after cancellation.",
+      "lean_notes": "The comparison concerns two scalars. It asserts no path existence.",
+      "dependencies": [
+        "BanditRL.OnlineLower.bracket_cancel",
+        "BanditRL.OnlineLower.horizon_minimum",
+        "BanditRL.OnlineLower.rounded_gain",
+        "BanditRL.OnlineLower.rounded_price"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.bracket_witness",
+      "title": "Existence at the real bracket",
+      "chapter": "online-target-witness",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One endpoint-valued gradient path and one comparator of size U realize the bracket bound.",
+      "math": "\\begin{gathered}\\exists g,u:\\ \\lvert g_t\\rvert=L\\ (t<T),\\\\\\lvert u\\rvert=U,\\quad H\\le R(g,u)\\end{gathered}",
+      "intuition": "Apply the discrete witness to the admissible floor and use the scalar comparison.",
+      "why": "The counting argument supplies a gradient path and comparator. Replacing the numerical bound underneath their regret leaves that pair unchanged.",
+      "position": "Existence at the real bracket",
+      "proof_idea": "Apply the discrete witness to the admissible floor and use the scalar comparison.",
+      "lean_notes": "The policy is held fixed while choosing g and u.",
+      "dependencies": [
+        "BanditRL.OnlineLower.bracket_price",
+        "BanditRL.OnlineLower.discrete_olo_witness",
+        "BanditRL.OnlineLower.rounded_legal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.eq_5_2",
+      "title": "Equation (5.2)",
+      "chapter": "online-target-witness",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The witnesses satisfy equation (5.2) with the normalized real target and the two outside terms.",
+      "math": "\\begin{gathered}\\exists g,u:\\ \\lvert g_t\\rvert=L\\ (t<T),\\ \\lvert u\\rvert=U,\\\\R(g,u)\\ge4\\epsilon[az-ze^{2x^2/T}]\\\\{}-2UL+\\epsilon\\end{gathered}",
+      "intuition": "Unfold the bracket in the preceding witness.",
+      "why": "The counting argument supplies a gradient path and comparator. Replacing the numerical bound underneath their regret leaves that pair unchanged.",
+      "position": "Equation (5.2)",
+      "proof_idea": "Unfold the bracket in the preceding witness.",
+      "lean_notes": "Here a = √T UL/(4ε) and z = 2x/√T. A need not yet be a Lambert W value.",
+      "dependencies": [
+        "BanditRL.OnlineLower.bracket_witness"
+      ]
     }
   ]
 }

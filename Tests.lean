@@ -963,3 +963,5 @@ import Tests.OnlineDiscreteOLO
 import Tests.OnlineLambertOrder
 import Tests.OnlinePenaltyPoint
 import Tests.OnlinePenaltyMaximum
+import Tests.OnlineBracketPrice
+import Tests.OnlineTargetWitness
