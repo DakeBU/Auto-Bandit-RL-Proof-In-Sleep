@@ -927,3 +927,5 @@ import Tests.OnlineCoinLower
 import Tests.BinaryScoreEnergy
 import Tests.AngularMoments
 import Tests.AngularRate
+import Tests.StoppedObservation
+import Tests.FixedPriorAverage

@@ -151027,6 +151027,460 @@
           "sections": "Conditional mean and the decision set"
         }
       ]
+    },
+    {
+      "slug": "rl-stopped-observation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "b",
+          "meaning": "Stopping threshold for the absolute state."
+        },
+        {
+          "term": "s",
+          "meaning": "Balance before the next observation."
+        },
+        {
+          "term": "z",
+          "meaning": "Next bounded observation."
+        },
+        {
+          "term": "x",
+          "meaning": "Nonnegative drift in the oriented analysis."
+        }
+      ],
+      "algorithm": {
+        "title": "Update only inside the interval",
+        "kind": "Stop a bounded sum",
+        "steps": [
+          {
+            "title": "Inspect the old balance",
+            "detail": "The test is active only in the strict interior.",
+            "math": "I=\\mathbf 1_{\\{|s|<b\\}}",
+            "fallback": "Both endpoints are frozen."
+          },
+          {
+            "title": "Take one step",
+            "detail": "Use the full observation if the test is active.",
+            "math": "s'=s+Iz",
+            "fallback": "A crossing observation is never clipped."
+          },
+          {
+            "title": "Attach a weight",
+            "detail": "Low oriented balances have high weight when x is positive.",
+            "math": "W(s)=e^{-xs}",
+            "fallback": "Only the analysis uses x."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.barrier_fixed",
+        "BanditRLProof.RL.FixedPrior.barrier_overshoot",
+        "BanditRLProof.RL.FixedPrior.barrier_exponential"
+      ],
+      "source_theorems": [
+        {
+          "label": "Boundary is frozen",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "b\\le |s|\\ \\Longrightarrow\\ s'=s",
+          "fallback": "An observation after reaching the barrier leaves the state unchanged.",
+          "plain": "An observation after reaching the barrier leaves the state unchanged.",
+          "relationship": "The strict activation condition fails at equality as well as beyond the barrier.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar state s receives an observation z of absolute value at most one. The update moves only while the old state has absolute value strictly below b. Use a nonnegative drift x at most one to evaluate an exponential weight.",
+            "assumptions": "The initial absolute state is at least b.",
+            "parameters": "Real threshold, state and observation.",
+            "guarantee": "An observation after reaching the barrier leaves the state unchanged.",
+            "evaluation": "Which state decides whether an observation enters the sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity needs no bound on z."
+          }
+        },
+        {
+          "label": "Overshoot by at most one",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "|s'|\\le b+1",
+          "fallback": "The enlarged interval is invariant under every observation with absolute value at most one.",
+          "plain": "The enlarged interval is invariant under every observation with absolute value at most one.",
+          "relationship": "Apply the triangle inequality inside and use the existing state bound outside.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar state s receives an observation z of absolute value at most one. The update moves only while the old state has absolute value strictly below b. Use a nonnegative drift x at most one to evaluate an exponential weight.",
+            "assumptions": "The old absolute state is at most b plus one and the absolute observation is at most one.",
+            "parameters": "Real threshold, state and observation.",
+            "guarantee": "The enlarged interval is invariant under every observation with absolute value at most one.",
+            "evaluation": "Which state decides whether an observation enters the sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The state can exceed b immediately after the crossing."
+          }
+        },
+        {
+          "label": "One exponential step",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "W(s')\\le W(s)(1+Ix(x-z))",
+          "fallback": "The new weight is bounded by a multiple of the previous weight on both branches.",
+          "plain": "The new weight is bounded by a multiple of the previous weight on both branches.",
+          "relationship": "Use the shared quadratic exponential bound at minus x times z in the active case.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar state s receives an observation z of absolute value at most one. The update moves only while the old state has absolute value strictly below b. Use a nonnegative drift x at most one to evaluate an exponential weight.",
+            "assumptions": "Drift between zero and one and absolute observation at most one.",
+            "parameters": "Any real threshold and current state.",
+            "guarantee": "The new weight is bounded by a multiple of the previous weight on both branches.",
+            "evaluation": "Which state decides whether an observation enters the sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The active indicator is determined by the old state. No distribution is assumed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Watch the crossing observation",
+        "intro": "Start from zero with threshold three halves. The observed sequence begins with two ones and a negative one.",
+        "steps": [
+          {
+            "title": "First step",
+            "detail": "Zero lies strictly inside the interval.",
+            "math": "s_1=0+1=1",
+            "fallback": "Testing is still active."
+          },
+          {
+            "title": "Cross the threshold",
+            "detail": "The second observation counts in full.",
+            "math": "s_2=1+1=2",
+            "fallback": "The overshoot is one half."
+          },
+          {
+            "title": "Freeze",
+            "detail": "The third observation is ignored after crossing.",
+            "math": "s_3=2+0(-1)=2",
+            "fallback": "The state stays frozen."
+          }
+        ],
+        "takeaway": "The threshold decides when to stop adding. The final balance can exceed the threshold.",
+        "boundary": "With b equal to zero the starting state is already frozen."
+      },
+      "proof_bridge": {
+        "title": "Bound the exponential update",
+        "summary": "On the active branch the ratio of the new exponential weight to the old one depends only on the observation and the drift. On the frozen branch the ratio equals one.",
+        "steps": [
+          {
+            "title": "Control the argument",
+            "detail": "Use both bounds before expanding the exponential.",
+            "math": "|xz|\\le1",
+            "fallback": "The local quadratic bound now applies."
+          },
+          {
+            "title": "Apply the quadratic bound",
+            "detail": "Bound the quadratic term by the squared drift.",
+            "math": "e^{-xz}\\le1-xz+x^2",
+            "fallback": "This gives a linear term and a squared drift."
+          },
+          {
+            "title": "Include the stopped branch",
+            "detail": "Multiply by the original weight and insert the active indicator.",
+            "math": "W(s')\\le W(s)(1+Ix(x-z))",
+            "fallback": "The inequality is exact once the state is frozen."
+          }
+        ],
+        "boundary": "A pointwise update does not by itself show that the expected weight decreases. That step needs a centered residual with the correct weight."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Conditional mean and the decision set"
+        }
+      ]
+    },
+    {
+      "slug": "rl-fixed-prior-average",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Square root of the horizon."
+        },
+        {
+          "term": "x",
+          "meaning": "Magnitude of the scalar testing drift."
+        },
+        {
+          "term": "F",
+          "meaning": "Normalized charge for an erroneous decision."
+        },
+        {
+          "term": "R",
+          "meaning": "Risk at the chosen horizon."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the testing and error terms",
+        "kind": "Average a fixed signal",
+        "steps": [
+          {
+            "title": "Choose the scale",
+            "detail": "The stopping threshold grows linearly with k.",
+            "math": "b=k/10000,\\quad T=k^2",
+            "fallback": "The normalized contribution from testing is small."
+          },
+          {
+            "title": "Normalize the error",
+            "detail": "The error term includes the size of the signal itself.",
+            "math": "F_k(x)=kx\\,e^{-kx/10000}",
+            "fallback": "This expression vanishes identically at zero."
+          },
+          {
+            "title": "Use the envelope",
+            "detail": "Combine the testing and error terms.",
+            "math": "R_k\\le2(b+1)+2k F_k(x)",
+            "fallback": "In the integral argument this inequality is assumed almost everywhere."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.risk_envelope",
+        "BanditRLProof.RL.FixedPrior.charge_zero",
+        "BanditRLProof.RL.FixedPrior.charge_uniform",
+        "BanditRLProof.RL.FixedPrior.charge_limit",
+        "BanditRLProof.RL.FixedPrior.fixed_prior_decay",
+        "BanditRLProof.RL.FixedPrior.below_square_target"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two contributions",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R\\le2(k/10000+1)+2kF_k(x)",
+          "fallback": "Bounds on the cost of testing and the chance of a wrong decision imply the stated risk envelope.",
+          "plain": "Bounds on the cost of testing and the chance of a wrong decision imply the stated risk envelope.",
+          "relationship": "Use the exponential control on p to replace it by the reciprocal exponential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be a fixed measurable nonnegative signal on a probability space. For each natural k, consider an integrable risk at horizon k squared. Assume the displayed envelope almost everywhere for every k at least sixteen.",
+            "assumptions": "Nonnegative x, xN at most b plus one, p times exp of bx at most one and R at most 2xN plus twice k squared times xp.",
+            "parameters": "Natural k, threshold b equal to k divided by 10000.",
+            "guarantee": "Bounds on the cost of testing and the chance of a wrong decision imply the stated risk envelope.",
+            "evaluation": "Why is a conclusion for each fixed prior different from a conclusion uniform over all priors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The quantities N and p are real inputs. A sampling interpretation needs extra work."
+          }
+        },
+        {
+          "label": "Zero drift",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "F_k(0)=0",
+          "fallback": "A zero signal contributes zero charge for every horizon.",
+          "plain": "A zero signal contributes zero charge for every horizon.",
+          "relationship": "Evaluate the coefficient of the exponential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be a fixed measurable nonnegative signal on a probability space. For each natural k, consider an integrable risk at horizon k squared. Assume the displayed envelope almost everywhere for every k at least sixteen.",
+            "assumptions": "The signal equals zero.",
+            "parameters": "Every natural k.",
+            "guarantee": "A zero signal contributes zero charge for every horizon.",
+            "evaluation": "Why is a conclusion for each fixed prior different from a conclusion uniform over all priors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No division by the drift occurs."
+          }
+        },
+        {
+          "label": "Uniform domination",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "|F_k(x)|\\le10000",
+          "fallback": "One constant bounds the magnitude for all nonnegative signals and indices.",
+          "plain": "One constant bounds the magnitude for all nonnegative signals and indices.",
+          "relationship": "Move the positive exponential to the other side and use its tangent bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be a fixed measurable nonnegative signal on a probability space. For each natural k, consider an integrable risk at horizon k squared. Assume the displayed envelope almost everywhere for every k at least sixteen.",
+            "assumptions": "Nonnegative x.",
+            "parameters": "Every natural k.",
+            "guarantee": "One constant bounds the magnitude for all nonnegative signals and indices.",
+            "evaluation": "Why is a conclusion for each fixed prior different from a conclusion uniform over all priors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Uniform domination suffices for the integral argument."
+          }
+        },
+        {
+          "label": "Pointwise decay",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "F_k(x)\\longrightarrow0",
+          "fallback": "The charge for a fixed nonnegative signal tends to zero.",
+          "plain": "The charge for a fixed nonnegative signal tends to zero.",
+          "relationship": "Separate the atom at zero and use decay of a linear factor times a negative exponential at positive drift.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be a fixed measurable nonnegative signal on a probability space. For each natural k, consider an integrable risk at horizon k squared. Assume the displayed envelope almost everywhere for every k at least sixteen.",
+            "assumptions": "A fixed nonnegative signal.",
+            "parameters": "The limit is along the natural numbers.",
+            "guarantee": "The charge for a fixed nonnegative signal tends to zero.",
+            "evaluation": "Why is a conclusion for each fixed prior different from a conclusion uniform over all priors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The signal is held fixed."
+          }
+        },
+        {
+          "label": "Averaged decay",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int F_k(x)\\,d\\mu\\longrightarrow0",
+          "fallback": "Expected charge tends to zero for one fixed signal on a probability space.",
+          "plain": "Expected charge tends to zero for one fixed signal on a probability space.",
+          "relationship": "Combine the pointwise limit and the constant bound by dominated convergence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be a fixed measurable nonnegative signal on a probability space. For each natural k, consider an integrable risk at horizon k squared. Assume the displayed envelope almost everywhere for every k at least sixteen.",
+            "assumptions": "One probability law and one measurable nonnegative function.",
+            "parameters": "Integrals at natural indices k.",
+            "guarantee": "Expected charge tends to zero for one fixed signal on a probability space.",
+            "evaluation": "Why is a conclusion for each fixed prior different from a conclusion uniform over all priors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The index of eventual smallness can depend on the signal and measure."
+          }
+        },
+        {
+          "label": "Square-horizon comparison",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int R_k\\,d\\mu<\\sqrt{k^2}/2500",
+          "fallback": "For all sufficiently large k the integrated risk is strictly below the scalar comparison level.",
+          "plain": "For all sufficiently large k the integrated risk is strictly below the scalar comparison level.",
+          "relationship": "Integrate the envelope, then choose k large enough for both the overshoot and the averaged charge.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be a fixed measurable nonnegative signal on a probability space. For each natural k, consider an integrable risk at horizon k squared. Assume the displayed envelope almost everywhere for every k at least sixteen.",
+            "assumptions": "Each risk is integrable and satisfies the stated envelope almost everywhere at each k at least sixteen.",
+            "parameters": "One fixed measurable nonnegative signal on a probability space.",
+            "guarantee": "For all sufficiently large k the integrated risk is strictly below the scalar comparison level.",
+            "evaluation": "Why is a conclusion for each fixed prior different from a conclusion uniform over all priors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The risk family may vary with k while the law and signal remain fixed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A family of changing signals",
+        "intro": "Contrast the fixed signal one with the positive signal one divided by k for k at least one.",
+        "steps": [
+          {
+            "title": "Hold the signal fixed",
+            "detail": "Exponential decay dominates the linear factor.",
+            "math": "F_k(1)=ke^{-k/10000}\\to0",
+            "fallback": "Every fixed positive signal gives this type of limit."
+          },
+          {
+            "title": "Move the signal",
+            "detail": "The factor k cancels when the signal changes with k.",
+            "math": "F_k(1/k)=e^{-1/10000}",
+            "fallback": "This is a positive constant."
+          },
+          {
+            "title": "Check the atom at zero",
+            "detail": "There is no difficulty at zero itself.",
+            "math": "F_k(0)=0",
+            "fallback": "An atom at zero contributes nothing to the integral."
+          }
+        ],
+        "takeaway": "The pointwise limit is enough for one fixed distribution once domination is available.",
+        "boundary": "Replacing the signal by a new function for each horizon can invalidate the pointwise convergence argument."
+      },
+      "proof_bridge": {
+        "title": "Keep a strict margin after integration",
+        "summary": "Divide the envelope by k for sufficiently large k. Three terms remain, one from the threshold, one from overshooting and one from the average error charge.",
+        "steps": [
+          {
+            "title": "Dominate the charge",
+            "detail": "For nonnegative y use y at most its exponential, with y equal to kx divided by 10000.",
+            "math": "0\\le F_k(x)\\le10000",
+            "fallback": "This constant is integrable under a probability measure."
+          },
+          {
+            "title": "Pass to the integral",
+            "detail": "The fixed nonnegative signal has a pointwise vanishing charge.",
+            "math": "\\int F_k(x)\\,d\\mu\\longrightarrow0",
+            "fallback": "Eventually its integral is less than one over twenty thousand."
+          },
+          {
+            "title": "Use the slack",
+            "detail": "For k at least forty thousand the normalized overshoot is at most one over twenty thousand.",
+            "math": "\\frac{2}{10000}+\\frac{3}{20000}<\\frac1{2500}",
+            "fallback": "The error integral appears with coefficient two."
+          }
+        ],
+        "boundary": "The risk envelope is a hypothesis here. The comparison alone gives neither an algorithm nor a resolution of Theorem 5.5."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Conditional mean and the decision set"
+        }
+      ]
     }
   ]
 }

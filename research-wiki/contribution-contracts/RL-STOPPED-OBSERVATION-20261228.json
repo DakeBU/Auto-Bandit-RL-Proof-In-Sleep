@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-STOPPED-OBSERVATION-20261228",
+  "route": "reinforcement-learning/chapter-5/stopped-observation",
+  "frontier_cell": "rl-stopped-observation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Handle the two equality cases at the barrier and obtain the exponential estimate for a bounded observation.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/StoppedObservation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.FixedPrior.barrier_fixed",
+    "BanditRLProof.RL.FixedPrior.barrier_overshoot",
+    "BanditRLProof.RL.FixedPrior.barrier_exponential"
+  ],
+  "source_assumptions": [
+    "A scalar state s receives an observation z of absolute value at most one. The update moves only while the old state has absolute value strictly below b. Use a nonnegative drift x at most one to evaluate an exponential weight.",
+    "Equality at either endpoint stops the test."
+  ],
+  "representation": [
+    "A pointwise update does not by itself show that the expected weight decreases. That step needs a centered residual with the correct weight.",
+    "A deterministic conditional expression defines the state update."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use a stopped sum, a quadratic majorant for the exponential, finite-measure dominated convergence and a strict comparison of linear terms."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.Concentration.exp_le_one_add_self_add_sq_of_abs_le_one",
+      "BanditRLProof.RL.FixedPrior.barrier_overshoot"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.FixedPrior.barrier_fixed",
+      "BanditRLProof.RL.FixedPrior.barrier_overshoot",
+      "BanditRLProof.RL.FixedPrior.barrier_exponential",
+      "BanditRLProof.RL.FixedPrior.stoppedAdd"
+    ],
+    "known_consumers": [
+      "Tests.StoppedObservationCanary.upper_lock",
+      "Tests.StoppedObservationCanary.lower_lock",
+      "Tests.StoppedObservationCanary.zero_cutoff",
+      "Tests.StoppedObservationCanary.near_edge",
+      "Tests.StoppedObservationCanary.overstep_negative",
+      "Tests.StoppedObservationCanary.orientation",
+      "Tests.StoppedObservationCanary.second_update",
+      "Tests.StoppedObservationCanary.negative_cost"
+    ],
+    "planned_consumers": [
+      "Average the exponential estimate after establishing weighted centering."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain the observation that crosses the threshold in its entirety."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-stopped-observation",
+    "blind_decoder": "The independent reconstruction distinguished the barrier rule, uniform domination, pointwise convergence and the eventual bound for one fixed law. Packet SHA256 values 7502c5c7360f42ead2b79bcc0131b083281811716c59d3dbb4ccd0bc074d09cc",
+    "source_reviewer": "Independent reviewers checked the nine statements, two definitions and fifteen examples, including zero drift and the fixed-prior restriction. No policy is constructed by the integral comparison.",
+    "remaining_semantic_delta": "A pointwise update does not by itself show that the expected weight decreases. That step needs a centered residual with the correct weight. A deterministic conditional expression defines the state update."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A small but unknown drift may be hard to detect at one horizon. The average risk across a fixed population depends on whether the hard signals can keep changing with the horizon.",
+    "focus_targets": [
+      "BanditRLProof.RL.FixedPrior.barrier_fixed",
+      "BanditRLProof.RL.FixedPrior.barrier_overshoot",
+      "BanditRLProof.RL.FixedPrior.barrier_exponential"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What happens on the step that reaches a barrier?",
+    "banditrlwiki": "no-change-with-reason: A fixed prior and an integrable risk envelope yield an eventual upper comparison. The envelope has yet to be derived for any policy in this step.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The overshoot and one-step weight estimate hold path by path.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.StoppedObservation",
+      "python -B -m unittest tools.test_book_registry",
+      "Which state decides whether an observation enters the sum?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/StoppedObservation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-stopped-observation:7502c5c7360f42ead2b79bcc0131b083281811716c59d3dbb4ccd0bc074d09cc"
+      ],
+      "expected_information_gain": "Handle the two equality cases at the barrier and obtain the exponential estimate for a bounded observation.",
+      "shared_verified_context_digest": "7502c5c7360f42ead2b79bcc0131b083281811716c59d3dbb4ccd0bc074d09cc"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use both bounds before expanding the exponential.",
+      "selection_reason": "Retain the observation that crosses the threshold in its entirety."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Auxiliary analysis for Theorem 5.5",
+        "Conditional mean and the decision set"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.FixedPrior.barrier_fixed",
+        "BanditRLProof.RL.FixedPrior.barrier_overshoot",
+        "BanditRLProof.RL.FixedPrior.barrier_exponential"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

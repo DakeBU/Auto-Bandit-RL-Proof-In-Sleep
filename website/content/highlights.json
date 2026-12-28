@@ -53055,6 +53055,160 @@
       "dependencies": [
         "BanditRLProof.RL.AngularLower.angular_budget"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.barrier_fixed",
+      "title": "Boundary is frozen",
+      "chapter": "rl-stopped-observation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An observation after reaching the barrier leaves the state unchanged.",
+      "math": "b\\le |s|\\ \\Longrightarrow\\ s'=s",
+      "intuition": "The strict activation condition fails at equality as well as beyond the barrier.",
+      "why": "The step crossing the barrier still counts. Later updates freeze. This gives a one-unit overshoot bound and a single exponential inequality valid both before and after stopping.",
+      "position": "Boundary is frozen",
+      "proof_idea": "The strict activation condition fails at equality as well as beyond the barrier.",
+      "lean_notes": "This identity needs no bound on z.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.barrier_overshoot",
+      "title": "Overshoot by at most one",
+      "chapter": "rl-stopped-observation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The enlarged interval is invariant under every observation with absolute value at most one.",
+      "math": "|s'|\\le b+1",
+      "intuition": "Apply the triangle inequality inside and use the existing state bound outside.",
+      "why": "The step crossing the barrier still counts. Later updates freeze. This gives a one-unit overshoot bound and a single exponential inequality valid both before and after stopping.",
+      "position": "Overshoot by at most one",
+      "proof_idea": "Apply the triangle inequality inside and use the existing state bound outside.",
+      "lean_notes": "The state can exceed b immediately after the crossing.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.barrier_exponential",
+      "title": "One exponential step",
+      "chapter": "rl-stopped-observation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The new weight is bounded by a multiple of the previous weight on both branches.",
+      "math": "W(s')\\le W(s)(1+Ix(x-z))",
+      "intuition": "Use the shared quadratic exponential bound at minus x times z in the active case.",
+      "why": "The step crossing the barrier still counts. Later updates freeze. This gives a one-unit overshoot bound and a single exponential inequality valid both before and after stopping.",
+      "position": "One exponential step",
+      "proof_idea": "Use the shared quadratic exponential bound at minus x times z in the active case.",
+      "lean_notes": "The active indicator is determined by the old state. No distribution is assumed.",
+      "dependencies": [
+        "BanditRLProof.Concentration.exp_le_one_add_self_add_sq_of_abs_le_one"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.risk_envelope",
+      "title": "Two contributions",
+      "chapter": "rl-fixed-prior-average",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Bounds on the cost of testing and the chance of a wrong decision imply the stated risk envelope.",
+      "math": "R\\le2(k/10000+1)+2kF_k(x)",
+      "intuition": "Use the exponential control on p to replace it by the reciprocal exponential.",
+      "why": "The normalized cost of an incorrect decision decays for every fixed signal. A constant integrable bound permits averaging under one fixed probability measure. The resulting bound is eventually strictly below the scalar comparison level.",
+      "position": "Two contributions",
+      "proof_idea": "Use the exponential control on p to replace it by the reciprocal exponential.",
+      "lean_notes": "The quantities N and p are real inputs. A sampling interpretation needs extra work.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.charge_zero",
+      "title": "Zero drift",
+      "chapter": "rl-fixed-prior-average",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A zero signal contributes zero charge for every horizon.",
+      "math": "F_k(0)=0",
+      "intuition": "Evaluate the coefficient of the exponential.",
+      "why": "The normalized cost of an incorrect decision decays for every fixed signal. A constant integrable bound permits averaging under one fixed probability measure. The resulting bound is eventually strictly below the scalar comparison level.",
+      "position": "Zero drift",
+      "proof_idea": "Evaluate the coefficient of the exponential.",
+      "lean_notes": "No division by the drift occurs.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.charge_uniform",
+      "title": "Uniform domination",
+      "chapter": "rl-fixed-prior-average",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "One constant bounds the magnitude for all nonnegative signals and indices.",
+      "math": "|F_k(x)|\\le10000",
+      "intuition": "Move the positive exponential to the other side and use its tangent bound.",
+      "why": "The normalized cost of an incorrect decision decays for every fixed signal. A constant integrable bound permits averaging under one fixed probability measure. The resulting bound is eventually strictly below the scalar comparison level.",
+      "position": "Uniform domination",
+      "proof_idea": "Move the positive exponential to the other side and use its tangent bound.",
+      "lean_notes": "Uniform domination suffices for the integral argument.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.charge_limit",
+      "title": "Pointwise decay",
+      "chapter": "rl-fixed-prior-average",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The charge for a fixed nonnegative signal tends to zero.",
+      "math": "F_k(x)\\longrightarrow0",
+      "intuition": "Separate the atom at zero and use decay of a linear factor times a negative exponential at positive drift.",
+      "why": "The normalized cost of an incorrect decision decays for every fixed signal. A constant integrable bound permits averaging under one fixed probability measure. The resulting bound is eventually strictly below the scalar comparison level.",
+      "position": "Pointwise decay",
+      "proof_idea": "Separate the atom at zero and use decay of a linear factor times a negative exponential at positive drift.",
+      "lean_notes": "The signal is held fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.charge_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.fixed_prior_decay",
+      "title": "Averaged decay",
+      "chapter": "rl-fixed-prior-average",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Expected charge tends to zero for one fixed signal on a probability space.",
+      "math": "\\int F_k(x)\\,d\\mu\\longrightarrow0",
+      "intuition": "Combine the pointwise limit and the constant bound by dominated convergence.",
+      "why": "The normalized cost of an incorrect decision decays for every fixed signal. A constant integrable bound permits averaging under one fixed probability measure. The resulting bound is eventually strictly below the scalar comparison level.",
+      "position": "Averaged decay",
+      "proof_idea": "Combine the pointwise limit and the constant bound by dominated convergence.",
+      "lean_notes": "The index of eventual smallness can depend on the signal and measure.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.charge_uniform",
+        "BanditRLProof.RL.FixedPrior.charge_limit"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.below_square_target",
+      "title": "Square-horizon comparison",
+      "chapter": "rl-fixed-prior-average",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "For all sufficiently large k the integrated risk is strictly below the scalar comparison level.",
+      "math": "\\int R_k\\,d\\mu<\\sqrt{k^2}/2500",
+      "intuition": "Integrate the envelope, then choose k large enough for both the overshoot and the averaged charge.",
+      "why": "The normalized cost of an incorrect decision decays for every fixed signal. A constant integrable bound permits averaging under one fixed probability measure. The resulting bound is eventually strictly below the scalar comparison level.",
+      "position": "Square-horizon comparison",
+      "proof_idea": "Integrate the envelope, then choose k large enough for both the overshoot and the averaged charge.",
+      "lean_notes": "The risk family may vary with k while the law and signal remain fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.charge_uniform",
+        "BanditRLProof.RL.FixedPrior.fixed_prior_decay"
+      ]
     }
   ]
 }
