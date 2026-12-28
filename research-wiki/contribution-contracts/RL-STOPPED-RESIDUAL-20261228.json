@@ -1,0 +1,184 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-STOPPED-RESIDUAL-20261228",
+  "route": "reinforcement-learning/chapter-5/stopped-residual",
+  "frontier_cell": "rl-stopped-residual",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Derive the loss comparison separately on the active branch and the two frozen branches.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/StoppedResidual.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.FixedPrior.frozen_right",
+    "BanditRLProof.RL.FixedPrior.error_weight",
+    "BanditRLProof.RL.FixedPrior.residual_exponential",
+    "BanditRLProof.RL.FixedPrior.loss_balance"
+  ],
+  "source_assumptions": [
+    "A scalar update is active while the absolute balance is below b. The oriented observation z has absolute value at most one. For a drift x between zero and one inclusive let D equal z minus x when active and zero once stopped.",
+    "The indicator is based on the pre-observation balance."
+  ],
+  "representation": [
+    "The pointwise loss ceiling still has to be proved for the actual action and comparator of a bandit policy.",
+    "The oriented residual is an analytical quantity. The policy need not know the drift."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the exponential estimate from the barrier step and telescope the change of state under a probability measure. Separate the weighted and unweighted residual hypotheses."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.FixedPrior.barrier_exponential",
+      "BanditRLProof.RL.FixedPrior.error_weight"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.FixedPrior.frozen_right",
+      "BanditRLProof.RL.FixedPrior.error_weight",
+      "BanditRLProof.RL.FixedPrior.residual_exponential",
+      "BanditRLProof.RL.FixedPrior.loss_balance",
+      "BanditRLProof.RL.FixedPrior.testResidual",
+      "BanditRLProof.RL.FixedPrior.lossCeiling"
+    ],
+    "known_consumers": [
+      "Tests.StoppedResidualCanary.double_edge",
+      "Tests.StoppedResidualCanary.exact_success",
+      "Tests.StoppedResidualCanary.exact_mistake",
+      "Tests.StoppedResidualCanary.hit_identity",
+      "Tests.StoppedResidualCanary.internal_charge",
+      "Tests.StoppedResidualCanary.frozen_charge",
+      "Tests.StoppedResidualCanary.spent_test",
+      "Tests.StoppedResidualCanary.unweighted_only"
+    ],
+    "planned_consumers": [
+      "Verify the loss ceiling for a legal scalar action rule."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the ordinary and weighted residuals separate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-stopped-residual",
+    "blind_decoder": "The independent reconstruction recovered both zero means, the integrability requirements and the one-step loss bound, including the tie conventions. Packet SHA256 values f1ebbf07fad97fea2507c7db18ad3217c89d1bcf087b04937fd1b971581e41dc",
+    "source_reviewer": "Independent reviewers checked eight statements with two definitions and twelve tests. Realizing the required histories and conditional expectations remains a separate obligation.",
+    "remaining_semantic_delta": "The pointwise loss ceiling still has to be proved for the actual action and comparator of a bandit policy. The oriented residual is an analytical quantity. The policy need not know the drift."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A small chance of stopping at the wrong endpoint can cause repeated loss. A second weighted residual identity tracks precisely the histories where the direction is misleading.",
+    "focus_targets": [
+      "BanditRLProof.RL.FixedPrior.frozen_right",
+      "BanditRLProof.RL.FixedPrior.error_weight",
+      "BanditRLProof.RL.FixedPrior.residual_exponential",
+      "BanditRLProof.RL.FixedPrior.loss_balance"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How do losses differ before and after a stopping decision?",
+    "banditrlwiki": "no-change-with-reason: The two centered residual identities and integrability are explicit premises. The derivation allows dependence and does not assume independent noise.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The exponential and loss comparisons hold before any averaging.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.StoppedResidual",
+      "python -B -m unittest tools.test_book_registry",
+      "Why is a wrong decision charged on every later round even though the balance stops changing?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/StoppedResidual.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-stopped-residual:f1ebbf07fad97fea2507c7db18ad3217c89d1bcf087b04937fd1b971581e41dc"
+      ],
+      "expected_information_gain": "Derive the loss comparison separately on the active branch and the two frozen branches.",
+      "shared_verified_context_digest": "f1ebbf07fad97fea2507c7db18ad3217c89d1bcf087b04937fd1b971581e41dc"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "On an active step the difference between the observation and the residual is x.",
+      "selection_reason": "Keep the ordinary and weighted residuals separate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Auxiliary analysis for Theorem 5.5",
+        "Conditional mean and the decision set"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.FixedPrior.frozen_right",
+        "BanditRLProof.RL.FixedPrior.error_weight",
+        "BanditRLProof.RL.FixedPrior.residual_exponential",
+        "BanditRLProof.RL.FixedPrior.loss_balance"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

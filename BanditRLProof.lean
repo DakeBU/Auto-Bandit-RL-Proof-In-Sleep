@@ -1542,3 +1542,5 @@ import BanditRLProof.RL.AngularMoments
 import BanditRLProof.RL.AngularRate
 import BanditRLProof.RL.StoppedObservation
 import BanditRLProof.RL.FixedPriorAverage
+import BanditRLProof.RL.StoppedResidual
+import BanditRLProof.RL.StoppedRisk

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "On a probability space start a stopped sum at zero. Take b nonnegative and x between zero and one inclusive. Assume observations of absolute value at most one, the loss ceiling, integrability of the displayed variables and both residual identities at each step.",
+    "Every index has both ordinary and weighted centering with the appropriate integrability."
+  ],
+  "representation": [
+    "The centering conditions and loss ceiling are premises at this stage. The link from the conditional reward model to these hypotheses remains separate.",
+    "All update conditions apart from the integral equalities hold almost everywhere."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.exponential_update": {
+      "header": "theorem exponential_update {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (W V D : Ω → ℝ) (x : ℝ) (hw : Integrable W μ) (hv : Integrable V μ)\n    (hd : Integrable (fun ω => W ω * D ω) μ) (hz : (∫ ω, W ω * D ω ∂μ) = 0)\n    (he : ∀ᵐ ω ∂μ, V ω ≤ W ω - x*(W ω*D ω)) :\n    (∫ ω, V ω ∂μ) ≤ ∫ ω, W ω ∂μ",
+      "sha256": "34cca38d6bc126bea905898cd44b2e977abfae370e7cdd0f83b5131fc956d4ef"
+    },
+    "BanditRLProof.RL.FixedPrior.loss_update": {
+      "header": "theorem loss_update {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (S U C W D : Ω → ℝ) (a : ℝ) (ha : 0 ≤ a)\n    (hs : Integrable S μ) (hu : Integrable U μ) (hc : Integrable C μ)\n    (hw : Integrable W μ) (hd : Integrable D μ)\n    (hz : (∫ ω, D ω ∂μ) = 0) (hm : (∫ ω, W ω ∂μ) ≤ 1)\n    (he : ∀ᵐ ω ∂μ, C ω ≤ 2*(U ω-S ω) - 2*D ω + a*W ω) :\n    (∫ ω, C ω ∂μ) ≤ 2*((∫ ω, U ω ∂μ) - ∫ ω, S ω ∂μ) + a",
+      "sha256": "dd9e8c165225ac783e3f0d0585bd324db7de7ee6db5aa6f5425bf45ef0f17630"
+    },
+    "BanditRLProof.RL.FixedPrior.stopped_risk": {
+      "header": "theorem stopped_risk {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (n : ℕ) (b x : ℝ) (hb : 0 ≤ b) (hx : 0 ≤ x) (hu : x ≤ 1)\n    (S Z C : ℕ → Ω → ℝ)\n    (h0 : ∀ᵐ ω ∂μ, S 0 ω = 0)\n    (hz : ∀ i < n, ∀ᵐ ω ∂μ, |Z i ω| ≤ 1)\n    (hs : ∀ i < n, ∀ᵐ ω ∂μ, S (i+1) ω = stoppedAdd b (S i ω) (Z i ω))\n    (hc : ∀ i < n, ∀ᵐ ω ∂μ, C i ω ≤ lossCeiling b x (S i ω))\n    (hsi : ∀ i ≤ n, Integrable (S i) μ)\n    (iw : ∀ i ≤ n, Integrable (fun ω => Real.exp (-x*S i ω)) μ)\n    (ic : ∀ i < n, Integrable (C i) μ)\n    (hdi : ∀ i < n, Integrable (fun ω => testResidual b x (S i ω) (Z i ω)) μ)\n    (ip : ∀ i < n, Integrable (fun ω =>\n      Real.exp (-x*S i ω)*testResidual b x (S i ω) (Z i ω)) μ)\n    (hd : ∀ i < n, (∫ ω, testResidual b x (S i ω) (Z i ω) ∂μ) = 0)\n    (hp : ∀ i < n, (∫ ω, Real.exp (-x*S i ω)*testResidual b x (S i ω) (Z i ω) ∂μ) = 0) :\n    (∑ i ∈ Finset.range n, ∫ ω, C i ω ∂μ) ≤ 2*(b+1)+n*(2*x*Real.exp (-x*b))",
+      "sha256": "ae6be09ce8599907045bd02eaf52308fc8291679f77fb4addb8f382fb3fa8a75"
+    },
+    "BanditRLProof.RL.FixedPrior.square_conversion": {
+      "header": "theorem square_conversion (k : ℕ) (x R : ℝ)\n    (h : R ≤ 2*((k:ℝ)/10000+1)+(↑(k^2):ℝ)*(2*x*Real.exp (-x*((k:ℝ)/10000)))) :\n    R ≤ 2*((k:ℝ)/10000+1)+2*k*errorCharge k x",
+      "sha256": "8e79fff661912834da8e04b19b7f2902e0ef39950923ac4bb17d1cb09e292de3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StoppedRisk.lean": "0b91abdeabc1e9dd411f6dea102736db95b63344fcc0838d560e42211a31c4e3"
+  },
+  "blind_packet_sha256": "f1ebbf07fad97fea2507c7db18ad3217c89d1bcf087b04937fd1b971581e41dc",
+  "packet_digests": [
+    "f1ebbf07fad97fea2507c7db18ad3217c89d1bcf087b04937fd1b971581e41dc"
+  ],
+  "reviewed_statement": "theorem exponential_update {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (W V D : Ω → ℝ) (x : ℝ) (hw : Integrable W μ) (hv : Integrable V μ)\n    (hd : Integrable (fun ω => W ω * D ω) μ) (hz : (∫ ω, W ω * D ω ∂μ) = 0)\n    (he : ∀ᵐ ω ∂μ, V ω ≤ W ω - x*(W ω*D ω)) :\n    (∫ ω, V ω ∂μ) ≤ ∫ ω, W ω ∂μ\n\ntheorem loss_update {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (S U C W D : Ω → ℝ) (a : ℝ) (ha : 0 ≤ a)\n    (hs : Integrable S μ) (hu : Integrable U μ) (hc : Integrable C μ)\n    (hw : Integrable W μ) (hd : Integrable D μ)\n    (hz : (∫ ω, D ω ∂μ) = 0) (hm : (∫ ω, W ω ∂μ) ≤ 1)\n    (he : ∀ᵐ ω ∂μ, C ω ≤ 2*(U ω-S ω) - 2*D ω + a*W ω) :\n    (∫ ω, C ω ∂μ) ≤ 2*((∫ ω, U ω ∂μ) - ∫ ω, S ω ∂μ) + a\n\ntheorem stopped_risk {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (n : ℕ) (b x : ℝ) (hb : 0 ≤ b) (hx : 0 ≤ x) (hu : x ≤ 1)\n    (S Z C : ℕ → Ω → ℝ)\n    (h0 : ∀ᵐ ω ∂μ, S 0 ω = 0)\n    (hz : ∀ i < n, ∀ᵐ ω ∂μ, |Z i ω| ≤ 1)\n    (hs : ∀ i < n, ∀ᵐ ω ∂μ, S (i+1) ω = stoppedAdd b (S i ω) (Z i ω))\n    (hc : ∀ i < n, ∀ᵐ ω ∂μ, C i ω ≤ lossCeiling b x (S i ω))\n    (hsi : ∀ i ≤ n, Integrable (S i) μ)\n    (iw : ∀ i ≤ n, Integrable (fun ω => Real.exp (-x*S i ω)) μ)\n    (ic : ∀ i < n, Integrable (C i) μ)\n    (hdi : ∀ i < n, Integrable (fun ω => testResidual b x (S i ω) (Z i ω)) μ)\n    (ip : ∀ i < n, Integrable (fun ω =>\n      Real.exp (-x*S i ω)*testResidual b x (S i ω) (Z i ω)) μ)\n    (hd : ∀ i < n, (∫ ω, testResidual b x (S i ω) (Z i ω) ∂μ) = 0)\n    (hp : ∀ i < n, (∫ ω, Real.exp (-x*S i ω)*testResidual b x (S i ω) (Z i ω) ∂μ) = 0) :\n    (∑ i ∈ Finset.range n, ∫ ω, C i ω ∂μ) ≤ 2*(b+1)+n*(2*x*Real.exp (-x*b))\n\ntheorem square_conversion (k : ℕ) (x R : ℝ)\n    (h : R ≤ 2*((k:ℝ)/10000+1)+(↑(k^2):ℝ)*(2*x*Real.exp (-x*((k:ℝ)/10000)))) :\n    R ≤ 2*((k:ℝ)/10000+1)+2*k*errorCharge k x",
+  "correspondence": "The calculation supplies an upper bound for the stopped process under the exact moment and integrability hypotheses."
+}

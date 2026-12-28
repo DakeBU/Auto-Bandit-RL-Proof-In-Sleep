@@ -151481,6 +151481,436 @@
           "sections": "Conditional mean and the decision set"
         }
       ]
+    },
+    {
+      "slug": "rl-stopped-residual",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Residual on active steps, zero after stopping."
+        },
+        {
+          "term": "W",
+          "meaning": "Weight with value exp of minus x times the balance."
+        },
+        {
+          "term": "c",
+          "meaning": "Cost bounded by the prescribed loss ceiling."
+        },
+        {
+          "term": "a",
+          "meaning": "Error coefficient equal to twice x times exp of minus xb."
+        }
+      ],
+      "algorithm": {
+        "title": "Inspect the three regions",
+        "kind": "Loss on each region",
+        "steps": [
+          {
+            "title": "Test inside",
+            "detail": "During an active step the observation changes the balance.",
+            "math": "|s|<b:\\quad s'-s=z",
+            "fallback": "The loss ceiling is twice x."
+          },
+          {
+            "title": "Stop on the correct side",
+            "detail": "For a positive threshold the upper branch incurs a zero ceiling.",
+            "math": "s\\ge b>0:\\quad c\\le0",
+            "fallback": "The balance stays fixed."
+          },
+          {
+            "title": "Stop on the wrong side",
+            "detail": "A large weight covers the repeated cost on the lower branch.",
+            "math": "s\\le-b:\\quad W(s)\\ge e^{xb}",
+            "fallback": "After multiplying by the error coefficient the weight covers twice x."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.frozen_right",
+        "BanditRLProof.RL.FixedPrior.error_weight",
+        "BanditRLProof.RL.FixedPrior.residual_exponential",
+        "BanditRLProof.RL.FixedPrior.loss_balance"
+      ],
+      "source_theorems": [
+        {
+          "label": "Correct stopping side",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "s\\ge b>0\\implies C(s)=0",
+          "fallback": "At a positive upper barrier the prescribed loss ceiling C is zero.",
+          "plain": "At a positive upper barrier the prescribed loss ceiling C is zero.",
+          "relationship": "Exclude the strict interior and the lower branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar update is active while the absolute balance is below b. The oriented observation z has absolute value at most one. For a drift x between zero and one inclusive let D equal z minus x when active and zero once stopped.",
+            "assumptions": "The threshold is positive and the state is at least the threshold.",
+            "parameters": "Real state, threshold and drift.",
+            "guarantee": "At a positive upper barrier the prescribed loss ceiling C is zero.",
+            "evaluation": "Why is a wrong decision charged on every later round even though the balance stops changing?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A threshold of zero at zero state would select the lower branch."
+          }
+        },
+        {
+          "label": "Weight after a mistake",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "1\\le e^{-xb}W(s)",
+          "fallback": "The weighted error term covers one unit after a lower crossing.",
+          "plain": "The weighted error term covers one unit after a lower crossing.",
+          "relationship": "The exponent of the product is nonnegative whenever the oriented balance is at most minus b.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar update is active while the absolute balance is below b. The oriented observation z has absolute value at most one. For a drift x between zero and one inclusive let D equal z minus x when active and zero once stopped.",
+            "assumptions": "Nonnegative drift and state at most minus b.",
+            "parameters": "Real threshold and balance.",
+            "guarantee": "The weighted error term covers one unit after a lower crossing.",
+            "evaluation": "Why is a wrong decision charged on every later round even though the balance stops changing?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate includes equality at the lower endpoint."
+          }
+        },
+        {
+          "label": "Exponential residual",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "W(s')\\le W(s)-xW(s)D",
+          "fallback": "The change of exponential weight is bounded by minus the drift times the weighted residual.",
+          "plain": "The change of exponential weight is bounded by minus the drift times the weighted residual.",
+          "relationship": "Substitute the residual on the active branch and zero on the frozen branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar update is active while the absolute balance is below b. The oriented observation z has absolute value at most one. For a drift x between zero and one inclusive let D equal z minus x when active and zero once stopped.",
+            "assumptions": "Drift between zero and one and absolute observation at most one.",
+            "parameters": "Real threshold and current balance.",
+            "guarantee": "The change of exponential weight is bounded by minus the drift times the weighted residual.",
+            "evaluation": "Why is a wrong decision charged on every later round even though the balance stops changing?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This retains the dependence of D on the current observation."
+          }
+        },
+        {
+          "label": "Pointwise loss",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "c\\le2(s'-s)-2D+aW(s)",
+          "fallback": "Any cost below the loss ceiling is controlled by the state increment, residual and weighted error.",
+          "plain": "Any cost below the loss ceiling is controlled by the state increment, residual and weighted error.",
+          "relationship": "Use the active identity or cover the lower branch with the weight. The remaining branch has a zero ceiling.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A scalar update is active while the absolute balance is below b. The oriented observation z has absolute value at most one. For a drift x between zero and one inclusive let D equal z minus x when active and zero once stopped.",
+            "assumptions": "Nonnegative drift and cost at most twice x inside or on the lower side, and at most zero otherwise.",
+            "parameters": "Real threshold, balance, observation and cost.",
+            "guarantee": "Any cost below the loss ceiling is controlled by the state increment, residual and weighted error.",
+            "evaluation": "Why is a wrong decision charged on every later round even though the balance stops changing?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The cost needs only the specified upper bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative crossing",
+        "intro": "Take b equal to one, x equal to one half and a state of zero. Let the observation equal minus one.",
+        "steps": [
+          {
+            "title": "Compute the residual",
+            "detail": "Testing is active before the observation.",
+            "math": "D=-1-1/2=-3/2",
+            "fallback": "The first step moves from zero to minus one."
+          },
+          {
+            "title": "Account for testing",
+            "detail": "The balance increment and the residual give exactly the active ceiling.",
+            "math": "2(-1)-2(-3/2)=1",
+            "fallback": "No extra cost is needed for this part."
+          },
+          {
+            "title": "Account for later errors",
+            "detail": "At minus one the next residual is zero but the weight has increased.",
+            "math": "aW(-1)=e^{-1/2}e^{1/2}=1",
+            "fallback": "It pays for one full subsequent loss."
+          }
+        ],
+        "takeaway": "The two parts of the bound cover different rounds of the same trajectory.",
+        "boundary": "At zero threshold and zero state the lower-side condition is true. The positive-threshold assumption for the correct-side identity matters."
+      },
+      "proof_bridge": {
+        "title": "Write both estimates with a residual",
+        "summary": "The ordinary residual appears in the loss estimate. Multiplying it by the old weight supplies the correction for the exponential estimate.",
+        "steps": [
+          {
+            "title": "Factor out the drift",
+            "detail": "On an active step the difference between the observation and the residual is x.",
+            "math": "s'-s-D=x",
+            "fallback": "After stopping the state increment and the residual both vanish. The state may remain nonzero."
+          },
+          {
+            "title": "Keep the weighted correction",
+            "detail": "The exponential inequality uses the old state.",
+            "math": "W(s')\\le W(s)-xW(s)D",
+            "fallback": "A centered weighted residual will remove the second term on average."
+          },
+          {
+            "title": "Combine the costs",
+            "detail": "Use the nonnegative error term on the wrong side.",
+            "math": "c\\le 2(s'-s)-2D+aW(s)",
+            "fallback": "This comparison is pointwise and does not require independent observations."
+          }
+        ],
+        "boundary": "The pointwise loss ceiling still has to be proved for the actual action and comparator of a bandit policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Conditional mean and the decision set"
+        }
+      ]
+    },
+    {
+      "slug": "rl-stopped-risk",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Oriented balance before an observation."
+        },
+        {
+          "term": "W",
+          "meaning": "Exponential of minus x times the current balance."
+        },
+        {
+          "term": "D",
+          "meaning": "Residual on testing rounds and zero after stopping."
+        },
+        {
+          "term": "C",
+          "meaning": "One-step cost under the loss ceiling."
+        }
+      ],
+      "algorithm": {
+        "title": "Take the two expectations in order",
+        "kind": "Telescope stopped risk",
+        "steps": [
+          {
+            "title": "Center the weighted term",
+            "detail": "Assume the weighted residual integrates to zero.",
+            "math": "\\mathbb E[W_i D_i]=0",
+            "fallback": "The next expected weight is no larger."
+          },
+          {
+            "title": "Center the ordinary term",
+            "detail": "Use the second hypothesis when averaging the cost.",
+            "math": "\\mathbb E[D_i]=0",
+            "fallback": "Only the balance change and the error contribution remain."
+          },
+          {
+            "title": "Sum over time",
+            "detail": "The changes collapse to the last state since the initial balance is zero.",
+            "math": "\\sum_{i<n}\\mathbb E[\\Delta S_i]=\\mathbb E[S_n]",
+            "fallback": "Use the overshoot estimate once, at the end."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.exponential_update",
+        "BanditRLProof.RL.FixedPrior.loss_update",
+        "BanditRLProof.RL.FixedPrior.stopped_risk",
+        "BanditRLProof.RL.FixedPrior.square_conversion"
+      ],
+      "source_theorems": [
+        {
+          "label": "Weighted step",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int V\\,d\\mu\\le\\int W\\,d\\mu",
+          "fallback": "The integral of the next weight V is at most the integral of the old weight W.",
+          "plain": "The integral of the next weight V is at most the integral of the old weight W.",
+          "relationship": "Integrate the update inequality and cancel the weighted residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a probability space start a stopped sum at zero. Take b nonnegative and x between zero and one inclusive. Assume observations of absolute value at most one, the loss ceiling, integrability of the displayed variables and both residual identities at each step.",
+            "assumptions": "V at most W minus x times WD almost everywhere, W, V and WD integrable and WD of integral zero.",
+            "parameters": "An arbitrary measure and real coefficient x.",
+            "guarantee": "The integral of the next weight V is at most the integral of the old weight W.",
+            "evaluation": "Can a residual have mean zero while its product with an earlier weight has a nonzero mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step requires integrability of the product."
+          }
+        },
+        {
+          "label": "Expected loss step",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int C\\le2(\\int U-\\int S)+a",
+          "fallback": "The integral of the cost is bounded by twice the change in integrated balance plus the error coefficient.",
+          "plain": "The integral of the cost is bounded by twice the change in integrated balance plus the error coefficient.",
+          "relationship": "Apply the residual identity and multiply the weight bound by a nonnegative coefficient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a probability space start a stopped sum at zero. Take b nonnegative and x between zero and one inclusive. Assume observations of absolute value at most one, the loss ceiling, integrability of the displayed variables and both residual identities at each step.",
+            "assumptions": "Integrable states, cost, weight and residual with zero residual integral, weight integral at most one and the stated loss bound almost everywhere.",
+            "parameters": "Any measure and nonnegative a.",
+            "guarantee": "The integral of the cost is bounded by twice the change in integrated balance plus the error coefficient.",
+            "evaluation": "Can a residual have mean zero while its product with an earlier weight has a nonzero mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "U denotes the new state. The residual here is unweighted."
+          }
+        },
+        {
+          "label": "Risk of a stopped sum",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_{i<n}\\mathbb E[C_i]\\le2(b+1)+2nxe^{-xb}",
+          "fallback": "The expected cumulative cost is bounded by the last possible balance and the repeated error charge.",
+          "plain": "The expected cumulative cost is bounded by the last possible balance and the repeated error charge.",
+          "relationship": "Induct on the weight and sum the loss inequalities, using bounded increments at the barrier.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a probability space start a stopped sum at zero. Take b nonnegative and x between zero and one inclusive. Assume observations of absolute value at most one, the loss ceiling, integrability of the displayed variables and both residual identities at each step.",
+            "assumptions": "Probability measure, zero initial state, bounded observations, stopped recursion, cost ceiling, integrability of states, weights, costs and both residuals and the two mean identities.",
+            "parameters": "Natural horizon n, nonnegative b and drift x between zero and one.",
+            "guarantee": "The expected cumulative cost is bounded by the last possible balance and the repeated error charge.",
+            "evaluation": "Can a residual have mean zero while its product with an earlier weight has a nonzero mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both residual identities are explicit. No independence or policy construction is assumed."
+          }
+        },
+        {
+          "label": "Square horizons",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R\\le2(k/10000+1)+2kF_k(x)",
+          "fallback": "At n equal to k squared and b equal to k divided by 10000 the error contribution equals twice k times the normalized charge.",
+          "plain": "At n equal to k squared and b equal to k divided by 10000 the error contribution equals twice k times the normalized charge.",
+          "relationship": "Expand the charge and cast the natural square into the reals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a probability space start a stopped sum at zero. Take b nonnegative and x between zero and one inclusive. Assume observations of absolute value at most one, the loss ceiling, integrability of the displayed variables and both residual identities at each step.",
+            "assumptions": "The scalar R is at most the displayed stopped risk expression with the specified n and b.",
+            "parameters": "Natural k and real x.",
+            "guarantee": "At n equal to k squared and b equal to k divided by 10000 the error contribution equals twice k times the normalized charge.",
+            "evaluation": "Can a residual have mean zero while its product with an earlier weight has a nonzero mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The previously proved risk bound is the explicit premise of this algebraic conversion."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Ordinary centering need not be enough",
+        "intro": "Consider two equally likely outcomes with residuals one and minus one, and positive weights two and one. These are abstract variables for testing the centering implication.",
+        "steps": [
+          {
+            "title": "Average the residual",
+            "detail": "The positive and negative contributions cancel.",
+            "math": "\\mathbb E[D]=(1-1)/2=0",
+            "fallback": "One identity holds."
+          },
+          {
+            "title": "Multiply first",
+            "detail": "The weights favor the positive contribution.",
+            "math": "WD\\in\\{2,-1\\}",
+            "fallback": "The two terms now differ in magnitude."
+          },
+          {
+            "title": "Average the product",
+            "detail": "A nonzero correction remains.",
+            "math": "\\mathbb E[WD]=1/2",
+            "fallback": "Ordinary centering did not imply weighted centering."
+          }
+        ],
+        "takeaway": "A conditional-mean argument can supply both identities if the current weight is measurable from the past.",
+        "boundary": "These two arbitrary variables only test an implication about means. They do not construct a bandit environment."
+      },
+      "proof_bridge": {
+        "title": "Control the cumulative loss",
+        "summary": "For each step write a for twice the drift times the exponential of minus the drift times b. Its nonnegativity allows the expected weight to be replaced by the upper bound one.",
+        "steps": [
+          {
+            "title": "Start the induction",
+            "detail": "The exponential at zero is one.",
+            "math": "\\mathbb E[W_{i+1}]\\le\\mathbb E[W_i]\\le1",
+            "fallback": "Weighted centering propagates the bound."
+          },
+          {
+            "title": "Average one cost",
+            "detail": "Integrate the pointwise inequality and apply ordinary centering.",
+            "math": "\\mathbb E[C_i]\\le2\\mathbb E[\\Delta S_i]+a",
+            "fallback": "The two uses of centering are distinct."
+          },
+          {
+            "title": "Use the last balance",
+            "detail": "The stopped update ensures the final absolute state is at most b plus one.",
+            "math": "\\sum_{i<n}\\mathbb E[C_i]\\le2(b+1)+na",
+            "fallback": "For a square horizon this is the desired envelope."
+          }
+        ],
+        "boundary": "The centering conditions and loss ceiling are premises at this stage. The link from the conditional reward model to these hypotheses remains separate."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Conditional mean and the decision set"
+        }
+      ]
     }
   ]
 }

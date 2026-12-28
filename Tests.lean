@@ -929,3 +929,5 @@ import Tests.AngularMoments
 import Tests.AngularRate
 import Tests.StoppedObservation
 import Tests.FixedPriorAverage
+import Tests.StoppedResidual
+import Tests.StoppedRisk
