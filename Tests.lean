@@ -945,3 +945,6 @@ import Tests.ScalarExperiment
 import Tests.ScalarTrial
 import Tests.ScalarBudget
 import Tests.ScalarCutoff
+import Tests.OnlineScaledSigns
+import Tests.OnlineScaledFraction
+import Tests.OnlineScaledPeak

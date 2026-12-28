@@ -1558,3 +1558,6 @@ import BanditRLProof.RL.ScalarExperiment
 import BanditRLProof.RL.ScalarTrial
 import BanditRLProof.RL.ScalarBudget
 import BanditRLProof.RL.ScalarCutoff
+import BanditRLProof.OnlineScaledSigns
+import BanditRLProof.OnlineScaledFraction
+import BanditRLProof.OnlineScaledPeak

@@ -54140,6 +54140,198 @@
         "BanditRLProof.RL.FixedPrior.budget_integrable",
         "BanditRLProof.RL.FixedPrior.risk_le_budget"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.rescale_signs",
+      "title": "Signs after division",
+      "chapter": "online-scaled-signs",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every normalized outcome before T is a unit sign.",
+      "math": "c_i/L\\in\\{-1,1\\}",
+      "intuition": "Divide each of the two possible outcomes by L.",
+      "why": "Dividing outcomes by L and multiplying a fixed fraction by L leaves every factor unchanged. The same conversion carries both endpoints of the legal interval to the unit interval from −1 to 1.",
+      "position": "Signs after division",
+      "proof_idea": "Divide each of the two possible outcomes by L.",
+      "lean_notes": "The condition is only imposed before T.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.rescale_prefix",
+      "title": "Sum after division",
+      "chapter": "online-scaled-signs",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum of the divided outcomes equals the divided sum.",
+      "math": "\\sum_{i<T}c_i/L=S/L",
+      "intuition": "Pull division by a constant through the finite sum.",
+      "why": "Dividing outcomes by L and multiplying a fixed fraction by L leaves every factor unchanged. The same conversion carries both endpoints of the legal interval to the unit interval from −1 to 1.",
+      "position": "Sum after division",
+      "proof_idea": "Pull division by a constant through the finite sum.",
+      "lean_notes": "Lean assigns zero to division by zero in this identity.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktPrefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.rescale_factor",
+      "title": "Product after division",
+      "chapter": "online-scaled-signs",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Both scales give the same product for every real fraction.",
+      "math": "F(c,\\beta)=F(c/L,L\\beta)",
+      "intuition": "Cancel the common scale in each factor.",
+      "why": "Dividing outcomes by L and multiplying a fixed fraction by L leaves every factor unchanged. The same conversion carries both endpoints of the legal interval to the unit interval from −1 to 1.",
+      "position": "Product after division",
+      "proof_idea": "Cancel the common scale in each factor.",
+      "lean_notes": "The identity also applies to fractions outside the betting interval.",
+      "dependencies": [
+        "BanditRL.OnlineKT.fixedFactor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.rescale_range",
+      "title": "Legal fractions",
+      "chapter": "online-scaled-signs",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The two closed intervals correspond exactly.",
+      "math": "\\lvert\\beta\\rvert\\le1/L\\iff\\lvert L\\beta\\rvert\\le1",
+      "intuition": "Multiply both comparisons by positive L.",
+      "why": "Dividing outcomes by L and multiplying a fixed fraction by L leaves every factor unchanged. The same conversion carries both endpoints of the legal interval to the unit interval from −1 to 1.",
+      "position": "Legal fractions",
+      "proof_idea": "Multiply both comparisons by positive L.",
+      "lean_notes": "Equality at either endpoint is included.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.binary_prefix_eq_count",
+      "title": "Sum from the count",
+      "chapter": "online-scaled-signs",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "If k entries equal L, the sum is L times twice k minus T.",
+      "math": "S=L(2k-T)",
+      "intuition": "Replace each outcome by twice L times its positive-label indicator minus L.",
+      "why": "Dividing outcomes by L and multiplying a fixed fraction by L leaves every factor unchanged. The same conversion carries both endpoints of the legal interval to the unit interval from −1 to 1.",
+      "position": "Sum from the count",
+      "proof_idea": "Replace each outcome by twice L times its positive-label indicator minus L.",
+      "lean_notes": "The indicator formula works even when both labels are zero.",
+      "dependencies": [
+        "BanditRL.OnlineKT.ktPrefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.empirical_factor",
+      "title": "The empirical product",
+      "chapter": "online-scaled-fraction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The empirical product agrees with the unit empirical product even for arbitrary real outcomes.",
+      "math": "F(c,\\beta_*)=F(c/L,b_*)",
+      "intuition": "Express the normalized empirical mean as the original fraction times L.",
+      "why": "The average sign on the unit sequence is the optimal unit fraction. Dividing that fraction by L gives a feasible maximizer on the original sequence.",
+      "position": "The empirical product",
+      "proof_idea": "Express the normalized empirical mean as the original fraction times L.",
+      "lean_notes": "At T = 0 both empty products are one and Lean takes the empirical rate to be zero.",
+      "dependencies": [
+        "BanditRL.OnlineKT.rescale_factor",
+        "BanditRL.OnlineKT.rescale_prefix",
+        "BanditRL.OnlineKT.fixedFactor",
+        "BanditRL.OnlineKT.bestFactor"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.scaled_maximum",
+      "title": "Maximum wealth",
+      "chapter": "online-scaled-fraction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The empirical fraction is legal and maximizes wealth, with both endpoints allowed.",
+      "math": "\\begin{gathered}\\lvert\\beta_*\\rvert\\le1/L\\\\\\epsilon F(c,\\beta_*)=\\max_{\\lvert b\\rvert\\le1/L}\\epsilon F(c,b)\\end{gathered}",
+      "intuition": "Rescale each competitor and invoke the maximum for unit signs.",
+      "why": "The average sign on the unit sequence is the optimal unit fraction. Dividing that fraction by L gives a feasible maximizer on the original sequence.",
+      "position": "Maximum wealth",
+      "proof_idea": "Rescale each competitor and invoke the maximum for unit signs.",
+      "lean_notes": "Attainment does not require a unique optimizer.",
+      "dependencies": [
+        "BanditRL.OnlineKT.empirical_factor",
+        "BanditRL.OnlineKT.rescale_factor",
+        "BanditRL.OnlineKT.rescale_prefix",
+        "BanditRL.OnlineKT.rescale_range",
+        "BanditRL.OnlineKT.rescale_signs",
+        "BanditRL.OnlineKT.binary_peak"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.empirical_kl_count",
+      "title": "Optimal value from the count",
+      "chapter": "online-scaled-peak",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The positive count determines the empirical fraction and the exact optimal factor.",
+      "math": "\\begin{gathered}\\beta_*=(2k-T)/(LT)\\\\F_*=\\exp(TD(k/T))\\end{gathered}",
+      "intuition": "Combine the count identity with the entropy formula at unit scale.",
+      "why": "Counting positive outcomes gives the same optimal product as measuring the absolute sum. Reflecting all signs changes the optimal fraction but preserves its value.",
+      "position": "Optimal value from the count",
+      "proof_idea": "Combine the count identity with the entropy formula at unit scale.",
+      "lean_notes": "Multiply the factor by ε to recover the final wealth.",
+      "dependencies": [
+        "BanditRL.OnlineKT.binary_prefix_eq_count",
+        "BanditRL.OnlineKT.empirical_factor",
+        "BanditRL.OnlineKT.rescale_prefix",
+        "BanditRL.OnlineKT.rescale_signs",
+        "BanditRL.OnlineKT.best_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.fair_offset_reflection",
+      "title": "Reflection around one half",
+      "chapter": "online-scaled-peak",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Replacing a signed displacement by its magnitude preserves the fair divergence formula.",
+      "math": "D(1/2+x)=D(1/2+\\lvert x\\rvert)",
+      "intuition": "Reflect binary entropy when x is negative.",
+      "why": "Counting positive outcomes gives the same optimal product as measuring the absolute sum. Reflecting all signs changes the optimal fraction but preserves its value.",
+      "position": "Reflection around one half",
+      "proof_idea": "Reflect binary entropy when x is negative.",
+      "lean_notes": "The real-valued identity is total. The statistical interpretation requires an absolute displacement of at most one half.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.fair_entropy_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineKT.empirical_kl_abs",
+      "title": "Optimal value from the sum",
+      "chapter": "online-scaled-peak",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The optimal factor depends only on the absolute imbalance for fixed scale and horizon.",
+      "math": "F_*=\\exp(TD(1/2+\\delta))",
+      "intuition": "Evaluate the normalized product and reflect the signed displacement.",
+      "why": "Counting positive outcomes gives the same optimal product as measuring the absolute sum. Reflecting all signs changes the optimal fraction but preserves its value.",
+      "position": "Optimal value from the sum",
+      "proof_idea": "Evaluate the normalized product and reflect the signed displacement.",
+      "lean_notes": "This value refers to the factor before the initial capital.",
+      "dependencies": [
+        "BanditRL.OnlineKT.empirical_factor",
+        "BanditRL.OnlineKT.fair_offset_reflection",
+        "BanditRL.OnlineKT.rescale_prefix",
+        "BanditRL.OnlineKT.rescale_signs",
+        "BanditRL.OnlineKT.best_identity"
+      ]
     }
   ]
 }

@@ -154633,6 +154633,623 @@
           "sections": "Decision set and conditional rewards"
         }
       ]
+    },
+    {
+      "slug": "online-scaled-signs",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.6, binary outcomes at scale L"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Positive size of a binary outcome."
+        },
+        {
+          "term": "d_i",
+          "meaning": "Outcome divided by L."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum before normalization."
+        },
+        {
+          "term": "b",
+          "meaning": "Fraction on the unit scale."
+        }
+      ],
+      "algorithm": {
+        "title": "Change units once",
+        "kind": "Binary outcomes at scale L",
+        "steps": [
+          {
+            "title": "Normalize the outcomes",
+            "detail": "Keep their order and signs.",
+            "math": "d_i=c_i/L",
+            "fallback": "Each normalized outcome is a unit sign."
+          },
+          {
+            "title": "Rescale the stake",
+            "detail": "Use the same multiplier in every round.",
+            "math": "b=L\\beta",
+            "fallback": "A legal stake gives a number between minus one and one."
+          },
+          {
+            "title": "Compare the factors",
+            "detail": "Multiply the two new quantities.",
+            "math": "1+b d_i=1+\\beta c_i",
+            "fallback": "Every product, including a zero product, is preserved."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.rescale_signs",
+        "BanditRL.OnlineKT.rescale_prefix",
+        "BanditRL.OnlineKT.rescale_factor",
+        "BanditRL.OnlineKT.rescale_range",
+        "BanditRL.OnlineKT.binary_prefix_eq_count"
+      ],
+      "source_theorems": [
+        {
+          "label": "Signs after division",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "c_i/L\\in\\{-1,1\\}",
+          "fallback": "Every normalized outcome before T is a unit sign.",
+          "plain": "Every normalized outcome before T is a unit sign.",
+          "relationship": "Divide each of the two possible outcomes by L.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write S for the sum of the first T outcomes and F(c, β) for the product of their factors 1 + βcᵢ.",
+            "assumptions": "L is positive and each outcome before T is ±L.",
+            "parameters": "A sequence c and a natural horizon T.",
+            "guarantee": "Every normalized outcome before T is a unit sign.",
+            "evaluation": "How can a two-unit outcome use a fraction that would be too small for a unit coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The condition is only imposed before T."
+          }
+        },
+        {
+          "label": "Sum after division",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "\\sum_{i<T}c_i/L=S/L",
+          "fallback": "The sum of the divided outcomes equals the divided sum.",
+          "plain": "The sum of the divided outcomes equals the divided sum.",
+          "relationship": "Pull division by a constant through the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write S for the sum of the first T outcomes and F(c, β) for the product of their factors 1 + βcᵢ.",
+            "assumptions": "No binary or positivity assumption.",
+            "parameters": "Any real L, sequence c and natural T.",
+            "guarantee": "The sum of the divided outcomes equals the divided sum.",
+            "evaluation": "How can a two-unit outcome use a fraction that would be too small for a unit coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean assigns zero to division by zero in this identity."
+          }
+        },
+        {
+          "label": "Product after division",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "F(c,\\beta)=F(c/L,L\\beta)",
+          "fallback": "Both scales give the same product for every real fraction.",
+          "plain": "Both scales give the same product for every real fraction.",
+          "relationship": "Cancel the common scale in each factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write S for the sum of the first T outcomes and F(c, β) for the product of their factors 1 + βcᵢ.",
+            "assumptions": "L is positive.",
+            "parameters": "Any real fraction β and real sequence c up to T.",
+            "guarantee": "Both scales give the same product for every real fraction.",
+            "evaluation": "How can a two-unit outcome use a fraction that would be too small for a unit coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity also applies to fractions outside the betting interval."
+          }
+        },
+        {
+          "label": "Legal fractions",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "\\lvert\\beta\\rvert\\le1/L\\iff\\lvert L\\beta\\rvert\\le1",
+          "fallback": "The two closed intervals correspond exactly.",
+          "plain": "The two closed intervals correspond exactly.",
+          "relationship": "Multiply both comparisons by positive L.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write S for the sum of the first T outcomes and F(c, β) for the product of their factors 1 + βcᵢ.",
+            "assumptions": "L is positive.",
+            "parameters": "Any real β.",
+            "guarantee": "The two closed intervals correspond exactly.",
+            "evaluation": "How can a two-unit outcome use a fraction that would be too small for a unit coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality at either endpoint is included."
+          }
+        },
+        {
+          "label": "Sum from the count",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "S=L(2k-T)",
+          "fallback": "If k entries equal L, the sum is L times twice k minus T.",
+          "plain": "If k entries equal L, the sum is L times twice k minus T.",
+          "relationship": "Replace each outcome by twice L times its positive-label indicator minus L.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write S for the sum of the first T outcomes and F(c, β) for the product of their factors 1 + βcᵢ.",
+            "assumptions": "Every outcome before T is either L or −L.",
+            "parameters": "Natural T, real L and a sequence c.",
+            "guarantee": "If k entries equal L, the sum is L times twice k minus T.",
+            "evaluation": "How can a two-unit outcome use a fraction that would be too small for a unit coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The indicator formula works even when both labels are zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A gain followed by a loss",
+        "intro": "Take L = 2 and β = 1/4.",
+        "steps": [
+          {
+            "title": "Choose the sequence",
+            "detail": "Use a gain of two and a loss of two.",
+            "math": "c=(2,-2)",
+            "fallback": "The sum vanishes."
+          },
+          {
+            "title": "Convert the fraction",
+            "detail": "Both unit signs use half the bank.",
+            "math": "b=2/4=1/2",
+            "fallback": "The two factors are three halves and one half."
+          },
+          {
+            "title": "Evaluate the product",
+            "detail": "Start with one unit of capital.",
+            "math": "F=(3/2)(1/2)=3/4",
+            "fallback": "The bank falls by one quarter."
+          }
+        ],
+        "takeaway": "The product depends on the two factors even though the sum is zero.",
+        "boundary": "At β = 1/2 the second factor vanishes. The scale change still holds."
+      },
+      "proof_bridge": {
+        "title": "Count the positive outcomes",
+        "summary": "Separate the two signs before simplifying the sum.",
+        "steps": [
+          {
+            "title": "Count the gains",
+            "detail": "Let k count positive labels.",
+            "math": "k=\\#\\{i<T:c_i=L\\}",
+            "fallback": "There are k terms of size L."
+          },
+          {
+            "title": "Count the remaining terms",
+            "detail": "Their common value is minus L.",
+            "math": "S=kL-(T-k)L",
+            "fallback": "Subtract the losses."
+          },
+          {
+            "title": "Collect L",
+            "detail": "Each change from minus to plus adds twice L.",
+            "math": "S=L(2k-T)",
+            "fallback": "The count determines the total."
+          }
+        ],
+        "boundary": "The counting identity also holds at L = 0. The conversion of the legal interval requires L positive."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The wealth comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The imbalance witness in Theorem 5.5"
+        }
+      ]
+    },
+    {
+      "slug": "online-scaled-fraction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.6, an optimal fixed fraction"
+      },
+      "notation": [
+        {
+          "term": "b_*",
+          "meaning": "Maximizer on the unit sequence."
+        },
+        {
+          "term": "\\beta_*",
+          "meaning": "Empirical fraction on the original sequence."
+        },
+        {
+          "term": "\\epsilon",
+          "meaning": "Initial capital."
+        }
+      ],
+      "algorithm": {
+        "title": "Find the empirical fraction",
+        "kind": "An optimal fixed fraction",
+        "steps": [
+          {
+            "title": "Compute the total",
+            "detail": "Add the first T outcomes.",
+            "math": "S=\\sum_{i<T}c_i",
+            "fallback": "The count of either sign suffices."
+          },
+          {
+            "title": "Choose the unit fraction",
+            "detail": "Take the mean after rescaling.",
+            "math": "b_*=S/(LT)",
+            "fallback": "The result lies in the closed interval [−1, 1]."
+          },
+          {
+            "title": "Return to the original scale",
+            "detail": "Divide by L once more.",
+            "math": "\\beta_*=S/(L^2T)",
+            "fallback": "One factor of L converts outcomes and the other converts fractions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.empirical_factor",
+        "BanditRL.OnlineKT.scaled_maximum"
+      ],
+      "source_theorems": [
+        {
+          "label": "The empirical product",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "F(c,\\beta_*)=F(c/L,b_*)",
+          "fallback": "The empirical product agrees with the unit empirical product even for arbitrary real outcomes.",
+          "plain": "The empirical product agrees with the unit empirical product even for arbitrary real outcomes.",
+          "relationship": "Express the normalized empirical mean as the original fraction times L.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a fixed sequence c, write S for its sum and F(c, β) for the product of 1 + βcᵢ. Wealth is initial capital ε times this product.",
+            "assumptions": "L is positive. The unit empirical product is evaluated at the arithmetic mean.",
+            "parameters": "Any natural T and real sequence c.",
+            "guarantee": "The empirical product agrees with the unit empirical product even for arbitrary real outcomes.",
+            "evaluation": "What happens to the optimum if every round loses two units?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At T = 0 both empty products are one and Lean takes the empirical rate to be zero."
+          }
+        },
+        {
+          "label": "Maximum wealth",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "\\begin{gathered}\\lvert\\beta_*\\rvert\\le1/L\\\\\\epsilon F(c,\\beta_*)=\\max_{\\lvert b\\rvert\\le1/L}\\epsilon F(c,b)\\end{gathered}",
+          "fallback": "The empirical fraction is legal and maximizes wealth, with both endpoints allowed.",
+          "plain": "The empirical fraction is legal and maximizes wealth, with both endpoints allowed.",
+          "relationship": "Rescale each competitor and invoke the maximum for unit signs.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On a fixed sequence c, write S for its sum and F(c, β) for the product of 1 + βcᵢ. Wealth is initial capital ε times this product.",
+            "assumptions": "Positive L and T, outcomes ±L through T and nonnegative ε.",
+            "parameters": "The fixed sequence, scale, horizon and capital.",
+            "guarantee": "The empirical fraction is legal and maximizes wealth, with both endpoints allowed.",
+            "evaluation": "What happens to the optimum if every round loses two units?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Attainment does not require a unique optimizer."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two identical losses",
+        "intro": "Take T = 2, L = 2 and initial capital seven.",
+        "steps": [
+          {
+            "title": "Find the signed sum",
+            "detail": "Both outcomes are minus two.",
+            "math": "S=-4",
+            "fallback": "The optimum will be negative."
+          },
+          {
+            "title": "Choose the fraction",
+            "detail": "Divide the sum by eight.",
+            "math": "\\beta_*=-1/2",
+            "fallback": "This is the lower endpoint."
+          },
+          {
+            "title": "Compute the wealth",
+            "detail": "Both factors double the bank.",
+            "math": "7(1+1)^2=28",
+            "fallback": "The gain factor is four."
+          }
+        ],
+        "takeaway": "An endpoint can attain the maximum.",
+        "boundary": "For zero initial capital every legal fraction attains the same wealth."
+      },
+      "proof_bridge": {
+        "title": "Transfer the unit maximum",
+        "summary": "The closed interval lets the argument include the two constant sign sequences.",
+        "steps": [
+          {
+            "title": "Compare one competitor",
+            "detail": "Rescale any legal fraction.",
+            "math": "\\lvert L\\beta\\rvert\\le1",
+            "fallback": "The unit maximum applies."
+          },
+          {
+            "title": "Use product equality",
+            "detail": "Compare on the unit sequence.",
+            "math": "F(c,\\beta)\\le F(c/L,b_*)",
+            "fallback": "The best unit factor dominates."
+          },
+          {
+            "title": "Restore capital",
+            "detail": "Multiply the inequality by nonnegative ε.",
+            "math": "\\epsilon F(c,\\beta)\\le\\epsilon F(c,\\beta_*)",
+            "fallback": "The empirical fraction itself is feasible."
+          }
+        ],
+        "boundary": "The maximum theorem assumes T ≥ 1. At T = 0 the empty product is one, so every legal fraction gives wealth ε."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The wealth comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The imbalance witness in Theorem 5.5"
+        }
+      ]
+    },
+    {
+      "slug": "online-scaled-peak",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 56 / PDF p. 68",
+        "pdf_page": 68,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.6, the value from imbalance"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "Number of outcomes equal to L."
+        },
+        {
+          "term": "p",
+          "meaning": "Fraction of positive outcomes."
+        },
+        {
+          "term": "D",
+          "meaning": "Divergence from the fair coin."
+        },
+        {
+          "term": "F_*",
+          "meaning": "Optimal factor before initial capital."
+        }
+      ],
+      "algorithm": {
+        "title": "Express the optimum by one count",
+        "kind": "The value from imbalance",
+        "steps": [
+          {
+            "title": "Compute the fraction",
+            "detail": "Use the number of positive signs.",
+            "math": "\\beta_*=(2k-T)/(LT)",
+            "fallback": "The sign of the fraction follows the imbalance."
+          },
+          {
+            "title": "Evaluate the product",
+            "detail": "Apply the exact unit-sign value.",
+            "math": "F_*=\\exp(TD(k/T))",
+            "fallback": "Zero counts contribute zero to the entropy sum."
+          },
+          {
+            "title": "Forget orientation",
+            "detail": "Use the symmetry of the reference.",
+            "math": "\\delta=\\lvert S\\rvert/(2LT)",
+            "fallback": "The divergence can be evaluated at one half plus δ."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineKT.empirical_kl_count",
+        "BanditRL.OnlineKT.fair_offset_reflection",
+        "BanditRL.OnlineKT.empirical_kl_abs"
+      ],
+      "source_theorems": [
+        {
+          "label": "Optimal value from the count",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "\\begin{gathered}\\beta_*=(2k-T)/(LT)\\\\F_*=\\exp(TD(k/T))\\end{gathered}",
+          "fallback": "The positive count determines the empirical fraction and the exact optimal factor.",
+          "plain": "The positive count determines the empirical fraction and the exact optimal factor.",
+          "relationship": "Combine the count identity with the entropy formula at unit scale.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let D(p) be the Bernoulli divergence from a fair coin with natural logs. Write S for the sum and F* for the product at the empirical fraction.",
+            "assumptions": "Positive L and T and outcomes ±L through T.",
+            "parameters": "The sequence, T and its count k.",
+            "guarantee": "The positive count determines the empirical fraction and the exact optimal factor.",
+            "evaluation": "Can two opposite sign imbalances yield the same maximum wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Multiply the factor by ε to recover the final wealth."
+          }
+        },
+        {
+          "label": "Reflection around one half",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "D(1/2+x)=D(1/2+\\lvert x\\rvert)",
+          "fallback": "Replacing a signed displacement by its magnitude preserves the fair divergence formula.",
+          "plain": "Replacing a signed displacement by its magnitude preserves the fair divergence formula.",
+          "relationship": "Reflect binary entropy when x is negative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let D(p) be the Bernoulli divergence from a fair coin with natural logs. Write S for the sum and F* for the product at the empirical fraction.",
+            "assumptions": "The reference is a fair coin.",
+            "parameters": "Any real x.",
+            "guarantee": "Replacing a signed displacement by its magnitude preserves the fair divergence formula.",
+            "evaluation": "Can two opposite sign imbalances yield the same maximum wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The real-valued identity is total. The statistical interpretation requires an absolute displacement of at most one half."
+          }
+        },
+        {
+          "label": "Optimal value from the sum",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "F_*=\\exp(TD(1/2+\\delta))",
+          "fallback": "The optimal factor depends only on the absolute imbalance for fixed scale and horizon.",
+          "plain": "The optimal factor depends only on the absolute imbalance for fixed scale and horizon.",
+          "relationship": "Evaluate the normalized product and reflect the signed displacement.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let D(p) be the Bernoulli divergence from a fair coin with natural logs. Write S for the sum and F* for the product at the empirical fraction.",
+            "assumptions": "Positive L and T and outcomes ±L through T.",
+            "parameters": "The displacement is the absolute sum divided by 2LT.",
+            "guarantee": "The optimal factor depends only on the absolute imbalance for fixed scale and horizon.",
+            "evaluation": "Can two opposite sign imbalances yield the same maximum wealth?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This value refers to the factor before the initial capital."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three rounds at scale two",
+        "intro": "Compare two positive outcomes and one negative outcome with their sign reversal.",
+        "steps": [
+          {
+            "title": "Take the first path",
+            "detail": "Use two, two and minus two.",
+            "math": "\\beta_*=2/12=1/6",
+            "fallback": "The total is two."
+          },
+          {
+            "title": "Multiply the factors",
+            "detail": "The gain factors are four thirds and the loss factor is two thirds.",
+            "math": "F_*=(4/3)^2(2/3)=32/27",
+            "fallback": "This is a product before initial capital."
+          },
+          {
+            "title": "Reverse every outcome",
+            "detail": "The fraction also changes sign.",
+            "math": "D(2/3)=D(1/3)",
+            "fallback": "The optimal product remains the same."
+          }
+        ],
+        "takeaway": "The absolute sum captures both orientations.",
+        "boundary": "At a deterministic endpoint the optimal product is two to the power T."
+      },
+      "proof_bridge": {
+        "title": "Pass from count to absolute sum",
+        "summary": "The centered count changes sign when all outcomes are reversed.",
+        "steps": [
+          {
+            "title": "Center the count",
+            "detail": "Use the signed sum.",
+            "math": "k/T=1/2+S/(2LT)",
+            "fallback": "This identity uses positive L and T."
+          },
+          {
+            "title": "Reflect the offset",
+            "detail": "Binary entropy is symmetric.",
+            "math": "D(p)=D(1-p)",
+            "fallback": "The fair reference is unchanged."
+          },
+          {
+            "title": "Exponentiate",
+            "detail": "Use the same horizon in both formulas.",
+            "math": "F_*=e^{TD(1/2+\\delta)}",
+            "fallback": "The bound now depends on absolute imbalance."
+          }
+        ],
+        "boundary": "The value holds for positive T and binary outcomes. The reflection identity alone is algebraic outside the probability interval."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The imbalance witness in Theorem 5.5"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 55 / PDF p. 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "sections": "The optimum on a fixed path"
+        }
+      ]
     }
   ]
 }

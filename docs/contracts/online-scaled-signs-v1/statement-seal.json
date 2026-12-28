@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.6, binary outcomes at scale L, printed p. 55 / PDF p. 67",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=67"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Write S for the sum of the first T outcomes and F(c, β) for the product of their factors 1 + βcᵢ.",
+    "Every outcome before T is either L or −L."
+  ],
+  "representation": [
+    "The counting identity also holds at L = 0. The conversion of the legal interval requires L positive.",
+    "The indicator formula works even when both labels are zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineKT.rescale_signs": {
+      "header": "theorem rescale_signs (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    ∀ i < T, c i/L = 1 ∨ c i/L = -1",
+      "sha256": "69845980f647f2656a04bae94f189f2169eb5cb5a76f6af633f1cb893e3866fe"
+    },
+    "BanditRL.OnlineKT.rescale_prefix": {
+      "header": "theorem rescale_prefix (c : ℕ → ℝ) (T : ℕ) (L : ℝ) :\n    ktPrefix (fun i => c i/L) T = ktPrefix c T / L",
+      "sha256": "9d44806e1aa039f4b2fcc308a45f27c2b589f79e9f3bf617884d799494d78b24"
+    },
+    "BanditRL.OnlineKT.rescale_factor": {
+      "header": "theorem rescale_factor (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) (β : ℝ) :\n    fixedFactor c T β = fixedFactor (fun i => c i/L) T (β*L)",
+      "sha256": "09c2d8bae6c99d459d22a58bd2dd681becbd0a3f60d308467a8422711c6b1f55"
+    },
+    "BanditRL.OnlineKT.rescale_range": {
+      "header": "theorem rescale_range (L β : ℝ) (hL : 0 < L) :\n    β ∈ Set.Icc (-1/L) (1/L) ↔ β*L ∈ Set.Icc (-1:ℝ) 1",
+      "sha256": "fd5d45b6b9a646654ef59c7f0ee7f7d620ea4bc1f0d02a2ee3ef4738cebf66fe"
+    },
+    "BanditRL.OnlineKT.binary_prefix_eq_count": {
+      "header": "theorem binary_prefix_eq_count (c : ℕ → ℝ) (T : ℕ) (L : ℝ)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    let k := ((range T).filter (fun i => c i = L)).card\n    ktPrefix c T = L*(2*(k:ℝ)-T)",
+      "sha256": "fd66b2e75284245fbfa2a452be3bbef6d940169b62bfac560f46e7623010ebc0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledSigns.lean": "0949c306f0c031af71e1c88ec5044ac19f9fed026069bd0ef827cf2a4c9bb508"
+  },
+  "blind_packet_sha256": "8ab738cdc574ffd2eab3a96ad6ccfdfc6be6ab7a9d916734058a4382abfe092b",
+  "packet_digests": [
+    "8ab738cdc574ffd2eab3a96ad6ccfdfc6be6ab7a9d916734058a4382abfe092b"
+  ],
+  "reviewed_statement": "theorem rescale_signs (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    ∀ i < T, c i/L = 1 ∨ c i/L = -1\n\ntheorem rescale_prefix (c : ℕ → ℝ) (T : ℕ) (L : ℝ) :\n    ktPrefix (fun i => c i/L) T = ktPrefix c T / L\n\ntheorem rescale_factor (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) (β : ℝ) :\n    fixedFactor c T β = fixedFactor (fun i => c i/L) T (β*L)\n\ntheorem rescale_range (L β : ℝ) (hL : 0 < L) :\n    β ∈ Set.Icc (-1/L) (1/L) ↔ β*L ∈ Set.Icc (-1:ℝ) 1\n\ntheorem binary_prefix_eq_count (c : ℕ → ℝ) (T : ℕ) (L : ℝ)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    let k := ((range T).filter (fun i => c i = L)).card\n    ktPrefix c T = L*(2*(k:ℝ)-T)",
+  "correspondence": "The sign conversion supplies supporting identities for the optimum in Remark 5.6."
+}
