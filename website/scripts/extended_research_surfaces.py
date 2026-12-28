@@ -437,11 +437,27 @@ def _build_functor_hypergraph(
             f'<a href="{href_from(page, "banditrlwiki/technique-map/index.html")}#technique-{html.escape(tid)}"><code>{html.escape(tid)}</code></a>'
             for tid in technique_ids
         )
+        examples = {
+            "family:optimism-confidence-regret": [
+                ("Scalar UCB", "ucb-gap"), ("Linear optimism", "linear-gap"), ("Batch PAC", "pac-batch")],
+            "family:posterior-randomization": [("Posterior matching", "matching")],
+        }.get(family["id"], [])
+        guided = ""
+        if examples:
+            links = " · ".join(
+                f'<a href="{href_from(page, "proof-finder/index.html")}#{key}">{title}</a>'
+                for title, key in examples)
+            guided = f'<p class="mechanism-examples"><strong>Inspect a proof</strong> · {links}</p>'
+            if family["id"] == "family:optimism-confidence-regret":
+                guided += ('<p>Compare the first two proofs. A score error enters both bounds once. '
+                           'Open the approximate maximization experiment on either page. '
+                           'The batch policy uses a different occupancy argument.</p>')
         cards.append(
             f"""<article class="info-card" id="{html.escape(family['id'].replace(':','-'))}">
 <p class="panel-kicker">{html.escape(family['status'])} · {html.escape(family['id'])}</p>
 <h3>{html.escape(family['title'])}</h3>
 <p><strong>Mechanism.</strong> {html.escape(family['mechanism'])}</p>
+{guided}
 <p><strong>Formula/skeleton.</strong> {html.escape(family['formula'])}</p>
 <p><strong>Domains.</strong> {html.escape(' · '.join(family['domains']))}</p>
 <details><summary>Hypothesis and conclusion map</summary><h4>Hypotheses</h4><ul>{hypothesis}</ul><h4>Conclusions</h4><ul>{conclusion}</ul></details>

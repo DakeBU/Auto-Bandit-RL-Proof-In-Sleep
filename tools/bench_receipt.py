@@ -10,7 +10,14 @@ def require(value, message):
 
 
 def validate_receipt(r):
+    require(r['scope'] == 'public-dev-isolation-probe' and r['task'] == 'BRB-AGENT-OPT-001'
+            and r['token_usage'] is None, 'unexpected scope')
     trace = r['trajectory']
+    require(len(trace) <= r['limits']['tool_calls'] and 0 < r['elapsed_seconds'] <= r['limits']['wall_seconds'],
+            'over budget')
+    require([row['step'] for row in trace] == list(range(len(trace))), 'step order')
+    for field in ('agent_sha256', 'statement_sha256', 'contract', 'prompt_sha256', 'worker_sha256', 'controller_sha256'):
+        require(len(r[field]) == 64 and int(r[field], 16) >= 0, 'missing provenance')
     require(r['status'] == 'accepted' and r['timeout_control'] == 'terminated', 'incomplete run')
     require([a['request']['tool'] for a in trace] == ['search', 'lean', 'submit'], 'incomplete trace')
     require(trace[0]['result']['matches'], 'empty search')
@@ -25,6 +32,12 @@ def validate_receipt(r):
     for key, result in controls.items():
         require(result['accepted'] == (key == 'reference'), key)
     checks = [x['result'] for x in trace[1:]] + [controls[k] for k in ('reference','near-miss','wrong-answer')]
+    for row in checks:
+        require(len(row['source_sha256']) == 64, 'missing source hash')
+        if row['accepted']:
+            require(set(row['axioms']) <= {'propext', 'Classical.choice', 'Quot.sound'}, 'unexpected axiom')
+        else:
+            require(row['reason'] == 'lean-error' and row['diagnostic'], 'negative skipped Lean')
     for row in checks + trace:
         boundary = row['boundary']
         require(set(boundary) == {'nonroot','network','read_only','dropped_caps','no_new_privileges',

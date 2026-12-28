@@ -134,6 +134,32 @@ def uses_in_source(key, decls, source_url):
     return ''.join(uses)
 
 
+def transfer(key, source_url):
+    if key == 'matching':
+        return '<p><a href="../functor-hypergraph/index.html#family-posterior-randomization">Compare posterior methods</a></p>'
+    if key not in ('ucb-gap', 'linear-gap', 'pac-batch'):
+        return ''
+    if key == 'pac-batch':
+        file = 'BatchPAC.lean'
+        label = 'When does the guarantee reach ε?'
+        note = ('A constant bonus b contributes twice b at each of H stages. '
+                'Under the coverage and margin assumptions, 2Hb ≤ ε suffices for the recommended policy. '
+                'This gives no online mistake count.')
+    else:
+        file = 'OptimismTransfer.lean'
+        label = 'What if score maximization is approximate?'
+        note = ('A score shortfall of at most τ adds at most τ to the gap. '
+                'Compare <a href="#ucb-gap">scalar UCB</a> and <a href="#linear-gap">linear optimism</a>. '
+                'The worked proof uses the same comparison in both cases and tests the sharp coefficient.')
+    path = 'benchmarks/banditrlbench/' + file
+    proof = (ROOT/path).read_text(encoding='utf-8')
+    return f'''<details class="pf-transfer"><summary>{label}</summary>
+<p>{note}</p><p>Separate Lean experiment outside the library graph.
+<a href="{escape(source_url(path))}">Source</a> ·
+<a href="../functor-hypergraph/index.html#family-optimism-confidence-regret">Compare mechanisms</a></p>
+<pre class="lean-code" tabindex="0"><code>{escape(proof)}</code></pre></details>'''
+
+
 def body(decls, source_url, declaration_href, render_math, verified):
     tabs, maps = [], []
     for route, (topic, question, setting, target) in ROUTES.items():
@@ -162,6 +188,7 @@ def body(decls, source_url, declaration_href, render_math, verified):
 {render_math('Claim', step.formula, step.fallback)}
 <p>{escape(step.move)}</p>
 <p class="pf-limit"><strong>Check the scope</strong> {escape(step.boundary)}</p>{uses}
+{transfer(key, source_url)}
 {uses_in_source(key, decls, source_url)}
 <details class="pf-proof"><summary>Read the Lean proof</summary>
 <p><code>{escape(step.full_name)}</code></p>
@@ -187,6 +214,6 @@ def body(decls, source_url, declaration_href, render_math, verified):
 <details class="pf-help"><summary>What do these arrows certify?</summary>
 <p>Each arrow points from one lemma to a theorem whose proof mentions it directly. {evidence}
 The selection omits other constants. The English explanations and search terms are editorial.</p>
-<p>Search covers {len(STEPS)} steps in three examples. For other topics use the <a href="../lean-graph/index.html">full Lean Graph</a>.
+<p>Search covers {len(STEPS)} steps in {len(ROUTES)} examples. For other topics use the <a href="../lean-graph/index.html">full Lean Graph</a>.
 There, module imports, declarations and conceptual links have different meanings.</p>
 <p><a href="../banditrlbench/retrieval/index.html">Try the proof retrieval diagnostic</a></p></details></div>'''

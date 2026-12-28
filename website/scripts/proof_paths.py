@@ -2,12 +2,18 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+try:
+    from . import proof_extensions
+except ImportError:
+    import proof_extensions
+
 ROOT = Path(__file__).resolve().parents[2]
 MODULES = (
     'RealMeanRegretPullCount', 'MathlibWrappers', 'ExpectationBochnerSums',
     'ConcentrationFintypeGeometricAllTime', 'ConcentrationConfidenceSchedule',
     'RL.FiniteHorizonOptimality',
 )
+READER_MODULES = MODULES + proof_extensions.MODULES
 ROUTES = {
     'regret': ('Regret', 'How do arm counts give expected regret?',
                r'Fix \(K>0\) arms with means \(\mu_i\). Write \(A_t\) for the choice at time \(t<T\), '
@@ -126,3 +132,5 @@ STEPS = {
         'The MDP is given. Learning an unknown model from data would require additional arguments.',
         ('dominate', 'attain')),
 }
+ROUTES.update(proof_extensions.ROUTES)
+STEPS.update(proof_extensions.steps(Step))

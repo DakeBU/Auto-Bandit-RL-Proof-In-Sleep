@@ -88,9 +88,8 @@ appeal/correction record and immutable prior versions when a task is repaired.
 
 ## Current boundary
 
-Task intake/scaffolding, prompt preparation, expert-review packets and trusted
-local fixed-target replay are available. Container isolation, an executed Harbor
-adapter, independent gold admission and an agentic evaluation suite are not yet
-released. This protocol specifies their admission gates; it does not claim they
-have passed. Design references: [Harbor task anatomy](https://docs.harborframework.com/tasks/overview)
-and [Terminal-Bench contribution guidance](https://github.com/harbor-framework/terminal-bench/blob/main/CONTRIBUTING.md).
+Task intake, prompts, review packets and trusted-local fixed-target replay are available.
+The [isolated UCB probe](AGENTIC.md) records a scripted search, failed attempt, repair
+and controls on Linux. [Private intake](agent/REVIEW.md) screens candidate families
+and requires human review. Gold admission, a released hidden split, Harbor
+compatibility and model performance remain open.
