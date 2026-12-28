@@ -152962,6 +152962,555 @@
           "sections": "Decision set and conditional rewards"
         }
       ]
+    },
+    {
+      "slug": "rl-scalar-past",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "G",
+          "meaning": "Information used to condition the current reward."
+        },
+        {
+          "term": "S_i",
+          "meaning": "Stopped balance before reward i."
+        },
+        {
+          "term": "W",
+          "meaning": "A bounded real multiplier measurable with respect to G."
+        },
+        {
+          "term": "Y",
+          "meaning": "Conditional mean of Z given G."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the two times",
+        "kind": "A test chosen from the past",
+        "steps": [
+          {
+            "title": "Read the prefix",
+            "detail": "Only rewards before i enter the stopped sum.",
+            "math": "S_i=S_i(r_0,\\ldots,r_{i-1})",
+            "fallback": "The empty prefix gives zero."
+          },
+          {
+            "title": "Choose the action",
+            "detail": "Compose with a measurable decision rule.",
+            "math": "J_i=J(S_i)",
+            "fallback": "This uses information in G."
+          },
+          {
+            "title": "Test the residual",
+            "detail": "Use a bounded multiplier chosen before observing Z.",
+            "math": "\\mathbb E[W(Z-Y)]=0",
+            "fallback": "The multiplier may be negative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.balance_past",
+        "BanditRLProof.RL.FixedPrior.action_past",
+        "BanditRLProof.RL.FixedPrior.residual_multiplier",
+        "BanditRLProof.RL.FixedPrior.history_test"
+      ],
+      "source_theorems": [
+        {
+          "label": "Past balance",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "S_i\\ \\text{is }G\\text{-measurable}",
+          "fallback": "The stopped sum before i is measurable for any sigma algebra that sees earlier observations.",
+          "plain": "The stopped sum before i is measurable for any sigma algebra that sees earlier observations.",
+          "relationship": "Induct on the length of the prefix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a round i. A sigma algebra G makes all earlier observations measurable. The current reward Z is integrable on the ambient probability space. Write Y for a version of its conditional mean given G.",
+            "assumptions": "For every t less than i the reward at t is measurable for G.",
+            "parameters": "A measurable space, reward sequence, threshold and time.",
+            "guarantee": "The stopped sum before i is measurable for any sigma algebra that sees earlier observations.",
+            "evaluation": "Where does the proof need measurability of the multiplier with respect to G?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no condition on reward i."
+          }
+        },
+        {
+          "label": "Past action",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "J(S_i)\\ \\text{is }G\\text{-measurable}",
+          "fallback": "The chosen action is measurable using the same information.",
+          "plain": "The chosen action is measurable using the same information.",
+          "relationship": "Compose the measurable action with the stopped balance.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a round i. A sigma algebra G makes all earlier observations measurable. The current reward Z is integrable on the ambient probability space. Write Y for a version of its conditional mean given G.",
+            "assumptions": "Every earlier reward is measurable for G.",
+            "parameters": "Fixed scalar actions, threshold, observation sequence and time.",
+            "guarantee": "The chosen action is measurable using the same information.",
+            "evaluation": "Where does the proof need measurability of the multiplier with respect to G?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This gives the time at which the action can be chosen."
+          }
+        },
+        {
+          "label": "Signed residual test",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\begin{aligned}W(Z-Y)&\\in L^1\\\\ \\mathbb E[W(Z-Y)]&=0\\end{aligned}",
+          "fallback": "The signed weighted prediction error is integrable and centered.",
+          "plain": "The signed weighted prediction error is integrable and centered.",
+          "relationship": "Use boundedness for the two products and the conditional pull-out rule for W.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a round i. A sigma algebra G makes all earlier observations measurable. The current reward Z is integrable on the ambient probability space. Write Y for a version of its conditional mean given G.",
+            "assumptions": "On a probability space let G be a sub-sigma algebra. Take Z integrable, W bounded and measurable for G, and Y equal almost surely to the conditional expectation of Z given G.",
+            "parameters": "A reward, conditional mean and real test.",
+            "guarantee": "The signed weighted prediction error is integrable and centered.",
+            "evaluation": "Where does the proof need measurability of the multiplier with respect to G?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current reward need only be integrable on the ambient space."
+          }
+        },
+        {
+          "label": "Observed drift from history",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E[f(S_i)(r_i-mJ(S_i))]=0",
+          "fallback": "Every bounded measurable function of the balance gives an integrable centered test of the observed prediction error.",
+          "plain": "Every bounded measurable function of the balance gives an integrable centered test of the observed prediction error.",
+          "relationship": "Apply the signed test to the composition of f with the pre-observation state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a round i. A sigma algebra G makes all earlier observations measurable. The current reward Z is integrable on the ambient probability space. Write Y for a version of its conditional mean given G.",
+            "assumptions": "Earlier rewards are measurable for G. Reward i is integrable and has conditional mean mJ(Sᵢ) given G, a sub-sigma algebra of the ambient space.",
+            "parameters": "A parameter, action constants, threshold, observation sequence and round.",
+            "guarantee": "Every bounded measurable function of the balance gives an integrable centered test of the observed prediction error.",
+            "evaluation": "Where does the proof need measurability of the multiplier with respect to G?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both the products and the integrals use the ambient probability space."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A signed test",
+        "intro": "A fair sign U is observed first. The next reward Z is an independent fair sign, and G is generated by U.",
+        "steps": [
+          {
+            "title": "Condition",
+            "detail": "Each value of the first sign leaves the next mean unchanged.",
+            "math": "Y=\\mathbb E[Z\\mid G]=0",
+            "fallback": "Independence is used only in this example."
+          },
+          {
+            "title": "Use a signed weight",
+            "detail": "Take the multiplier equal to the first sign.",
+            "math": "W=U,\\quad\\mathbb E[UZ]=0",
+            "fallback": "A negative weight is permitted."
+          },
+          {
+            "title": "Check the timing",
+            "detail": "If the weight used the new reward instead, the average would change.",
+            "math": "\\mathbb E[Z(Z-Y)]=1",
+            "fallback": "The new reward is unavailable in G here."
+          }
+        ],
+        "takeaway": "The timing of the multiplier matters even if both signs have zero mean.",
+        "boundary": "The general result does not require independence and permits a larger information set."
+      },
+      "proof_bridge": {
+        "title": "Two measurability levels",
+        "summary": "A multiplier may use any information in G. In the balance test, the multiplier is a function of the earlier rewards. Integrate both products on the ambient space.",
+        "steps": [
+          {
+            "title": "Induct on the prefix",
+            "detail": "The empty sum is constant. Each stopped update is a measurable choice.",
+            "math": "S_{t+1}=S_t+r_t\\mathbf1_{\\{|S_t|<b\\}}",
+            "fallback": "For t below i the observation is measurable for G."
+          },
+          {
+            "title": "Bound the products",
+            "detail": "Boundedness of W preserves integrability of the reward and conditional mean.",
+            "math": "\\lvert WZ\\rvert\\le K\\lvert Z\\rvert",
+            "fallback": "The same argument works for Y."
+          },
+          {
+            "title": "Condition",
+            "detail": "Pull the weight through the conditional expectation.",
+            "math": "\\mathbb E[WZ\\mid G]=W\\mathbb E[Z\\mid G]=WY",
+            "fallback": "Integrate and subtract."
+          }
+        ],
+        "boundary": "Only the multiplier must be measurable for the smaller sigma algebra in the general residual identity."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-path-cost",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 67 / PDF p. 79",
+        "pdf_page": 79,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Linear mean regret in Section 5.2"
+      },
+      "notation": [
+        {
+          "term": "y",
+          "meaning": "Fixed comparator."
+        },
+        {
+          "term": "J_i",
+          "meaning": "Action determined by the strict prefix."
+        },
+        {
+          "term": "C_i",
+          "meaning": "Single-round linear mean difference."
+        },
+        {
+          "term": "L_n",
+          "meaning": "Difference in cumulative linear means."
+        }
+      ],
+      "algorithm": {
+        "title": "Calculate the comparison",
+        "kind": "A sum of mean differences",
+        "steps": [
+          {
+            "title": "Fix the comparator",
+            "detail": "Use one value of y for the whole path.",
+            "math": "n(my)=\\sum_{i<n}my",
+            "fallback": "The expression also holds for n zero."
+          },
+          {
+            "title": "Read the actions",
+            "detail": "The reward at i affects possible later decisions.",
+            "math": "C_i=my-mJ_i",
+            "fallback": "Use the action selected before reward i."
+          },
+          {
+            "title": "Subtract",
+            "detail": "Add the comparator costs across the path.",
+            "math": "L_n=nmy-\\sum_{i<n}mJ_i",
+            "fallback": "For an optimal comparator this is pseudo-regret."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.path_cost_sum",
+        "BanditRLProof.RL.FixedPrior.path_integrable",
+        "BanditRLProof.RL.FixedPrior.path_integral"
+      ],
+      "source_theorems": [
+        {
+          "label": "Path cost identity",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "L_n=\\sum_{i<n}C_i",
+          "fallback": "The difference in cumulative linear means equals the sum of comparator costs on every path.",
+          "plain": "The difference in cumulative linear means equals the sum of comparator costs on every path.",
+          "relationship": "Distribute the fixed comparator term and combine the sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a real parameter m, comparator y and horizon n. The action Jᵢ depends on earlier observed rewards. Its mean is represented by mJᵢ. The comparator contributes my on every round.",
+            "assumptions": "No stochastic or measurability assumptions are needed.",
+            "parameters": "Real parameters and actions, a path, comparator and horizon.",
+            "guarantee": "The difference in cumulative linear means equals the sum of comparator costs on every path.",
+            "evaluation": "Can the path cost be negative for an arbitrary comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an algebraic identity and need not be nonnegative."
+          }
+        },
+        {
+          "label": "Integrable path cost",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "L_n\\in L^1(\\mu)",
+          "fallback": "The path comparison is integrable under a probability measure.",
+          "plain": "The path comparison is integrable under a probability measure.",
+          "relationship": "Rewrite as a sum of integrable one-step costs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a real parameter m, comparator y and horizon n. The action Jᵢ depends on earlier observed rewards. Its mean is represented by mJᵢ. The comparator contributes my on every round.",
+            "assumptions": "Each reward is measurable on a probability space.",
+            "parameters": "Fixed action constants, parameter, comparator and horizon.",
+            "guarantee": "The path comparison is integrable under a probability measure.",
+            "evaluation": "Can the path cost be negative for an arbitrary comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The reward sequence need only be measurable."
+          }
+        },
+        {
+          "label": "Expected path cost",
+          "pages": "printed 67 / PDF 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "math": "\\int L_n\\,d\\mu=\\sum_{i<n}\\int C_i\\,d\\mu",
+          "fallback": "The integral of the path comparison is exactly the sum of expected comparator costs.",
+          "plain": "The integral of the path comparison is exactly the sum of expected comparator costs.",
+          "relationship": "Integrate the path identity term by term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a real parameter m, comparator y and horizon n. The action Jᵢ depends on earlier observed rewards. Its mean is represented by mJᵢ. The comparator contributes my on every round.",
+            "assumptions": "Each reward is measurable on a probability space.",
+            "parameters": "Action constants, parameter, comparator and finite horizon.",
+            "guarantee": "The integral of the path comparison is exactly the sum of expected comparator costs.",
+            "evaluation": "Can the path cost be negative for an arbitrary comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No independence is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A path with one costly decision",
+        "intro": "Set m=1/4, probe and lower endpoint −3, upper endpoint and comparator 1, and threshold 1/2. The observed rewards are −3/4 and 1/4.",
+        "steps": [
+          {
+            "title": "Choose the probe",
+            "detail": "There is no past information.",
+            "math": "J_0=-3,\\qquad C_0=1",
+            "fallback": "The probe mean is −3/4."
+          },
+          {
+            "title": "Choose the endpoint",
+            "detail": "After observing the first reward, the product of the balance and probe is positive.",
+            "math": "J_1=1,\\qquad C_1=0",
+            "fallback": "The state has crossed the threshold."
+          },
+          {
+            "title": "Sum the means",
+            "detail": "Both calculations agree.",
+            "math": "L_2=2/4-(-3/4+1/4)=1",
+            "fallback": "The two costs sum to one."
+          }
+        ],
+        "takeaway": "The actions are path dependent, even when the conditional means have a simple linear form.",
+        "boundary": "The algebra also allows a nonoptimal comparator. With m=2, y=−1 and J₀=1 it gives −4, outside the later unit-mean assumptions."
+      },
+      "proof_bridge": {
+        "title": "An exact identity before taking expectations",
+        "summary": "Linearity of finite sums gives the path identity without a probability law.",
+        "steps": [
+          {
+            "title": "Expand",
+            "detail": "Distribute subtraction over the two sums.",
+            "math": "L_n=\\sum_{i<n}(my-mJ_i)",
+            "fallback": "No optimality assumption appears."
+          },
+          {
+            "title": "Control each term",
+            "detail": "The decision takes at most three values.",
+            "math": "\\lvert C_i\\rvert\\le\\lvert m\\rvert(\\lvert y\\rvert+\\max_{z\\in\\{a,l,h\\}}\\lvert z\\rvert)",
+            "fallback": "Measurable decisions and a probability law give integrability."
+          },
+          {
+            "title": "Integrate",
+            "detail": "Use the finite-sum integral identity.",
+            "math": "\\int L_n\\,d\\mu=\\sum_{i<n}\\int C_i\\,d\\mu",
+            "fallback": "Every term is integrable."
+          }
+        ],
+        "boundary": "The calculation alone gives no information about how well the policy performs."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 68 / PDF p. 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "sections": "Prior and horizon quantifiers"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-history",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "G_i",
+          "meaning": "Conditioning information containing all rewards before i."
+        },
+        {
+          "term": "x",
+          "meaning": "Magnitude of the probe mean."
+        },
+        {
+          "term": "S_i",
+          "meaning": "Pre-observation balance."
+        },
+        {
+          "term": "L_n",
+          "meaning": "Path cost against the comparator."
+        }
+      ],
+      "algorithm": {
+        "title": "From roundwise means to expected cost",
+        "kind": "A conditional cost bound",
+        "steps": [
+          {
+            "title": "Check the past",
+            "detail": "Verify that the pre-observation state is measurable for the conditioning information.",
+            "math": "S_i\\ \\text{is }G_i\\text{-measurable}",
+            "fallback": "A different sigma algebra is allowed at each round."
+          },
+          {
+            "title": "Check the means",
+            "detail": "Condition each reward on that information.",
+            "math": "\\mathbb E[r_i\\mid G_i]=mJ(S_i)",
+            "fallback": "Require equality almost surely."
+          },
+          {
+            "title": "Apply the tested cost bound",
+            "detail": "Express the expectation as a sum of comparator costs.",
+            "math": "\\mathbb E[L_n]\\le 2(b+1)+2nx\\exp(-xb)",
+            "fallback": "Here x is the magnitude of the probe mean."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.history_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cost under conditional means",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E[L_n]\\le 2(b+1)+2nx\\exp(-xb)",
+          "fallback": "The expected difference of cumulative linear means satisfies the stopped risk bound when the reward means hold conditionally on information containing the past.",
+          "plain": "The expected difference of cumulative linear means satisfies the stopped risk bound when the reward means hold conditionally on information containing the past.",
+          "relationship": "Apply the history test at every round. Then use the path integral equality and the expected comparator bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one parameter and a probability law. For each round take a sub-sigma algebra Gᵢ that sees the preceding observations and for which the next conditional mean is the mean of the chosen action. Use a positive barrier b and a probe a with absolute mean x at most one.",
+            "assumptions": "Take a probability law, measurable rewards bounded by one almost surely before n, and the stated past information and means. The comparator lies between the endpoints. All three magnitudes are at most that of the probe. Its mean magnitude is at most one, and b is positive.",
+            "parameters": "Parameter, probe, endpoints, comparator, threshold and horizon.",
+            "guarantee": "The expected difference of cumulative linear means satisfies the stopped risk bound when the reward means hold conditionally on information containing the past.",
+            "evaluation": "Why would the same marginal reward means be insufficient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The information may vary by round. The comparator need not be optimal."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One hidden sign for many rewards",
+        "intro": "Draw U equal to 1 with probability 3/4 and −1 otherwise. Reuse it at every round. With threshold three, both first decisions test the probe. Suppose its proposed mean is 1/2.",
+        "steps": [
+          {
+            "title": "First reward",
+            "detail": "Before any observation the sign has the proposed mean.",
+            "math": "\\mathbb E[U]=1/2",
+            "fallback": "The first observation reveals U."
+          },
+          {
+            "title": "Second reward",
+            "detail": "The next reward is the same sign.",
+            "math": "\\mathbb E[U\\mid U]=U",
+            "fallback": "The conditional mean is no longer one half."
+          },
+          {
+            "title": "Test the error",
+            "detail": "Use the observed sign as the multiplier.",
+            "math": "\\mathbb E[U(U-1/2)]=3/4",
+            "fallback": "The weighted error is positive."
+          }
+        ],
+        "takeaway": "With independent draws of the same sign distribution, the second conditional mean stays at one half. Reusing the first sign preserves both marginals and changes that conditional mean.",
+        "boundary": "This calculation diagnoses a failed hypothesis. It is not an admissible instance of the conditional reward model with the stated probe mean."
+      },
+      "proof_bridge": {
+        "title": "A finite-horizon estimate",
+        "summary": "Use a conditional identity for each round and one deterministic comparator throughout.",
+        "steps": [
+          {
+            "title": "Obtain integrability",
+            "detail": "A unit bound on rewards on the finite horizon suffices.",
+            "math": "\\int\\lvert r_i\\rvert\\,d\\mu\\le1",
+            "fallback": "All rewards are also assumed measurable."
+          },
+          {
+            "title": "Test the prediction",
+            "detail": "For every bounded measurable f the pull-out rule applies.",
+            "math": "\\mathbb E[f(S_i)(r_i-mJ_i)]=0",
+            "fallback": "The previous state is known in the conditioning sigma algebra."
+          },
+          {
+            "title": "Sum the expected losses",
+            "detail": "Use the comparator cost estimate after the exact path identity.",
+            "math": "\\mathbb E[L_n]=\\sum_{i<n}\\mathbb E[C_i]",
+            "fallback": "The upper bound then follows."
+          }
+        ],
+        "boundary": "The per-round information sets do not have to form a nested filtration in this statement."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
     }
   ]
 }

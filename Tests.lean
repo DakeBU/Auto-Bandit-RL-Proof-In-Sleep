@@ -936,3 +936,6 @@ import Tests.ScalarTestPolicy
 import Tests.ScalarDrift
 import Tests.ScalarExpectedCost
 import Tests.ScalarRisk
+import Tests.ScalarPast
+import Tests.ScalarPathCost
+import Tests.ScalarHistory

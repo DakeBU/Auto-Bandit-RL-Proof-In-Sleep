@@ -1549,3 +1549,6 @@ import BanditRLProof.RL.ScalarTestPolicy
 import BanditRLProof.RL.ScalarDrift
 import BanditRLProof.RL.ScalarExpectedCost
 import BanditRLProof.RL.ScalarRisk
+import BanditRLProof.RL.ScalarPast
+import BanditRLProof.RL.ScalarPathCost
+import BanditRLProof.RL.ScalarHistory
