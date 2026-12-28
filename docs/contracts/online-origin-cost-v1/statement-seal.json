@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.7, cost at the origin, printed p. 56 / PDF p. 68",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=68"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At time t a linear policy sees g₀ through gₜ₋₁. Write xₜ for its output, Cₜ for regret relative to zero through the first t rounds, and Gₜ for the sum of those gradients.",
+    "A real inner product space and histories agreeing before t."
+  ],
+  "representation": [
+    "The equality of decisions needs only an arbitrary output type. Inner products enter the loss statements.",
+    "Agreement at t itself is unnecessary."
+  ],
+  "signatures": {
+    "BanditRL.OnlineOrigin.null_cost": {
+      "header": "theorem null_cost (A : LinearPolicy (E := E)) (g : ℕ → E) (t : ℕ) :\n    linearCost A g 0 t = ∑ i ∈ range t, inner ℝ (g i) (linearRun A g i)",
+      "sha256": "32006f1aa9b97c9b7b8eace92a69750b0e5d9c8de4ef3f227b05f278e5d569ac"
+    },
+    "BanditRL.OnlineOrigin.signed_regret": {
+      "header": "theorem signed_regret (A : LinearPolicy (E := E)) (g : ℕ → E) (u : E) (t : ℕ) :\n    linearCost A g u t = linearCost A g 0 t - inner ℝ (∑ i ∈ range t, g i) u",
+      "sha256": "2b469651c2cd93033bb2a1cd5ffede5c51036b538bb3053103af7c041e18b0fb"
+    },
+    "BanditRL.OnlineOrigin.strict_run": {
+      "header": "theorem strict_run (A : LinearPolicy (E := E)) (g z : ℕ → E) (t : ℕ) (h : ∀ i < t, g i = z i) :\n    linearRun A g t = linearRun A z t",
+      "sha256": "cc8c2d53e1584e21e207a0d5e832cb2132dae6c88a528862e7a99060989c7e8e"
+    },
+    "BanditRL.OnlineOrigin.strict_cost": {
+      "header": "theorem strict_cost (A : LinearPolicy (E := E)) (g z : ℕ → E) (t : ℕ) (h : ∀ i < t, g i = z i) :\n    linearCost A g 0 t = linearCost A z 0 t",
+      "sha256": "217a44f3d7476ab21bc20187f0b778724fbb9d40a3c1ea4dd2470307ab97589f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineOriginCost.lean": "e16c056b63aadefa9f0c49a8a4ab7a2742d5daf2f29e076036d1f15887315285"
+  },
+  "blind_packet_sha256": "dee037686dd22758e73233bf89097addcf933a472625d1d78377054192aec75e",
+  "packet_digests": [
+    "dee037686dd22758e73233bf89097addcf933a472625d1d78377054192aec75e"
+  ],
+  "reviewed_statement": "theorem null_cost (A : LinearPolicy (E := E)) (g : ℕ → E) (t : ℕ) :\n    linearCost A g 0 t = ∑ i ∈ range t, inner ℝ (g i) (linearRun A g i)\n\ntheorem signed_regret (A : LinearPolicy (E := E)) (g : ℕ → E) (u : E) (t : ℕ) :\n    linearCost A g u t = linearCost A g 0 t - inner ℝ (∑ i ∈ range t, g i) u\n\ntheorem strict_run (A : LinearPolicy (E := E)) (g z : ℕ → E) (t : ℕ) (h : ∀ i < t, g i = z i) :\n    linearRun A g t = linearRun A z t\n\ntheorem strict_cost (A : LinearPolicy (E := E)) (g z : ℕ → E) (t : ℕ) (h : ∀ i < t, g i = z i) :\n    linearCost A g 0 t = linearCost A z 0 t",
+  "correspondence": "The definition fixes the comparator sign. The source theorem concerns zero and is unchanged."
+}

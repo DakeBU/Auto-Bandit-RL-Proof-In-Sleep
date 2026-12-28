@@ -54482,6 +54482,218 @@
         "BanditRL.OnlineLower.fraction_bank_product",
         "BanditRL.OnlineLower.fraction_bank_safe"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.null_cost",
+      "title": "Cost against zero",
+      "chapter": "online-origin-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Regret against zero is exactly the cumulative linear loss.",
+      "math": "C_t=\\sum_{i<t}\\langle g_i,x_i\\rangle",
+      "intuition": "Evaluate every comparator loss at zero.",
+      "why": "The zero comparator pays nothing. Moving the comparator to u subtracts its total loss. Neither the next action nor the accumulated cost changes when a continuation is altered.",
+      "position": "Cost against zero",
+      "proof_idea": "Evaluate every comparator loss at zero.",
+      "lean_notes": "The empty sum is zero.",
+      "dependencies": [
+        "BanditRL.OnlineCombine.linearCost",
+        "BanditRL.OnlineLinearization.linearRun"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.signed_regret",
+      "title": "General comparator sign",
+      "chapter": "online-origin-cost",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Subtract the inner product of the total gradient with the comparator.",
+      "math": "R_t(u)=C_t-\\langle G_t,u\\rangle",
+      "intuition": "Collect the comparator terms by linearity.",
+      "why": "The zero comparator pays nothing. Moving the comparator to u subtracts its total loss. Neither the next action nor the accumulated cost changes when a continuation is altered.",
+      "position": "General comparator sign",
+      "proof_idea": "Collect the comparator terms by linearity.",
+      "lean_notes": "This follows the regret definition. The sign difference in the printed proof disappears at the origin.",
+      "dependencies": [
+        "BanditRL.OnlineOrigin.null_cost",
+        "BanditRL.OnlineCombine.linearCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.strict_run",
+      "title": "The action uses only the past",
+      "chapter": "online-origin-cost",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Equal strict histories give identical actions.",
+      "math": "g_{<t}=z_{<t}\\Rightarrow x_t(g)=x_t(z)",
+      "intuition": "Identify the two finite histories as functions before applying the policy.",
+      "why": "The zero comparator pays nothing. Moving the comparator to u subtracts its total loss. Neither the next action nor the accumulated cost changes when a continuation is altered.",
+      "position": "The action uses only the past",
+      "proof_idea": "Identify the two finite histories as functions before applying the policy.",
+      "lean_notes": "The helper is valid over an arbitrary type without a norm.",
+      "dependencies": [
+        "BanditRL.OnlineLinearization.linearRun"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.strict_cost",
+      "title": "Cost uses only the past",
+      "chapter": "online-origin-cost",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Equal strict histories give identical regret relative to zero through the first t rounds.",
+      "math": "g_{<t}=z_{<t}\\Rightarrow C_t(g)=C_t(z)",
+      "intuition": "Use the same earlier gradients and decisions in each summand.",
+      "why": "The zero comparator pays nothing. Moving the comparator to u subtracts its total loss. Neither the next action nor the accumulated cost changes when a continuation is altered.",
+      "position": "Cost uses only the past",
+      "proof_idea": "Use the same earlier gradients and decisions in each summand.",
+      "lean_notes": "Agreement at t itself is unnecessary.",
+      "dependencies": [
+        "BanditRL.OnlineOrigin.null_cost",
+        "BanditRL.OnlineOrigin.strict_run",
+        "BanditRL.OnlineCombine.linearCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.probe_spec",
+      "title": "Aligned gradient",
+      "chapter": "online-origin-probe",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The aligned probe is legal and realizes the largest allowed linear loss.",
+      "math": "\\begin{gathered}\\lVert z\\rVert\\le L\\\\\\langle z,x\\rangle=L\\lVert x\\rVert\\end{gathered}",
+      "intuition": "Use the normalized direction for a nonzero vector and zero at the origin.",
+      "why": "Fix the earlier gradients. A final gradient pointing along the chosen action produces loss L times the action norm. Safety against this continuation forces enough unspent capital to cover that amount.",
+      "position": "Aligned gradient",
+      "proof_idea": "Use the normalized direction for a nonzero vector and zero at the origin.",
+      "lean_notes": "The definition uses the zero value of division by zero in Lean.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.last_round_cap",
+      "title": "One remaining action",
+      "chapter": "online-origin-probe",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every legal prefix leaves enough capital for an aligned last gradient.",
+      "math": "L\\lVert x_t\\rVert\\le a-C_t",
+      "intuition": "Append the probe and use the unchanged prefix and action.",
+      "why": "Fix the earlier gradients. A final gradient pointing along the chosen action produces loss L times the action norm. Safety against this continuation forces enough unspent capital to cover that amount.",
+      "position": "One remaining action",
+      "proof_idea": "Append the probe and use the unchanged prefix and action.",
+      "lean_notes": "Only a budget at length t + 1 is needed here.",
+      "dependencies": [
+        "BanditRL.OnlineOrigin.null_cost",
+        "BanditRL.OnlineOrigin.probe_spec",
+        "BanditRL.OnlineOrigin.strict_cost",
+        "BanditRL.OnlineOrigin.strict_run",
+        "BanditRL.OnlineCombine.linearCost",
+        "BanditRL.OnlineLinearization.linearRun"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.rescale_action",
+      "title": "Reconstruction at zero and above",
+      "chapter": "online-origin-probe",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Dividing by remaining capital gives a bounded fraction that reconstructs the action even at zero.",
+      "math": "\\begin{gathered}x=w(w^{-1}x)\\\\\\lVert w^{-1}x\\rVert\\le1/L\\end{gathered}",
+      "intuition": "The zero case forces x to vanish. For positive capital divide the given inequality.",
+      "why": "Fix the earlier gradients. A final gradient pointing along the chosen action produces loss L times the action norm. Safety against this continuation forces enough unspent capital to cover that amount.",
+      "position": "Reconstruction at zero and above",
+      "proof_idea": "The zero case forces x to vanish. For positive capital divide the given inequality.",
+      "lean_notes": "Lean takes the inverse of zero to be zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.strict_fraction",
+      "title": "Fraction from history",
+      "chapter": "online-origin-fraction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The fraction rule evaluated on a path uses its actual accumulated loss at zero.",
+      "math": "\\beta_t=(a-C_t)^{-1}x_t",
+      "intuition": "Extend the history by zeros and apply equality of prefix costs.",
+      "why": "Fix the horizon, then choose a single fraction rule for all legal histories. Zero padding carries the terminal guarantee to earlier times. Testing an aligned gradient bounds the norm of the fraction.",
+      "position": "Fraction from history",
+      "proof_idea": "Extend the history by zeros and apply equality of prefix costs.",
+      "lean_notes": "The identity alone does not bound the fraction.",
+      "dependencies": [
+        "BanditRL.OnlineOrigin.strict_cost",
+        "BanditRL.OnlineLinearization.linearRun"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.prefix_from_terminal",
+      "title": "Zero extension",
+      "chapter": "online-origin-fraction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A uniform terminal guarantee bounds the cost at every legal prefix by the same a.",
+      "math": "C_t\\le a\\quad(0\\le t\\le T)",
+      "intuition": "Pad the remaining positions by zero and use strict dependence on past gradients.",
+      "why": "Fix the horizon, then choose a single fraction rule for all legal histories. Zero padding carries the terminal guarantee to earlier times. Testing an aligned gradient bounds the norm of the fraction.",
+      "position": "Zero extension",
+      "proof_idea": "Pad the remaining positions by zero and use strict dependence on past gradients.",
+      "lean_notes": "The original continuation may be arbitrary after the prefix.",
+      "dependencies": [
+        "BanditRL.OnlineOrigin.null_cost",
+        "BanditRL.OnlineOrigin.strict_cost",
+        "BanditRL.OnlineCombine.linearCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.terminal_fraction",
+      "title": "A single terminal budget",
+      "chapter": "online-origin-fraction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A terminal guarantee yields the action representation and fraction bound before each legal next round.",
+      "math": "\\begin{gathered}x_t=(a-C_t)\\beta_t\\\\\\lVert\\beta_t\\rVert\\le1/L\\end{gathered}",
+      "intuition": "Use the prefix cap at t + 1 and the one-step test before normalizing.",
+      "why": "Fix the horizon, then choose a single fraction rule for all legal histories. Zero padding carries the terminal guarantee to earlier times. Testing an aligned gradient bounds the norm of the fraction.",
+      "position": "A single terminal budget",
+      "proof_idea": "Use the prefix cap at t + 1 and the one-step test before normalizing.",
+      "lean_notes": "The fraction rule is the same function of history for all continuations.",
+      "dependencies": [
+        "BanditRL.OnlineOrigin.last_round_cap",
+        "BanditRL.OnlineOrigin.prefix_from_terminal",
+        "BanditRL.OnlineOrigin.rescale_action",
+        "BanditRL.OnlineOrigin.strict_fraction",
+        "BanditRL.OnlineCombine.linearCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineOrigin.theorem_5_7",
+      "title": "Theorem 5.7",
+      "chapter": "online-origin-fraction",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "For each horizon one causal fraction policy works on every legal prefix. Remaining capital is nonnegative, the action is capital times the fraction and its fraction norm is bounded.",
+      "math": "\\begin{gathered}\\forall T\\in\\mathbb N\\ \\exists\\beta\\ \\forall g\\ \\forall t<T,\\\\(\\forall i<t,\\ \\lVert g_i\\rVert\\le L)\\\\\\Longrightarrow\\quad w_t\\ge0,\\quad x_t=w_t\\beta_t,\\\\\\lVert\\beta_t\\rVert\\le 1/L\\end{gathered}",
+      "intuition": "Take a equal to the budget at T and apply the terminal lemma when a round exists. The empty horizon has no rounds.",
+      "why": "Fix the horizon, then choose a single fraction rule for all legal histories. Zero padding carries the terminal guarantee to earlier times. Testing an aligned gradient bounds the norm of the fraction.",
+      "position": "Theorem 5.7",
+      "proof_idea": "Take a equal to the budget at T and apply the terminal lemma when a round exists. The empty horizon has no rounds.",
+      "lean_notes": "The budget hypotheses start at time one. The helper for equal histories uses fewer structural assumptions.",
+      "dependencies": [
+        "BanditRL.OnlineOrigin.null_cost",
+        "BanditRL.OnlineOrigin.terminal_fraction",
+        "BanditRL.OnlineLinearization.LinearPolicy"
+      ]
     }
   ]
 }

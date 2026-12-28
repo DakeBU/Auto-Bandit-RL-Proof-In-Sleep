@@ -1564,3 +1564,6 @@ import BanditRLProof.OnlineScaledPeak
 import BanditRLProof.OnlineOffsetWindow
 import BanditRLProof.OnlinePathPrice
 import BanditRLProof.OnlineFixedFraction
+import BanditRLProof.OnlineOriginCost
+import BanditRLProof.OnlineOriginProbe
+import BanditRLProof.OnlineOrigin

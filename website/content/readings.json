@@ -155823,6 +155823,651 @@
           "sections": "The optimum on a fixed path"
         }
       ]
+    },
+    {
+      "slug": "online-origin-cost",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 56 / PDF p. 68",
+        "pdf_page": 68,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.7, cost at the origin"
+      },
+      "notation": [
+        {
+          "term": "C_t",
+          "meaning": "Loss accumulated before action t."
+        },
+        {
+          "term": "G_t",
+          "meaning": "Sum of the first t gradients."
+        },
+        {
+          "term": "R_t(u)",
+          "meaning": "Regret relative to comparator u."
+        },
+        {
+          "term": "x_t",
+          "meaning": "Decision made from earlier gradients."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the prefix",
+        "kind": "Cost at the origin",
+        "steps": [
+          {
+            "title": "Index the past",
+            "detail": "Use exactly the t earlier gradients.",
+            "math": "g_{<t}=(g_0,\\ldots,g_{t-1})",
+            "fallback": "The next gradient is still unknown."
+          },
+          {
+            "title": "Evaluate the decision",
+            "detail": "Apply the same function to each equal prefix.",
+            "math": "x_t=A_t(g_{<t})",
+            "fallback": "The policy is fixed."
+          },
+          {
+            "title": "Accumulate losses",
+            "detail": "Add the losses already incurred.",
+            "math": "C_t=\\sum_{i<t}\\langle g_i,x_i\\rangle",
+            "fallback": "The zero comparator contributes nothing."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineOrigin.null_cost",
+        "BanditRL.OnlineOrigin.signed_regret",
+        "BanditRL.OnlineOrigin.strict_run",
+        "BanditRL.OnlineOrigin.strict_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cost against zero",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "C_t=\\sum_{i<t}\\langle g_i,x_i\\rangle",
+          "fallback": "Regret against zero is exactly the cumulative linear loss.",
+          "plain": "Regret against zero is exactly the cumulative linear loss.",
+          "relationship": "Evaluate every comparator loss at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t a linear policy sees g₀ through gₜ₋₁. Write xₜ for its output, Cₜ for regret relative to zero through the first t rounds, and Gₜ for the sum of those gradients.",
+            "assumptions": "A real inner product space and a policy using strict histories.",
+            "parameters": "Any gradient sequence and natural t.",
+            "guarantee": "Regret against zero is exactly the cumulative linear loss.",
+            "evaluation": "If the learner pays zero and the comparator pays six, what is regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The empty sum is zero."
+          }
+        },
+        {
+          "label": "General comparator sign",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "R_t(u)=C_t-\\langle G_t,u\\rangle",
+          "fallback": "Subtract the inner product of the total gradient with the comparator.",
+          "plain": "Subtract the inner product of the total gradient with the comparator.",
+          "relationship": "Collect the comparator terms by linearity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t a linear policy sees g₀ through gₜ₋₁. Write xₜ for its output, Cₜ for regret relative to zero through the first t rounds, and Gₜ for the sum of those gradients.",
+            "assumptions": "A real inner product space with linear losses.",
+            "parameters": "Any policy, sequence, comparator and natural t.",
+            "guarantee": "Subtract the inner product of the total gradient with the comparator.",
+            "evaluation": "If the learner pays zero and the comparator pays six, what is regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This follows the regret definition. The sign difference in the printed proof disappears at the origin."
+          }
+        },
+        {
+          "label": "The action uses only the past",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "g_{<t}=z_{<t}\\Rightarrow x_t(g)=x_t(z)",
+          "fallback": "Equal strict histories give identical actions.",
+          "plain": "Equal strict histories give identical actions.",
+          "relationship": "Identify the two finite histories as functions before applying the policy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t a linear policy sees g₀ through gₜ₋₁. Write xₜ for its output, Cₜ for regret relative to zero through the first t rounds, and Gₜ for the sum of those gradients.",
+            "assumptions": "The histories agree before t.",
+            "parameters": "One policy, two sequences and a time t.",
+            "guarantee": "Equal strict histories give identical actions.",
+            "evaluation": "If the learner pays zero and the comparator pays six, what is regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The helper is valid over an arbitrary type without a norm."
+          }
+        },
+        {
+          "label": "Cost uses only the past",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "g_{<t}=z_{<t}\\Rightarrow C_t(g)=C_t(z)",
+          "fallback": "Equal strict histories give identical regret relative to zero through the first t rounds.",
+          "plain": "Equal strict histories give identical regret relative to zero through the first t rounds.",
+          "relationship": "Use the same earlier gradients and decisions in each summand.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t a linear policy sees g₀ through gₜ₋₁. Write xₜ for its output, Cₜ for regret relative to zero through the first t rounds, and Gₜ for the sum of those gradients.",
+            "assumptions": "A real inner product space and histories agreeing before t.",
+            "parameters": "One policy, two sequences and a time t.",
+            "guarantee": "Equal strict histories give identical regret relative to zero through the first t rounds.",
+            "evaluation": "If the learner pays zero and the comparator pays six, what is regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Agreement at t itself is unnecessary."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Check the comparator sign",
+        "intro": "Use one scalar round with learner output zero, gradient two and comparator three.",
+        "steps": [
+          {
+            "title": "Compute learner cost",
+            "detail": "The action is zero.",
+            "math": "C_1=2(0)=0",
+            "fallback": "The zero comparator pays the same amount."
+          },
+          {
+            "title": "Compute comparator loss",
+            "detail": "The comparator is three.",
+            "math": "\\langle G_1,u\\rangle=2(3)=6",
+            "fallback": "The comparator pays six."
+          },
+          {
+            "title": "Subtract losses",
+            "detail": "Use learner loss minus comparator loss.",
+            "math": "R_1(3)=0-6=-6",
+            "fallback": "Regret is negative in this example."
+          }
+        ],
+        "takeaway": "The definition fixes the sign for every comparator.",
+        "boundary": "The last comparator term in the opening proof display on page 56 has a plus sign. At u = 0 either sign yields zero."
+      },
+      "proof_bridge": {
+        "title": "Equality on a shared prefix",
+        "summary": "Suppose two gradient sequences agree at every index below t.",
+        "steps": [
+          {
+            "title": "Restrict the histories",
+            "detail": "At each earlier action the available data agree.",
+            "math": "g_{<i}=z_{<i}\\quad(i\\le t)",
+            "fallback": "This includes the decision at t."
+          },
+          {
+            "title": "Identify decisions",
+            "detail": "Evaluate the same deterministic policy.",
+            "math": "x_i(g)=x_i(z)",
+            "fallback": "Each earlier decision agrees."
+          },
+          {
+            "title": "Sum the equal terms",
+            "detail": "Only indices below t enter the sum.",
+            "math": "C_t(g)=C_t(z)",
+            "fallback": "Later gradients can differ arbitrarily."
+          }
+        ],
+        "boundary": "The equality of decisions needs only an arbitrary output type. Inner products enter the loss statements."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The terminal budget used by Theorem 5.8"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The zero comparator in the lower bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-origin-probe",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 56 / PDF p. 68",
+        "pdf_page": 68,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.7, an aligned last gradient"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Positive bound on the gradient norm."
+        },
+        {
+          "term": "C_t",
+          "meaning": "Loss paid before action t."
+        },
+        {
+          "term": "w",
+          "meaning": "Remaining capital."
+        },
+        {
+          "term": "z",
+          "meaning": "An aligned test gradient."
+        }
+      ],
+      "algorithm": {
+        "title": "Test one continuation",
+        "kind": "An aligned last gradient",
+        "steps": [
+          {
+            "title": "Freeze the history",
+            "detail": "The action is now fixed.",
+            "math": "x=A_t(g_{<t})",
+            "fallback": "Future gradients cannot change it."
+          },
+          {
+            "title": "Choose the test gradient",
+            "detail": "Point along x and use zero at the origin.",
+            "math": "z=(L/\\lVert x\\rVert)x",
+            "fallback": "The gradient is legal, including at x equal to zero under the stated convention."
+          },
+          {
+            "title": "Apply the budget",
+            "detail": "Use the guaranteed bound on this continuation.",
+            "math": "C_t+L\\lVert x\\rVert\\le a",
+            "fallback": "The remaining budget covers the worst one-step loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineOrigin.probe_spec",
+        "BanditRL.OnlineOrigin.last_round_cap",
+        "BanditRL.OnlineOrigin.rescale_action"
+      ],
+      "source_theorems": [
+        {
+          "label": "Aligned gradient",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\begin{gathered}\\lVert z\\rVert\\le L\\\\\\langle z,x\\rangle=L\\lVert x\\rVert\\end{gathered}",
+          "fallback": "The aligned probe is legal and realizes the largest allowed linear loss.",
+          "plain": "The aligned probe is legal and realizes the largest allowed linear loss.",
+          "relationship": "Use the normalized direction for a nonzero vector and zero at the origin.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The algorithm uses past gradients in a real inner product space. A legal gradient has norm at most L. The scalar a bounds regret at zero for every legal history of length t + 1.",
+            "assumptions": "Positive L in a real inner product space.",
+            "parameters": "An arbitrary action x.",
+            "guarantee": "The aligned probe is legal and realizes the largest allowed linear loss.",
+            "evaluation": "Can the learner take a nonzero action after spending the entire budget?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The definition uses the zero value of division by zero in Lean."
+          }
+        },
+        {
+          "label": "One remaining action",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "L\\lVert x_t\\rVert\\le a-C_t",
+          "fallback": "Every legal prefix leaves enough capital for an aligned last gradient.",
+          "plain": "Every legal prefix leaves enough capital for an aligned last gradient.",
+          "relationship": "Append the probe and use the unchanged prefix and action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The algorithm uses past gradients in a real inner product space. A legal gradient has norm at most L. The scalar a bounds regret at zero for every legal history of length t + 1.",
+            "assumptions": "Positive L, a legal prefix and an origin budget a for every legal sequence of length t + 1.",
+            "parameters": "A strict-history policy, a prefix of length t and a real cap a.",
+            "guarantee": "Every legal prefix leaves enough capital for an aligned last gradient.",
+            "evaluation": "Can the learner take a nonzero action after spending the entire budget?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only a budget at length t + 1 is needed here."
+          }
+        },
+        {
+          "label": "Reconstruction at zero and above",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\begin{gathered}x=w(w^{-1}x)\\\\\\lVert w^{-1}x\\rVert\\le1/L\\end{gathered}",
+          "fallback": "Dividing by remaining capital gives a bounded fraction that reconstructs the action even at zero.",
+          "plain": "Dividing by remaining capital gives a bounded fraction that reconstructs the action even at zero.",
+          "relationship": "The zero case forces x to vanish. For positive capital divide the given inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The algorithm uses past gradients in a real inner product space. A legal gradient has norm at most L. The scalar a bounds regret at zero for every legal history of length t + 1.",
+            "assumptions": "L is positive and L times the action norm is at most w.",
+            "parameters": "An action x and real number w.",
+            "guarantee": "Dividing by remaining capital gives a bounded fraction that reconstructs the action even at zero.",
+            "evaluation": "Can the learner take a nonzero action after spending the entire budget?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean takes the inverse of zero to be zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tight constraint",
+        "intro": "In the plane take x = (3,4), L = 2 and ten units of unspent capital.",
+        "steps": [
+          {
+            "title": "Measure the action",
+            "detail": "The length is five.",
+            "math": "\\lVert x\\rVert=5",
+            "fallback": "The worst legal loss is ten."
+          },
+          {
+            "title": "Align the gradient",
+            "detail": "Take two fifths of the action.",
+            "math": "z=(6/5,8/5)",
+            "fallback": "Its inner product with x is ten."
+          },
+          {
+            "title": "Read the fraction",
+            "detail": "Divide x by the unspent ten.",
+            "math": "\\lVert x/10\\rVert=1/2",
+            "fallback": "The fraction attains the allowed norm."
+          }
+        ],
+        "takeaway": "The factor 1/L can be attained.",
+        "boundary": "At zero capital the budget forces the action to vanish. Use the zero fraction."
+      },
+      "proof_bridge": {
+        "title": "Normalize without dividing by an unknown sign",
+        "summary": "The inequality itself implies that remaining capital is nonnegative.",
+        "steps": [
+          {
+            "title": "Check the sign",
+            "detail": "Use the nonnegative left side.",
+            "math": "0\\le L\\lVert x\\rVert\\le w",
+            "fallback": "A negative w is impossible."
+          },
+          {
+            "title": "Treat zero capital",
+            "detail": "The action norm must be zero.",
+            "math": "w=0\\Rightarrow x=0",
+            "fallback": "A zero fraction reconstructs the action."
+          },
+          {
+            "title": "Treat positive capital",
+            "detail": "Divide the norm bound by Lw.",
+            "math": "\\lVert w^{-1}x\\rVert\\le1/L",
+            "fallback": "Rescaling the fraction recovers x."
+          }
+        ],
+        "boundary": "A cap for one particular continuation would not justify testing an aligned gradient. The bound must hold for every legal continuation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The terminal budget used by Theorem 5.8"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The zero comparator in the lower bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-origin-fraction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 56 / PDF p. 68",
+        "pdf_page": 68,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.7, a single causal fraction rule"
+      },
+      "notation": [
+        {
+          "term": "T",
+          "meaning": "Chosen horizon."
+        },
+        {
+          "term": "a",
+          "meaning": "Budget for the chosen horizon."
+        },
+        {
+          "term": "w_t",
+          "meaning": "Capital before the current decision."
+        },
+        {
+          "term": "\\beta_t",
+          "meaning": "Vector fraction evaluated on the strict past."
+        }
+      ],
+      "algorithm": {
+        "title": "Form the rule before play",
+        "kind": "Theorem 5.7",
+        "steps": [
+          {
+            "title": "Fix the budget",
+            "detail": "Choose the horizon first.",
+            "math": "a=\\epsilon_T",
+            "fallback": "The same a applies on every legal path."
+          },
+          {
+            "title": "Read the capital",
+            "detail": "Evaluate cumulative loss using the prefix alone.",
+            "math": "w_t=a-C_t",
+            "fallback": "Any zero extension gives the same past cost."
+          },
+          {
+            "title": "Scale the action",
+            "detail": "Take a zero fraction at zero capital.",
+            "math": "\\beta_t=w_t^{-1}x_t",
+            "fallback": "The choice is a function of the strict past."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineOrigin.strict_fraction",
+        "BanditRL.OnlineOrigin.prefix_from_terminal",
+        "BanditRL.OnlineOrigin.terminal_fraction",
+        "BanditRL.OnlineOrigin.theorem_5_7"
+      ],
+      "source_theorems": [
+        {
+          "label": "Fraction from history",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\beta_t=(a-C_t)^{-1}x_t",
+          "fallback": "The fraction rule evaluated on a path uses its actual accumulated loss at zero.",
+          "plain": "The fraction rule evaluated on a path uses its actual accumulated loss at zero.",
+          "relationship": "Extend the history by zeros and apply equality of prefix costs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A linear policy acts in a real inner product space using only past gradients of norm at most L. Write Cₜ for its cost at zero before round t and wₜ = a − Cₜ for remaining capital under a fixed terminal budget a.",
+            "assumptions": "Any strict-history linear policy in a real inner product space.",
+            "parameters": "A real budget a, any sequence and time t.",
+            "guarantee": "The fraction rule evaluated on a path uses its actual accumulated loss at zero.",
+            "evaluation": "Does the rule have to know the next gradient to compute the fraction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity alone does not bound the fraction."
+          }
+        },
+        {
+          "label": "Zero extension",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "C_t\\le a\\quad(0\\le t\\le T)",
+          "fallback": "A uniform terminal guarantee bounds the cost at every legal prefix by the same a.",
+          "plain": "A uniform terminal guarantee bounds the cost at every legal prefix by the same a.",
+          "relationship": "Pad the remaining positions by zero and use strict dependence on past gradients.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A linear policy acts in a real inner product space using only past gradients of norm at most L. Write Cₜ for its cost at zero before round t and wₜ = a − Cₜ for remaining capital under a fixed terminal budget a.",
+            "assumptions": "Positive L and a cap a at T for every legal sequence.",
+            "parameters": "One legal prefix through t with t ≤ T.",
+            "guarantee": "A uniform terminal guarantee bounds the cost at every legal prefix by the same a.",
+            "evaluation": "Does the rule have to know the next gradient to compute the fraction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The original continuation may be arbitrary after the prefix."
+          }
+        },
+        {
+          "label": "A single terminal budget",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\begin{gathered}x_t=(a-C_t)\\beta_t\\\\\\lVert\\beta_t\\rVert\\le1/L\\end{gathered}",
+          "fallback": "A terminal guarantee yields the action representation and fraction bound before each legal next round.",
+          "plain": "A terminal guarantee yields the action representation and fraction bound before each legal next round.",
+          "relationship": "Use the prefix cap at t + 1 and the one-step test before normalizing.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A linear policy acts in a real inner product space using only past gradients of norm at most L. Write Cₜ for its cost at zero before round t and wₜ = a − Cₜ for remaining capital under a fixed terminal budget a.",
+            "assumptions": "Positive L and a uniform origin cap a at T.",
+            "parameters": "A time t below T and gradients of norm at most L before t.",
+            "guarantee": "A terminal guarantee yields the action representation and fraction bound before each legal next round.",
+            "evaluation": "Does the rule have to know the next gradient to compute the fraction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The fraction rule is the same function of history for all continuations."
+          }
+        },
+        {
+          "label": "Theorem 5.7",
+          "pages": "printed 56 / PDF 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "math": "\\begin{gathered}\\forall T\\in\\mathbb N\\ \\exists\\beta\\ \\forall g\\ \\forall t<T,\\\\(\\forall i<t,\\ \\lVert g_i\\rVert\\le L)\\\\\\Longrightarrow\\quad w_t\\ge0,\\quad x_t=w_t\\beta_t,\\\\\\lVert\\beta_t\\rVert\\le 1/L\\end{gathered}",
+          "fallback": "For each horizon one causal fraction policy works on every legal prefix. Remaining capital is nonnegative, the action is capital times the fraction and its fraction norm is bounded.",
+          "plain": "For each horizon one causal fraction policy works on every legal prefix. Remaining capital is nonnegative, the action is capital times the fraction and its fraction norm is bounded.",
+          "relationship": "Take a equal to the budget at T and apply the terminal lemma when a round exists. The empty horizon has no rounds.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A linear policy acts in a real inner product space using only past gradients of norm at most L. Write Cₜ for its cost at zero before round t and wₜ = a − Cₜ for remaining capital under a fixed terminal budget a.",
+            "assumptions": "Positive L, nonnegative nondecreasing budgets for positive times and the stated regret cap at zero for every legal sequence and positive horizon.",
+            "parameters": "Any natural T. Choose the policy before quantifying over paths and times.",
+            "guarantee": "For each horizon one causal fraction policy works on every legal prefix. Remaining capital is nonnegative, the action is capital times the fraction and its fraction norm is bounded.",
+            "evaluation": "Does the rule have to know the next gradient to compute the fraction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The budget hypotheses start at time one. The helper for equal histories uses fewer structural assumptions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A budget exhausted in one round",
+        "intro": "Take T = 2 and L = 2. Use action one initially and zero afterwards. A budget of two covers all positive times.",
+        "steps": [
+          {
+            "title": "Choose the first fraction",
+            "detail": "Initial capital is two.",
+            "math": "\\beta_0=1/2",
+            "fallback": "The norm bound holds with equality."
+          },
+          {
+            "title": "Spend the capital",
+            "detail": "Let the first gradient be two.",
+            "math": "w_1=2-2=0",
+            "fallback": "No capital remains."
+          },
+          {
+            "title": "Reconstruct the next action",
+            "detail": "The policy now outputs zero.",
+            "math": "\\beta_1=0,\\quad x_1=0",
+            "fallback": "The second gradient has no effect on this choice."
+          }
+        ],
+        "takeaway": "The same rule also works on paths that leave positive capital.",
+        "boundary": "The initial output is chosen before the first gradient. At T = 0 there is no action to reconstruct."
+      },
+      "proof_bridge": {
+        "title": "Why a terminal guarantee suffices",
+        "summary": "Fix a budget a at time T and an arbitrary legal prefix.",
+        "steps": [
+          {
+            "title": "Extend by zeros",
+            "detail": "Preserve the cost of the first t decisions.",
+            "math": "C_T(g_{<t},0,\\ldots,0)=C_t(g)",
+            "fallback": "This proves the prefix cap with the same a."
+          },
+          {
+            "title": "Test one further round",
+            "detail": "The same extension proves safety for every legal prefix of length t + 1.",
+            "math": "L\\lVert x_t\\rVert\\le a-C_t",
+            "fallback": "An aligned final gradient now gives the constraint."
+          },
+          {
+            "title": "Choose a single policy",
+            "detail": "Normalize the action as a function of the history.",
+            "math": "x_t=w_t\\beta_t",
+            "fallback": "The same policy works on all legal prefixes."
+          }
+        ],
+        "boundary": "The source theorem states a nonnegative nondecreasing positive-time budget sequence. The terminal lemma uses only the uniform cap at the chosen horizon."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The terminal budget used by Theorem 5.8"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The zero comparator in the lower bound"
+        }
+      ]
     }
   ]
 }

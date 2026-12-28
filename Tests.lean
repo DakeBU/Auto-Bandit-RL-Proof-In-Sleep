@@ -951,3 +951,6 @@ import Tests.OnlineScaledPeak
 import Tests.OnlineOffsetWindow
 import Tests.OnlinePathPrice
 import Tests.OnlineFixedFraction
+import Tests.OnlineOriginCost
+import Tests.OnlineOriginProbe
+import Tests.OnlineOrigin
