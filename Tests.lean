@@ -942,3 +942,6 @@ import Tests.ScalarHistory
 import Tests.ScalarComparator
 import Tests.ScalarRiskIntegral
 import Tests.ScalarExperiment
+import Tests.ScalarTrial
+import Tests.ScalarBudget
+import Tests.ScalarCutoff

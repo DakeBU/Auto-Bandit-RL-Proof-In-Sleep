@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a probe a. For k squared rounds set b=k/10000. For a parameter m write x for the magnitude of the probe mean. The envelope depends only on a, m and k.",
+    "Require a probability prior for the average envelope. The actual risk estimate uses the full compatibility hypotheses."
+  ],
+  "representation": [
+    "The strict comparison controls the average envelope. It is not a pointwise bound by k/2500 on every parameter.",
+    "The upper envelope contains just the probe, the parameter and the horizon index."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.budget_integrable": {
+      "header": "theorem budget_integrable (π : Measure ℝ) [IsProbabilityMeasure π] (a : ℝ) (k : ℕ) :\n    Integrable (budgetCurve a k) π",
+      "sha256": "48d8a35cac09a7379fd41cd9e883001969087e60850f14d1eeaad9c074f9907b"
+    },
+    "BanditRLProof.RL.FixedPrior.budget_limit": {
+      "header": "theorem budget_limit (π : Measure ℝ) [IsProbabilityMeasure π] (a : ℝ) :\n    ∀ᶠ k : ℕ in atTop, 16 ≤ k ∧\n      (∫ m, budgetCurve a k m ∂π) < Real.sqrt ((k:ℝ)^2)/2500",
+      "sha256": "2eb73ebf2c01b4386d8cacbfbc2400c2458c797cfaf18a98e4bc8705ad105237"
+    },
+    "BanditRLProof.RL.FixedPrior.risk_le_budget": {
+      "header": "theorem risk_le_budget {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K] (D : Set ℝ) (m a l h : ℝ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (he : ∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) (k : ℕ) (hk : 16 ≤ k)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i))\n    (law : compatibleLaw K a l h ((k:ℝ)/10000) r (k^2) m) :\n    scalarRisk K a l h ((k:ℝ)/10000) r (k^2) m ≤ budgetCurve a k m",
+      "sha256": "63fa099c34e1aa8bb038e4c84545823f15bd3744d5a975b4b24d55b1be6bbe8d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarBudget.lean": "b584063643e42a9a547340cd512ff59ab4236bc3a1dc6c1a387a3dfb6b1c70ff"
+  },
+  "blind_packet_sha256": "35c2ddd56979a2ec5dd6ae40e46541d227ecda24c937ea0563526d6d3799ae78",
+  "packet_digests": [
+    "35c2ddd56979a2ec5dd6ae40e46541d227ecda24c937ea0563526d6d3799ae78"
+  ],
+  "reviewed_statement": "theorem budget_integrable (π : Measure ℝ) [IsProbabilityMeasure π] (a : ℝ) (k : ℕ) :\n    Integrable (budgetCurve a k) π\n\ntheorem budget_limit (π : Measure ℝ) [IsProbabilityMeasure π] (a : ℝ) :\n    ∀ᶠ k : ℕ in atTop, 16 ≤ k ∧\n      (∫ m, budgetCurve a k m ∂π) < Real.sqrt ((k:ℝ)^2)/2500\n\ntheorem risk_le_budget {Ω : Type*} [MeasurableSpace Ω] (K : Kernel ℝ Ω)\n    [IsMarkovKernel K] (D : Set ℝ) (m a l h : ℝ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (he : ∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) (k : ℕ) (hk : 16 ≤ k)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i))\n    (law : compatibleLaw K a l h ((k:ℝ)/10000) r (k^2) m) :\n    scalarRisk K a l h ((k:ℝ)/10000) r (k^2) m ≤ budgetCurve a k m",
+  "correspondence": "The envelope is eventually small in prior average and dominates every compatible risk at legal parameters."
+}

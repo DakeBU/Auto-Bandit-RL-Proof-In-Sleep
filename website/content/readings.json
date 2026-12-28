@@ -154060,6 +154060,579 @@
           "sections": "Decision set and conditional rewards"
         }
       ]
+    },
+    {
+      "slug": "rl-scalar-trial",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Environment coordinate with law concentrated at m."
+        },
+        {
+          "term": "T_i",
+          "meaning": "State in the simulated environment before reward i."
+        },
+        {
+          "term": "r_i",
+          "meaning": "Reward coordinate produced by the environment."
+        },
+        {
+          "term": "J(s)",
+          "meaning": "Decision using the stopped raw balance s."
+        }
+      ],
+      "algorithm": {
+        "title": "Generate the observations",
+        "kind": "A deterministic reward law",
+        "steps": [
+          {
+            "title": "Start",
+            "detail": "The balance is zero for every sample.",
+            "math": "T_0(x)=0",
+            "fallback": "The probe and endpoints are fixed."
+          },
+          {
+            "title": "Pay the chosen action",
+            "detail": "The environment multiplies the action by the sample.",
+            "math": "r_i(x)=xJ(T_i(x))",
+            "fallback": "The learner receives the reward."
+          },
+          {
+            "title": "Advance",
+            "detail": "Use the same stopped update as the learner.",
+            "math": "T_{i+1}=T_i+r_i\\mathbf1_{\\{\\lvert T_i\\rvert<b\\}}",
+            "fallback": "The balance remains unchanged after exit."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.trial_state_measurable",
+        "BanditRLProof.RL.FixedPrior.trial_pay_measurable",
+        "BanditRLProof.RL.FixedPrior.trial_state_identity",
+        "BanditRLProof.RL.FixedPrior.trial_noise_zero",
+        "BanditRLProof.RL.FixedPrior.trial_compatible"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable trial state",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "x\\mapsto T_i(x)\\ \\text{measurable}",
+          "fallback": "The simulated balance is a measurable function of the sample.",
+          "plain": "The simulated balance is a measurable function of the sample.",
+          "relationship": "Use the measurable decision and branch in the stopped update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a scalar parameter m for which all action means are legal. The environment draws a sample x from a point mass at m and recursively pays x times the action chosen by the learner from the raw balance.",
+            "assumptions": "All scalar inputs are fixed real numbers.",
+            "parameters": "Probe, endpoints, threshold and time.",
+            "guarantee": "The simulated balance is a measurable function of the sample.",
+            "evaluation": "Which part of the construction sees the hidden parameter, and which part sees only past rewards?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No probability law is needed to define the recursion."
+          }
+        },
+        {
+          "label": "Measurable payment",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "x\\mapsto xJ(T_i(x))\\ \\text{measurable}",
+          "fallback": "Each payment is a measurable reward coordinate.",
+          "plain": "Each payment is a measurable reward coordinate.",
+          "relationship": "Compose the decision with the trial state and multiply by the coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a scalar parameter m for which all action means are legal. The environment draws a sample x from a point mass at m and recursively pays x times the action chosen by the learner from the raw balance.",
+            "assumptions": "The action constants and threshold are fixed.",
+            "parameters": "The reward index and real sample.",
+            "guarantee": "Each payment is a measurable reward coordinate.",
+            "evaluation": "Which part of the construction sees the hidden parameter, and which part sees only past rewards?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The environment uses the coordinate to determine the payment."
+          }
+        },
+        {
+          "label": "Agreement with the learner",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "S_i(x)=T_i(x)",
+          "fallback": "The stopped balance computed from the generated rewards agrees pointwise with the trial state.",
+          "plain": "The stopped balance computed from the generated rewards agrees pointwise with the trial state.",
+          "relationship": "Use induction on the number of observations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a scalar parameter m for which all action means are legal. The environment draws a sample x from a point mass at m and recursively pays x times the action chosen by the learner from the raw balance.",
+            "assumptions": "No distributional assumptions are needed.",
+            "parameters": "A scalar sample, time, actions and threshold.",
+            "guarantee": "The stopped balance computed from the generated rewards agrees pointwise with the trial state.",
+            "evaluation": "Which part of the construction sees the hidden parameter, and which part sees only past rewards?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality concerns raw balances."
+          }
+        },
+        {
+          "label": "Zero noise",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "r_i=mJ(S_i)\\quad\\delta_m\\text{-a.s.}",
+          "fallback": "The simulated reward equals the chosen linear mean almost surely at a point law.",
+          "plain": "The simulated reward equals the chosen linear mean almost surely at a point law.",
+          "relationship": "Use the balance identity at x=m.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a scalar parameter m for which all action means are legal. The environment draws a sample x from a point mass at m and recursively pays x times the action chosen by the learner from the raw balance.",
+            "assumptions": "The coordinate has the point law at m.",
+            "parameters": "Fixed scalar parameter, actions, threshold and time.",
+            "guarantee": "The simulated reward equals the chosen linear mean almost surely at a point law.",
+            "evaluation": "Which part of the construction sees the hidden parameter, and which part sees only past rewards?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Legality of the means is a separate condition."
+          }
+        },
+        {
+          "label": "Compatible deterministic law",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "K(m)=\\delta_m,\\quad\\mathbb E[r_i\\mid G_i]=mJ(S_i)",
+          "fallback": "Under legal means, this law supplies both bounded rewards and the conditional mean requirement throughout any finite horizon.",
+          "plain": "Under legal means, this law supplies both bounded rewards and the conditional mean requirement throughout any finite horizon.",
+          "relationship": "Use admissibility, measurability of the payments and the zero noise identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a scalar parameter m for which all action means are legal. The environment draws a sample x from a point mass at m and recursively pays x times the action chosen by the learner from the raw balance.",
+            "assumptions": "The probe and both endpoints are members of D, and all action means have magnitude at most one.",
+            "parameters": "Fixed parameter, deterministic trajectory kernel, threshold and horizon.",
+            "guarantee": "Under legal means, this law supplies both bounded rewards and the conditional mean requirement throughout any finite horizon.",
+            "evaluation": "Which part of the construction sees the hidden parameter, and which part sees only past rewards?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The construction establishes existence for the stated policy."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observations from a point law",
+        "intro": "Use D=[−3,1], probe −3, endpoints −3 and 1, threshold 1/2 and parameter 1/4.",
+        "steps": [
+          {
+            "title": "Test",
+            "detail": "The first action is −3.",
+            "math": "r_0=(1/4)(-3)=-3/4",
+            "fallback": "All action means have magnitude at most 3/4."
+          },
+          {
+            "title": "Stop testing",
+            "detail": "The first observation crosses the barrier.",
+            "math": "T_1=-3/4,\\quad J(T_1)=1",
+            "fallback": "The probe times the balance is positive."
+          },
+          {
+            "title": "Continue paying",
+            "detail": "The next observation is the upper endpoint mean.",
+            "math": "r_1=1/4,\\quad T_2=-3/4",
+            "fallback": "The second payment cannot change the stopped balance."
+          }
+        ],
+        "takeaway": "The two comparator losses are one and zero. Their sum is one.",
+        "boundary": "The learner uses a deterministic rule based on its observations. The environment alone uses the parameter to generate rewards."
+      },
+      "proof_bridge": {
+        "title": "Why conditioning works",
+        "summary": "Under a point mass, the environment coordinate agrees with m almost surely.",
+        "steps": [
+          {
+            "title": "Match the states",
+            "detail": "Both recursions start at zero and use the same update.",
+            "math": "S_i(x)=T_i(x)",
+            "fallback": "Induct on i."
+          },
+          {
+            "title": "Check the noise",
+            "detail": "At the support point, each reward equals the chosen mean.",
+            "math": "r_i(x)-mJ(S_i(x))=0\\quad\\delta_m\\text{-a.s.}",
+            "fallback": "No mean estimation is necessary."
+          },
+          {
+            "title": "Condition",
+            "detail": "Choose the full measurable space for this deterministic example.",
+            "math": "\\mathbb E[r_i\\mid G_i]=mJ(S_i)",
+            "fallback": "It contains all past rewards. All selected actions have legal means."
+          }
+        ],
+        "boundary": "This choice of conditioning information uses the deterministic environment. It gives no independence assumption about other experiments."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-budget",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Absolute mean of the fixed probe."
+        },
+        {
+          "term": "g_k",
+          "meaning": "Charge at square horizon k squared."
+        },
+        {
+          "term": "U_k(m)",
+          "meaning": "Envelope independent of the experiment."
+        },
+        {
+          "term": "Q_k(m)",
+          "meaning": "Expected path cost in the chosen experiment."
+        }
+      ],
+      "algorithm": {
+        "title": "Build one upper bound",
+        "kind": "A common risk envelope",
+        "steps": [
+          {
+            "title": "Normalize the error",
+            "detail": "Separate the charge from the factor twice k.",
+            "math": "g_k(x)=kx\\exp(-kx/10000)",
+            "fallback": "Use a nonnegative signal."
+          },
+          {
+            "title": "Include the overshoot",
+            "detail": "Add the testing contribution.",
+            "math": "U_k=2(k/10000+1)+2k g_k(x)",
+            "fallback": "This expression contains no kernel."
+          },
+          {
+            "title": "Compare",
+            "detail": "The finite bound applies to every compatible experiment at this parameter.",
+            "math": "Q_k(m)\\le U_k(m)",
+            "fallback": "Use the prescribed actions and the legality conditions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.budget_integrable",
+        "BanditRLProof.RL.FixedPrior.budget_limit",
+        "BanditRLProof.RL.FixedPrior.risk_le_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrable envelope",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "U_k\\in L^1(\\pi)",
+          "fallback": "The envelope is integrable under every probability prior for each fixed k.",
+          "plain": "The envelope is integrable under every probability prior for each fixed k.",
+          "relationship": "Use measurability and the uniform bound on the nonnegative charge.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a probe a. For k squared rounds set b=k/10000. For a parameter m write x for the magnitude of the probe mean. The envelope depends only on a, m and k.",
+            "assumptions": "The prior is a probability measure on the reals.",
+            "parameters": "Fixed probe and natural index k.",
+            "guarantee": "The envelope is integrable under every probability prior for each fixed k.",
+            "evaluation": "Where does legality of action means enter, and where is any probability prior sufficient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No action legality condition is needed for the envelope alone."
+          }
+        },
+        {
+          "label": "Eventual strict comparison",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int U_k\\,d\\pi<k/2500\\quad\\text{eventually}",
+          "fallback": "For all sufficiently large k, the index is at least sixteen and the average envelope is strictly below the comparison value.",
+          "plain": "For all sufficiently large k, the index is at least sixteen and the average envelope is strictly below the comparison value.",
+          "relationship": "Use the fixed-prior convergence theorem with the envelope as its own upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a probe a. For k squared rounds set b=k/10000. For a parameter m write x for the magnitude of the probe mean. The envelope depends only on a, m and k.",
+            "assumptions": "Hold one probability measure and one real probe fixed.",
+            "parameters": "A square horizon indexed by k.",
+            "guarantee": "For all sufficiently large k, the index is at least sixteen and the average envelope is strictly below the comparison value.",
+            "evaluation": "Where does legality of action means enter, and where is any probability prior sufficient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No kernel occurs among the inputs."
+          }
+        },
+        {
+          "label": "Risk below the envelope",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "Q_k(m)\\le U_k(m)",
+          "fallback": "The expected cost of each compatible experiment is at most the common envelope at a legal parameter.",
+          "plain": "The expected cost of each compatible experiment is at most the common envelope at a legal parameter.",
+          "relationship": "Choose the optimal endpoint, apply the conditional path bound and substitute the square horizon.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a probe a. For k squared rounds set b=k/10000. For a parameter m write x for the magnitude of the probe mean. The envelope depends only on a, m and k.",
+            "assumptions": "The probe and endpoints belong to D and bound all actions in magnitude and order respectively. All means are legal. At k at least sixteen the probability kernel and measurable coordinates satisfy the reward bound and conditional mean assumptions.",
+            "parameters": "Fixed parameter, trajectory law, actions, horizon k squared and threshold k/10000.",
+            "guarantee": "The expected cost of each compatible experiment is at most the common envelope at a legal parameter.",
+            "evaluation": "Where does legality of action means enter, and where is any probability prior sufficient?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two estimates combine at a single parameter and k."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why sixteen is too early for the envelope",
+        "intro": "At m=0 the signal vanishes. Take k=16.",
+        "steps": [
+          {
+            "title": "Evaluate the charge",
+            "detail": "There is no error contribution.",
+            "math": "g_{16}(0)=0",
+            "fallback": "This holds for every probe."
+          },
+          {
+            "title": "Evaluate the envelope",
+            "detail": "Only the testing term remains.",
+            "math": "U_{16}(0)=2(16/10000+1)=2.0032",
+            "fallback": "The additive overshoot remains in the upper bound."
+          },
+          {
+            "title": "Compare",
+            "detail": "The target is much smaller.",
+            "math": "16/2500=0.0064<2.0032",
+            "fallback": "A bound valid for k at least sixteen may be loose."
+          }
+        ],
+        "takeaway": "An eventual comparison does not set the starting point equal to sixteen.",
+        "boundary": "At zero parameter the actual expected cost is zero. This example tests the envelope only."
+      },
+      "proof_bridge": {
+        "title": "Average before selecting a law",
+        "summary": "Keep the probe and prior fixed while varying k.",
+        "steps": [
+          {
+            "title": "Dominate the charge",
+            "detail": "A uniform bound holds at every parameter.",
+            "math": "0\\le g_k(x)\\le 10000",
+            "fallback": "This gives integrability for each fixed k."
+          },
+          {
+            "title": "Use convergence",
+            "detail": "The charge tends to zero at every fixed signal.",
+            "math": "\\int g_k(|ma|)\\,\\pi(dm)\\to 0",
+            "fallback": "The testing term divided by k tends to 1/5000."
+          },
+          {
+            "title": "Compare to the target",
+            "detail": "Apply the earlier eventual bound to the envelope itself.",
+            "math": "\\int U_k\\,d\\pi<k/2500\\quad\\text{eventually}",
+            "fallback": "Only the fixed probe and prior enter the convergence argument."
+          }
+        ],
+        "boundary": "The strict comparison controls the average envelope. It is not a pointwise bound by k/2500 on every parameter."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
+    },
+    {
+      "slug": "rl-scalar-cutoff",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Auxiliary analysis for Theorem 5.5"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "One fixed prior on parameters."
+        },
+        {
+          "term": "k_0",
+          "meaning": "An eventual starting index, potentially prior dependent."
+        },
+        {
+          "term": "K",
+          "meaning": "Experiment kernel chosen for the current square horizon."
+        },
+        {
+          "term": "Q_k",
+          "meaning": "Expected path comparison for this experiment."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the data in order",
+        "kind": "One cutoff for a fixed prior",
+        "steps": [
+          {
+            "title": "Fix the prior",
+            "detail": "Almost every parameter must be legal for every action.",
+            "math": "\\pi\\{m:\\forall z\\in D,\\ |mz|\\le 1\\}=1",
+            "fallback": "Use a common full-measure set of parameters."
+          },
+          {
+            "title": "Find a starting point",
+            "detail": "Choose it from the prior average of the common envelope.",
+            "math": "k\\ge k_0\\ \\Rightarrow\\ \\int U_k\\,d\\pi<k/2500",
+            "fallback": "The starting point may depend on the fixed probe and prior."
+          },
+          {
+            "title": "Choose any compatible experiment",
+            "detail": "At each such k it is enough to satisfy the reward conditions at almost every parameter.",
+            "math": "\\int Q_k\\,d\\pi<k/2500",
+            "fallback": "The observation space may also vary."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.FixedPrior.prior_cutoff"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cutoff before the experiment",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\begin{gathered}\\exists k_0\\ \\forall k\\ge k_0\\ \\forall\\ \\text{compatible laws}\\\\ \\int Q_k\\,d\\pi<k/2500\\end{gathered}",
+          "fallback": "There are fixed extrema and a probe of largest magnitude, then a starting index at least sixteen beyond which every compatible experiment gives the strict prior comparison on square horizons.",
+          "plain": "There are fixed extrema and a probe of largest magnitude, then a starting index at least sixteen beyond which every compatible experiment gives the strict prior comparison on square horizons.",
+          "relationship": "Take the starting point from the prior envelope estimate. Integrate the risk inequality using the two integrability results.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a single nonempty compact set D of real actions and a fixed prior under which almost every parameter is legal for all actions. Select a largest-magnitude probe and both endpoints. At k squared rounds use threshold k/10000.",
+            "assumptions": "Take one nonempty compact scalar decision set and one prior legal for all actions almost everywhere. At horizon k squared use barrier k/10000 and measurable reward coordinates. For almost every parameter m and every i below k squared take a conditioning sigma algebra seeing all earlier rewards. The unit reward bound and the conditional mean mJᵢ hold almost surely under K(m).",
+            "parameters": "A fixed scalar action set and prior. After k comes the choice of measurable space, kernel and rewards.",
+            "guarantee": "There are fixed extrema and a probe of largest magnitude, then a starting index at least sixteen beyond which every compatible experiment gives the strict prior comparison on square horizons.",
+            "evaluation": "Can the trajectory law be chosen after the horizon? Can the prior be chosen then?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The threshold may depend on the prior. The result allows the kernel and even the sample space to vary with k."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A singleton decision set",
+        "intro": "Take D={0} and let the prior be any probability measure on the real line.",
+        "steps": [
+          {
+            "title": "Check legality",
+            "detail": "Every parameter has legal means on this set.",
+            "math": "m\\cdot0=0",
+            "fallback": "No parameter moment is needed."
+          },
+          {
+            "title": "Exhibit a law",
+            "detail": "The deterministic experiment at the only action has zero reward.",
+            "math": "r_i=0,\\qquad S_i=0",
+            "fallback": "It satisfies the conditional means."
+          },
+          {
+            "title": "Check all compatible laws",
+            "detail": "Every possible decision and comparator is zero.",
+            "math": "Q_k(m)=0<k/2500\\quad(k>0)",
+            "fallback": "The realized reward may still fluctuate."
+          }
+        ],
+        "takeaway": "The deterministic example shows that the class is nonempty. The risk comparison covers every compatible law.",
+        "boundary": "This degenerate case has immediate strictness for positive k. The general theorem gives only eventual strictness."
+      },
+      "proof_bridge": {
+        "title": "A bound that does not use the experiment",
+        "summary": "The envelope applies at parameters where all action means are legal and the experiment is compatible. Their intersection has full prior measure.",
+        "steps": [
+          {
+            "title": "Pick the actions once",
+            "detail": "Compactness supplies the endpoints and a largest-magnitude probe.",
+            "math": "|y|\\le |a|,\\quad l\\le y\\le h\\quad(y\\in D)",
+            "fallback": "The probe does not depend on the hidden slope."
+          },
+          {
+            "title": "Fix the threshold",
+            "detail": "The common envelope is integrable and eventually small in prior average.",
+            "math": "\\int U_k\\,d\\pi<k/2500",
+            "fallback": "No kernel has been chosen yet."
+          },
+          {
+            "title": "Apply monotonicity",
+            "detail": "Compare the two integrable functions on the common full-measure set.",
+            "math": "\\int Q_k\\,d\\pi\\le\\int U_k\\,d\\pi",
+            "fallback": "The preceding strict bound now applies."
+          }
+        ],
+        "boundary": "A prior varying with the horizon or an action space of higher dimension would require further analysis."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Decision set and conditional rewards"
+        }
+      ]
     }
   ]
 }

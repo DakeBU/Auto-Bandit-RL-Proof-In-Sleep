@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a scalar parameter m for which all action means are legal. The environment draws a sample x from a point mass at m and recursively pays x times the action chosen by the learner from the raw balance.",
+    "For compatibility the actions must be admissible and all means legal."
+  ],
+  "representation": [
+    "This choice of conditioning information uses the deterministic environment. It gives no independence assumption about other experiments.",
+    "The environment coordinate is concentrated at the parameter. The learner observes its payments."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.trial_state_measurable": {
+      "header": "theorem trial_state_measurable (a l h b : ℝ) (i : ℕ) :\n    Measurable (trialState a l h b i)",
+      "sha256": "83087bb7a36c08be405c75769d868a55b203be8dfefe82d78f6b23350aa7c5ca"
+    },
+    "BanditRLProof.RL.FixedPrior.trial_pay_measurable": {
+      "header": "theorem trial_pay_measurable (a l h b : ℝ) (i : ℕ) :\n    Measurable (trialPay a l h b i)",
+      "sha256": "ded01aad94d0c403501314527b2f341de25b7a3424b2e106ad9ecb66e17d40e5"
+    },
+    "BanditRLProof.RL.FixedPrior.trial_state_identity": {
+      "header": "theorem trial_state_identity (a l h b : ℝ) (i : ℕ) (x : ℝ) :\n    beforeSum b (trialPay a l h b) i x = trialState a l h b i x",
+      "sha256": "0320d26441a19f1085ce08ea910f379b2d3b343566d758ad4830a4a6fb00ce9f"
+    },
+    "BanditRLProof.RL.FixedPrior.trial_noise_zero": {
+      "header": "theorem trial_noise_zero (m a l h b : ℝ) (i : ℕ) :\n    ∀ᵐ x ∂(Measure.dirac m), trialPay a l h b i x -\n      m*scalarAction a l h b (beforeSum b (trialPay a l h b) i x) = 0",
+      "sha256": "7ff215a4401c37c048e833047b557d2dabd136eabd5bd4e13d29beffcce92bb7"
+    },
+    "BanditRLProof.RL.FixedPrior.trial_compatible": {
+      "header": "theorem trial_compatible (D : Set ℝ) (m a l h b : ℝ) (n : ℕ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) :\n    compatibleLaw (Kernel.deterministic id measurable_id) a l h b (trialPay a l h b) n m",
+      "sha256": "7008c784efff140950c47d52b7d87dee2eb5bd208baa12db349391a5ab70d7dc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarTrial.lean": "71b1ea914cdfc521d1eab81b2860ada908026c0a3f1e3bb344929e4ecaad1e59"
+  },
+  "blind_packet_sha256": "35c2ddd56979a2ec5dd6ae40e46541d227ecda24c937ea0563526d6d3799ae78",
+  "packet_digests": [
+    "35c2ddd56979a2ec5dd6ae40e46541d227ecda24c937ea0563526d6d3799ae78"
+  ],
+  "reviewed_statement": "theorem trial_state_measurable (a l h b : ℝ) (i : ℕ) :\n    Measurable (trialState a l h b i)\n\ntheorem trial_pay_measurable (a l h b : ℝ) (i : ℕ) :\n    Measurable (trialPay a l h b i)\n\ntheorem trial_state_identity (a l h b : ℝ) (i : ℕ) (x : ℝ) :\n    beforeSum b (trialPay a l h b) i x = trialState a l h b i x\n\ntheorem trial_noise_zero (m a l h b : ℝ) (i : ℕ) :\n    ∀ᵐ x ∂(Measure.dirac m), trialPay a l h b i x -\n      m*scalarAction a l h b (beforeSum b (trialPay a l h b) i x) = 0\n\ntheorem trial_compatible (D : Set ℝ) (m a l h b : ℝ) (n : ℕ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D)\n    (valid : ∀ z ∈ D, |m*z| ≤ 1) :\n    compatibleLaw (Kernel.deterministic id measurable_id) a l h b (trialPay a l h b) n m",
+  "correspondence": "At every legal parameter the deterministic experiment is compatible on every finite horizon."
+}

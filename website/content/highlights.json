@@ -53970,6 +53970,176 @@
         "BanditRLProof.RL.FixedPrior.path_integral",
         "BanditRLProof.RL.FixedPrior.history_test"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.trial_state_measurable",
+      "title": "Measurable trial state",
+      "chapter": "rl-scalar-trial",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The simulated balance is a measurable function of the sample.",
+      "math": "x\\mapsto T_i(x)\\ \\text{measurable}",
+      "intuition": "Use the measurable decision and branch in the stopped update.",
+      "why": "The simulated balance is measurable in the sample and agrees with the stopped sum reconstructed from rewards. The chosen observation law has zero prediction error and satisfies the required conditional means.",
+      "position": "Measurable trial state",
+      "proof_idea": "Use the measurable decision and branch in the stopped update.",
+      "lean_notes": "No probability law is needed to define the recursion.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.choice_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.trial_pay_measurable",
+      "title": "Measurable payment",
+      "chapter": "rl-scalar-trial",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each payment is a measurable reward coordinate.",
+      "math": "x\\mapsto xJ(T_i(x))\\ \\text{measurable}",
+      "intuition": "Compose the decision with the trial state and multiply by the coordinate.",
+      "why": "The simulated balance is measurable in the sample and agrees with the stopped sum reconstructed from rewards. The chosen observation law has zero prediction error and satisfies the required conditional means.",
+      "position": "Measurable payment",
+      "proof_idea": "Compose the decision with the trial state and multiply by the coordinate.",
+      "lean_notes": "The environment uses the coordinate to determine the payment.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.choice_measurable",
+        "BanditRLProof.RL.FixedPrior.trial_state_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.trial_state_identity",
+      "title": "Agreement with the learner",
+      "chapter": "rl-scalar-trial",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The stopped balance computed from the generated rewards agrees pointwise with the trial state.",
+      "math": "S_i(x)=T_i(x)",
+      "intuition": "Use induction on the number of observations.",
+      "why": "The simulated balance is measurable in the sample and agrees with the stopped sum reconstructed from rewards. The chosen observation law has zero prediction error and satisfies the required conditional means.",
+      "position": "Agreement with the learner",
+      "proof_idea": "Use induction on the number of observations.",
+      "lean_notes": "The equality concerns raw balances.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.trial_noise_zero",
+      "title": "Zero noise",
+      "chapter": "rl-scalar-trial",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The simulated reward equals the chosen linear mean almost surely at a point law.",
+      "math": "r_i=mJ(S_i)\\quad\\delta_m\\text{-a.s.}",
+      "intuition": "Use the balance identity at x=m.",
+      "why": "The simulated balance is measurable in the sample and agrees with the stopped sum reconstructed from rewards. The chosen observation law has zero prediction error and satisfies the required conditional means.",
+      "position": "Zero noise",
+      "proof_idea": "Use the balance identity at x=m.",
+      "lean_notes": "Legality of the means is a separate condition.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.trial_state_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.trial_compatible",
+      "title": "Compatible deterministic law",
+      "chapter": "rl-scalar-trial",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Under legal means, this law supplies both bounded rewards and the conditional mean requirement throughout any finite horizon.",
+      "math": "K(m)=\\delta_m,\\quad\\mathbb E[r_i\\mid G_i]=mJ(S_i)",
+      "intuition": "Use admissibility, measurability of the payments and the zero noise identity.",
+      "why": "The simulated balance is measurable in the sample and agrees with the stopped sum reconstructed from rewards. The chosen observation law has zero prediction error and satisfies the required conditional means.",
+      "position": "Compatible deterministic law",
+      "proof_idea": "Use admissibility, measurability of the payments and the zero noise identity.",
+      "lean_notes": "The construction establishes existence for the stated policy.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.admissible_choice",
+        "BanditRLProof.RL.FixedPrior.trial_pay_measurable",
+        "BanditRLProof.RL.FixedPrior.trial_noise_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.budget_integrable",
+      "title": "Integrable envelope",
+      "chapter": "rl-scalar-budget",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The envelope is integrable under every probability prior for each fixed k.",
+      "math": "U_k\\in L^1(\\pi)",
+      "intuition": "Use measurability and the uniform bound on the nonnegative charge.",
+      "why": "The average envelope eventually lies below k/2500 under any fixed probability prior. Under legal means, suitable action extrema and the conditional reward assumptions, the scalar risk is at most this envelope.",
+      "position": "Integrable envelope",
+      "proof_idea": "Use measurability and the uniform bound on the nonnegative charge.",
+      "lean_notes": "No action legality condition is needed for the envelope alone.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.charge_uniform"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.budget_limit",
+      "title": "Eventual strict comparison",
+      "chapter": "rl-scalar-budget",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For all sufficiently large k, the index is at least sixteen and the average envelope is strictly below the comparison value.",
+      "math": "\\int U_k\\,d\\pi<k/2500\\quad\\text{eventually}",
+      "intuition": "Use the fixed-prior convergence theorem with the envelope as its own upper bound.",
+      "why": "The average envelope eventually lies below k/2500 under any fixed probability prior. Under legal means, suitable action extrema and the conditional reward assumptions, the scalar risk is at most this envelope.",
+      "position": "Eventual strict comparison",
+      "proof_idea": "Use the fixed-prior convergence theorem with the envelope as its own upper bound.",
+      "lean_notes": "No kernel occurs among the inputs.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.below_square_target",
+        "BanditRLProof.RL.FixedPrior.budget_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.risk_le_budget",
+      "title": "Risk below the envelope",
+      "chapter": "rl-scalar-budget",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The expected cost of each compatible experiment is at most the common envelope at a legal parameter.",
+      "math": "Q_k(m)\\le U_k(m)",
+      "intuition": "Choose the optimal endpoint, apply the conditional path bound and substitute the square horizon.",
+      "why": "The average envelope eventually lies below k/2500 under any fixed probability prior. Under legal means, suitable action extrema and the conditional reward assumptions, the scalar risk is at most this envelope.",
+      "position": "Risk below the envelope",
+      "proof_idea": "Choose the optimal endpoint, apply the conditional path bound and substitute the square horizon.",
+      "lean_notes": "The two estimates combine at a single parameter and k.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.best_end_optimal",
+        "BanditRLProof.RL.FixedPrior.square_conversion",
+        "BanditRLProof.RL.FixedPrior.history_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.FixedPrior.prior_cutoff",
+      "title": "Cutoff before the experiment",
+      "chapter": "rl-scalar-cutoff",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There are fixed extrema and a probe of largest magnitude, then a starting index at least sixteen beyond which every compatible experiment gives the strict prior comparison on square horizons.",
+      "math": "\\begin{gathered}\\exists k_0\\ \\forall k\\ge k_0\\ \\forall\\ \\text{compatible laws}\\\\ \\int Q_k\\,d\\pi<k/2500\\end{gathered}",
+      "intuition": "Take the starting point from the prior envelope estimate. Integrate the risk inequality using the two integrability results.",
+      "why": "The prior determines when the common envelope is small enough on average. Beyond this point any observation space, probability kernel and measurable rewards satisfying the stated compatibility conditions give the strict comparison.",
+      "position": "Cutoff before the experiment",
+      "proof_idea": "Take the starting point from the prior envelope estimate. Integrate the risk inequality using the two integrability results.",
+      "lean_notes": "The threshold may depend on the prior. The result allows the kernel and even the sample space to vary with k.",
+      "dependencies": [
+        "BanditRLProof.RL.FixedPrior.compact_actions",
+        "BanditRLProof.RL.FixedPrior.budget_limit",
+        "BanditRLProof.RL.FixedPrior.scalar_risk_integrable",
+        "BanditRLProof.RL.FixedPrior.budget_integrable",
+        "BanditRLProof.RL.FixedPrior.risk_le_budget"
+      ]
     }
   ]
 }
