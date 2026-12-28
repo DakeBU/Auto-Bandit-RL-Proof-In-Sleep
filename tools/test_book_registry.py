@@ -84,6 +84,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-sign-tape", "online-endpoint-regret", "online-linear-lower",
     "online-seed-policy", "online-mean-regret", "online-seed-lower",
     "online-fair-entropy", "online-quartic-margin", "online-fair-quartic",
+    "online-sign-count", "online-sign-tails", "online-tail-witness",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -5013,6 +5014,31 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-fair-quartic", (
                 "fair_kl_quartic", "fair_kl_quartic_exp",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineBinomial." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_binomial_event_and_payoff_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-sign-count", (
+                "plus_set_count", "sum_from_plus_set", "upper_signs_iff",
+                "plusSet", "upperSigns",
+            )),
+            ("online-sign-tails", (
+                "upper_signs_card", "sign_sum_flip", "outer_signs_card",
+                "outerSigns",
+            )),
+            ("online-tail-witness", (
+                "upper_signs_mass", "upper_signs_lower", "outer_signs_capacity",
+                "outer_signs_witness",
             )),
         ):
             chapter = "teaching:" + slug

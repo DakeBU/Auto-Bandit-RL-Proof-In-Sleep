@@ -1530,3 +1530,6 @@ import BanditRLProof.OnlineSeedLower
 import BanditRLProof.OnlineFairEntropy
 import BanditRLProof.OnlineQuarticMargin
 import BanditRLProof.OnlineFairQuartic
+import BanditRLProof.OnlineSignCount
+import BanditRLProof.OnlineSignTails
+import BanditRLProof.OnlineTailWitness

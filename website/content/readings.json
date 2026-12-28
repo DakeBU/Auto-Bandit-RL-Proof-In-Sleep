@@ -149069,6 +149069,627 @@
           "sections": "Divergence and its endpoint convention"
         }
       ]
+    },
+    {
+      "slug": "online-sign-count",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, count positive coordinates"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "Complete word of signs."
+        },
+        {
+          "term": "k",
+          "meaning": "Number of true positions."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of the unit signs."
+        },
+        {
+          "term": "m",
+          "meaning": "Half the even horizon."
+        }
+      ],
+      "algorithm": {
+        "title": "Convert signs into a subset",
+        "kind": "Counting positive positions",
+        "steps": [
+          {
+            "title": "Record positions",
+            "detail": "Number coordinates from zero.",
+            "math": "P(w)=\\{i:w_i=+\\}",
+            "fallback": "Membership in the subset recovers the bit."
+          },
+          {
+            "title": "Count contributions",
+            "detail": "Each true entry adds one and each false entry subtracts one.",
+            "math": "S=k-(n-k)=2k-n",
+            "fallback": "The parity agrees with the word length."
+          },
+          {
+            "title": "Translate the inequality",
+            "detail": "For length 2m, require S at least 2q.",
+            "math": "2k-2m\\ge 2q",
+            "fallback": "The count starts at m+q."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.plus_set_count",
+        "BanditRL.OnlineBinomial.sum_from_plus_set",
+        "BanditRL.OnlineBinomial.upper_signs_iff"
+      ],
+      "source_theorems": [
+        {
+          "label": "Fixed number of positive signs",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "\\#\\{w:|P(w)|=k\\}=\\binom nk",
+          "fallback": "The number of words with exactly k true entries is the corresponding binomial coefficient.",
+          "plain": "The number of words with exactly k true entries is the corresponding binomial coefficient.",
+          "relationship": "Pair each word with the set of its true positions and invert by testing membership.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each Boolean word is a string of independent fair signs in the counting experiment. True represents plus one and false represents minus one.",
+            "assumptions": "All Boolean words of length n are available.",
+            "parameters": "Natural n and k.",
+            "guarantee": "The number of words with exactly k true entries is the corresponding binomial coefficient.",
+            "evaluation": "Which words land exactly on the cutoff and why must they be included?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes the empty word and out-of-range counts."
+          }
+        },
+        {
+          "label": "Sum of a word",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "S(w)=2|P(w)|-n",
+          "fallback": "A sign sum equals twice its number of positive entries minus its length.",
+          "plain": "A sign sum equals twice its number of positive entries minus its length.",
+          "relationship": "Write each sign as twice its indicator minus one, then sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each Boolean word is a string of independent fair signs in the counting experiment. True represents plus one and false represents minus one.",
+            "assumptions": "Each entry is a unit sign.",
+            "parameters": "Any natural length n.",
+            "guarantee": "A sign sum equals twice its number of positive entries minus its length.",
+            "evaluation": "Which words land exactly on the cutoff and why must they be included?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality is in the real numbers."
+          }
+        },
+        {
+          "label": "Inclusive upper event",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "S(w)\\ge2q\\iff |P(w)|\\ge m+q",
+          "fallback": "At length 2m the upper tail starts with m+q positive entries.",
+          "plain": "At length 2m the upper tail starts with m+q positive entries.",
+          "relationship": "Substitute the count formula and transfer the comparison to naturals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each Boolean word is a string of independent fair signs in the counting experiment. True represents plus one and false represents minus one.",
+            "assumptions": "A word has length 2m.",
+            "parameters": "Natural m and q.",
+            "guarantee": "At length 2m the upper tail starts with m+q positive entries.",
+            "evaluation": "Which words land exactly on the cutoff and why must they be included?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The finite identity also covers q larger than m, when the event is empty."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three positive positions out of four",
+        "intro": "Consider the word with its only negative sign in slot one.",
+        "steps": [
+          {
+            "title": "Locate the positives",
+            "detail": "The slots start at zero.",
+            "math": "P=\\{0,2,3\\}",
+            "fallback": "Only position one is absent."
+          },
+          {
+            "title": "Count all such words",
+            "detail": "Choose three positions among four.",
+            "math": "\\binom43=4",
+            "fallback": "Each subset gives one word."
+          },
+          {
+            "title": "Check the boundary",
+            "detail": "The signed total equals the threshold for q equal to one.",
+            "math": "S=2(3)-4=2",
+            "fallback": "Equality belongs to the event."
+          }
+        ],
+        "takeaway": "Selecting a single negative position produces the four words with three positives.",
+        "boundary": "The all-positive word belongs to the tail but belongs to a different count."
+      },
+      "proof_bridge": {
+        "title": "Prove the count without probabilities",
+        "summary": "Invert the map before counting the event.",
+        "steps": [
+          {
+            "title": "Go from positions to a word",
+            "detail": "Set a bit to true exactly on the subset.",
+            "math": "w_i=1_{\\{i\\in P\\}}",
+            "fallback": "This indicator describes the Boolean input."
+          },
+          {
+            "title": "Count the inverse image",
+            "detail": "A subset with k positions has exactly one preimage.",
+            "math": "\\#\\{w:|P(w)|=k\\}=\\binom nk",
+            "fallback": "The right side vanishes if k exceeds n."
+          },
+          {
+            "title": "Locate the first count",
+            "detail": "Solve for k.",
+            "math": "k\\ge m+q",
+            "fallback": "The next step sums all admissible counts."
+          }
+        ],
+        "boundary": "This counts words for the one-sided event. It is independent of any strategy or payoff."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "Fair signs in the wealth proof"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 298 / PDF p. 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "sections": "Lemma A.17"
+        }
+      ]
+    },
+    {
+      "slug": "online-sign-tails",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, splitting the two tails"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "Upper tail."
+        },
+        {
+          "term": "A",
+          "meaning": "Absolute tail."
+        },
+        {
+          "term": "q",
+          "meaning": "Offset count."
+        },
+        {
+          "term": "S",
+          "meaning": "Unit-sign sum."
+        }
+      ],
+      "algorithm": {
+        "title": "Count both sides",
+        "kind": "Disjoint tails",
+        "steps": [
+          {
+            "title": "Count the upper sets",
+            "detail": "Sum the disjoint classes of positive positions.",
+            "math": "|U|=\\sum_{k=m+q}^{2m}\\binom{2m}k",
+            "fallback": "The sum includes the upper endpoint."
+          },
+          {
+            "title": "Flip every sign",
+            "detail": "The map is its own inverse.",
+            "math": "S(\\bar w)=-S(w)",
+            "fallback": "This pairs the upper tail with the lower tail."
+          },
+          {
+            "title": "Check disjointness",
+            "detail": "A sum cannot be both positive and negative.",
+            "math": "2q>0",
+            "fallback": "The absolute tail has twice the size of U."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.upper_signs_card",
+        "BanditRL.OnlineBinomial.sign_sum_flip",
+        "BanditRL.OnlineBinomial.outer_signs_card"
+      ],
+      "source_theorems": [
+        {
+          "label": "Upper cardinality",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "|U|=\\sum_{k=m+q}^{2m}\\binom{2m}k",
+          "fallback": "The upper event has the binomial sum from m+q to 2m.",
+          "plain": "The upper event has the binomial sum from m+q to 2m.",
+          "relationship": "Sum the fixed-size counts over the inclusive range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For words of even length 2m, U is the event that the sign sum is at least 2q. A is the event that its absolute value is at least 2q.",
+            "assumptions": "All words of length 2m.",
+            "parameters": "Natural m and q.",
+            "guarantee": "The upper event has the binomial sum from m+q to 2m.",
+            "evaluation": "What is counted twice if the threshold is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The library records the count in real form to match the probability formula."
+          }
+        },
+        {
+          "label": "Complementary words",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "S(\\bar w)=-S(w)",
+          "fallback": "Negating every Boolean entry reverses the sign of the total.",
+          "plain": "Negating every Boolean entry reverses the sign of the total.",
+          "relationship": "Check the two possible signs and distribute the minus over the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For words of even length 2m, U is the event that the sign sum is at least 2q. A is the event that its absolute value is at least 2q.",
+            "assumptions": "The signs have values plus or minus one.",
+            "parameters": "Any word length.",
+            "guarantee": "Negating every Boolean entry reverses the sign of the total.",
+            "evaluation": "What is counted twice if the threshold is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No probabilistic assumption is needed."
+          }
+        },
+        {
+          "label": "Twice the upper count",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "|A|=2|U|\\quad(q>0)",
+          "fallback": "The absolute event consists of two disjoint sets of the same size.",
+          "plain": "The absolute event consists of two disjoint sets of the same size.",
+          "relationship": "Complementation supplies the bijection. The positive threshold rules out a shared word.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For words of even length 2m, U is the event that the sign sum is at least 2q. A is the event that its absolute value is at least 2q.",
+            "assumptions": "The threshold count q is strictly positive.",
+            "parameters": "Natural m with length 2m.",
+            "guarantee": "The absolute event consists of two disjoint sets of the same size.",
+            "evaluation": "What is counted twice if the threshold is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At zero the two events can both contain balanced words."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The ten outer words",
+        "intro": "Set m=2 and first take q=1.",
+        "steps": [
+          {
+            "title": "Count the upper words",
+            "detail": "There are either three or four positives.",
+            "math": "\\binom43+\\binom44=5",
+            "fallback": "Five of sixteen words have sum at least two."
+          },
+          {
+            "title": "Add their opposites",
+            "detail": "Their sign sums are at most minus two.",
+            "math": "|A|=2\\cdot5=10",
+            "fallback": "Six balanced words remain outside."
+          },
+          {
+            "title": "Raise q to two",
+            "detail": "Only the two constant words remain.",
+            "math": "|S|=4",
+            "fallback": "The original inequality includes equality."
+          }
+        ],
+        "takeaway": "At the maximum threshold each one-sided event contains just one word.",
+        "boundary": "The map pairs counts. A given betting rule can prefer one side."
+      },
+      "proof_bridge": {
+        "title": "A countercheck at zero",
+        "summary": "For two signs and q equal to zero both balanced words lie on the boundary.",
+        "steps": [
+          {
+            "title": "Count the upper words",
+            "detail": "At least one positive sign is enough.",
+            "math": "|U|=\\binom21+\\binom22=3",
+            "fallback": "Three words qualify."
+          },
+          {
+            "title": "Count the union",
+            "detail": "Every word has nonnegative absolute sum.",
+            "math": "|A|=4",
+            "fallback": "Two words lie in both tails."
+          },
+          {
+            "title": "Compare the two counts",
+            "detail": "Straight doubling would count six.",
+            "math": "4<2\\cdot3",
+            "fallback": "The positive offset in the theorem prevents this overlap."
+          }
+        ],
+        "boundary": "Equal numbers of words on the two sides do not imply equal payoffs on paired words."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "The positive offset in the theorem"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 298 / PDF p. 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "sections": "The upper tail estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-tail-witness",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 55 / PDF p. 67",
+        "pdf_page": 67,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.5, finite selection using Lemma A.17"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "Absolute imbalance at least 2q."
+        },
+        {
+          "term": "D",
+          "meaning": "Divergence to the fair coin at bias q/n."
+        },
+        {
+          "term": "K",
+          "meaning": "The factor (2q/√n+1) exp(nD)."
+        },
+        {
+          "term": "ε",
+          "meaning": "A nonnegative bound on the mean payoff."
+        }
+      ],
+      "algorithm": {
+        "title": "Find one eligible word",
+        "kind": "A witness in the tails",
+        "steps": [
+          {
+            "title": "Charge the tail to the total",
+            "detail": "Use nonnegativity outside A.",
+            "math": "\\sum_{w\\in A}F(w)\\le 2^n\\epsilon",
+            "fallback": "This step does not require F to be symmetric."
+          },
+          {
+            "title": "Control the reciprocal mass",
+            "detail": "Double the one-sided lower bound.",
+            "math": "2^n\\le |A|\\cdot 3K/2",
+            "fallback": "The positive left side also proves nonemptiness."
+          },
+          {
+            "title": "Pick a small payoff",
+            "detail": "At least one member falls below or at the conditional mean.",
+            "math": "F(w)\\le 3\\epsilon K/2",
+            "fallback": "The word is still in A."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineBinomial.upper_signs_mass",
+        "BanditRL.OnlineBinomial.upper_signs_lower",
+        "BanditRL.OnlineBinomial.outer_signs_capacity",
+        "BanditRL.OnlineBinomial.outer_signs_witness"
+      ],
+      "source_theorems": [
+        {
+          "label": "Binomial mass from counting",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "|U|/2^{2m}=\\Pr(X\\ge m+q)",
+          "fallback": "The normalized count is an inclusive fair binomial probability.",
+          "plain": "The normalized count is an inclusive fair binomial probability.",
+          "relationship": "Apply the fair tail sum to the identity random variable under the binomial law.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonnegative function F assigns a payoff to each of the fair sign tapes of length n=2m. Its mean is at most the budget ε.",
+            "assumptions": "The law has 2m trials and success probability one half.",
+            "parameters": "Any natural m and q.",
+            "guarantee": "The normalized count is an inclusive fair binomial probability.",
+            "evaluation": "Why can the averaging argument fail when payoffs outside the tails are negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an equality, before any tail approximation."
+          }
+        },
+        {
+          "label": "One-sided lower bound",
+          "pages": "printed 298 / PDF 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "math": "|U|/2^n\\ge 1/(3K)",
+          "fallback": "The normalized upper count is bounded below by the second expression of Lemma A.17.",
+          "plain": "The normalized upper count is bounded below by the second expression of Lemma A.17.",
+          "relationship": "Use the interior result below m and the explicit top atom when q equals m.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonnegative function F assigns a payoff to each of the fair sign tapes of length n=2m. Its mean is at most the budget ε.",
+            "assumptions": "The horizon is n=2m with m positive and 0≤q≤m.",
+            "parameters": "K is the exponential factor times 2q/√n+1.",
+            "guarantee": "The normalized upper count is bounded below by the second expression of Lemma A.17.",
+            "evaluation": "Why can the averaging argument fail when payoffs outside the tails are negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The one-sided estimate permits q equal to zero."
+          }
+        },
+        {
+          "label": "Size of the two tails",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "2^n\\le |A|\\,(3K/2)",
+          "fallback": "Multiplying the size of the absolute event by three halves of K covers the whole cube.",
+          "plain": "Multiplying the size of the absolute event by three halves of K covers the whole cube.",
+          "relationship": "Use the positive threshold to double the upper count, then multiply by positive quantities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonnegative function F assigns a payoff to each of the fair sign tapes of length n=2m. Its mean is at most the budget ε.",
+            "assumptions": "The integers satisfy 1≤q≤m.",
+            "parameters": "The even length is n=2m.",
+            "guarantee": "Multiplying the size of the absolute event by three halves of K covers the whole cube.",
+            "evaluation": "Why can the averaging argument fail when payoffs outside the tails are negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No cardinality is cancelled before proving positivity."
+          }
+        },
+        {
+          "label": "A common witness",
+          "pages": "printed 55 / PDF 67",
+          "pdf_page": 67,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=67",
+          "math": "\\exists w\\in A,\\ F(w)\\le3\\epsilon K/2",
+          "fallback": "One tape has absolute imbalance at least 2q and payoff at most 3εK/2.",
+          "plain": "One tape has absolute imbalance at least 2q and payoff at most 3εK/2.",
+          "relationship": "If every payoff in the event were larger, their sum would already exceed the full budget.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A nonnegative function F assigns a payoff to each of the fair sign tapes of length n=2m. Its mean is at most the budget ε.",
+            "assumptions": "The payoff is nonnegative on every word and its mean is at most ε≥0. The integers satisfy 1≤q≤m.",
+            "parameters": "Fix the payoff before selecting the word.",
+            "guarantee": "One tape has absolute imbalance at least 2q and payoff at most 3εK/2.",
+            "evaluation": "Why can the averaging argument fail when payoffs outside the tails are negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The tape may depend on F. A zero budget is allowed for this auxiliary result."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What the exact count alone gives",
+        "intro": "Use n=4, q=1 and mean payoff at most one.",
+        "steps": [
+          {
+            "title": "Count the candidates",
+            "detail": "Ten of the sixteen tapes lie in A.",
+            "math": "|A|=10",
+            "fallback": "The upper event alone contains five."
+          },
+          {
+            "title": "Restrict the budget",
+            "detail": "Use that F is nonnegative.",
+            "math": "\\sum_{w\\in A}F(w)\\le16",
+            "fallback": "Payoffs on the six excluded paths cannot cancel positive wealth."
+          },
+          {
+            "title": "Read the average",
+            "detail": "Divide by ten.",
+            "math": "\\min_{w\\in A}F(w)\\le8/5",
+            "fallback": "All ten payments cannot exceed eight fifths."
+          }
+        ],
+        "takeaway": "The analytic estimate replaces an exact finite count with a formula that works at every even horizon.",
+        "boundary": "This numerical argument only bounds the payoff of at least one selected tape."
+      },
+      "proof_bridge": {
+        "title": "Why the endpoint needs its own input",
+        "summary": "At q=m the sole upper word is the all-positive tape.",
+        "steps": [
+          {
+            "title": "Normalize the count",
+            "detail": "All words have equal mass.",
+            "math": "\\Pr(U)=|U|/2^n",
+            "fallback": "The count matches a fair binomial tail."
+          },
+          {
+            "title": "Use the endpoint identity",
+            "detail": "The divergence at a deterministic outcome is log two.",
+            "math": "e^{-n\\ln2}=2^{-n}",
+            "fallback": "The finite expression involving division by m−q cannot be evaluated there."
+          },
+          {
+            "title": "Use the second bound",
+            "detail": "This estimate works at the endpoint too.",
+            "math": "\\Pr(U)\\ge1/(3K)",
+            "fallback": "Apply the same two-tail argument after this step."
+          }
+        ],
+        "boundary": "The payoff here is arbitrary under the budget and safety hypotheses. Applying this to wealth still requires the fair-budget identity."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 54 / PDF p. 66",
+          "pdf_page": 66,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=66",
+          "sections": "Terminal wealth in the game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 298 / PDF p. 310",
+          "pdf_page": 310,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=310",
+          "sections": "Lemma A.17, including the endpoint"
+        }
+      ]
     }
   ]
 }

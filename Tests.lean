@@ -917,3 +917,6 @@ import Tests.OnlineSeedLower
 import Tests.OnlineFairEntropy
 import Tests.OnlineQuarticMargin
 import Tests.OnlineFairQuartic
+import Tests.OnlineSignCount
+import Tests.OnlineSignTails
+import Tests.OnlineTailWitness

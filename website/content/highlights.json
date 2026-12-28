@@ -52504,6 +52504,196 @@
       "dependencies": [
         "BanditRL.OnlineBinomial.fair_kl_quartic"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.plus_set_count",
+      "title": "Fixed number of positive signs",
+      "chapter": "online-sign-count",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The number of words with exactly k true entries is the corresponding binomial coefficient.",
+      "math": "\\#\\{w:|P(w)|=k\\}=\\binom nk",
+      "intuition": "Pair each word with the set of its true positions and invert by testing membership.",
+      "why": "A word is determined by its positive positions. That set converts the sum of signs into a count with a simple inclusive cutoff.",
+      "position": "Fixed number of positive signs",
+      "proof_idea": "Pair each word with the set of its true positions and invert by testing membership.",
+      "lean_notes": "This includes the empty word and out-of-range counts.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.plusSet"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.sum_from_plus_set",
+      "title": "Sum of a word",
+      "chapter": "online-sign-count",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A sign sum equals twice its number of positive entries minus its length.",
+      "math": "S(w)=2|P(w)|-n",
+      "intuition": "Write each sign as twice its indicator minus one, then sum.",
+      "why": "A word is determined by its positive positions. That set converts the sum of signs into a count with a simple inclusive cutoff.",
+      "position": "Sum of a word",
+      "proof_idea": "Write each sign as twice its indicator minus one, then sum.",
+      "lean_notes": "The equality is in the real numbers.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.plusSet",
+        "BanditRL.OnlineBetting.signedOutcome"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.upper_signs_iff",
+      "title": "Inclusive upper event",
+      "chapter": "online-sign-count",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At length 2m the upper tail starts with m+q positive entries.",
+      "math": "S(w)\\ge2q\\iff |P(w)|\\ge m+q",
+      "intuition": "Substitute the count formula and transfer the comparison to naturals.",
+      "why": "A word is determined by its positive positions. That set converts the sum of signs into a count with a simple inclusive cutoff.",
+      "position": "Inclusive upper event",
+      "proof_idea": "Substitute the count formula and transfer the comparison to naturals.",
+      "lean_notes": "The finite identity also covers q larger than m, when the event is empty.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.upperSigns",
+        "BanditRL.OnlineBinomial.sum_from_plus_set"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.upper_signs_card",
+      "title": "Upper cardinality",
+      "chapter": "online-sign-tails",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The upper event has the binomial sum from m+q to 2m.",
+      "math": "|U|=\\sum_{k=m+q}^{2m}\\binom{2m}k",
+      "intuition": "Sum the fixed-size counts over the inclusive range.",
+      "why": "Complementing every bit pairs the positive and negative tails. Their equal sizes add only when the events are disjoint.",
+      "position": "Upper cardinality",
+      "proof_idea": "Sum the fixed-size counts over the inclusive range.",
+      "lean_notes": "The library records the count in real form to match the probability formula.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.upper_signs_iff",
+        "BanditRL.OnlineBinomial.plus_set_count",
+        "BanditRL.OnlineBinomial.chooseTail"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.sign_sum_flip",
+      "title": "Complementary words",
+      "chapter": "online-sign-tails",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Negating every Boolean entry reverses the sign of the total.",
+      "math": "S(\\bar w)=-S(w)",
+      "intuition": "Check the two possible signs and distribute the minus over the finite sum.",
+      "why": "Complementing every bit pairs the positive and negative tails. Their equal sizes add only when the events are disjoint.",
+      "position": "Complementary words",
+      "proof_idea": "Check the two possible signs and distribute the minus over the finite sum.",
+      "lean_notes": "No probabilistic assumption is needed.",
+      "dependencies": [
+        "BanditRL.OnlineBetting.signedOutcome"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.outer_signs_card",
+      "title": "Twice the upper count",
+      "chapter": "online-sign-tails",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The absolute event consists of two disjoint sets of the same size.",
+      "math": "|A|=2|U|\\quad(q>0)",
+      "intuition": "Complementation supplies the bijection. The positive threshold rules out a shared word.",
+      "why": "Complementing every bit pairs the positive and negative tails. Their equal sizes add only when the events are disjoint.",
+      "position": "Twice the upper count",
+      "proof_idea": "Complementation supplies the bijection. The positive threshold rules out a shared word.",
+      "lean_notes": "At zero the two events can both contain balanced words.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.outerSigns",
+        "BanditRL.OnlineBinomial.upperSigns",
+        "BanditRL.OnlineBinomial.sign_sum_flip"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.upper_signs_mass",
+      "title": "Binomial mass from counting",
+      "chapter": "online-tail-witness",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The normalized count is an inclusive fair binomial probability.",
+      "math": "|U|/2^{2m}=\\Pr(X\\ge m+q)",
+      "intuition": "Apply the fair tail sum to the identity random variable under the binomial law.",
+      "why": "The entire budget bounds the sum on the two-sided event. A lower bound on its size then gives one qualifying tape with a small payoff.",
+      "position": "Binomial mass from counting",
+      "proof_idea": "Apply the fair tail sum to the identity random variable under the binomial law.",
+      "lean_notes": "This is an equality, before any tail approximation.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.upper_signs_card",
+        "BanditRL.OnlineBinomial.fair_tail_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.upper_signs_lower",
+      "title": "One-sided lower bound",
+      "chapter": "online-tail-witness",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The normalized upper count is bounded below by the second expression of Lemma A.17.",
+      "math": "|U|/2^n\\ge 1/(3K)",
+      "intuition": "Use the interior result below m and the explicit top atom when q equals m.",
+      "why": "The entire budget bounds the sum on the two-sided event. A lower bound on its size then gives one qualifying tape with a small payoff.",
+      "position": "One-sided lower bound",
+      "proof_idea": "Use the interior result below m and the explicit top atom when q equals m.",
+      "lean_notes": "The one-sided estimate permits q equal to zero.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.upper_signs_mass",
+        "BanditRL.OnlineBinomial.fair_interior",
+        "BanditRL.OnlineBinomial.fair_top"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.outer_signs_capacity",
+      "title": "Size of the two tails",
+      "chapter": "online-tail-witness",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Multiplying the size of the absolute event by three halves of K covers the whole cube.",
+      "math": "2^n\\le |A|\\,(3K/2)",
+      "intuition": "Use the positive threshold to double the upper count, then multiply by positive quantities.",
+      "why": "The entire budget bounds the sum on the two-sided event. A lower bound on its size then gives one qualifying tape with a small payoff.",
+      "position": "Size of the two tails",
+      "proof_idea": "Use the positive threshold to double the upper count, then multiply by positive quantities.",
+      "lean_notes": "No cardinality is cancelled before proving positivity.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.upper_signs_lower",
+        "BanditRL.OnlineBinomial.outer_signs_card"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineBinomial.outer_signs_witness",
+      "title": "A common witness",
+      "chapter": "online-tail-witness",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One tape has absolute imbalance at least 2q and payoff at most 3εK/2.",
+      "math": "\\exists w\\in A,\\ F(w)\\le3\\epsilon K/2",
+      "intuition": "If every payoff in the event were larger, their sum would already exceed the full budget.",
+      "why": "The entire budget bounds the sum on the two-sided event. A lower bound on its size then gives one qualifying tape with a small payoff.",
+      "position": "A common witness",
+      "proof_idea": "If every payoff in the event were larger, their sum would already exceed the full budget.",
+      "lean_notes": "The tape may depend on F. A zero budget is allowed for this auxiliary result.",
+      "dependencies": [
+        "BanditRL.OnlineBinomial.outer_signs_capacity"
+      ]
     }
   ]
 }
