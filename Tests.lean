@@ -965,3 +965,7 @@ import Tests.OnlinePenaltyPoint
 import Tests.OnlinePenaltyMaximum
 import Tests.OnlineBracketPrice
 import Tests.OnlineTargetWitness
+import Tests.OnlineRateRoots
+import Tests.OnlineBracketObjective
+import Tests.OnlineRateComparison
+import Tests.OnlineUnconstrainedRate

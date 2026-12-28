@@ -1578,3 +1578,7 @@ import BanditRLProof.OnlinePenaltyPoint
 import BanditRLProof.OnlinePenaltyMaximum
 import BanditRLProof.OnlineBracketPrice
 import BanditRLProof.OnlineTargetWitness
+import BanditRLProof.OnlineRateRoots
+import BanditRLProof.OnlineBracketObjective
+import BanditRLProof.OnlineRateComparison
+import BanditRLProof.OnlineUnconstrainedRate

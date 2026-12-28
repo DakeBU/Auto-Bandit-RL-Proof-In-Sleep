@@ -158713,6 +158713,778 @@
           "sections": "The finite bound and the limit"
         }
       ]
+    },
+    {
+      "slug": "online-rate-roots",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the two Lambert W values"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "The level that selects the real target."
+        },
+        {
+          "term": "B",
+          "meaning": "The value used in the printed finite lower bound."
+        },
+        {
+          "term": "z",
+          "meaning": "For x ≥ 1, write z = √(2x−1)."
+        },
+        {
+          "term": "W₊",
+          "meaning": "On real inputs the formal extension evaluates W at the maximum of the input and zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare arguments before roots",
+        "kind": "the two Lambert W values",
+        "steps": [
+          {
+            "title": "Compare constants",
+            "detail": "The factor from the exponential is large enough.",
+            "math": "\\frac15\\le\\frac{\\sqrt e}{8}",
+            "fallback": "Both constants multiply c/ε."
+          },
+          {
+            "title": "Apply monotonicity",
+            "detail": "Compare the two nonnegative arguments.",
+            "math": "B\\le A",
+            "fallback": "No approximation for W is needed."
+          },
+          {
+            "title": "Take square roots",
+            "detail": "The combined allowance is at most one unit.",
+            "math": "\\sqrt{2B}-1\\le\\sqrt{2A}-1",
+            "fallback": "This loss lies outside the radical."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.root_constant",
+        "BanditRL.OnlineLower.bias_as_penalty",
+        "BanditRL.OnlineLower.rate_lambert_le",
+        "BanditRL.OnlineLower.shifted_root",
+        "BanditRL.OnlineLower.root_discount",
+        "BanditRL.OnlineLower.root_net"
+      ],
+      "source_theorems": [
+        {
+          "label": "The numerical constant",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "8/5\\le\\sqrt e",
+          "fallback": "The coefficient √e divided by eight is at least one fifth.",
+          "plain": "The coefficient √e divided by eight is at least one fifth.",
+          "relationship": "Square both positive sides and use a certified lower estimate for e.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write c = √T UL, a = c/(4ε), A = W(c√e/(8ε)) and B = W(c/(5ε)). For positive U, L and ε both inputs are nonnegative. W is the nonnegative inverse of w ↦ w exp(w).",
+            "assumptions": "No hypotheses.",
+            "parameters": "Real constants.",
+            "guarantee": "The coefficient √e divided by eight is at least one fifth.",
+            "evaluation": "Which subtraction is outside the final square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only this direction of comparison is used."
+          }
+        },
+        {
+          "label": "Two forms of the chosen level",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "A=W_+(a\\sqrt e/2)",
+          "fallback": "The two expressions for the level are equal. The maximum value formula later requires a ≥ 1.",
+          "plain": "The two expressions for the level are equal. The maximum value formula later requires a ≥ 1.",
+          "relationship": "Split √(eT) and rearrange the factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write c = √T UL, a = c/(4ε), A = W(c√e/(8ε)) and B = W(c/(5ε)). For positive U, L and ε both inputs are nonnegative. W is the nonnegative inverse of w ↦ w exp(w).",
+            "assumptions": "No sign assumption on U, L or ε for this identity.",
+            "parameters": "Natural T and real U, L and ε.",
+            "guarantee": "The two expressions for the level are equal. The maximum value formula later requires a ≥ 1.",
+            "evaluation": "Which subtraction is outside the final square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality uses total division and W₊ if extended beyond the positive case."
+          }
+        },
+        {
+          "label": "Ordering the W values",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "B\\le A",
+          "fallback": "The value in the conclusion is at most the level in the hypothesis.",
+          "plain": "The value in the conclusion is at most the level in the hypothesis.",
+          "relationship": "Scale the numerical comparison by c/ε and use monotonicity of W.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write c = √T UL, a = c/(4ε), A = W(c√e/(8ε)) and B = W(c/(5ε)). For positive U, L and ε both inputs are nonnegative. W is the nonnegative inverse of w ↦ w exp(w).",
+            "assumptions": "Positive U, L and ε.",
+            "parameters": "Natural T and the three positive parameters.",
+            "guarantee": "The value in the conclusion is at most the level in the hypothesis.",
+            "evaluation": "Which subtraction is outside the final square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both arguments are nonnegative under these assumptions."
+          }
+        },
+        {
+          "label": "Moving one inside the radical",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\sqrt{2x}\\le z+1/2",
+          "fallback": "Moving one inside the radical loses at most one half.",
+          "plain": "Moving one inside the radical loses at most one half.",
+          "relationship": "Square the upper estimate using z ≥ 1.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write c = √T UL, a = c/(4ε), A = W(c√e/(8ε)) and B = W(c/(5ε)). For positive U, L and ε both inputs are nonnegative. W is the nonnegative inverse of w ↦ w exp(w).",
+            "assumptions": "At least one for x.",
+            "parameters": "Real x.",
+            "guarantee": "Moving one inside the radical loses at most one half.",
+            "evaluation": "Which subtraction is outside the final square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here z = √(2x−1)."
+          }
+        },
+        {
+          "label": "The discount term",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "z/(2x)\\le1/2",
+          "fallback": "The discount also costs at most one half.",
+          "plain": "The discount also costs at most one half.",
+          "relationship": "Use the square of x − 1 to show z ≤ x.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write c = √T UL, a = c/(4ε), A = W(c√e/(8ε)) and B = W(c/(5ε)). For positive U, L and ε both inputs are nonnegative. W is the nonnegative inverse of w ↦ w exp(w).",
+            "assumptions": "At least one for x.",
+            "parameters": "Real x.",
+            "guarantee": "The discount also costs at most one half.",
+            "evaluation": "Which subtraction is outside the final square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality holds at x = 1."
+          }
+        },
+        {
+          "label": "The resulting coefficient",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\sqrt{2x}-1\\le z(1-1/(2x))",
+          "fallback": "The discounted coefficient is at least the root of twice x minus one outside the root.",
+          "plain": "The discounted coefficient is at least the root of twice x minus one outside the root.",
+          "relationship": "Add the two half-unit loss bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write c = √T UL, a = c/(4ε), A = W(c√e/(8ε)) and B = W(c/(5ε)). For positive U, L and ε both inputs are nonnegative. W is the nonnegative inverse of w ↦ w exp(w).",
+            "assumptions": "At least one for x.",
+            "parameters": "Real x.",
+            "guarantee": "The discounted coefficient is at least the root of twice x minus one outside the root.",
+            "evaluation": "Which subtraction is outside the final square root?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Substitute A for x only after checking its lower endpoint."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The common endpoint",
+        "intro": "Set T = 4, L = ε = 1 and U = 4√e.",
+        "steps": [
+          {
+            "title": "Evaluate the first argument",
+            "detail": "The product c is 8√e.",
+            "math": "c\\sqrt e/(8\\epsilon)=e",
+            "fallback": "The inverse takes e to one."
+          },
+          {
+            "title": "Check the window",
+            "detail": "Both sides equal one.",
+            "math": "1=A=\\sqrt T/2",
+            "fallback": "The lower endpoint must be included."
+          },
+          {
+            "title": "Check the discount",
+            "detail": "At x = 1 we have z = 1.",
+            "math": "z/(2x)=1/2",
+            "fallback": "The half-unit discount estimate is attained."
+          }
+        ],
+        "takeaway": "The endpoint already tests the factor 8 and the lower bound on x.",
+        "boundary": "An argument below e would give A < 1. The square root comparison below assumes x ≥ 1."
+      },
+      "proof_bridge": {
+        "title": "Two losses of at most one half",
+        "summary": "Let x ≥ 1 and set z = √(2x−1). The first bound uses z ≥ 1. The second follows from (x−1)² ≥ 0.",
+        "steps": [
+          {
+            "title": "Shift the radical",
+            "detail": "Square the proposed upper estimate.",
+            "math": "\\sqrt{2x}\\le z+1/2",
+            "fallback": "Both sides are nonnegative."
+          },
+          {
+            "title": "Bound the discount",
+            "detail": "Use z ≤ x and x > 0.",
+            "math": "z/(2x)\\le1/2",
+            "fallback": "This bounds the second loss."
+          },
+          {
+            "title": "Combine the estimates",
+            "detail": "Subtract both allowances.",
+            "math": "\\sqrt{2x}-1\\le z(1-1/(2x))",
+            "fallback": "This is the factor needed at x = A."
+          }
+        ],
+        "boundary": "The comparison of W values uses positive U, L and ε. The estimate for the discounted square root requires x ≥ 1 only."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window on the first page"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite bound and the limit"
+        }
+      ]
+    },
+    {
+      "slug": "online-bracket-objective",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, rewriting equation (5.2)"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Real count before flooring."
+        },
+        {
+          "term": "z",
+          "meaning": "Normalized real count 2x/√T."
+        },
+        {
+          "term": "Fₐ(z)",
+          "meaning": "The real objective az − z exp(z²/2)."
+        },
+        {
+          "term": "H",
+          "meaning": "The lower estimate including the two outside terms."
+        }
+      ],
+      "algorithm": {
+        "title": "Normalize the exponent",
+        "kind": "rewriting equation (5.2)",
+        "steps": [
+          {
+            "title": "Use the window",
+            "detail": "The horizon is large enough to divide.",
+            "math": "4\\le T",
+            "fallback": "This step supplies a nonzero square root."
+          },
+          {
+            "title": "Replace the ratio",
+            "detail": "Use the definition of the target.",
+            "math": "2x/\\sqrt T=z",
+            "fallback": "The same ratio occurs twice."
+          },
+          {
+            "title": "Replace the exponent",
+            "detail": "Use z² = 2A − 1.",
+            "math": "2x^2/T=A-1/2=z^2/2",
+            "fallback": "The price term is z times this exponential."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.bracket_objective"
+      ],
+      "source_theorems": [
+        {
+          "label": "The scaled objective",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "H=4\\epsilon F_a(z)-2UL+\\epsilon",
+          "fallback": "The bracket is a scaled copy of the objective at the normalized real target plus two offsets.",
+          "plain": "The bracket is a scaled copy of the objective at the normalized real target plus two offsets.",
+          "relationship": "Use the ratio and exponent identities and square the nonnegative root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take 1 ≤ A ≤ √T/2 and write x = √T √(2A−1)/2, a = √T UL/(4ε) and z = √(2A−1). H denotes the right hand side of (5.2).",
+            "assumptions": "Assume 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real A, U, L and ε.",
+            "guarantee": "The bracket is a scaled copy of the objective at the normalized real target plus two offsets.",
+            "evaluation": "Which part of (5.2) depends on the optimization variable?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This transformation makes no assertion of maximality or witness existence."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative objective",
+        "intro": "Set T = 4, A = ε = L = 1 and U = 0 for the identity.",
+        "steps": [
+          {
+            "title": "Get the coefficient",
+            "detail": "The comparator size vanishes.",
+            "math": "a=0,\\quad z=1",
+            "fallback": "The linear term vanishes with it."
+          },
+          {
+            "title": "Evaluate the objective",
+            "detail": "Only the price remains.",
+            "math": "F_0(1)=-e^{1/2}",
+            "fallback": "Its sign is negative."
+          },
+          {
+            "title": "Restore the offsets",
+            "detail": "The starting capital remains.",
+            "math": "H=1-4e^{1/2}",
+            "fallback": "The expression is a scalar identity."
+          }
+        ],
+        "takeaway": "This identity also applies before fixing U to a positive value.",
+        "boundary": "The finite theorem requires U > 0. This calculation uses U = 0 only for the rewriting step."
+      },
+      "proof_bridge": {
+        "title": "Check the scaling factor",
+        "summary": "Expand (5.2) using the common quotient and exponent.",
+        "steps": [
+          {
+            "title": "Name the exponent",
+            "detail": "Use the target identities.",
+            "math": "E=2x^2/T=z^2/2",
+            "fallback": "The exponent is quadratic in z."
+          },
+          {
+            "title": "Name the bracket",
+            "detail": "Both appearances of the real count use z.",
+            "math": "az-ze^E=F_a(z)",
+            "fallback": "The factor 4ε is still outside."
+          },
+          {
+            "title": "Restore the full expression",
+            "detail": "Include both offsets.",
+            "math": "H=4\\epsilon F_a(z)-2UL+\\epsilon",
+            "fallback": "Choosing a maximizer affects only the objective."
+          }
+        ],
+        "boundary": "Only the window for A is needed for this equality. Lean defines division by zero as zero. Using a maximizer in the lower bound later requires positive ε."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window on the first page"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite bound and the limit"
+        }
+      ]
+    },
+    {
+      "slug": "online-rate-comparison",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the scalar comparison"
+      },
+      "notation": [
+        {
+          "term": "M",
+          "meaning": "Optimized coefficient z(1−1/(2A))."
+        },
+        {
+          "term": "F",
+          "meaning": "The printed rate c(√(2B)−1) − 2UL + ε."
+        },
+        {
+          "term": "H",
+          "meaning": "The value cM − 2UL + ε."
+        },
+        {
+          "term": "W",
+          "meaning": "Nonnegative inverse of w ↦ w exp(w)."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute before weakening",
+        "kind": "the scalar comparison",
+        "steps": [
+          {
+            "title": "Check the threshold",
+            "detail": "Use the lower bound on the selected W level.",
+            "math": "1/2\\le A=W(a\\sqrt e/2)\\ \\Longrightarrow\\ 1\\le a",
+            "fallback": "The maximum value formula is available."
+          },
+          {
+            "title": "Evaluate the objective",
+            "detail": "Cancel the coefficient 4εa.",
+            "math": "H=cM-2UL+\\epsilon",
+            "fallback": "This is an equality."
+          },
+          {
+            "title": "Compare coefficients",
+            "detail": "Use monotonicity and the two half-unit bounds.",
+            "math": "\\sqrt{2B}-1\\le M",
+            "fallback": "Multiplication by c preserves order."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.bracket_optimum",
+        "BanditRL.OnlineLower.unconstrained_rate_le"
+      ],
+      "source_theorems": [
+        {
+          "label": "Value at the selected level",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}H=c\\sqrt{2A-1}\\,(1-1/(2A))\\\\{}-2UL+\\epsilon\\end{gathered}",
+          "fallback": "At the level A prescribed by the theorem the bracket equals the optimized formula.",
+          "plain": "At the level A prescribed by the theorem the bracket equals the optimized formula.",
+          "relationship": "Recognize the penalty level, check the threshold and use the exact maximum value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive U, L and ε. Write c = UL√T, a = c/(4ε), A = W(c√e/(8ε)), B = W(c/(5ε)) and z = √(2A−1). Assume 1 ≤ A ≤ √T/2. Let H be the expression in (5.2) at this A.",
+            "assumptions": "Positive U, L and ε and the closed window 1 ≤ A ≤ √T/2.",
+            "parameters": "Natural T and real U, L and ε.",
+            "guarantee": "At the level A prescribed by the theorem the bracket equals the optimized formula.",
+            "evaluation": "Why is it safe to replace the optimized value by a smaller one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two outside terms survive multiplication by 4ε."
+          }
+        },
+        {
+          "label": "Comparison with the stated bound",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "F\\le H",
+          "fallback": "The finite expression on page 57 is at most the bracket at the chosen level.",
+          "plain": "The finite expression on page 57 is at most the bracket at the chosen level.",
+          "relationship": "Use B ≤ A and the bound on the discounted root, then multiply by c ≥ 0.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive U, L and ε. Write c = UL√T, a = c/(4ε), A = W(c√e/(8ε)), B = W(c/(5ε)) and z = √(2A−1). Assume 1 ≤ A ≤ √T/2. Let H be the expression in (5.2) at this A.",
+            "assumptions": "Positive U, L and ε and the same closed window for A.",
+            "parameters": "Natural T and real U, L and ε.",
+            "guarantee": "The finite expression on page 57 is at most the bracket at the chosen level.",
+            "evaluation": "Why is it safe to replace the optimized value by a smaller one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate deliberately keeps the outside subtraction of one in √(2B) − 1."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tight parameter window",
+        "intro": "Take T = 4, L = ε = 1 and U = 4√e. The level is A = 1.",
+        "steps": [
+          {
+            "title": "Find the multiplier",
+            "detail": "Use z = 1.",
+            "math": "M=1/2",
+            "fallback": "Half of the leading coefficient is retained."
+          },
+          {
+            "title": "Evaluate H",
+            "detail": "Here c = 8√e and 2UL = 8√e.",
+            "math": "H=1-4\\sqrt e",
+            "fallback": "The offsets matter at this horizon."
+          },
+          {
+            "title": "Place the rate",
+            "detail": "Use the order on the coefficients.",
+            "math": "F\\le H<0",
+            "fallback": "The theorem permits a negative right hand side."
+          }
+        ],
+        "takeaway": "An exact objective value and the printed estimate can differ at the boundary.",
+        "boundary": "A lower estimate below zero gives no positive lower bound at this horizon."
+      },
+      "proof_bridge": {
+        "title": "Read both subtractions",
+        "summary": "The optimized root has one subtracted inside it. The reported coefficient subtracts one after taking a square root.",
+        "steps": [
+          {
+            "title": "Use the optimized coefficient",
+            "detail": "Display its full form.",
+            "math": "M=\\sqrt{2A-1}\\,(1-1/(2A))",
+            "fallback": "The radical contains the subtraction."
+          },
+          {
+            "title": "Use the two comparisons",
+            "detail": "First change the argument, then charge the loss.",
+            "math": "\\sqrt{2B}-1\\le\\sqrt{2A}-1\\le M",
+            "fallback": "The first two subtractions are outside."
+          },
+          {
+            "title": "Scale and translate",
+            "detail": "The same offsets occur on each side.",
+            "math": "F\\le H",
+            "fallback": "Any witness for H is a witness for F."
+          }
+        ],
+        "boundary": "This comparison only concerns two real numbers. Evenness of T and the condition on the learner enter when obtaining a path."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window on the first page"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite bound and the limit"
+        }
+      ]
+    },
+    {
+      "slug": "online-unconstrained-rate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 57 / PDF p. 69",
+        "pdf_page": 69,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 5.8, the finite conclusion"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "The scalar c(√(2B)−1) − 2UL + ε."
+        },
+        {
+          "term": "H",
+          "meaning": "The value of (5.2) at A, equal to c√(2A−1)(1−1/(2A)) − 2UL + ε."
+        },
+        {
+          "term": "P",
+          "meaning": "One fixed policy whose actions depend only on past gradients."
+        },
+        {
+          "term": "u",
+          "meaning": "A real comparator with absolute value U."
+        }
+      ],
+      "algorithm": {
+        "title": "Carry the pair to the final statement",
+        "kind": "the finite conclusion",
+        "steps": [
+          {
+            "title": "Check the hypothesis",
+            "detail": "Fix the policy before choosing a path.",
+            "math": "\\forall g\\ \\mathrm{legal},\\quad R(g,0)\\le\\epsilon",
+            "fallback": "This is a bound on cumulative regret at time T."
+          },
+          {
+            "title": "Use the bracket witness",
+            "detail": "Obtain a path and comparator for H.",
+            "math": "\\lvert g_t\\rvert=L,\\quad\\lvert u\\rvert=U,\\quad H\\le R(g,u)",
+            "fallback": "The gradient condition holds for t < T."
+          },
+          {
+            "title": "Lower the right hand side",
+            "detail": "Preserve the witnesses.",
+            "math": "F\\le H\\le R(g,u)",
+            "fallback": "The source statement needs only magnitudes at most L."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.finite_rate_witness",
+        "BanditRL.OnlineLower.theorem_5_8_finite"
+      ],
+      "source_theorems": [
+        {
+          "label": "Witness at the two endpoints",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\begin{gathered}\\exists g,u:\\ \\lvert g_t\\rvert=L\\ (t<T),\\\\\\lvert u\\rvert=U,\\quad F\\le R(g,u)\\end{gathered}",
+          "fallback": "A single endpoint path and comparator of size U meet the finite rate.",
+          "plain": "A single endpoint path and comparator of size U meet the finite rate.",
+          "relationship": "Use the common witness for (5.2) and the scalar inequality F ≤ H.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a real causal policy, positive U, L and ε and even T. Let R(g,u) be the sum of gₜ(xₜ−u) over t < T. Require R(g,0) ≤ ε for every legal path with each gradient of magnitude at most L. Define c = UL√T, A = W(c√e/(8ε)) and B = W(c/(5ε)).",
+            "assumptions": "Even T, positive U, L and ε, the closed window for A and terminal regret at zero at most ε on every legal path.",
+            "parameters": "One fixed real causal policy and the horizon and parameters.",
+            "guarantee": "A single endpoint path and comparator of size U meet the finite rate.",
+            "evaluation": "Does a bound at the end of this one horizon suffice?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The safety premise ranges over every legal length T path."
+          }
+        },
+        {
+          "label": "Theorem 5.8 at a fixed horizon",
+          "pages": "printed 57 / PDF 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "math": "\\begin{gathered}\\exists g,u:\\ \\lvert g_t\\rvert\\le L\\ (t<T),\\ \\lvert u\\rvert=U,\\\\R(g,u)\\ge c(\\sqrt{2B}-1)-2UL+\\epsilon\\end{gathered}",
+          "fallback": "One legal path and a comparator of size U have regret at least the stated bound, with the subtraction outside the square root.",
+          "plain": "One legal path and a comparator of size U have regret at least the stated bound, with the subtraction outside the square root.",
+          "relationship": "Pass from endpoint equality to the legal interval and expand the expression.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a real causal policy, positive U, L and ε and even T. Let R(g,u) be the sum of gₜ(xₜ−u) over t < T. Require R(g,0) ≤ ε for every legal path with each gradient of magnitude at most L. Define c = UL√T, A = W(c√e/(8ε)) and B = W(c/(5ε)).",
+            "assumptions": "Even T, positive U, L and ε, 1 ≤ A ≤ √T/2 and terminal cumulative regret at zero at most ε for all legal sequences.",
+            "parameters": "Fix the policy and parameters before choosing the sequence and comparator.",
+            "guarantee": "One legal path and a comparator of size U have regret at least the stated bound, with the subtraction outside the square root.",
+            "evaluation": "Does a bound at the end of this one horizon suffice?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here c = UL√T and B = W(c/(5ε)). The window uses A = W(c√e/(8ε))."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A check with the zero policy",
+        "intro": "Choose T = 4, L = ε = 1 and U = 4√e. Let the action always be zero.",
+        "steps": [
+          {
+            "title": "Check safety",
+            "detail": "Every gradient path gives the same cost at zero.",
+            "math": "R(g,0)=0\\le1",
+            "fallback": "The terminal hypothesis holds."
+          },
+          {
+            "title": "Exhibit a path",
+            "detail": "Choose four positive unit gradients and u = −U.",
+            "math": "R(g,-U)=4U",
+            "fallback": "Both endpoint requirements hold."
+          },
+          {
+            "title": "Compare with the rate",
+            "detail": "Here A = 1.",
+            "math": "F\\le1-4\\sqrt e<4U",
+            "fallback": "The example meets the lower bound."
+          }
+        ],
+        "takeaway": "At this horizon one can verify the quantifiers by hand for a particular learner.",
+        "boundary": "The theorem allows the path to depend on the learner. This example illustrates one fixed policy."
+      },
+      "proof_bridge": {
+        "title": "Separate the two conclusions of the theorem",
+        "summary": "The finite part is existential. The following limit concerns its explicit numerical expression.",
+        "steps": [
+          {
+            "title": "Fix the horizon",
+            "detail": "Take even T and the closed window.",
+            "math": "1\\le W(c\\sqrt e/(8\\epsilon))\\le\\sqrt T/2",
+            "fallback": "No safety bound at a different horizon is assumed."
+          },
+          {
+            "title": "Keep a single comparator",
+            "detail": "Choose it together with the path.",
+            "math": "\\exists g,u:\\quad\\lvert u\\rvert=U,\\quad F\\le R(g,u)",
+            "fallback": "The regret uses the same pair at every round."
+          },
+          {
+            "title": "Weaken the endpoint condition",
+            "detail": "Pass to the printed legal interval.",
+            "math": "\\forall t<T,\\quad\\lvert g_t\\rvert\\le L",
+            "fallback": "The actual construction already gives equality."
+          }
+        ],
+        "boundary": "This part supplies the bound for the fixed even horizon under the stated window. It does not imply a limit for any learner’s realized regret."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "The parameter window"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 58 / PDF p. 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "sections": "The bracket and maximization argument"
+        }
+      ]
     }
   ]
 }

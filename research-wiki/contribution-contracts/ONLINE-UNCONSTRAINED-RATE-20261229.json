@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-UNCONSTRAINED-RATE-20261229",
+  "route": "online-learning/chapter-5/unconstrained-rate",
+  "frontier_cell": "online-unconstrained-rate",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the finite conclusion, printed p. 57 / PDF p. 69",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=69"
+  },
+  "target": "Produce a single gradient sequence and comparator for the stated finite lower bound.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineUnconstrainedRate.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLower.finite_rate_witness",
+    "BanditRL.OnlineLower.theorem_5_8_finite"
+  ],
+  "source_assumptions": [
+    "Fix a real causal policy, positive U, L and ε and even T. Let R(g,u) be the sum of gₜ(xₜ−u) over t < T. Require R(g,0) ≤ ε for every legal path with each gradient of magnitude at most L. Define c = UL√T, A = W(c√e/(8ε)) and B = W(c/(5ε)).",
+    "Even T, positive U, L and ε, 1 ≤ A ≤ √T/2 and terminal cumulative regret at zero at most ε for all legal sequences."
+  ],
+  "representation": [
+    "This part supplies the bound for the fixed even horizon under the stated window. It does not imply a limit for any learner’s realized regret.",
+    "Here c = UL√T and B = W(c/(5ε)). The window uses A = W(c√e/(8ε))."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "First compare the coefficients at nonnegative arguments. Use the closed window for the objective and retain the endpoint gradient witnesses."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLower.bracket_witness",
+      "BanditRL.OnlineLower.unconstrained_rate_le",
+      "BanditRL.OnlineLower.unconstrainedRate"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLower.finite_rate_witness",
+      "BanditRL.OnlineLower.theorem_5_8_finite"
+    ],
+    "known_consumers": [
+      "Tests.OnlineUnconstrainedRateCanary.constant_origin",
+      "Tests.OnlineUnconstrainedRateCanary.four_exact",
+      "Tests.OnlineUnconstrainedRateCanary.four_source"
+    ],
+    "planned_consumers": [
+      "Produce a single gradient sequence and comparator for the stated finite lower bound."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The finite part is existential. The following limit concerns its explicit numerical expression."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-unconstrained-rate",
+    "blind_decoder": "The blind reconstruction by neutral_n distinguished the two radicals and the universal terminal hypothesis. Packet SHA256 values 38a1f96e45dcc9f88f2427d30b43d897adf6f90166fc06b474c84945c282304f",
+    "source_reviewer": "The source checks by repair_source and dual_source retained both endpoints and the quantifier over legal gradient sequences.",
+    "remaining_semantic_delta": "This part supplies the bound for the fixed even horizon under the stated window. It does not imply a limit for any learner’s realized regret. Here c = UL√T and B = W(c/(5ε)). The window uses A = W(c√e/(8ε))."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The proof chooses a level involving √e/8 and reports a weaker bound involving 1/5. One subtraction lies inside a radical while another lies outside.",
+    "focus_targets": [
+      "BanditRL.OnlineLower.finite_rate_witness",
+      "BanditRL.OnlineLower.theorem_5_8_finite"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: One sequence for the finite lower bound",
+    "banditrlwiki": "no-change-with-reason: Finite bound only. Fix a real causal policy, positive U, L and ε and an even horizon T. Assume the printed closed window for W and terminal regret at zero at most ε on every legal length T path. One gradient sequence bounded by L and one comparator of magnitude U realize the finite lower bound. The normalized limit is checked separately.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This is the finite conclusion on printed page 57 with the parameter window from page 56. The final limit has its own derivation.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineUnconstrainedRate",
+      "python -B -m unittest tools.test_book_registry",
+      "Does a bound at the end of this one horizon suffice?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineUnconstrainedRate.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-unconstrained-rate:38a1f96e45dcc9f88f2427d30b43d897adf6f90166fc06b474c84945c282304f"
+      ],
+      "expected_information_gain": "Produce a single gradient sequence and comparator for the stated finite lower bound.",
+      "shared_verified_context_digest": "38a1f96e45dcc9f88f2427d30b43d897adf6f90166fc06b474c84945c282304f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Take even T and the closed window.",
+      "selection_reason": "The finite part is existential. The following limit concerns its explicit numerical expression."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.8, the finite conclusion",
+        "The parameter window",
+        "The bracket and maximization argument"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLower.finite_rate_witness",
+        "BanditRL.OnlineLower.theorem_5_8_finite"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the two Lambert W values, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Write c = √T UL, a = c/(4ε), A = W(c√e/(8ε)) and B = W(c/(5ε)). For positive U, L and ε both inputs are nonnegative. W is the nonnegative inverse of w ↦ w exp(w).",
+    "At least one for x."
+  ],
+  "representation": [
+    "The comparison of W values uses positive U, L and ε. The estimate for the discounted square root requires x ≥ 1 only.",
+    "Substitute A for x only after checking its lower endpoint."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.root_constant": {
+      "header": "theorem root_constant : (8:ℝ)/5 ≤ Real.sqrt (Real.exp 1)",
+      "sha256": "db52df3f3068bd56766d3e811058a66ecd342e93896f487c420ee83a3a469b25"
+    },
+    "BanditRL.OnlineLower.bias_as_penalty": {
+      "header": "theorem bias_as_penalty (T : ℕ) (U L ε : ℝ) :\n    biasLevel T U L ε = penaltyLevel (Real.sqrt T*U*L/(4*ε))",
+      "sha256": "ae7a7aa765cce062aaaa9f04d627fe926f9451eb7e18b9803a95b88f294363ab"
+    },
+    "BanditRL.OnlineLower.rate_lambert_le": {
+      "header": "theorem rate_lambert_le (T : ℕ) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε) :\n    (lambertW (Real.sqrt T*U*L/(5*ε)).toNNReal : ℝ) ≤ biasLevel T U L ε",
+      "sha256": "0239eb5f03dc3b22ad196cdf88a288028732616c8f3a031a8b0cd50637ffd463"
+    },
+    "BanditRL.OnlineLower.shifted_root": {
+      "header": "theorem shifted_root (x : ℝ) (hx : 1 ≤ x) :\n    Real.sqrt (2*x) ≤ Real.sqrt (2*x-1) + 1/2",
+      "sha256": "791ab95a2cc0c281fb02ee5beb098fd0e6902c3ea526bd0ca3ce4960a7d4a6ef"
+    },
+    "BanditRL.OnlineLower.root_discount": {
+      "header": "theorem root_discount (x : ℝ) (hx : 1 ≤ x) :\n    Real.sqrt (2*x-1)/(2*x) ≤ 1/2",
+      "sha256": "4553a428ae0a167fb6984eaf4fd2e7dfe34cf3adfe7d7babec06db543e42a27d"
+    },
+    "BanditRL.OnlineLower.root_net": {
+      "header": "theorem root_net (x : ℝ) (hx : 1 ≤ x) :\n    Real.sqrt (2*x)-1 ≤ Real.sqrt (2*x-1) * (1 - 1/(2*x))",
+      "sha256": "8e8b0a03058fb86681815591c364e2724fc4c04c1828d9d1b25154134ee1822d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRateRoots.lean": "3163a8ba676bfaabe7620346bda88c6779ad4cb045a41f30c0ad91a107d49ff9"
+  },
+  "blind_packet_sha256": "38a1f96e45dcc9f88f2427d30b43d897adf6f90166fc06b474c84945c282304f",
+  "packet_digests": [
+    "38a1f96e45dcc9f88f2427d30b43d897adf6f90166fc06b474c84945c282304f"
+  ],
+  "reviewed_statement": "theorem root_constant : (8:ℝ)/5 ≤ Real.sqrt (Real.exp 1)\n\ntheorem bias_as_penalty (T : ℕ) (U L ε : ℝ) :\n    biasLevel T U L ε = penaltyLevel (Real.sqrt T*U*L/(4*ε))\n\ntheorem rate_lambert_le (T : ℕ) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε) :\n    (lambertW (Real.sqrt T*U*L/(5*ε)).toNNReal : ℝ) ≤ biasLevel T U L ε\n\ntheorem shifted_root (x : ℝ) (hx : 1 ≤ x) :\n    Real.sqrt (2*x) ≤ Real.sqrt (2*x-1) + 1/2\n\ntheorem root_discount (x : ℝ) (hx : 1 ≤ x) :\n    Real.sqrt (2*x-1)/(2*x) ≤ 1/2\n\ntheorem root_net (x : ℝ) (hx : 1 ≤ x) :\n    Real.sqrt (2*x)-1 ≤ Real.sqrt (2*x-1) * (1 - 1/(2*x))",
+  "correspondence": "These comparisons explain the different arguments and parentheses on printed pages 57 and 58."
+}
