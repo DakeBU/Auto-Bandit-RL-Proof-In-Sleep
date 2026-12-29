@@ -161276,6 +161276,603 @@
           "sections": "Historical discussion of matching upper bounds"
         }
       ]
+    },
+    {
+      "slug": "online-horizon-tilt",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of the horizon-dependent slope"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Target number of rounds."
+        },
+        {
+          "term": "L",
+          "meaning": "Known positive bound on gradient magnitude."
+        },
+        {
+          "term": "a",
+          "meaning": "Slope selected from n and L."
+        },
+        {
+          "term": "U",
+          "meaning": "Positive comparator magnitude used in the analysis."
+        }
+      ],
+      "algorithm": {
+        "title": "Fix the parameter at the start",
+        "kind": "the horizon-dependent slope",
+        "steps": [
+          {
+            "title": "Fix the horizon",
+            "detail": "Write z for the logarithm of n. This number is positive.",
+            "math": "z=\\ln n>0",
+            "fallback": "Both square roots in the slope are positive."
+          },
+          {
+            "title": "Set the slope",
+            "detail": "Use the known gradient bound to scale the decision rule.",
+            "math": "a=\\frac{\\sqrt z}{L\\sqrt n}",
+            "fallback": "The choice is independent of the observed path."
+          },
+          {
+            "title": "Accumulate the discount",
+            "detail": "Square the scaled slope and multiply by the number of steps.",
+            "math": "n(aL)^2/2=z/2",
+            "fallback": "The total is half the logarithm of n."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.horizon_tilt_pos",
+        "BanditRL.OnlineLower.horizon_discount",
+        "BanditRL.OnlineLower.horizon_charge"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive slope",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "a=\\sqrt{\\ln n}/(L\\sqrt n)>0",
+          "fallback": "The target-horizon slope is strictly positive.",
+          "plain": "The target-horizon slope is strictly positive.",
+          "relationship": "Use n > 1 to make ln n positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a target integer n > 1 before any gradients arrive. For a known gradient bound L > 0 set a = √(ln n)/(L√n). The two exponential sides use a and −a.",
+            "assumptions": "Take n > 1 and L > 0.",
+            "parameters": "The horizon is a natural number.",
+            "guarantee": "The target-horizon slope is strictly positive.",
+            "evaluation": "Why do two separate half-logarithms appear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the premise needed for the nonzero comparator guarantee."
+          }
+        },
+        {
+          "label": "Time discount",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "n(aL)^2/2=(\\ln n)/2",
+          "fallback": "The accumulated discount at the target equals half the logarithm of the horizon.",
+          "plain": "The accumulated discount at the target equals half the logarithm of the horizon.",
+          "relationship": "Cancel L and square the two positive square roots.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a target integer n > 1 before any gradients arrive. For a known gradient bound L > 0 set a = √(ln n)/(L√n). The two exponential sides use a and −a.",
+            "assumptions": "Assume n > 1 and L > 0.",
+            "parameters": "Choose a from n and L.",
+            "guarantee": "The accumulated discount at the target equals half the logarithm of the horizon.",
+            "evaluation": "Why do two separate half-logarithms appear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity uses the same n in the slope and the time term."
+          }
+        },
+        {
+          "label": "Logarithmic fee",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}\\ln\\frac{2U}{\\epsilon a}\\\\{}=\\tfrac12(z-\\ln z)+\\ln\\frac{2UL}{\\epsilon}\\end{gathered}",
+          "fallback": "The fee contributes another half-logarithm and a subtractive log-log term.",
+          "plain": "The fee contributes another half-logarithm and a subtractive log-log term.",
+          "relationship": "Express the reciprocal slope as a ratio of positive square roots and expand the logarithm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a target integer n > 1 before any gradients arrive. For a known gradient bound L > 0 set a = √(ln n)/(L√n). The two exponential sides use a and −a.",
+            "assumptions": "Assume n > 1 and U, L, ε positive.",
+            "parameters": "Write z = ln n and use the chosen slope a.",
+            "guarantee": "The fee contributes another half-logarithm and a subtractive log-log term.",
+            "evaluation": "Why do two separate half-logarithms appear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator size enters this calculation after the action parameter has been selected."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "At four rounds",
+        "intro": "Let L = U = 1 and ε = 2. Choose the horizon n = 4.",
+        "steps": [
+          {
+            "title": "Choose the parameter",
+            "detail": "At four steps the denominator of the slope is two.",
+            "math": "a=\\sqrt{\\ln4}/2",
+            "fallback": "The slope is positive."
+          },
+          {
+            "title": "Check the time term",
+            "detail": "Four identical discounts yield a simple number.",
+            "math": "4a^2/2=\\ln 2",
+            "fallback": "The time term equals half of ln 4."
+          },
+          {
+            "title": "Evaluate the fee",
+            "detail": "Here 2U/ε is one, so only the reciprocal slope remains.",
+            "math": "\\ln(1/a)=\\ln2-\\tfrac12\\ln\\ln4",
+            "fallback": "The second copy of ln 2 comes from the square root of four."
+          }
+        ],
+        "takeaway": "One term comes from accumulating four discounts. The other comes from taking the logarithm of the reciprocal slope.",
+        "boundary": "The formula uses a strictly positive logarithm of the horizon. At n = 1 the proposed slope is zero."
+      },
+      "proof_bridge": {
+        "title": "Separate the two contributions",
+        "summary": "For a general positive budget ε and comparator size U, expand the argument before using logarithm identities.",
+        "steps": [
+          {
+            "title": "Isolate the fixed factor",
+            "detail": "The gradient bound moves into the numerator of the fee argument.",
+            "math": "\\frac{2U}{\\epsilon a}=\\frac{2UL}{\\epsilon}\\frac{\\sqrt n}{\\sqrt z}",
+            "fallback": "Every factor is positive."
+          },
+          {
+            "title": "Take logarithms",
+            "detail": "Each square root contributes half of a logarithm.",
+            "math": "\\ln\\frac{\\sqrt n}{\\sqrt z}=\\frac z2-\\frac{\\ln z}2",
+            "fallback": "The denominator contributes the minus sign."
+          },
+          {
+            "title": "Add the time term",
+            "detail": "Let c = ln(2UL/ε). Combine the two half-logarithms.",
+            "math": "\\frac z2+\\ln\\frac{2U}{\\epsilon a}=z-\\tfrac12\\ln z+c",
+            "fallback": "The two leading parts add to z."
+          }
+        ],
+        "boundary": "The calculation selects a convenient positive slope. It does not show this slope minimizes a finite regret bound."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-tuned-rate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of a scalar policy with a target time"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "Length of a prefix on which the origin cost is evaluated."
+        },
+        {
+          "term": "n",
+          "meaning": "Chosen time for the comparison with a nonzero scalar."
+        },
+        {
+          "term": "U",
+          "meaning": "Absolute value of the comparator u."
+        },
+        {
+          "term": "Rₜ(u)",
+          "meaning": "Sum of the scalar losses gᵢ(xᵢ − u) before t."
+        }
+      ],
+      "algorithm": {
+        "title": "Distinguish the two times",
+        "kind": "a scalar policy with a target time",
+        "steps": [
+          {
+            "title": "Choose a single policy",
+            "detail": "Use the slope for n and the total budget ε.",
+            "math": "a=\\sqrt{\\ln n}/(L\\sqrt n)",
+            "fallback": "No comparator magnitude is required."
+          },
+          {
+            "title": "Protect zero on any prefix",
+            "detail": "For any t, require legal gradients only through that prefix.",
+            "math": "R_t(0)\\le\\epsilon",
+            "fallback": "The fixed slope remains valid even when t exceeds n."
+          },
+          {
+            "title": "Compare at the target",
+            "detail": "For every legal path of length n use the magnitude of the chosen nonzero comparator.",
+            "math": "R_n(u)\\le B_n(|u|)",
+            "fallback": "Both signs use the same upper expression."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.tuned_bound",
+        "BanditRL.OnlineLower.horizon_guarantee",
+        "BanditRL.OnlineLower.tuned_ratio"
+      ],
+      "source_theorems": [
+        {
+          "label": "Rewrite the finite bound",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}\\epsilon+\\frac Ua\\Bigl(\\frac{n(aL)^2}{2}\\\\{}+\\ln\\frac{2U}{\\epsilon a}-1\\Bigr)=B_n(U)\\end{gathered}",
+          "fallback": "The upper expression after choosing the slope is exactly Bₙ.",
+          "plain": "The upper expression after choosing the slope is exactly Bₙ.",
+          "relationship": "Use the two half-logarithm identities and expand the reciprocal slope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix n > 1, L > 0 and ε > 0. Let z = ln n and a = √z/(L√n). Add the two scalar policies with slopes ±a and amounts ε/2. For U > 0 define D = UL√(nz) and c = ln(2UL/ε). Write Bₙ(U) = ε + (UL√n/√z)(z − (ln z)/2 + c − 1).",
+            "assumptions": "Let n > 1 and U, L, ε be positive.",
+            "parameters": "Use z = ln n, c = ln(2UL/ε) and the slope a for n.",
+            "guarantee": "The upper expression after choosing the slope is exactly Bₙ.",
+            "evaluation": "Can the same slope be used after time n?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an identity between formulas before any path is chosen."
+          }
+        },
+        {
+          "label": "One policy and two times",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}R_t(0)\\le\\epsilon\\quad(\\text{all }t)\\\\R_n(u)\\le B_n(|u|)\\quad(u\\ne0)\\end{gathered}",
+          "fallback": "For the same policy, every legal prefix satisfies the budget at zero and every legal length-n path satisfies the nonzero guarantee.",
+          "plain": "For the same policy, every legal prefix satisfies the budget at zero and every legal length-n path satisfies the nonzero guarantee.",
+          "relationship": "Use the general origin inequality at t and the positive-slope comparison at n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix n > 1, L > 0 and ε > 0. Let z = ln n and a = √z/(L√n). Add the two scalar policies with slopes ±a and amounts ε/2. For U > 0 define D = UL√(nz) and c = ln(2UL/ε). Write Bₙ(U) = ε + (UL√n/√z)(z − (ln z)/2 + c − 1).",
+            "assumptions": "Take n > 1 and L, ε positive. Require |gᵢ| ≤ L before the relevant time.",
+            "parameters": "The target fixes a. Each nonzero u sets U = |u| for the second bound.",
+            "guarantee": "For the same policy, every legal prefix satisfies the budget at zero and every legal length-n path satisfies the nonzero guarantee.",
+            "evaluation": "Can the same slope be used after time n?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The gradients must be legal up to t for the first clause and up to n for the second."
+          }
+        },
+        {
+          "label": "Normalized decomposition",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}\\frac{B_n}D=1+\\frac{\\epsilon}D\\\\{}-\\frac{\\ln z}{2z}+\\frac{c-1}z\\end{gathered}",
+          "fallback": "After division by the positive scale, three remainders accompany the leading one.",
+          "plain": "After division by the positive scale, three remainders accompany the leading one.",
+          "relationship": "Expand the square root of the product and divide each term by D.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix n > 1, L > 0 and ε > 0. Let z = ln n and a = √z/(L√n). Add the two scalar policies with slopes ±a and amounts ε/2. For U > 0 define D = UL√(nz) and c = ln(2UL/ε). Write Bₙ(U) = ε + (UL√n/√z)(z − (ln z)/2 + c − 1).",
+            "assumptions": "Let n > 1 and U, L be positive. The identity itself allows real ε.",
+            "parameters": "Write D = UL√(n ln n), z = ln n and c = ln(2UL/ε).",
+            "guarantee": "After division by the positive scale, three remainders accompany the leading one.",
+            "evaluation": "Can the same slope be used after time n?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebra in Lean uses total division and logarithm even for arbitrary real ε. The strategy statement requires ε positive."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A policy aimed at two rounds",
+        "intro": "Take n = 2, L = 1 and ε = 2. For a nonzero comparison use u = 1 or u = −1.",
+        "steps": [
+          {
+            "title": "Check the empty prefix",
+            "detail": "No costs have been incurred at time zero.",
+            "math": "R_0(0)=0\\le2",
+            "fallback": "The prefix guarantee includes zero rounds."
+          },
+          {
+            "title": "Compare both signs",
+            "detail": "If the first two gradients have magnitude at most one, the upper formula is the same for the two comparators.",
+            "math": "R_2(\\pm1)\\le B_2(1)",
+            "fallback": "The target is exactly two."
+          },
+          {
+            "title": "Continue once",
+            "detail": "If the third gradient is legal as well, keep the original parameter.",
+            "math": "R_3(0)\\le2",
+            "fallback": "The origin guarantee still uses the budget of the original run."
+          }
+        ],
+        "takeaway": "Changing the target can change the slope. At targets two and four the slopes agree. Extending a path with a fixed slope preserves the origin guarantee.",
+        "boundary": "Using B₃ at time three would require the proof with the slope selected for three."
+      },
+      "proof_bridge": {
+        "title": "Normalize the formula for the upper bound",
+        "summary": "For U and L positive, divide by D to expose the terms that remain after the leading one.",
+        "steps": [
+          {
+            "title": "Replace the reciprocal slope",
+            "detail": "The common multiplier of the fee and discount can be expressed using D.",
+            "math": "U/a=D/z",
+            "fallback": "The division is valid because n exceeds one."
+          },
+          {
+            "title": "Divide by the scale",
+            "detail": "The coefficient of z becomes one after normalization.",
+            "math": "\\frac{B_n}{D}=\\frac{\\epsilon}{D}+\\frac{z-\\tfrac12\\ln z+c-1}{z}",
+            "fallback": "The initial budget gives a separate term."
+          },
+          {
+            "title": "Expose the three remainders",
+            "detail": "Group the fixed-scale fee separately from the iterated logarithm.",
+            "math": "\\frac{B_n}D=1+\\frac{\\epsilon}D-\\frac{\\ln z}{2z}+\\frac{c-1}z",
+            "fallback": "This identity prepares the limiting argument."
+          }
+        ],
+        "boundary": "The displayed rate at n applies to every path with its first n gradients bounded. It gives no single-horizon choice that has this formula at all times."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-tuned-limit",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of the normalized upper limit"
+      },
+      "notation": [
+        {
+          "term": "K₁",
+          "meaning": "Uniform positive lower bound on εₙ."
+        },
+        {
+          "term": "K₂",
+          "meaning": "Uniform finite upper bound on εₙ."
+        },
+        {
+          "term": "Dₙ",
+          "meaning": "Positive scale for n above one."
+        },
+        {
+          "term": "Bₙ",
+          "meaning": "Explicit upper bound at the chosen time."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound each correction",
+        "kind": "the normalized upper limit",
+        "steps": [
+          {
+            "title": "Bound the initial amount",
+            "detail": "Divide the budget by a scale tending to infinity.",
+            "math": "0\\le\\epsilon_n/D_n\\le K_2/D_n",
+            "fallback": "The upper endpoint suffices for this part."
+          },
+          {
+            "title": "Bound the logarithmic fee",
+            "detail": "Use the monotonicity of the logarithm at the two endpoints.",
+            "math": "\\ln(2UL/K_2)\\le c_n\\le\\ln(2UL/K_1)",
+            "fallback": "Both bounds are fixed numbers."
+          },
+          {
+            "title": "Handle the remaining logarithm",
+            "detail": "Set z = ln n and use the growth of z relative to its logarithm.",
+            "math": "\\frac{\\ln z}{z}\\longrightarrow0",
+            "fallback": "The factor one half also preserves this limit."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.horizon_refund",
+        "BanditRL.OnlineLower.horizon_log_fee",
+        "BanditRL.OnlineLower.tuned_limit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Vanishing initial amount",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\epsilon_n/D_n\\longrightarrow0",
+          "fallback": "The normalized budget tends to zero.",
+          "plain": "The normalized budget tends to zero.",
+          "relationship": "Squeeze the positive numerator between the two fixed endpoints and divide by the growing scale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U and L positive. At target n use a budget εₙ with 0 < K₁ ≤ εₙ ≤ K₂. For the displayed ratios use n > 1. Write z = ln n, cₙ = ln(2UL/εₙ), Dₙ = UL√(nz) and Bₙ = εₙ + (UL√n/√z)(z − (ln z)/2 + cₙ − 1).",
+            "assumptions": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂ for all n.",
+            "parameters": "Use Dₙ = UL√(n ln n).",
+            "guarantee": "The normalized budget tends to zero.",
+            "evaluation": "Which term uses the positive lower bound on the budget?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The budget can vary with the target time."
+          }
+        },
+        {
+          "label": "Vanishing fee correction",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "(c_n-1)/\\ln n\\longrightarrow0",
+          "fallback": "The logarithmic fee minus one is negligible after division by ln n.",
+          "plain": "The logarithmic fee minus one is negligible after division by ln n.",
+          "relationship": "Use both budget bounds to trap the numerator between constants.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U and L positive. At target n use a budget εₙ with 0 < K₁ ≤ εₙ ≤ K₂. For the displayed ratios use n > 1. Write z = ln n, cₙ = ln(2UL/εₙ), Dₙ = UL√(nz) and Bₙ = εₙ + (UL√n/√z)(z − (ln z)/2 + cₙ − 1).",
+            "assumptions": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂ for all n.",
+            "parameters": "Write cₙ = ln(2UL/εₙ).",
+            "guarantee": "The logarithmic fee minus one is negligible after division by ln n.",
+            "evaluation": "Which term uses the positive lower bound on the budget?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "On the tail n > 1 the denominator is positive. Only the uniform budget bounds are needed to control the numerator."
+          }
+        },
+        {
+          "label": "Limit of the upper expression",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "B_n/D_n\\longrightarrow1",
+          "fallback": "The tuned scalar upper bound has leading coefficient one in this normalization.",
+          "plain": "The tuned scalar upper bound has leading coefficient one in this normalization.",
+          "relationship": "Use the exact decomposition and the three vanishing terms on the tail where n exceeds one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U and L positive. At target n use a budget εₙ with 0 < K₁ ≤ εₙ ≤ K₂. For the displayed ratios use n > 1. Write z = ln n, cₙ = ln(2UL/εₙ), Dₙ = UL√(nz) and Bₙ = εₙ + (UL√n/√z)(z − (ln z)/2 + cₙ − 1).",
+            "assumptions": "Fix positive U and L and keep each εₙ between K₁ > 0 and K₂.",
+            "parameters": "Take the limit over all natural horizons.",
+            "guarantee": "The tuned scalar upper bound has leading coefficient one in this normalization.",
+            "evaluation": "Which term uses the positive lower bound on the budget?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This limit does not concern realized regret or an optimizer."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A budget with two limit points",
+        "intro": "Take U = L = 1 and alternate between budgets one and four.",
+        "steps": [
+          {
+            "title": "Pick the two amounts",
+            "detail": "Every budget is positive and no larger than four.",
+            "math": "\\epsilon_{2j}=1,\\qquad\\epsilon_{2j+1}=4",
+            "fallback": "The sequence has no single limit."
+          },
+          {
+            "title": "Compute the fees",
+            "detail": "The values on the two subsequences have opposite signs.",
+            "math": "c_{2j}=\\ln2,\\qquad c_{2j+1}=-\\ln2",
+            "fallback": "The logarithmic fee remains bounded."
+          },
+          {
+            "title": "Normalize the correction",
+            "detail": "Divide by the growing logarithm of the target time.",
+            "math": "\\frac{|c_n-1|}{\\ln n}\\le\\frac{1+\\ln2}{\\ln n}",
+            "fallback": "The upper bound tends to zero."
+          }
+        ],
+        "takeaway": "Both subsequences give the same leading constant in the upper expression.",
+        "boundary": "If the budget approaches zero, the logarithmic numerator need no longer stay bounded."
+      },
+      "proof_bridge": {
+        "title": "Apply the exact ratio on a tail",
+        "summary": "After normalization the remaining logarithmic term depends on the horizon through ln n and ln ln n only.",
+        "steps": [
+          {
+            "title": "Write the ratio",
+            "detail": "Use the identity only when the time logarithm is positive.",
+            "math": "\\begin{gathered}\\frac{B_n}{D_n}=1+\\frac{\\epsilon_n}{D_n}\\\\{}-\\frac{\\ln z}{2z}+\\frac{c_n-1}{z}\\end{gathered}",
+            "fallback": "The leading term is one."
+          },
+          {
+            "title": "Take the correction limits",
+            "detail": "The two normalized budget terms and the ratio ln z / z vanish separately.",
+            "math": "(\\epsilon_n/D_n,\\ln z/z,(c_n-1)/z)\\to(0,0,0)",
+            "fallback": "No convergence of εₙ is used."
+          },
+          {
+            "title": "Combine the limits",
+            "detail": "Add the four limits using the identity for n above one.",
+            "math": "B_n/D_n\\longrightarrow1",
+            "fallback": "A finite initial segment does not change a limit."
+          }
+        ],
+        "boundary": "The limit concerns a sequence of upper bounds for policies tuned separately to each horizon. A path can have much smaller regret."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
     }
   ]
 }

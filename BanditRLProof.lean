@@ -1591,3 +1591,6 @@ import BanditRLProof.RL.ScalarAllHorizons
 import BanditRLProof.OnlineTiltChord
 import BanditRLProof.OnlineTiltPath
 import BanditRLProof.OnlineTiltRegret
+import BanditRLProof.OnlineHorizonTilt
+import BanditRLProof.OnlineTunedRate
+import BanditRLProof.OnlineTunedLimit

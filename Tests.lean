@@ -978,3 +978,6 @@ import Tests.ScalarAllHorizons
 import Tests.OnlineTiltChord
 import Tests.OnlineTiltPath
 import Tests.OnlineTiltRegret
+import Tests.OnlineHorizonTilt
+import Tests.OnlineTunedRate
+import Tests.OnlineTunedLimit

@@ -56096,6 +56096,174 @@
         "BanditRL.OnlineLower.tilt_tangent",
         "BanditRL.OnlineOrigin.signed_regret"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.horizon_tilt_pos",
+      "title": "Positive slope",
+      "chapter": "online-horizon-tilt",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The target-horizon slope is strictly positive.",
+      "math": "a=\\sqrt{\\ln n}/(L\\sqrt n)>0",
+      "intuition": "Use n > 1 to make ln n positive.",
+      "why": "The time discount at n and the logarithmic fee each contribute half of ln n. Only the fee depends on the budget and comparator magnitude.",
+      "position": "Positive slope",
+      "proof_idea": "Use n > 1 to make ln n positive.",
+      "lean_notes": "This is the premise needed for the nonzero comparator guarantee.",
+      "dependencies": [
+        "BanditRL.OnlineLower.horizonTilt"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.horizon_discount",
+      "title": "Time discount",
+      "chapter": "online-horizon-tilt",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The accumulated discount at the target equals half the logarithm of the horizon.",
+      "math": "n(aL)^2/2=(\\ln n)/2",
+      "intuition": "Cancel L and square the two positive square roots.",
+      "why": "The time discount at n and the logarithmic fee each contribute half of ln n. Only the fee depends on the budget and comparator magnitude.",
+      "position": "Time discount",
+      "proof_idea": "Cancel L and square the two positive square roots.",
+      "lean_notes": "The identity uses the same n in the slope and the time term.",
+      "dependencies": [
+        "BanditRL.OnlineLower.horizonTilt"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.horizon_charge",
+      "title": "Logarithmic fee",
+      "chapter": "online-horizon-tilt",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The fee contributes another half-logarithm and a subtractive log-log term.",
+      "math": "\\begin{gathered}\\ln\\frac{2U}{\\epsilon a}\\\\{}=\\tfrac12(z-\\ln z)+\\ln\\frac{2UL}{\\epsilon}\\end{gathered}",
+      "intuition": "Express the reciprocal slope as a ratio of positive square roots and expand the logarithm.",
+      "why": "The time discount at n and the logarithmic fee each contribute half of ln n. Only the fee depends on the budget and comparator magnitude.",
+      "position": "Logarithmic fee",
+      "proof_idea": "Express the reciprocal slope as a ratio of positive square roots and expand the logarithm.",
+      "lean_notes": "The comparator size enters this calculation after the action parameter has been selected.",
+      "dependencies": [
+        "BanditRL.OnlineLower.horizonTilt"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tuned_bound",
+      "title": "Rewrite the finite bound",
+      "chapter": "online-tuned-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The upper expression after choosing the slope is exactly Bₙ.",
+      "math": "\\begin{gathered}\\epsilon+\\frac Ua\\Bigl(\\frac{n(aL)^2}{2}\\\\{}+\\ln\\frac{2U}{\\epsilon a}-1\\Bigr)=B_n(U)\\end{gathered}",
+      "intuition": "Use the two half-logarithm identities and expand the reciprocal slope.",
+      "why": "The fixed policy respects its budget at zero on every legal prefix. Its explicit bound Bₙ for a nonzero comparator uses the chosen target n.",
+      "position": "Rewrite the finite bound",
+      "proof_idea": "Use the two half-logarithm identities and expand the reciprocal slope.",
+      "lean_notes": "This is an identity between formulas before any path is chosen.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tunedRate",
+        "BanditRL.OnlineLower.horizon_discount",
+        "BanditRL.OnlineLower.horizon_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.horizon_guarantee",
+      "title": "One policy and two times",
+      "chapter": "online-tuned-rate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For the same policy, every legal prefix satisfies the budget at zero and every legal length-n path satisfies the nonzero guarantee.",
+      "math": "\\begin{gathered}R_t(0)\\le\\epsilon\\quad(\\text{all }t)\\\\R_n(u)\\le B_n(|u|)\\quad(u\\ne0)\\end{gathered}",
+      "intuition": "Use the general origin inequality at t and the positive-slope comparison at n.",
+      "why": "The fixed policy respects its budget at zero on every legal prefix. Its explicit bound Bₙ for a nonzero comparator uses the chosen target n.",
+      "position": "One policy and two times",
+      "proof_idea": "Use the general origin inequality at t and the positive-slope comparison at n.",
+      "lean_notes": "The gradients must be legal up to t for the first clause and up to n for the second.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tiltPair",
+        "BanditRL.OnlineLower.tilt_safe",
+        "BanditRL.OnlineLower.horizon_tilt_pos",
+        "BanditRL.OnlineLower.tilt_regret",
+        "BanditRL.OnlineLower.tuned_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tuned_ratio",
+      "title": "Normalized decomposition",
+      "chapter": "online-tuned-rate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "After division by the positive scale, three remainders accompany the leading one.",
+      "math": "\\begin{gathered}\\frac{B_n}D=1+\\frac{\\epsilon}D\\\\{}-\\frac{\\ln z}{2z}+\\frac{c-1}z\\end{gathered}",
+      "intuition": "Expand the square root of the product and divide each term by D.",
+      "why": "The fixed policy respects its budget at zero on every legal prefix. Its explicit bound Bₙ for a nonzero comparator uses the chosen target n.",
+      "position": "Normalized decomposition",
+      "proof_idea": "Expand the square root of the product and divide each term by D.",
+      "lean_notes": "The algebra in Lean uses total division and logarithm even for arbitrary real ε. The strategy statement requires ε positive.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tunedRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.horizon_refund",
+      "title": "Vanishing initial amount",
+      "chapter": "online-tuned-limit",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The normalized budget tends to zero.",
+      "math": "\\epsilon_n/D_n\\longrightarrow0",
+      "intuition": "Squeeze the positive numerator between the two fixed endpoints and divide by the growing scale.",
+      "why": "The normalized upper expression tends to one. Each of its three correction terms vanishes even when the budgets have no limit.",
+      "position": "Vanishing initial amount",
+      "proof_idea": "Squeeze the positive numerator between the two fixed endpoints and divide by the growing scale.",
+      "lean_notes": "The budget can vary with the target time.",
+      "dependencies": [
+        "BanditRL.OnlineLower.rate_scale_top"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.horizon_log_fee",
+      "title": "Vanishing fee correction",
+      "chapter": "online-tuned-limit",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The logarithmic fee minus one is negligible after division by ln n.",
+      "math": "(c_n-1)/\\ln n\\longrightarrow0",
+      "intuition": "Use both budget bounds to trap the numerator between constants.",
+      "why": "The normalized upper expression tends to one. Each of its three correction terms vanishes even when the budgets have no limit.",
+      "position": "Vanishing fee correction",
+      "proof_idea": "Use both budget bounds to trap the numerator between constants.",
+      "lean_notes": "On the tail n > 1 the denominator is positive. Only the uniform budget bounds are needed to control the numerator.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tuned_limit",
+      "title": "Limit of the upper expression",
+      "chapter": "online-tuned-limit",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The tuned scalar upper bound has leading coefficient one in this normalization.",
+      "math": "B_n/D_n\\longrightarrow1",
+      "intuition": "Use the exact decomposition and the three vanishing terms on the tail where n exceeds one.",
+      "why": "The normalized upper expression tends to one. Each of its three correction terms vanishes even when the budgets have no limit.",
+      "position": "Limit of the upper expression",
+      "proof_idea": "Use the exact decomposition and the three vanishing terms on the tail where n exceeds one.",
+      "lean_notes": "This limit does not concern realized regret or an optimizer.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tuned_ratio",
+        "BanditRL.OnlineLower.horizon_refund",
+        "BanditRL.OnlineLower.horizon_log_fee"
+      ]
     }
   ]
 }
