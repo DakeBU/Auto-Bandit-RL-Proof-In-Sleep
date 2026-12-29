@@ -1644,3 +1644,5 @@ import BanditRLProof.RL.LinearSignComparator
 import BanditRLProof.RL.LinearSeedRisk
 import BanditRLProof.RL.LinearRiskIntegrable
 import BanditRLProof.RL.LinearRiskBound
+import BanditRLProof.RL.LinearSignInstance
+import BanditRLProof.RL.LinearSignLower

@@ -1031,3 +1031,5 @@ import Tests.LinearSignComparator
 import Tests.LinearSeedRisk
 import Tests.LinearRiskIntegrable
 import Tests.LinearRiskBound
+import Tests.LinearSignInstance
+import Tests.LinearSignLower

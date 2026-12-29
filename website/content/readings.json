@@ -171991,6 +171991,340 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-linear-sign-instance",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using one compact decision set with a sign reward law"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Set of paired actions."
+        },
+        {
+          "term": "ρ",
+          "meaning": "Distribution of the scaled paired parameter."
+        },
+        {
+          "term": "u",
+          "meaning": "Mean reward w dotted with x."
+        },
+        {
+          "term": "Y",
+          "meaning": "Sign with mean u for the selected action."
+        }
+      ],
+      "algorithm": {
+        "title": "Specify the instance for each dimension",
+        "kind": "one compact decision set with a sign reward law",
+        "steps": [
+          {
+            "title": "Choose the actions",
+            "detail": "Map the angle tuples to paired vectors with cosine and sine blocks.",
+            "math": "D=V(\\mathbb R^m)",
+            "fallback": "Here m is the integer part of d/2. A closed box has the same image."
+          },
+          {
+            "title": "Choose the prior",
+            "detail": "Take the distribution of the scaled vector W under the angle law π.",
+            "math": "\\rho=W_{\\#}\\pi",
+            "fallback": "The action set and prior depend only on d."
+          },
+          {
+            "title": "Choose the observation law",
+            "detail": "A sign has mean u when the positive sign has this probability.",
+            "math": "P(Y=1)=(1+u)/2",
+            "fallback": "Both possible observations lie in the interval from minus one to one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.pair_sign_instance"
+      ],
+      "source_theorems": [
+        {
+          "label": "Paired sign instance",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\operatorname{signInstance}(d,D,\\rho)",
+          "fallback": "D is nonempty and compact and ρ is a probability. Rewards lie in [−1,1]. For almost every parameter the greatest mean is one half and all feasible means have magnitude at most one half. Every such action gives a sign probability law with the linear mean and centered noise of mean zero and subgaussian proxy one.",
+          "plain": "D is nonempty and compact and ρ is a probability. Rewards lie in [−1,1]. For almost every parameter the greatest mean is one half and all feasible means have magnitude at most one half. Every such action gives a sign probability law with the linear mean and centered noise of mean zero and subgaussian proxy one.",
+          "relationship": "Combine the compact action and prior constructions with the common event for the mean and observation bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix d at least two. Use a paired vector for each tuple of angles, a scaled paired vector for the unknown parameter and signs for the observed rewards. D is the set of feasible actions and ρ the parameter law.",
+            "assumptions": "Use the paired actions and paired prior.",
+            "parameters": "Assume d at least two.",
+            "guarantee": "D is nonempty and compact and ρ is a probability. Rewards lie in [−1,1]. For almost every parameter the greatest mean is one half and all feasible means have magnitude at most one half. Every such action gives a sign probability law with the linear mean and centered noise of mean zero and subgaussian proxy one.",
+            "evaluation": "What must hold on the same full-measure event?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support bound refers to the reward. Centering can produce a residual of magnitude three halves."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why at least two coordinates are needed here",
+        "intro": "Compare the same paired construction in dimensions two and one.",
+        "steps": [
+          {
+            "title": "Use one full pair",
+            "detail": "In dimension two take the action with angle zero.",
+            "math": "x=(1,0),\\quad w=(1/2,0)",
+            "fallback": "The dot product reaches the required maximum."
+          },
+          {
+            "title": "Remove the pair",
+            "detail": "In dimension one every angle tuple is empty.",
+            "math": "m=\\lfloor1/2\\rfloor=0",
+            "fallback": "The only action is the zero vector."
+          },
+          {
+            "title": "Check the maximum",
+            "detail": "Every parameter has zero dot product with that action.",
+            "math": "\\max_{x\\in D}w\\cdot x=0",
+            "fallback": "This fails the required value one half."
+          }
+        ],
+        "takeaway": "The scalar test rules out this particular construction in dimension one.",
+        "boundary": "The test leaves the possibility of other one-dimensional instances to a separate analysis."
+      },
+      "proof_bridge": {
+        "title": "Combine the model properties",
+        "summary": "The proof first handles the set and probability measures, then the claims at a drawn parameter.",
+        "steps": [
+          {
+            "title": "Use compactness",
+            "detail": "The image of the bounded closed box is the full decision set.",
+            "math": "D=V([0,2\\pi]^m)",
+            "fallback": "The zero tuple witnesses nonemptiness."
+          },
+          {
+            "title": "Combine full-measure events",
+            "detail": "Take the intersection of the event for legal means and the event for the sign law.",
+            "math": "\\rho(E_1\\cap E_2)=1",
+            "fallback": "For each such parameter both conclusions hold for every feasible action."
+          },
+          {
+            "title": "Verify the centered noise",
+            "detail": "The conditional sign law gives mean u and centered noise with variance proxy one.",
+            "math": "\\mathbb E e^{t(Y-u)}\\le e^{t^2/2}",
+            "fallback": "The centering uses the current dot product."
+          }
+        ],
+        "boundary": "This establishes an instance. The risk inequality for its policies requires a separate proof."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-sign-lower",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the quantifiers for measurable seeded decisions"
+      },
+      "notation": [
+        {
+          "term": "ν",
+          "meaning": "Probability law of the seed."
+        },
+        {
+          "term": "X",
+          "meaning": "Action selected from the seed and old sign history."
+        },
+        {
+          "term": "T",
+          "meaning": "Lower threshold on the horizon."
+        },
+        {
+          "term": "B",
+          "meaning": "Pseudo-regret averaged over paths, seeds and parameters."
+        }
+      ],
+      "algorithm": {
+        "title": "Order the choices",
+        "kind": "the quantifiers for measurable seeded decisions",
+        "steps": [
+          {
+            "title": "Fix the instance",
+            "detail": "Choose D and ρ from the dimension.",
+            "math": "d\\ge2\\ \\longmapsto\\ (D,\\rho)",
+            "fallback": "Neither the policy nor the horizon enters this choice."
+          },
+          {
+            "title": "Allow a seeded rule",
+            "detail": "For every seed and old history the decision belongs to D.",
+            "math": "X(\\omega,h)\\in D",
+            "fallback": "For each fixed history the rule is measurable in the seed."
+          },
+          {
+            "title": "Set the horizon",
+            "detail": "Use a natural n satisfying the stated threshold.",
+            "math": "n\\ge T=\\max(256,d^2/16)",
+            "fallback": "The same instance applies to all such choices."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.sign_bound_rate",
+        "BanditRLProof.RL.AngularLower.pair_sign_policy",
+        "BanditRLProof.RL.AngularLower.seeded_vector_lower"
+      ],
+      "source_theorems": [
+        {
+          "label": "Threshold and constant",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "B\\ge d\\sqrt n/2500",
+          "fallback": "At every admissible horizon the seeded vector average satisfies the stated lower bound.",
+          "plain": "At every admissible horizon the seeded vector average satisfies the stated lower bound.",
+          "relationship": "Apply the stronger rate and decrease the coefficient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension d at least two choose the paired action set D and prior ρ. Then allow any independent seed law ν and any rule X measurable in the seed at each sign history, with values in D at every seed and history.",
+            "assumptions": "Use the paired instance, an independent seed probability and an everywhere feasible rule measurable in the seed at each history.",
+            "parameters": "Take d at least two and n at least the larger of 256 and d squared divided by sixteen.",
+            "guarantee": "At every admissible horizon the seeded vector average satisfies the stated lower bound.",
+            "evaluation": "Does changing the rule or horizon change the prior?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At equality in the threshold the estimate still applies."
+          }
+        },
+        {
+          "label": "Finite path and risk guarantees",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\operatorname{signPolicyBound}(d,D,\\rho,\\nu,X,n)",
+          "fallback": "For almost every w the seed risk is integrable and every seed has positive history weights, a length-n probability distribution and the prescribed next-sign ratios. The seed average is prior integrable and B is at least d times the square root of n divided by 2500.",
+          "plain": "For almost every w the seed risk is integrable and every seed has positive history weights, a length-n probability distribution and the prescribed next-sign ratios. The seed average is prior integrable and B is at least d times the square root of n divided by 2500.",
+          "relationship": "Use the full-measure parameter range for the path laws and add both integrability checks and the bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension d at least two choose the paired action set D and prior ρ. Then allow any independent seed law ν and any rule X measurable in the seed at each sign history, with values in D at every seed and history.",
+            "assumptions": "Use the paired instance and an independent seed law with a rule measurable at each history and feasible everywhere.",
+            "parameters": "Assume d at least two and a natural n at least T.",
+            "guarantee": "For almost every w the seed risk is integrable and every seed has positive history weights, a length-n probability distribution and the prescribed next-sign ratios. The seed average is prior integrable and B is at least d times the square root of n divided by 2500.",
+            "evaluation": "Does changing the rule or horizon change the prior?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All properties use the same D and ρ."
+          }
+        },
+        {
+          "label": "One instance for every admissible rule",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\exists D,\\rho\\quad\\forall \\nu,X,n",
+          "fallback": "For each permitted dimension there is a sign instance satisfying the path, integrability and risk guarantees for every allowed seed space, probability law, policy and horizon.",
+          "plain": "For each permitted dimension there is a sign instance satisfying the path, integrability and risk guarantees for every allowed seed space, probability law, policy and horizon.",
+          "relationship": "Choose D and ρ first and apply the preceding result after the other choices are made.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension d at least two choose the paired action set D and prior ρ. Then allow any independent seed law ν and any rule X measurable in the seed at each sign history, with values in D at every seed and history.",
+            "assumptions": "Use arbitrary independent seed probability spaces and rules measurable in the seed at every history and feasible everywhere.",
+            "parameters": "Take d at least two and any natural n at least T.",
+            "guarantee": "For each permitted dimension there is a sign instance satisfying the path, integrability and risk guarantees for every allowed seed space, probability law, policy and horizon.",
+            "evaluation": "Does changing the rule or horizon change the prior?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The parameter prior is fixed even though the policy and horizon can change the law of a path."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first admissible horizon in dimension 68",
+        "intro": "Compute the two parts of the threshold separately.",
+        "steps": [
+          {
+            "title": "Evaluate the dimension term",
+            "detail": "Divide the squared dimension by sixteen.",
+            "math": "68^2/16=289",
+            "fallback": "This exceeds the fixed cutoff."
+          },
+          {
+            "title": "Check the integer boundary",
+            "detail": "A horizon of 288 misses the threshold by one.",
+            "math": "288<289=T",
+            "fallback": "The next integer satisfies the condition with equality."
+          },
+          {
+            "title": "Read the bound",
+            "detail": "At 289 rounds the square root of n is 17.",
+            "math": "B\\ge68\\cdot17/2500",
+            "fallback": "The expectation uses the original fixed prior."
+          }
+        ],
+        "takeaway": "The threshold selects horizons for the statement. It does not require a new distribution.",
+        "boundary": "At dimension 64 the two threshold terms are equal and 256 rounds suffice."
+      },
+      "proof_bridge": {
+        "title": "Assemble the quantified statement",
+        "summary": "Let B use the supremum of the linear means over D as the per-round comparator.",
+        "steps": [
+          {
+            "title": "Relax the derived bound",
+            "detail": "The horizon condition gives a positive n with d squared at most 16n.",
+            "math": "\\frac{d\\sqrt n}{2500}\\le\\frac{d\\sqrt n}{20}\\le B",
+            "fallback": "Both denominators are positive and the numerator is nonnegative."
+          },
+          {
+            "title": "Check what is averaged",
+            "detail": "For almost every parameter and every seed the positive path masses give a probability at length n and the correct sign transitions.",
+            "math": "B=\\int\\!\\int G_n\\,d\\nu\\,d\\rho",
+            "fallback": "The inner risk G already averages over paths. The seed and prior integrals have separate integrability proofs."
+          },
+          {
+            "title": "Choose the witnesses first",
+            "detail": "Use the paired action set and prior before introducing the rule and horizon.",
+            "math": "\\exists D,\\rho\\quad\\forall \\nu,X,n",
+            "fallback": "The quantifiers range over arbitrary seed probability spaces, feasible measurable rules and admissible horizons."
+          }
+        ],
+        "boundary": "The statement assumes the specified seed representation and d at least two. General policy kernels and the scalar case require separate arguments."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }
