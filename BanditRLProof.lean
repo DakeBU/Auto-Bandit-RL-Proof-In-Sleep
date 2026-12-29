@@ -1618,3 +1618,6 @@ import BanditRLProof.RL.CircleMixed
 import BanditRLProof.RL.CirclePrior
 import BanditRLProof.RL.CircleSlices
 import BanditRLProof.RL.CircleAlignment
+import BanditRLProof.RL.AnglePathRisk
+import BanditRLProof.RL.AngleMoments
+import BanditRLProof.RL.AngleDeterministic

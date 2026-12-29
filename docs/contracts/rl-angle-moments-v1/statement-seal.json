@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using averages of second moments, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use one deterministic rule on sign histories. At time t, average first over t signs given the angles, then over independent uniform angles. Write g, v, j and c for the resulting means.",
+    "The range, spread, increment and mixed estimates require positive m."
+  ],
+  "representation": [
+    "These estimates constrain averages. They do not impose a separate lower bound on every individual gap.",
+    "All means use the same prior and deterministic rule."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.averaged_gap_range": {
+      "header": "theorem averaged_gap_range {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    (∫ θ, angularGap A θ t ∂angularPrior m) ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "011b1d3ccf9439421761ba7aa8e40700f2614d4f2d93e032a4b731aec800a315"
+    },
+    "BanditRLProof.RL.AngularLower.averaged_spread_le": {
+      "header": "theorem averaged_spread_le {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    (∫ θ, angularSpread A θ t ∂angularPrior m) ≤\n      4*m*(∫ θ, angularGap A θ t ∂angularPrior m)",
+      "sha256": "a5090bebdf26b4909af92e8b393fc57711dcf367b4792a48086d20d3d7f4d4e2"
+    },
+    "BanditRLProof.RL.AngularLower.averaged_info_start": {
+      "header": "theorem averaged_info_start {m : ℕ} (A : List Bool → Fin m → ℝ) :\n    (∫ θ, angularInfo A θ 0 ∂angularPrior m) = 0",
+      "sha256": "113e95e0cb028a5f25e381c468307c2baf0ec8c743e88ffe1dbc8db93a80e724"
+    },
+    "BanditRLProof.RL.AngularLower.averaged_info_step": {
+      "header": "theorem averaged_info_step {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    3*m*((∫ θ, angularInfo A θ (t+1) ∂angularPrior m) -\n      (∫ θ, angularInfo A θ t ∂angularPrior m)) ≤ 4*(∫ θ, angularGap A θ t ∂angularPrior m)",
+      "sha256": "a5b7e446020dc2a868ebcc6972bfdb70760a0d268543f3012488bc33e43c9907"
+    },
+    "BanditRLProof.RL.AngularLower.averaged_young": {
+      "header": "theorem averaged_young {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t n : ℕ) :\n    2*Real.sqrt n*m*((m:ℝ)-2*m*(∫ θ, angularGap A θ t ∂angularPrior m)) ≤\n      (n:ℝ)*(∫ θ, angularSpread A θ t ∂angularPrior m) +\n      (m:ℝ)^2*(∫ θ, angularInfo A θ t ∂angularPrior m)",
+      "sha256": "705344b606e065e6f496de788160aeea32abe02c21c75834353f88b5ae98e104"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AngleMoments.lean": "0ba5fb92ed390d5947bb21036f9ac770b540d3c7ad4829dd1142db302af9e208"
+  },
+  "blind_packet_sha256": "a1a2ce6e3694cad50e22ce56f1b24b4212b9c86c9ef06f1713d869e7d3e8ba64",
+  "packet_digests": [
+    "a1a2ce6e3694cad50e22ce56f1b24b4212b9c86c9ef06f1713d869e7d3e8ba64"
+  ],
+  "reviewed_statement": "theorem averaged_gap_range {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    (∫ θ, angularGap A θ t ∂angularPrior m) ∈ Set.Icc (0:ℝ) 1\n\ntheorem averaged_spread_le {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    (∫ θ, angularSpread A θ t ∂angularPrior m) ≤\n      4*m*(∫ θ, angularGap A θ t ∂angularPrior m)\n\ntheorem averaged_info_start {m : ℕ} (A : List Bool → Fin m → ℝ) :\n    (∫ θ, angularInfo A θ 0 ∂angularPrior m) = 0\n\ntheorem averaged_info_step {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    3*m*((∫ θ, angularInfo A θ (t+1) ∂angularPrior m) -\n      (∫ θ, angularInfo A θ t ∂angularPrior m)) ≤ 4*(∫ θ, angularGap A θ t ∂angularPrior m)\n\ntheorem averaged_young {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t n : ℕ) :\n    2*Real.sqrt n*m*((m:ℝ)-2*m*(∫ θ, angularGap A θ t ∂angularPrior m)) ≤\n      (n:ℝ)*(∫ θ, angularSpread A θ t ∂angularPrior m) +\n      (m:ℝ)^2*(∫ θ, angularInfo A θ t ∂angularPrior m)",
+  "correspondence": "The prior makes the alignment identity available for these moments."
+}

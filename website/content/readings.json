@@ -166617,6 +166617,627 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-angle-path-risk",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the gap along a sign path"
+      },
+      "notation": [
+        {
+          "term": "D(h)",
+          "meaning": "Cumulative gap along h."
+        },
+        {
+          "term": "p(h)",
+          "meaning": "Probability of h at the chosen parameter."
+        },
+        {
+          "term": "Gₜ",
+          "meaning": "Expected next gap given a run of t signs, averaged over those runs."
+        },
+        {
+          "term": "Rₙ",
+          "meaning": "Mean of D over complete paths of length n."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the path in chronological order",
+        "kind": "the gap along a sign path",
+        "steps": [
+          {
+            "title": "Start with no observations",
+            "detail": "The rule can already choose its first action.",
+            "math": "D([])=0",
+            "fallback": "No past round has contributed a gap."
+          },
+          {
+            "title": "Charge the action at the prefix",
+            "detail": "For the new sign b, take the gap at the older history h.",
+            "math": "D(b::h)=D(h)+r(h)",
+            "fallback": "Both signs lead to the same increment."
+          },
+          {
+            "title": "Weight the completed paths",
+            "detail": "The probabilities depend on the rule and on the hidden angles.",
+            "math": "R_n=\\sum_{\\ell(h)=n}p(h)D(h)",
+            "fallback": "The expected value sums over all complete histories."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angle_risk_step",
+        "BanditRLProof.RL.AngularLower.angle_risk_sum",
+        "BanditRLProof.RL.AngularLower.angle_risk_bounds",
+        "BanditRLProof.RL.AngularLower.angle_risk_continuous"
+      ],
+      "source_theorems": [
+        {
+          "label": "One more observation",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R_{t+1}=R_t+G_t",
+          "fallback": "Extending the horizon by one adds the expected gap at time t.",
+          "plain": "Extending the horizon by one adds the expected gap at time t.",
+          "relationship": "Group the two extensions of each prefix.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the hidden angles and a deterministic rule A. A history stores the most recent sign first. For m positive, r(h) is the optimal mean of one half minus the mean reward of A(h). Some algebraic identities also cover m equal to zero by the formal division convention.",
+            "assumptions": "The same deterministic rule is used at every prefix.",
+            "parameters": "Time t and dimension m are arbitrary natural numbers.",
+            "guarantee": "Extending the horizon by one adds the expected gap at time t.",
+            "evaluation": "Why does summing over complete paths give the sum of the expected gaps at their prefixes?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The most recent sign occupies the first slot."
+          }
+        },
+        {
+          "label": "Sum of expected gaps",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R_n=\\sum_{t<n}G_t",
+          "fallback": "The risk is the sum of the expected gaps before each sign.",
+          "plain": "The risk is the sum of the expected gaps before each sign.",
+          "relationship": "Induct on the length using zero risk for the empty history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the hidden angles and a deterministic rule A. A history stores the most recent sign first. For m positive, r(h) is the optimal mean of one half minus the mean reward of A(h). Some algebraic identities also cover m equal to zero by the formal division convention.",
+            "assumptions": "Hold the rule and parameter fixed.",
+            "parameters": "The horizon may be zero.",
+            "guarantee": "The risk is the sum of the expected gaps before each sign.",
+            "evaluation": "Why does summing over complete paths give the sum of the expected gaps at their prefixes?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal history contributes no extra decision."
+          }
+        },
+        {
+          "label": "Risk range",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "0\\le R_n\\le n",
+          "fallback": "The risk lies between zero and the number of rounds.",
+          "plain": "The risk lies between zero and the number of rounds.",
+          "relationship": "Bound each expected gap by zero and one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the hidden angles and a deterministic rule A. A history stores the most recent sign first. For m positive, r(h) is the optimal mean of one half minus the mean reward of A(h). Some algebraic identities also cover m equal to zero by the formal division convention.",
+            "assumptions": "Assume m is positive.",
+            "parameters": "The parameter and horizon are arbitrary.",
+            "guarantee": "The risk lies between zero and the number of rounds.",
+            "evaluation": "Why does summing over complete paths give the sum of the expected gaps at their prefixes?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This estimate uses a positive number of pairs."
+          }
+        },
+        {
+          "label": "Continuous risk",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R_n\\in C(\\mathbb R^m,\\mathbb R)",
+          "fallback": "The risk is continuous in the hidden angles.",
+          "plain": "The risk is continuous in the hidden angles.",
+          "relationship": "Sum the continuous gap functions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the hidden angles and a deterministic rule A. A history stores the most recent sign first. For m positive, r(h) is the optimal mean of one half minus the mean reward of A(h). Some algebraic identities also cover m equal to zero by the formal division convention.",
+            "assumptions": "Use a deterministic rule on sign histories.",
+            "parameters": "Both m and n can be zero.",
+            "guarantee": "The risk is continuous in the hidden angles.",
+            "evaluation": "Why does summing over complete paths give the sum of the expected gaps at their prefixes?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rule is fixed for this comparison."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A minus followed by a plus",
+        "intro": "Read the final list [+, −] from right to left to reconstruct the actions.",
+        "steps": [
+          {
+            "title": "Choose the first action",
+            "detail": "The negative sign is still unknown.",
+            "math": "a_0=A([])",
+            "fallback": "The first gap is r([])."
+          },
+          {
+            "title": "Use the first sign",
+            "detail": "After seeing the minus, the rule chooses again.",
+            "math": "a_1=A([-])",
+            "fallback": "The eventual plus cannot affect this choice."
+          },
+          {
+            "title": "Collect both gaps",
+            "detail": "The plus is at the head of the final list.",
+            "math": "D([+,-])=r([])+r([-])",
+            "fallback": "Changing only the plus to a minus leaves this sum unchanged."
+          }
+        ],
+        "takeaway": "Each gap uses a conditional mean at the time of action.",
+        "boundary": "Realized signs can change later actions even when they leave the current gap unchanged."
+      },
+      "proof_bridge": {
+        "title": "Group by the last observation",
+        "summary": "A path of length t + 1 has a unique last sign and an older history of length t.",
+        "steps": [
+          {
+            "title": "Combine sibling probabilities",
+            "detail": "The two sign probabilities conditional on the prefix sum to one.",
+            "math": "p(+::h)+p(-::h)=p(h)",
+            "fallback": "Their common path cost can be factored out."
+          },
+          {
+            "title": "Separate past and current loss",
+            "detail": "Sum the contribution of each prefix.",
+            "math": "R_{t+1}=R_t+G_t",
+            "fallback": "The extra term uses the distribution before the new sign."
+          },
+          {
+            "title": "Iterate from zero",
+            "detail": "The initial path has zero cost.",
+            "math": "R_n=\\sum_{t<n}G_t",
+            "fallback": "For positive m, each summand lies between zero and one."
+          }
+        ],
+        "boundary": "This expectation fixes the hidden parameter. The prior is applied in a separate step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-moments",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using averages of second moments"
+      },
+      "notation": [
+        {
+          "term": "gₜ",
+          "meaning": "Average reward gap."
+        },
+        {
+          "term": "vₜ",
+          "meaning": "Mean of the sum of squared sines."
+        },
+        {
+          "term": "jₜ",
+          "meaning": "Mean of the sum of squared scores."
+        },
+        {
+          "term": "cₜ",
+          "meaning": "Mean of the sum of sine times score."
+        }
+      ],
+      "algorithm": {
+        "title": "Average the single-round estimates",
+        "kind": "averages of second moments",
+        "steps": [
+          {
+            "title": "Measure misalignment",
+            "detail": "A squared sine can be bounded using the gap of its cosine from one.",
+            "math": "v_t\\le 4m g_t",
+            "fallback": "The bound includes all m angle pairs."
+          },
+          {
+            "title": "Track accumulated information",
+            "detail": "A score increment has conditional mean zero.",
+            "math": "3m(j_{t+1}-j_t)\\le4g_t",
+            "fallback": "The estimate concerns the change in the mean square."
+          },
+          {
+            "title": "Recover the mixed term",
+            "detail": "Integrating by parts gives the mean alignment.",
+            "math": "c_t=m-2m g_t",
+            "fallback": "The same gap appears in all three relations."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.averaged_gap_range",
+        "BanditRLProof.RL.AngularLower.averaged_spread_le",
+        "BanditRLProof.RL.AngularLower.averaged_info_start",
+        "BanditRLProof.RL.AngularLower.averaged_info_step",
+        "BanditRLProof.RL.AngularLower.averaged_young"
+      ],
+      "source_theorems": [
+        {
+          "label": "Mean gap in range",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "0\\le g_t\\le1",
+          "fallback": "The mean gap stays in the unit interval.",
+          "plain": "The mean gap stays in the unit interval.",
+          "relationship": "Integrate both bounds on the expected gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one deterministic rule on sign histories. At time t, average first over t signs given the angles, then over independent uniform angles. Write g, v, j and c for the resulting means.",
+            "assumptions": "Use a positive number m of pairs.",
+            "parameters": "The rule and time t are arbitrary.",
+            "guarantee": "The mean gap stays in the unit interval.",
+            "evaluation": "Which quantities carry information from earlier rounds into the current inequality?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The prior has total mass one."
+          }
+        },
+        {
+          "label": "Mean spread",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v_t\\le 4m g_t",
+          "fallback": "Four times m times the mean gap bounds the mean squared sine sum.",
+          "plain": "Four times m times the mean gap bounds the mean squared sine sum.",
+          "relationship": "Integrate the inequality for the spread.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one deterministic rule on sign histories. At time t, average first over t signs given the angles, then over independent uniform angles. Write g, v, j and c for the resulting means.",
+            "assumptions": "Assume m is positive.",
+            "parameters": "Use the same time and rule for both means.",
+            "guarantee": "Four times m times the mean gap bounds the mean squared sine sum.",
+            "evaluation": "Which quantities carry information from earlier rounds into the current inequality?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both sides are continuous in the hidden angles."
+          }
+        },
+        {
+          "label": "Initial information",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "j_0=0",
+          "fallback": "The initial squared score has zero mean.",
+          "plain": "The initial squared score has zero mean.",
+          "relationship": "Integrate its zero value at the empty history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one deterministic rule on sign histories. At time t, average first over t signs given the angles, then over independent uniform angles. Write g, v, j and c for the resulting means.",
+            "assumptions": "There are no observations yet.",
+            "parameters": "The number of pairs can be any natural number.",
+            "guarantee": "The initial squared score has zero mean.",
+            "evaluation": "Which quantities carry information from earlier rounds into the current inequality?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality also holds for zero pairs."
+          }
+        },
+        {
+          "label": "Mean information increment",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "3m(j_{t+1}-j_t)\\le4g_t",
+          "fallback": "The current gap limits the rise in the average squared score.",
+          "plain": "The current gap limits the rise in the average squared score.",
+          "relationship": "Integrate the increment and use linearity for the difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one deterministic rule on sign histories. At time t, average first over t signs given the angles, then over independent uniform angles. Write g, v, j and c for the resulting means.",
+            "assumptions": "Take m positive and a fixed deterministic rule.",
+            "parameters": "The time t can be zero.",
+            "guarantee": "The current gap limits the rise in the average squared score.",
+            "evaluation": "Which quantities carry information from earlier rounds into the current inequality?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The gap uses the action before sign t + 1."
+          }
+        },
+        {
+          "label": "Average of the square inequality",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "2\\sqrt n\\,m c_t\\le n v_t+m^2j_t",
+          "fallback": "With cₜ equal to m minus twice m times the mean gap, the two second moments bound the scaled mixed moment.",
+          "plain": "With cₜ equal to m minus twice m times the mean gap, the two second moments bound the scaled mixed moment.",
+          "relationship": "Use the coefficient √n and substitute the averaged alignment.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use one deterministic rule on sign histories. At time t, average first over t signs given the angles, then over independent uniform angles. Write g, v, j and c for the resulting means.",
+            "assumptions": "Take m positive and use the uniform product prior.",
+            "parameters": "Both t and n are natural numbers.",
+            "guarantee": "With cₜ equal to m minus twice m times the mean gap, the two second moments bound the scaled mixed moment.",
+            "evaluation": "Which quantities carry information from earlier rounds into the current inequality?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scale n is independent of the time t."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One pair at the first decision",
+        "intro": "For m equal to one the initial mean gap is one half.",
+        "steps": [
+          {
+            "title": "Read the starting score",
+            "detail": "An empty history has zero score.",
+            "math": "j_0=0",
+            "fallback": "Its squared norm has zero expectation."
+          },
+          {
+            "title": "Insert the average gap",
+            "detail": "Use the information estimate at t equal to zero.",
+            "math": "3j_1\\le4g_0=2",
+            "fallback": "The factor m has become one."
+          },
+          {
+            "title": "Bound the next mean square",
+            "detail": "Divide both sides by three.",
+            "math": "j_1\\le2/3",
+            "fallback": "This gives an upper bound after one sign."
+          }
+        ],
+        "takeaway": "A single observation has limited expected squared score.",
+        "boundary": "An upper bound on the mean square allows different values on the two branches."
+      },
+      "proof_bridge": {
+        "title": "Use a weighted square",
+        "summary": "Choose any natural scale n, independently of the current time t.",
+        "steps": [
+          {
+            "title": "Compare one sine with one score",
+            "detail": "Use y for a sine and s for its score component.",
+            "math": "(\\sqrt n\\,y-ms)^2\\ge0",
+            "fallback": "Expand and move the mixed product to the left."
+          },
+          {
+            "title": "Sum and average",
+            "detail": "The quantities are integrable under the prior.",
+            "math": "2\\sqrt n\\,m c_t\\le n v_t+m^2j_t",
+            "fallback": "The same scale is used on every coordinate."
+          },
+          {
+            "title": "Substitute the alignment identity",
+            "detail": "Replace the mixed term by the mean gap.",
+            "math": "2\\sqrt n\\,m^2(1-2g_t)\\le n v_t+m^2j_t",
+            "fallback": "The lower bound will use this estimate over many times."
+          }
+        ],
+        "boundary": "These estimates constrain averages. They do not impose a separate lower bound on every individual gap."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-deterministic",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a lower bound for deterministic angular rules"
+      },
+      "notation": [
+        {
+          "term": "Π",
+          "meaning": "Product prior on m angles."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "Prior mean of the expected gap at time t."
+        },
+        {
+          "term": "jₜ",
+          "meaning": "Average squared score at time t."
+        },
+        {
+          "term": "Bₙ",
+          "meaning": "The sum of gₜ over t below n."
+        }
+      ],
+      "algorithm": {
+        "title": "Pass from a rule to numerical sequences",
+        "kind": "a lower bound for deterministic angular rules",
+        "steps": [
+          {
+            "title": "Choose the number of angles",
+            "detail": "Use integer division even for an odd dimension.",
+            "math": "m=\\lfloor d/2\\rfloor",
+            "fallback": "For d at least two, we have 2m ≤ d ≤ 3m."
+          },
+          {
+            "title": "Average the cumulative risk",
+            "detail": "Interchange the finite sum and the prior integral.",
+            "math": "\\mathbb E_\\Pi R_n=\\sum_{t<n}g_t=B_n",
+            "fallback": "Every term is integrable."
+          },
+          {
+            "title": "Apply the dimension estimate",
+            "detail": "For n positive and d² no larger than 16n, use the three moment bounds.",
+            "math": "B_n\\ge d\\sqrt n/20",
+            "fallback": "This holds for every deterministic rule in the model."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angle_integrated",
+        "BanditRLProof.RL.AngularLower.angle_model_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrated cumulative risk",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_\\Pi R_n=\\sum_{t<n}g_t",
+          "fallback": "The mean cumulative risk equals the sum of the prior means of the expected gaps.",
+          "plain": "The mean cumulative risk equals the sum of the prior means of the expected gaps.",
+          "relationship": "Use the risk sum formula and integrate the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For dimension d at least two, use m equal to the integer part of d/2. A deterministic rule maps each past sign string to m action angles. Its risk Rₙ at θ is the expected cumulative gap over n observations.",
+            "assumptions": "The rule is deterministic and the prior is uniform on the box.",
+            "parameters": "The natural numbers m and n may be zero.",
+            "guarantee": "The mean cumulative risk equals the sum of the prior means of the expected gaps.",
+            "evaluation": "How large must the average risk be when the number of rounds reaches the dimension threshold?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity alone needs no dimension threshold."
+          }
+        },
+        {
+          "label": "Dimension lower bound",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_\\Pi R_n\\ge d\\sqrt n/20",
+          "fallback": "Every deterministic rule on m angle pairs has average risk at least d√n/20 in the stated range.",
+          "plain": "Every deterministic rule on m angle pairs has average risk at least d√n/20 in the stated range.",
+          "relationship": "Use the integrated risk identity and the numerical rate lemma.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For dimension d at least two, use m equal to the integer part of d/2. A deterministic rule maps each past sign string to m action angles. Its risk Rₙ at θ is the expected cumulative gap over n observations.",
+            "assumptions": "Require d ≥ 2, n ≥ 1 and d² ≤ 16n.",
+            "parameters": "Take m equal to the integer part of d/2.",
+            "guarantee": "Every deterministic rule on m angle pairs has average risk at least d√n/20 in the stated range.",
+            "evaluation": "How large must the average risk be when the number of rounds reaches the dimension threshold?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion includes odd dimensions and equality at d² = 16n."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A dimension at the horizon threshold",
+        "intro": "Choose d equal to 64 and n equal to 256.",
+        "steps": [
+          {
+            "title": "Count angle pairs",
+            "detail": "Split the dimension into pairs.",
+            "math": "m=32",
+            "fallback": "The dimension is even."
+          },
+          {
+            "title": "Check the threshold",
+            "detail": "Equality in the horizon condition is allowed.",
+            "math": "64^2=4096=16\\cdot256",
+            "fallback": "There are enough observations to apply the estimate."
+          },
+          {
+            "title": "Evaluate the bound",
+            "detail": "The square root of 256 is 16.",
+            "math": "\\mathbb E_\\Pi R_{256}\\ge 64\\cdot16/20=51.2",
+            "fallback": "The lower bound is below the risk ceiling of 256."
+          }
+        ],
+        "takeaway": "The threshold can be tight while the risk inequality has slack.",
+        "boundary": "With d equal to three and one round, the same estimate gives 3/20, while the exact average gap is one half."
+      },
+      "proof_bridge": {
+        "title": "Why small gaps cannot persist",
+        "summary": "The numerical argument uses the information bound at each earlier time and the mixed inequality on the current round.",
+        "steps": [
+          {
+            "title": "Accumulate the increments",
+            "detail": "The initial squared score vanishes.",
+            "math": "3m j_t\\le4\\sum_{i<t}g_i",
+            "fallback": "A small cumulative gap limits the available information."
+          },
+          {
+            "title": "Control the two second moments",
+            "detail": "Use the spread bound and the prefix estimate for t below n.",
+            "math": "n v_t+m^2j_t\\le4nm g_t+4m B_n/3",
+            "fallback": "Here vₜ is the average sum of squared sines."
+          },
+          {
+            "title": "Sum the mixed estimates",
+            "detail": "The scale condition gives m at most twice the square root of n.",
+            "math": "2m\\le d\\le3m,\\quad m\\le2\\sqrt n",
+            "fallback": "The numerical lemma combines these comparisons to obtain the stated constant."
+          }
+        ],
+        "boundary": "This lesson establishes a prior average bound for deterministic angular rules. Extending the argument to the full strategy class of Theorem 5.5 is a separate formalization task."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

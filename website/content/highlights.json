@@ -57700,6 +57700,224 @@
         "BanditRLProof.RL.AngularLower.angular_cosine_sum",
         "BanditRLProof.RL.AngularLower.angular_probability"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angle_risk_step",
+      "title": "One more observation",
+      "chapter": "rl-angle-path-risk",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Extending the horizon by one adds the expected gap at time t.",
+      "math": "R_{t+1}=R_t+G_t",
+      "intuition": "Group the two extensions of each prefix.",
+      "why": "The last sign can influence the next decision. Its two possible values share the same gap on the round that produced it.",
+      "position": "One more observation",
+      "proof_idea": "Group the two extensions of each prefix.",
+      "lean_notes": "The most recent sign occupies the first slot.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.anglePathGap",
+        "BanditRLProof.RL.AngularLower.angleRisk",
+        "BanditRLProof.RL.AngularLower.angular_mass_split"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angle_risk_sum",
+      "title": "Sum of expected gaps",
+      "chapter": "rl-angle-path-risk",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The risk is the sum of the expected gaps before each sign.",
+      "math": "R_n=\\sum_{t<n}G_t",
+      "intuition": "Induct on the length using zero risk for the empty history.",
+      "why": "The last sign can influence the next decision. Its two possible values share the same gap on the round that produced it.",
+      "position": "Sum of expected gaps",
+      "proof_idea": "Induct on the length using zero risk for the empty history.",
+      "lean_notes": "The terminal history contributes no extra decision.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angle_risk_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angle_risk_bounds",
+      "title": "Risk range",
+      "chapter": "rl-angle-path-risk",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The risk lies between zero and the number of rounds.",
+      "math": "0\\le R_n\\le n",
+      "intuition": "Bound each expected gap by zero and one.",
+      "why": "The last sign can influence the next decision. Its two possible values share the same gap on the round that produced it.",
+      "position": "Risk range",
+      "proof_idea": "Bound each expected gap by zero and one.",
+      "lean_notes": "This estimate uses a positive number of pairs.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angle_risk_sum",
+        "BanditRLProof.RL.AngularLower.angular_gap_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angle_risk_continuous",
+      "title": "Continuous risk",
+      "chapter": "rl-angle-path-risk",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The risk is continuous in the hidden angles.",
+      "math": "R_n\\in C(\\mathbb R^m,\\mathbb R)",
+      "intuition": "Sum the continuous gap functions.",
+      "why": "The last sign can influence the next decision. Its two possible values share the same gap on the round that produced it.",
+      "position": "Continuous risk",
+      "proof_idea": "Sum the continuous gap functions.",
+      "lean_notes": "The rule is fixed for this comparison.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angle_risk_sum",
+        "BanditRLProof.RL.AngularLower.gap_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.averaged_gap_range",
+      "title": "Mean gap in range",
+      "chapter": "rl-angle-moments",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The mean gap stays in the unit interval.",
+      "math": "0\\le g_t\\le1",
+      "intuition": "Integrate both bounds on the expected gap.",
+      "why": "The spread of the sines and the growth of the squared score are both bounded by the current gap. A square inequality relates these quantities to alignment.",
+      "position": "Mean gap in range",
+      "proof_idea": "Integrate both bounds on the expected gap.",
+      "lean_notes": "The prior has total mass one.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_gap_range",
+        "BanditRLProof.RL.AngularLower.angular_probability",
+        "BanditRLProof.RL.AngularLower.angular_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.averaged_spread_le",
+      "title": "Mean spread",
+      "chapter": "rl-angle-moments",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Four times m times the mean gap bounds the mean squared sine sum.",
+      "math": "v_t\\le 4m g_t",
+      "intuition": "Integrate the inequality for the spread.",
+      "why": "The spread of the sines and the growth of the squared score are both bounded by the current gap. A square inequality relates these quantities to alignment.",
+      "position": "Mean spread",
+      "proof_idea": "Integrate the inequality for the spread.",
+      "lean_notes": "Both sides are continuous in the hidden angles.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_spread_le",
+        "BanditRLProof.RL.AngularLower.spread_continuous",
+        "BanditRLProof.RL.AngularLower.gap_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.averaged_info_start",
+      "title": "Initial information",
+      "chapter": "rl-angle-moments",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The initial squared score has zero mean.",
+      "math": "j_0=0",
+      "intuition": "Integrate its zero value at the empty history.",
+      "why": "The spread of the sines and the growth of the squared score are both bounded by the current gap. A square inequality relates these quantities to alignment.",
+      "position": "Initial information",
+      "proof_idea": "Integrate its zero value at the empty history.",
+      "lean_notes": "This equality also holds for zero pairs.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_info_start"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.averaged_info_step",
+      "title": "Mean information increment",
+      "chapter": "rl-angle-moments",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The current gap limits the rise in the average squared score.",
+      "math": "3m(j_{t+1}-j_t)\\le4g_t",
+      "intuition": "Integrate the increment and use linearity for the difference.",
+      "why": "The spread of the sines and the growth of the squared score are both bounded by the current gap. A square inequality relates these quantities to alignment.",
+      "position": "Mean information increment",
+      "proof_idea": "Integrate the increment and use linearity for the difference.",
+      "lean_notes": "The gap uses the action before sign t + 1.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_info_step",
+        "BanditRLProof.RL.AngularLower.info_continuous",
+        "BanditRLProof.RL.AngularLower.gap_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.averaged_young",
+      "title": "Average of the square inequality",
+      "chapter": "rl-angle-moments",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "With cₜ equal to m minus twice m times the mean gap, the two second moments bound the scaled mixed moment.",
+      "math": "2\\sqrt n\\,m c_t\\le n v_t+m^2j_t",
+      "intuition": "Use the coefficient √n and substitute the averaged alignment.",
+      "why": "The spread of the sines and the growth of the squared score are both bounded by the current gap. A square inequality relates these quantities to alignment.",
+      "position": "Average of the square inequality",
+      "proof_idea": "Use the coefficient √n and substitute the averaged alignment.",
+      "lean_notes": "The scale n is independent of the time t.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_mixed_le",
+        "BanditRLProof.RL.AngularLower.averaged_alignment",
+        "BanditRLProof.RL.AngularLower.mixed_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angle_integrated",
+      "title": "Integrated cumulative risk",
+      "chapter": "rl-angle-deterministic",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The mean cumulative risk equals the sum of the prior means of the expected gaps.",
+      "math": "\\mathbb E_\\Pi R_n=\\sum_{t<n}g_t",
+      "intuition": "Use the risk sum formula and integrate the finite sum.",
+      "why": "Information gained early can improve later decisions, but the moment estimates charge that information to earlier gaps. Combining them gives a lower bound on the average risk.",
+      "position": "Integrated cumulative risk",
+      "proof_idea": "Use the risk sum formula and integrate the finite sum.",
+      "lean_notes": "This identity alone needs no dimension threshold.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angle_risk_sum",
+        "BanditRLProof.RL.AngularLower.gap_continuous",
+        "BanditRLProof.RL.AngularLower.angular_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angle_model_rate",
+      "title": "Dimension lower bound",
+      "chapter": "rl-angle-deterministic",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every deterministic rule on m angle pairs has average risk at least d√n/20 in the stated range.",
+      "math": "\\mathbb E_\\Pi R_n\\ge d\\sqrt n/20",
+      "intuition": "Use the integrated risk identity and the numerical rate lemma.",
+      "why": "Information gained early can improve later decisions, but the moment estimates charge that information to earlier gaps. Combining them gives a lower bound on the average risk.",
+      "position": "Dimension lower bound",
+      "proof_idea": "Use the integrated risk identity and the numerical rate lemma.",
+      "lean_notes": "The conclusion includes odd dimensions and equality at d² = 16n.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angle_integrated",
+        "BanditRLProof.RL.AngularLower.angular_rate",
+        "BanditRLProof.RL.AngularLower.averaged_gap_range",
+        "BanditRLProof.RL.AngularLower.averaged_spread_le",
+        "BanditRLProof.RL.AngularLower.averaged_info_start",
+        "BanditRLProof.RL.AngularLower.averaged_info_step",
+        "BanditRLProof.RL.AngularLower.averaged_young"
+      ]
     }
   ]
 }

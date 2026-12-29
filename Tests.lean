@@ -1005,3 +1005,6 @@ import Tests.CircleMixed
 import Tests.CirclePrior
 import Tests.CircleSlices
 import Tests.CircleAlignment
+import Tests.AnglePathRisk
+import Tests.AngleMoments
+import Tests.AngleDeterministic
