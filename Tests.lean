@@ -1061,3 +1061,6 @@ import Tests.OnlineHintRegret
 import Tests.OnlinePowerContact
 import Tests.OnlinePowerSupport
 import Tests.OnlinePowerStrong
+import Tests.OnlineFixedExponential
+import Tests.OnlineExponentialPath
+import Tests.OnlineExponentialLoss

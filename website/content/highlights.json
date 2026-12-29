@@ -61155,6 +61155,181 @@
         "BanditRL.OnlineConvex.coord_square_differentiable",
         "BanditRL.OnlineConvex.strong_gap"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial",
+      "title": "Equal initial weights",
+      "chapter": "online-fixed-exponential",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every existing coordinate has initial mass one divided by the dimension.",
+      "math": "P_{0,j}=1/d",
+      "intuition": "Expand the softmax at the empty sum.",
+      "why": "A coordinate with a high fee loses weight relative to a cheaper coordinate. Dividing by the sum of the new weights keeps the total at one.",
+      "position": "Equal initial weights",
+      "proof_idea": "Expand the softmax at the empty sum.",
+      "lean_notes": "A specified coordinate already witnesses a positive dimension.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egPredict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_prefix",
+      "title": "Only strictly earlier fees matter",
+      "chapter": "online-fixed-exponential",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Two histories agreeing before the current round produce the same prediction at that round.",
+      "math": "g_{<t}=b_{<t}\\Rightarrow P_t(g)=P_t(b)",
+      "intuition": "Compare every summand in the two past scores.",
+      "why": "A coordinate with a high fee loses weight relative to a cheaper coordinate. Dividing by the sum of the new weights keeps the total at one.",
+      "position": "Only strictly earlier fees matter",
+      "proof_idea": "Compare every summand in the two past scores.",
+      "lean_notes": "Neither the current fee nor future fees enter the sum.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egScores",
+        "BanditRL.OnlineEntropy.KLBoundary.egPredict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step",
+      "title": "Exponentiated gradient update",
+      "chapter": "online-fixed-exponential",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The next probability is the previous one times its exponential factor, divided by the sum of these products.",
+      "math": "P_{t+1,j}=\\frac{P_{t,j} e^{-\\eta g_{t,j}}}{Z_t}",
+      "intuition": "Append one score and cancel the positive normalizer.",
+      "why": "A coordinate with a high fee loses weight relative to a cheaper coordinate. Dividing by the sum of the new weights keeps the total at one.",
+      "position": "Exponentiated gradient update",
+      "proof_idea": "Append one score and cancel the positive normalizer.",
+      "lean_notes": "The book uses a positive rate. The update identity also holds for any real parameter in the shared representation.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egPredict",
+        "BanditRLProof.StochasticGradientBandit.softmaxProbability"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_run_exists",
+      "title": "Existence for a finite horizon",
+      "chapter": "online-exponential-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Some feedback sequence makes the predictor a run with the prescribed losses.",
+      "math": "\\exists g,\\quad \\mathrm{Run}(\\eta,\\ell,P(g),g,T)",
+      "intuition": "Extend a shorter sequence and use the strict prefix property at the new time.",
+      "why": "Choose a supporting vector after playing the current point. This choice preserves all predictions through the current round. Once the feedback sequence is fixed, the normalized update determines the path through its last point.",
+      "position": "Existence for a finite horizon",
+      "proof_idea": "Extend a shorter sequence and use the strict prefix property at the new time.",
+      "lean_notes": "The support assumption is relative to the simplex and includes its boundary.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_prefix",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_run_predict",
+      "title": "Every run follows the scores",
+      "chapter": "online-exponential-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every run has the same predictions as the cumulative scores of its recorded vectors, including the final point.",
+      "math": "x_t=P_t(g)\\quad(t\\le T)",
+      "intuition": "Induct from the uniform start and use the normalized update.",
+      "why": "Choose a supporting vector after playing the current point. This choice preserves all predictions through the current round. Once the feedback sequence is fixed, the normalized update determines the path through its last point.",
+      "position": "Every run follows the scores",
+      "proof_idea": "Induct from the uniform start and use the normalized update.",
+      "lean_notes": "Different supporting vectors can produce different future points.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egRun",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_run_feasible",
+      "title": "Strictly positive coordinates",
+      "chapter": "online-exponential-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each point through the terminal update is feasible, each component is positive and the next normalization sum is positive.",
+      "math": "x_t\\in\\Delta,\\quad x_{t,j}>0,\\quad Z_t>0",
+      "intuition": "Use the score representation and positivity of real exponentials.",
+      "why": "Choose a supporting vector after playing the current point. This choice preserves all predictions through the current round. Once the feedback sequence is fixed, the normalized update determines the path through its last point.",
+      "position": "Strictly positive coordinates",
+      "proof_idea": "Use the score representation and positivity of real exponentials.",
+      "lean_notes": "At the terminal index this holds for any extension of the feedback sequence. The run requires no observation there.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_predict",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_run_linear",
+      "title": "From loss to linear regret",
+      "chapter": "online-exponential-loss",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Cumulative loss regret is at most the sum of the linear differences between the score predictions and the comparator.",
+      "math": "R\\le\\sum_{t<T}g_t\\cdot(P_t(g)-u)",
+      "intuition": "Apply the support inequality at the played point and identify it with the score prediction.",
+      "why": "Each squared fee is multiplied by the probability assigned to its coordinate when the fee was incurred. For nonnegative feedback, the resulting sum controls regret without a uniform upper bound on the fees.",
+      "position": "From loss to linear regret",
+      "proof_idea": "Apply the support inequality at the played point and identify it with the score prediction.",
+      "lean_notes": "The support comparison permits signed feedback.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_predict",
+        "BanditRL.OnlineEntropy.KLBoundary.egRun"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_run_weighted",
+      "title": "The weighted regret bound",
+      "chapter": "online-exponential-loss",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Regret against any fixed comparator is bounded by log dimension divided by the rate plus half the rate times the sum of the probability weighted second moments.",
+      "math": "R\\le\\frac{\\log d}{\\eta}+\\frac{\\eta}{2}\\sum_{t<T}V_t",
+      "intuition": "Apply the entropy estimate at reciprocal scale and use the entropy range of the comparator.",
+      "why": "Each squared fee is multiplied by the probability assigned to its coordinate when the fee was incurred. For nonnegative feedback, the resulting sum controls regret without a uniform upper bound on the fees.",
+      "position": "The weighted regret bound",
+      "proof_idea": "Apply the entropy estimate at reciprocal scale and use the entropy range of the comparator.",
+      "lean_notes": "Only selected feedback before the horizon needs to be nonnegative. Zero rounds give zero regret.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_linear",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_predict",
+        "BanditRL.OnlineEntropy.KLBoundary.weighted_regret",
+        "BanditRL.OnlineEntropy.KLBoundary.entropy_range"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.KLBoundary.eg_run_square",
+      "title": "Compare to a uniform bound",
+      "chapter": "online-exponential-loss",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "If every absolute fee in one played round is at most L, the weighted second moment in that round is at most L squared.",
+      "math": "|g_{t,j}|\\le L\\ \\forall j\\Rightarrow V_t\\le L^2",
+      "intuition": "Bound each square separately and use nonnegativity and unit mass.",
+      "why": "Each squared fee is multiplied by the probability assigned to its coordinate when the fee was incurred. For nonnegative feedback, the resulting sum controls regret without a uniform upper bound on the fees.",
+      "position": "Compare to a uniform bound",
+      "proof_idea": "Bound each square separately and use nonnegativity and unit mass.",
+      "lean_notes": "This one-round comparison permits either sign. The cumulative bound has a separate sign requirement.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.KLBoundary.egRun",
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
     }
   ]
 }

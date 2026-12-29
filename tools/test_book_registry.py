@@ -32,6 +32,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-mirror-protocol", "online-mirror-interior", "online-mirror-attainment", "online-mirror-bound", "online-mirror-play", "online-mirror-regret", "online-mirror-adaptive",
     "online-taylor-segment", "online-taylor-endpoint", "online-hessian-metric", "online-mirror-boundary", "online-mirror-local",
     "online-power-contact", "online-power-support", "online-power-strong",
+    "online-fixed-exponential", "online-exponential-path", "online-exponential-loss",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6245,6 +6246,29 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exponentiatedgradient_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-fixed-exponential", (
+                "eg_fixed_initial", "eg_fixed_prefix", "eg_fixed_step",
+            )),
+            ("online-exponential-path", (
+                "eg_run_exists", "eg_run_predict", "eg_run_feasible",
+                "egRun",
+            )),
+            ("online-exponential-loss", (
+                "eg_run_linear", "eg_run_weighted", "eg_run_square",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEntropy.KLBoundary." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

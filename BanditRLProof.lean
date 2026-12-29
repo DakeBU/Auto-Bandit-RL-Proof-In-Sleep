@@ -1674,3 +1674,6 @@ import BanditRLProof.OnlineHintRegret
 import BanditRLProof.OnlinePowerContact
 import BanditRLProof.OnlinePowerSupport
 import BanditRLProof.OnlinePowerStrong
+import BanditRLProof.OnlineFixedExponential
+import BanditRLProof.OnlineExponentialPath
+import BanditRLProof.OnlineExponentialLoss

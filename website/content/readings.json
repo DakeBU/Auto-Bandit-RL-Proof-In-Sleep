@@ -177749,6 +177749,603 @@
           "sections": "The conclusion of the proof"
         }
       ]
+    },
+    {
+      "slug": "online-fixed-exponential",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 80 / PDF p. 92",
+        "pdf_page": 92,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.2, the normalized update"
+      },
+      "notation": [
+        {
+          "term": "η",
+          "meaning": "The fixed learning rate."
+        },
+        {
+          "term": "g",
+          "meaning": "The feedback vectors, indexed from round zero."
+        },
+        {
+          "term": "P",
+          "meaning": "The probability vector obtained by normalizing the exponentials of the scores."
+        },
+        {
+          "term": "Z",
+          "meaning": "The sum of the updated weights."
+        }
+      ],
+      "algorithm": {
+        "title": "Update one probability vector",
+        "kind": "The exponential update",
+        "steps": [
+          {
+            "title": "Start with equal weights",
+            "detail": "The empty history gives the same score to every coordinate.",
+            "math": "P_{0,j}=1/d",
+            "fallback": "Before the first round, use a uniform distribution."
+          },
+          {
+            "title": "Apply the new fee",
+            "detail": "Multiply each probability by its exponential factor.",
+            "math": "w_j=P_{t,j}e^{-\\eta g_{t,j}}",
+            "fallback": "The multiplier is positive even for a negative fee."
+          },
+          {
+            "title": "Normalize",
+            "detail": "Divide by the total of the updated weights.",
+            "math": "P_{t+1,j}=w_j/\\sum_i w_i",
+            "fallback": "The new probabilities sum to one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_prefix",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equal initial weights",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "P_{0,j}=1/d",
+          "fallback": "Every existing coordinate has initial mass one divided by the dimension.",
+          "plain": "Every existing coordinate has initial mass one divided by the dimension.",
+          "relationship": "Expand the softmax at the empty sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Distribute one unit among d coordinates. At round t the prediction uses scores from rounds strictly before t. The algorithm uses a fixed positive learning rate.",
+            "assumptions": "The scale is the reciprocal of a fixed real parameter.",
+            "parameters": "Take a natural dimension, a vector sequence and one coordinate.",
+            "guarantee": "Every existing coordinate has initial mass one divided by the dimension.",
+            "evaluation": "Which observation first changes the prediction at round t plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A specified coordinate already witnesses a positive dimension."
+          }
+        },
+        {
+          "label": "Only strictly earlier fees matter",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "g_{<t}=b_{<t}\\Rightarrow P_t(g)=P_t(b)",
+          "fallback": "Two histories agreeing before the current round produce the same prediction at that round.",
+          "plain": "Two histories agreeing before the current round produce the same prediction at that round.",
+          "relationship": "Compare every summand in the two past scores.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Distribute one unit among d coordinates. At round t the prediction uses scores from rounds strictly before t. The algorithm uses a fixed positive learning rate.",
+            "assumptions": "The two sequences agree at every earlier round.",
+            "parameters": "Fix the rate, dimension and a natural time index.",
+            "guarantee": "Two histories agreeing before the current round produce the same prediction at that round.",
+            "evaluation": "Which observation first changes the prediction at round t plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Neither the current fee nor future fees enter the sum."
+          }
+        },
+        {
+          "label": "Exponentiated gradient update",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "P_{t+1,j}=\\frac{P_{t,j} e^{-\\eta g_{t,j}}}{Z_t}",
+          "fallback": "The next probability is the previous one times its exponential factor, divided by the sum of these products.",
+          "plain": "The next probability is the previous one times its exponential factor, divided by the sum of these products.",
+          "relationship": "Append one score and cancel the positive normalizer.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Distribute one unit among d coordinates. At round t the prediction uses scores from rounds strictly before t. The algorithm uses a fixed positive learning rate.",
+            "assumptions": "The dimension is positive. The normalizer is the sum over all coordinates.",
+            "parameters": "Choose a fixed rate, a sequence, a round and a coordinate.",
+            "guarantee": "The next probability is the previous one times its exponential factor, divided by the sum of these products.",
+            "evaluation": "Which observation first changes the prediction at round t plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The book uses a positive rate. The update identity also holds for any real parameter in the shared representation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A three-to-one split",
+        "intro": "Take two coordinates, a unit step and fees of zero and log three. Start with equal probabilities.",
+        "steps": [
+          {
+            "title": "Find the multipliers",
+            "detail": "The second multiplier is one third.",
+            "math": "e^0=1,\\quad e^{-\\log 3}=1/3",
+            "fallback": "The first multiplier is one."
+          },
+          {
+            "title": "Compute the total",
+            "detail": "The two unnormalized weights are one half and one sixth.",
+            "math": "Z=1/2+1/6=2/3",
+            "fallback": "The total is two thirds."
+          },
+          {
+            "title": "Read the odds",
+            "detail": "One half divided by two thirds gives three quarters.",
+            "math": "P_1=(3/4,1/4)",
+            "fallback": "The first coordinate now has three times the mass of the second."
+          }
+        ],
+        "takeaway": "The fee at round zero changes the prediction at round one. Changing the fee at round one leaves that same prediction intact.",
+        "boundary": "These identities extend algebraically to a zero step. At zero the distribution stays uniform. Algorithm 6.2 requires a positive step."
+      },
+      "proof_bridge": {
+        "title": "Cancel the old denominator",
+        "summary": "Express the prediction through the existing softmax construction at constant scale equal to the reciprocal learning rate.",
+        "steps": [
+          {
+            "title": "Identify the score",
+            "detail": "Only earlier vectors enter this sum.",
+            "math": "s_{t,j}=-\\eta\\sum_{i<t}g_{i,j}",
+            "fallback": "Add fees up to the preceding round and multiply by minus the rate."
+          },
+          {
+            "title": "Append one term",
+            "detail": "Exponentiating a sum gives a product.",
+            "math": "e^{s_{t+1,j}}=e^{s_{t,j}}e^{-\\eta g_{t,j}}",
+            "fallback": "One new factor contains all the new feedback."
+          },
+          {
+            "title": "Remove a common factor",
+            "detail": "Write the old normalizer as C. Both numerator and denominator contain its reciprocal.",
+            "math": "\\frac{a/C}{b/C}=\\frac{a}{b}",
+            "fallback": "The sum of the old exponentials is positive."
+          }
+        ],
+        "boundary": "These are identities for a given feedback sequence. A loss model must still explain how each feedback vector is obtained."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "sections": "Deriving the exponential factors"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 81 / PDF p. 93",
+          "pdf_page": 93,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+          "sections": "The weighted regret bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-exponential-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 80 / PDF p. 92",
+        "pdf_page": 92,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.2, feedback along the run"
+      },
+      "notation": [
+        {
+          "term": "Δ",
+          "meaning": "Nonnegative vectors with coordinate sum one."
+        },
+        {
+          "term": "x",
+          "meaning": "The points in the run, including the final update."
+        },
+        {
+          "term": "P",
+          "meaning": "The predictor obtained from earlier feedback."
+        },
+        {
+          "term": "T",
+          "meaning": "The number of losses. The final point has index T."
+        }
+      ],
+      "algorithm": {
+        "title": "Extend a run by one round",
+        "kind": "A legal sequence of decisions",
+        "steps": [
+          {
+            "title": "Play the current point",
+            "detail": "Use only the already chosen vectors.",
+            "math": "x_t=P_t(g)",
+            "fallback": "At round zero the point is uniform."
+          },
+          {
+            "title": "Observe a supporting vector",
+            "detail": "Its affine lower bound must hold everywhere in the simplex.",
+            "math": "\\ell_t(u)\\ge\\ell_t(x_t)+g_t\\cdot(u-x_t)",
+            "fallback": "At the chosen point the lower bound is exact."
+          },
+          {
+            "title": "Store the feedback",
+            "detail": "Replace slot t of the sequence by the observed vector, obtaining b.",
+            "math": "P_i(b)=P_i(g)\\quad(i\\le t)",
+            "fallback": "Every prediction up to and including this action stays fixed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_exists",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_predict",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_feasible"
+      ],
+      "source_theorems": [
+        {
+          "label": "Existence for a finite horizon",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "\\exists g,\\quad \\mathrm{Run}(\\eta,\\ell,P(g),g,T)",
+          "fallback": "Some feedback sequence makes the predictor a run with the prescribed losses.",
+          "plain": "Some feedback sequence makes the predictor a run with the prescribed losses.",
+          "relationship": "Extend a shorter sequence and use the strict prefix property at the new time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A run starts at the uniform point of a nonempty simplex. At each played point a vector supports the current loss throughout the closed simplex. The rate is fixed and positive.",
+            "assumptions": "Each loss has a supporting vector at every feasible point. The fixed rate is positive.",
+            "parameters": "Take positive dimension, arbitrary losses and a finite horizon.",
+            "guarantee": "Some feedback sequence makes the predictor a run with the prescribed losses.",
+            "evaluation": "Which existence assumption is needed to construct feedback, and which facts can be checked on a given path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support assumption is relative to the simplex and includes its boundary."
+          }
+        },
+        {
+          "label": "Every run follows the scores",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "x_t=P_t(g)\\quad(t\\le T)",
+          "fallback": "Every run has the same predictions as the cumulative scores of its recorded vectors, including the final point.",
+          "plain": "Every run has the same predictions as the cumulative scores of its recorded vectors, including the final point.",
+          "relationship": "Induct from the uniform start and use the normalized update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A run starts at the uniform point of a nonempty simplex. At each played point a vector supports the current loss throughout the closed simplex. The rate is fixed and positive.",
+            "assumptions": "A run records the initial distribution, support and updates.",
+            "parameters": "Fix a positive dimension and an index from zero through the horizon.",
+            "guarantee": "Every run has the same predictions as the cumulative scores of its recorded vectors, including the final point.",
+            "evaluation": "Which existence assumption is needed to construct feedback, and which facts can be checked on a given path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Different supporting vectors can produce different future points."
+          }
+        },
+        {
+          "label": "Strictly positive coordinates",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "x_t\\in\\Delta,\\quad x_{t,j}>0,\\quad Z_t>0",
+          "fallback": "Each point through the terminal update is feasible, each component is positive and the next normalization sum is positive.",
+          "plain": "Each point through the terminal update is feasible, each component is positive and the next normalization sum is positive.",
+          "relationship": "Use the score representation and positivity of real exponentials.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A run starts at the uniform point of a nonempty simplex. At each played point a vector supports the current loss throughout the closed simplex. The rate is fixed and positive.",
+            "assumptions": "The dimension is positive and the sequence is a run.",
+            "parameters": "Choose a time through the terminal index. Z is the sum of the updated weights.",
+            "guarantee": "Each point through the terminal update is feasible, each component is positive and the next normalization sum is positive.",
+            "evaluation": "Which existence assumption is needed to construct feedback, and which facts can be checked on a given path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At the terminal index this holds for any extension of the feedback sequence. The run requires no observation there."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds with the same relative cost",
+        "intro": "Charge log three per unit on the second coordinate in both rounds. Use a unit step. A linear loss supplies the same supporting vector everywhere.",
+        "steps": [
+          {
+            "title": "Start the run",
+            "detail": "The first point has equal weights.",
+            "math": "x_0=(1/2,1/2)",
+            "fallback": "Each coordinate holds one half."
+          },
+          {
+            "title": "Play the second round",
+            "detail": "The odds for the first coordinate are three to one.",
+            "math": "x_1=(3/4,1/4)",
+            "fallback": "The second loss is evaluated at this point."
+          },
+          {
+            "title": "Keep the terminal point",
+            "detail": "A further factor of one third on the second coordinate changes the odds to nine to one.",
+            "math": "x_2=(9/10,1/10)",
+            "fallback": "The terminal distribution remains strictly positive."
+          }
+        ],
+        "takeaway": "Two rounds yield three points. Only the first two points incur a loss.",
+        "boundary": "With no rounds the same convention leaves just the uniform initial point. A positive denominator at the terminal point is an algebraic fact for any extra vector."
+      },
+      "proof_bridge": {
+        "title": "Construct a run and identify its actions",
+        "summary": "The construction assumes support is available at every feasible point of each round. To identify a given run, use only its recorded choices.",
+        "steps": [
+          {
+            "title": "Start the induction",
+            "detail": "With zero rounds there are no support conditions to discharge.",
+            "math": "P_0(g)_j=1/d",
+            "fallback": "Any placeholder sequence gives the same initial point."
+          },
+          {
+            "title": "Extend the history",
+            "detail": "Choose a vector at the current predictor and overwrite one slot.",
+            "math": "b_t\\in\\partial_{\\Delta}\\ell_t(P_t(g))",
+            "fallback": "All earlier support conditions remain true."
+          },
+          {
+            "title": "Identify the resulting path",
+            "detail": "Induction with the common update also identifies any run with the same past feedback.",
+            "math": "x_i=P_i(g)\\quad(0\\le i\\le T)",
+            "fallback": "This includes the last point produced by the updates."
+          }
+        ],
+        "boundary": "Supporting vectors can be nonunique. The construction proves existence for a finite horizon and does not specify a computable rule for choosing among them."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "sections": "The exponential update"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 81 / PDF p. 93",
+          "pdf_page": 93,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+          "sections": "Using selected feedback"
+        }
+      ]
+    },
+    {
+      "slug": "online-exponential-loss",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 81 / PDF p. 93",
+        "pdf_page": 93,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (6.12), the weighted second moment"
+      },
+      "notation": [
+        {
+          "term": "R",
+          "meaning": "The sum of the played losses minus the losses at the fixed comparator."
+        },
+        {
+          "term": "u",
+          "meaning": "One fixed probability vector, possibly a vertex."
+        },
+        {
+          "term": "V",
+          "meaning": "In one round, the sum of squared feedback components weighted by the played probabilities."
+        },
+        {
+          "term": "η",
+          "meaning": "The same positive learning rate at every round."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the cost of one round",
+        "kind": "Regret with probability weights",
+        "steps": [
+          {
+            "title": "Fix the comparator",
+            "detail": "Use the same point in every support inequality.",
+            "math": "r_t=\\ell_t(x_t)-\\ell_t(u)",
+            "fallback": "A comparator can have zero coordinates."
+          },
+          {
+            "title": "Weight the squares",
+            "detail": "Use the probabilities before observing the new feedback.",
+            "math": "V_t=\\sum_j x_{t,j}g_{t,j}^2",
+            "fallback": "A small probability reduces the contribution of a large fee."
+          },
+          {
+            "title": "Accumulate the bound",
+            "detail": "For nonnegative feedback add the initial entropy term.",
+            "math": "R\\le\\frac{\\log d}{\\eta}+\\frac{\\eta}{2}\\sum_{t<T}V_t",
+            "fallback": "The second term is half the rate times the sum of the weighted squares."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_linear",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_weighted",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_run_square"
+      ],
+      "source_theorems": [
+        {
+          "label": "From loss to linear regret",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "math": "R\\le\\sum_{t<T}g_t\\cdot(P_t(g)-u)",
+          "fallback": "Cumulative loss regret is at most the sum of the linear differences between the score predictions and the comparator.",
+          "plain": "Cumulative loss regret is at most the sum of the linear differences between the score predictions and the comparator.",
+          "relationship": "Apply the support inequality at the played point and identify it with the score prediction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use any run of exponentiated gradient on a nonempty simplex with a fixed positive rate. Measure cumulative loss against one fixed point of the closed simplex.",
+            "assumptions": "Take a run and a fixed comparator in the closed simplex.",
+            "parameters": "Choose a positive dimension, a positive rate and any finite horizon.",
+            "guarantee": "Cumulative loss regret is at most the sum of the linear differences between the score predictions and the comparator.",
+            "evaluation": "How does the probability on a costly coordinate affect its contribution to the bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support comparison permits signed feedback."
+          }
+        },
+        {
+          "label": "The weighted regret bound",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+          "math": "R\\le\\frac{\\log d}{\\eta}+\\frac{\\eta}{2}\\sum_{t<T}V_t",
+          "fallback": "Regret against any fixed comparator is bounded by log dimension divided by the rate plus half the rate times the sum of the probability weighted second moments.",
+          "plain": "Regret against any fixed comparator is bounded by log dimension divided by the rate plus half the rate times the sum of the probability weighted second moments.",
+          "relationship": "Apply the entropy estimate at reciprocal scale and use the entropy range of the comparator.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use any run of exponentiated gradient on a nonempty simplex with a fixed positive rate. Measure cumulative loss against one fixed point of the closed simplex.",
+            "assumptions": "Every component of the selected feedback is nonnegative at every round before the horizon. The comparator lies in the closed simplex.",
+            "parameters": "Use positive dimension, one positive rate and a finite horizon. V weights the squared components by the current probabilities.",
+            "guarantee": "Regret against any fixed comparator is bounded by log dimension divided by the rate plus half the rate times the sum of the probability weighted second moments.",
+            "evaluation": "How does the probability on a costly coordinate affect its contribution to the bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only selected feedback before the horizon needs to be nonnegative. Zero rounds give zero regret."
+          }
+        },
+        {
+          "label": "Compare to a uniform bound",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=93",
+          "math": "|g_{t,j}|\\le L\\ \\forall j\\Rightarrow V_t\\le L^2",
+          "fallback": "If every absolute fee in one played round is at most L, the weighted second moment in that round is at most L squared.",
+          "plain": "If every absolute fee in one played round is at most L, the weighted second moment in that round is at most L squared.",
+          "relationship": "Bound each square separately and use nonnegativity and unit mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use any run of exponentiated gradient on a nonempty simplex with a fixed positive rate. Measure cumulative loss against one fixed point of the closed simplex.",
+            "assumptions": "Use a run and a common bound on the absolute feedback components in the chosen round.",
+            "parameters": "Choose a positive dimension and one played round strictly before the horizon.",
+            "guarantee": "If every absolute fee in one played round is at most L, the weighted second moment in that round is at most L squared.",
+            "evaluation": "How does the probability on a costly coordinate affect its contribution to the bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This one-round comparison permits either sign. The cumulative bound has a separate sign requirement."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rounds against a free coordinate",
+        "intro": "Use a unit rate. Coordinate one is free. Coordinate two costs log three per unit. Select the linear fee vector itself as feedback in both rounds. Compare to the vertex that places everything on the free coordinate.",
+        "steps": [
+          {
+            "title": "Add the paid losses",
+            "detail": "The second coordinate receives half the mass and then one quarter.",
+            "math": "R=(1/2+1/4)\\log 3",
+            "fallback": "The comparator pays nothing."
+          },
+          {
+            "title": "Add the weighted squares",
+            "detail": "The probabilities enter linearly even though the fees are squared.",
+            "math": "V_0+V_1=\\tfrac34(\\log 3)^2",
+            "fallback": "The factor is three quarters."
+          },
+          {
+            "title": "Apply the factor of one half",
+            "detail": "There are two coordinates.",
+            "math": "\\tfrac34\\log 3\\le\\log 2+\\tfrac38(\\log 3)^2",
+            "fallback": "The quadratic contribution has coefficient three eighths."
+          }
+        ],
+        "takeaway": "Replacing each weighted square by the largest square would give two copies of the squared fee. The actual weights give three quarters of a copy.",
+        "boundary": "The sign assumption matters. In eight dimensions take one round and a unit step. Choose both the linear fee vector and the feedback to be minus seven on the first coordinate and zero elsewhere. Against the first vertex regret is 49/8, but the displayed bound would be at most 97/16."
+      },
+      "proof_bridge": {
+        "title": "From support to the weighted bound",
+        "summary": "At a positive horizon the shared entropy estimate applies to the linear losses. Use the constant scale equal to the reciprocal rate.",
+        "steps": [
+          {
+            "title": "Move the support term",
+            "detail": "Reverse the displacement to upper bound the actual loss difference.",
+            "math": "r_t\\le g_t\\cdot(x_t-u)",
+            "fallback": "This step allows either sign."
+          },
+          {
+            "title": "Use the entropy range",
+            "detail": "Let H denote the sum of each probability times its logarithm, with zero terms contributing zero.",
+            "math": "H(u)+\\log d\\le\\log d",
+            "fallback": "The initial term is at most log dimension divided by the rate."
+          },
+          {
+            "title": "Read the coefficient",
+            "detail": "The shared weighted estimate divides the square by twice the scale a.",
+            "math": "a=1/\\eta,\\qquad 1/(2a)=\\eta/2",
+            "fallback": "The estimate uses nonnegative feedback. For zero rounds use log d at least zero."
+          }
+        ],
+        "boundary": "The proof uses the existing entropy estimate in place of the printed Hessian argument. The signed variant in the following paragraph has a step restriction and a larger coefficient."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=92",
+          "sections": "Algorithm 6.2"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=91",
+          "sections": "Where the update comes from"
+        }
+      ]
     }
   ]
 }

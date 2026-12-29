@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (6.12), the weighted second moment, printed p. 81 / PDF p. 93",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=93"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use any run of exponentiated gradient on a nonempty simplex with a fixed positive rate. Measure cumulative loss against one fixed point of the closed simplex.",
+    "Only the weighted regret bound requires nonnegative components. All three results allow a fixed positive step of arbitrary size."
+  ],
+  "representation": [
+    "The proof uses the existing entropy estimate in place of the printed Hessian argument. The signed variant in the following paragraph has a step restriction and a larger coefficient.",
+    "Use a simplex support at each played point. The entropy proof gives the same bound as the source by a different argument."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.KLBoundary.eg_run_linear": {
+      "header": "theorem eg_run_linear {d : ℕ} [NeZero d] {η : ℝ}\n    {ℓ : ℕ → (Fin d → ℝ) → ℝ} {x g : ℕ → Fin d → ℝ} {T : ℕ}\n    (run : egRun η ℓ x g T) (u : Fin d → ℝ)\n    (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∑ t ∈ range T, (ℓ t (x t) - ℓ t u)) ≤\n      ∑ t ∈ range T, ∑ j, g t j * (egPredict (fun _ => η⁻¹) g t j - u j)",
+      "sha256": "45d427efc965121fe348924a474cb509259d7ce98ddcdeae02258d710d553fe6"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.eg_run_weighted": {
+      "header": "theorem eg_run_weighted {d : ℕ} [NeZero d] {η : ℝ}\n    {ℓ : ℕ → (Fin d → ℝ) → ℝ} {x g : ℕ → Fin d → ℝ} {T : ℕ}\n    (run : egRun η ℓ x g T) (hg : ∀ t < T, ∀ j, 0 ≤ g t j)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∑ t ∈ range T, (ℓ t (x t) - ℓ t u)) ≤\n      Real.log d / η + η / 2 * ∑ t ∈ range T, ∑ j, g t j ^ 2 * x t j",
+      "sha256": "889e9529e3d82a59a973ba1009110d69160ded0f92aa266c4fc00cb7adf36fdb"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.eg_run_square": {
+      "header": "theorem eg_run_square {d : ℕ} [NeZero d] {η : ℝ}\n    {ℓ : ℕ → (Fin d → ℝ) → ℝ} {x g : ℕ → Fin d → ℝ} {T : ℕ}\n    (run : egRun η ℓ x g T) (t : ℕ) (ht : t < T)\n    {L : ℝ} (hL : ∀ j, |g t j| ≤ L) :\n    (∑ j, g t j ^ 2 * x t j) ≤ L ^ 2",
+      "sha256": "956a7effd5437e0f2565af93cd52694e528aeddac127820aa4900eb7ae4c202f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExponentialLoss.lean": "540eb67668723a7f081bf052eaf8246eb490276d40886db459d05117a670dee4"
+  },
+  "blind_packet_sha256": "9312752bc2d8396c98a9a753f1a9532cb4c89436569e39b12543770e6af414eb",
+  "packet_digests": [
+    "9312752bc2d8396c98a9a753f1a9532cb4c89436569e39b12543770e6af414eb"
+  ],
+  "reviewed_statement": "theorem eg_run_linear {d : ℕ} [NeZero d] {η : ℝ}\n    {ℓ : ℕ → (Fin d → ℝ) → ℝ} {x g : ℕ → Fin d → ℝ} {T : ℕ}\n    (run : egRun η ℓ x g T) (u : Fin d → ℝ)\n    (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∑ t ∈ range T, (ℓ t (x t) - ℓ t u)) ≤\n      ∑ t ∈ range T, ∑ j, g t j * (egPredict (fun _ => η⁻¹) g t j - u j)\n\ntheorem eg_run_weighted {d : ℕ} [NeZero d] {η : ℝ}\n    {ℓ : ℕ → (Fin d → ℝ) → ℝ} {x g : ℕ → Fin d → ℝ} {T : ℕ}\n    (run : egRun η ℓ x g T) (hg : ∀ t < T, ∀ j, 0 ≤ g t j)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∑ t ∈ range T, (ℓ t (x t) - ℓ t u)) ≤\n      Real.log d / η + η / 2 * ∑ t ∈ range T, ∑ j, g t j ^ 2 * x t j\n\ntheorem eg_run_square {d : ℕ} [NeZero d] {η : ℝ}\n    {ℓ : ℕ → (Fin d → ℝ) → ℝ} {x g : ℕ → Fin d → ℝ} {T : ℕ}\n    (run : egRun η ℓ x g T) (t : ℕ) (ht : t < T)\n    {L : ℝ} (hL : ∀ j, |g t j| ≤ L) :\n    (∑ j, g t j ^ 2 * x t j) ≤ L ^ 2",
+  "correspondence": "The cumulative result preserves equation (6.12) for nonnegative selected feedback. The example excludes unrestricted signed feedback."
+}
