@@ -173467,6 +173467,555 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-kernel-average",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using an integral against the next action law"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "Padded sequence of previous actions."
+        },
+        {
+          "term": "κ",
+          "meaning": "Probability kernel at the chosen history."
+        },
+        {
+          "term": "G",
+          "meaning": "Real function evaluated after selecting x."
+        },
+        {
+          "term": "K",
+          "meaning": "Average of G at a given s."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute one average",
+        "kind": "an integral against the next action law",
+        "steps": [
+          {
+            "title": "Fix the state",
+            "detail": "Keep s fixed when evaluating the law of the next action.",
+            "math": "x\\sim\\kappa(s)",
+            "fallback": "The probability distribution depends on s."
+          },
+          {
+            "title": "Integrate the action",
+            "detail": "Average the function over this distribution.",
+            "math": "K(s)=\\int G(s,x)\\,d\\kappa_s",
+            "fallback": "The state remains an input of the average."
+          },
+          {
+            "title": "Use a sampler",
+            "detail": "If f sends the uniform law to this distribution, substitute its output.",
+            "math": "x=f(s,z)",
+            "fallback": "Integrating over z gives the same value."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.history_kernel_measurable",
+        "BanditRLProof.RL.AngularLower.bounded_kernel_norm",
+        "BanditRLProof.RL.AngularLower.sampler_integral"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable kernel average",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "s\\mapsto K(s)",
+          "fallback": "A jointly measurable real function has a measurable kernel integral as a function of the sequence.",
+          "plain": "A jointly measurable real function has a measurable kernel integral as a function of the sequence.",
+          "relationship": "Apply the kernel integration theorem with s as parameter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a fixed sign history the Markov kernel κ maps an action sequence s to a probability on actions. Write G for a real function of s and the selected action x.",
+            "assumptions": "Use a Markov kernel on a measurable action space and jointly measurable G.",
+            "parameters": "Take action sequences indexed by natural numbers.",
+            "guarantee": "A jointly measurable real function has a measurable kernel integral as a function of the sequence.",
+            "evaluation": "Which assumptions give measurability, a bound and equality of integrals?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This claim supplies measurability alone."
+          }
+        },
+        {
+          "label": "Bound on an average",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\lvert K(s)\\rvert\\le C",
+          "fallback": "A uniform pointwise bound on the absolute value of G also bounds the absolute value of its kernel integral at each s.",
+          "plain": "A uniform pointwise bound on the absolute value of G also bounds the absolute value of its kernel integral at each s.",
+          "relationship": "Bound the integral by a constant on a probability space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a fixed sign history the Markov kernel κ maps an action sequence s to a probability on actions. Write G for a real function of s and the selected action x.",
+            "assumptions": "Use a Markov kernel and an absolute bound C at every pair of inputs.",
+            "parameters": "Fix a sequence s and a real bound C.",
+            "guarantee": "A uniform pointwise bound on the absolute value of G also bounds the absolute value of its kernel integral at each s.",
+            "evaluation": "Which assumptions give measurability, a bound and equality of integrals?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal statement needs no separate measurability hypothesis on G."
+          }
+        },
+        {
+          "label": "Uniform and kernel integrals",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int G(s,f(s,z))\\,dz=K(s)",
+          "fallback": "For a sampler with the prescribed uniform image, the integral over the input equals the action integral at the same sign history and sequence.",
+          "plain": "For a sampler with the prescribed uniform image, the integral over the input equals the action integral at the same sign history and sequence.",
+          "relationship": "Apply the map formula to the fixed state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a fixed sign history the Markov kernel κ maps an action sequence s to a probability on actions. Write G for a real function of s and the selected action x.",
+            "assumptions": "Use a jointly measurable sampler at each sign history with the exact kernel law for every sequence, Markov kernels and jointly measurable G.",
+            "parameters": "Fix signs and a sequence of feasible vectors.",
+            "guarantee": "For a sampler with the prescribed uniform image, the integral over the input equals the action integral at the same sign history and sequence.",
+            "evaluation": "Which assumptions give measurability, a bound and equality of integrals?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an equality of the defined integrals."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A decision that can repeat the previous action",
+        "intro": "Take two feasible actions. Let the rule repeat the first entry of s with probability three quarters.",
+        "steps": [
+          {
+            "title": "Choose a test function",
+            "detail": "Score a match by one and a switch by zero.",
+            "math": "G(s,x)=1_{\\{x=s_0\\}}",
+            "fallback": "The absolute value is at most one."
+          },
+          {
+            "title": "Evaluate under the kernel",
+            "detail": "Only the repeat contributes to the integral.",
+            "math": "K(s)=3/4",
+            "fallback": "The average is bounded by one."
+          },
+          {
+            "title": "Evaluate under a uniform input",
+            "detail": "Repeat on an interval of length three quarters.",
+            "math": "\\int_0^{3/4}1\\,dz=3/4",
+            "fallback": "The remaining interval contributes zero."
+          }
+        ],
+        "takeaway": "The two ways to compute the same average agree.",
+        "boundary": "The finite example uses measurable actions and a bounded test."
+      },
+      "proof_bridge": {
+        "title": "Separate the properties of the average",
+        "summary": "Each assertion uses a different feature of integration.",
+        "steps": [
+          {
+            "title": "Check dependence on s",
+            "detail": "Apply the measurable kernel integral theorem to the joint function.",
+            "math": "s\\mapsto K(s)",
+            "fallback": "The integrand may itself depend on s."
+          },
+          {
+            "title": "Control the magnitude",
+            "detail": "Integrate a constant upper bound using unit mass.",
+            "math": "\\lvert K(s)\\rvert\\le C",
+            "fallback": "The formal integral also has a value in the nonintegrable case."
+          },
+          {
+            "title": "Use the image measure",
+            "detail": "At fixed s push uniform volume forward by the sampler.",
+            "math": "f(s,\\cdot)_{\\#}du=\\kappa_s",
+            "fallback": "The change of variables identifies the two integrals."
+          }
+        ],
+        "boundary": "The statements about the defined Lean integral alone do not establish integrability for every function."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-weighted-tape",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using bounded payoffs times prefix weights"
+      },
+      "notation": [
+        {
+          "term": "ν",
+          "meaning": "Probability law of the tape."
+        },
+        {
+          "term": "P",
+          "meaning": "Sign prefix weight."
+        },
+        {
+          "term": "G",
+          "meaning": "Bounded measurable payoff."
+        },
+        {
+          "term": "K",
+          "meaning": "Kernel average of G at the same history."
+        }
+      ],
+      "algorithm": {
+        "title": "Find a common bound",
+        "kind": "bounded payoffs times prefix weights",
+        "steps": [
+          {
+            "title": "Control the prefix",
+            "detail": "Bound each factor along the observed signs.",
+            "math": "0<P\\le1",
+            "fallback": "The weight is measurable in the tape."
+          },
+          {
+            "title": "Control the payoff",
+            "detail": "Take an absolute bound valid for all s and x.",
+            "math": "\\lvert G(s,x)\\rvert\\le C",
+            "fallback": "The same bound holds for the kernel average."
+          },
+          {
+            "title": "Use finite mass",
+            "detail": "Integrate the constant bound against the tape probability.",
+            "math": "\\int C\\,d\\nu=C",
+            "fallback": "Both weighted functions have finite absolute integral."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.weighted_prefix_integrable",
+        "BanditRLProof.RL.AngularLower.weighted_action_integrable",
+        "BanditRLProof.RL.AngularLower.weighted_kernel_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "General weighted payoff",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "Pp\\in L^1(\\nu)",
+          "fallback": "The product of the prefix weight and every bounded measurable real function on the tape is integrable.",
+          "plain": "The product of the prefix weight and every bounded measurable real function on the tape is integrable.",
+          "relationship": "Use the measurable prefix weight and its unit bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a parameter with all feasible linear means of magnitude at most one half. At history h the tape yields a weight P, a sequence s and an action x. The sampler is jointly measurable at each sign list.",
+            "assumptions": "Assume legal means, a feasible padding action, a jointly measurable rule at each history and a measurable p bounded in absolute value by C.",
+            "parameters": "Fix n, h and the parameter.",
+            "guarantee": "The product of the prefix weight and every bounded measurable real function on the tape is integrable.",
+            "evaluation": "What dominates the two weighted functions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No kernel law is needed."
+          }
+        },
+        {
+          "label": "Sampled payoff",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P\\,G(s,x)\\in L^1(\\nu)",
+          "fallback": "The prefix weight times G at the reconstructed sequence and current taped action is integrable.",
+          "plain": "The prefix weight times G at the reconstructed sequence and current taped action is integrable.",
+          "relationship": "Apply the general result to the measurable composition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a parameter with all feasible linear means of magnitude at most one half. At history h the tape yields a weight P, a sequence s and an action x. The sampler is jointly measurable at each sign list.",
+            "assumptions": "Assume legal means, a feasible padding action, a jointly measurable rule at each history and a jointly measurable G uniformly bounded in absolute value.",
+            "parameters": "Fix n, h and the parameter.",
+            "guarantee": "The prefix weight times G at the reconstructed sequence and current taped action is integrable.",
+            "evaluation": "What dominates the two weighted functions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action can be generated by any such rule."
+          }
+        },
+        {
+          "label": "Averaged payoff",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P\\,K(s)\\in L^1(\\nu)",
+          "fallback": "The prefix weight times the kernel average at the reconstructed sequence is integrable.",
+          "plain": "The prefix weight times the kernel average at the reconstructed sequence is integrable.",
+          "relationship": "Use the measurable average with its inherited bound as the tape function.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a parameter with all feasible linear means of magnitude at most one half. At history h the tape yields a weight P, a sequence s and an action x. The sampler is jointly measurable at each sign list.",
+            "assumptions": "Assume legal means, a feasible padding action, a jointly measurable rule at each history, Markov kernels and a bounded jointly measurable G.",
+            "parameters": "Fix n, h and the parameter.",
+            "guarantee": "The prefix weight times the kernel average at the reconstructed sequence is integrable.",
+            "evaluation": "What dominates the two weighted functions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This statement does not require matching sampler and kernel laws."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A signed payoff",
+        "intro": "Consider a particular tape where the prefix has weight one quarter. Assume the payoff always lies between minus two and two.",
+        "steps": [
+          {
+            "title": "Evaluate the action",
+            "detail": "Suppose the action gives the value minus two.",
+            "math": "PG=-1/2",
+            "fallback": "An absolute bound must handle negative payoffs."
+          },
+          {
+            "title": "Average two actions",
+            "detail": "Give equal probabilities to payoffs minus two and two.",
+            "math": "K=0",
+            "fallback": "The weighted kernel average vanishes at this tape."
+          },
+          {
+            "title": "Check domination",
+            "detail": "Both weighted values lie within the common bound.",
+            "math": "2P=1/2\\le2",
+            "fallback": "This calculation uses no match between the sampled action and the kernel law."
+          }
+        ],
+        "takeaway": "Integrability of two functions does not force pointwise equality.",
+        "boundary": "Equality of integrals later requires a realization of the particular kernel."
+      },
+      "proof_bridge": {
+        "title": "Use bounded measurable compositions",
+        "summary": "Reduce both examples to one statement about an arbitrary tape function p.",
+        "steps": [
+          {
+            "title": "Multiply by the weight",
+            "detail": "Measurability of p and P gives that of the product.",
+            "math": "\\lvert Pp\\rvert\\le C",
+            "fallback": "A constant dominates the product on a probability space."
+          },
+          {
+            "title": "Substitute the sampled payoff",
+            "detail": "Compose G with the earlier actions and the new decision.",
+            "math": "p(\\omega)=G(s,x)",
+            "fallback": "Both arguments are measurable functions of the tape."
+          },
+          {
+            "title": "Substitute the averaged payoff",
+            "detail": "Compose the measurable kernel average with the old sequence.",
+            "math": "p(\\omega)=K(s)",
+            "fallback": "Probability of the kernel preserves the bound."
+          }
+        ],
+        "boundary": "Integrability holds without a length restriction here. Identifying the two integrals needs an available current draw."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-weighted-action-kernel",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a weighted one-step integration identity"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Weight of the observed prefix."
+        },
+        {
+          "term": "s",
+          "meaning": "Action history before slot t."
+        },
+        {
+          "term": "x",
+          "meaning": "Current action computed from the tape."
+        },
+        {
+          "term": "K",
+          "meaning": "Integral of G against the policy at h and s."
+        }
+      ],
+      "algorithm": {
+        "title": "Integrate over the current entry",
+        "kind": "a weighted one-step integration identity",
+        "steps": [
+          {
+            "title": "Keep past information",
+            "detail": "Fix all inputs except slot t and vary that slot over the unit interval.",
+            "math": "P'=P,\\quad s'=s",
+            "fallback": "The previous sign factors and actions are unchanged."
+          },
+          {
+            "title": "Sample the current choice",
+            "detail": "Evaluate the sampler with the varied input z.",
+            "math": "x'=f(h,s,z)",
+            "fallback": "The law of this choice is the policy at h and s."
+          },
+          {
+            "title": "Average over other entries",
+            "detail": "Integrate the common inner value over the remaining inputs.",
+            "math": "\\mathbb E[PG]=\\mathbb E[PK]",
+            "fallback": "The weighting remains inside both expectations."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.weighted_resample",
+        "BanditRLProof.RL.AngularLower.weighted_action_kernel"
+      ],
+      "source_theorems": [
+        {
+          "label": "An updated coordinate",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int PG\\,dz=\\int PK\\,dz",
+          "fallback": "For each starting tape the two integrals after replacing the current slot by z agree.",
+          "plain": "For each starting tape the two integrals after replacing the current slot by z agree.",
+          "relationship": "Preserve the past and prefix weight and apply the sampler integral to the current choice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At sign history h of length t at most n, let P be its weight, s the earlier actions and x the current action on a tape of n plus one uniform draws. Let K average G at s under the prescribed action kernel.",
+            "assumptions": "Assume a feasible padding action, a jointly measurable sampler at each history with the specified Markov laws, and jointly measurable G.",
+            "parameters": "Take t at most n, an arbitrary parameter and a starting tape.",
+            "guarantee": "For each starting tape the two integrals after replacing the current slot by z agree.",
+            "evaluation": "Why is the factor P left inside the outer integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality of defined integrals needs neither a uniform payoff bound nor a legal mean bound."
+          }
+        },
+        {
+          "label": "Full weighted identity",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E[PG]=\\mathbb E[PK]",
+          "fallback": "Under the tape law the expectation of the product PG equals the expectation of the product PK.",
+          "plain": "Under the tape law the expectation of the product PG equals the expectation of the product PK.",
+          "relationship": "Combine the coordinate identity with both integrability statements and the product slice comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At sign history h of length t at most n, let P be its weight, s the earlier actions and x the current action on a tape of n plus one uniform draws. Let K average G at s under the prescribed action kernel.",
+            "assumptions": "Assume all feasible means bounded by one half in magnitude, a feasible padding point, jointly measurable samplers realizing the Markov kernels and bounded jointly measurable G.",
+            "parameters": "Use a history of length at most n on n plus one independent uniform inputs.",
+            "guarantee": "Under the tape law the expectation of the product PG equals the expectation of the product PK.",
+            "evaluation": "Why is the factor P left inside the outer integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no division by the marginal probability of the prefix."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two equally likely regions of the old tape",
+        "intro": "Suppose prefix weights are three quarters and one quarter, and the probability of choosing a marked action in the two regions is one and zero.",
+        "steps": [
+          {
+            "title": "Use an indicator payoff",
+            "detail": "The kernel average is the chance of the marked action.",
+            "math": "K_1=1,\\quad K_2=0",
+            "fallback": "This can depend on earlier actions."
+          },
+          {
+            "title": "Keep the likelihood",
+            "detail": "Multiply by the appropriate weight before averaging over regions.",
+            "math": "\\mathbb E[PK]=3/8",
+            "fallback": "The sampled payoff gives the same weighted value."
+          },
+          {
+            "title": "Compare the scales",
+            "detail": "The expected prefix weight is one half.",
+            "math": "\\mathbb E[P]=1/2",
+            "fallback": "The conditional chance would be three quarters after dividing."
+          }
+        ],
+        "takeaway": "The identity concerns the unnormalized contribution three eighths.",
+        "boundary": "Computing a conditional probability adds a normalization step."
+      },
+      "proof_bridge": {
+        "title": "Prove the one-step identity",
+        "summary": "Use a change of variables at the fixed past, then apply the comparison of tape slices.",
+        "steps": [
+          {
+            "title": "Identify the varying term",
+            "detail": "Only the last argument of G changes with the current draw.",
+            "math": "G(s,f(h,s,z))",
+            "fallback": "The weight is constant in this inner integral."
+          },
+          {
+            "title": "Use the sampler law",
+            "detail": "Integrate over z and use the prescribed image measure.",
+            "math": "\\int PG\\,dz=P K(s)",
+            "fallback": "The same constant equals its own integral over the unit interval."
+          },
+          {
+            "title": "Use integrability",
+            "detail": "The two weighted tape functions are integrable under the legal mean and payoff bounds.",
+            "math": "\\int PG\\,d\\nu=\\int PK\\,d\\nu",
+            "fallback": "Coordinate replacement gives equality of full integrals."
+          }
+        ],
+        "boundary": "The argument stops at the last available slot and treats one choice at a time."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

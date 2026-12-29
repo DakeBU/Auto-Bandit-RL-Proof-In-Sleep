@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a weighted one-step integration identity, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At sign history h of length t at most n, let P be its weight, s the earlier actions and x the current action on a tape of n plus one uniform draws. Let K average G at s under the prescribed action kernel.",
+    "At every state the sampler sends uniform volume to the prescribed action law."
+  ],
+  "representation": [
+    "The argument stops at the last available slot and treats one choice at a time.",
+    "The old weight and action sequence are constant on the current slice."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.weighted_resample": {
+      "header": "theorem weighted_resample {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (w : Fin d → ℝ) (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    {n : ℕ} (ω : Fin (n+1) → I) (h : List Bool) (hl : h.length ≤ n)\n    (G : (ℕ → ↥D) → ↥D → ℝ) (hg : Measurable (Function.uncurry G)) :\n    (∫ z, prefixWeight x₀ f w (Function.update ω (tapeSlot n h) z) h * G (pastActions x₀ f (Function.update ω (tapeSlot n h) z) h) (tapedAction x₀ f (Function.update ω (tapeSlot n h) z) h) ∂volume) =\n      ∫ z, prefixWeight x₀ f w (Function.update ω (tapeSlot n h) z) h * (∫ x, G (pastActions x₀ f (Function.update ω (tapeSlot n h) z) h) x ∂κ h (pastActions x₀ f (Function.update ω (tapeSlot n h) z) h)) ∂volume",
+      "sha256": "f6833a1bc422f565e3efe774cfbcd719278c167a2fea7a668acaf4ff572a5225"
+    },
+    "BanditRLProof.RL.AngularLower.weighted_action_kernel": {
+      "header": "theorem weighted_action_kernel {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (n : ℕ) (h : List Bool) (hl : h.length ≤ n)\n    (G : (ℕ → ↥D) → ↥D → ℝ) (hg : Measurable (Function.uncurry G))\n    (C : ℝ) (hC : ∀ s x, |G s x| ≤ C) :\n    (∫ ω, prefixWeight x₀ f w ω h * G (pastActions x₀ f ω h) (tapedAction x₀ f ω h) ∂seedCube (n+1)) =\n      ∫ ω, prefixWeight x₀ f w ω h * (∫ x, G (pastActions x₀ f ω h) x ∂κ h (pastActions x₀ f ω h)) ∂seedCube (n+1)",
+      "sha256": "260ef623d3c33882c5aaf58ebaa051e9e54e7e74bec2fac6aff83c217ed5b5f7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/WeightedActionKernel.lean": "05d7b3278b05f1f7420678b865a27336aff9a465b46feefd4a3ec3d070cd6fda"
+  },
+  "blind_packet_sha256": "66507adc2ef6393e8bf9067221237f9f3ebe9cc7abb06e576cb84958ac689bae",
+  "packet_digests": [
+    "66507adc2ef6393e8bf9067221237f9f3ebe9cc7abb06e576cb84958ac689bae"
+  ],
+  "reviewed_statement": "theorem weighted_resample {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (w : Fin d → ℝ) (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    {n : ℕ} (ω : Fin (n+1) → I) (h : List Bool) (hl : h.length ≤ n)\n    (G : (ℕ → ↥D) → ↥D → ℝ) (hg : Measurable (Function.uncurry G)) :\n    (∫ z, prefixWeight x₀ f w (Function.update ω (tapeSlot n h) z) h * G (pastActions x₀ f (Function.update ω (tapeSlot n h) z) h) (tapedAction x₀ f (Function.update ω (tapeSlot n h) z) h) ∂volume) =\n      ∫ z, prefixWeight x₀ f w (Function.update ω (tapeSlot n h) z) h * (∫ x, G (pastActions x₀ f (Function.update ω (tapeSlot n h) z) h) x ∂κ h (pastActions x₀ f (Function.update ω (tapeSlot n h) z) h)) ∂volume\n\ntheorem weighted_action_kernel {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (n : ℕ) (h : List Bool) (hl : h.length ≤ n)\n    (G : (ℕ → ↥D) → ↥D → ℝ) (hg : Measurable (Function.uncurry G))\n    (C : ℝ) (hC : ∀ s x, |G s x| ≤ C) :\n    (∫ ω, prefixWeight x₀ f w ω h * G (pastActions x₀ f ω h) (tapedAction x₀ f ω h) ∂seedCube (n+1)) =\n      ∫ ω, prefixWeight x₀ f w ω h * (∫ x, G (pastActions x₀ f ω h) x ∂κ h (pastActions x₀ f ω h)) ∂seedCube (n+1)",
+  "correspondence": "The kernel average preserves the weighted integral for an available decision."
+}

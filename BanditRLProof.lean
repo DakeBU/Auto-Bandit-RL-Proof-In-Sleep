@@ -1652,3 +1652,6 @@ import BanditRLProof.RL.HistorySampling
 import BanditRLProof.RL.ActionTapeLaw
 import BanditRLProof.RL.ActionPrefixWeight
 import BanditRLProof.RL.ActionPrefixBounds
+import BanditRLProof.RL.KernelAverage
+import BanditRLProof.RL.WeightedTape
+import BanditRLProof.RL.WeightedActionKernel

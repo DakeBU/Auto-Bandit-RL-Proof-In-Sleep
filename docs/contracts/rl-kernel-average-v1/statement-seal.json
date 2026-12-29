@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using an integral against the next action law, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At a fixed sign history the Markov kernel κ maps an action sequence s to a probability on actions. Write G for a real function of s and the selected action x.",
+    "The three claims separate the conditions on the integrand and the sampler."
+  ],
+  "representation": [
+    "The statements about the defined Lean integral alone do not establish integrability for every function.",
+    "The integral keeps the earlier sequence as a parameter."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.history_kernel_measurable": {
+      "header": "theorem history_kernel_measurable {α : Type*} [MeasurableSpace α]\n    (κ : Kernel (ℕ → α) α) [IsMarkovKernel κ]\n    (G : (ℕ → α) → α → ℝ) (hg : Measurable (Function.uncurry G)) :\n    Measurable (fun s => ∫ x, G s x ∂κ s)",
+      "sha256": "6d66491aa74fff901a1465f7174f0ed53dd261d66ba237d8335d396a72941e6d"
+    },
+    "BanditRLProof.RL.AngularLower.bounded_kernel_norm": {
+      "header": "theorem bounded_kernel_norm {α : Type*} [MeasurableSpace α]\n    (κ : Kernel (ℕ → α) α) [IsMarkovKernel κ]\n    (G : (ℕ → α) → α → ℝ) (C : ℝ) (hC : ∀ s x, |G s x| ≤ C) (s : ℕ → α) :\n    |∫ x, G s x ∂κ s| ≤ C",
+      "sha256": "606b8b52f695d28c3e84e72fb3f4b28bb9cccd799ba4754e392152b0bae4506c"
+    },
+    "BanditRLProof.RL.AngularLower.sampler_integral": {
+      "header": "theorem sampler_integral {d : ℕ} {D : Set (Fin d → ℝ)}\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (h : List Bool) (s : ℕ → ↥D)\n    (G : (ℕ → ↥D) → ↥D → ℝ) (hg : Measurable (Function.uncurry G)) :\n    (∫ z, G s (f h s z) ∂volume) = ∫ x, G s x ∂κ h s",
+      "sha256": "d6b52eaa34f5e2f017049fc16546e2861ba2552482ac918cd8aa5e856913ec2d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/KernelAverage.lean": "3d51636a3c9233726faaf84f5959694b4c24e382a30991326d144932955d8620"
+  },
+  "blind_packet_sha256": "66507adc2ef6393e8bf9067221237f9f3ebe9cc7abb06e576cb84958ac689bae",
+  "packet_digests": [
+    "66507adc2ef6393e8bf9067221237f9f3ebe9cc7abb06e576cb84958ac689bae"
+  ],
+  "reviewed_statement": "theorem history_kernel_measurable {α : Type*} [MeasurableSpace α]\n    (κ : Kernel (ℕ → α) α) [IsMarkovKernel κ]\n    (G : (ℕ → α) → α → ℝ) (hg : Measurable (Function.uncurry G)) :\n    Measurable (fun s => ∫ x, G s x ∂κ s)\n\ntheorem bounded_kernel_norm {α : Type*} [MeasurableSpace α]\n    (κ : Kernel (ℕ → α) α) [IsMarkovKernel κ]\n    (G : (ℕ → α) → α → ℝ) (C : ℝ) (hC : ∀ s x, |G s x| ≤ C) (s : ℕ → α) :\n    |∫ x, G s x ∂κ s| ≤ C\n\ntheorem sampler_integral {d : ℕ} {D : Set (Fin d → ℝ)}\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (h : List Bool) (s : ℕ → ↥D)\n    (G : (ℕ → ↥D) → ↥D → ℝ) (hg : Measurable (Function.uncurry G)) :\n    (∫ z, G s (f h s z) ∂volume) = ∫ x, G s x ∂κ h s",
+  "correspondence": "The current uniform input can realize the prescribed kernel average at a fixed state."
+}

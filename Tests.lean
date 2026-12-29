@@ -1039,3 +1039,6 @@ import Tests.HistorySampling
 import Tests.ActionTapeLaw
 import Tests.ActionPrefixWeight
 import Tests.ActionPrefixBounds
+import Tests.KernelAverage
+import Tests.WeightedTape
+import Tests.WeightedActionKernel
