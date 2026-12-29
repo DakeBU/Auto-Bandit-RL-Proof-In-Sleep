@@ -60600,6 +60600,151 @@
         "BanditRLProof.RL.AngularLower.kernel_policy_bound",
         "BanditRLProof.RL.AngularLower.signKernelBound"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.charge_peak_le",
+      "title": "Best point on the half-line",
+      "chapter": "online-scalar-charge",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every feasible real argument has value at most the value at the capped vertex.",
+      "math": "q(r)\\le q(\\min(b,c)/a)",
+      "intuition": "Compare the quadratic at the vertex or at the endpoint, according to the order of b and c.",
+      "why": "Move to the vertex if it is feasible. Otherwise stop at the endpoint. The loss relative to the free peak is the squared positive part of b minus c, divided by twice a.",
+      "position": "Best point on the half-line",
+      "proof_idea": "Compare the quadratic at the vertex or at the endpoint, according to the order of b and c.",
+      "lean_notes": "There is no nonnegativity assumption on r.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.charge_peak_eq",
+      "title": "Exact scalar value",
+      "chapter": "online-scalar-charge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The peak is b squared minus the squared positive part of b minus c, all divided by twice a.",
+      "math": "2aQ=b^2-(b-c)_+^2",
+      "intuition": "Substitute the chosen point in the two possible orders of b and c.",
+      "why": "Move to the vertex if it is feasible. Otherwise stop at the endpoint. The loss relative to the free peak is the squared positive part of b minus c, divided by twice a.",
+      "position": "Exact scalar value",
+      "proof_idea": "Substitute the chosen point in the two possible orders of b and c.",
+      "lean_notes": "The expression describes a value even when c is negative.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.charge_peak_le"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.charge_peak_bound",
+      "title": "Simpler scalar bound",
+      "chapter": "online-scalar-charge",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The exact peak is at most b times the smaller of b and twice c divided by twice a.",
+      "math": "Q\\le b\\min(b,2c)/(2a)",
+      "intuition": "Separate the cases selected by the positive part and the minimum.",
+      "why": "Move to the vertex if it is feasible. Otherwise stop at the endpoint. The loss relative to the free peak is the squared positive part of b minus c, divided by twice a.",
+      "position": "Simpler scalar bound",
+      "proof_idea": "Separate the cases selected by the positive part and the minimum.",
+      "lean_notes": "Keep the factor b outside the minimum for signed b.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.charge_peak_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.charge_ball_le",
+      "title": "Pointwise dual estimate",
+      "chapter": "online-charge-ball",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any feasible vector its objective is at most the exact scalar peak at coefficient B.",
+      "math": "2aQ(v)\\le B^2-(B-c)_+^2",
+      "intuition": "Apply the dual norm bound and then scalar maximization.",
+      "why": "For positive a and nonnegative c, the scalar peak for b equal to B is attained by a feasible vector. The ball of radius zero has image consisting of zero alone.",
+      "position": "Pointwise dual estimate",
+      "proof_idea": "Apply the dual norm bound and then scalar maximization.",
+      "lean_notes": "The premise on v already enforces feasibility.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.charge_peak_le",
+        "BanditRL.OnlineConvex.charge_peak_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.charge_ball_greatest",
+      "title": "An attained maximum",
+      "chapter": "online-charge-ball",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The exact scalar value is the greatest objective value on the ball for every nonnegative c.",
+      "math": "\\max Q=(B^2-(B-c)_+^2)/(2a)",
+      "intuition": "Scale an attaining vector in the unit ball and compare its value with the upper estimate.",
+      "why": "For positive a and nonnegative c, the scalar peak for b equal to B is attained by a feasible vector. The ball of radius zero has image consisting of zero alone.",
+      "position": "An attained maximum",
+      "proof_idea": "Scale an attaining vector in the unit ball and compare its value with the upper estimate.",
+      "lean_notes": "There is no nontriviality assumption on the space.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.charge_ball_le",
+        "BanditRL.OnlineConvex.charge_peak_eq",
+        "BanditRL.OnlineConvex.dual_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.charge_zero_ball",
+      "title": "Zero-radius image",
+      "chapter": "online-charge-ball",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The image of the zero-radius ball under the objective is the singleton zero.",
+      "math": "Q(\\{p\\le0\\})=\\{0\\}",
+      "intuition": "Use nonnegativity and separation by the norm, then evaluate at zero.",
+      "why": "For positive a and nonnegative c, the scalar peak for b equal to B is attained by a feasible vector. The ball of radius zero has image consisting of zero alone.",
+      "position": "Zero-radius image",
+      "proof_idea": "Use nonnegativity and separation by the norm, then evaluate at zero.",
+      "lean_notes": "This result also allows nonpositive a.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.truncated_dual_penalty",
+      "title": "Lemma 6.40 on a norm ball",
+      "chapter": "online-truncated-penalty",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "On the ball of radius c divided by a the supremum of the pairing with g minus a times the squared norm over two equals M and is at most B times the smaller of B and twice c divided by twice a.",
+      "math": "\\sup Q=M\\le B\\min(B,2c)/(2a)",
+      "intuition": "Convert the greatest element to a supremum and use the scalar upper estimate.",
+      "why": "Lemma 6.40 gives the exact supremum of the penalized pairing on the ball of radius c divided by a, and a simpler upper bound. The local application takes a equal to μ divided by η.",
+      "position": "Lemma 6.40 on a norm ball",
+      "proof_idea": "Convert the greatest element to a supremum and use the scalar upper estimate.",
+      "lean_notes": "The source statement assumes strictly positive a and c.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.charge_ball_greatest",
+        "BanditRL.OnlineConvex.charge_peak_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prediction_charge",
+      "title": "Penalty for one displacement",
+      "chapter": "online-truncated-penalty",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The pairing with g minus D divided by η is at most M with a equal to μ divided by η and c the dual norm of h. This is bounded by the simpler expression on the right.",
+      "math": "L\\le M\\le B\\min(B,2c)/(2a)",
+      "intuition": "Replace the scaled divergence by its quadratic lower bound and use the pointwise dual estimate.",
+      "why": "Lemma 6.40 gives the exact supremum of the penalized pairing on the ball of radius c divided by a, and a simpler upper bound. The local application takes a equal to μ divided by η.",
+      "position": "Penalty for one displacement",
+      "proof_idea": "Replace the scaled divergence by its quadratic lower bound and use the pointwise dual estimate.",
+      "lean_notes": "The dual norm of h can vanish.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.charge_ball_le",
+        "BanditRL.OnlineConvex.charge_peak_bound"
+      ]
     }
   ]
 }

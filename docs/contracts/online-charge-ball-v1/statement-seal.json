@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.40, a maximizing direction in the unit ball, printed p. 93 / PDF p. 105",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=105"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a finite dimensional real inner product space and any norm p. Let B be the dual norm of g. Maximize the pairing with g minus a times the squared norm over two on the ball of radius c divided by a.",
+    "The dual functional attains a maximum on the unit ball in finite dimension."
+  ],
+  "representation": [
+    "The argument needs attainment in the ball for the maximum. The zero-radius statement alone works without finite dimension.",
+    "The proof scales a point of the ball without dividing by its norm."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.charge_ball_le": {
+      "header": "theorem charge_ball_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (g : E)\n    (a c : ℝ) (ha : 0 < a) (v : E) (hv : p v ≤ c / a) :\n    inner ℝ g v - a / 2 * p v ^ 2 ≤ (dualSize p g ^ 2 - max (dualSize p g - c) 0 ^ 2) / (2 * a)",
+      "sha256": "4650030857fa3579b31b738d016a04908f27eb70ebaa5e811aab54e01b5ab1b2"
+    },
+    "BanditRL.OnlineConvex.charge_ball_greatest": {
+      "header": "theorem charge_ball_greatest {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (g : E)\n    (a c : ℝ) (ha : 0 < a) (hc : 0 ≤ c) :\n    IsGreatest ((fun v : E => inner ℝ g v - a / 2 * p v ^ 2) '' {v | p v ≤ c / a})\n      ((dualSize p g ^ 2 - max (dualSize p g - c) 0 ^ 2) / (2 * a))",
+      "sha256": "ec9782fee4aa5c173d73cff0cf4b5adce44e66dad2d555a543df507f46f9c3e0"
+    },
+    "BanditRL.OnlineConvex.charge_zero_ball": {
+      "header": "theorem charge_zero_ball {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p : E → ℝ} (hp : normLaw p) (g : E)\n    (a : ℝ) :\n    ((fun v : E => inner ℝ g v - a / 2 * p v ^ 2) '' {v | p v ≤ 0}) = {0}",
+      "sha256": "ff31580a26608e638ebfadfaee1024ed348de70c3c86c1709055af738f2c9dcf"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineChargeBall.lean": "f91b773045f1e944c9e37d79f30d0fc146efd5e35f5d83665582214d2ceec4ca"
+  },
+  "blind_packet_sha256": "951c3be99292231ab2d3f6e290a5d62feb31690f77fab88fbb0d87158cc93b94",
+  "packet_digests": [
+    "951c3be99292231ab2d3f6e290a5d62feb31690f77fab88fbb0d87158cc93b94"
+  ],
+  "reviewed_statement": "theorem charge_ball_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (g : E)\n    (a c : ℝ) (ha : 0 < a) (v : E) (hv : p v ≤ c / a) :\n    inner ℝ g v - a / 2 * p v ^ 2 ≤ (dualSize p g ^ 2 - max (dualSize p g - c) 0 ^ 2) / (2 * a)\n\ntheorem charge_ball_greatest {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (g : E)\n    (a c : ℝ) (ha : 0 < a) (hc : 0 ≤ c) :\n    IsGreatest ((fun v : E => inner ℝ g v - a / 2 * p v ^ 2) '' {v | p v ≤ c / a})\n      ((dualSize p g ^ 2 - max (dualSize p g - c) 0 ^ 2) / (2 * a))\n\ntheorem charge_zero_ball {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p : E → ℝ} (hp : normLaw p) (g : E)\n    (a : ℝ) :\n    ((fun v : E => inner ℝ g v - a / 2 * p v ^ 2) '' {v | p v ≤ 0}) = {0}",
+  "correspondence": "The vector maximum agrees with the capped scalar value."
+}

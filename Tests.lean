@@ -1050,3 +1050,6 @@ import Tests.KernelTerminal
 import Tests.KernelRisk
 import Tests.KernelPolicyTransfer
 import Tests.KernelPolicyLower
+import Tests.OnlineScalarCharge
+import Tests.OnlineChargeBall
+import Tests.OnlineTruncatedPenalty

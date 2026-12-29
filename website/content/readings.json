@@ -175616,6 +175616,579 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "online-scalar-charge",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 93 / PDF p. 105",
+        "pdf_page": 105,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.40, a scalar maximization on a half-line"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Positive curvature coefficient."
+        },
+        {
+          "term": "b",
+          "meaning": "Linear coefficient."
+        },
+        {
+          "term": "c",
+          "meaning": "Numerator of the cap."
+        },
+        {
+          "term": "r",
+          "meaning": "Real argument with no lower bound."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the maximizer",
+        "kind": "a scalar maximization on a half-line",
+        "steps": [
+          {
+            "title": "Complete the square",
+            "detail": "The quadratic decreases with distance from its vertex.",
+            "math": "r_0=b/a",
+            "fallback": "This formula uses positive a."
+          },
+          {
+            "title": "Check feasibility",
+            "detail": "Compare b and c before dividing by the positive coefficient.",
+            "math": "r_*=\\min(b,c)/a",
+            "fallback": "The smaller numerator locates the feasible peak."
+          },
+          {
+            "title": "Measure the lost value",
+            "detail": "Write the positive part of the difference as d.",
+            "math": "d=\\max(b-c,0)",
+            "fallback": "The lost amount is d squared over twice a."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.charge_peak_le",
+        "BanditRL.OnlineConvex.charge_peak_eq",
+        "BanditRL.OnlineConvex.charge_peak_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Best point on the half-line",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "q(r)\\le q(\\min(b,c)/a)",
+          "fallback": "Every feasible real argument has value at most the value at the capped vertex.",
+          "plain": "Every feasible real argument has value at most the value at the capped vertex.",
+          "relationship": "Compare the quadratic at the vertex or at the endpoint, according to the order of b and c.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Maximize q(r) equal to b times r minus a times r squared over two, under the upper limit c divided by a. Here a is positive and b and c may have either sign.",
+            "assumptions": "Assume positive a and r at most c divided by a.",
+            "parameters": "Use arbitrary real b and c.",
+            "guarantee": "Every feasible real argument has value at most the value at the capped vertex.",
+            "evaluation": "What changes when the endpoint lies to the left of zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no nonnegativity assumption on r."
+          }
+        },
+        {
+          "label": "Exact scalar value",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "2aQ=b^2-(b-c)_+^2",
+          "fallback": "The peak is b squared minus the squared positive part of b minus c, all divided by twice a.",
+          "plain": "The peak is b squared minus the squared positive part of b minus c, all divided by twice a.",
+          "relationship": "Substitute the chosen point in the two possible orders of b and c.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Maximize q(r) equal to b times r minus a times r squared over two, under the upper limit c divided by a. Here a is positive and b and c may have either sign.",
+            "assumptions": "Assume a positive.",
+            "parameters": "Choose any real b and c.",
+            "guarantee": "The peak is b squared minus the squared positive part of b minus c, all divided by twice a.",
+            "evaluation": "What changes when the endpoint lies to the left of zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The expression describes a value even when c is negative."
+          }
+        },
+        {
+          "label": "Simpler scalar bound",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "Q\\le b\\min(b,2c)/(2a)",
+          "fallback": "The exact peak is at most b times the smaller of b and twice c divided by twice a.",
+          "plain": "The exact peak is at most b times the smaller of b and twice c divided by twice a.",
+          "relationship": "Separate the cases selected by the positive part and the minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Maximize q(r) equal to b times r minus a times r squared over two, under the upper limit c divided by a. Here a is positive and b and c may have either sign.",
+            "assumptions": "Assume positive a.",
+            "parameters": "Use arbitrary real b and c.",
+            "guarantee": "The exact peak is at most b times the smaller of b and twice c divided by twice a.",
+            "evaluation": "What changes when the endpoint lies to the left of zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Keep the factor b outside the minimum for signed b."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative cap",
+        "intro": "Use b equal to three, a equal to one and c equal to minus two.",
+        "steps": [
+          {
+            "title": "Find the free vertex",
+            "detail": "The unconstrained maximizer is positive.",
+            "math": "r_0=3",
+            "fallback": "This argument lies outside the feasible half-line."
+          },
+          {
+            "title": "Move to the endpoint",
+            "detail": "The largest allowed argument is negative.",
+            "math": "r_*=-2",
+            "fallback": "The interval extends to the left without bound."
+          },
+          {
+            "title": "Compute the value",
+            "detail": "The linear term is minus six and the penalty is two.",
+            "math": "q(-2)=-8",
+            "fallback": "The quadratic is increasing up to the endpoint."
+          }
+        ],
+        "takeaway": "The best feasible value can be negative.",
+        "boundary": "A negative scalar cap is allowed here. The norm-ball lemma uses positive c."
+      },
+      "proof_bridge": {
+        "title": "Derive a convenient inequality",
+        "summary": "Let Q denote the value at the chosen argument.",
+        "steps": [
+          {
+            "title": "Compare distances",
+            "detail": "Among feasible r the chosen point is closest to b divided by a.",
+            "math": "q(r)\\le q(r_*)",
+            "fallback": "Split on whether the vertex is feasible."
+          },
+          {
+            "title": "Evaluate the peak",
+            "detail": "Substitute the argument and simplify the two cases.",
+            "math": "Q=(b^2-d^2)/(2a)",
+            "fallback": "The positive part measures the active constraint."
+          },
+          {
+            "title": "Simplify the upper bound",
+            "detail": "Use both the free peak and the endpoint calculation, retaining b outside the minimum.",
+            "math": "2aQ\\le b\\min(b,2c)",
+            "fallback": "A signed b need not preserve order when multiplied through a minimum."
+          }
+        ],
+        "boundary": "A scalar peak supplies an upper bound in a normed space. Attainment there still needs a suitable direction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 92 / PDF p. 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "sections": "Theorem 6.38 and the adjusted error"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 94 / PDF p. 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "sections": "Application to the local penalty"
+        }
+      ]
+    },
+    {
+      "slug": "online-charge-ball",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 93 / PDF p. 105",
+        "pdf_page": 105,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.40, a maximizing direction in the unit ball"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Norm controlling the radius."
+        },
+        {
+          "term": "B",
+          "meaning": "Supremum of the pairing with g on the unit ball."
+        },
+        {
+          "term": "Q",
+          "meaning": "Value of the linear term minus the quadratic penalty."
+        },
+        {
+          "term": "r",
+          "meaning": "Chosen radius."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a feasible maximizer",
+        "kind": "a maximizing direction in the unit ball",
+        "steps": [
+          {
+            "title": "Bound the pairing",
+            "detail": "Write the dual inequality using the supplied norm.",
+            "math": " \\langle g,v\\rangle\\le Bp(v)",
+            "fallback": "This reduces the objective to a quadratic in the length."
+          },
+          {
+            "title": "Choose a supporting vector",
+            "detail": "On the closed unit ball the largest pairing is attained at some u.",
+            "math": "\\langle g,u\\rangle=B",
+            "fallback": "Only p of u at most one is needed."
+          },
+          {
+            "title": "Scale the direction",
+            "detail": "Choose the capped peak radius and multiply u by it.",
+            "math": "r=\\min(B,c)/a",
+            "fallback": "The resulting point is feasible for nonnegative c."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.charge_ball_le",
+        "BanditRL.OnlineConvex.charge_ball_greatest",
+        "BanditRL.OnlineConvex.charge_zero_ball"
+      ],
+      "source_theorems": [
+        {
+          "label": "Pointwise dual estimate",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "2aQ(v)\\le B^2-(B-c)_+^2",
+          "fallback": "For any feasible vector its objective is at most the exact scalar peak at coefficient B.",
+          "plain": "For any feasible vector its objective is at most the exact scalar peak at coefficient B.",
+          "relationship": "Apply the dual norm bound and then scalar maximization.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space and any norm p. Let B be the dual norm of g. Maximize the pairing with g minus a times the squared norm over two on the ball of radius c divided by a.",
+            "assumptions": "Assume a norm on a finite dimensional real inner product space, positive a and p of v at most c divided by a.",
+            "parameters": "Fix g, v and a real c.",
+            "guarantee": "For any feasible vector its objective is at most the exact scalar peak at coefficient B.",
+            "evaluation": "Does the proof require a unit vector in a nonzero space?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The premise on v already enforces feasibility."
+          }
+        },
+        {
+          "label": "An attained maximum",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "\\max Q=(B^2-(B-c)_+^2)/(2a)",
+          "fallback": "The exact scalar value is the greatest objective value on the ball for every nonnegative c.",
+          "plain": "The exact scalar value is the greatest objective value on the ball for every nonnegative c.",
+          "relationship": "Scale an attaining vector in the unit ball and compare its value with the upper estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space and any norm p. Let B be the dual norm of g. Maximize the pairing with g minus a times the squared norm over two on the ball of radius c divided by a.",
+            "assumptions": "Use a norm in a finite dimensional real inner product space, positive a and nonnegative c.",
+            "parameters": "Fix any g.",
+            "guarantee": "The exact scalar value is the greatest objective value on the ball for every nonnegative c.",
+            "evaluation": "Does the proof require a unit vector in a nonzero space?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no nontriviality assumption on the space."
+          }
+        },
+        {
+          "label": "Zero-radius image",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "Q(\\{p\\le0\\})=\\{0\\}",
+          "fallback": "The image of the zero-radius ball under the objective is the singleton zero.",
+          "plain": "The image of the zero-radius ball under the objective is the singleton zero.",
+          "relationship": "Use nonnegativity and separation by the norm, then evaluate at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space and any norm p. Let B be the dual norm of g. Maximize the pairing with g minus a times the squared norm over two on the ball of radius c divided by a.",
+            "assumptions": "Assume a norm on a real inner product space.",
+            "parameters": "Fix any g and any real a.",
+            "guarantee": "The image of the zero-radius ball under the objective is the singleton zero.",
+            "evaluation": "Does the proof require a unit vector in a nonzero space?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This result also allows nonpositive a."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A scaled norm on the real line",
+        "intro": "Let p be twice the absolute value. Take g equal to six, a equal to two and c equal to one.",
+        "steps": [
+          {
+            "title": "Find the dual value",
+            "detail": "The unit ball ends at one half on the positive side.",
+            "math": "B=6(1/2)=3",
+            "fallback": "The ambient absolute value of g would give a different number."
+          },
+          {
+            "title": "Scale the supporting point",
+            "detail": "The chosen radius is one half in p.",
+            "math": "v=(1/2)(1/2)=1/4",
+            "fallback": "This point has p norm one half."
+          },
+          {
+            "title": "Evaluate the objective",
+            "detail": "The pairing is three halves and the penalty one quarter.",
+            "math": "Q(v)=3/2-1/4=5/4",
+            "fallback": "The cap is active."
+          }
+        ],
+        "takeaway": "Both the supporting vector and its radius depend on the norm.",
+        "boundary": "With radius zero the only feasible point is zero."
+      },
+      "proof_bridge": {
+        "title": "Match lower and upper values",
+        "summary": "Write M for the capped scalar maximum at coefficient B.",
+        "steps": [
+          {
+            "title": "Use the scalar peak",
+            "detail": "Every feasible v has a length in the permitted interval.",
+            "math": "Q(v)\\le M",
+            "fallback": "This gives the upper estimate."
+          },
+          {
+            "title": "Evaluate the constructed point",
+            "detail": "The pairing scales by r and the norm is at most r.",
+            "math": "Q(ru)\\ge Br-ar^2/2",
+            "fallback": "The right side equals M, forcing equality."
+          },
+          {
+            "title": "Check the zero radius",
+            "detail": "Norm definiteness leaves a single point.",
+            "math": "p(v)\\le0\\implies v=0",
+            "fallback": "Its pairing and penalty both vanish."
+          }
+        ],
+        "boundary": "The argument needs attainment in the ball for the maximum. The zero-radius statement alone works without finite dimension."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 92 / PDF p. 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "sections": "Theorem 6.38 and the adjusted error"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 94 / PDF p. 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "sections": "Application to the local penalty"
+        }
+      ]
+    },
+    {
+      "slug": "online-truncated-penalty",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 93 / PDF p. 105",
+        "pdf_page": 105,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.40, the truncated dual penalty"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Vector paired with displacement v."
+        },
+        {
+          "term": "B",
+          "meaning": "Dual norm of g."
+        },
+        {
+          "term": "c",
+          "meaning": "Cap numerator, the dual norm of the adjusted vector in the application."
+        },
+        {
+          "term": "D",
+          "meaning": "Divergence cost before division by the step."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the radius and curvature",
+        "kind": "the truncated dual penalty",
+        "steps": [
+          {
+            "title": "Read the displacement bound",
+            "detail": "Let h be the adjusted vector and c its dual norm.",
+            "math": "p(v)\\le\\eta c/\\mu",
+            "fallback": "This is a hypothesis in the application."
+          },
+          {
+            "title": "Use the curvature cost",
+            "detail": "The divergence dominates a squared norm.",
+            "math": "D\\ge\\mu p(v)^2/2",
+            "fallback": "Divide by the positive step η."
+          },
+          {
+            "title": "Apply the capped bound",
+            "detail": "The local score L is the pairing with g minus D divided by η.",
+            "math": "L\\le M,\\quad a=\\mu/\\eta",
+            "fallback": "The pointwise upper estimate also allows zero c."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.truncated_dual_penalty",
+        "BanditRL.OnlineConvex.prediction_charge"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lemma 6.40 on a norm ball",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "\\sup Q=M\\le B\\min(B,2c)/(2a)",
+          "fallback": "On the ball of radius c divided by a the supremum of the pairing with g minus a times the squared norm over two equals M and is at most B times the smaller of B and twice c divided by twice a.",
+          "plain": "On the ball of radius c divided by a the supremum of the pairing with g minus a times the squared norm over two equals M and is at most B times the smaller of B and twice c divided by twice a.",
+          "relationship": "Convert the greatest element to a supremum and use the scalar upper estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "In a finite dimensional real inner product space let p be a norm and B the dual norm of g. Write M for B squared minus the square of the positive part of B minus c, divided by twice a.",
+            "assumptions": "Assume a norm in a finite dimensional real inner product space and positive a and c.",
+            "parameters": "Use any g and its dual norm B.",
+            "guarantee": "On the ball of radius c divided by a the supremum of the pairing with g minus a times the squared norm over two equals M and is at most B times the smaller of B and twice c divided by twice a.",
+            "evaluation": "Which vector determines the linear term and which determines the radius?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The source statement assumes strictly positive a and c."
+          }
+        },
+        {
+          "label": "Penalty for one displacement",
+          "pages": "printed 94 / PDF 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "math": "L\\le M\\le B\\min(B,2c)/(2a)",
+          "fallback": "The pairing with g minus D divided by η is at most M with a equal to μ divided by η and c the dual norm of h. This is bounded by the simpler expression on the right.",
+          "plain": "The pairing with g minus D divided by η is at most M with a equal to μ divided by η and c the dual norm of h. This is bounded by the simpler expression on the right.",
+          "relationship": "Replace the scaled divergence by its quadratic lower bound and use the pointwise dual estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In a finite dimensional real inner product space let p be a norm and B the dual norm of g. Write M for B squared minus the square of the positive part of B minus c, divided by twice a.",
+            "assumptions": "Assume a norm in a finite dimensional real inner product space, positive η and μ, p of v at most η times c divided by μ and D at least μ times the squared norm of v over two.",
+            "parameters": "Take any vectors g, h, v and real D.",
+            "guarantee": "The pairing with g minus D divided by η is at most M with a equal to μ divided by η and c the dual norm of h. This is bounded by the simpler expression on the right.",
+            "evaluation": "Which vector determines the linear term and which determines the radius?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The dual norm of h can vanish."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The cost of an active cap",
+        "intro": "Take B equal to three, c equal to one and a equal to two.",
+        "steps": [
+          {
+            "title": "Ignore the cap",
+            "detail": "The free quadratic optimum has value nine quarters.",
+            "math": "B^2/(2a)=9/4",
+            "fallback": "The feasible length may be smaller than the free optimum."
+          },
+          {
+            "title": "Retain the positive part",
+            "detail": "The difference B minus c equals two.",
+            "math": "M=(9-4)/4=5/4",
+            "fallback": "The active cap removes one unit of value."
+          },
+          {
+            "title": "Use the simpler bound",
+            "detail": "The smaller of B and twice c is two.",
+            "math": "B\\min(B,2c)/(2a)=3/2",
+            "fallback": "This bound exceeds the exact value by one quarter."
+          }
+        ],
+        "takeaway": "The exact and simplified bounds differ even in dimension one.",
+        "boundary": "The upper bound on a particular displacement need not be attained there."
+      },
+      "proof_bridge": {
+        "title": "Apply the lemma and its zero-cap extension",
+        "summary": "Separate the printed supremum identity from its use on an individual displacement.",
+        "steps": [
+          {
+            "title": "Use the greatest value",
+            "detail": "For positive a and c take the supremum of the penalized pairing Q on the ball.",
+            "math": "\\sup Q=M",
+            "fallback": "The previously constructed maximizer witnesses equality."
+          },
+          {
+            "title": "Simplify the expression",
+            "detail": "The scalar estimate applies to the exact value.",
+            "math": "M\\le B\\min(B,2c)/(2a)",
+            "fallback": "The minimum compares two potential scales."
+          },
+          {
+            "title": "Substitute the local data",
+            "detail": "Use the displacement and divergence assumptions. If the adjusted vector is zero, feasibility forces zero displacement.",
+            "math": "c=0\\implies v=0",
+            "fallback": "The pointwise estimate covers this case too."
+          }
+        ],
+        "boundary": "The local application takes the displacement and divergence estimates as inputs. The mirror update must supply them."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 92 / PDF p. 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "sections": "Theorem 6.38 and the adjusted error"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 94 / PDF p. 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "sections": "Application to the local penalty"
+        }
+      ]
     }
   ]
 }

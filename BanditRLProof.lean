@@ -1663,3 +1663,6 @@ import BanditRLProof.RL.KernelTerminal
 import BanditRLProof.RL.KernelRisk
 import BanditRLProof.RL.KernelPolicyTransfer
 import BanditRLProof.RL.KernelPolicyLower
+import BanditRLProof.OnlineScalarCharge
+import BanditRLProof.OnlineChargeBall
+import BanditRLProof.OnlineTruncatedPenalty
