@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using one prior for all measurable history kernels, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a dimension d at least two. The construction has a compact nonempty action set and a prior on the unknown linear parameter. The learner uses the observed signs and a sequence of earlier actions padded by a feasible point.",
+    "The paired sign instance uses d at least two."
+  ],
+  "representation": [
+    "This covers the specified measurable finite history kernels in dimensions at least two. General policy representation and dimension one remain separate questions.",
+    "A sampler may depend on the kernel, while the action set and prior depend only on d."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.kernel_policy_bound": {
+      "header": "theorem kernel_policy_bound {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)] (n : ℕ)\n    (hseed : ∀ X : (Fin (n+1) → I) → List Bool → Fin d → ℝ,\n      (∀ h, Measurable (fun ω => X ω h)) → (∀ ω h, X ω h ∈ D) →\n        signPolicyBound d D ρ (seedCube (n+1)) X n) :\n    signKernelBound x₀ ρ κ n",
+      "sha256": "7c57e645eedd55d92d8e37f6ee545eab148482197ac65d5cc1bbb4c51c93ed31"
+    },
+    "BanditRLProof.RL.AngularLower.kernel_vector_lower": {
+      "header": "theorem kernel_vector_lower (d : ℕ) (hd : 2 ≤ d) :\n    ∃ (D : Set (Fin d → ℝ)) (ρ : Measure (Fin d → ℝ)), signInstance d D ρ ∧\n      ∀ (x₀ : ↥D) (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n        (n : ℕ), max (256:ℝ) ((d:ℝ)^2/16) ≤ n → signKernelBound x₀ ρ κ n",
+      "sha256": "36d330f2e62b586d003f687d5d40c06ef15a29c50d98d060c4bf57a2d09b0c42"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/KernelPolicyLower.lean": "27766dc17ced2b6af16c42036bd416d6bc60ebb6e6b12a39e2338099d18886d7"
+  },
+  "blind_packet_sha256": "4bb41e2c3632764b8fd8ff556c032fb9b9fc53629764ccd0943aa6f5801c69a1",
+  "packet_digests": [
+    "4bb41e2c3632764b8fd8ff556c032fb9b9fc53629764ccd0943aa6f5801c69a1"
+  ],
+  "reviewed_statement": "theorem kernel_policy_bound {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)] (n : ℕ)\n    (hseed : ∀ X : (Fin (n+1) → I) → List Bool → Fin d → ℝ,\n      (∀ h, Measurable (fun ω => X ω h)) → (∀ ω h, X ω h ∈ D) →\n        signPolicyBound d D ρ (seedCube (n+1)) X n) :\n    signKernelBound x₀ ρ κ n\n\ntheorem kernel_vector_lower (d : ℕ) (hd : 2 ≤ d) :\n    ∃ (D : Set (Fin d → ℝ)) (ρ : Measure (Fin d → ℝ)), signInstance d D ρ ∧\n      ∀ (x₀ : ↥D) (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n        (n : ℕ), max (256:ℝ) ((d:ℝ)^2/16) ≤ n → signKernelBound x₀ ρ κ n",
+  "correspondence": "The prior mean lower bound holds simultaneously in the stated quantified sense for this kernel class."
+}

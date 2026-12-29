@@ -1661,3 +1661,5 @@ import BanditRLProof.RL.PrefixDistribution
 import BanditRLProof.RL.BranchDistribution
 import BanditRLProof.RL.KernelTerminal
 import BanditRLProof.RL.KernelRisk
+import BanditRLProof.RL.KernelPolicyTransfer
+import BanditRLProof.RL.KernelPolicyLower

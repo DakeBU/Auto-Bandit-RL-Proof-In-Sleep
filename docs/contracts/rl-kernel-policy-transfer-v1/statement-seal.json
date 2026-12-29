@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using equality of risks almost everywhere, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a compact sign instance with prior ρ and a feasible padding action. For each sign history a jointly measurable sampler has the prescribed Markov law at every sequence. Let A be the tape average of vector risk and B the kernel risk, both functions of the parameter.",
+    "The action sampler has the exact kernel law for every state at each fixed history."
+  ],
+  "representation": [
+    "This transfer fixes the sampler and instance. Choosing an instance before all kernel policies is a further step.",
+    "The event of legal means and the correct maximum has prior probability one."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.kernel_paths_ae": {
+      "header": "theorem kernel_paths_ae {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ) :\n    ∀ᵐ w ∂ρ, (∀ h : List.Vector Bool n, 0 < signBranch x₀ κ w h.toList (fun _ => 1)) ∧\n        BanditRLProof.Exp3.FiniteActionDistribution (univ : Finset (List.Vector Bool n))\n          (fun h => signBranch x₀ κ w h.toList (fun _ => 1))",
+      "sha256": "19e2ec6cda52114f69122d874a183ddf891b5b4f33939c5d7d266cdf504e566a"
+    },
+    "BanditRLProof.RL.AngularLower.kernel_seed_ae": {
+      "header": "theorem kernel_seed_ae {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ) :\n    (fun w => kernelRisk x₀ κ w n) =ᵐ[ρ] (fun w => ∫ ω, vectorRisk d (fun k => (tapedAction x₀ f ω k).val) w (sSup ((fun x => w ⬝ᵥ x) '' D)) n ∂seedCube (n+1))",
+      "sha256": "37d7f150b75195cbe3a6191ad1743372cf4fba8f2cc7e2b66978b630e9dd2212"
+    },
+    "BanditRLProof.RL.AngularLower.kernel_seed_integrable": {
+      "header": "theorem kernel_seed_integrable {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ)\n    (hi : Integrable (fun w => ∫ ω, vectorRisk d (fun k => (tapedAction x₀ f ω k).val) w (sSup ((fun x => w ⬝ᵥ x) '' D)) n ∂seedCube (n+1)) ρ) :\n    Integrable (fun w => kernelRisk x₀ κ w n) ρ",
+      "sha256": "5ee161597b9ee3a0523114a22dcbd5e978ccb5685be38cd0d3dc9dfad7d80902"
+    },
+    "BanditRLProof.RL.AngularLower.kernel_seed_rate": {
+      "header": "theorem kernel_seed_rate {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ)\n    (hl : (d:ℝ)*Real.sqrt n/2500 ≤ ∫ w, ∫ ω, vectorRisk d (fun k => (tapedAction x₀ f ω k).val) w (sSup ((fun x => w ⬝ᵥ x) '' D)) n ∂seedCube (n+1) ∂ρ) :\n    (d:ℝ)*Real.sqrt n/2500 ≤ ∫ w, kernelRisk x₀ κ w n ∂ρ",
+      "sha256": "cd011a3b4d12d747339325eef74434872cef360a3b16f66ba0770c48d9fa21ae"
+    },
+    "BanditRLProof.RL.AngularLower.kernel_policy_transfer": {
+      "header": "theorem kernel_policy_transfer {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ)\n    (hb : signPolicyBound d D ρ (seedCube (n+1))\n      (fun ω k => (tapedAction x₀ f ω k).val) n) :\n    signKernelBound x₀ ρ κ n",
+      "sha256": "d87bcb1de09150c8ced79f09d542dd2ac3b5c4d06b82148bc1fe55b19202fd1b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/KernelPolicyTransfer.lean": "4cb107e18a43c6dbd23a1c809644a1911fcdcc5acbd4eb5d75992461328bab55"
+  },
+  "blind_packet_sha256": "4bb41e2c3632764b8fd8ff556c032fb9b9fc53629764ccd0943aa6f5801c69a1",
+  "packet_digests": [
+    "4bb41e2c3632764b8fd8ff556c032fb9b9fc53629764ccd0943aa6f5801c69a1"
+  ],
+  "reviewed_statement": "theorem kernel_paths_ae {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ) :\n    ∀ᵐ w ∂ρ, (∀ h : List.Vector Bool n, 0 < signBranch x₀ κ w h.toList (fun _ => 1)) ∧\n        BanditRLProof.Exp3.FiniteActionDistribution (univ : Finset (List.Vector Bool n))\n          (fun h => signBranch x₀ κ w h.toList (fun _ => 1))\n\ntheorem kernel_seed_ae {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ) :\n    (fun w => kernelRisk x₀ κ w n) =ᵐ[ρ] (fun w => ∫ ω, vectorRisk d (fun k => (tapedAction x₀ f ω k).val) w (sSup ((fun x => w ⬝ᵥ x) '' D)) n ∂seedCube (n+1))\n\ntheorem kernel_seed_integrable {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ)\n    (hi : Integrable (fun w => ∫ ω, vectorRisk d (fun k => (tapedAction x₀ f ω k).val) w (sSup ((fun x => w ⬝ᵥ x) '' D)) n ∂seedCube (n+1)) ρ) :\n    Integrable (fun w => kernelRisk x₀ κ w n) ρ\n\ntheorem kernel_seed_rate {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ)\n    (hl : (d:ℝ)*Real.sqrt n/2500 ≤ ∫ w, ∫ ω, vectorRisk d (fun k => (tapedAction x₀ f ω k).val) w (sSup ((fun x => w ⬝ᵥ x) '' D)) n ∂seedCube (n+1) ∂ρ) :\n    (d:ℝ)*Real.sqrt n/2500 ≤ ∫ w, kernelRisk x₀ κ w n ∂ρ\n\ntheorem kernel_policy_transfer {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (ρ : Measure (Fin d → ℝ)) (hρ : signInstance d D ρ)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s) (n : ℕ)\n    (hb : signPolicyBound d D ρ (seedCube (n+1))\n      (fun ω k => (tapedAction x₀ f ω k).val) n) :\n    signKernelBound x₀ ρ κ n",
+  "correspondence": "A bound already established for the sampled policy passes to the kernel at the same prior."
+}

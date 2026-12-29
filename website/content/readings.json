@@ -175210,6 +175210,412 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-kernel-policy-transfer",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using equality of risks almost everywhere"
+      },
+      "notation": [
+        {
+          "term": "ρ",
+          "meaning": "Distribution of the parameter."
+        },
+        {
+          "term": "A",
+          "meaning": "Risk already averaged over the input tape."
+        },
+        {
+          "term": "B",
+          "meaning": "Risk computed by the branch integrals."
+        },
+        {
+          "term": "c",
+          "meaning": "Proposed lower bound on the prior average."
+        }
+      ],
+      "algorithm": {
+        "title": "Pass to the prior",
+        "kind": "equality of risks almost everywhere",
+        "steps": [
+          {
+            "title": "Choose the common event",
+            "detail": "Use the event where all means are legal and their maximum is one half.",
+            "math": "\\rho(E)=1",
+            "fallback": "The same event supports both risk formulas."
+          },
+          {
+            "title": "Match risks on this event",
+            "detail": "Apply the fixed parameter comparison to each w in E.",
+            "math": "A(w)=B(w)",
+            "fallback": "Only the method of integrating the policy draw has changed."
+          },
+          {
+            "title": "Transfer the integral",
+            "detail": "Replace A by the almost everywhere equal function B.",
+            "math": "\\int A\\,d\\rho=\\int B\\,d\\rho",
+            "fallback": "Integrability transfers separately under the same equality."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.kernel_paths_ae",
+        "BanditRLProof.RL.AngularLower.kernel_seed_ae",
+        "BanditRLProof.RL.AngularLower.kernel_seed_integrable",
+        "BanditRLProof.RL.AngularLower.kernel_seed_rate",
+        "BanditRLProof.RL.AngularLower.kernel_policy_transfer"
+      ],
+      "source_theorems": [
+        {
+          "label": "Path laws under the prior",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_h L_h(1)=1",
+          "fallback": "For almost every parameter all length n branch masses are strictly positive and together form a finite distribution.",
+          "plain": "For almost every parameter all length n branch masses are strictly positive and together form a finite distribution.",
+          "relationship": "Apply the two path results where the sign instance bounds all feasible means.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a compact sign instance with prior ρ and a feasible padding action. For each sign history a jointly measurable sampler has the prescribed Markov law at every sequence. Let A be the tape average of vector risk and B the kernel risk, both functions of the parameter.",
+            "assumptions": "Fix a sign instance, feasible padding and jointly measurable samplers at each sign history realizing the Markov laws for every state.",
+            "parameters": "Take any natural horizon n.",
+            "guarantee": "For almost every parameter all length n branch masses are strictly positive and together form a finite distribution.",
+            "evaluation": "Which part of the transfer needs an integrability premise?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The event can be used for every path at the given length."
+          }
+        },
+        {
+          "label": "Equal risk functions",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "A=B\\quad\\rho\\text{-a.e.}",
+          "fallback": "Kernel risk equals the tape average of vector risk for almost every parameter.",
+          "plain": "Kernel risk equals the tape average of vector risk for almost every parameter.",
+          "relationship": "Apply the risk identity at the common legal event with maximum one half.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a compact sign instance with prior ρ and a feasible padding action. For each sign history a jointly measurable sampler has the prescribed Markov law at every sequence. Let A be the tape average of vector risk and B the kernel risk, both functions of the parameter.",
+            "assumptions": "Use a sign instance, feasible padding and exact jointly measurable samplers for the history kernels.",
+            "parameters": "Fix a natural horizon n.",
+            "guarantee": "Kernel risk equals the tape average of vector risk for almost every parameter.",
+            "evaluation": "Which part of the transfer needs an integrability premise?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No pointwise claim is needed outside that event."
+          }
+        },
+        {
+          "label": "Transfer of integrability",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "B\\in L^1(\\rho)",
+          "fallback": "If the tape averaged vector risk is integrable over parameters, so is kernel risk.",
+          "plain": "If the tape averaged vector risk is integrable over parameters, so is kernel risk.",
+          "relationship": "Use almost everywhere equality and invariance of integrability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a compact sign instance with prior ρ and a feasible padding action. For each sign history a jointly measurable sampler has the prescribed Markov law at every sequence. Let A be the tape average of vector risk and B the kernel risk, both functions of the parameter.",
+            "assumptions": "Assume A integrable for the sign instance and use feasible padding and exact jointly measurable samplers for its Markov kernels.",
+            "parameters": "Take horizon n and prior ρ.",
+            "guarantee": "If the tape averaged vector risk is integrable over parameters, so is kernel risk.",
+            "evaluation": "Which part of the transfer needs an integrability premise?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The premise concerns the parameter integral after averaging the tape."
+          }
+        },
+        {
+          "label": "Transfer of the coefficient",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "d\\sqrt n/2500\\le\\int B\\,d\\rho",
+          "fallback": "If the prior integral of A has the stated lower bound then so does that of B.",
+          "plain": "If the prior integral of A has the stated lower bound then so does that of B.",
+          "relationship": "Replace the integrand by an almost everywhere equal function.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a compact sign instance with prior ρ and a feasible padding action. For each sign history a jointly measurable sampler has the prescribed Markov law at every sequence. Let A be the tape average of vector risk and B the kernel risk, both functions of the parameter.",
+            "assumptions": "Use the sign instance, feasible padding, exact jointly measurable samplers for the Markov kernels and the same inequality for A.",
+            "parameters": "Take any fixed d and n in the premise.",
+            "guarantee": "If the prior integral of A has the stated lower bound then so does that of B.",
+            "evaluation": "Which part of the transfer needs an integrability premise?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The lower bound is a premise of this implication."
+          }
+        },
+        {
+          "label": "Kernel guarantee from a seed guarantee",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "c=d\\sqrt n/2500",
+          "fallback": "A seed guarantee for the reconstructed policy implies almost sure positive normalized branch laws, integrable kernel risk and a prior mean kernel risk of at least c.",
+          "plain": "A seed guarantee for the reconstructed policy implies almost sure positive normalized branch laws, integrable kernel risk and a prior mean kernel risk of at least c.",
+          "relationship": "Combine the path conclusion with the two transfers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a compact sign instance with prior ρ and a feasible padding action. For each sign history a jointly measurable sampler has the prescribed Markov law at every sequence. Let A be the tape average of vector risk and B the kernel risk, both functions of the parameter.",
+            "assumptions": "Use a sign instance, feasible padding, exact jointly measurable samplers for the Markov kernels and the seeded guarantee.",
+            "parameters": "Use horizon n and n plus one uniform coordinates.",
+            "guarantee": "A seed guarantee for the reconstructed policy implies almost sure positive normalized branch laws, integrable kernel risk and a prior mean kernel risk of at least c.",
+            "evaluation": "Which part of the transfer needs an integrability premise?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The input guarantee is for the policy built from this sampler and the product tape."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A prior with two atoms",
+        "intro": "Consider a numerical integral with prior masses one quarter and three quarters at two parameters.",
+        "steps": [
+          {
+            "title": "Match the values at the atoms",
+            "detail": "Let both risks be zero at the first atom and two at the second.",
+            "math": "A(w_2)=B(w_2)=2",
+            "fallback": "They agree on a set of mass one."
+          },
+          {
+            "title": "Change values elsewhere",
+            "detail": "Outside these two atoms suppose the functions differ.",
+            "math": " \\rho\\{A\\ne B\\}=0",
+            "fallback": "This has no effect on either integral."
+          },
+          {
+            "title": "Average under the prior",
+            "detail": "Only the second atom contributes.",
+            "math": "\\int B\\,d\\rho=(3/4)2=3/2",
+            "fallback": "Any lower bound on this average transfers unchanged."
+          }
+        ],
+        "takeaway": "Agreement almost everywhere suffices for transferring this integral.",
+        "boundary": "The numerical example illustrates integration without constructing a bandit instance."
+      },
+      "proof_bridge": {
+        "title": "Check the three conclusions",
+        "summary": "The path claim and the analytic transfer use different pieces of the sign instance.",
+        "steps": [
+          {
+            "title": "Use the legal event",
+            "detail": "For almost every parameter apply the finite distribution theorem.",
+            "math": "\\sum_h L_h(1)=1",
+            "fallback": "Every individual mass is positive there."
+          },
+          {
+            "title": "Carry integrability",
+            "detail": "Equality of the two risks holds almost everywhere.",
+            "math": "A\\in L^1\\implies B\\in L^1",
+            "fallback": "This step uses integrability of A."
+          },
+          {
+            "title": "Carry the lower bound",
+            "detail": "Use equality of the prior integrals with the given inequality.",
+            "math": "c\\le\\int B\\,d\\rho",
+            "fallback": "Here c is d times the square root of n divided by 2500."
+          }
+        ],
+        "boundary": "This transfer fixes the sampler and instance. Choosing an instance before all kernel policies is a further step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-kernel-policy-lower",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using one prior for all measurable history kernels"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Compact set of action vectors."
+        },
+        {
+          "term": "ρ",
+          "meaning": "Prior fixed for the dimension."
+        },
+        {
+          "term": "κ",
+          "meaning": "Family of kernels from previous actions to the next action, indexed by previous signs."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of decisions."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the order of choices",
+        "kind": "one prior for all measurable history kernels",
+        "steps": [
+          {
+            "title": "Specify the model",
+            "detail": "Choose the sign instance for the dimension before selecting a kernel.",
+            "math": "d\\mapsto(D,\\rho)",
+            "fallback": "At almost every parameter the maximum feasible mean is one half."
+          },
+          {
+            "title": "Choose a learner",
+            "detail": "Allow any feasible padding action and any history Markov kernels.",
+            "math": "x_0\\in D,\\quad\\kappa=(\\kappa_h)_h",
+            "fallback": "The sampler for the learner may depend on those kernels."
+          },
+          {
+            "title": "Check the horizon",
+            "detail": "Use the bound whenever both numerical restrictions hold.",
+            "math": "n\\ge\\max(256,d^2/16)",
+            "fallback": "The prior stays fixed as n varies."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.kernel_policy_bound",
+        "BanditRLProof.RL.AngularLower.kernel_vector_lower"
+      ],
+      "source_theorems": [
+        {
+          "label": "From all tape rules to a kernel",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(\\forall X\\in\\mathcal A,\\ S(X))\\Rightarrow K(\\kappa)",
+          "fallback": "Let 𝒜 contain exactly the measurable feasible tape rules at horizon n. If the seed guarantee S holds for every rule in 𝒜 on this sign instance, the kernel guarantee K follows for the chosen history Markov kernel. It gives positive normalized paths almost surely, integrable risk and the same lower bound.",
+          "plain": "Let 𝒜 contain exactly the measurable feasible tape rules at horizon n. If the seed guarantee S holds for every rule in 𝒜 on this sign instance, the kernel guarantee K follows for the chosen history Markov kernel. It gives positive normalized paths almost surely, integrable risk and the same lower bound.",
+          "relationship": "Represent the kernel measurably, verify feasibility and measurability, and apply the transfer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a dimension d at least two. The construction has a compact nonempty action set and a prior on the unknown linear parameter. The learner uses the observed signs and a sequence of earlier actions padded by a feasible point.",
+            "assumptions": "Assume a sign instance, feasible padding, Markov kernels and the seed guarantee for every tape rule measurable for each history and feasible at every tape and history.",
+            "parameters": "Use the product law on n plus one inputs for fixed n.",
+            "guarantee": "Let 𝒜 contain exactly the measurable feasible tape rules at horizon n. If the seed guarantee S holds for every rule in 𝒜 on this sign instance, the kernel guarantee K follows for the chosen history Markov kernel. It gives positive normalized paths almost surely, integrable risk and the same lower bound.",
+            "evaluation": "Can changing the policy change the selected prior?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The input statement is uniform over rules for this tape law."
+          }
+        },
+        {
+          "label": "A fixed prior for kernel policies",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "d\\sqrt n/2500\\le\\mathbb E_\\rho R_\\kappa",
+          "fallback": "For each d at least two there is a single sign instance with a compact nonempty action set and a prior. For all feasible padding actions, all such history Markov kernels and all n at least the maximum of 256 and d squared over 16, path masses are positive and normalized almost surely, risk is integrable and its prior average meets the lower bound.",
+          "plain": "For each d at least two there is a single sign instance with a compact nonempty action set and a prior. For all feasible padding actions, all such history Markov kernels and all n at least the maximum of 256 and d squared over 16, path masses are positive and normalized almost surely, risk is integrable and its prior average meets the lower bound.",
+          "relationship": "Choose the instance from the seed theorem and specialize the seed space to the product tape for each horizon.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a dimension d at least two. The construction has a compact nonempty action set and a prior on the unknown linear parameter. The learner uses the observed signs and a sequence of earlier actions padded by a feasible point.",
+            "assumptions": "Assume d at least two for existence. For the guarantee use a feasible padding action and a Markov kernel at every sign history.",
+            "parameters": "Take any natural n at least both 256 and d squared over 16.",
+            "guarantee": "For each d at least two there is a single sign instance with a compact nonempty action set and a prior. For all feasible padding actions, all such history Markov kernels and all n at least the maximum of 256 and d squared over 16, path masses are positive and normalized almost surely, risk is integrable and its prior average meets the lower bound.",
+            "evaluation": "Can changing the policy change the selected prior?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The quantified learner is a family of action kernels on finite observed histories with padded action sequences."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Check the two threshold terms",
+        "intro": "Compare the thresholds in dimensions two and eighty.",
+        "steps": [
+          {
+            "title": "Use a small dimension",
+            "detail": "At dimension two the dimension term is one quarter.",
+            "math": "2^2/16=1/4",
+            "fallback": "The first admissible horizon is 256."
+          },
+          {
+            "title": "Use a larger dimension",
+            "detail": "At dimension eighty the dimension term becomes dominant.",
+            "math": "80^2/16=400",
+            "fallback": "Horizon 399 falls outside the guarantee."
+          },
+          {
+            "title": "Evaluate the endpoint",
+            "detail": "At dimension eighty and horizon 400 the bound is positive.",
+            "math": "80\\sqrt{400}/2500=0.64",
+            "fallback": "The inequality includes the endpoint."
+          }
+        ],
+        "takeaway": "A particular d and n permit many policies under the same prior.",
+        "boundary": "The numerical test checks the formula and makes no assertion below the threshold."
+      },
+      "proof_bridge": {
+        "title": "Connect the seed theorem to the kernel learner",
+        "summary": "First fix the model using the theorem for arbitrary independent seeds. Then construct the learner inputs.",
+        "steps": [
+          {
+            "title": "Choose a measurable realization",
+            "detail": "Use compactness and nonemptiness of D to represent each history kernel by a sampler.",
+            "math": "X_h(\\omega)\\in D",
+            "fallback": "Its full vector is measurable for fixed h and always feasible."
+          },
+          {
+            "title": "Use the uniform seed result",
+            "detail": "Apply it to the probability law of n plus one independent uniform inputs.",
+            "math": "\\nu=\\nu_{n+1}",
+            "fallback": "This gives the sampled policy guarantee with the previously chosen prior."
+          },
+          {
+            "title": "Transfer to the kernel",
+            "detail": "Use the path distribution and transfer of the prior risk bound.",
+            "math": " \\mathbb E_\\rho R_\\kappa\\ge d\\sqrt n/2500",
+            "fallback": "Integrability is part of the conclusion."
+          }
+        ],
+        "boundary": "This covers the specified measurable finite history kernels in dimensions at least two. General policy representation and dimension one remain separate questions."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

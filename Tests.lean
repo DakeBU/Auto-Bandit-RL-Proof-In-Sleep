@@ -1048,3 +1048,5 @@ import Tests.PrefixDistribution
 import Tests.BranchDistribution
 import Tests.KernelTerminal
 import Tests.KernelRisk
+import Tests.KernelPolicyTransfer
+import Tests.KernelPolicyLower

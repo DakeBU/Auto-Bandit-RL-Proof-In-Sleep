@@ -60462,6 +60462,144 @@
         "BanditRLProof.RL.AngularLower.kernel_term_tape",
         "BanditRLProof.RL.AngularLower.vectorRisk"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_paths_ae",
+      "title": "Path laws under the prior",
+      "chapter": "rl-kernel-policy-transfer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For almost every parameter all length n branch masses are strictly positive and together form a finite distribution.",
+      "math": "\\sum_h L_h(1)=1",
+      "intuition": "Apply the two path results where the sign instance bounds all feasible means.",
+      "why": "Almost every parameter has a positive normalized path law and equal risks. This equality transfers integrability from A to B and carries a prior mean lower bound to B.",
+      "position": "Path laws under the prior",
+      "proof_idea": "Apply the two path results where the sign instance bounds all feasible means.",
+      "lean_notes": "The event can be used for every path at the given length.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.signInstance",
+        "BanditRLProof.RL.AngularLower.sign_branch_distribution",
+        "BanditRLProof.RL.AngularLower.sign_branch_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_seed_ae",
+      "title": "Equal risk functions",
+      "chapter": "rl-kernel-policy-transfer",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Kernel risk equals the tape average of vector risk for almost every parameter.",
+      "math": "A=B\\quad\\rho\\text{-a.e.}",
+      "intuition": "Apply the risk identity at the common legal event with maximum one half.",
+      "why": "Almost every parameter has a positive normalized path law and equal risks. This equality transfers integrability from A to B and carries a prior mean lower bound to B.",
+      "position": "Equal risk functions",
+      "proof_idea": "Apply the risk identity at the common legal event with maximum one half.",
+      "lean_notes": "No pointwise claim is needed outside that event.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.signInstance",
+        "BanditRLProof.RL.AngularLower.kernel_risk_tape"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_seed_integrable",
+      "title": "Transfer of integrability",
+      "chapter": "rl-kernel-policy-transfer",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "If the tape averaged vector risk is integrable over parameters, so is kernel risk.",
+      "math": "B\\in L^1(\\rho)",
+      "intuition": "Use almost everywhere equality and invariance of integrability.",
+      "why": "Almost every parameter has a positive normalized path law and equal risks. This equality transfers integrability from A to B and carries a prior mean lower bound to B.",
+      "position": "Transfer of integrability",
+      "proof_idea": "Use almost everywhere equality and invariance of integrability.",
+      "lean_notes": "The premise concerns the parameter integral after averaging the tape.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.kernel_seed_ae"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_seed_rate",
+      "title": "Transfer of the coefficient",
+      "chapter": "rl-kernel-policy-transfer",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "If the prior integral of A has the stated lower bound then so does that of B.",
+      "math": "d\\sqrt n/2500\\le\\int B\\,d\\rho",
+      "intuition": "Replace the integrand by an almost everywhere equal function.",
+      "why": "Almost every parameter has a positive normalized path law and equal risks. This equality transfers integrability from A to B and carries a prior mean lower bound to B.",
+      "position": "Transfer of the coefficient",
+      "proof_idea": "Replace the integrand by an almost everywhere equal function.",
+      "lean_notes": "The lower bound is a premise of this implication.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.kernel_seed_ae"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_policy_transfer",
+      "title": "Kernel guarantee from a seed guarantee",
+      "chapter": "rl-kernel-policy-transfer",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "A seed guarantee for the reconstructed policy implies almost sure positive normalized branch laws, integrable kernel risk and a prior mean kernel risk of at least c.",
+      "math": "c=d\\sqrt n/2500",
+      "intuition": "Combine the path conclusion with the two transfers.",
+      "why": "Almost every parameter has a positive normalized path law and equal risks. This equality transfers integrability from A to B and carries a prior mean lower bound to B.",
+      "position": "Kernel guarantee from a seed guarantee",
+      "proof_idea": "Combine the path conclusion with the two transfers.",
+      "lean_notes": "The input guarantee is for the policy built from this sampler and the product tape.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.signKernelBound",
+        "BanditRLProof.RL.AngularLower.signPolicyBound",
+        "BanditRLProof.RL.AngularLower.kernel_paths_ae",
+        "BanditRLProof.RL.AngularLower.kernel_seed_integrable",
+        "BanditRLProof.RL.AngularLower.kernel_seed_rate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_policy_bound",
+      "title": "From all tape rules to a kernel",
+      "chapter": "rl-kernel-policy-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Let 𝒜 contain exactly the measurable feasible tape rules at horizon n. If the seed guarantee S holds for every rule in 𝒜 on this sign instance, the kernel guarantee K follows for the chosen history Markov kernel. It gives positive normalized paths almost surely, integrable risk and the same lower bound.",
+      "math": "(\\forall X\\in\\mathcal A,\\ S(X))\\Rightarrow K(\\kappa)",
+      "intuition": "Represent the kernel measurably, verify feasibility and measurability, and apply the transfer.",
+      "why": "One sign instance works for every such Markov kernel policy and every n at least the maximum of 256 and d squared over 16. The prior mean pseudo-regret is at least d times the square root of n divided by 2500.",
+      "position": "From all tape rules to a kernel",
+      "proof_idea": "Represent the kernel measurably, verify feasibility and measurability, and apply the transfer.",
+      "lean_notes": "The input statement is uniform over rules for this tape law.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.action_sampler",
+        "BanditRLProof.RL.AngularLower.vector_tape_measurable",
+        "BanditRLProof.RL.AngularLower.kernel_policy_transfer"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_vector_lower",
+      "title": "A fixed prior for kernel policies",
+      "chapter": "rl-kernel-policy-lower",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For each d at least two there is a single sign instance with a compact nonempty action set and a prior. For all feasible padding actions, all such history Markov kernels and all n at least the maximum of 256 and d squared over 16, path masses are positive and normalized almost surely, risk is integrable and its prior average meets the lower bound.",
+      "math": "d\\sqrt n/2500\\le\\mathbb E_\\rho R_\\kappa",
+      "intuition": "Choose the instance from the seed theorem and specialize the seed space to the product tape for each horizon.",
+      "why": "One sign instance works for every such Markov kernel policy and every n at least the maximum of 256 and d squared over 16. The prior mean pseudo-regret is at least d times the square root of n divided by 2500.",
+      "position": "A fixed prior for kernel policies",
+      "proof_idea": "Choose the instance from the seed theorem and specialize the seed space to the product tape for each horizon.",
+      "lean_notes": "The quantified learner is a family of action kernels on finite observed histories with padded action sequences.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seeded_vector_lower",
+        "BanditRLProof.RL.AngularLower.seed_cube_probability",
+        "BanditRLProof.RL.AngularLower.kernel_policy_bound",
+        "BanditRLProof.RL.AngularLower.signKernelBound"
+      ]
     }
   ]
 }
