@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.3 and the expectation identity after (6.14), printed p. 85 / PDF p. 97",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=97"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix the expert i before taking expectations. The loss rule may depend on past draws and the learner observes all earlier loss vectors. Both regrets use the same distribution on action histories.",
+    "The expert stays fixed across all paths. The upper bound on mixed regret is common to all paths."
+  ],
+  "representation": [
+    "The bound applies separately to each fixed expert. Choosing an expert after seeing the path or asking for a tail probability requires further reasoning.",
+    "Both sums use identical path weights. The mixed losses retain the effects of earlier draws on later vectors."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.expert_bill_sum": {
+      "header": "theorem expert_bill_sum {d : ℕ} (f : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (a : ℕ → Fin d) (T : ℕ) :\n    expertBill f T (fun i => a i.val) =\n    ∑ t ∈ range T, f t (fun i => a i.val) (a t)",
+      "sha256": "cb6cdeccb1610ab64edd00d4dee443e10474150a208259f16a4d578234407e72"
+    },
+    "BanditRL.OnlineExperts.expert_equal": {
+      "header": "theorem expert_equal {d T : ℕ} (x : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (f b : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (hx : ∀ t < T, ∀ h, x t h ∈ nonnegativeMassSimplex d 1)\n    (he : ∀ t < T, ∀ h, (∑ j, x t h j * f t h j) = ∑ j, x t h j * b t h j) :\n    (∑ a, expertWeight x T a * expertBill f T a) =\n    ∑ a, expertWeight x T a * expertBill b T a",
+      "sha256": "b3194e32b592641871a72188c02f8388fe7889cf80934dc236a1e847156e0da3"
+    },
+    "BanditRL.OnlineExperts.expert_randomized": {
+      "header": "theorem expert_randomized {d T : ℕ} (A : (t : ℕ) → (Fin t → Fin d → ℝ) → Fin d → ℝ)\n    (g : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (hA : ∀ t < T, ∀ v, A t v ∈ nonnegativeMassSimplex d 1) (i : Fin d) :\n    (∑ a, expertWeight (expertMix A g) T a *\n      expertBill (fun t h j => g t h j - g t h i) T a) =\n    ∑ a, expertWeight (expertMix A g) T a *\n      expertBill (fun t h _ => (∑ j, g t h j * expertMix A g t h j) - g t h i) T a",
+      "sha256": "6300e53136445a79617fc88882d2f0ec475b30549a812d9ea6456395e5b31c3b"
+    },
+    "BanditRL.OnlineExperts.expert_transfer": {
+      "header": "theorem expert_transfer {d T : ℕ} (A : (t : ℕ) → (Fin t → Fin d → ℝ) → Fin d → ℝ)\n    (g : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (hA : ∀ t < T, ∀ v, A t v ∈ nonnegativeMassSimplex d 1) (i : Fin d) (B : ℝ)\n    (hB : ∀ a, expertBill (fun t h _ => (∑ j, g t h j * expertMix A g t h j) - g t h i) T a ≤ B) :\n    (∑ a, expertWeight (expertMix A g) T a *\n      expertBill (fun t h j => g t h j - g t h i) T a) ≤ B",
+      "sha256": "7e454a50411e4ed21d147add72e8b4a6a99892a24bf47f2ef4fc7a4faa325fa2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExpertTransfer.lean": "8a75b6d0fef3bb229ffc66cc697a7c396afab4df903e9d1441d02787d816e664"
+  },
+  "blind_packet_sha256": "2af5c35cb51436168b23b4cdeb3c2fe5cf411133e51fc81f0e69db3aca0a91a7",
+  "packet_digests": [
+    "2af5c35cb51436168b23b4cdeb3c2fe5cf411133e51fc81f0e69db3aca0a91a7"
+  ],
+  "reviewed_statement": "theorem expert_bill_sum {d : ℕ} (f : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (a : ℕ → Fin d) (T : ℕ) :\n    expertBill f T (fun i => a i.val) =\n    ∑ t ∈ range T, f t (fun i => a i.val) (a t)\n\ntheorem expert_equal {d T : ℕ} (x : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (f b : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (hx : ∀ t < T, ∀ h, x t h ∈ nonnegativeMassSimplex d 1)\n    (he : ∀ t < T, ∀ h, (∑ j, x t h j * f t h j) = ∑ j, x t h j * b t h j) :\n    (∑ a, expertWeight x T a * expertBill f T a) =\n    ∑ a, expertWeight x T a * expertBill b T a\n\ntheorem expert_randomized {d T : ℕ} (A : (t : ℕ) → (Fin t → Fin d → ℝ) → Fin d → ℝ)\n    (g : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (hA : ∀ t < T, ∀ v, A t v ∈ nonnegativeMassSimplex d 1) (i : Fin d) :\n    (∑ a, expertWeight (expertMix A g) T a *\n      expertBill (fun t h j => g t h j - g t h i) T a) =\n    ∑ a, expertWeight (expertMix A g) T a *\n      expertBill (fun t h _ => (∑ j, g t h j * expertMix A g t h j) - g t h i) T a\n\ntheorem expert_transfer {d T : ℕ} (A : (t : ℕ) → (Fin t → Fin d → ℝ) → Fin d → ℝ)\n    (g : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (hA : ∀ t < T, ∀ v, A t v ∈ nonnegativeMassSimplex d 1) (i : Fin d) (B : ℝ)\n    (hB : ∀ a, expertBill (fun t h _ => (∑ j, g t h j * expertMix A g t h j) - g t h i) T a ≤ B) :\n    (∑ a, expertWeight (expertMix A g) T a *\n      expertBill (fun t h j => g t h j - g t h i) T a) ≤ B",
+  "correspondence": "The expectation identity follows the source. The general charge argument and uniform transfer are supporting results."
+}

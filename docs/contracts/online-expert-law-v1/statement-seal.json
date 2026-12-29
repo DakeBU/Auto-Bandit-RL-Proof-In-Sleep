@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.3 and the history in the conditional expectation, printed p. 85 / PDF p. 97",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=97"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The learner maps past full loss vectors to a distribution. A deterministic rule chooses each loss vector from past actions. Only the learner’s action draw introduces randomness.",
+    "The current action is unavailable to the current loss rule. The learner sees all prior loss vectors."
+  ],
+  "representation": [
+    "This finite construction uses the learner’s action draws as the source of randomness. Extra environmental randomness would need a separate joint distribution.",
+    "Products of transition probabilities give finite history weights, including zero weights."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.expert_causal": {
+      "header": "theorem expert_causal {d : ℕ} (A : (t : ℕ) → (Fin t → Fin d → ℝ) → Fin d → ℝ)\n    (g b : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ) (t : ℕ) (h : Fin t → Fin d)\n    (he : ∀ r < t, ∀ v, g r v = b r v) :\n    expertMix A g t h = expertMix A b t h",
+      "sha256": "86d3a7846a4fda8753487d96c61d6f0b9db6bd648bad71315e3ef4dc465288f6"
+    },
+    "BanditRL.OnlineExperts.expert_split": {
+      "header": "theorem expert_split {d : ℕ} (x : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (t : ℕ) (F : (Fin (t+1) → Fin d) → ℝ) :\n    (∑ a, expertWeight x (t+1) a * F a) =\n    ∑ h, expertWeight x t h * ∑ j, x t h j * F (Fin.snoc h j)",
+      "sha256": "d217472b412d78286043a9a90294734c973643d7f81de7fc49a1c7559f2584f8"
+    },
+    "BanditRL.OnlineExperts.expert_law": {
+      "header": "theorem expert_law {d T : ℕ} (x : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (hx : ∀ t < T, ∀ h, x t h ∈ nonnegativeMassSimplex d 1) :\n    (∀ a, 0 ≤ expertWeight x T a) ∧ ∑ a, expertWeight x T a = 1",
+      "sha256": "7cb7de59eac3d9a60968a1aafc5545fd9eaac2563a95313bbf5ae8747e803c50"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExpertLaw.lean": "89f268e536512ff8fc7eaa9959c18cf870cb274a97add38c3fd25ea0976b5540"
+  },
+  "blind_packet_sha256": "2af5c35cb51436168b23b4cdeb3c2fe5cf411133e51fc81f0e69db3aca0a91a7",
+  "packet_digests": [
+    "2af5c35cb51436168b23b4cdeb3c2fe5cf411133e51fc81f0e69db3aca0a91a7"
+  ],
+  "reviewed_statement": "theorem expert_causal {d : ℕ} (A : (t : ℕ) → (Fin t → Fin d → ℝ) → Fin d → ℝ)\n    (g b : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ) (t : ℕ) (h : Fin t → Fin d)\n    (he : ∀ r < t, ∀ v, g r v = b r v) :\n    expertMix A g t h = expertMix A b t h\n\ntheorem expert_split {d : ℕ} (x : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (t : ℕ) (F : (Fin (t+1) → Fin d) → ℝ) :\n    (∑ a, expertWeight x (t+1) a * F a) =\n    ∑ h, expertWeight x t h * ∑ j, x t h j * F (Fin.snoc h j)\n\ntheorem expert_law {d T : ℕ} (x : (t : ℕ) → (Fin t → Fin d) → Fin d → ℝ)\n    (hx : ∀ t < T, ∀ h, x t h ∈ nonnegativeMassSimplex d 1) :\n    (∀ a, 0 ≤ expertWeight x T a) ∧ ∑ a, expertWeight x T a = 1",
+  "correspondence": "These lemmas give a finite realization of the sampling and conditioning steps in the source."
+}

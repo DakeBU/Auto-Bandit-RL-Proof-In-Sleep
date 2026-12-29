@@ -34,6 +34,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-power-contact", "online-power-support", "online-power-strong",
     "online-fixed-exponential", "online-exponential-path", "online-exponential-loss",
     "online-scaled-fee", "online-scaled-comparison", "online-scaled-minimum", "online-scaled-regret",
+    "online-expert-vertex", "online-expert-law", "online-expert-transfer",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6298,6 +6299,30 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineEntropy." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_expertdraw_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-expert-vertex", (
+                "expert_vertex", "expert_vertex_regret", "expert_average",
+            )),
+            ("online-expert-law", (
+                "expert_causal", "expert_split", "expert_law",
+                "expertMix", "expertWeight",
+            )),
+            ("online-expert-transfer", (
+                "expert_bill_sum", "expert_equal", "expert_randomized",
+                "expert_transfer", "expertBill",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineExperts." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

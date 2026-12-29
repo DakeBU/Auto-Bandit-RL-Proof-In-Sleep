@@ -61562,6 +61562,197 @@
         "BanditRL.OnlineEntropy.scale_round",
         "BanditRL.OnlineEntropy.scale_strict"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_vertex",
+      "title": "Read a coordinate at a vertex",
+      "chapter": "online-expert-vertex",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The unit mass at j belongs to the closed probability simplex and its linear loss is the jth cost.",
+      "math": "e_j\\in\\Delta,\\quad v\\cdot e_j=v_j",
+      "intuition": "Use the simplex membership of the vertex, then expand the single nonzero coordinate.",
+      "why": "A vertex selects one coordinate of the loss vector. Averaging the resulting loss differences gives the linear regret of the probability vector at that round.",
+      "position": "Read a coordinate at a vertex",
+      "proof_idea": "Use the simplex membership of the vertex, then expand the single nonzero coordinate.",
+      "lean_notes": "The vertex has total mass one.",
+      "dependencies": [
+        "BanditRL.OnlineGamma.massSimplexVertex",
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex",
+        "BanditRL.OnlineEntropy.KLBoundary.vertex_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_vertex_regret",
+      "title": "Regret of discrete actions",
+      "chapter": "online-expert-vertex",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The regret of the chosen vertices against vertex i equals the sum of their coordinate loss differences.",
+      "math": "R_T(e_i)=\\sum_{t<T}(g_{t,a_t}-g_{t,i})",
+      "intuition": "Expand the shared comparator regret and read the two selected coordinates at each round.",
+      "why": "A vertex selects one coordinate of the loss vector. Averaging the resulting loss differences gives the linear regret of the probability vector at that round.",
+      "position": "Regret of discrete actions",
+      "proof_idea": "Expand the shared comparator regret and read the two selected coordinates at each round.",
+      "lean_notes": "This is equation (6.14) with zero-based time. It applies to each realized sequence.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.expert_vertex",
+        "BanditRL.OnlineLearning.comparatorRegret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_average",
+      "title": "Average a loss difference",
+      "chapter": "online-expert-vertex",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At a fixed history the weighted mean of the loss differences equals the linear loss of p minus the cost of i.",
+      "math": "\\sum_j p_j(v_j-v_i)=v\\cdot p-v_i",
+      "intuition": "Distribute the sum and use the unit mass of p on the reference term.",
+      "why": "A vertex selects one coordinate of the loss vector. Averaging the resulting loss differences gives the linear regret of the probability vector at that round.",
+      "position": "Average a loss difference",
+      "proof_idea": "Distribute the sum and use the unit mass of p on the reference term.",
+      "lean_notes": "The same vector v must apply to all possible draws.",
+      "dependencies": [
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_causal",
+      "title": "Only earlier feedback matters",
+      "chapter": "online-expert-law",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If two loss rules agree at all earlier times on all prefixes, the learner gives the same output vector at time t for either rule at the specified history.",
+      "math": "g_{<t}=b_{<t}\\Rightarrow x_t^g(h)=x_t^b(h)",
+      "intuition": "Compare the vectors passed to the learner one position at a time.",
+      "why": "Build a probability distribution on finite action histories. Each new draw splits a prefix’s mass among its possible extensions, even when different prefixes lead to different probabilities.",
+      "position": "Only earlier feedback matters",
+      "proof_idea": "Compare the vectors passed to the learner one position at a time.",
+      "lean_notes": "The equality concerns the input to the current draw. No equality of the current losses is needed.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.expertMix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_split",
+      "title": "Split a sum by the last action",
+      "chapter": "online-expert-law",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The full weighted sum equals the sum over prefixes of their weights times the inner weighted sum M over the last action.",
+      "math": "\\sum_a w(a)F(a)=\\sum_h w(h)M(h)",
+      "intuition": "Reindex a path using its prefix and last element and expand its weight.",
+      "why": "Build a probability distribution on finite action histories. Each new draw splits a prefix’s mass among its possible extensions, even when different prefixes lead to different probabilities.",
+      "position": "Split a sum by the last action",
+      "proof_idea": "Reindex a path using its prefix and last element and expand its weight.",
+      "lean_notes": "Here M(h) sums the extension value times the corresponding action weight. The algebraic identity also holds for unnormalized weights.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.expertWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_law",
+      "title": "Path weights form a probability law",
+      "chapter": "online-expert-law",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "All complete path weights are nonnegative and together sum to one.",
+      "math": "w(a)\\ge0,\\quad\\sum_a w(a)=1",
+      "intuition": "Multiply nonnegative factors and split the weighted sum of the constant one.",
+      "why": "Build a probability distribution on finite action histories. Each new draw splits a prefix’s mass among its possible extensions, even when different prefixes lead to different probabilities.",
+      "position": "Path weights form a probability law",
+      "proof_idea": "Multiply nonnegative factors and split the weighted sum of the constant one.",
+      "lean_notes": "The unique empty path has weight one. No conditioning on a zero-mass event is required.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.expertWeight",
+        "BanditRL.OnlineExperts.expert_split",
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_bill_sum",
+      "title": "Unroll cumulative charges",
+      "chapter": "online-expert-transfer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The recursive payment on a path equals the sum of the charges at its actual prefixes and selected actions.",
+      "math": "C_T(a)=\\sum_{t<T}f(t,a_{<t},a_t)",
+      "intuition": "Induct on the horizon and isolate the last summand.",
+      "why": "At each prefix the expected payment for one draw matches the loss of the probability vector. Sum over prefixes to transfer a common upper bound on mixed regret to expected sampled regret.",
+      "position": "Unroll cumulative charges",
+      "proof_idea": "Induct on the horizon and isolate the last summand.",
+      "lean_notes": "Restrict an action sequence to its first T entries. At zero rounds the sum is empty.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.expertBill"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_equal",
+      "title": "Equal means give equal expected totals",
+      "chapter": "online-expert-transfer",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "If two charges have equal one-step means at every prefix, their expected accumulated charges are equal under the same law.",
+      "math": "\\mathbb E C_f=\\mathbb E C_b",
+      "intuition": "Group the paths by their last draw. The new averages match and the previous totals agree in expectation by induction.",
+      "why": "At each prefix the expected payment for one draw matches the loss of the probability vector. Sum over prefixes to transfer a common upper bound on mixed regret to expected sampled regret.",
+      "position": "Equal means give equal expected totals",
+      "proof_idea": "Group the paths by their last draw. The new averages match and the previous totals agree in expectation by induction.",
+      "lean_notes": "The hypothesis also covers histories with zero probability. The charges themselves need not match.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.expertBill",
+        "BanditRL.OnlineExperts.expertWeight",
+        "BanditRL.OnlineExperts.expert_split"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_randomized",
+      "title": "Expected regret against a fixed expert",
+      "chapter": "online-expert-transfer",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For each fixed expert i the expected sampled regret equals the expected mixed regret along the same histories.",
+      "math": "\\mathbb E S(i)=\\mathbb E M(i)",
+      "intuition": "Apply the equal-means lemma using the single-round loss difference and the full feedback rule.",
+      "why": "At each prefix the expected payment for one draw matches the loss of the probability vector. Sum over prefixes to transfer a common upper bound on mixed regret to expected sampled regret.",
+      "position": "Expected regret against a fixed expert",
+      "proof_idea": "Apply the equal-means lemma using the single-round loss difference and the full feedback rule.",
+      "lean_notes": "This is the expectation identity on page 85 in the finite model of action draws. Each current loss vector can depend on past actions.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.expertMix",
+        "BanditRL.OnlineExperts.expert_causal",
+        "BanditRL.OnlineExperts.expert_average",
+        "BanditRL.OnlineExperts.expert_equal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineExperts.expert_transfer",
+      "title": "Transfer a uniform upper bound",
+      "chapter": "online-expert-transfer",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "If the mixed regret is at most B on every path, then the expected sampled regret is at most B.",
+      "math": "(\\forall a,\\ M(a)\\le B)\\Rightarrow\\mathbb E S\\le B",
+      "intuition": "Use equality of expected regrets and average the bound using nonnegative path weights of total mass one.",
+      "why": "At each prefix the expected payment for one draw matches the loss of the probability vector. Sum over prefixes to transfer a common upper bound on mixed regret to expected sampled regret.",
+      "position": "Transfer a uniform upper bound",
+      "proof_idea": "Use equality of expected regrets and average the bound using nonnegative path weights of total mass one.",
+      "lean_notes": "The premise covers all paths, including those of weight zero. It gives no pathwise upper bound on S.",
+      "dependencies": [
+        "BanditRL.OnlineExperts.expert_law",
+        "BanditRL.OnlineExperts.expert_randomized"
+      ]
     }
   ]
 }

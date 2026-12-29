@@ -1681,3 +1681,6 @@ import BanditRLProof.OnlineScaledFee
 import BanditRLProof.OnlineScaledComparison
 import BanditRLProof.OnlineScaledMinimum
 import BanditRLProof.OnlineScaledRegret
+import BanditRLProof.OnlineExpertVertex
+import BanditRLProof.OnlineExpertLaw
+import BanditRLProof.OnlineExpertTransfer

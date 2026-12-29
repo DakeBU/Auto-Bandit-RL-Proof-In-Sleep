@@ -179142,6 +179142,627 @@
           "sections": "The base-point requirement"
         }
       ]
+    },
+    {
+      "slug": "online-expert-vertex",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 85 / PDF p. 97",
+        "pdf_page": 97,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (6.14) and the single-round identity on page 85"
+      },
+      "notation": [
+        {
+          "term": "eⱼ",
+          "meaning": "A unit mass on expert j."
+        },
+        {
+          "term": "v",
+          "meaning": "Real costs for the current round."
+        },
+        {
+          "term": "p",
+          "meaning": "The probabilities of the experts at this history."
+        },
+        {
+          "term": "i",
+          "meaning": "The same comparison expert in every round."
+        }
+      ],
+      "algorithm": {
+        "title": "Pay for the selected expert",
+        "kind": "Experts as vertices",
+        "steps": [
+          {
+            "title": "Fix a reference",
+            "detail": "Pick a comparison expert i before taking an expectation.",
+            "math": "c=v_i",
+            "fallback": "The reference cost stays fixed at the current history."
+          },
+          {
+            "title": "Draw one expert",
+            "detail": "If the result is j, put unit mass at j.",
+            "math": "\\langle v,e_j\\rangle=v_j",
+            "fallback": "Only that coordinate contributes."
+          },
+          {
+            "title": "Record the difference",
+            "detail": "Subtract the reference cost from the payment.",
+            "math": "r_j=v_j-c",
+            "fallback": "A negative difference favors the learner."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.expert_vertex",
+        "BanditRL.OnlineExperts.expert_vertex_regret",
+        "BanditRL.OnlineExperts.expert_average"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read a coordinate at a vertex",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "e_j\\in\\Delta,\\quad v\\cdot e_j=v_j",
+          "fallback": "The unit mass at j belongs to the closed probability simplex and its linear loss is the jth cost.",
+          "plain": "The unit mass at j belongs to the closed probability simplex and its linear loss is the jth cost.",
+          "relationship": "Use the simplex membership of the vertex, then expand the single nonzero coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A loss vector assigns one real cost to each expert. The learner picks one expert and compares its payment with that of a fixed expert. A probability vector specifies how to draw the action.",
+            "assumptions": "Choose a valid expert index.",
+            "parameters": "Use a real cost vector v and an index j.",
+            "guarantee": "The unit mass at j belongs to the closed probability simplex and its linear loss is the jth cost.",
+            "evaluation": "Which parts of the loss difference stay fixed when the next expert is drawn?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The vertex has total mass one."
+          }
+        },
+        {
+          "label": "Regret of discrete actions",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "R_T(e_i)=\\sum_{t<T}(g_{t,a_t}-g_{t,i})",
+          "fallback": "The regret of the chosen vertices against vertex i equals the sum of their coordinate loss differences.",
+          "plain": "The regret of the chosen vertices against vertex i equals the sum of their coordinate loss differences.",
+          "relationship": "Expand the shared comparator regret and read the two selected coordinates at each round.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A loss vector assigns one real cost to each expert. The learner picks one expert and compares its payment with that of a fixed expert. A probability vector specifies how to draw the action.",
+            "assumptions": "Both the actions and the reference are vertices and losses are linear.",
+            "parameters": "Choose the action sequence, loss vectors, horizon T and reference i.",
+            "guarantee": "The regret of the chosen vertices against vertex i equals the sum of their coordinate loss differences.",
+            "evaluation": "Which parts of the loss difference stay fixed when the next expert is drawn?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is equation (6.14) with zero-based time. It applies to each realized sequence."
+          }
+        },
+        {
+          "label": "Average a loss difference",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "\\sum_j p_j(v_j-v_i)=v\\cdot p-v_i",
+          "fallback": "At a fixed history the weighted mean of the loss differences equals the linear loss of p minus the cost of i.",
+          "plain": "At a fixed history the weighted mean of the loss differences equals the linear loss of p minus the cost of i.",
+          "relationship": "Distribute the sum and use the unit mass of p on the reference term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A loss vector assigns one real cost to each expert. The learner picks one expert and compares its payment with that of a fixed expert. A probability vector specifies how to draw the action.",
+            "assumptions": "The vector p is in the closed probability simplex.",
+            "parameters": "Fix the probabilities p, loss vector v and reference index i.",
+            "guarantee": "At a fixed history the weighted mean of the loss differences equals the linear loss of p minus the cost of i.",
+            "evaluation": "Which parts of the loss difference stay fixed when the next expert is drawn?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same vector v must apply to all possible draws."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A loss vector with a negative entry",
+        "intro": "Use two experts numbered 0 and 1. Their costs are −1 and 3. Compare with expert 0 and give that expert probability one quarter.",
+        "steps": [
+          {
+            "title": "Follow expert 0",
+            "detail": "The payment and the reference cost match.",
+            "math": "r_0=-1-(-1)=0",
+            "fallback": "This outcome has probability one quarter."
+          },
+          {
+            "title": "Follow expert 1",
+            "detail": "The other expert costs four more.",
+            "math": "r_1=3-(-1)=4",
+            "fallback": "This result has probability three quarters."
+          },
+          {
+            "title": "Take the mean",
+            "detail": "Weight both differences by their probabilities.",
+            "math": "\\tfrac14\\,0+\\tfrac34\\,4=3",
+            "fallback": "The expected loss is 2 and the reference costs −1."
+          }
+        ],
+        "takeaway": "Both computations give an expected difference of 3.",
+        "boundary": "A negative fee is allowed. A probability can also vanish."
+      },
+      "proof_bridge": {
+        "title": "Move the reference cost outside the average",
+        "summary": "Write the inner product as a sum over coordinates. All action weights are nonnegative and sum to one.",
+        "steps": [
+          {
+            "title": "Isolate one coordinate",
+            "detail": "Each component of a vertex is an indicator.",
+            "math": "(e_j)_k=\\mathbf1_{\\{k=j\\}}",
+            "fallback": "The inner product at a vertex reads out its cost."
+          },
+          {
+            "title": "Sum the actual choices",
+            "detail": "At time t the learner follows expert aₜ.",
+            "math": "r_t=g_{t,a_t}-g_{t,i}",
+            "fallback": "Summing these differences gives the regret in (6.14)."
+          },
+          {
+            "title": "Average one round",
+            "detail": "The same comparison cost appears for every possible draw.",
+            "math": "\\sum_j p_j v_i=v_i",
+            "fallback": "The expected difference is the mixed loss minus this cost."
+          }
+        ],
+        "boundary": "This is an average at a given history. Future loss vectors may still depend on today’s action."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=96",
+          "sections": "The experts protocol"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 86 / PDF p. 98",
+          "pdf_page": 98,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+          "sections": "A regret bound for the example"
+        }
+      ]
+    },
+    {
+      "slug": "online-expert-law",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 85 / PDF p. 97",
+        "pdf_page": 97,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.3 and the history in the conditional expectation"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "A sequence of t previous actions."
+        },
+        {
+          "term": "xₜ(h)",
+          "meaning": "Probabilities computed from the past loss vectors along h."
+        },
+        {
+          "term": "w(h)",
+          "meaning": "Probability of reaching history h."
+        },
+        {
+          "term": "hj",
+          "meaning": "The history obtained by appending j to h."
+        }
+      ],
+      "algorithm": {
+        "title": "Extend a history by one action",
+        "kind": "The law of the draws",
+        "steps": [
+          {
+            "title": "Start with no observations",
+            "detail": "The learner supplies its initial distribution on empty input.",
+            "math": "w(\\varnothing)=1",
+            "fallback": "There is exactly one empty history."
+          },
+          {
+            "title": "Use past feedback",
+            "detail": "Reconstruct the vectors observed at earlier prefixes and pass them to A.",
+            "math": "x_t(h)=A_t(g_{<t})",
+            "fallback": "The choice of the current loss can depend on h. It cannot depend on the new draw."
+          },
+          {
+            "title": "Split the mass",
+            "detail": "A draw of j pays the jth loss and reveals the full current vector.",
+            "math": "w(hj)=w(h)x_t(h)_j",
+            "fallback": "The revealed vector can influence the next distribution."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.expert_causal",
+        "BanditRL.OnlineExperts.expert_split",
+        "BanditRL.OnlineExperts.expert_law"
+      ],
+      "source_theorems": [
+        {
+          "label": "Only earlier feedback matters",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "g_{<t}=b_{<t}\\Rightarrow x_t^g(h)=x_t^b(h)",
+          "fallback": "If two loss rules agree at all earlier times on all prefixes, the learner gives the same output vector at time t for either rule at the specified history.",
+          "plain": "If two loss rules agree at all earlier times on all prefixes, the learner gives the same output vector at time t for either rule at the specified history.",
+          "relationship": "Compare the vectors passed to the learner one position at a time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner maps past full loss vectors to a distribution. A deterministic rule chooses each loss vector from past actions. Only the learner’s action draw introduces randomness.",
+            "assumptions": "The learner is the same and the rules agree before t at every history.",
+            "parameters": "Fix two rules g and b, time t and action history h.",
+            "guarantee": "If two loss rules agree at all earlier times on all prefixes, the learner gives the same output vector at time t for either rule at the specified history.",
+            "evaluation": "Which histories can affect the next distribution and why do their weights still sum to one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality concerns the input to the current draw. No equality of the current losses is needed."
+          }
+        },
+        {
+          "label": "Split a sum by the last action",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "\\sum_a w(a)F(a)=\\sum_h w(h)M(h)",
+          "fallback": "The full weighted sum equals the sum over prefixes of their weights times the inner weighted sum M over the last action.",
+          "plain": "The full weighted sum equals the sum over prefixes of their weights times the inner weighted sum M over the last action.",
+          "relationship": "Reindex a path using its prefix and last element and expand its weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner maps past full loss vectors to a distribution. A deterministic rule chooses each loss vector from past actions. Only the learner’s action draw introduces randomness.",
+            "assumptions": "Each extension weight is its parent weight times the next coordinate.",
+            "parameters": "Choose a rule x, prefix length t and a real function F on paths of length t plus one.",
+            "guarantee": "The full weighted sum equals the sum over prefixes of their weights times the inner weighted sum M over the last action.",
+            "evaluation": "Which histories can affect the next distribution and why do their weights still sum to one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here M(h) sums the extension value times the corresponding action weight. The algebraic identity also holds for unnormalized weights."
+          }
+        },
+        {
+          "label": "Path weights form a probability law",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "w(a)\\ge0,\\quad\\sum_a w(a)=1",
+          "fallback": "All complete path weights are nonnegative and together sum to one.",
+          "plain": "All complete path weights are nonnegative and together sum to one.",
+          "relationship": "Multiply nonnegative factors and split the weighted sum of the constant one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner maps past full loss vectors to a distribution. A deterministic rule chooses each loss vector from past actions. Only the learner’s action draw introduces randomness.",
+            "assumptions": "The action probabilities form a simplex vector at every prefix before T.",
+            "parameters": "Use any finite horizon T and history-dependent rule x.",
+            "guarantee": "All complete path weights are nonnegative and together sum to one.",
+            "evaluation": "Which histories can affect the next distribution and why do their weights still sum to one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The unique empty path has weight one. No conditioning on a zero-mass event is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "How often do two draws agree?",
+        "intro": "Use probabilities one quarter and three quarters on both rounds for every history. The two matching paths are 00 and 11.",
+        "steps": [
+          {
+            "title": "Follow the first branch twice",
+            "detail": "Each transition to 0 has probability one quarter.",
+            "math": "w(00)=(1/4)^2=1/16",
+            "fallback": "Only one sixteenth reaches 00."
+          },
+          {
+            "title": "Follow the second branch twice",
+            "detail": "Each transition to 1 has probability three quarters.",
+            "math": "w(11)=(3/4)^2=9/16",
+            "fallback": "This path is nine times as likely as 00."
+          },
+          {
+            "title": "Add the disjoint events",
+            "detail": "The two matching paths have total weight ten sixteenths.",
+            "math": "w(00)+w(11)=5/8",
+            "fallback": "The remaining weight three eighths goes to the two mixed paths."
+          }
+        ],
+        "takeaway": "Summing path weights computes the probability of an event specified by the entire history.",
+        "boundary": "If the learner always chooses expert 0, any path containing a 1 has weight zero. Its extensions still have well-defined weights."
+      },
+      "proof_bridge": {
+        "title": "Sum over the last draw first",
+        "summary": "Every nonempty history has a unique prefix and final action. Apply this decomposition to any real function F on paths.",
+        "steps": [
+          {
+            "title": "Group paths by prefix",
+            "detail": "Write the full sum as one term for each prefix and last action.",
+            "math": "a=hj",
+            "fallback": "Dropping the last action and appending it again are inverse operations."
+          },
+          {
+            "title": "Average over the last choice",
+            "detail": "For each h compute the conditional weighted sum.",
+            "math": "M(h)=\\sum_j x_t(h)_j F(hj)",
+            "fallback": "The contribution of this group is its prefix weight times M(h)."
+          },
+          {
+            "title": "Test the constant one",
+            "detail": "The inner weighted sum equals one at each prefix.",
+            "math": "\\sum_j w(hj)=w(h)",
+            "fallback": "Starting with the empty history shows that total mass stays one."
+          }
+        ],
+        "boundary": "This finite construction uses the learner’s action draws as the source of randomness. Extra environmental randomness would need a separate joint distribution."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=96",
+          "sections": "Why hide a randomized choice?"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 86 / PDF p. 98",
+          "pdf_page": 98,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+          "sections": "The following worked application"
+        }
+      ]
+    },
+    {
+      "slug": "online-expert-transfer",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 85 / PDF p. 97",
+        "pdf_page": 97,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.3 and the expectation identity after (6.14)"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Sampled regret relative to expert i."
+        },
+        {
+          "term": "M",
+          "meaning": "Mixed regret evaluated along the same realized history."
+        },
+        {
+          "term": "w(a)",
+          "meaning": "Probability of the entire sequence a."
+        },
+        {
+          "term": "B",
+          "meaning": "One upper bound for M that holds on every path."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two ways of paying",
+        "kind": "Expected regret",
+        "steps": [
+          {
+            "title": "Fix the comparator",
+            "detail": "At a given history let c be the loss of expert i.",
+            "math": "c=g_{t,i}",
+            "fallback": "The same expert is used on all paths."
+          },
+          {
+            "title": "Pay for the draw",
+            "detail": "A draw of j incurs one coordinate of the loss.",
+            "math": "s_j=g_{t,j}-c",
+            "fallback": "The current loss vector is fixed before this draw."
+          },
+          {
+            "title": "Evaluate the mixed action",
+            "detail": "Use the probabilities at this very history.",
+            "math": "m=g_t\\cdot x_t-c",
+            "fallback": "The weighted mean of the sampled differences equals m."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineExperts.expert_bill_sum",
+        "BanditRL.OnlineExperts.expert_equal",
+        "BanditRL.OnlineExperts.expert_randomized",
+        "BanditRL.OnlineExperts.expert_transfer"
+      ],
+      "source_theorems": [
+        {
+          "label": "Unroll cumulative charges",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "C_T(a)=\\sum_{t<T}f(t,a_{<t},a_t)",
+          "fallback": "The recursive payment on a path equals the sum of the charges at its actual prefixes and selected actions.",
+          "plain": "The recursive payment on a path equals the sum of the charges at its actual prefixes and selected actions.",
+          "relationship": "Induct on the horizon and isolate the last summand.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the expert i before taking expectations. The loss rule may depend on past draws and the learner observes all earlier loss vectors. Both regrets use the same distribution on action histories.",
+            "assumptions": "The charge is a real function of time, earlier actions and the selected action.",
+            "parameters": "Choose a charge f, an action sequence a and a horizon T.",
+            "guarantee": "The recursive payment on a path equals the sum of the charges at its actual prefixes and selected actions.",
+            "evaluation": "Why can one realized sampled regret exceed a uniform bound on mixed regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Restrict an action sequence to its first T entries. At zero rounds the sum is empty."
+          }
+        },
+        {
+          "label": "Equal means give equal expected totals",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "\\mathbb E C_f=\\mathbb E C_b",
+          "fallback": "If two charges have equal one-step means at every prefix, their expected accumulated charges are equal under the same law.",
+          "plain": "If two charges have equal one-step means at every prefix, their expected accumulated charges are equal under the same law.",
+          "relationship": "Group the paths by their last draw. The new averages match and the previous totals agree in expectation by induction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the expert i before taking expectations. The loss rule may depend on past draws and the learner observes all earlier loss vectors. Both regrets use the same distribution on action histories.",
+            "assumptions": "At every earlier prefix the weights are probabilities and the two weighted means agree.",
+            "parameters": "Fix a horizon, an action law and two real charge functions f and b.",
+            "guarantee": "If two charges have equal one-step means at every prefix, their expected accumulated charges are equal under the same law.",
+            "evaluation": "Why can one realized sampled regret exceed a uniform bound on mixed regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The hypothesis also covers histories with zero probability. The charges themselves need not match."
+          }
+        },
+        {
+          "label": "Expected regret against a fixed expert",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "\\mathbb E S(i)=\\mathbb E M(i)",
+          "fallback": "For each fixed expert i the expected sampled regret equals the expected mixed regret along the same histories.",
+          "plain": "For each fixed expert i the expected sampled regret equals the expected mixed regret along the same histories.",
+          "relationship": "Apply the equal-means lemma using the single-round loss difference and the full feedback rule.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix the expert i before taking expectations. The loss rule may depend on past draws and the learner observes all earlier loss vectors. Both regrets use the same distribution on action histories.",
+            "assumptions": "At each earlier time the learner returns probabilities for every prior vector history. The loss rule has access only to earlier draws.",
+            "parameters": "Fix a learner, loss rule, expert i and finite horizon.",
+            "guarantee": "For each fixed expert i the expected sampled regret equals the expected mixed regret along the same histories.",
+            "evaluation": "Why can one realized sampled regret exceed a uniform bound on mixed regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the expectation identity on page 85 in the finite model of action draws. Each current loss vector can depend on past actions."
+          }
+        },
+        {
+          "label": "Transfer a uniform upper bound",
+          "pages": "printed 85 / PDF 97",
+          "pdf_page": 97,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=97",
+          "math": "(\\forall a,\\ M(a)\\le B)\\Rightarrow\\mathbb E S\\le B",
+          "fallback": "If the mixed regret is at most B on every path, then the expected sampled regret is at most B.",
+          "plain": "If the mixed regret is at most B on every path, then the expected sampled regret is at most B.",
+          "relationship": "Use equality of expected regrets and average the bound using nonnegative path weights of total mass one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the expert i before taking expectations. The loss rule may depend on past draws and the learner observes all earlier loss vectors. Both regrets use the same distribution on action histories.",
+            "assumptions": "For every t < T the learner returns probabilities for every length-t history of loss vectors. The mixed regret bound holds on every path.",
+            "parameters": "Choose the learner, loss rule, fixed expert i, finite horizon and real bound B.",
+            "guarantee": "If the mixed regret is at most B on every path, then the expected sampled regret is at most B.",
+            "evaluation": "Why can one realized sampled regret exceed a uniform bound on mixed regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The premise covers all paths, including those of weight zero. It gives no pathwise upper bound on S."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A loss that depends on yesterday’s draw",
+        "intro": "Draw uniformly from experts 0 and 1 at both rounds. Compare with expert 0. All first-round losses are zero. In round two expert 0 costs zero and expert 1 costs either 1 or 3.",
+        "steps": [
+          {
+            "title": "After drawing 0 first",
+            "detail": "Expert 1 now costs 1. The paths 00 and 01 give sampled regrets 0 and 1.",
+            "math": "M(00)=M(01)=1/2",
+            "fallback": "The average on this branch is one half."
+          },
+          {
+            "title": "After drawing 1 first",
+            "detail": "Expert 1 now costs 3. The paths 10 and 11 give sampled regrets 0 and 3.",
+            "math": "M(10)=M(11)=3/2",
+            "fallback": "The average on this branch is three halves."
+          },
+          {
+            "title": "Average both branches",
+            "detail": "Each branch occurs with probability one half.",
+            "math": "\\mathbb E S=\\mathbb E M=1",
+            "fallback": "Each path has probability one quarter. The four sampled regrets add to four."
+          }
+        ],
+        "takeaway": "The uniform bound of three halves on mixed regret transfers to the expected sampled regret. The path 11 has sampled regret 3.",
+        "boundary": "After seeing the current draw, assign loss 1 to the selected expert and loss 0 to the other. With one fair draw against expert 0 the sampled mean is one half and the mixed mean is zero."
+      },
+      "proof_bridge": {
+        "title": "Replace the last charge, then shorten the history",
+        "summary": "For two payment rules, suppose their weighted one-step means coincide at every history. Their totals use the same path weights.",
+        "steps": [
+          {
+            "title": "Separate the new payment",
+            "detail": "Write a cumulative charge C as its previous total and a new charge f.",
+            "math": "C(hj)=C(h)+f(h,j)",
+            "fallback": "The earlier total is fixed throughout this group of extensions."
+          },
+          {
+            "title": "Average within a prefix",
+            "detail": "The weights for the last draw sum to one. Each payment rule contributes the same next mean m.",
+            "math": "\\sum_j x_j C(hj)=C(h)+m",
+            "fallback": "After summing over prefixes the earlier totals agree in expectation by induction."
+          },
+          {
+            "title": "Apply a common upper bound",
+            "detail": "Use nonnegative path weights and total mass one.",
+            "math": "\\sum_a w(a)M(a)\\le B",
+            "fallback": "Substitute equality of expectations to bound the sampled mean."
+          }
+        ],
+        "boundary": "The bound applies separately to each fixed expert. Choosing an expert after seeing the path or asking for a tail probability requires further reasoning."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=96",
+          "sections": "The protocol with experts"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 86 / PDF p. 98",
+          "pdf_page": 98,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+          "sections": "A choice of learning rate in the next example"
+        }
+      ]
     }
   ]
 }

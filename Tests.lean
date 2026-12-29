@@ -1068,3 +1068,6 @@ import Tests.OnlineScaledFee
 import Tests.OnlineScaledComparison
 import Tests.OnlineScaledMinimum
 import Tests.OnlineScaledRegret
+import Tests.OnlineExpertVertex
+import Tests.OnlineExpertLaw
+import Tests.OnlineExpertTransfer
