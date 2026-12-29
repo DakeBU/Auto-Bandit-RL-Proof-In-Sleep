@@ -162470,6 +162470,603 @@
           "sections": "Historical discussion of matching upper bounds"
         }
       ]
+    },
+    {
+      "slug": "online-asymptotic-window",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of the Lambert window"
+      },
+      "notation": [
+        {
+          "term": "Aₙ",
+          "meaning": "Parameter in the finite witness window."
+        },
+        {
+          "term": "U",
+          "meaning": "Prescribed positive comparator magnitude."
+        },
+        {
+          "term": "L",
+          "meaning": "Positive gradient bound."
+        },
+        {
+          "term": "U′",
+          "meaning": "Auxiliary scale used only in a limit calculation."
+        }
+      ],
+      "algorithm": {
+        "title": "Check both endpoints",
+        "kind": "the Lambert window",
+        "steps": [
+          {
+            "title": "Identify the logarithmic growth",
+            "detail": "Compare twice the window parameter with ln n.",
+            "math": "2A_n/\\ln n\\to1",
+            "fallback": "The numerator eventually exceeds half of ln n."
+          },
+          {
+            "title": "Compare with the square root",
+            "detail": "Multiply by a factor tending to zero.",
+            "math": "\\frac{2A_n}{\\sqrt n}=\\frac{2A_n}{\\ln n}\\frac{\\ln n}{\\sqrt n}",
+            "fallback": "The second ratio tends to zero."
+          },
+          {
+            "title": "Use both limits",
+            "detail": "Choose a common tail where ln n exceeds four and both ratios meet their required inequalities.",
+            "math": "1\\le A_n\\le\\sqrt n/2",
+            "fallback": "The window conditions now hold together."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.window_rate",
+        "BanditRL.OnlineLower.window_relative",
+        "BanditRL.OnlineLower.eventually_window"
+      ],
+      "source_theorems": [
+        {
+          "label": "Logarithmic rate",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "2A_n/\\ln n\\longrightarrow1",
+          "fallback": "Twice the Lambert parameter is asymptotic to ln n.",
+          "plain": "Twice the Lambert parameter is asymptotic to ln n.",
+          "relationship": "Substitute the rescaled U′ into the bounded-budget Lambert limit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U and L positive and budgets 0 < K₁ ≤ εₙ ≤ K₂. Write Aₙ = W(√(en) UL/(8εₙ)), where W is the nonnegative Lambert function. The witness uses 1 ≤ Aₙ ≤ √n/2.",
+            "assumptions": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂ uniformly.",
+            "parameters": "Use Aₙ with the factor eight in its argument.",
+            "guarantee": "Twice the Lambert parameter is asymptotic to ln n.",
+            "evaluation": "Why do we need two rate comparisons rather than just divergence of Aₙ?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the auxiliary argument uses U′."
+          }
+        },
+        {
+          "label": "Relative to the square root",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "2A_n/\\sqrt n\\longrightarrow0",
+          "fallback": "Twice the parameter divided by the square root of time vanishes.",
+          "plain": "Twice the parameter divided by the square root of time vanishes.",
+          "relationship": "Multiply the previous ratio by twice ln(√n) divided by √n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U and L positive and budgets 0 < K₁ ≤ εₙ ≤ K₂. Write Aₙ = W(√(en) UL/(8εₙ)), where W is the nonnegative Lambert function. The witness uses 1 ≤ Aₙ ≤ √n/2.",
+            "assumptions": "Assume U, L positive and a fixed positive interval containing all budgets.",
+            "parameters": "The horizon grows through all natural numbers.",
+            "guarantee": "Twice the parameter divided by the square root of time vanishes.",
+            "evaluation": "Why do we need two rate comparisons rather than just divergence of Aₙ?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Rewrite the product on the tail n > 1."
+          }
+        },
+        {
+          "label": "Eventual window",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "1\\le A_n\\le\\sqrt n/2\\quad\\text{eventually}",
+          "fallback": "Every sufficiently large horizon satisfies the two window inequalities.",
+          "plain": "Every sufficiently large horizon satisfies the two window inequalities.",
+          "relationship": "Combine the two limits on a common tail with ln n greater than four.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U and L positive and budgets 0 < K₁ ≤ εₙ ≤ K₂. Write Aₙ = W(√(en) UL/(8εₙ)), where W is the nonnegative Lambert function. The witness uses 1 ≤ Aₙ ≤ √n/2.",
+            "assumptions": "Fix U, L > 0 and assume 0 < K₁ ≤ εₙ ≤ K₂ uniformly.",
+            "parameters": "The onset may depend on the fixed data.",
+            "guarantee": "Every sufficiently large horizon satisfies the two window inequalities.",
+            "evaluation": "Why do we need two rate comparisons rather than just divergence of Aₙ?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This statement supplies only the window. It does not supply evenness."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Numbers that meet the tail inequalities",
+        "intro": "Take n = 400 and suppose the window parameter is two. We can check the two numerical comparisons without evaluating W.",
+        "steps": [
+          {
+            "title": "Test the lower ratio",
+            "detail": "At n = 400 and Aₙ = 2 the first ratio exceeds one half.",
+            "math": "4/\\ln400>1/2",
+            "fallback": "The logarithm is between four and eight."
+          },
+          {
+            "title": "Test the upper ratio",
+            "detail": "The square root of 400 is twenty.",
+            "math": "4/\\sqrt{400}=1/5<1",
+            "fallback": "This verifies the second comparison."
+          },
+          {
+            "title": "Read the endpoints",
+            "detail": "Substitute the supplied value into the original window.",
+            "math": "1\\le2\\le10",
+            "fallback": "Both endpoints are included in the window."
+          }
+        ],
+        "takeaway": "At n = 400 the two inequalities place the value two strictly between the endpoints.",
+        "boundary": "This calculation illustrates the endpoint tests with a supplied value of Aₙ. The limit proof does not set a universal onset of 400."
+      },
+      "proof_bridge": {
+        "title": "Use a limit with the correct argument",
+        "summary": "The argument in the window contains eight in the denominator. A previous calculation with five applies after a constant rescaling.",
+        "steps": [
+          {
+            "title": "Rescale once",
+            "detail": "Use U′ = 5√e U/8 in the earlier Lambert limit.",
+            "math": "\\frac{\\sqrt n\\,U'L}{5\\epsilon_n}=\\frac{\\sqrt{en}\\,UL}{8\\epsilon_n}",
+            "fallback": "This is exactly the argument defining Aₙ."
+          },
+          {
+            "title": "Cross the lower endpoint",
+            "detail": "Use 2Aₙ/ln n > 1/2 together with ln n > 4.",
+            "math": "A_n>\\ln n/4>1",
+            "fallback": "Both strict inequalities are eventually true."
+          },
+          {
+            "title": "Stay below the upper endpoint",
+            "detail": "Use convergence of the second ratio to zero.",
+            "math": "2A_n/\\sqrt n<1\\ \\Longrightarrow\\ A_n<\\sqrt n/2",
+            "fallback": "The weak closed window follows."
+          }
+        ],
+        "boundary": "The window becomes valid along all natural horizons. The finite lower witness still requires even n."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-scalar-ceilings",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of feasible scalar guarantees"
+      },
+      "notation": [
+        {
+          "term": "Aₙ",
+          "meaning": "Window parameter W(√(en) UL/(8ε))."
+        },
+        {
+          "term": "Fₙ",
+          "meaning": "Lower formula of Theorem 5.8."
+        },
+        {
+          "term": "Bₙ",
+          "meaning": "Upper formula for the horizon-tuned pair."
+        },
+        {
+          "term": "Cₙ",
+          "meaning": "Achievable bounds for both signs with the terminal budget ε at comparator zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Define one feasible upper bound",
+        "kind": "feasible scalar guarantees",
+        "steps": [
+          {
+            "title": "Choose the policy first",
+            "detail": "For a proposed b select a causal policy before the path and sign are supplied.",
+            "math": "\\exists P\\ \\forall g\\ \\text{legal}",
+            "fallback": "A different b may use a different policy."
+          },
+          {
+            "title": "Check the terminal budget",
+            "detail": "Verify the comparison with zero on every legal path.",
+            "math": "R_n(0)\\le\\epsilon",
+            "fallback": "The definition only checks the selected horizon."
+          },
+          {
+            "title": "Cover both signs",
+            "detail": "On each path use the same policy to bound the two regrets.",
+            "math": "\\max\\{R_n(U),R_n(-U)\\}\\le b",
+            "fallback": "The comparator sign cannot change the actions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.ceiling_floor",
+        "BanditRL.OnlineLower.ceiling_attainable",
+        "BanditRL.OnlineLower.scalar_sandwich"
+      ],
+      "source_theorems": [
+        {
+          "label": "Floor for every feasible bound",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "b\\in C_n\\ \\Longrightarrow\\ F_n\\le b",
+          "fallback": "No feasible guarantee lies below the finite lower expression.",
+          "plain": "No feasible guarantee lies below the finite lower expression.",
+          "relationship": "Apply the witness to the policy supplied by membership and evaluate its guarantee on that same path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a known horizon n let U, L and ε be positive. A deterministic scalar policy P sees only earlier gradients. On each path with |gᵢ| ≤ L for i < n write Rₙ(u) = ∑ᵢ gᵢ(Pᵢ − u). A number b belongs to Cₙ if one policy keeps Rₙ(0) ≤ ε and Rₙ(u) ≤ b at both u = ±U for every legal path. Put Vₙ = inf Cₙ.",
+            "assumptions": "Require positive U, L, ε, even n and 1 ≤ Aₙ ≤ √n/2.",
+            "parameters": "Take any b in the feasible set.",
+            "guarantee": "No feasible guarantee lies below the finite lower expression.",
+            "evaluation": "Which choices must be made before the path and the sign of the comparator are known?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The witness comparator can have either sign and the policy covers both."
+          }
+        },
+        {
+          "label": "A feasible upper bound",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "B_n\\in C_n",
+          "fallback": "The upper formula belongs to the feasible set.",
+          "plain": "The upper formula belongs to the feasible set.",
+          "relationship": "Use the paired strategy for the chosen horizon at zero and at both nonzero comparators.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a known horizon n let U, L and ε be positive. A deterministic scalar policy P sees only earlier gradients. On each path with |gᵢ| ≤ L for i < n write Rₙ(u) = ∑ᵢ gᵢ(Pᵢ − u). A number b belongs to Cₙ if one policy keeps Rₙ(0) ≤ ε and Rₙ(u) ≤ b at both u = ±U for every legal path. Put Vₙ = inf Cₙ.",
+            "assumptions": "Assume n > 1 and U, L, ε strictly positive.",
+            "parameters": "Take the prescribed magnitude U.",
+            "guarantee": "The upper formula belongs to the feasible set.",
+            "evaluation": "Which choices must be made before the path and the sign of the comparator are known?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This part uses neither parity nor the Lambert window."
+          }
+        },
+        {
+          "label": "Finite scalar sandwich",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "F_n\\le\\inf C_n\\le B_n",
+          "fallback": "The infimum of feasible guarantees is between the two explicit formulas.",
+          "plain": "The infimum of feasible guarantees is between the two explicit formulas.",
+          "relationship": "Combine the lower bound for all members with the existence of one feasible upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a known horizon n let U, L and ε be positive. A deterministic scalar policy P sees only earlier gradients. On each path with |gᵢ| ≤ L for i < n write Rₙ(u) = ∑ᵢ gᵢ(Pᵢ − u). A number b belongs to Cₙ if one policy keeps Rₙ(0) ≤ ε and Rₙ(u) ≤ b at both u = ±U for every legal path. Put Vₙ = inf Cₙ.",
+            "assumptions": "Take n > 1 even, U, L, ε positive and 1 ≤ Aₙ ≤ √n/2.",
+            "parameters": "Use the same horizon, budget, gradient bound and comparator magnitude throughout.",
+            "guarantee": "The infimum of feasible guarantees is between the two explicit formulas.",
+            "evaluation": "Which choices must be made before the path and the sign of the comparator are known?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The infimum need not be exhibited as a member of the set."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A feasible bound at one round",
+        "intro": "Take n = 1, L = U = ε = 1 and play zero. Any gradient between −1 and 1 is legal.",
+        "steps": [
+          {
+            "title": "Check the budget",
+            "detail": "The decision is zero, so its cost is zero for every gradient.",
+            "math": "R_1(0)=0\\le1",
+            "fallback": "The origin constraint holds."
+          },
+          {
+            "title": "Compare the positive point",
+            "detail": "The benchmark action is one.",
+            "math": "R_1(1)=-g_0\\le1",
+            "fallback": "The left endpoint gives equality."
+          },
+          {
+            "title": "Compare the negative point",
+            "detail": "The benchmark action is minus one.",
+            "math": "R_1(-1)=g_0\\le1",
+            "fallback": "The right endpoint gives equality."
+          }
+        ],
+        "takeaway": "The number one belongs to the feasible set at this horizon by direct calculation.",
+        "boundary": "This example concerns feasibility only. The finite sandwich uses n > 1, evenness and the Lambert window."
+      },
+      "proof_bridge": {
+        "title": "Bound the infimum from both directions",
+        "summary": "Nonemptiness and a lower bound on the set justify using its real infimum.",
+        "steps": [
+          {
+            "title": "Test any feasible b",
+            "detail": "Use its policy in the finite lower witness. The witness is legal and its comparator has magnitude U.",
+            "math": "F_n\\le R_n(u)\\le b",
+            "fallback": "Every member of the set is at least Fₙ."
+          },
+          {
+            "title": "Exhibit one member",
+            "detail": "Use the horizon-tuned pair, whose budget guarantee includes time n.",
+            "math": "B_n\\in C_n",
+            "fallback": "The set is nonempty."
+          },
+          {
+            "title": "Take the infimum",
+            "detail": "The lower bound and the exhibited member give both inequalities.",
+            "math": "F_n\\le V_n\\le B_n",
+            "fallback": "No minimizing policy is needed."
+          }
+        ],
+        "boundary": "The finite result neither selects a policy attaining the infimum nor asserts a matching lower bound for odd n."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-scalar-value",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of the scalar value along even horizons"
+      },
+      "notation": [
+        {
+          "term": "Fₙ",
+          "meaning": "Lower expression from Theorem 5.8."
+        },
+        {
+          "term": "Bₙ",
+          "meaning": "Upper expression for the paired strategy."
+        },
+        {
+          "term": "Dₙ",
+          "meaning": "Printed scale UL√(n ln n)."
+        },
+        {
+          "term": "Eₙ",
+          "meaning": "Comparison scale UL√(n ln Xₙ) with Xₙ equal to UL√n/(5εₙ)."
+        }
+      ],
+      "algorithm": {
+        "title": "Restrict the sandwich to even times",
+        "kind": "the scalar value along even horizons",
+        "steps": [
+          {
+            "title": "Find a common onset",
+            "detail": "Use the eventual window and the condition n > 1.",
+            "math": "1\\le A_n\\le\\sqrt n/2",
+            "fallback": "Here Aₙ = W(√(en) UL/(8εₙ))."
+          },
+          {
+            "title": "Impose evenness",
+            "detail": "For each sufficiently large n of the form 2m, the lower witness and upper strategy both apply.",
+            "math": "F_{2m}\\le V_{2m}\\le B_{2m}",
+            "fallback": "Evenness enters with the finite witness."
+          },
+          {
+            "title": "Use the same budget",
+            "detail": "Take the value of the original sequence at that horizon.",
+            "math": "n=2m,\\quad\\epsilon_n=\\epsilon_{2m}",
+            "fallback": "Every expression must use the same index."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.eventually_sandwich",
+        "BanditRL.OnlineLower.scalar_value_limit",
+        "BanditRL.OnlineLower.scalar_value_rescaled"
+      ],
+      "source_theorems": [
+        {
+          "label": "Eventual sandwich with parity",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\text{even }n\\ \\Longrightarrow\\ F_n\\le V_n\\le B_n",
+          "fallback": "For every sufficiently large natural n, evenness implies the comparison.",
+          "plain": "For every sufficiently large natural n, evenness implies the comparison.",
+          "relationship": "Combine the eventual window and the finite sandwich for n above one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L positive. At each known time n set a budget 0 < K₁ ≤ εₙ ≤ K₂. For gradients bounded by L in magnitude, let Vₙ be the infimum of guarantees at u = ±U over deterministic scalar policies satisfying the terminal budget at zero. A single policy must work on every legal path and for both signs at that n.",
+            "assumptions": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂ uniformly.",
+            "parameters": "Use the budget indexed by n.",
+            "guarantee": "For every sufficiently large natural n, evenness implies the comparison.",
+            "evaluation": "Why is the final conclusion indexed by twice a natural number?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For odd n the implication gives no estimate."
+          }
+        },
+        {
+          "label": "Value on the printed scale",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "V_{2m}/D_{2m}\\longrightarrow1",
+          "fallback": "The even-horizon value divided by the scale in Theorem 5.8 tends to one.",
+          "plain": "The even-horizon value divided by the scale in Theorem 5.8 tends to one.",
+          "relationship": "Take the subsequence n = 2m and squeeze between the normalized lower and upper limits.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L positive. At each known time n set a budget 0 < K₁ ≤ εₙ ≤ K₂. For gradients bounded by L in magnitude, let Vₙ be the infimum of guarantees at u = ±U over deterministic scalar policies satisfying the terminal budget at zero. A single policy must work on every legal path and for both signs at that n.",
+            "assumptions": "Take U, L > 0 and budgets between fixed positive bounds.",
+            "parameters": "Use ε₂ₘ and D₂ₘ at the same even horizon.",
+            "guarantee": "The even-horizon value divided by the scale in Theorem 5.8 tends to one.",
+            "evaluation": "Why is the final conclusion indexed by twice a natural number?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The value is the infimum over guarantees, with a separate feasible set at each time."
+          }
+        },
+        {
+          "label": "Value on the comparison scale",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "V_{2m}/E_{2m}\\longrightarrow\\sqrt2",
+          "fallback": "The value has coefficient √2 for the chosen denominator involving ln Xₙ.",
+          "plain": "The value has coefficient √2 for the chosen denominator involving ln Xₙ.",
+          "relationship": "Use the positive comparison scale and squeeze between the two rescaled formulas along even times.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L positive. At each known time n set a budget 0 < K₁ ≤ εₙ ≤ K₂. For gradients bounded by L in magnitude, let Vₙ be the infimum of guarantees at u = ±U over deterministic scalar policies satisfying the terminal budget at zero. A single policy must work on every legal path and for both signs at that n.",
+            "assumptions": "Fix U and L positive and assume 0 < K₁ ≤ εₙ ≤ K₂ for all n.",
+            "parameters": "Use E₂ₘ with the budget ε₂ₘ in its logarithm.",
+            "guarantee": "The value has coefficient √2 for the chosen denominator involving ln Xₙ.",
+            "evaluation": "Why is the final conclusion indexed by twice a natural number?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This does not establish a limit for realized regret or a guarantee at every horizon from a single policy."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Budgets can oscillate even after restricting to even times",
+        "intro": "Take U = L = 1. Use budget one at multiples of four and four at every other time.",
+        "steps": [
+          {
+            "title": "Choose the two levels",
+            "detail": "For nonnegative integers j the two types of even horizons use different budgets.",
+            "math": "\\epsilon_{4j}=1,\\qquad\\epsilon_{4j+2}=4",
+            "fallback": "Even after taking n = 2m the budgets do not converge."
+          },
+          {
+            "title": "Bound the levels",
+            "detail": "The exact constants one and four give a common interval.",
+            "math": "1\\le\\epsilon_{2m}\\le4",
+            "fallback": "No change in the limiting proof is needed."
+          },
+          {
+            "title": "Apply the result",
+            "detail": "For U = L = 1 the first scale simplifies.",
+            "math": "\\frac{V_{2m}}{\\sqrt{2m\\ln(2m)}}\\to1",
+            "fallback": "Both kinds of even horizons have the same coefficient."
+          }
+        ],
+        "takeaway": "The same two bounds on the budget control the whole even subsequence, including both of its alternating parts.",
+        "boundary": "At the first few horizons the comparison scale may vanish under the total Lean convention. The limiting argument uses only a positive tail."
+      },
+      "proof_bridge": {
+        "title": "Squeeze twice with the same value",
+        "summary": "Use n = 2m and ε₂ₘ in every term. At sufficiently large m both normalizations have positive denominators.",
+        "steps": [
+          {
+            "title": "Use the original scale",
+            "detail": "Divide by the positive Dₙ on the even tail.",
+            "math": "F_n/D_n\\le V_n/D_n\\le B_n/D_n",
+            "fallback": "Both endpoints tend to one."
+          },
+          {
+            "title": "Check the second denominator",
+            "detail": "The argument Xₙ eventually exceeds one.",
+            "math": "E_n=UL\\sqrt{n\\ln X_n}>0",
+            "fallback": "Dividing by Eₙ preserves the order."
+          },
+          {
+            "title": "Use the second scale",
+            "detail": "Both endpoints now have limit √2.",
+            "math": "F_n/E_n\\le V_n/E_n\\le B_n/E_n",
+            "fallback": "The same value sequence has a different limiting coefficient."
+          }
+        ],
+        "boundary": "The result covers a fixed scalar comparator magnitude and known even horizons. It leaves odd horizons, a single policy across times and the historical multidimensional algorithms open."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
     }
   ]
 }

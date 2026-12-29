@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of the scalar value along even horizons, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix U, L positive. At each known time n set a budget 0 < K₁ ≤ εₙ ≤ K₂. For gradients bounded by L in magnitude, let Vₙ be the infimum of guarantees at u = ±U over deterministic scalar policies satisfying the terminal budget at zero. A single policy must work on every legal path and for both signs at that n.",
+    "The fixed U and L must be positive. A common interval with a strictly positive lower endpoint contains every εₙ."
+  ],
+  "representation": [
+    "The result covers a fixed scalar comparator magnitude and known even horizons. It leaves odd horizons, a single policy across times and the historical multidimensional algorithms open.",
+    "The infimum is taken separately for each horizon. The witness is allowed to depend on the policy being tested."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.eventually_sandwich": {
+      "header": "theorem eventually_sandwich (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    ∀ᶠ n : ℕ in atTop, Even n →\n      unconstrainedRate n U L (ε n) ≤ scalarValue n U L (ε n) ∧\n        scalarValue n U L (ε n) ≤ tunedRate n U L (ε n)",
+      "sha256": "ae178e9b9644d8428199e4655017c5e3d42cb78b99efd520cb3e83bba3b89023"
+    },
+    "BanditRL.OnlineLower.scalar_value_limit": {
+      "header": "theorem scalar_value_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun m : ℕ => scalarValue (2*m) U L (ε (2*m)) /\n      (U*L*Real.sqrt (((2*m : ℕ) : ℝ)*Real.log (2*m : ℕ)))) atTop (𝓝 1)",
+      "sha256": "ee72a2af14d9faf60609d5908428081905906d56ae986c9d78f4717f51c45ed2"
+    },
+    "BanditRL.OnlineLower.scalar_value_rescaled": {
+      "header": "theorem scalar_value_rescaled (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun m : ℕ => scalarValue (2*m) U L (ε (2*m)) /\n      comparisonScale (2*m) U L (ε (2*m))) atTop (𝓝 (Real.sqrt 2))",
+      "sha256": "204dc0cd97839ca3c668eea2fc560546697de89dde890b3cafe64d5da11567c3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScalarValue.lean": "179bacd608408c8a22febb4911c3ccee5a059869487cc1bf03a153ba082195ce"
+  },
+  "blind_packet_sha256": "5c926ee0b9cc02539ab59cf331218bf7bdc21b4826c049fb0ca97e2bb3a677ee",
+  "packet_digests": [
+    "5c926ee0b9cc02539ab59cf331218bf7bdc21b4826c049fb0ca97e2bb3a677ee"
+  ],
+  "reviewed_statement": "theorem eventually_sandwich (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    ∀ᶠ n : ℕ in atTop, Even n →\n      unconstrainedRate n U L (ε n) ≤ scalarValue n U L (ε n) ∧\n        scalarValue n U L (ε n) ≤ tunedRate n U L (ε n)\n\ntheorem scalar_value_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun m : ℕ => scalarValue (2*m) U L (ε (2*m)) /\n      (U*L*Real.sqrt (((2*m : ℕ) : ℝ)*Real.log (2*m : ℕ)))) atTop (𝓝 1)\n\ntheorem scalar_value_rescaled (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun m : ℕ => scalarValue (2*m) U L (ε (2*m)) /\n      comparisonScale (2*m) U L (ε (2*m))) atTop (𝓝 (Real.sqrt 2))",
+  "correspondence": "These constants are proved for an independent scalar formulation. The denominator in the second limit is an explicit choice."
+}

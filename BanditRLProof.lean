@@ -1597,3 +1597,6 @@ import BanditRLProof.OnlineTunedLimit
 import BanditRLProof.OnlineComparisonLog
 import BanditRLProof.OnlineComparisonScale
 import BanditRLProof.OnlineRescaledBounds
+import BanditRLProof.OnlineAsymptoticWindow
+import BanditRLProof.OnlineScalarCeilings
+import BanditRLProof.OnlineScalarValue

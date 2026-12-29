@@ -984,3 +984,6 @@ import Tests.OnlineTunedLimit
 import Tests.OnlineComparisonLog
 import Tests.OnlineComparisonScale
 import Tests.OnlineRescaledBounds
+import Tests.OnlineAsymptoticWindow
+import Tests.OnlineScalarCeilings
+import Tests.OnlineScalarValue

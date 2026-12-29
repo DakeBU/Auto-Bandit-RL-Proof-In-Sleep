@@ -56430,6 +56430,182 @@
         "BanditRL.OnlineLower.theorem_5_8_limit",
         "BanditRL.OnlineLower.tuned_limit"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.window_rate",
+      "title": "Logarithmic rate",
+      "chapter": "online-asymptotic-window",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Twice the Lambert parameter is asymptotic to ln n.",
+      "math": "2A_n/\\ln n\\longrightarrow1",
+      "intuition": "Substitute the rescaled U′ into the bounded-budget Lambert limit.",
+      "why": "Aₙ grows at half the logarithmic rate. This is enough to clear a fixed lower endpoint and still stay below a square-root upper endpoint.",
+      "position": "Logarithmic rate",
+      "proof_idea": "Substitute the rescaled U′ into the bounded-budget Lambert limit.",
+      "lean_notes": "Only the auxiliary argument uses U′.",
+      "dependencies": [
+        "BanditRL.OnlineLower.biasLevel",
+        "BanditRL.OnlineLower.bounded_balance_limit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.window_relative",
+      "title": "Relative to the square root",
+      "chapter": "online-asymptotic-window",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Twice the parameter divided by the square root of time vanishes.",
+      "math": "2A_n/\\sqrt n\\longrightarrow0",
+      "intuition": "Multiply the previous ratio by twice ln(√n) divided by √n.",
+      "why": "Aₙ grows at half the logarithmic rate. This is enough to clear a fixed lower endpoint and still stay below a square-root upper endpoint.",
+      "position": "Relative to the square root",
+      "proof_idea": "Multiply the previous ratio by twice ln(√n) divided by √n.",
+      "lean_notes": "Rewrite the product on the tail n > 1.",
+      "dependencies": [
+        "BanditRL.OnlineLower.window_rate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.eventually_window",
+      "title": "Eventual window",
+      "chapter": "online-asymptotic-window",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every sufficiently large horizon satisfies the two window inequalities.",
+      "math": "1\\le A_n\\le\\sqrt n/2\\quad\\text{eventually}",
+      "intuition": "Combine the two limits on a common tail with ln n greater than four.",
+      "why": "Aₙ grows at half the logarithmic rate. This is enough to clear a fixed lower endpoint and still stay below a square-root upper endpoint.",
+      "position": "Eventual window",
+      "proof_idea": "Combine the two limits on a common tail with ln n greater than four.",
+      "lean_notes": "This statement supplies only the window. It does not supply evenness.",
+      "dependencies": [
+        "BanditRL.OnlineLower.window_rate",
+        "BanditRL.OnlineLower.window_relative"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.ceiling_floor",
+      "title": "Floor for every feasible bound",
+      "chapter": "online-scalar-ceilings",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "No feasible guarantee lies below the finite lower expression.",
+      "math": "b\\in C_n\\ \\Longrightarrow\\ F_n\\le b",
+      "intuition": "Apply the witness to the policy supplied by membership and evaluate its guarantee on that same path.",
+      "why": "The lower witness rules out every feasible bound below its value. The paired policy supplies a feasible upper bound. These two facts place the infimum between the formulas.",
+      "position": "Floor for every feasible bound",
+      "proof_idea": "Apply the witness to the policy supplied by membership and evaluate its guarantee on that same path.",
+      "lean_notes": "The witness comparator can have either sign and the policy covers both.",
+      "dependencies": [
+        "BanditRL.OnlineLower.scalarCeilings",
+        "BanditRL.OnlineLower.finite_rate_witness",
+        "BanditRL.OnlineLower.real_regret_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.ceiling_attainable",
+      "title": "A feasible upper bound",
+      "chapter": "online-scalar-ceilings",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The upper formula belongs to the feasible set.",
+      "math": "B_n\\in C_n",
+      "intuition": "Use the paired strategy for the chosen horizon at zero and at both nonzero comparators.",
+      "why": "The lower witness rules out every feasible bound below its value. The paired policy supplies a feasible upper bound. These two facts place the infimum between the formulas.",
+      "position": "A feasible upper bound",
+      "proof_idea": "Use the paired strategy for the chosen horizon at zero and at both nonzero comparators.",
+      "lean_notes": "This part uses neither parity nor the Lambert window.",
+      "dependencies": [
+        "BanditRL.OnlineLower.scalarCeilings",
+        "BanditRL.OnlineLower.horizon_guarantee",
+        "BanditRL.OnlineLower.tiltPair"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.scalar_sandwich",
+      "title": "Finite scalar sandwich",
+      "chapter": "online-scalar-ceilings",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The infimum of feasible guarantees is between the two explicit formulas.",
+      "math": "F_n\\le\\inf C_n\\le B_n",
+      "intuition": "Combine the lower bound for all members with the existence of one feasible upper bound.",
+      "why": "The lower witness rules out every feasible bound below its value. The paired policy supplies a feasible upper bound. These two facts place the infimum between the formulas.",
+      "position": "Finite scalar sandwich",
+      "proof_idea": "Combine the lower bound for all members with the existence of one feasible upper bound.",
+      "lean_notes": "The infimum need not be exhibited as a member of the set.",
+      "dependencies": [
+        "BanditRL.OnlineLower.scalarValue",
+        "BanditRL.OnlineLower.ceiling_floor",
+        "BanditRL.OnlineLower.ceiling_attainable"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.eventually_sandwich",
+      "title": "Eventual sandwich with parity",
+      "chapter": "online-scalar-value",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For every sufficiently large natural n, evenness implies the comparison.",
+      "math": "\\text{even }n\\ \\Longrightarrow\\ F_n\\le V_n\\le B_n",
+      "intuition": "Combine the eventual window and the finite sandwich for n above one.",
+      "why": "At large even horizons the infimum of feasible bounds lies between two formulas with matching limits. Its coefficient is one on the printed scale and √2 on an explicit second scale.",
+      "position": "Eventual sandwich with parity",
+      "proof_idea": "Combine the eventual window and the finite sandwich for n above one.",
+      "lean_notes": "For odd n the implication gives no estimate.",
+      "dependencies": [
+        "BanditRL.OnlineLower.eventually_window",
+        "BanditRL.OnlineLower.scalar_sandwich"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.scalar_value_limit",
+      "title": "Value on the printed scale",
+      "chapter": "online-scalar-value",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The even-horizon value divided by the scale in Theorem 5.8 tends to one.",
+      "math": "V_{2m}/D_{2m}\\longrightarrow1",
+      "intuition": "Take the subsequence n = 2m and squeeze between the normalized lower and upper limits.",
+      "why": "At large even horizons the infimum of feasible bounds lies between two formulas with matching limits. Its coefficient is one on the printed scale and √2 on an explicit second scale.",
+      "position": "Value on the printed scale",
+      "proof_idea": "Take the subsequence n = 2m and squeeze between the normalized lower and upper limits.",
+      "lean_notes": "The value is the infimum over guarantees, with a separate feasible set at each time.",
+      "dependencies": [
+        "BanditRL.OnlineLower.eventually_sandwich",
+        "BanditRL.OnlineLower.theorem_5_8_limit",
+        "BanditRL.OnlineLower.tuned_limit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.scalar_value_rescaled",
+      "title": "Value on the comparison scale",
+      "chapter": "online-scalar-value",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The value has coefficient √2 for the chosen denominator involving ln Xₙ.",
+      "math": "V_{2m}/E_{2m}\\longrightarrow\\sqrt2",
+      "intuition": "Use the positive comparison scale and squeeze between the two rescaled formulas along even times.",
+      "why": "At large even horizons the infimum of feasible bounds lies between two formulas with matching limits. Its coefficient is one on the printed scale and √2 on an explicit second scale.",
+      "position": "Value on the comparison scale",
+      "proof_idea": "Use the positive comparison scale and squeeze between the two rescaled formulas along even times.",
+      "lean_notes": "This does not establish a limit for realized regret or a guarantee at every horizon from a single policy.",
+      "dependencies": [
+        "BanditRL.OnlineLower.eventually_sandwich",
+        "BanditRL.OnlineLower.comparison_positive",
+        "BanditRL.OnlineLower.lower_rescaled",
+        "BanditRL.OnlineLower.upper_rescaled"
+      ]
     }
   ]
 }
