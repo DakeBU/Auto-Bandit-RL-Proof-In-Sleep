@@ -172922,6 +172922,551 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-action-tape-law",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a product of uniform laws"
+      },
+      "notation": [
+        {
+          "term": "ν",
+          "meaning": "Product law on the tape."
+        },
+        {
+          "term": "i",
+          "meaning": "Chosen coordinate."
+        },
+        {
+          "term": "y",
+          "meaning": "All remaining entries in order."
+        },
+        {
+          "term": "z",
+          "meaning": "Fresh value inserted at i."
+        }
+      ],
+      "algorithm": {
+        "title": "Integrate a chosen slot",
+        "kind": "a product of uniform laws",
+        "steps": [
+          {
+            "title": "Keep the other inputs",
+            "detail": "Remove coordinate i while preserving the order of the rest.",
+            "math": "y\\in[0,1]^n",
+            "fallback": "The remaining inputs have the n dimensional product law."
+          },
+          {
+            "title": "Insert a variable",
+            "detail": "Restore a full tape by putting z into the missing slot.",
+            "math": " \\omega=\\iota_i(z,y)",
+            "fallback": "Every original tape can be recovered this way."
+          },
+          {
+            "title": "Average twice",
+            "detail": "Average first over z and then over the other inputs.",
+            "math": "\\mathbb E_y\\mathbb E_z F(\\omega)",
+            "fallback": "The order follows from the product law and integrability."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.seed_cube_probability",
+        "BanditRLProof.RL.AngularLower.seed_cube_slice",
+        "BanditRLProof.RL.AngularLower.seed_cube_replace"
+      ],
+      "source_theorems": [
+        {
+          "label": "Tape probability",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\nu_r([0,1]^r)=1",
+          "fallback": "The product of r uniform laws is a probability measure for every natural r.",
+          "plain": "The product of r uniform laws is a probability measure for every natural r.",
+          "relationship": "Use probability of each factor in the finite product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A tape is a vector of r unit interval inputs. Give it the product of uniform probability laws. To isolate index i in a tape of size n plus one, write y for the other n values.",
+            "assumptions": "Equip each input with uniform volume on the unit interval.",
+            "parameters": "Take any finite r.",
+            "guarantee": "The product of r uniform laws is a probability measure for every natural r.",
+            "evaluation": "Which variables stay fixed in the inner integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes r equal to zero."
+          }
+        },
+        {
+          "label": "One coordinate first",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int F\\,d\\nu=\\mathbb E_y\\int F_y",
+          "fallback": "The integral of F equals the integral over the shortened tape of its inner integral with z inserted at i.",
+          "plain": "The integral of F equals the integral over the shortened tape of its inner integral with z inserted at i.",
+          "relationship": "Split the finite product at i and apply Fubini.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A tape is a vector of r unit interval inputs. Give it the product of uniform probability laws. To isolate index i in a tape of size n plus one, write y for the other n values.",
+            "assumptions": "Assume F integrable on the product of n plus one uniform laws.",
+            "parameters": "Choose any index i.",
+            "guarantee": "The integral of F equals the integral over the shortened tape of its inner integral with z inserted at i.",
+            "evaluation": "Which variables stay fixed in the inner integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inner value uses the original order of the other entries."
+          }
+        },
+        {
+          "label": "Compare updated tapes",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int F\\,d\\nu=\\int G\\,d\\nu",
+          "fallback": "If the uniform integrals after replacing entry i agree for every starting tape, the two full integrals agree.",
+          "plain": "If the uniform integrals after replacing entry i agree for every starting tape, the two full integrals agree.",
+          "relationship": "Apply the slice identity to both functions with a common value in the missing slot.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A tape is a vector of r unit interval inputs. Give it the product of uniform probability laws. To isolate index i in a tape of size n plus one, write y for the other n values.",
+            "assumptions": "Assume both functions integrable and equality of the updated integrals for each tape.",
+            "parameters": "Use the same i on both sides.",
+            "guarantee": "If the uniform integrals after replacing entry i agree for every starting tape, the two full integrals agree.",
+            "evaluation": "Which variables stay fixed in the inner integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Full equality requires the two integrability hypotheses here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two functions with the same average",
+        "intro": "Use a tape with two entries y and z and average over z first.",
+        "steps": [
+          {
+            "title": "Choose the functions",
+            "detail": "One uses z, the other its reflection.",
+            "math": "F=yz,\\quad G=y(1-z)",
+            "fallback": "The functions differ on many tapes."
+          },
+          {
+            "title": "Fix the first input",
+            "detail": "Each function has the same integral over the second entry.",
+            "math": "\\int_0^1 yz\\,dz=y/2",
+            "fallback": "The reflection preserves the uniform law."
+          },
+          {
+            "title": "Average the first input",
+            "detail": "Integrate y divided by two over the unit interval.",
+            "math": "\\mathbb EF=\\mathbb EG=1/4",
+            "fallback": "The two full integrals coincide."
+          }
+        ],
+        "takeaway": "Integrating one input can remove a pointwise difference.",
+        "boundary": "The example uses the independent product distribution."
+      },
+      "proof_bridge": {
+        "title": "Reduce the comparison to a slice",
+        "summary": "The product law has unit mass and factors at an arbitrary chosen coordinate.",
+        "steps": [
+          {
+            "title": "Normalize the product",
+            "detail": "Every component has mass one.",
+            "math": "\\nu_r([0,1]^r)=1",
+            "fallback": "The empty product also has mass one."
+          },
+          {
+            "title": "Use the insertion map",
+            "detail": "Split off coordinate i and apply iterated integration.",
+            "math": "F_y(z)=F(\\iota_i(z,y))",
+            "fallback": "Assume integrability on the full tape."
+          },
+          {
+            "title": "Apply the replacement identity",
+            "detail": "Fill the empty slot with any starting value and overwrite it by z.",
+            "math": "\\int F_y=\\int G_y",
+            "fallback": "The assumed equality on updated tapes gives equality of the inner integrals."
+          }
+        ],
+        "boundary": "For a general dependent distribution the law of one coordinate given the others can change."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-action-prefix-weight",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the likelihood of a sign history"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Weight at a fixed tape and parameter."
+        },
+        {
+          "term": "q",
+          "meaning": "Sign factor computed from the current mean."
+        },
+        {
+          "term": "h",
+          "meaning": "Signs with the latest first."
+        },
+        {
+          "term": "t",
+          "meaning": "Number of observed signs."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a likelihood",
+        "kind": "the likelihood of a sign history",
+        "steps": [
+          {
+            "title": "Start at one",
+            "detail": "The empty history uses no sign factors.",
+            "math": "P([])=1",
+            "fallback": "All tapes start with the same weight."
+          },
+          {
+            "title": "Evaluate the chosen action",
+            "detail": "Compute the linear mean at the action chosen before the next sign.",
+            "math": "u=w\\cdot x",
+            "fallback": "The sign law uses this scalar."
+          },
+          {
+            "title": "Append an observation",
+            "detail": "Place b at the front and multiply by its factor.",
+            "math": "P(b::h)=P(h)q_b(u)",
+            "fallback": "The earlier signs keep their factors."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.prefix_weight_step",
+        "BanditRLProof.RL.AngularLower.prefix_weight_update",
+        "BanditRLProof.RL.AngularLower.prefix_weight_measurable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Prefix multiplication",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P(b::h)=P(h)q_b(u)",
+          "fallback": "Extending a prefix multiplies its weight by the sign factor at the linear mean of the current action.",
+          "plain": "Extending a prefix multiplies its weight by the sign factor at the linear mean of the current action.",
+          "relationship": "Unfold the vector mass recursion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a parameter w and tape ω let P(h) be the product of the successive sign factors along h. Write x for the current action and q for the factor of the next sign.",
+            "assumptions": "Fix the feasible padding point, rule and parameter.",
+            "parameters": "Take any tape and sign extension.",
+            "guarantee": "Extending a prefix multiplies its weight by the sign factor at the linear mean of the current action.",
+            "evaluation": "Which tape entries can affect the weight of h?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action comes before the sign."
+          }
+        },
+        {
+          "label": "Invariance of the old weight",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "i\\ge t\\implies P'=P",
+          "fallback": "Any update to an available slot at or after the history length leaves the prefix weight unchanged.",
+          "plain": "Any update to an available slot at or after the history length leaves the prefix weight unchanged.",
+          "relationship": "Induct on signs and apply invariance of each earlier action under a later update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a parameter w and tape ω let P(h) be the product of the successive sign factors along h. Write x for the current action and q for the factor of the next sign.",
+            "assumptions": "Take an index i at least the prefix length.",
+            "parameters": "Allow any replacement value.",
+            "guarantee": "Any update to an available slot at or after the history length leaves the prefix weight unchanged.",
+            "evaluation": "Which tape entries can affect the weight of h?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The new sign factor can change at the current index."
+          }
+        },
+        {
+          "label": "Measurability of a weight",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\omega\\mapsto P_\\omega(h)",
+          "fallback": "For a fixed parameter and signs the prefix weight is measurable on tapes.",
+          "plain": "For a fixed parameter and signs the prefix weight is measurable on tapes.",
+          "relationship": "Compose the measurable full vector output with each scalar sign factor and multiply recursively.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a parameter w and tape ω let P(h) be the product of the successive sign factors along h. Write x for the current action and q for the factor of the next sign.",
+            "assumptions": "Require the rule jointly measurable in action sequence and input at each sign list.",
+            "parameters": "Fix n, h, the parameter and a feasible padding action.",
+            "guarantee": "For a fixed parameter and signs the prefix weight is measurable on tapes.",
+            "evaluation": "Which tape entries can affect the weight of h?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conclusion does not bound the weight."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two equally likely choices for the first action",
+        "intro": "Suppose two regions of the tape each have mass one half and first means one half and minus one half.",
+        "steps": [
+          {
+            "title": "Observe a plus",
+            "detail": "In the first region a plus occurs with probability three quarters.",
+            "math": "q_+(1/2)=3/4",
+            "fallback": "Its contribution is three eighths."
+          },
+          {
+            "title": "Compare the other region",
+            "detail": "There a plus occurs with probability one quarter.",
+            "math": "q_+(-1/2)=1/4",
+            "fallback": "Its contribution is one eighth."
+          },
+          {
+            "title": "Keep the relative weights",
+            "detail": "The first region contributes three times as much to this prefix.",
+            "math": "\\frac{3/8}{1/8}=3",
+            "fallback": "Equal prior masses have become unequal contributions."
+          }
+        ],
+        "takeaway": "Averaging over the original tape after observing a sign requires its likelihood factor.",
+        "boundary": "The weight itself is unnormalized over tapes."
+      },
+      "proof_bridge": {
+        "title": "Show the weight uses only earlier slots",
+        "summary": "Each factor uses the action selected at a shorter history.",
+        "steps": [
+          {
+            "title": "Peel off one factor",
+            "detail": "The weight definition uses the preceding vector path mass.",
+            "math": "P(b::h)=P(h)q_b(u)",
+            "fallback": "The final factor reads the action at h."
+          },
+          {
+            "title": "Change an unused input",
+            "detail": "An index at least t lies strictly beyond every slot read for t signs.",
+            "math": "j<t\\le i",
+            "fallback": "All t earlier action vectors and factors stay fixed."
+          },
+          {
+            "title": "Check measurability",
+            "detail": "Each action vector is measurable in the tape under a measurable rule.",
+            "math": "\\omega\\mapsto P_\\omega(h)",
+            "fallback": "The dot product, sign factors and finite products preserve measurability."
+          }
+        ],
+        "boundary": "A probability interpretation requires valid sign factors. The algebraic recursion needs no such bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-action-prefix-bounds",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using bounds on sign factors"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Mean for the chosen action."
+        },
+        {
+          "term": "q",
+          "meaning": "One sign factor."
+        },
+        {
+          "term": "P",
+          "meaning": "Product along a prefix."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound the product",
+        "kind": "bounds on sign factors",
+        "steps": [
+          {
+            "title": "Start with the mean",
+            "detail": "Apply the assumed bound at the chosen action.",
+            "math": "\\lvert u\\rvert\\le 1/2",
+            "fallback": "It holds at every feasible action."
+          },
+          {
+            "title": "Bound either sign",
+            "detail": "Insert either sign of u in the probability formula.",
+            "math": "1/4\\le q\\le 3/4",
+            "fallback": "Each factor is positive."
+          },
+          {
+            "title": "Multiply the factors",
+            "detail": "Use one for the empty product and extend one sign at a time.",
+            "math": "0<P\\le1",
+            "fallback": "The product never increases."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.sign_weight_interval",
+        "BanditRLProof.RL.AngularLower.prefix_weight_interval"
+      ],
+      "source_theorems": [
+        {
+          "label": "One legal factor",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "0<q_b(u)\\le1",
+          "fallback": "For either sign the sign factor lies in the interval open at zero and closed at one.",
+          "plain": "For either sign the sign factor lies in the interval open at zero and closed at one.",
+          "relationship": "Use the two cases of the sign formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The linear mean u of every feasible action has magnitude at most one half. The two sign factors are one half times one plus or minus u.",
+            "assumptions": "Assume the mean has magnitude at most one half.",
+            "parameters": "Use any real mean within the bound and either sign.",
+            "guarantee": "For either sign the sign factor lies in the interval open at zero and closed at one.",
+            "evaluation": "Why must the bound include the value one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The simple interval suffices for products."
+          }
+        },
+        {
+          "label": "Bound for every prefix",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "0<P_\\omega(h)\\le1",
+          "fallback": "The prefix weight is strictly positive and at most one for every tape and history.",
+          "plain": "The prefix weight is strictly positive and at most one for every tape and history.",
+          "relationship": "Induct from the empty prefix using the bound on one factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The linear mean u of every feasible action has magnitude at most one half. The two sign factors are one half times one plus or minus u.",
+            "assumptions": "Assume the mean bound for every feasible action and fix a feasible padding point.",
+            "parameters": "Allow an arbitrary choice rule, tape and sign list.",
+            "guarantee": "The prefix weight is strictly positive and at most one for every tape and history.",
+            "evaluation": "Why must the bound include the value one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No measurability assumption is needed for this pointwise bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test the endpoints",
+        "intro": "Choose a feasible action with mean one half.",
+        "steps": [
+          {
+            "title": "Use the more likely sign",
+            "detail": "The positive sign has larger probability.",
+            "math": "q_+=3/4",
+            "fallback": "The other sign still has probability one quarter."
+          },
+          {
+            "title": "Use both signs",
+            "detail": "With the same mean at both steps take plus and then minus.",
+            "math": "P=(3/4)(1/4)=3/16",
+            "fallback": "The two factors multiply."
+          },
+          {
+            "title": "Remove both observations",
+            "detail": "The empty product has its maximum value.",
+            "math": "P([])=1",
+            "fallback": "A strict upper bound below one would exclude it."
+          }
+        ],
+        "takeaway": "The empty prefix explains the closed upper endpoint.",
+        "boundary": "An invalid mean can even produce a negative sign factor."
+      },
+      "proof_bridge": {
+        "title": "Apply induction to the prefix",
+        "summary": "First control each possible observation, then preserve the bounds when multiplying.",
+        "steps": [
+          {
+            "title": "Handle both choices",
+            "detail": "Switching signs preserves the absolute value of the mean.",
+            "math": "\\lvert -u\\rvert=\\lvert u\\rvert",
+            "fallback": "The same interval works for either sign."
+          },
+          {
+            "title": "Use feasibility",
+            "detail": "The taped action belongs to D at each step.",
+            "math": "x_h\\in D",
+            "fallback": "The universal mean bound applies to it."
+          },
+          {
+            "title": "Extend the interval",
+            "detail": "Multiply two positive values each at most one.",
+            "math": "0<Pq\\le1",
+            "fallback": "This yields the induction step."
+          }
+        ],
+        "boundary": "These bounds alone give no sum over all histories of a given length."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

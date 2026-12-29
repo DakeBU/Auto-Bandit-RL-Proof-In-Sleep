@@ -59767,6 +59767,155 @@
       "dependencies": [
         "BanditRLProof.RL.AngularLower.taped_measurable"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_cube_probability",
+      "title": "Tape probability",
+      "chapter": "rl-action-tape-law",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The product of r uniform laws is a probability measure for every natural r.",
+      "math": "\\nu_r([0,1]^r)=1",
+      "intuition": "Use probability of each factor in the finite product.",
+      "why": "One may integrate an integrable function over entry i first. If two such inner integrals agree for every fixed tape with that entry replaced, their expectations agree.",
+      "position": "Tape probability",
+      "proof_idea": "Use probability of each factor in the finite product.",
+      "lean_notes": "This includes r equal to zero.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seedCube"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_cube_slice",
+      "title": "One coordinate first",
+      "chapter": "rl-action-tape-law",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The integral of F equals the integral over the shortened tape of its inner integral with z inserted at i.",
+      "math": "\\int F\\,d\\nu=\\mathbb E_y\\int F_y",
+      "intuition": "Split the finite product at i and apply Fubini.",
+      "why": "One may integrate an integrable function over entry i first. If two such inner integrals agree for every fixed tape with that entry replaced, their expectations agree.",
+      "position": "One coordinate first",
+      "proof_idea": "Split the finite product at i and apply Fubini.",
+      "lean_notes": "The inner value uses the original order of the other entries.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seedCube"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_cube_replace",
+      "title": "Compare updated tapes",
+      "chapter": "rl-action-tape-law",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "If the uniform integrals after replacing entry i agree for every starting tape, the two full integrals agree.",
+      "math": "\\int F\\,d\\nu=\\int G\\,d\\nu",
+      "intuition": "Apply the slice identity to both functions with a common value in the missing slot.",
+      "why": "One may integrate an integrable function over entry i first. If two such inner integrals agree for every fixed tape with that entry replaced, their expectations agree.",
+      "position": "Compare updated tapes",
+      "proof_idea": "Apply the slice identity to both functions with a common value in the missing slot.",
+      "lean_notes": "Full equality requires the two integrability hypotheses here.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seed_cube_slice"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.prefix_weight_step",
+      "title": "Prefix multiplication",
+      "chapter": "rl-action-prefix-weight",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Extending a prefix multiplies its weight by the sign factor at the linear mean of the current action.",
+      "math": "P(b::h)=P(h)q_b(u)",
+      "intuition": "Unfold the vector mass recursion.",
+      "why": "Each added observation multiplies the old weight by one factor. A change to an unused entry preserves the previous weight even when it affects the next action.",
+      "position": "Prefix multiplication",
+      "proof_idea": "Unfold the vector mass recursion.",
+      "lean_notes": "The action comes before the sign.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.prefixWeight",
+        "BanditRLProof.RL.AngularLower.vectorMass",
+        "BanditRLProof.RL.AngularLower.tapedAction"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.prefix_weight_update",
+      "title": "Invariance of the old weight",
+      "chapter": "rl-action-prefix-weight",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Any update to an available slot at or after the history length leaves the prefix weight unchanged.",
+      "math": "i\\ge t\\implies P'=P",
+      "intuition": "Induct on signs and apply invariance of each earlier action under a later update.",
+      "why": "Each added observation multiplies the old weight by one factor. A change to an unused entry preserves the previous weight even when it affects the next action.",
+      "position": "Invariance of the old weight",
+      "proof_idea": "Induct on signs and apply invariance of each earlier action under a later update.",
+      "lean_notes": "The new sign factor can change at the current index.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.prefix_weight_step",
+        "BanditRLProof.RL.AngularLower.taped_update_later"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.prefix_weight_measurable",
+      "title": "Measurability of a weight",
+      "chapter": "rl-action-prefix-weight",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For a fixed parameter and signs the prefix weight is measurable on tapes.",
+      "math": "\\omega\\mapsto P_\\omega(h)",
+      "intuition": "Compose the measurable full vector output with each scalar sign factor and multiply recursively.",
+      "why": "Each added observation multiplies the old weight by one factor. A change to an unused entry preserves the previous weight even when it affects the next action.",
+      "position": "Measurability of a weight",
+      "proof_idea": "Compose the measurable full vector output with each scalar sign factor and multiply recursively.",
+      "lean_notes": "This conclusion does not bound the weight.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.prefix_weight_step",
+        "BanditRLProof.RL.AngularLower.vector_tape_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_weight_interval",
+      "title": "One legal factor",
+      "chapter": "rl-action-prefix-bounds",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For either sign the sign factor lies in the interval open at zero and closed at one.",
+      "math": "0<q_b(u)\\le1",
+      "intuition": "Use the two cases of the sign formula.",
+      "why": "Both possible signs have positive probability. Products of these factors lie above zero and at most one, with the upper endpoint attained by the empty history.",
+      "position": "One legal factor",
+      "proof_idea": "Use the two cases of the sign formula.",
+      "lean_notes": "The simple interval suffices for products.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.signMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.prefix_weight_interval",
+      "title": "Bound for every prefix",
+      "chapter": "rl-action-prefix-bounds",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The prefix weight is strictly positive and at most one for every tape and history.",
+      "math": "0<P_\\omega(h)\\le1",
+      "intuition": "Induct from the empty prefix using the bound on one factor.",
+      "why": "Both possible signs have positive probability. Products of these factors lie above zero and at most one, with the upper endpoint attained by the empty history.",
+      "position": "Bound for every prefix",
+      "proof_idea": "Induct from the empty prefix using the bound on one factor.",
+      "lean_notes": "No measurability assumption is needed for this pointwise bound.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.prefix_weight_step",
+        "BanditRLProof.RL.AngularLower.sign_weight_interval"
+      ]
     }
   ]
 }

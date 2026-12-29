@@ -1649,3 +1649,6 @@ import BanditRLProof.RL.LinearSignLower
 import BanditRLProof.RL.HistoryActions
 import BanditRLProof.RL.HistoryRandomness
 import BanditRLProof.RL.HistorySampling
+import BanditRLProof.RL.ActionTapeLaw
+import BanditRLProof.RL.ActionPrefixWeight
+import BanditRLProof.RL.ActionPrefixBounds

@@ -1036,3 +1036,6 @@ import Tests.LinearSignLower
 import Tests.HistoryActions
 import Tests.HistoryRandomness
 import Tests.HistorySampling
+import Tests.ActionTapeLaw
+import Tests.ActionPrefixWeight
+import Tests.ActionPrefixBounds
