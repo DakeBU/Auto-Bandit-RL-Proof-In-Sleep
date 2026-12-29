@@ -59100,6 +59100,205 @@
         "BanditRLProof.RL.AngularLower.sign_law_center",
         "BanditRLProof.RL.AngularLower.sign_law_mgf"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_mass_angle",
+      "title": "Path weight identity",
+      "chapter": "rl-linear-sign-risk",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Vector and angular weights coincide for every history.",
+      "math": "P(h)=P_{\\rm ang}(h)",
+      "intuition": "Induct on the list of signs and replace each mean by its angular form.",
+      "why": "The two representations give identical path weights. In dimension at least two they also give identical cumulative gaps and hence the same expected pseudo-regret.",
+      "position": "Path weight identity",
+      "proof_idea": "Induct on the list of signs and replace each mean by its angular form.",
+      "lean_notes": "The identity uses the same history in both policies.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vectorMass",
+        "BanditRLProof.RL.AngularLower.angularMass",
+        "BanditRLProof.RL.AngularLower.pair_linear"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_path_angle",
+      "title": "Path gap identity",
+      "chapter": "rl-linear-sign-risk",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a path of length ℓ the cumulative gap equals its angular counterpart.",
+      "math": "\\ell/2-M(h)=D_{\\rm ang}(h)",
+      "intuition": "Apply the single-action gap identity to the next conditional mean.",
+      "why": "The two representations give identical path weights. In dimension at least two they also give identical cumulative gaps and hence the same expected pseudo-regret.",
+      "position": "Path gap identity",
+      "proof_idea": "Apply the single-action gap identity to the next conditional mean.",
+      "lean_notes": "Both quantities vanish on the empty history.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vectorPay",
+        "BanditRLProof.RL.AngularLower.pair_separation",
+        "BanditRLProof.RL.AngularLower.pair_top"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_risk_angle",
+      "title": "Equality of expected gaps",
+      "chapter": "rl-linear-sign-risk",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The vector risk with comparator one half equals the angular risk.",
+      "math": "G_n(1/2)=R_n(A,\\theta)",
+      "intuition": "Substitute both identities into each summand over histories of length n.",
+      "why": "The two representations give identical path weights. In dimension at least two they also give identical cumulative gaps and hence the same expected pseudo-regret.",
+      "position": "Equality of expected gaps",
+      "proof_idea": "Substitute both identities into each summand over histories of length n.",
+      "lean_notes": "No averaging over parameters is involved.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vectorRisk",
+        "BanditRLProof.RL.AngularLower.vector_mass_angle",
+        "BanditRLProof.RL.AngularLower.vector_path_angle"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_mass_pos",
+      "title": "Positivity of a path",
+      "chapter": "rl-linear-sign-transition",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every finite sign history has positive weight.",
+      "math": "P(h)>0",
+      "intuition": "Induct from the empty list and multiply by a positive sign factor.",
+      "why": "Each path has positive probability. At any fixed length the probabilities sum to one. Dividing the mass of an extended history by the mass of its prefix recovers the sign law.",
+      "position": "Positivity of a path",
+      "proof_idea": "Induct from the empty list and multiply by a positive sign factor.",
+      "lean_notes": "No history needs to be discarded.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vectorMass",
+        "BanditRLProof.RL.AngularLower.sign_chance_pos",
+        "BanditRLProof.RL.AngularLower.pair_legal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_mass_one",
+      "title": "Mass at a fixed length",
+      "chapter": "rl-linear-sign-transition",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The vector weights of all length-n sign histories sum to one.",
+      "math": "\\sum_{\\ell(h)=n}P(h)=1",
+      "intuition": "Reconstruct angle choices and use normalization of angular masses.",
+      "why": "Each path has positive probability. At any fixed length the probabilities sum to one. Dividing the mass of an extended history by the mass of its prefix recovers the sign law.",
+      "position": "Mass at a fixed length",
+      "proof_idea": "Reconstruct angle choices and use normalization of angular masses.",
+      "lean_notes": "The sum covers every sign sequence of the same length.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vector_mass_angle",
+        "BanditRLProof.RL.AngularLower.read_pair_recovers",
+        "BanditRLProof.RL.AngularLower.angular_distribution"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_mass_next",
+      "title": "The next atom",
+      "chapter": "rl-linear-sign-transition",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The ratio of a child mass to its parent equals the probability of that next sign.",
+      "math": "P(b::h)/P(h)=Q(b)",
+      "intuition": "Cancel the strictly positive factor P(h).",
+      "why": "Each path has positive probability. At any fixed length the probabilities sum to one. Dividing the mass of an extended history by the mass of its prefix recovers the sign law.",
+      "position": "The next atom",
+      "proof_idea": "Cancel the strictly positive factor P(h).",
+      "lean_notes": "The mean uses the old history.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vector_mass_pos",
+        "BanditRLProof.RL.AngularLower.sign_law_atom",
+        "BanditRLProof.RL.AngularLower.pair_legal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_mass_distribution",
+      "title": "Finite history distribution",
+      "chapter": "rl-linear-sign-transition",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "At any fixed length the path weights form a finite probability distribution.",
+      "math": "P_n\\in\\mathcal P(\\{-,+\\}^n)",
+      "intuition": "Combine nonnegativity from strict positivity with total mass one.",
+      "why": "Each path has positive probability. At any fixed length the probabilities sum to one. Dividing the mass of an extended history by the mass of its prefix recovers the sign law.",
+      "position": "Finite history distribution",
+      "proof_idea": "Combine nonnegativity from strict positivity with total mass one.",
+      "lean_notes": "The finite index set contains all paths of this length.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vector_mass_pos",
+        "BanditRLProof.RL.AngularLower.vector_mass_one"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_conditional",
+      "title": "One-step averaging",
+      "chapter": "rl-linear-sign-transition",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The weighted sum over the two extensions equals the old mass times the one-step expectation.",
+      "math": "\\sum_b P(b::h)f(b)=P(h)\\mathbb E_Q f",
+      "intuition": "Expand the finite sign integral and factor out the old mass.",
+      "why": "Each path has positive probability. At any fixed length the probabilities sum to one. Dividing the mass of an extended history by the mass of its prefix recovers the sign law.",
+      "position": "One-step averaging",
+      "proof_idea": "Expand the finite sign integral and factor out the old mass.",
+      "lean_notes": "Taking f equal to one recovers conservation of mass.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vectorMass",
+        "BanditRLProof.RL.AngularLower.sign_law_distribution",
+        "BanditRLProof.RL.AngularLower.pair_legal"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_shift",
+      "title": "Comparator shift",
+      "chapter": "rl-linear-sign-comparator",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For every real c the risk equals nc minus the expected cumulative mean.",
+      "math": "G_n(c)=nc-\\mathbb E_P M",
+      "intuition": "Distribute the finite sum and use total probability one.",
+      "why": "The comparator contributes exactly nc to the expected gap. Setting c to the best feasible mean puts this gap between zero and n.",
+      "position": "Comparator shift",
+      "proof_idea": "Distribute the finite sum and use total probability one.",
+      "lean_notes": "This equality also covers negative c.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vectorRisk",
+        "BanditRLProof.RL.AngularLower.vector_mass_one"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_risk_range",
+      "title": "Range at the optimal comparator",
+      "chapter": "rl-linear-sign-comparator",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Expected pseudo-regret against the supremum of feasible means lies in the closed interval from zero to n.",
+      "math": "0\\le G_n(c_*)\\le n",
+      "intuition": "Insert the optimal value, read back each action and use the angular risk bound.",
+      "why": "The comparator contributes exactly nc to the expected gap. Setting c to the best feasible mean puts this gap between zero and n.",
+      "position": "Range at the optimal comparator",
+      "proof_idea": "Insert the optimal value, read back each action and use the angular risk bound.",
+      "lean_notes": "The same bounds need not hold with an arbitrary comparator.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pair_best_value",
+        "BanditRLProof.RL.AngularLower.read_pair_recovers",
+        "BanditRLProof.RL.AngularLower.vector_risk_angle",
+        "BanditRLProof.RL.AngularLower.angle_risk_bounds"
+      ]
     }
   ]
 }

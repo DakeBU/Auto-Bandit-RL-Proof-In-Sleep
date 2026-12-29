@@ -1025,3 +1025,6 @@ import Tests.AngleSection
 import Tests.AngleCompactChoices
 import Tests.AngleParameter
 import Tests.AngleLegalParameter
+import Tests.LinearSignRisk
+import Tests.LinearSignTransition
+import Tests.LinearSignComparator

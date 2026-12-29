@@ -170797,6 +170797,603 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-linear-sign-risk",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using path weights and cumulative means"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "Older observations in reverse time order."
+        },
+        {
+          "term": "P",
+          "meaning": "Path weight in the vector model."
+        },
+        {
+          "term": "M",
+          "meaning": "Sum of conditional reward means."
+        },
+        {
+          "term": "u",
+          "meaning": "Current mean given h."
+        }
+      ],
+      "algorithm": {
+        "title": "Extend a path by one observation",
+        "kind": "path weights and cumulative means",
+        "steps": [
+          {
+            "title": "Read the older signs",
+            "detail": "Compute the mean before observing b.",
+            "math": "u_h=w\\cdot X(h)",
+            "fallback": "Only the prefix h is available at this point."
+          },
+          {
+            "title": "Update the weight",
+            "detail": "Start with weight one on the empty list. Encode b by its reward ±1.",
+            "math": "P(b::h)=P(h)(1+b u_h)/2",
+            "fallback": "The same dot product enters either branch."
+          },
+          {
+            "title": "Accumulate the mean",
+            "detail": "Start with cumulative mean zero.",
+            "math": "M(b::h)=M(h)+u_h",
+            "fallback": "The new sign affects future choices."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.vector_mass_angle",
+        "BanditRLProof.RL.AngularLower.vector_path_angle",
+        "BanditRLProof.RL.AngularLower.vector_risk_angle"
+      ],
+      "source_theorems": [
+        {
+          "label": "Path weight identity",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P(h)=P_{\\rm ang}(h)",
+          "fallback": "Vector and angular weights coincide for every history.",
+          "plain": "Vector and angular weights coincide for every history.",
+          "relationship": "Induct on the list of signs and replace each mean by its angular form.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The history h stores the newest sign first. The deterministic rule X reads h before a new sign b arrives. Use a generated weight w and actions represented at every history by a paired vector V of angles A(h).",
+            "assumptions": "Assume w is W of θ and X is V of A everywhere.",
+            "parameters": "Any dimension and finite history are allowed.",
+            "guarantee": "Vector and angular weights coincide for every history.",
+            "evaluation": "Why is the next action evaluated on the shorter list?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity uses the same history in both policies."
+          }
+        },
+        {
+          "label": "Path gap identity",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\ell/2-M(h)=D_{\\rm ang}(h)",
+          "fallback": "For a path of length ℓ the cumulative gap equals its angular counterpart.",
+          "plain": "For a path of length ℓ the cumulative gap equals its angular counterpart.",
+          "relationship": "Apply the single-action gap identity to the next conditional mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The history h stores the newest sign first. The deterministic rule X reads h before a new sign b arrives. Use a generated weight w and actions represented at every history by a paired vector V of angles A(h).",
+            "assumptions": "Represent the parameter and the rule by the same θ and A as above.",
+            "parameters": "Require d at least two.",
+            "guarantee": "For a path of length ℓ the cumulative gap equals its angular counterpart.",
+            "evaluation": "Why is the next action evaluated on the shorter list?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both quantities vanish on the empty history."
+          }
+        },
+        {
+          "label": "Equality of expected gaps",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "G_n(1/2)=R_n(A,\\theta)",
+          "fallback": "The vector risk with comparator one half equals the angular risk.",
+          "plain": "The vector risk with comparator one half equals the angular risk.",
+          "relationship": "Substitute both identities into each summand over histories of length n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The history h stores the newest sign first. The deterministic rule X reads h before a new sign b arrives. Use a generated weight w and actions represented at every history by a paired vector V of angles A(h).",
+            "assumptions": "Use w equal to W of θ and X equal to V of A at all histories.",
+            "parameters": "Require d at least two and any natural n.",
+            "guarantee": "The vector risk with comparator one half equals the angular risk.",
+            "evaluation": "Why is the next action evaluated on the shorter list?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No averaging over parameters is involved."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "First a positive sign, then a negative one",
+        "intro": "Let d equal two and w equal (1/2,0). Use the aligned action initially and a perpendicular one after a positive observation.",
+        "steps": [
+          {
+            "title": "Observe the first sign",
+            "detail": "The aligned action gives mean one half.",
+            "math": "P([+])=3/4",
+            "fallback": "The first conditional mean is one half."
+          },
+          {
+            "title": "Extend the list",
+            "detail": "The second action gives mean zero, so the negative sign has conditional probability one half.",
+            "math": "P([-,+])=3/8",
+            "fallback": "The left entry records the later observation."
+          },
+          {
+            "title": "Sum the means",
+            "detail": "The two observed rewards sum to zero.",
+            "math": "M([-,+])=1/2+0=1/2",
+            "fallback": "The gap against one half per round is one half on this path."
+          }
+        ],
+        "takeaway": "The signs select the path and the conditional means measure its quality.",
+        "boundary": "The weight identity is algebraic for any d. Interpreting the comparator as one half here requires d at least two."
+      },
+      "proof_bridge": {
+        "title": "Compare both representations",
+        "summary": "Write w as the weight vector W of θ and assume X(h) equals V of A(h) at each history.",
+        "steps": [
+          {
+            "title": "Compare one extension",
+            "detail": "The dot product is the angular mean μ.",
+            "math": "u_h=\\mu(A(h),\\theta)",
+            "fallback": "The two weight recursions have the same factor."
+          },
+          {
+            "title": "Compare one increment",
+            "detail": "For d at least two the loss from using this action is the angular gap g.",
+            "math": "1/2-u_h=g(A(h),\\theta)",
+            "fallback": "Induction adds the increments to get the path gap."
+          },
+          {
+            "title": "Compare finite sums",
+            "detail": "For each path both its mass and its gap agree.",
+            "math": "G_n(1/2)=R_n(A,\\theta)",
+            "fallback": "G denotes vector risk and R angular risk."
+          }
+        ],
+        "boundary": "The equalities concern a fixed parameter and policy. Prior and seed averages come later."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-sign-transition",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a conditional probability on sign histories"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Vector path mass."
+        },
+        {
+          "term": "h",
+          "meaning": "Old sign history."
+        },
+        {
+          "term": "Q",
+          "meaning": "Next sign law at mean u."
+        },
+        {
+          "term": "f",
+          "meaning": "Real function of a sign."
+        }
+      ],
+      "algorithm": {
+        "title": "Read probabilities along one branch",
+        "kind": "a conditional probability on sign histories",
+        "steps": [
+          {
+            "title": "Bound the current mean",
+            "detail": "Apply the image parameter bound to the action at h.",
+            "math": "\\lvert u\\rvert=\\lvert w\\cdot X(h)\\rvert\\le1/2",
+            "fallback": "This holds at every history."
+          },
+          {
+            "title": "Bound both branches",
+            "detail": "Substitute either sign into the binary mass formula.",
+            "math": "1/4\\le Q(b)\\le3/4",
+            "fallback": "Every factor is strictly positive."
+          },
+          {
+            "title": "Read the next law",
+            "detail": "Cancel the positive mass of the prefix.",
+            "math": "P(b::h)/P(h)=Q(b)",
+            "fallback": "The quotient is defined even for a long history of unlikely signs."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.vector_mass_pos",
+        "BanditRLProof.RL.AngularLower.vector_mass_one",
+        "BanditRLProof.RL.AngularLower.vector_mass_next",
+        "BanditRLProof.RL.AngularLower.vector_mass_distribution",
+        "BanditRLProof.RL.AngularLower.vector_conditional"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positivity of a path",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P(h)>0",
+          "fallback": "Every finite sign history has positive weight.",
+          "plain": "Every finite sign history has positive weight.",
+          "relationship": "Induct from the empty list and multiply by a positive sign factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let d be at least two. Fix a parameter w in the range of W and a deterministic rule X that chooses an action in the paired set at every history. Write Q for the next sign law at h.",
+            "assumptions": "Use a generated parameter and a rule feasible everywhere.",
+            "parameters": "Require d at least two.",
+            "guarantee": "Every finite sign history has positive weight.",
+            "evaluation": "Why is it safe to divide by the weight of any history here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No history needs to be discarded."
+          }
+        },
+        {
+          "label": "Mass at a fixed length",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_{\\ell(h)=n}P(h)=1",
+          "fallback": "The vector weights of all length-n sign histories sum to one.",
+          "plain": "The vector weights of all length-n sign histories sum to one.",
+          "relationship": "Reconstruct angle choices and use normalization of angular masses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let d be at least two. Fix a parameter w in the range of W and a deterministic rule X that chooses an action in the paired set at every history. Write Q for the next sign law at h.",
+            "assumptions": "Use a generated parameter and feasible actions at all histories.",
+            "parameters": "Take d at least two and n a natural number.",
+            "guarantee": "The vector weights of all length-n sign histories sum to one.",
+            "evaluation": "Why is it safe to divide by the weight of any history here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sum covers every sign sequence of the same length."
+          }
+        },
+        {
+          "label": "The next atom",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P(b::h)/P(h)=Q(b)",
+          "fallback": "The ratio of a child mass to its parent equals the probability of that next sign.",
+          "plain": "The ratio of a child mass to its parent equals the probability of that next sign.",
+          "relationship": "Cancel the strictly positive factor P(h).",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let d be at least two. Fix a parameter w in the range of W and a deterministic rule X that chooses an action in the paired set at every history. Write Q for the next sign law at h.",
+            "assumptions": "Use a generated parameter and a rule feasible everywhere.",
+            "parameters": "Require d at least two and take either sign b.",
+            "guarantee": "The ratio of a child mass to its parent equals the probability of that next sign.",
+            "evaluation": "Why is it safe to divide by the weight of any history here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mean uses the old history."
+          }
+        },
+        {
+          "label": "Finite history distribution",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P_n\\in\\mathcal P(\\{-,+\\}^n)",
+          "fallback": "At any fixed length the path weights form a finite probability distribution.",
+          "plain": "At any fixed length the path weights form a finite probability distribution.",
+          "relationship": "Combine nonnegativity from strict positivity with total mass one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let d be at least two. Fix a parameter w in the range of W and a deterministic rule X that chooses an action in the paired set at every history. Write Q for the next sign law at h.",
+            "assumptions": "Use a generated parameter and a rule feasible everywhere.",
+            "parameters": "Require d at least two and allow n equal to zero.",
+            "guarantee": "At any fixed length the path weights form a finite probability distribution.",
+            "evaluation": "Why is it safe to divide by the weight of any history here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The finite index set contains all paths of this length."
+          }
+        },
+        {
+          "label": "One-step averaging",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_b P(b::h)f(b)=P(h)\\mathbb E_Q f",
+          "fallback": "The weighted sum over the two extensions equals the old mass times the one-step expectation.",
+          "plain": "The weighted sum over the two extensions equals the old mass times the one-step expectation.",
+          "relationship": "Expand the finite sign integral and factor out the old mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let d be at least two. Fix a parameter w in the range of W and a deterministic rule X that chooses an action in the paired set at every history. Write Q for the next sign law at h.",
+            "assumptions": "Use a generated parameter and a rule feasible everywhere.",
+            "parameters": "Require d at least two and let f be any real function on the signs.",
+            "guarantee": "The weighted sum over the two extensions equals the old mass times the one-step expectation.",
+            "evaluation": "Why is it safe to divide by the weight of any history here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Taking f equal to one recovers conservation of mass."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two extensions of an aligned history",
+        "intro": "Fix a prefix of mass p with a current mean of one half.",
+        "steps": [
+          {
+            "title": "Take the positive branch",
+            "detail": "The next reward is positive with probability three quarters.",
+            "math": "P(+::h)=3p/4",
+            "fallback": "The child has mass at most p."
+          },
+          {
+            "title": "Take the negative branch",
+            "detail": "The complementary probability is one quarter.",
+            "math": "P(-::h)=p/4",
+            "fallback": "The two child masses add to p."
+          },
+          {
+            "title": "Weight a sign by its value",
+            "detail": "Subtract the negative branch mass from the positive one.",
+            "math": "3p/4-p/4=p/2",
+            "fallback": "This gives the parent mass times the current mean."
+          }
+        ],
+        "takeaway": "The formula also works for an arbitrary real function of the next sign.",
+        "boundary": "An arbitrary vector outside the chosen range could yield a mean larger than one and a negative factor for the negative sign."
+      },
+      "proof_bridge": {
+        "title": "Why the weights define a distribution",
+        "summary": "Use the earlier angular path law to handle the entire level of the tree.",
+        "steps": [
+          {
+            "title": "Represent the actions",
+            "detail": "Recover an angle tuple from each feasible action.",
+            "math": "V(A(h))=X(h)",
+            "fallback": "The representation holds at every history."
+          },
+          {
+            "title": "Add the weights on a level",
+            "detail": "Replace vector weights by angular weights and sum over histories of length n.",
+            "math": "\\sum_{\\ell(h)=n}P(h)=1",
+            "fallback": "At length zero there is only the empty list."
+          },
+          {
+            "title": "Integrate over one extension",
+            "detail": "Multiply the sign integral by the mass of the prefix.",
+            "math": "\\sum_b P(b::h)f(b)=P(h)\\mathbb E_Q f",
+            "fallback": "This is a finite sum over two possible rewards."
+          }
+        ],
+        "boundary": "The result supplies finite distributions for each length and a one-step identity. An infinite sample space is unnecessary for these statements."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-sign-comparator",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the best feasible linear mean"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "Comparison value per round."
+        },
+        {
+          "term": "S",
+          "meaning": "Feasible vector actions."
+        },
+        {
+          "term": "M",
+          "meaning": "Sum of conditional means on a path."
+        },
+        {
+          "term": "P",
+          "meaning": "Probability on length-n sign paths."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the constant term",
+        "kind": "the best feasible linear mean",
+        "steps": [
+          {
+            "title": "Write the path gap",
+            "detail": "Compare the cumulative payoff on each history h to n copies of c.",
+            "math": "D_c(h)=nc-M(h)",
+            "fallback": "The comparator does not depend on the observed signs."
+          },
+          {
+            "title": "Average the gap",
+            "detail": "Each path contributes its own mass times this difference.",
+            "math": "G_n(c)=\\sum_h P(h)D_c(h)",
+            "fallback": "All histories in the sum have length n."
+          },
+          {
+            "title": "Use normalization",
+            "detail": "The path masses sum to one.",
+            "math": "G_n(c)=nc-\\mathbb E_P M",
+            "fallback": "Only the second term depends on the actions when c is fixed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.vector_shift",
+        "BanditRLProof.RL.AngularLower.vector_risk_range"
+      ],
+      "source_theorems": [
+        {
+          "label": "Comparator shift",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "G_n(c)=nc-\\mathbb E_P M",
+          "fallback": "For every real c the risk equals nc minus the expected cumulative mean.",
+          "plain": "For every real c the risk equals nc minus the expected cumulative mean.",
+          "relationship": "Distribute the finite sum and use total probability one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a generated parameter w in dimension at least two and a deterministic policy choosing feasible actions at every sign history. Let G be expected cumulative gap with comparator c per round.",
+            "assumptions": "Use a generated parameter and a rule feasible at all histories.",
+            "parameters": "Require d at least two and any natural n.",
+            "guarantee": "For every real c the risk equals nc minus the expected cumulative mean.",
+            "evaluation": "Can an expected gap be negative for a different comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality also covers negative c."
+          }
+        },
+        {
+          "label": "Range at the optimal comparator",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "0\\le G_n(c_*)\\le n",
+          "fallback": "Expected pseudo-regret against the supremum of feasible means lies in the closed interval from zero to n.",
+          "plain": "Expected pseudo-regret against the supremum of feasible means lies in the closed interval from zero to n.",
+          "relationship": "Insert the optimal value, read back each action and use the angular risk bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a generated parameter w in dimension at least two and a deterministic policy choosing feasible actions at every sign history. Let G be expected cumulative gap with comparator c per round.",
+            "assumptions": "Fix a generated parameter and an everywhere feasible rule.",
+            "parameters": "Require d at least two and any natural n.",
+            "guarantee": "Expected pseudo-regret against the supremum of feasible means lies in the closed interval from zero to n.",
+            "evaluation": "Can an expected gap be negative for a different comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same bounds need not hold with an arbitrary comparator."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two comparators for one aligned action",
+        "intro": "Use dimension two, w equal to (1/2,0) and take (1,0) for one round.",
+        "steps": [
+          {
+            "title": "Find the payoff",
+            "detail": "The dot product is one half regardless of the observation.",
+            "math": "M([+])=M([-])=1/2",
+            "fallback": "This is a sum of means."
+          },
+          {
+            "title": "Compare with zero",
+            "detail": "The chosen action does better than this comparator.",
+            "math": "G_1(0)=-1/2",
+            "fallback": "A negative gap is possible for this c."
+          },
+          {
+            "title": "Use the achievable optimum",
+            "detail": "The aligned action reaches the best mean.",
+            "math": "G_1(1/2)=0",
+            "fallback": "Neither sign changes this calculation."
+          }
+        ],
+        "takeaway": "The bound from zero to n uses the optimum. Normalization alone gives the shift formula for any real c.",
+        "boundary": "At horizon zero the only path has zero cumulative mean and the risk is zero whatever c is."
+      },
+      "proof_bridge": {
+        "title": "Transfer the risk bound",
+        "summary": "The vector and angular descriptions agree once their comparators agree.",
+        "steps": [
+          {
+            "title": "Identify the best mean",
+            "detail": "Write the best feasible value as a supremum.",
+            "math": "c_*=\\sup_{x\\in S} w\\cdot x=1/2",
+            "fallback": "Alignment attains this value."
+          },
+          {
+            "title": "Read the action angles",
+            "detail": "At each history choose a tuple A that recovers the action.",
+            "math": "V(A(h))=X(h)",
+            "fallback": "The parameter has an angle witness θ."
+          },
+          {
+            "title": "Use angular risk",
+            "detail": "Apply the established angular bound for this rule.",
+            "math": "0\\le G_n(c_*)=R_n(A,\\theta)\\le n",
+            "fallback": "Each round can cost at most one in expected reward."
+          }
+        ],
+        "boundary": "This result concerns the risk at a fixed generated parameter. A lower bound after averaging over parameters is a separate step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

@@ -1638,3 +1638,6 @@ import BanditRLProof.RL.AngleSection
 import BanditRLProof.RL.AngleCompactChoices
 import BanditRLProof.RL.AngleParameter
 import BanditRLProof.RL.AngleLegalParameter
+import BanditRLProof.RL.LinearSignRisk
+import BanditRLProof.RL.LinearSignTransition
+import BanditRLProof.RL.LinearSignComparator

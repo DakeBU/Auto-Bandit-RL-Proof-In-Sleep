@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using path weights and cumulative means, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The history h stores the newest sign first. The deterministic rule X reads h before a new sign b arrives. Use a generated weight w and actions represented at every history by a paired vector V of angles A(h).",
+    "For the gap use at least one angle pair and pointwise reconstruction of the policy."
+  ],
+  "representation": [
+    "The equalities concern a fixed parameter and policy. Prior and seed averages come later.",
+    "A new observation is added at the head of the list after the action is chosen."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.vector_mass_angle": {
+      "header": "theorem vector_mass_angle (d : ℕ) (X : List Bool → Fin d → ℝ)\n    (A : List Bool → Fin (d/2) → ℝ) (hX : ∀ h, pairVector d (A h) = X h)\n    (θ : Fin (d/2) → ℝ) (h : List Bool) :\n    vectorMass d X (pairWeight d θ) h = angularMass A θ h",
+      "sha256": "fb4f8ab1386aa10278da71fa09ec9cb522af1ce572e3c0ad906bf1cfa2364c4a"
+    },
+    "BanditRLProof.RL.AngularLower.vector_path_angle": {
+      "header": "theorem vector_path_angle (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ)\n    (A : List Bool → Fin (d/2) → ℝ) (hX : ∀ h, pairVector d (A h) = X h)\n    (θ : Fin (d/2) → ℝ) (h : List Bool) :\n    (h.length:ℝ)*(1/2) - vectorPay d X (pairWeight d θ) h = anglePathGap A θ h",
+      "sha256": "2d2e31e20820c2bb21d1559ad88e129e1ede557d0ce951c685091510451d5976"
+    },
+    "BanditRLProof.RL.AngularLower.vector_risk_angle": {
+      "header": "theorem vector_risk_angle (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ)\n    (A : List Bool → Fin (d/2) → ℝ) (hX : ∀ h, pairVector d (A h) = X h)\n    (θ : Fin (d/2) → ℝ) (n : ℕ) :\n    vectorRisk d X (pairWeight d θ) (1/2) n = angleRisk A θ n",
+      "sha256": "e7d26a57a381f24cddae729b9315617e3ba0366bc5d1dd2e9132bbe38e8f8e52"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearSignRisk.lean": "ba66279a48d1f9558a55cd0370dedcd06f3536a23e4c74f3fd55314eb9dfed99"
+  },
+  "blind_packet_sha256": "30750382a242077ca51738a7a6166e30322b8ea486b57604bd0b7e3a9d5252cf",
+  "packet_digests": [
+    "30750382a242077ca51738a7a6166e30322b8ea486b57604bd0b7e3a9d5252cf"
+  ],
+  "reviewed_statement": "theorem vector_mass_angle (d : ℕ) (X : List Bool → Fin d → ℝ)\n    (A : List Bool → Fin (d/2) → ℝ) (hX : ∀ h, pairVector d (A h) = X h)\n    (θ : Fin (d/2) → ℝ) (h : List Bool) :\n    vectorMass d X (pairWeight d θ) h = angularMass A θ h\n\ntheorem vector_path_angle (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ)\n    (A : List Bool → Fin (d/2) → ℝ) (hX : ∀ h, pairVector d (A h) = X h)\n    (θ : Fin (d/2) → ℝ) (h : List Bool) :\n    (h.length:ℝ)*(1/2) - vectorPay d X (pairWeight d θ) h = anglePathGap A θ h\n\ntheorem vector_risk_angle (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ)\n    (A : List Bool → Fin (d/2) → ℝ) (hX : ∀ h, pairVector d (A h) = X h)\n    (θ : Fin (d/2) → ℝ) (n : ℕ) :\n    vectorRisk d X (pairWeight d θ) (1/2) n = angleRisk A θ n",
+  "correspondence": "Vector and angular histories have equal weights and gaps under the stated conditions."
+}
