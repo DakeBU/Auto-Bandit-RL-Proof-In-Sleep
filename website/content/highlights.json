@@ -62132,6 +62132,197 @@
         "BanditRL.OnlineEnsemble.ensemble_linear",
         "BanditRL.OnlineEnsemble.ensemble_identity"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_round",
+      "title": "Rounding up a logarithm",
+      "chapter": "online-ensemble-grid",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Rounding up the exponent reaches the target and stays strictly below twice the target.",
+      "math": "s\\le 2^{\\lceil\\log_2 s\\rceil}<2s",
+      "intuition": "Compare the ceiling with the real exponent and its successor.",
+      "why": "Choose the first radius that reaches the comparator. The chosen radius is at most the larger of the starting radius and twice the comparator norm.",
+      "position": "Rounding up a logarithm",
+      "proof_idea": "Compare the ceiling with the real exponent and its successor.",
+      "lean_notes": "The natural ceiling agrees with the usual ceiling in this range.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_height",
+      "title": "The last exponent",
+      "chapter": "online-ensemble-grid",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The grid reaches the square root of T, and one more doubling stays below four times that value.",
+      "math": "\\sqrt T\\le 2^K,\\quad 2^{K+1}<4\\sqrt T",
+      "intuition": "Apply the rounding inequality to the square root of T.",
+      "why": "Choose the first radius that reaches the comparator. The chosen radius is at most the larger of the starting radius and twice the comparator norm.",
+      "position": "The last exponent",
+      "proof_idea": "Apply the rounding inequality to the square root of T.",
+      "lean_notes": "K is an exponent. The number of experts is K plus one.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.grid_round",
+        "BanditRL.OnlineEnsemble.gridDepth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_cover",
+      "title": "A covering expert",
+      "chapter": "online-ensemble-grid",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "When D is at most R times the square root of T, some grid index j has radius between D and the larger of twice D and R.",
+      "math": "D\\le r_j\\le\\max(2D,R)",
+      "intuition": "Choose the first index when possible and round up the log ratio otherwise.",
+      "why": "Choose the first radius that reaches the comparator. The chosen radius is at most the larger of the starting radius and twice the comparator norm.",
+      "position": "A covering expert",
+      "proof_idea": "Choose the first index when possible and round up the log ratio otherwise.",
+      "lean_notes": "For the application set D to the comparator norm. The scalar proof also covers negative D.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.grid_round",
+        "BanditRL.OnlineEnsemble.gridRadius",
+        "BanditRL.OnlineEnsemble.gridDepth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_min",
+      "title": "A positive minimum",
+      "chapter": "online-ensemble-scales",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All expert scales are positive and the first scale is minimal.",
+      "math": "0<c_i,\\quad c_0\\le c_i",
+      "intuition": "Every power of two with a natural exponent is at least one.",
+      "why": "Dividing total scale by the first scale removes both L and R. The logarithm of the remaining geometric sum controls how the bound depends on the number of rounds.",
+      "position": "A positive minimum",
+      "proof_idea": "Every power of two with a natural exponent is at least one.",
+      "lean_notes": "The first expert has exponent zero.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.gridRadius",
+        "BanditRL.OnlineEnsemble.gridDepth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_sum",
+      "title": "Normalize a finite geometric sum",
+      "chapter": "online-ensemble-scales",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Total scale divided by the first scale is the geometric sum through exponent K.",
+      "math": "S/c_0=2^{K+1}-1",
+      "intuition": "Factor out the common positive multiplier, then sum the powers of two.",
+      "why": "Dividing total scale by the first scale removes both L and R. The logarithm of the remaining geometric sum controls how the bound depends on the number of rounds.",
+      "position": "Normalize a finite geometric sum",
+      "proof_idea": "Factor out the common positive multiplier, then sum the powers of two.",
+      "lean_notes": "The exponent on the right counts experts.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.gridRadius",
+        "BanditRL.OnlineEnsemble.gridDepth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_log",
+      "title": "A bound for the logarithmic parameter",
+      "chapter": "online-ensemble-scales",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "One plus the logarithm of the geometric sum lies between one and three plus the logarithm of the square root of T.",
+      "math": "1\\le A\\le 3+\\ln\\sqrt T",
+      "intuition": "Bound the geometric sum between one and four times the square root of T.",
+      "why": "Dividing total scale by the first scale removes both L and R. The logarithm of the remaining geometric sum controls how the bound depends on the number of rounds.",
+      "position": "A bound for the logarithmic parameter",
+      "proof_idea": "Bound the geometric sum between one and four times the square root of T.",
+      "lean_notes": "All logarithms here are natural except the one defining K.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.grid_height"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_rate",
+      "title": "Two forms of the common rate",
+      "chapter": "online-ensemble-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The tuned rate at the ratio of the geometric scales equals the stated rate on the grid.",
+      "math": "\\frac{1}{5+\\sqrt T/\\sqrt A}=\\frac{\\sqrt A}{5\\sqrt A+\\sqrt T}",
+      "intuition": "Use the exact ratio and clear the positive square root of A.",
+      "why": "The controller pays a scale-dependent price relative to a fixed expert. Add the projected expert’s contribution and use the radius guarantee to collect the constants. The comparison premise remains explicit.",
+      "position": "Two forms of the common rate",
+      "proof_idea": "Use the exact ratio and clear the positive square root of A.",
+      "lean_notes": "A is at least one.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.grid_sum",
+        "BanditRL.OnlineEnsemble.grid_log",
+        "BanditRL.OnlineEntropy.scaleRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_control",
+      "title": "Controller cost on the grid",
+      "chapter": "online-ensemble-rate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For every fixed expert j the controller’s excess fee is bounded using that expert’s own scale.",
+      "math": "H_j\\le 2c_j\\sqrt{TA}+5c_j A",
+      "intuition": "Apply the shared tuned bound with the minimum at index zero and rewrite the scale ratio.",
+      "why": "The controller pays a scale-dependent price relative to a fixed expert. Add the projected expert’s contribution and use the radius guarantee to collect the constants. The comparison premise remains explicit.",
+      "position": "Controller cost on the grid",
+      "proof_idea": "Apply the shared tuned bound with the minimum at index zero and rewrite the scale ratio.",
+      "lean_notes": "The statement extends the displayed comparison to any fixed expert.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.grid_min",
+        "BanditRL.OnlineEnsemble.grid_sum",
+        "BanditRL.OnlineEnsemble.grid_rate",
+        "BanditRL.OnlineEntropy.scale_tuned_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_join",
+      "title": "A scalar estimate",
+      "chapter": "online-ensemble-rate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The two contributions at scale b are bounded by M times the horizon factor whenever b is nonnegative and at most M.",
+      "math": "2b\\sqrt{TA}+5bA+b\\sqrt T\\le MF(T)",
+      "intuition": "Bound A and its square root, then increase the nonnegative scale.",
+      "why": "The controller pays a scale-dependent price relative to a fixed expert. Add the projected expert’s contribution and use the radius guarantee to collect the constants. The comparison premise remains explicit.",
+      "position": "A scalar estimate",
+      "proof_idea": "Bound A and its square root, then increase the nonnegative scale.",
+      "lean_notes": "Here M is a bound on a scale, including the Lipschitz multiplier.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.grid_log"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.grid_finish",
+      "title": "The conditional comparison",
+      "chapter": "online-ensemble-rate",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "If every covering expert supplies the required comparison, the scalar G satisfies the combined rate bound.",
+      "math": "G\\le\\max(2D,R)\\,L F(T)",
+      "intuition": "Choose a covering expert and apply the two numerical estimates at its own scale.",
+      "why": "The controller pays a scale-dependent price relative to a fixed expert. Add the projected expert’s contribution and use the radius guarantee to collect the constants. The comparison premise remains explicit.",
+      "position": "The conditional comparison",
+      "proof_idea": "Choose a covering expert and apply the two numerical estimates at its own scale.",
+      "lean_notes": "A proof that G is actual regret with this property is still required.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.grid_cover",
+        "BanditRL.OnlineEnsemble.grid_min",
+        "BanditRL.OnlineEnsemble.grid_control",
+        "BanditRL.OnlineEnsemble.grid_join"
+      ]
     }
   ]
 }

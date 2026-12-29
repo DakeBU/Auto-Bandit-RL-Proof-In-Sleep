@@ -181005,6 +181005,627 @@
           "sections": "The last step of the rate bound"
         }
       ]
+    },
+    {
+      "slug": "online-ensemble-grid",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The radius argument in the proof of Theorem 6.37 on printed page 90"
+      },
+      "notation": [
+        {
+          "term": "R",
+          "meaning": "The positive starting radius."
+        },
+        {
+          "term": "D",
+          "meaning": "The norm to cover in the application."
+        },
+        {
+          "term": "K",
+          "meaning": "The ceiling of the base-two logarithm of the square root of T."
+        },
+        {
+          "term": "rᵢ",
+          "meaning": "The radius R times two to the power i, starting at i equal to zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a covering index",
+        "kind": "A grid of radii",
+        "steps": [
+          {
+            "title": "Check the first radius",
+            "detail": "Use the first expert whenever D is at most R.",
+            "math": "D\\le R\\implies j=0",
+            "fallback": "This case includes a comparator at the origin."
+          },
+          {
+            "title": "Round up otherwise",
+            "detail": "For D larger than R, take the ceiling of the base-two logarithm.",
+            "math": "j=\\lceil\\log_2(D/R)\\rceil",
+            "fallback": "Rounding up puts the comparator inside the ball."
+          },
+          {
+            "title": "Check the upper endpoint",
+            "detail": "The assumption on D keeps the index inside the grid.",
+            "math": "0\\le j\\le K",
+            "fallback": "Both endpoints are available."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.grid_round",
+        "BanditRL.OnlineEnsemble.grid_height",
+        "BanditRL.OnlineEnsemble.grid_cover"
+      ],
+      "source_theorems": [
+        {
+          "label": "Rounding up a logarithm",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "s\\le 2^{\\lceil\\log_2 s\\rceil}<2s",
+          "fallback": "Rounding up the exponent reaches the target and stays strictly below twice the target.",
+          "plain": "Rounding up the exponent reaches the target and stays strictly below twice the target.",
+          "relationship": "Compare the ceiling with the real exponent and its successor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive integer T fixes the horizon. The radii start at R greater than zero and double at every step. The comparator norm D is at most R times the square root of T.",
+            "assumptions": "The real input s is at least one.",
+            "parameters": "Use base two and round up to an integer.",
+            "guarantee": "Rounding up the exponent reaches the target and stays strictly below twice the target.",
+            "evaluation": "Why is a grid with K plus one entries needed when the largest exponent is K?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The natural ceiling agrees with the usual ceiling in this range."
+          }
+        },
+        {
+          "label": "The last exponent",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\sqrt T\\le 2^K,\\quad 2^{K+1}<4\\sqrt T",
+          "fallback": "The grid reaches the square root of T, and one more doubling stays below four times that value.",
+          "plain": "The grid reaches the square root of T, and one more doubling stays below four times that value.",
+          "relationship": "Apply the rounding inequality to the square root of T.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive integer T fixes the horizon. The radii start at R greater than zero and double at every step. The comparator norm D is at most R times the square root of T.",
+            "assumptions": "The natural horizon is positive.",
+            "parameters": "Set K by rounding up the logarithm of the square root of T.",
+            "guarantee": "The grid reaches the square root of T, and one more doubling stays below four times that value.",
+            "evaluation": "Why is a grid with K plus one entries needed when the largest exponent is K?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "K is an exponent. The number of experts is K plus one."
+          }
+        },
+        {
+          "label": "A covering expert",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "D\\le r_j\\le\\max(2D,R)",
+          "fallback": "When D is at most R times the square root of T, some grid index j has radius between D and the larger of twice D and R.",
+          "plain": "When D is at most R times the square root of T, some grid index j has radius between D and the larger of twice D and R.",
+          "relationship": "Choose the first index when possible and round up the log ratio otherwise.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive integer T fixes the horizon. The radii start at R greater than zero and double at every step. The comparator norm D is at most R times the square root of T.",
+            "assumptions": "The starting radius and the horizon are positive. The given D obeys the coverage restriction.",
+            "parameters": "Choose j among the indices from zero to K inclusive.",
+            "guarantee": "When D is at most R times the square root of T, some grid index j has radius between D and the larger of twice D and R.",
+            "evaluation": "Why is a grid with K plus one entries needed when the largest exponent is K?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For the application set D to the comparator norm. The scalar proof also covers negative D."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four rounds and a unit starting radius",
+        "intro": "Here the maximum permitted comparator norm is two.",
+        "steps": [
+          {
+            "title": "Count the radii",
+            "detail": "The square root of four is two.",
+            "math": "K=\\lceil\\log_2 2\\rceil=1",
+            "fallback": "There are two experts, with indices zero and one."
+          },
+          {
+            "title": "Cross the first boundary",
+            "detail": "Take a comparator with norm five quarters.",
+            "math": "1<5/4\\le 2",
+            "fallback": "The covering radius jumps from one to two."
+          },
+          {
+            "title": "Reach the endpoint",
+            "detail": "A comparator of norm two still fits.",
+            "math": "D=2=r_1",
+            "fallback": "Removing the last index would invalidate coverage."
+          }
+        ],
+        "takeaway": "The selected expert only needs a ball that contains the comparator. The choice uses no information about which expert earned the lowest loss.",
+        "boundary": "For a single round the depth is zero. The starting radius alone covers all eligible comparator norms."
+      },
+      "proof_bridge": {
+        "title": "The cost of rounding up",
+        "summary": "Write k for the ceiling of the base-two logarithm of a number s at least one.",
+        "steps": [
+          {
+            "title": "Use the lower inequality",
+            "detail": "Raising two to the rounded exponent reaches s.",
+            "math": "s\\le 2^k",
+            "fallback": "This gives inclusion in the ball."
+          },
+          {
+            "title": "Use the strict upper inequality",
+            "detail": "The ceiling is strictly less than the original exponent plus one.",
+            "math": "2^k<2s",
+            "fallback": "Rounding costs less than a factor of two."
+          },
+          {
+            "title": "Multiply by R",
+            "detail": "Apply the bound to the ratio D over R when D exceeds R.",
+            "math": "D\\le r_j<2D",
+            "fallback": "Combining this with j equal to zero gives the maximum in the statement."
+          }
+        ],
+        "boundary": "The application uses a norm D. The scalar statement also allows a negative D, which belongs to the first case."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "Initialization and actions"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "Combining the two bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-ensemble-scales",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The radius argument in the proof of Theorem 6.37 on printed page 90"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "The last exponent, obtained by rounding up the base-two logarithm of the square root of T."
+        },
+        {
+          "term": "cᵢ",
+          "meaning": "The scale L times R times two to the power i."
+        },
+        {
+          "term": "S",
+          "meaning": "The sum of all K plus one scales."
+        },
+        {
+          "term": "A",
+          "meaning": "One plus the natural logarithm of the total scale divided by the first scale."
+        }
+      ],
+      "algorithm": {
+        "title": "Normalize before taking logarithms",
+        "kind": "Geometric scales",
+        "steps": [
+          {
+            "title": "Identify a minimum",
+            "detail": "The scales increase by a factor of two.",
+            "math": "c_0=LR>0",
+            "fallback": "Index zero minimizes the scales and determines where the initialization assigns the remaining mass."
+          },
+          {
+            "title": "Divide by the first scale",
+            "detail": "Each term becomes a power of two.",
+            "math": "S/c_0=\\sum_{i=0}^{K}2^i",
+            "fallback": "The common positive factor cancels."
+          },
+          {
+            "title": "Use the geometric sum",
+            "detail": "There are K plus one summands.",
+            "math": "A=1+\\ln(2^{K+1}-1)",
+            "fallback": "The remaining dependence is on the horizon alone."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.grid_min",
+        "BanditRL.OnlineEnsemble.grid_sum",
+        "BanditRL.OnlineEnsemble.grid_log"
+      ],
+      "source_theorems": [
+        {
+          "label": "A positive minimum",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "0<c_i,\\quad c_0\\le c_i",
+          "fallback": "All expert scales are positive and the first scale is minimal.",
+          "plain": "All expert scales are positive and the first scale is minimal.",
+          "relationship": "Every power of two with a natural exponent is at least one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The radius doubles from R at each successive expert. Every radius is multiplied by the same positive L to bound an absolute fee.",
+            "assumptions": "Both L and R are positive, and every scale equals L times its prescribed radius.",
+            "parameters": "Use all K plus one grid indices.",
+            "guarantee": "All expert scales are positive and the first scale is minimal.",
+            "evaluation": "What changes in the scale ratio if all the radii are multiplied by ten?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first expert has exponent zero."
+          }
+        },
+        {
+          "label": "Normalize a finite geometric sum",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "S/c_0=2^{K+1}-1",
+          "fallback": "Total scale divided by the first scale is the geometric sum through exponent K.",
+          "plain": "Total scale divided by the first scale is the geometric sum through exponent K.",
+          "relationship": "Factor out the common positive multiplier, then sum the powers of two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The radius doubles from R at each successive expert. Every radius is multiplied by the same positive L to bound an absolute fee.",
+            "assumptions": "The scales are L times the grid radii with L and R positive.",
+            "parameters": "Divide by the first expert’s scale.",
+            "guarantee": "Total scale divided by the first scale is the geometric sum through exponent K.",
+            "evaluation": "What changes in the scale ratio if all the radii are multiplied by ten?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The exponent on the right counts experts."
+          }
+        },
+        {
+          "label": "A bound for the logarithmic parameter",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "1\\le A\\le 3+\\ln\\sqrt T",
+          "fallback": "One plus the logarithm of the geometric sum lies between one and three plus the logarithm of the square root of T.",
+          "plain": "One plus the logarithm of the geometric sum lies between one and three plus the logarithm of the square root of T.",
+          "relationship": "Bound the geometric sum between one and four times the square root of T.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The radius doubles from R at each successive expert. Every radius is multiplied by the same positive L to bound an absolute fee.",
+            "assumptions": "The horizon is a positive integer and K is the last grid exponent.",
+            "parameters": "Use A equal to one plus the logarithm of the geometric sum.",
+            "guarantee": "One plus the logarithm of the geometric sum lies between one and three plus the logarithm of the square root of T.",
+            "evaluation": "What changes in the scale ratio if all the radii are multiplied by ten?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All logarithms here are natural except the one defining K."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two levels with a nonunit scale",
+        "intro": "Take four rounds, a starting radius of five and a Lipschitz constant of three.",
+        "steps": [
+          {
+            "title": "List the scales",
+            "detail": "There are two levels, with radii five and ten.",
+            "math": "(c_0,c_1)=(15,30)",
+            "fallback": "The first expert has the smaller scale."
+          },
+          {
+            "title": "Normalize the total",
+            "detail": "Divide the sum by fifteen.",
+            "math": "(15+30)/15=3",
+            "fallback": "The geometric sum is one plus two."
+          },
+          {
+            "title": "Take the logarithm",
+            "detail": "The exact value is smaller than the convenient upper estimate.",
+            "math": "1+\\ln 3\\le 3+\\ln 2",
+            "fallback": "The bound trades some precision for a simpler expression."
+          }
+        ],
+        "takeaway": "Changing the common units scales each fee bound but leaves the normalized parameter A unchanged.",
+        "boundary": "With only one expert the scale ratio is one and A equals one. The logarithmic estimate uses a positive horizon."
+      },
+      "proof_bridge": {
+        "title": "Where the number three comes from",
+        "summary": "The ceiling estimate controls the highest power in the geometric sum.",
+        "steps": [
+          {
+            "title": "Bound the ratio below",
+            "detail": "The first power of two equals one.",
+            "math": "1\\le 2^{K+1}-1",
+            "fallback": "Its logarithm is nonnegative."
+          },
+          {
+            "title": "Bound the ratio above",
+            "detail": "Use the extra factor of two from the grid height estimate.",
+            "math": "2^{K+1}-1\\le 4\\sqrt T",
+            "fallback": "The logarithm is increasing on positive inputs."
+          },
+          {
+            "title": "Pay for the factor four",
+            "detail": "Use the elementary estimate on the logarithm of two.",
+            "math": "\\ln 4=2\\ln 2\\le 2",
+            "fallback": "The initial one in A gives the final constant three."
+          }
+        ],
+        "boundary": "The two scale identities also hold for the formal zero-depth case. The horizon bound on A is restricted to positive T."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "Initialization and actions"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "Combining the two bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-ensemble-rate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The radius argument in the proof of Theorem 6.37 on printed page 90"
+      },
+      "notation": [
+        {
+          "term": "N, A",
+          "meaning": "N = K + 1 experts, where K is the ceiling of log₂ √T. The parameter is A = 1 + ln(2ᴺ − 1)."
+        },
+        {
+          "term": "Hⱼ",
+          "meaning": "Cumulative weighted fee minus the cumulative fee of expert j."
+        },
+        {
+          "term": "G",
+          "meaning": "A scalar with the stated upper bound for every covering expert."
+        },
+        {
+          "term": "F(T)",
+          "meaning": "The horizon factor √T (1 + 2√(3 + ln √T)) + 15 + 5 ln √T."
+        }
+      ],
+      "algorithm": {
+        "title": "Combine the estimates conditionally",
+        "kind": "Combining the bounds",
+        "steps": [
+          {
+            "title": "Use a common rate",
+            "detail": "The controller uses the same learning rate for every expert.",
+            "math": "\\alpha=\\frac{\\sqrt A}{5\\sqrt A+\\sqrt T}",
+            "fallback": "This is the tuned rate written with a common denominator."
+          },
+          {
+            "title": "Choose the covering expert",
+            "detail": "The index j depends on the comparison size D.",
+            "math": "D\\le r_j\\le\\max(2D,R)",
+            "fallback": "The scale for that expert is L times its radius."
+          },
+          {
+            "title": "Invoke the comparison premise",
+            "detail": "Apply the assumed inequality for this particular j.",
+            "math": "G\\le H_j+c_j\\sqrt T",
+            "fallback": "The last summand must be justified separately for projected actions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.grid_rate",
+        "BanditRL.OnlineEnsemble.grid_control",
+        "BanditRL.OnlineEnsemble.grid_join",
+        "BanditRL.OnlineEnsemble.grid_finish"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two forms of the common rate",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\frac{1}{5+\\sqrt T/\\sqrt A}=\\frac{\\sqrt A}{5\\sqrt A+\\sqrt T}",
+          "fallback": "The tuned rate at the ratio of the geometric scales equals the stated rate on the grid.",
+          "plain": "The tuned rate at the ratio of the geometric scales equals the stated rate on the grid.",
+          "relationship": "Use the exact ratio and clear the positive square root of A.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive T, R and L and a comparison size D ≤ R√T. Each radius rᵢ = R·2ⁱ sets a scale cᵢ = Lrᵢ. Give every expert mass c₀ divided by total scale, then assign the remaining mass to index zero. Assume a legal controller run with |zₜ,ᵢ| ≤ cᵢ and the comparison bound for every covering expert.",
+            "assumptions": "T, R and L are positive. The scales are L times the prescribed radii.",
+            "parameters": "Use the common rate computed from total scale over first scale.",
+            "guarantee": "The tuned rate at the ratio of the geometric scales equals the stated rate on the grid.",
+            "evaluation": "Where does the constant fifteen come from, and which part of the estimate still needs a projection argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A is at least one."
+          }
+        },
+        {
+          "label": "Controller cost on the grid",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "H_j\\le 2c_j\\sqrt{TA}+5c_j A",
+          "fallback": "For every fixed expert j the controller’s excess fee is bounded using that expert’s own scale.",
+          "plain": "For every fixed expert j the controller’s excess fee is bounded using that expert’s own scale.",
+          "relationship": "Apply the shared tuned bound with the minimum at index zero and rewrite the scale ratio.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix positive T, R and L and a comparison size D ≤ R√T. Each radius rᵢ = R·2ⁱ sets a scale cᵢ = Lrᵢ. Give every expert mass c₀ divided by total scale, then assign the remaining mass to index zero. Assume a legal controller run with |zₜ,ᵢ| ≤ cᵢ and the comparison bound for every covering expert.",
+            "assumptions": "The controller has the prescribed initial distribution and follows a legal run at the common rate on the positive grid.",
+            "parameters": "Choose j among all the grid experts and use signed fees within their scales.",
+            "guarantee": "For every fixed expert j the controller’s excess fee is bounded using that expert’s own scale.",
+            "evaluation": "Where does the constant fifteen come from, and which part of the estimate still needs a projection argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement extends the displayed comparison to any fixed expert."
+          }
+        },
+        {
+          "label": "A scalar estimate",
+          "pages": "printed 91 / PDF 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "math": "2b\\sqrt{TA}+5bA+b\\sqrt T\\le MF(T)",
+          "fallback": "The two contributions at scale b are bounded by M times the horizon factor whenever b is nonnegative and at most M.",
+          "plain": "The two contributions at scale b are bounded by M times the horizon factor whenever b is nonnegative and at most M.",
+          "relationship": "Bound A and its square root, then increase the nonnegative scale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive T, R and L and a comparison size D ≤ R√T. Each radius rᵢ = R·2ⁱ sets a scale cᵢ = Lrᵢ. Give every expert mass c₀ divided by total scale, then assign the remaining mass to index zero. Assume a legal controller run with |zₜ,ᵢ| ≤ cᵢ and the comparison bound for every covering expert.",
+            "assumptions": "The horizon is positive. The parameter A uses the prescribed grid.",
+            "parameters": "Choose a scale b and an upper bound M with zero at most b at most M.",
+            "guarantee": "The two contributions at scale b are bounded by M times the horizon factor whenever b is nonnegative and at most M.",
+            "evaluation": "Where does the constant fifteen come from, and which part of the estimate still needs a projection argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here M is a bound on a scale, including the Lipschitz multiplier."
+          }
+        },
+        {
+          "label": "The conditional comparison",
+          "pages": "printed 91 / PDF 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "math": "G\\le\\max(2D,R)\\,L F(T)",
+          "fallback": "If every covering expert supplies the required comparison, the scalar G satisfies the combined rate bound.",
+          "plain": "If every covering expert supplies the required comparison, the scalar G satisfies the combined rate bound.",
+          "relationship": "Choose a covering expert and apply the two numerical estimates at its own scale.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive T, R and L and a comparison size D ≤ R√T. Each radius rᵢ = R·2ⁱ sets a scale cᵢ = Lrᵢ. Give every expert mass c₀ divided by total scale, then assign the remaining mass to index zero. Assume a legal controller run with |zₜ,ᵢ| ≤ cᵢ and the comparison bound for every covering expert.",
+            "assumptions": "Assume a legal initialized run with positive R, L and T. For every j with D at most its radius, G is at most the controller gap plus the scale times the square root of T.",
+            "parameters": "Choose D at most R times the square root of T and a scalar G satisfying the premise.",
+            "guarantee": "If every covering expert supplies the required comparison, the scalar G satisfies the combined rate bound.",
+            "evaluation": "Where does the constant fifteen come from, and which part of the estimate still needs a projection argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A proof that G is actual regret with this property is still required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single negative fee",
+        "intro": "Take one round, one expert, R and L equal to one and a fee of minus one. This checks the numerical combination with a supplied scalar G.",
+        "steps": [
+          {
+            "title": "Choose the step",
+            "detail": "The normalized parameter equals one.",
+            "math": "\\alpha=1/(5+1)=1/6",
+            "fallback": "The only expert receives all the mass."
+          },
+          {
+            "title": "Compare the controller",
+            "detail": "Its actual excess fee is zero.",
+            "math": "H_0=-1-(-1)=0\\le 7",
+            "fallback": "The controller bound is two plus five."
+          },
+          {
+            "title": "Test the premise",
+            "detail": "With D equal to zero, the scalar G equal to one satisfies the required comparison.",
+            "math": "G=1\\le H_0+1=1",
+            "fallback": "This tests a supplied number without constructing a loss process."
+          }
+        ],
+        "takeaway": "The numerical calculation explains the coefficients in the rate. The algorithmic proof must still show that the actual loss gap satisfies the comparison premise.",
+        "boundary": "The first expert is the only choice at T equal to one. The rate argument requires a positive horizon and positive scales."
+      },
+      "proof_bridge": {
+        "title": "Keep the selected scale until the last step",
+        "summary": "Write b for the positive scale of the selected expert. Its controller bound and the supplied comparison inequality have a common factor b.",
+        "steps": [
+          {
+            "title": "Combine the square roots",
+            "detail": "The controller and expert together contribute two square-root terms.",
+            "math": "2b\\sqrt{TA}+b\\sqrt T=b\\sqrt T(1+2\\sqrt A)",
+            "fallback": "Use the same horizon in both contributions."
+          },
+          {
+            "title": "Expand the logarithmic part",
+            "detail": "Substitute the bound on A.",
+            "math": "5A\\le 15+5\\ln\\sqrt T",
+            "fallback": "This is the source of the coefficient fifteen."
+          },
+          {
+            "title": "Apply the radius bound",
+            "detail": "The remaining factor is nonnegative.",
+            "math": "b\\le L\\max(2D,R)",
+            "fallback": "The resulting estimate is L times the maximum radius factor times F(T)."
+          }
+        ],
+        "boundary": "The first two formulas cover the choice of rate and a legal controller. The final conclusion assumes the comparison inequality for every covering expert. It does not establish that inequality for the original losses."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "Initialization and actions"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "Combining the two bounds"
+        }
+      ]
     }
   ]
 }

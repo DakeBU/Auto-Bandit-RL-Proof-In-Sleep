@@ -1077,3 +1077,6 @@ import Tests.OnlineScaledTuning
 import Tests.OnlineEnsembleSupport
 import Tests.OnlineEnsembleFeedback
 import Tests.OnlineEnsembleSplit
+import Tests.OnlineEnsembleGrid
+import Tests.OnlineEnsembleScales
+import Tests.OnlineEnsembleRate

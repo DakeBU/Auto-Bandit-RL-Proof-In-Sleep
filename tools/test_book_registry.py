@@ -37,6 +37,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-expert-vertex", "online-expert-law", "online-expert-transfer",
     "online-scaled-prior", "online-scaled-vertex", "online-scaled-tuning",
     "online-ensemble-support", "online-ensemble-feedback", "online-ensemble-split",
+    "online-ensemble-grid", "online-ensemble-scales", "online-ensemble-rate",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6368,6 +6369,30 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-ensemble-split", (
                 "ensemble_split", "ensemble_identity", "ensemble_transfer",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEnsemble." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_geometric_radius_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-ensemble-grid", (
+                "grid_round", "grid_height", "grid_cover",
+                "gridDepth", "gridRadius",
+            )),
+            ("online-ensemble-scales", (
+                "grid_min", "grid_sum", "grid_log",
+            )),
+            ("online-ensemble-rate", (
+                "grid_rate", "grid_control", "grid_join",
+                "grid_finish",
             )),
         ):
             chapter = "teaching:" + slug

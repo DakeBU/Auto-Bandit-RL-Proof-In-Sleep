@@ -1690,3 +1690,6 @@ import BanditRLProof.OnlineScaledTuning
 import BanditRLProof.OnlineEnsembleSupport
 import BanditRLProof.OnlineEnsembleFeedback
 import BanditRLProof.OnlineEnsembleSplit
+import BanditRLProof.OnlineEnsembleGrid
+import BanditRLProof.OnlineEnsembleScales
+import BanditRLProof.OnlineEnsembleRate
