@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 6.30, Bregman projection when a minimizer exists, printed p. 76 / PDF p. 88",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The generator is strictly convex on X and differentiable on its interior. The base is interior and V is a closed convex subset of X.",
+    "Strict convexity on X.",
+    "Strict convexity on X, differentiability on its interior and closed convex V contained in X."
+  ],
+  "representation": [
+    "The strict chord argument applies to a fixed affine subtraction. Interpreting the term as the tangent requires the differentiability in the definition.",
+    "A solution set permits an empty projection. Strict convexity yields at most one minimizer."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.strict_divergence": {
+      "header": "theorem strict_divergence {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {ψ : E → ℝ} {X : Set E} (hs : StrictConvexOn ℝ X ψ) (x : E) :\n    StrictConvexOn ℝ X (fun y => divergence ψ y x)",
+      "sha256": "79e84aa3020989a1409a0266fdcd48f2cf08bc4c859c3c513086b7652d1a3702"
+    },
+    "BanditRL.OnlineConvex.projection_unique": {
+      "header": "theorem projection_unique :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E), StrictConvexOn ℝ X ψ →\n    DifferentiableOn ℝ ψ (interior X) → V ⊆ X → IsClosed V → Convex ℝ V →\n    ∀ x ∈ interior X, (bregmanProjection ψ V x).Subsingleton ∧\n      ((bregmanProjection ψ V x).Nonempty ↔ ∃! z, z ∈ bregmanProjection ψ V x)",
+      "sha256": "4ac62fcd5b069a25a082f4402837c3771e815cec424a2fb8d456d59fbd1b33dc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBregmanProjection.lean": "a054fd72f29a04ebe40a17b5b425bfda18b95cc58ac6460d36505d8bd2b20762"
+  },
+  "blind_packet_sha256": "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b",
+  "packet_digests": [
+    "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b"
+  ],
+  "reviewed_statement": "def bregmanProjection {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (ψ : E → ℝ) (V : Set E) (x : E) : Set E :=\n  {z | z ∈ V ∧ IsMinOn (fun y => divergence ψ y x) V z}\n\ndef projectionTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E), StrictConvexOn ℝ X ψ →\n    DifferentiableOn ℝ ψ (interior X) → V ⊆ X → IsClosed V → Convex ℝ V →\n    ∀ x ∈ interior X, (bregmanProjection ψ V x).Subsingleton ∧\n      ((bregmanProjection ψ V x).Nonempty ↔ ∃! z, z ∈ bregmanProjection ψ V x)",
+  "correspondence": "Definition 6.30 with derived uniqueness conditional on existence, including the empty set case."
+}

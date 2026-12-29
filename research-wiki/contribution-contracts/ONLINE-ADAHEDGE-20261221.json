@@ -1,0 +1,207 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-ADAHEDGE-20261221",
+  "route": "online-learning/chapter-7/adahedge",
+  "frontier_cell": "online-adahedge",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.6, Algorithm 7.3 and the regret bounds following Lemma 7.16, printed p. 113 / PDF p. 125",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=125"
+  },
+  "target": "Verify the trace, the zero-scale invariant, the comparator-dependent bounds and the tuned constant of Algorithm 7.3.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineAdaHedge.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineEntropy.KLBoundary.ada_history",
+    "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+    "BanditRL.OnlineEntropy.KLBoundary.ada_caps",
+    "BanditRL.OnlineEntropy.KLBoundary.ada_sum",
+    "BanditRL.OnlineEntropy.KLBoundary.ada_trace",
+    "BanditRL.OnlineEntropy.KLBoundary.ada_potential",
+    "BanditRL.OnlineEntropy.KLBoundary.ada_data",
+    "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+    "BanditRL.OnlineEntropy.KLBoundary.ada_tuned"
+  ],
+  "source_assumptions": [
+    "A positive real parameter, at least one action, arbitrary real linear feedback vectors and a probability comparator.",
+    "Only the logarithmic tuning needs dimension greater than one."
+  ],
+  "representation": [
+    "Zero-based time. The scale at T is the source multiplier at T plus one.",
+    "A separate equivalence characterizes zero scale by coordinate ties within every earlier round.",
+    "The two bounds are stated as two estimates for regret, including the empty horizon."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "One-step charge, centered value, entropy range and scalar cap recurrence."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineEntropy.KLBoundary.mixPoint",
+      "BanditRL.OnlineEntropy.KLBoundary.mixCharge",
+      "BanditRL.OnlineEntropy.KLBoundary.mix_maximum",
+      "BanditRL.OnlineEntropy.KLBoundary.charge_bounds",
+      "BanditRL.OnlineEntropy.KLBoundary.centered_decrease",
+      "BanditRL.OnlineEntropy.KLBoundary.mix_difference",
+      "BanditRL.OnlineEntropy.KLBoundary.entropy_range",
+      "BanditRL.OnlineAdaptiveEnergy.parameter_bound"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineEntropy.KLBoundary.ada_history",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_caps",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_sum",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_trace",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_potential",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_data",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_tuned",
+      "BanditRL.OnlineEntropy.KLBoundary.adaScore",
+      "BanditRL.OnlineEntropy.KLBoundary.adaScale",
+      "BanditRL.OnlineEntropy.KLBoundary.adaPlay"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_tuned",
+      "Tests.AdaHedgeCanary.cancel_scores"
+    ],
+    "planned_consumers": [
+      "Evaluate alternative controls on the final scale while preserving the observable estimate."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the actual recursive play rule and derive all inequalities about the scale from signed feedback."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-adahedge",
+    "blind_decoder": "Independent neutral_b reconstructed the strict history, parameter, old-scale charge, dimension restrictions and cumulative bounds. Packet SHA256 values d0fcf7665c10691c1d6b5fa80f7cf6555f66b73d81d8a819c83c36e59b9fd2e9",
+    "source_reviewer": "Independent source_review accepted the algorithm and estimates. The zero-scale characterization strengthens the trajectory statement.",
+    "remaining_semantic_delta": "Zero-based time. The scale at T is the source multiplier at T plus one. A separate equivalence characterizes zero scale by coordinate ties within every earlier round. The two bounds are stated as two estimates for regret, including the empty horizon."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The trajectory provides the missing premises of the single-step theorem and the scalar recurrence.",
+    "focus_targets": [
+      "BanditRL.OnlineEntropy.KLBoundary.ada_history",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_caps",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_sum",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_trace",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_potential",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_data",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+      "BanditRL.OnlineEntropy.KLBoundary.ada_tuned"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does AdaHedge start without a loss scale?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Algorithm 7.3 with arbitrary signed linear feedback. No empirical performance claim, nonlinear loss transfer or analysis of the separate schedule in Equation (7.7).",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineAdaHedge",
+      "python -B -m unittest tools.test_book_registry",
+      "Canceling two successive score changes, constant vectors varying with time, one action and uniform initialization."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineAdaHedge.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-adahedge:d0fcf7665c10691c1d6b5fa80f7cf6555f66b73d81d8a819c83c36e59b9fd2e9"
+      ],
+      "expected_information_gain": "Verify the trace, the zero-scale invariant, the comparator-dependent bounds and the tuned constant of Algorithm 7.3.",
+      "shared_verified_context_digest": "d0fcf7665c10691c1d6b5fa80f7cf6555f66b73d81d8a819c83c36e59b9fd2e9"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Induct on the prefix to establish the zero-scale tie criterion.",
+      "selection_reason": "Use the actual recursive play rule and derive all inequalities about the scale from signed feedback."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 9,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 7.3",
+        "Regret bounds after Lemma 7.16"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineEntropy.KLBoundary.ada_history",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_invariant",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_caps",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_sum",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_trace",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_potential",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_data",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_bounds",
+        "BanditRL.OnlineEntropy.KLBoundary.ada_tuned"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

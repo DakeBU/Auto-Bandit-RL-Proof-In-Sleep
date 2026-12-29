@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.6, an optimal fixed fraction, printed p. 55 / PDF p. 67",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=67"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On a fixed sequence c, write S for its sum and F(c, β) for the product of 1 + βcᵢ. Wealth is initial capital ε times this product.",
+    "Positive L and T, outcomes ±L through T and nonnegative ε."
+  ],
+  "representation": [
+    "The maximum theorem assumes T ≥ 1. At T = 0 the empty product is one, so every legal fraction gives wealth ε.",
+    "Attainment does not require a unique optimizer."
+  ],
+  "signatures": {
+    "BanditRL.OnlineKT.empirical_factor": {
+      "header": "theorem empirical_factor (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) :\n    fixedFactor c T (empiricalRate c T L) = bestFactor (fun i => c i/L) T",
+      "sha256": "090f5b4af52b8969d639514a1967c4f3020bc13e1adbaa2eed454843938878d3"
+    },
+    "BanditRL.OnlineKT.scaled_maximum": {
+      "header": "theorem scaled_maximum (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) (ht : 1 ≤ T)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) (ε : ℝ) (he : 0 ≤ ε) :\n    empiricalRate c T L ∈ Set.Icc (-1/L) (1/L) ∧\n    IsGreatest ((fun z => ε * fixedFactor c T z) '' Set.Icc (-1/L) (1/L))\n      (ε * fixedFactor c T (empiricalRate c T L))",
+      "sha256": "cacd60b9df6debe84866b8cefa439cd6473320b667fbf32ca63357edc1355640"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledFraction.lean": "9899054b97dd833f8e11a6968368b8b766011749b17ac8093ae411b252433009"
+  },
+  "blind_packet_sha256": "8ab738cdc574ffd2eab3a96ad6ccfdfc6be6ab7a9d916734058a4382abfe092b",
+  "packet_digests": [
+    "8ab738cdc574ffd2eab3a96ad6ccfdfc6be6ab7a9d916734058a4382abfe092b"
+  ],
+  "reviewed_statement": "theorem empirical_factor (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) :\n    fixedFactor c T (empiricalRate c T L) = bestFactor (fun i => c i/L) T\n\ntheorem scaled_maximum (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) (ht : 1 ≤ T)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) (ε : ℝ) (he : 0 ≤ ε) :\n    empiricalRate c T L ∈ Set.Icc (-1/L) (1/L) ∧\n    IsGreatest ((fun z => ε * fixedFactor c T z) '' Set.Icc (-1/L) (1/L))\n      (ε * fixedFactor c T (empiricalRate c T L))",
+  "correspondence": "The maximum in Remark 5.6 follows from the existing binary-product maximum at unit scale."
+}

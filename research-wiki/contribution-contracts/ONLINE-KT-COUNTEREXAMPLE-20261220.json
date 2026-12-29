@@ -1,0 +1,200 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-KT-COUNTEREXAMPLE-20261220",
+  "route": "online-learning/chapter-13/euclidean-kt-osd",
+  "frontier_cell": "online-kt-counterexample",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Section 13.4 equation (13.2), printed 216. Algorithms 2.2, 12.3 and 13.2 on printed pages 20, 203 and 213.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+  },
+  "target": "Refute the printed guarantee by a fixed one-dimensional sequence, with the exact projected OSD and KT updates.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineKTWitnessInterval.lean",
+    "BanditRLProof/OnlineKTWitnessRoots.lean",
+    "BanditRLProof/OnlineKTWitnessCertificate.lean",
+    "BanditRLProof/OnlineKTCounterexample.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineKT.ScalarWitness.printed_upper",
+    "BanditRL.OnlineKT.ScalarWitness.violation",
+    "BanditRL.OnlineKT.ScalarWitness.track",
+    "BanditRL.OnlineKT.ScalarWitness.algorithm_violation"
+  ],
+  "source_assumptions": [
+    "Real one-dimensional linear losses.",
+    "Global Lipschitz constant one.",
+    "Everywhere subdifferentiable.",
+    "OSD starts at zero.",
+    "OSD projects onto the closed unit ball.",
+    "The one-based step size is √2/(2√t).",
+    "KT has initial wealth one.",
+    "The KT slope scale is one.",
+    "The comparator is 100.",
+    "The horizon is 512."
+  ],
+  "representation": [
+    "The source states an upper bound for every comparator. Its specialization is contradicted by a strict lower bound.",
+    "The signed prediction is unrestricted. Only the direction lies in the unit ball.",
+    "The shared library uses zero-based time. The recurrence uses printed round t = n+1.",
+    "Support and feasibility hold for all rounds. Only the regret comparison uses the fixed horizon."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "OnlineSubgradientDescent, OnlineUnboundedOSD, OnlineKTCoordinate, OnlineKTOCO, OnlineMagnitudeDirection, Mathlib projection, square roots and exponential bounds."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.comparatorRegret_eq_sum",
+      "BanditRL.OnlineSubgradientDescent.iterate",
+      "BanditRL.OnlineSubgradientDescent.iterate_mem",
+      "BanditRL.OnlineUnboundedOSD.currentSubgradient_affine",
+      "BanditRL.OnlineGradientDescent.project_eq_of_variational",
+      "BanditRL.OnlineKT.ktPredict_update",
+      "Real.exp_one_gt_d9",
+      "Real.exp_one_lt_three"
+    ],
+    "new_shared_declarations": [],
+    "known_consumers": [
+      "Tests.OnlineKTWitnessCanary"
+    ],
+    "planned_consumers": [
+      "Regression check for separately stated alternative bounds."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Identify the actual existing learners by induction. Use interval arithmetic only for certifying the fixed trajectory."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for the one-dimensional witness",
+    "blind_decoder": "Independent blind_path agent reconstructed both the real recurrence and the expanded shared algorithm target. Second neutral packet SHA256 72a80755ddbd212d867ef2356f8091ee226c83098a9a5d202890da92e27409a1",
+    "source_reviewer": "Independent source_review agent inspected PDF pages 32, 215, 225 and 228, checked the update chronology, projection, all constants and hypotheses, and recomputed the totals with multiplicative KT wealth.",
+    "remaining_semantic_delta": "The source states an upper bound for every comparator. Its specialization is contradicted by a strict lower bound. The signed prediction is unrestricted. Only the direction lies in the unit ball. The shared library uses zero-based time. The recurrence uses printed round t = n+1. Support and feasibility hold for all rounds. Only the regret comparison uses the fixed horizon. The counterexample is a derived refutation. No replacement theorem is attributed to the text."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is a counterexample to a bound on a particular trajectory. No general transformation of learning settings follows.",
+    "focus_targets": [
+      "BanditRL.OnlineKT.ScalarWitness.printed_upper",
+      "BanditRL.OnlineKT.ScalarWitness.violation",
+      "BanditRL.OnlineKT.ScalarWitness.track",
+      "BanditRL.OnlineKT.ScalarWitness.algorithm_violation"
+    ],
+    "visual_review": "Preview at 390 and 1366 pixels. Four statement disclosures and their teaching links matched. The graph uses one verified induction instead of a node per numerical step.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Euclidean example in Section 13.4 has a separate counterexample page.",
+    "banditrlwiki": "no-change-with-reason: the full-information example leaves bandit settings unchanged.",
+    "results_ledger": "no-change-with-reason: no bandit milestone changes.",
+    "roadmap": "no-change-with-reason: no alternative rate or chapter closure follows.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "An explicit counterexample to equation (13.2) of v10 with the stated step size and algorithms. No claim about general p, other policies, an optimal constant or general failure of the reduction.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineKTWitnessCanary",
+      "python -B tools/replay_ol_132.py",
+      "python -B tools/replay_ol_132.py --trace",
+      "The sealed propositions and all learner definitions matched. Both numerical terminal inequalities reduce in the kernel."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI decoder and source reviewer checked the statements and algorithmic interpretation. Proof checking uses Lean.",
+    "test_paths": [
+      "Tests/OnlineKTWitnessCanary.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py",
+      "tools/replay_ol_132.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "REFUTED",
+    "salvage": {
+      "required": true,
+      "status": "completed",
+      "reason": "A fixed admissible loss sequence refutes the source rate for the prescribed schedule. The direction term exceeds the allowance while the scalar estimate holds.",
+      "promoted_fragments": [
+        "BanditRL.OnlineKT.ScalarWitness.printed_upper",
+        "BanditRL.OnlineKT.ScalarWitness.violation",
+        "BanditRL.OnlineKT.ScalarWitness.track",
+        "BanditRL.OnlineKT.ScalarWitness.algorithm_violation"
+      ],
+      "discarded_fragments": [
+        "Attempt to deduce the printed direction coefficient by using the unit radius as the diameter."
+      ]
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "projected-counterexample:72a80755ddbd212d867ef2356f8091ee226c83098a9a5d202890da92e27409a1"
+      ],
+      "expected_information_gain": "Check the rate by an explicit trajectory before adopting a bound.",
+      "shared_verified_context_digest": "72a80755ddbd212d867ef2356f8091ee226c83098a9a5d202890da92e27409a1"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "A single serial enclosure proof with independent numerical and statement checks.",
+      "canonical_route": "Real recurrence, integer enclosures and algorithm identification.",
+      "selection_reason": "Keep the printed OSD parameters fixed."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Four derived statements and a decimal illustration with an optional per-round trace. Independent reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 2.2",
+        "Algorithm 12.3",
+        "Algorithm 13.2",
+        "Equation (13.2)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineKT.ScalarWitness.printed_upper",
+        "BanditRL.OnlineKT.ScalarWitness.violation",
+        "BanditRL.OnlineKT.ScalarWitness.track",
+        "BanditRL.OnlineKT.ScalarWitness.algorithm_violation"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

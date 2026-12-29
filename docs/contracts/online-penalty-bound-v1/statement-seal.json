@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A uniform support bound on the ball, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A real component f on a real inner product space. Write L for the sum of f and a quadratic penalty. A support at x tests all points in the ambient space. The optimization statements use a positive coefficient.",
+    "Start from a bound on all original supports and a norm bound on the evaluation point."
+  ],
+  "representation": [
+    "The displayed constant depends on λ. The fixed-parameter bounds do not automatically give a single constant valid for all λ.",
+    "The global support test and the feasible evaluation set play different roles."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.penalty_bound": {
+      "header": "theorem penalty_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (hm : 0 < μ) (f : E → ℝ) (hc : ConvexOn ℝ Set.univ f) (x : E) (B R : ℝ)\n    (hx : ‖x‖ ≤ B) (hb : ∀ b ∈ SourceSubdifferential (fun z => (f z : EReal)) x, ‖b‖ ≤ R)\n    (g : E) (hg : g ∈ SourceSubdifferential (fun z => ((μ / 2 * ‖z‖^2 + f z : ℝ) : EReal)) x) :\n    ‖g‖ ≤ μ * B + R",
+      "sha256": "f474620ee0492873571f8735afb0d290ace4a6b9aed380d39a91661d18149323"
+    },
+    "BanditRL.OnlineTraining.penalty_radius_bound": {
+      "header": "theorem penalty_radius_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) (f : E → ℝ) (hs : SubdifferentiableOn fullSpace (fun z => (f z : EReal))) (R : ℝ)\n    (hb : ∀ x b, b ∈ SourceSubdifferential (fun z => (f z : EReal)) x → ‖b‖ ≤ R)\n    (x : E) (hx : ‖x‖ ≤ Real.sqrt (2 / μ))\n    (g : E) (hg : g ∈ SourceSubdifferential (fun z => ((μ / 2 * ‖z‖^2 + f z : ℝ) : EReal)) x) :\n    ‖g‖ ≤ μ * Real.sqrt (2 / μ) + R",
+      "sha256": "8728e71573eb2109c9aef56944f6b99321424278ad039e2e9cf355946c1b30c8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePenaltyBound.lean": "d84ba5e369be90fbc64afcbcb30033e16ca0fd7cd5001919ed9614a2005a16c5"
+  },
+  "blind_packet_sha256": "9c5ecb2dcc5001c1f75d638f0f713b983f0862bd7d3b9eb2388eeb4fe1a11f9d",
+  "packet_digests": [
+    "9c5ecb2dcc5001c1f75d638f0f713b983f0862bd7d3b9eb2388eeb4fe1a11f9d"
+  ],
+  "reviewed_statement": "theorem penalty_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (hm : 0 < μ) (f : E → ℝ) (hc : ConvexOn ℝ Set.univ f) (x : E) (B R : ℝ)\n    (hx : ‖x‖ ≤ B) (hb : ∀ b ∈ SourceSubdifferential (fun z => (f z : EReal)) x, ‖b‖ ≤ R)\n    (g : E) (hg : g ∈ SourceSubdifferential (fun z => ((μ / 2 * ‖z‖^2 + f z : ℝ) : EReal)) x) :\n    ‖g‖ ≤ μ * B + R\n\ntheorem penalty_radius_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) (f : E → ℝ) (hs : SubdifferentiableOn fullSpace (fun z => (f z : EReal))) (R : ℝ)\n    (hb : ∀ x b, b ∈ SourceSubdifferential (fun z => (f z : EReal)) x → ‖b‖ ≤ R)\n    (x : E) (hx : ‖x‖ ≤ Real.sqrt (2 / μ))\n    (g : E) (hg : g ∈ SourceSubdifferential (fun z => ((μ / 2 * ‖z‖^2 + f z : ℝ) : EReal)) x) :\n    ‖g‖ ≤ μ * Real.sqrt (2 / μ) + R",
+  "correspondence": "The training application still requires the data and sampling hypotheses."
+}

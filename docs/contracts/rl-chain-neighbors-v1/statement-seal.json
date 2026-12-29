@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1, an explicit four-action transition rule, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "There are H+2 states and four actions. The first book action has code zero. The endpoint transitions apply to every action, completing the single arrows in the figure.",
+    "Use the endpoint completion for every action."
+  ],
+  "representation": [
+    "The figure draws a single arrow at each endpoint. Applying that transition to all four actions is an explicit convention.",
+    "The cap on the index only totalizes the natural-to-finite conversion."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_index_nat": {
+      "header": "theorem chain_index_nat (H i : ℕ) (hi : i ≤ H+1) :\n    (chainIndex H i).val = i",
+      "sha256": "c31f50f97e0eb8db404b3ebfa887d0edf97ab4c0823e3125e42695a00e0dadaa"
+    },
+    "BanditRLProof.PolicyGradient.chain_move_start": {
+      "header": "theorem chain_move_start (H : ℕ) (a : Fin 4) :\n    chainMove H (chainIndex H 0,a) = chainIndex H 1",
+      "sha256": "5999449360d3ec1827ae65dca18aa7689beb7e4c3a850a397a053975e2152136"
+    },
+    "BanditRLProof.PolicyGradient.chain_move_middle": {
+      "header": "theorem chain_move_middle (H j : ℕ) (hj : j < H) (a : Fin 4) :\n    chainMove H (chainIndex H (j+1),a) = if a = 0 then chainIndex H (j+2) else chainIndex H j",
+      "sha256": "8631de52b3d6fff7d40a4f603029209c31de656ee89b714f4b9889d53b7ef3eb"
+    },
+    "BanditRLProof.PolicyGradient.chain_move_absorb": {
+      "header": "theorem chain_move_absorb (H : ℕ) (a : Fin 4) :\n    chainMove H (chainIndex H (H+1),a) = chainIndex H (H+1)",
+      "sha256": "f3731f2633a2a7327a59158f1899753b3a7fe8f0407d0febc2d4dd0b3eee19ce"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainNeighbors.lean": "9266711a2bf12a0aa1d4d7610c20040de83fd4da3c3930e891073d052009e38a"
+  },
+  "blind_packet_sha256": "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b",
+  "packet_digests": [
+    "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b"
+  ],
+  "reviewed_statement": "theorem chain_index_nat (H i : ℕ) (hi : i ≤ H+1) :\n    (chainIndex H i).val = i\n\ntheorem chain_move_start (H : ℕ) (a : Fin 4) :\n    chainMove H (chainIndex H 0,a) = chainIndex H 1\n\ntheorem chain_move_middle (H j : ℕ) (hj : j < H) (a : Fin 4) :\n    chainMove H (chainIndex H (j+1),a) = if a = 0 then chainIndex H (j+2) else chainIndex H j\n\ntheorem chain_move_absorb (H : ℕ) (a : Fin 4) :\n    chainMove H (chainIndex H (H+1),a) = chainIndex H (H+1)",
+  "correspondence": "The endpoint convention concerns state movement and leaves the choice of action open."
+}

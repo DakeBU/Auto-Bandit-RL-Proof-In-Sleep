@@ -1,0 +1,170 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FINITE-ACTION-GUARANTEE-20261222",
+  "route": "reinforcement-learning/chapter-8/finite-action-guarantee",
+  "frontier_cell": "rl-finite-action-guarantee",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, Q-mode accuracy at a fixed start, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "target": "The resulting event also ensures existence of a minimizing round.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FiniteActionGuarantee.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.finite_action_guarantee"
+  ],
+  "source_assumptions": [
+    "Use a finite class with a realizing candidate, consistent greedy policies, bounded preterminal Q scores and a fixed starting state.",
+    "Positive dimension and horizon, positive goal, interior failure probability, realization, consistency, bounded scores and factors, and a supplied Q run."
+  ],
+  "representation": [
+    "General nonempty measurable actions are permitted provided the stated greedy policies and other hypotheses hold.",
+    "Use the finite hypothesis rate for unweighted losses. Derive the run comparison at the chosen count and apply the actual policy guarantee."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked rank logarithms, allocated rates, selection fibers, loss bounds and the Q and V guarantees. Specialize the schedule at the horizon-dependent constant, with no finite-action instance."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.finite_schedule",
+      "BanditRLProof.RL.BellmanRank.finite_draws",
+      "BanditRLProof.RL.BellmanRank.score_approximation",
+      "BanditRLProof.RL.BellmanRank.action_guarantee",
+      "BanditRLProof.RL.BellmanRank.sampling_modes",
+      "BanditRLProof.RL.BellmanRank.recommendedValue"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.finite_action_guarantee"
+    ],
+    "known_consumers": [
+      "Tests.FiniteActionGuaranteeCanary.finite_unit_action_output",
+      "Tests.FiniteActionGuaranteeCanary.countable_actions"
+    ],
+    "planned_consumers": [
+      "Instantiate finite-class Q accuracy at a target error."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Make the loss bound, run requirements and actual expected return explicit."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-finite-action-guarantee",
+    "blind_decoder": "Independent neutral_o verified the BG50 digest and reconstructed the statements from the packet alone. For a fixed initial state, the event has probability at least one minus delta and every empirical minimizer meets the requested accuracy in Q mode. Packet SHA256 values cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03",
+    "source_reviewer": "Independent dual_source read pp. 99, 100, 105 and 107 before comparing the reconstruction. Independent repair_source checked the derived tolerance choice and sample count. Accepted. General nonempty measurable actions are retained.",
+    "remaining_semantic_delta": "General nonempty measurable actions are permitted provided the stated greedy policies and other hypotheses hold. Use the finite hypothesis rate for unweighted losses. Derive the run comparison at the chosen count and apply the actual policy guarantee."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Choose explicit sufficient parameters at a requested positive goal, reusing the two finite-class radii and the conditional policy guarantee.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.finite_action_guarantee"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does the Q batch size guarantee?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Requires consistent policies, bounded Q scores, realization, bounded factors and the specified draws. Does not produce a run or measurable output rule.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FiniteActionGuarantee",
+      "python -B -m unittest tools.test_book_registry",
+      "Extract the unit-class policy gap on a supplied run. Test the loss bound on two hypotheses with countably infinite actions."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FiniteActionGuarantee.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-finite-action-guarantee:cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03"
+      ],
+      "expected_information_gain": "The resulting event also ensures existence of a minimizing round.",
+      "shared_verified_context_digest": "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Apply the unweighted finite-class estimate.",
+      "selection_reason": "Make the loss bound, run requirements and actual expected return explicit."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 8.7, Q-mode accuracy at a fixed start",
+        "On-policy action sampling",
+        "Algorithm 8",
+        "Fresh-batch accuracy"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.finite_action_guarantee"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

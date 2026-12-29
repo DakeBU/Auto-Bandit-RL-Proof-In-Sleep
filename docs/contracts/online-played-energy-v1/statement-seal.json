@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The implicit estimate before Lemma 4.29, printed p. 45 / PDF p. 57",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=57"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite-dimensional real inner product space, a closed nonempty convex domain, globally nonnegative losses and supports that are legal at the played points.",
+    "Supports need only be legal on the realized trajectory. The losses are globally nonnegative."
+  ],
+  "representation": [
+    "The estimate uses only the regret part of Theorem 4.14. It makes no claim about attainment of an optimized positive step.",
+    "The inner-product domain bundles closedness, nonemptiness and convexity. Time zero represents round one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.played_energy": {
+      "header": "theorem played_energy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D loss x₁ p T) :\n    energy V (Real.sqrt 2 / 2) D loss x₁ p T ≤\n      2*s*(∑ t ∈ range T, (loss t (output V (Real.sqrt 2 / 2) D loss x₁ p t)).toReal)",
+      "sha256": "bdc552345bfb4c6951baa7175ac67c300df7ef15c198534e00d632606e77c32b"
+    },
+    "BanditRL.OnlineSmallLoss.implicit_played": {
+      "header": "theorem implicit_played {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (hD : 0 ≤ D) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (hc : ∀ t < T, IsConvexExtended (loss t))\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D loss x₁ p T)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x - y‖ ≤ D)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (Real.sqrt 2 / 2) D loss x₁ p u T ≤\n      2*D*Real.sqrt (s*(∑ t ∈ range T, (loss t (output V (Real.sqrt 2 / 2) D loss x₁ p t)).toReal))",
+      "sha256": "58ff60a34d1f33d9737dbfeb1283b7dbf371cdabdb6b5da6450923f4d727427b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePlayedEnergy.lean": "89e9757d5c09e30919572952f7f1060342c72775728d7bba5d4d2f75920ee7fe"
+  },
+  "blind_packet_sha256": "2f8844c232bde7c68ae61b3f91f2b1282e7b4ccc617daab5027ed890d49b6157",
+  "packet_digests": [
+    "2f8844c232bde7c68ae61b3f91f2b1282e7b4ccc617daab5027ed890d49b6157"
+  ],
+  "reviewed_statement": "theorem played_energy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D loss x₁ p T) :\n    energy V (Real.sqrt 2 / 2) D loss x₁ p T ≤\n      2*s*(∑ t ∈ range T, (loss t (output V (Real.sqrt 2 / 2) D loss x₁ p t)).toReal)\n\ntheorem implicit_played {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (hD : 0 ≤ D) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (hc : ∀ t < T, IsConvexExtended (loss t))\n    (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D loss x₁ p T)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x - y‖ ≤ D)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (Real.sqrt 2 / 2) D loss x₁ p u T ≤\n      2*D*Real.sqrt (s*(∑ t ∈ range T, (loss t (output V (Real.sqrt 2 / 2) D loss x₁ p t)).toReal))",
+  "correspondence": "A zero-feedback round incurs no division and does not change the prediction."
+}

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Two finite parameter tables, printed p. 123 / PDF p. 135",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Start with the single-state paying example. Work in the Euclidean norm on all logit coordinates. Any smoothness certificate must control each coordinate separately.",
+    "The derivative is for the full objective including the normalized barrier."
+  ],
+  "representation": [
+    "A coordinate test can reject a proposed coefficient. Passing one test cannot establish global smoothness.",
+    "Table differences use a Euclidean norm over all state-action coordinates."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.paying_barrier_coordinate": {
+      "header": "theorem paying_barrier_coordinate (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (κ : ℝ) (θ : Unit → Bool → ℝ) :\n    let p := softmaxProbability (θ ()) true\n    tableGradient (barrierObjective (logitReturn P (Measure.dirac ()) γ payingReward) κ) θ () true =\n      p * (1-p) / (1-γ) + κ * (1/2-p)",
+      "sha256": "1594f6c4b07f4ed6aadb1dbd633f7bdcfe01327db3624c487de46236e2f9f347"
+    },
+    "BanditRLProof.PolicyGradient.smooth_table_coordinate": {
+      "header": "theorem smooth_table_coordinate {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (β : ℝ) (hs : gradientSmooth (tableObjective J) β)\n    (x y : S → A → ℝ) (s : S) (a : A) :\n    |tableGradient J x s a - tableGradient J y s a| ≤ β * tableMagnitude (x-y)",
+      "sha256": "9ae5aeace123705807a90564191e67575a9ae65eaecda095e87442c28cd4a89a"
+    },
+    "BanditRLProof.PolicyGradient.paying_probe_probabilities": {
+      "header": "theorem paying_probe_probabilities :\n    softmaxProbability ((0 : Unit → Bool → ℝ) ()) true = 1/2 ∧\n      softmaxProbability (probeLogits ()) true = 4/5",
+      "sha256": "23826073f8d948e285df1fc0c51ca57f03259351345507bef84f488ab10bd479"
+    },
+    "BanditRLProof.PolicyGradient.paying_probe_distance": {
+      "header": "theorem paying_probe_distance :\n    tableMagnitude ((0 : Unit → Bool → ℝ) - probeLogits) ≤ 3",
+      "sha256": "05c3812695ee73eb40efacd46c3a39caec53a4b1a3f928aa2412e9c5672a4d4a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PayingProbe.lean": "23f50c89d7f796b3d9289f197a68332386a743e6dd961b4e02c6c05daaa6006d"
+  },
+  "blind_packet_sha256": "6b425757cbb4dcc337ee436ba9d4f7558df3c84680fa897a03625c75309752c3",
+  "packet_digests": [
+    "6b425757cbb4dcc337ee436ba9d4f7558df3c84680fa897a03625c75309752c3"
+  ],
+  "reviewed_statement": "theorem paying_barrier_coordinate (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (κ : ℝ) (θ : Unit → Bool → ℝ) :\n    let p := softmaxProbability (θ ()) true\n    tableGradient (barrierObjective (logitReturn P (Measure.dirac ()) γ payingReward) κ) θ () true =\n      p * (1-p) / (1-γ) + κ * (1/2-p)\n\ntheorem smooth_table_coordinate {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (β : ℝ) (hs : gradientSmooth (tableObjective J) β)\n    (x y : S → A → ℝ) (s : S) (a : A) :\n    |tableGradient J x s a - tableGradient J y s a| ≤ β * tableMagnitude (x-y)\n\ntheorem paying_probe_probabilities :\n    softmaxProbability ((0 : Unit → Bool → ℝ) ()) true = 1/2 ∧\n      softmaxProbability (probeLogits ()) true = 4/5\n\ntheorem paying_probe_distance :\n    tableMagnitude ((0 : Unit → Bool → ℝ) - probeLogits) ≤ 3",
+  "correspondence": "The comparison does not assert that they are consecutive iterates."
+}

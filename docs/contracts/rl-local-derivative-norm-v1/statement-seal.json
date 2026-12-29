@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take a real normed space and a point x in an open set U. All functions have real values. Use Nₘ for the multilinear operator norm at x at order m, with the absolute value convention at order zero.",
+    "The scaling identity holds throughout the open set. Addition uses smooth functions there."
+  ],
+  "representation": [
+    "The scaling argument uses a fixed scalar. A variable transition probability needs a product estimate.",
+    "The norms are of ordinary iterated Fréchet derivatives at x."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.local_scale_norm": {
+      "header": "theorem local_scale_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {U : Set E} (hU : IsOpen U) (x : E) (hx : x ∈ U)\n    (f g : E → ℝ) (a : ℝ) (ha : 0 ≤ a) (he : ∀ y ∈ U, f y = a*g y) (m : ℕ) :\n    ‖iteratedFDeriv ℝ m f x‖ = a * ‖iteratedFDeriv ℝ m g x‖",
+      "sha256": "2293f0552627a8868356cebd36c4979207f82b9762fa357794ba3e7da86667b6"
+    },
+    "BanditRLProof.PolicyGradient.local_add_norm": {
+      "header": "theorem local_add_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {U : Set E} (hU : IsOpen U) (x : E) (hx : x ∈ U)\n    (f g : E → ℝ) (hf : ContDiffOn ℝ ∞ f U) (hg : ContDiffOn ℝ ∞ g U) (m : ℕ) :\n    ‖iteratedFDeriv ℝ m (fun y => f y + g y) x‖ ≤\n      ‖iteratedFDeriv ℝ m f x‖ + ‖iteratedFDeriv ℝ m g x‖",
+      "sha256": "ed6b43a984b1cc7e26f3f537a6ca851ed924f63141c870c893918fd7e42b84d7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LocalDerivativeNorm.lean": "84393d77dc300521ad1ea1ac97a2132ee8249599007cb2784271a8e36d4c893d"
+  },
+  "blind_packet_sha256": "5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3",
+  "packet_digests": [
+    "5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3"
+  ],
+  "reviewed_statement": "theorem local_scale_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {U : Set E} (hU : IsOpen U) (x : E) (hx : x ∈ U)\n    (f g : E → ℝ) (a : ℝ) (ha : 0 ≤ a) (he : ∀ y ∈ U, f y = a*g y) (m : ℕ) :\n    ‖iteratedFDeriv ℝ m f x‖ = a * ‖iteratedFDeriv ℝ m g x‖\n\ntheorem local_add_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {U : Set E} (hU : IsOpen U) (x : E) (hx : x ∈ U)\n    (f g : E → ℝ) (hf : ContDiffOn ℝ ∞ f U) (hg : ContDiffOn ℝ ∞ g U) (m : ℕ) :\n    ‖iteratedFDeriv ℝ m (fun y => f y + g y) x‖ ≤\n      ‖iteratedFDeriv ℝ m f x‖ + ‖iteratedFDeriv ℝ m g x‖",
+  "correspondence": "Two local norm rules prepare the chain recursion."
+}

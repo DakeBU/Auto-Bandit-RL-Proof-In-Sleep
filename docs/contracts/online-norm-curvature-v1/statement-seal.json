@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 4.1 on an explicit comparison set, printed p. 34 / PDF p. 46",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=46"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A proper extended-real objective, a specified norm p and a nonnegative modulus on a convex subset V of the effective domain.",
+    "A specified norm and a nonnegative modulus enter the definition. Keep properness and convexity of the comparison set."
+  ],
+  "representation": [
+    "Calling a function strongly convex without specifying its modulus requires some positive modulus. The zero case is useful for addition.",
+    "Real coordinates are used only for finite values."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.curvature_real_iff": {
+      "header": "theorem curvature_real_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {p : E → ℝ} {f : E → EReal} {V : Set E} {μ : ℝ}\n    (hp : normLaw p) (hf : SourceProper f) (hm : 0 ≤ μ)\n    (hd : V ⊆ effectiveDomain f) (hv : Convex ℝ V) :\n    normCurvature p f V μ ↔\n      ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n        (f (a • x + (1-a) • y)).toReal ≤ a * (f x).toReal + (1-a) * (f y).toReal -\n          μ/2 * a * (1-a) * p (x-y)^2",
+      "sha256": "cc8ff5cb0e87b01fad3e69a19ded36993474cfcfa0d4b1e49f6d5c6e25994a8f"
+    },
+    "BanditRL.OnlineConvex.curvature_ambient_iff": {
+      "header": "theorem curvature_ambient_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → EReal) (V : Set E) (μ : ℝ) :\n    normCurvature (fun x => ‖x‖) f V μ ↔\n      SourceProper f ∧ 0 ≤ μ ∧ V ⊆ effectiveDomain f ∧ curvature f V μ",
+      "sha256": "f9440677428e80f5c33180af600f840c8c399179949dcfe013e4e9b16f7e67f3"
+    },
+    "BanditRL.OnlineConvex.curvature_supported_iff": {
+      "header": "theorem curvature_supported_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p : E → ℝ} {f : E → EReal} {μ : ℝ}\n    (hp : normLaw p) (hf : SourceProper f) (hm : 0 ≤ μ) :\n    normCurvature p f {x | (SourceSubdifferential f x).Nonempty} μ ↔ supportCurvature p f μ",
+      "sha256": "793ad123c232f735b6284e23912216574e1c6dd064f7710d524f8e62f74c9f8f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNormCurvature.lean": "33a1d997e12b6acd304e387de040ddcf665a58f94ab170c44150331f5b58cb4a"
+  },
+  "blind_packet_sha256": "3f893c938b320c15059118c934c6037b47a44db073f22089154333144d11efb7",
+  "packet_digests": [
+    "3f893c938b320c15059118c934c6037b47a44db073f22089154333144d11efb7"
+  ],
+  "reviewed_statement": "theorem curvature_real_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {p : E → ℝ} {f : E → EReal} {V : Set E} {μ : ℝ}\n    (hp : normLaw p) (hf : SourceProper f) (hm : 0 ≤ μ)\n    (hd : V ⊆ effectiveDomain f) (hv : Convex ℝ V) :\n    normCurvature p f V μ ↔\n      ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n        (f (a • x + (1-a) • y)).toReal ≤ a * (f x).toReal + (1-a) * (f y).toReal -\n          μ/2 * a * (1-a) * p (x-y)^2\n\ntheorem curvature_ambient_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → EReal) (V : Set E) (μ : ℝ) :\n    normCurvature (fun x => ‖x‖) f V μ ↔\n      SourceProper f ∧ 0 ≤ μ ∧ V ⊆ effectiveDomain f ∧ curvature f V μ\n\ntheorem curvature_supported_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p : E → ℝ} {f : E → EReal} {μ : ℝ}\n    (hp : normLaw p) (hf : SourceProper f) (hm : 0 ≤ μ) :\n    normCurvature p f {x | (SourceSubdifferential f x).Nonempty} μ ↔ supportCurvature p f μ",
+  "correspondence": "The unconditional converse in the first part of Theorem 4.3 has an earlier counterexample."
+}

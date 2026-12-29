@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 4.7 and its terminal correction, printed p. 37 / PDF p. 49",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=49"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The original finite-history projected subgradient policy on a nonempty closed convex Euclidean set. The current global support may be any legal one on the realized path.",
+    "The hypotheses cover the prefix only. The comparator is fixed across rounds."
+  ],
+  "representation": [
+    "The new point after the last projection is used in the proof. No additional loss is charged there.",
+    "Use the shared loss history, legal feedback and actual output recurrence. Book round one corresponds to index zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.terminal_regret": {
+      "header": "theorem terminal_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ : ℕ → ℝ)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hm : ∀ t < T, 0 < μ t) (hc : ∀ t < T, curvature (loss t) V.carrier (μ t))\n    (hg : LegalFeedback V (curvedStep μ) loss x₁ p T) (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep μ) loss x₁ p u T +\n      (∑ i ∈ range T, μ i) * ‖output V (curvedStep μ) loss x₁ p T - u‖^2 / 2 ≤\n      (∑ t ∈ range T, ‖selected V (curvedStep μ) loss x₁ p t‖^2 / (∑ i ∈ range (t+1), μ i)) / 2",
+      "sha256": "b736616032fc72773c6034ac1966380a43ea0c7c47355e9f2a1313ce0ba8b945"
+    },
+    "BanditRL.OnlineSubgradientPolicy.theorem_4_7": {
+      "header": "theorem theorem_4_7 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ : ℕ → ℝ)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hm : ∀ t < T, 0 < μ t) (hc : ∀ t < T, curvature (loss t) V.carrier (μ t))\n    (hg : LegalFeedback V (curvedStep μ) loss x₁ p T) (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep μ) loss x₁ p u T ≤\n      (∑ t ∈ range T, ‖selected V (curvedStep μ) loss x₁ p t‖^2 / (∑ i ∈ range (t+1), μ i)) / 2",
+      "sha256": "2aeddd75cb16634276ef52a6ccf01eceed926973efbec189a9881e62a79994fc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineCurvedRegret.lean": "cb3995da052243240cae1dcae68d779caebbe45044438a82c5f0fa424388ec32"
+  },
+  "blind_packet_sha256": "3227595b19145e7c84c146158891bfdb71e8e873a8bd735dfc6a35f040190ec7",
+  "packet_digests": [
+    "3227595b19145e7c84c146158891bfdb71e8e873a8bd735dfc6a35f040190ec7"
+  ],
+  "reviewed_statement": "theorem terminal_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ : ℕ → ℝ)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hm : ∀ t < T, 0 < μ t) (hc : ∀ t < T, curvature (loss t) V.carrier (μ t))\n    (hg : LegalFeedback V (curvedStep μ) loss x₁ p T) (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep μ) loss x₁ p u T +\n      (∑ i ∈ range T, μ i) * ‖output V (curvedStep μ) loss x₁ p T - u‖^2 / 2 ≤\n      (∑ t ∈ range T, ‖selected V (curvedStep μ) loss x₁ p t‖^2 / (∑ i ∈ range (t+1), μ i)) / 2\n\ntheorem theorem_4_7 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ : ℕ → ℝ)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hm : ∀ t < T, 0 < μ t) (hc : ∀ t < T, curvature (loss t) V.carrier (μ t))\n    (hg : LegalFeedback V (curvedStep μ) loss x₁ p T) (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep μ) loss x₁ p u T ≤\n      (∑ t ∈ range T, ‖selected V (curvedStep μ) loss x₁ p t‖^2 / (∑ i ∈ range (t+1), μ i)) / 2",
+  "correspondence": "A deterministic pathwise guarantee does not require a probability law or an off-path oracle guarantee."
+}

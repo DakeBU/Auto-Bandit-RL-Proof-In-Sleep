@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, the product construction in the proof of Lemma A.15, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take three arbitrary subsets F, G and H of metric spaces, with a map T from triples into a fourth metric space. Let V be the image of the admissible triples.",
+    "For admissible triples the three input bounds together imply the output bound."
+  ],
+  "representation": [
+    "Only the abstract product step is proved here. The distances on optimistic values and the concrete estimates for weights, coefficients and inverse matrices in A.15 are still needed.",
+    "Use a map between arbitrary metric spaces and assume the distance implication only on admissible triples. Use extended natural multiplication, including zero and infinity."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Covering.product_cover": {
+      "header": "theorem product_cover :\n  ∀ {X Y Z W : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z] [MetricSpace W]\n    (F : Set X) (G : Set Y) (H : Set Z) (f : X → Y → Z → W) (a b c ε : ℝ≥0),\n    (∀ x ∈ F, ∀ x' ∈ F, ∀ y ∈ G, ∀ y' ∈ G, ∀ z ∈ H, ∀ z' ∈ H,\n      dist x x' ≤ (a : ℝ) → dist y y' ≤ (b : ℝ) → dist z z' ≤ (c : ℝ) →\n      dist (f x y z) (f x' y' z') ≤ (ε : ℝ)) →\n    coveringNumber ε ((fun p : X × Y × Z => f p.1 p.2.1 p.2.2) '' (F ×ˢ G ×ˢ H)) ≤\n      coveringNumber a F * (coveringNumber b G * coveringNumber c H)",
+      "sha256": "ecc765a04e1acb6f03316f95ffa9a5328a834dcc89cd64daf6f0d03766f3aaae"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ProductCover.lean": "3bea064b1f32a93007825e8fe73af9d825a808eb0d6f9a9e9c2f0a4fb055eafa"
+  },
+  "blind_packet_sha256": "8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf",
+  "packet_digests": [
+    "8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf"
+  ],
+  "reviewed_statement": "def productTarget : Prop :=\n  ∀ {X Y Z W : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z] [MetricSpace W]\n    (F : Set X) (G : Set Y) (H : Set Z) (f : X → Y → Z → W) (a b c ε : ℝ≥0),\n    (∀ x ∈ F, ∀ x' ∈ F, ∀ y ∈ G, ∀ y' ∈ G, ∀ z ∈ H, ∀ z' ∈ H,\n      dist x x' ≤ (a : ℝ) → dist y y' ≤ (b : ℝ) → dist z z' ≤ (c : ℝ) →\n      dist (f x y z) (f x' y' z') ≤ (ε : ℝ)) →\n    coveringNumber ε ((fun p : X × Y × Z => f p.1 p.2.1 p.2.2) '' (F ×ˢ G ×ˢ H)) ≤\n      coveringNumber a F * (coveringNumber b G * coveringNumber c H)",
+  "correspondence": "Derived product-cover step on p. 194. The specific optimistic class in Lemma A.15 is still open."
+}

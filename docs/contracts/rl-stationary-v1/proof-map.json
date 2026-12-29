@@ -1,0 +1,64 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft of June 27, 2026, SHA-256 0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+    "anchor": "Section 1.1.2, Lemma 1.4, Corollary 1.5 and Lemma 1.6, printed pp. 5–6. Model and values on pp. 3–4.",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
+  },
+  "source_regions": [
+    {
+      "page": 3,
+      "role": "NODE",
+      "content": "Discrete model on countably many states, finite actions, deterministic reward bounds and discount."
+    },
+    {
+      "page": 4,
+      "role": "NODE",
+      "content": "Stationary randomized policy and the infinite-horizon trajectory expectation from a state or a supplied pair."
+    },
+    {
+      "page": 4,
+      "role": "EXCLUDED",
+      "content": "History-dependent optimization is downstream of fixed-policy evaluation."
+    },
+    {
+      "page": 5,
+      "role": "NODE",
+      "content": "Lemma 1.4 leaves the proof as an exercise. Project the trajectory, integrate the absolutely summable reward sequence and shift by one step."
+    },
+    {
+      "page": 5,
+      "role": "NODE",
+      "content": "The pair transition multiplies next-state mass by the action probability at that destination. Substitute the consistency identities."
+    },
+    {
+      "page": 5,
+      "role": "NODE",
+      "content": "Reverse triangle inequality and nonexpansion give injectivity of the residual. Finite-dimensional full rank gives invertibility."
+    },
+    {
+      "page": 6,
+      "role": "SOURCE_GAP",
+      "content": "Full rank alone cannot give surjectivity in infinite dimensions. On bounded functions use the convergent geometric operator series. This extension preserves the finite argument."
+    },
+    {
+      "page": 6,
+      "role": "NODE",
+      "content": "Lemma 1.6 leaves the proof as an exercise. Test the resolvent on a singleton indicator and normalize the weighted marginal mixture."
+    },
+    {
+      "page": 6,
+      "role": "EXCLUDED",
+      "content": "Existence of an optimal policy in Theorem 1.7 is a distinct obligation."
+    }
+  ],
+  "source_vs_lean": "Only the stationary case is proved. Fixed starts replace informal conditioning at states or actions outside the support. Rewards do not depend on extra sampling.",
+  "proof_dependencies": "Trajectory projection and integration are proof steps. No consistency, inverse, summability or visitation premise is added to any public statement.",
+  "review": [
+    "# Interface review 01\n\nIndependent AI actors blind_path (source-blind reconstruction) and rl_source (anti-anchored source review). Source reviewer inspected the pinned PDF, printed pp. 3–6 and [frozen packet](packet2.txt) with [blind reconstruction summary](decoded.md). This is an interface verdict. No implementation review or participant study. This record summarizes the returned findings.\n\n| Slot | Lemma 1.4 | Corollary 1.5 |\n|---|---|---|\n| Objects | Stationary Markov kernels, deterministic immediate rewards and trajectory expectations agree. Every function induces a Dirac policy. | Pair transition probabilities and row orientation match. |\n| Quantifiers | All policies or all deterministic functions and all starts. | Every stationary policy, finite spaces only. |\n| Assumptions | Countable state space, finite actions and discrete measurable spaces. Initial distribution drops out. | Adds finite states. Equality instances support the representation. |\n| Conclusion | Both equations and deterministic specialization agree. | Equation (1.2) agrees. The total inverse syntax alone does not certify a unit. |\n| Constants | Rewards in [0,1], discount in [0,1), initial weight one. | Unchanged. |\n| Probability | Sample from the policy for V, fix the initial action for Q, then follow the policy. This specifies null-event starts for which ordinary conditioning alone would be insufficient. | Same fixed-pair convention, even at zero probability. |\n| Boundary | Includes zero discount, unreachable states and off-policy starts. | Printed p. 3 permits countably infinite states. The p. 5 rank argument is finite-dimensional. Specify an operator space and inverse separately for countably infinite states. |\n\nBoth stationary_consistency and deterministic_consistency were accepted. stationary_resolvent was accepted-with-explicit-delta as a finite-state specialization. The separate IsUnit instance of the general theorem is checked by StationaryChecks.lean. Do not transfer this verdict to the countable extension.",
+    "# Independent extension review\n\nAI reviewer rl_source received the [new interfaces](packet.txt), [blind_path reconstruction summary](decoded.md) and the 27 June 2026 draft, PDF pp. 15–18. Summary of the separate anti-anchored review, covering statements only.\n\n- countable_stationary_resolvent and countable_stationary_occupation received accepted-with-explicit-delta.\n- finite_stationary_occupation received accepted as a finite specialization.\n- Objects and quantification agree for the two-step kernel, pair matrix orientation, all stationary policies, rewards admissible for the value identity, starts and destinations.\n- The countable model uses measurable singletons, finite actions and discrete topology on pairs. Its bounded continuous functions are precisely the bounded functions. Decidable equality is representational in the finite case.\n- IsUnit gives a two-sided inverse. The occupancy entry is the inverse evaluated on a singleton indicator and multiplied by 1−γ. This does not require the singleton indicators to span the bounded function space.\n- The weights (1−γ)γⁿ start at zero. The initial pair is fixed even if its probability under the policy would be zero. At γ = 0 all mass is at that pair.\n- Explicit interpretation and source-proof repair. The printed finite-dimensional full-rank argument alone does not give surjectivity for countably infinite states. Use the bounded inverse on ℓ∞ for the infinite version. Preserve the printed proof separately for finite states. No source text altered."
+  ],
+  "reader": "Teaching links describe selected ingredients. Formal dependencies are determined by the compiled terms.",
+  "status": "Local implementation and independent interface reviews. Publication and post-integration purification remain separate."
+}

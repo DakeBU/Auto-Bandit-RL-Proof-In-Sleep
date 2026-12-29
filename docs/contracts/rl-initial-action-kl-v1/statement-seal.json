@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The initial action cost in Theorem 10.8, printed p. 127 / PDF p. 139",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A comparator is a probability distribution on n actions. It may rule out any number of them. Real logits generate a strictly positive reference.",
+    "Only the starting upper bound requires uniform reference probabilities."
+  ],
+  "representation": [
+    "The upper bound applies at zero logits. A different reference can assign arbitrarily little mass to a chosen action.",
+    "The reference logits encode the second argument of KL."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.actionKL_nonneg": {
+      "header": "theorem actionKL_nonneg {A : Type*} [Fintype A] [Nonempty A]\n    (u z : A → ℝ) (hu : ∀ a, 0 ≤ u a) (hs : ∑ a, u a = 1) :\n    0 ≤ actionKL u z",
+      "sha256": "3ca907db5d0f1ce701d23507b6626513853674e3bdfd92394d6b280241569aa3"
+    },
+    "BanditRLProof.PolicyGradient.actionKL_initial_identity": {
+      "header": "theorem actionKL_initial_identity {A : Type*} [Fintype A] [Nonempty A]\n    (u : A → ℝ) (hu : ∀ a, 0 ≤ u a) (hs : ∑ a, u a = 1) :\n    actionKL u 0 = Real.log (Fintype.card A : ℝ) + ∑ a, u a * Real.log (u a)",
+      "sha256": "d6e58cb1f38f037836fa64f34b4e06aac0505621bcf943ba657c8640a9c89550"
+    },
+    "BanditRLProof.PolicyGradient.actionKL_initial_bound": {
+      "header": "theorem actionKL_initial_bound {A : Type*} [Fintype A] [Nonempty A]\n    (u : A → ℝ) (hu : ∀ a, 0 ≤ u a) (hs : ∑ a, u a = 1) :\n    actionKL u 0 ≤ Real.log (Fintype.card A : ℝ)",
+      "sha256": "18ec5c92c578450f39496dd19ac5617dd5a21d96eb5f75cb6c596f2a76c48c92"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/InitialActionKL.lean": "29d844b8f2e8980e0f2d10aebd14f0700b90b95d0b43344722886b9aea6cef13"
+  },
+  "blind_packet_sha256": "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac",
+  "packet_digests": [
+    "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac"
+  ],
+  "reviewed_statement": "theorem actionKL_nonneg {A : Type*} [Fintype A] [Nonempty A]\n    (u z : A → ℝ) (hu : ∀ a, 0 ≤ u a) (hs : ∑ a, u a = 1) :\n    0 ≤ actionKL u z\n\ntheorem actionKL_initial_identity {A : Type*} [Fintype A] [Nonempty A]\n    (u : A → ℝ) (hu : ∀ a, 0 ≤ u a) (hs : ∑ a, u a = 1) :\n    actionKL u 0 = Real.log (Fintype.card A : ℝ) + ∑ a, u a * Real.log (u a)\n\ntheorem actionKL_initial_bound {A : Type*} [Fintype A] [Nonempty A]\n    (u : A → ℝ) (hu : ∀ a, 0 ≤ u a) (hs : ∑ a, u a = 1) :\n    actionKL u 0 ≤ Real.log (Fintype.card A : ℝ)",
+  "correspondence": "This cap applies per state and precedes any averaging."
+}

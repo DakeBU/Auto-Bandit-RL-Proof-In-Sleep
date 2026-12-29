@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOGISTIC-SPECIAL-CASES-20261226",
+  "route": "online-learning/chapter-3/logistic-special-cases",
+  "frontier_cell": "online-logistic-special-cases",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 3.1, two special choices of comparator, printed p. 33 / PDF p. 45",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+  },
+  "target": "Calculate an explicit upper bound from either a minimizing parameter or a vector with every signed margin at least one.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLogisticSpecialCases.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.logistic_competitor",
+    "BanditRL.OnlineTraining.attained_logistic_rate",
+    "BanditRL.OnlineTraining.unit_margin_loss",
+    "BanditRL.OnlineTraining.separated_logistic_rate"
+  ],
+  "source_assumptions": [
+    "Binary logistic training with a positive feature norm bound R, a positive horizon T and the legal subgradient protocol of Example 3.5. In the two refinements a minimizer or a unit-margin separator is provided explicitly.",
+    "The first refinement needs attainment, and the second needs a separator with a specified margin."
+  ],
+  "representation": [
+    "Only the unit-margin case gives this particular constant. A finite minimizer instead supplies its own squared norm.",
+    "Substitute the comparator into the attained penalized minimum. The original unregularized minimum may fail to exist."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse example_3_5, the canonical policy and the general finite-data comparison point. The logarithmic decay follows from the Mathlib estimate for logarithmic and real powers."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.example_3_5",
+      "Real.log_sqrt",
+      "Real.log_le_sub_one_of_pos"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.logistic_competitor",
+      "BanditRL.OnlineTraining.attained_logistic_rate",
+      "BanditRL.OnlineTraining.unit_margin_loss",
+      "BanditRL.OnlineTraining.separated_logistic_rate"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLogisticSpecialCasesCanary.signed_unit",
+      "Tests.OnlineLogisticSpecialCasesCanary.strictly_better",
+      "Tests.OnlineLogisticSpecialCasesCanary.no_minimum",
+      "Tests.OnlineLogisticSpecialCasesCanary.comparison_zero",
+      "Tests.OnlineLogisticSpecialCasesCanary.attained_blank",
+      "Tests.OnlineLogisticSpecialCasesCanary.along_separator",
+      "Tests.OnlineLogisticSpecialCasesCanary.explicit_margin"
+    ],
+    "planned_consumers": [
+      "Contrast the two choices with the residual-image comparison for general data."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the norm of the separator explicit to show the cost of normalization."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-logistic-special-cases",
+    "blind_decoder": "Independent neutral_o recovered the independence, strict past, average of pre-update parameters, both special cases, all coefficients and the order of the constants and policies. Packet SHA256 values f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4",
+    "source_reviewer": "Independent dual_source checked all four printed pages and the nine statements. The deterministic policy class is the existing subgradient protocol. The result controls expected training risk at the average.",
+    "remaining_semantic_delta": "Only the unit-margin case gives this particular constant. A finite minimizer instead supplies its own squared norm. Substitute the comparator into the attained penalized minimum. The original unregularized minimum may fail to exist."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The stochastic estimate in Example 3.5 retains a leading term outside its penalized minimum. Bounding the latter yields the requested rate without assuming the unregularized loss has a minimizer.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.logistic_competitor",
+      "BanditRL.OnlineTraining.attained_logistic_rate",
+      "BanditRL.OnlineTraining.unit_margin_loss",
+      "BanditRL.OnlineTraining.separated_logistic_rate"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When can we write all the constants explicitly?",
+    "banditrlwiki": "no-change-with-reason: Problem 3.1 concerns expected training risk at the average of the played decisions. The rate applies to arbitrary nonempty finite binary training data, including data without a finite minimizing weight.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Neither special-case premise is required for the general expected-risk estimate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLogisticSpecialCases",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a zero comparator, zero features, failure of attainment for a positive unit feature, explicit loss on its ray and the unit-margin coefficient."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLogisticSpecialCases.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-logistic-special-cases:f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4"
+      ],
+      "expected_information_gain": "Calculate an explicit upper bound from either a minimizing parameter or a vector with every signed margin at least one.",
+      "shared_verified_context_digest": "f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Bound each logistic loss by the exponential of its negative score.",
+      "selection_reason": "Keep the norm of the separator explicit to show the cost of normalization."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Problem 3.1, two special choices of comparator",
+        "The penalized minimum in Example 3.5",
+        "Uniform averaging"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.logistic_competitor",
+        "BanditRL.OnlineTraining.attained_logistic_rate",
+        "BanditRL.OnlineTraining.unit_margin_loss",
+        "BanditRL.OnlineTraining.separated_logistic_rate"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

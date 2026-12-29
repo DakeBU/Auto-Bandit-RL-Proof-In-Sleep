@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Additional sufficient condition for Lemma 9.6, the adjusted estimator, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "An integrable score vector is conditionally centered at each time. A predictable real baseline gives integrable products whose discounted expected norms are summable.",
+    "The original estimate is integrable and unbiased, with a HasSum representation almost surely. Individual baseline products are integrable."
+  ],
+  "representation": [
+    "HasSum uses convergence over finite subsets. For the original series this assumption can be stronger than convergence of ordinary ordered partial sums.",
+    "The original target vector is supplied. It is a gradient only when identified independently."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.baseline_zero": {
+      "header": "theorem baseline_zero {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (γ : ℝ) (b : ℕ → Ω → ℝ) (s : ℕ → Ω → E)\n    (hb : ∀ t, StronglyMeasurable[F t] (b t))\n    (hs : ∀ t, Integrable (s t) μ) (hz : ∀ t, μ[s t | F t] =ᵐ[μ] (fun _ => 0))\n    (hi : ∀ t, Integrable (fun ω => b t ω • s t ω) μ)\n    (ha : Summable (fun t => ∫ ω, ‖γ^t • (b t ω • s t ω)‖ ∂μ)) :\n    (∀ᵐ ω ∂μ, Summable (fun t => γ^t • (b t ω • s t ω))) ∧\n    Integrable (fun ω => ∑' t, γ^t • (b t ω • s t ω)) μ ∧\n    (∫ ω, ∑' t, γ^t • (b t ω • s t ω) ∂μ) = 0",
+      "sha256": "9858b0ba8fad25eb9b2045596069beb7e669736c3945777a96019c5e13857354"
+    },
+    "BanditRLProof.PolicyGradient.subtract_baseline": {
+      "header": "theorem subtract_baseline {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (γ : ℝ) (b : ℕ → Ω → ℝ) (s : ℕ → Ω → E)\n    (hb : ∀ t, StronglyMeasurable[F t] (b t))\n    (hs : ∀ t, Integrable (s t) μ) (hz : ∀ t, μ[s t | F t] =ᵐ[μ] (fun _ => 0))\n    (hi : ∀ t, Integrable (fun ω => b t ω • s t ω) μ)\n    (ha : Summable (fun t => ∫ ω, ‖γ^t • (b t ω • s t ω)‖ ∂μ))\n    (q : ℕ → Ω → ℝ) (Y : Ω → E) (g : E) (hy : Integrable Y μ)\n    (hq : ∀ᵐ ω ∂μ, HasSum (fun t => γ^t • (q t ω • s t ω)) (Y ω))\n    (hg : (∫ ω, Y ω ∂μ) = g) :\n    let D := fun t ω => γ^t • ((q t ω - b t ω) • s t ω)\n    (∀ᵐ ω ∂μ, Summable (fun t => D t ω)) ∧\n    Integrable (fun ω => ∑' t, D t ω) μ ∧ (∫ ω, ∑' t, D t ω ∂μ) = g",
+      "sha256": "b8f08d424315bce414b3a052ffec137ce99a775a19d4d0a803c156bc2529bc38"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BaselineAdjustment.lean": "cef8f719cad3ff12bd864ca5bd75b5dec11741e5ae4c2f22b2c4f29879c374bd"
+  },
+  "blind_packet_sha256": "4b619cd70bc3ae62108b8a1b61318454b856c2387a7a7616d5e5ed077427f241",
+  "packet_digests": [
+    "4b619cd70bc3ae62108b8a1b61318454b856c2387a7a7616d5e5ed077427f241"
+  ],
+  "reviewed_statement": "theorem baseline_zero {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (γ : ℝ) (b : ℕ → Ω → ℝ) (s : ℕ → Ω → E)\n    (hb : ∀ t, StronglyMeasurable[F t] (b t))\n    (hs : ∀ t, Integrable (s t) μ) (hz : ∀ t, μ[s t | F t] =ᵐ[μ] (fun _ => 0))\n    (hi : ∀ t, Integrable (fun ω => b t ω • s t ω) μ)\n    (ha : Summable (fun t => ∫ ω, ‖γ^t • (b t ω • s t ω)‖ ∂μ)) :\n    (∀ᵐ ω ∂μ, Summable (fun t => γ^t • (b t ω • s t ω))) ∧\n    Integrable (fun ω => ∑' t, γ^t • (b t ω • s t ω)) μ ∧\n    (∫ ω, ∑' t, γ^t • (b t ω • s t ω) ∂μ) = 0\n\ntheorem subtract_baseline {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (γ : ℝ) (b : ℕ → Ω → ℝ) (s : ℕ → Ω → E)\n    (hb : ∀ t, StronglyMeasurable[F t] (b t))\n    (hs : ∀ t, Integrable (s t) μ) (hz : ∀ t, μ[s t | F t] =ᵐ[μ] (fun _ => 0))\n    (hi : ∀ t, Integrable (fun ω => b t ω • s t ω) μ)\n    (ha : Summable (fun t => ∫ ω, ‖γ^t • (b t ω • s t ω)‖ ∂μ))\n    (q : ℕ → Ω → ℝ) (Y : Ω → E) (g : E) (hy : Integrable Y μ)\n    (hq : ∀ᵐ ω ∂μ, HasSum (fun t => γ^t • (q t ω • s t ω)) (Y ω))\n    (hg : (∫ ω, Y ω ∂μ) = g) :\n    let D := fun t ω => γ^t • ((q t ω - b t ω) • s t ω)\n    (∀ᵐ ω ∂μ, Summable (fun t => D t ω)) ∧\n    Integrable (fun ω => ∑' t, D t ω) μ ∧ (∫ ω, ∑' t, D t ω ∂μ) = g",
+  "correspondence": "Separate sufficient-condition version of both conclusions of Lemma 9.6. It leaves the trajectory and unadjusted-estimator claims open."
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TREE-EXPOSURE-20261221",
+  "route": "reinforcement-learning/appendix-b/tree-exposure",
+  "frontier_cell": "rl-tree-exposure",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, Steps 2–4 on adaptive query counts and observable successors, printed p. 205 / PDF p. 217",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+  },
+  "target": "Give the exact adaptive count witness, test final successors and bound the number of exceptional keys on a fixed list.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TreeExposure.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.LinearTree.hits_eq",
+    "BanditRLProof.LinearTree.excess_count",
+    "BanditRLProof.LinearTree.last_signal",
+    "BanditRLProof.LinearTree.exposed_size",
+    "BanditRLProof.LinearTree.outside_exposed",
+    "BanditRLProof.LinearTree.transcript_cover"
+  ],
+  "source_assumptions": [
+    "The simulator returns the successor, including at the final date. Two distinct actions suffice for the count and transition examples.",
+    "For the adjusted comparison require separated directions, a legal state and a positive cutoff at most the horizon. The list union result uses only a positive cutoff."
+  ],
+  "representation": [
+    "Queries at the empty history can be repeated with the same date. A deterministic retry function sees only the first returned state.",
+    "A fixed list of queries has an exposed set per query. The input is not conditioned on any no-hit event."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the original successor for the two counterexamples and the adjusted mean error bound for the reference comparison."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.LinearTree.treeNext",
+      "BanditRLProof.LinearTree.listed",
+      "BanditRLProof.LinearTree.depth_bound",
+      "BanditRLProof.LinearTree.reference_gap",
+      "BanditRLProof.LinearTree.adjustedMean",
+      "BanditRLProof.LinearTree.referenceNext"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.LinearTree.hits_eq",
+      "BanditRLProof.LinearTree.excess_count",
+      "BanditRLProof.LinearTree.last_signal",
+      "BanditRLProof.LinearTree.exposed_size",
+      "BanditRLProof.LinearTree.outside_exposed",
+      "BanditRLProof.LinearTree.transcript_cover",
+      "BanditRLProof.LinearTree.retry",
+      "BanditRLProof.LinearTree.hits",
+      "BanditRLProof.LinearTree.exposed"
+    ],
+    "known_consumers": [
+      "BanditRLProof.LinearTree.excess_count",
+      "BanditRLProof.LinearTree.outside_exposed",
+      "BanditRLProof.LinearTree.transcript_cover",
+      "Tests.TreeExposureCanary.final_decoder"
+    ],
+    "planned_consumers": [
+      "Average over an independent reference path and compare the noisy experiments before bounding adaptive success."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate the invalid count argument from the still open probability upper bound. Record the final successor signal separately from the Gaussian reward."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-tree-exposure",
+    "blind_decoder": "Independent neutral_b reconstructed both retry counts, the hit-event support of size two, the fresh successor test, the strict threshold and the deterministic union bound. Packet SHA256 values d09a4a30c6b3425ec1f7b2688ff60bce0192889e97deedc8ad9b7b0d53801732",
+    "source_reviewer": "Independent rl_source accepted all four results. Use a horizon at least two for early root queries and exactly two for the final one-entry example. The fixed list result is not an adaptive probability theorem.",
+    "remaining_semantic_delta": "Queries at the empty history can be repeated with the same date. A deterministic retry function sees only the first returned state. A fixed list of queries has an exposed set per query. The input is not conditioned on any no-hit event."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The count identity and the exposure bound use distinct pointwise arguments. The second requires no averaging over a hidden-action-dependent transcript.",
+    "focus_targets": [
+      "BanditRLProof.LinearTree.hits_eq",
+      "BanditRLProof.LinearTree.excess_count",
+      "BanditRLProof.LinearTree.last_signal",
+      "BanditRLProof.LinearTree.exposed_size",
+      "BanditRLProof.LinearTree.outside_exposed",
+      "BanditRLProof.LinearTree.transcript_cover"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can the algorithm count the same hit twice?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The average number of hits in Step 3 need not be at most T divided by the action count. This example has event probability exactly two divided by the action count. The final successor can also reveal the instance. The comparison results concern a separate repair.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TreeExposure",
+      "python -B -m unittest tools.test_book_registry",
+      "Two hits, a final-layer decoder on two actions, strict cutoff boundary and the absorbing state."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TreeExposure.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-tree-exposure:d09a4a30c6b3425ec1f7b2688ff60bce0192889e97deedc8ad9b7b0d53801732"
+      ],
+      "expected_information_gain": "Give the exact adaptive count witness, test final successors and bound the number of exceptional keys on a fixed list.",
+      "shared_verified_context_digest": "d09a4a30c6b3425ec1f7b2688ff60bce0192889e97deedc8ad9b7b0d53801732"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Split on the hidden action in two root calls and sum the indicators.",
+      "selection_reason": "Separate the invalid count argument from the still open probability upper bound. Record the final successor signal separately from the Gaussian reward."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 6,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem B.1"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.LinearTree.hits_eq",
+        "BanditRLProof.LinearTree.excess_count",
+        "BanditRLProof.LinearTree.last_signal",
+        "BanditRLProof.LinearTree.exposed_size",
+        "BanditRLProof.LinearTree.outside_exposed",
+        "BanditRLProof.LinearTree.transcript_cover"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

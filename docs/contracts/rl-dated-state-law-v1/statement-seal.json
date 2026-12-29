@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "After Corollary 8.8, Chronological state marginals, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A controlled process with Markov transitions indexed by date, a probability initial law and a deterministic policy measurable at each date.",
+    "An initial probability, dated Markov kernels and policy maps measurable at every date."
+  ],
+  "representation": [
+    "This concerns a supplied policy. The infinite path is an auxiliary way to define observations of finite duration.",
+    "The marginal index is any natural number."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.dated_state_law": {
+      "header": "theorem dated_state_law :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (π : ℕ → S → A) (hp : ∀ h, Measurable (π h)),\n    IsProbabilityMeasure (rolloutLaw M μ π hp) ∧\n    ∀ h, (rolloutLaw M μ π hp).map (fun w => w h) = stateLaw M μ π h",
+      "sha256": "90229d555356dc9fa8caf1dd3e3c925038c053765e2026aa2583a6786c3f15a2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DatedStateLaw.lean": "5144465029b2a6398be57c180207ed51f204cea1181f5b4e6433bbc42618428b"
+  },
+  "blind_packet_sha256": "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150",
+  "packet_digests": [
+    "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150"
+  ],
+  "reviewed_statement": "def rolloutStep {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (π : ℕ → S → A) (hp : ∀ h, Measurable (π h)) (h : ℕ) :\n    Kernel ((i : Finset.Iic h) → S) S :=\n  let j : Finset.Iic h := ⟨h,Finset.mem_Iic.mpr le_rfl⟩\n  (M.P h).comap (fun w => (w j,π h (w j)))\n    ((measurable_pi_apply j).prodMk ((hp h).comp (measurable_pi_apply j)))\n\ndef rolloutLaw {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) (π : ℕ → S → A) (hp : ∀ h, Measurable (π h)) :\n    Measure (ℕ → S) :=\n  letI : ∀ h, IsMarkovKernel (rolloutStep M π hp h) :=\n    fun h => by unfold rolloutStep; dsimp only; infer_instance\n  Kernel.trajMeasure μ (rolloutStep M π hp)\n\ndef datedStateLawTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (π : ℕ → S → A) (hp : ∀ h, Measurable (π h)),\n    IsProbabilityMeasure (rolloutLaw M μ π hp) ∧\n    ∀ h, (rolloutLaw M μ π hp).map (fun w => w h) = stateLaw M μ π h",
+  "correspondence": "This concerns a supplied policy. The infinite path is an auxiliary way to define observations of finite duration."
+}

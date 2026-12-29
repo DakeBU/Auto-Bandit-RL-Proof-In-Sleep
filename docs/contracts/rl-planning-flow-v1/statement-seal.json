@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.4, equations (1.9)–(1.11) and Proposition 1.15, printed pp. 16–17 / PDF pp. 28–29",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite states with measurable singletons.",
+    "Finite nonempty actions with measurable singletons.",
+    "Stationary Markov transition probabilities.",
+    "Rewards between zero and one.",
+    "Discount at least zero and strictly less than one.",
+    "An initial state probability for the averaged statements.",
+    "Stationary Markov policies can randomize. The polytope does not assume unit mass separately."
+  ],
+  "representation": [
+    "Real tables in the finite model. Analytic results extend rational data without claiming bit complexity.",
+    "Optimal values are suprema over randomized history policies. The first forced pair is retained and rewarded.",
+    "Time zero samples the first action. A singleton reward measures pair visits. Markov instances are explicit in the two occupancy definitions and bound by dependent existence in the converse.",
+    "Only the return clause needs a reward. The series and moment identities hold for every policy. No division on zero rows."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.start_series": {
+      "header": "theorem start_series (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) (x : S × A) :\n    startMass P γ π s x = (1-γ) * ∑' t : ℕ, γ^t *\n      (marginal (transition P π) (choose π s) t).real {x}",
+      "sha256": "e237e07c2b8b71d440aa43185577ab7d070c55a7a2c162b06974d17e7cb67020"
+    },
+    "BanditRLProof.DiscountedRL.start_flow": {
+      "header": "theorem start_flow (hγ : 0 ≤ γ) (hlt : γ < 1) (s y : S) :\n    visits (startMass P γ π s) y =\n      (1-γ) * (Measure.dirac s).real {y} + γ * incoming P (startMass P γ π s) y",
+      "sha256": "d04486583dff6be11d2723bc26827369708441d067dca76dd735c6a17c7fd5a2"
+    },
+    "BanditRLProof.DiscountedRL.average_flow": {
+      "header": "theorem average_flow (hγ : 0 ≤ γ) (hlt : γ < 1) (μ : Measure S) [IsProbabilityMeasure μ] :\n    inPoly P γ μ (planMass P γ μ π) ∧ (∑ x, planMass P γ μ π x) = 1 ∧\n    ∀ r : S × A → ℝ, (∀ x, r x ∈ Set.Icc 0 1) →\n      primalCost μ (stateValue P π r γ) = (∑ x, planMass P γ μ π x * r x) / (1-γ)",
+      "sha256": "8b7e2af04e7c73ca9c041e6844f1f44d1667ff8643e9fccb6cba47461531eb96"
+    },
+    "BanditRLProof.DiscountedRL.poly_iff": {
+      "header": "theorem poly_iff [Nonempty A] (hγ : 0 ≤ γ) (hlt : γ < 1) (μ : Measure S)\n    [IsProbabilityMeasure μ] (d : S × A → ℝ) :\n    inPoly P γ μ d ↔ ∃ π : Kernel S A, ∃ _ : IsMarkovKernel π, planMass P γ μ π = d",
+      "sha256": "0d9e245c8049e9360bc88b2ce3f1e4e3b2b6ae6df922156d112f5af9c42d5e0f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PlanningFlow.lean": "294c907229dc1e3877ce8b06532b0153c0510de1db7cb3ff3c6756f0fdb9a8f7"
+  },
+  "blind_packet_sha256": "67a17f45b8bbdcad6b4d59639d1a4ee9137f0da74a0a4b1eb02ef1c8bad8b478",
+  "reviewed_statement": "def flowTarget : Prop :=\n  0 ≤ γ → γ < 1 →\n  (∀ (π : Kernel S A) [IsMarkovKernel π] (s : S),\n    (∀ x, startMass P γ π s x = (1-γ) * ∑' t : ℕ, γ^t *\n      (marginal (transition P π) (choose π s) t).real {x}) ∧\n    (∀ x, 0 ≤ startMass P γ π s x) ∧ (∑ x, startMass P γ π s x) = 1 ∧\n    ∀ y, visits (startMass P γ π s) y =\n      (1-γ) * (Measure.dirac s).real {y} + γ * incoming P (startMass P γ π s) y) ∧\n  ∀ (μ : Measure S) [IsProbabilityMeasure μ],\n    (∀ (π : Kernel S A) [IsMarkovKernel π],\n      inPoly P γ μ (planMass P γ μ π) ∧ (∑ x, planMass P γ μ π x) = 1 ∧\n      ∀ r : S × A → ℝ, (∀ x, r x ∈ Set.Icc 0 1) →\n        primalCost μ (stateValue P π r γ) = (∑ x, planMass P γ μ π x * r x) / (1-γ)) ∧\n    (∀ d, inPoly P γ μ d ↔ ∃ π : Kernel S A, ∃ _ : IsMarkovKernel π, planMass P γ μ π = d)",
+  "correspondence": "The integration audit rebuilds the complete reviewed proposition from the exported declarations."
+}

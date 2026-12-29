@@ -1,0 +1,181 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FEATURE-MEANS-20261222",
+  "route": "reinforcement-learning/chapter-8/feature-means",
+  "frontier_cell": "rl-feature-means",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.3 and 8.4, the row vector, printed p. 97 / PDF p. 109",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+  },
+  "target": "Obtain the feature mean as a row vector with norm at most one.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FeatureMeans.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.table_inner",
+    "BanditRLProof.RL.BellmanRank.feature_means",
+    "BanditRLProof.RL.BellmanRank.table_size"
+  ],
+  "source_assumptions": [
+    "A probability distribution on state-action pairs and a measurable feature map into real Euclidean space. Every feature has norm at most one.",
+    "Real feature and weight vectors.",
+    "Measurable features of norm at most one and a probability measure on pairs.",
+    "Every feature norm is at most one."
+  ],
+  "representation": [
+    "The calculation works for any probability law on pairs. The Q rank applications select the distributions reached by the roll-in policies.",
+    "Use the Euclidean structure for the norm and the coordinate function of a vector for the existing chapter 3 table."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked FittedIteration, FreshRegression, GenerativeLSVI, OfflinePlanning, stagewise control, feature norms, the Q rank definition and Mathlib integration of fixed inner products. Use the real symmetry and coordinate formula for the Euclidean inner product, together with integrability of bounded vectors."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.FixedRegression.table",
+      "EuclideanSpace.inner_eq_star_dotProduct",
+      "real_inner_comm",
+      "integral_inner",
+      "MeasureTheory.norm_integral_le_of_norm_le_const",
+      "abs_real_inner_le_norm"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.table_inner",
+      "BanditRLProof.RL.BellmanRank.feature_means",
+      "BanditRLProof.RL.BellmanRank.table_size"
+    ],
+    "known_consumers": [
+      "Tests.FeatureMeansCanary.constant_feature",
+      "Tests.FeatureMeansCanary.zero_feature",
+      "BanditRLProof.RL.BellmanRank.linear_columns",
+      "BanditRLProof.RL.BellmanRank.contextual_rank",
+      "BanditRLProof.RL.BellmanRank.complete_operator"
+    ],
+    "planned_consumers": [
+      "Use one common norm estimate for the row vector of both Q matrices."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Build directly on the existing coordinate table and prove its compatibility with the inner product."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-feature-means",
+    "blind_decoder": "Independent neutral_o reconstructed all seven AW40 targets, including the score bound B and residual coefficient bound C of the common criterion. A unit-bounded measurable feature on a pair probability space is integrable with mean norm at most one. The mean score is the inner product of the mean feature and the weight. Packet SHA256 values 72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a",
+    "source_reviewer": "Independent dual_source read pp. 37, 97 and 98 of the June 27, 2026 draft before comparing the packet to the reconstruction. Accepted for every fixed vector, including the zero-dimensional case. The coordinate space and Euclidean space use the same dimension.",
+    "remaining_semantic_delta": "The calculation works for any probability law on pairs. The Q rank applications select the distributions reached by the roll-in policies. Use the Euclidean structure for the norm and the coordinate function of a vector for the existing chapter 3 table."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the original finite-horizon control problem. A coordinate conversion connects the existing chapter 3 table to the Euclidean factors without changing the reward or pair distribution.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.table_inner",
+      "BanditRLProof.RL.BellmanRank.feature_means",
+      "BanditRLProof.RL.BellmanRank.table_size"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why the row of a linear factorization is a mean feature",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Shared integration step from the proofs of both propositions.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FeatureMeans",
+      "python -B -m unittest tools.test_book_registry",
+      "Evaluate a constant unit-bounded feature under a probability law and a zero feature at any pair."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FeatureMeans.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-feature-means:72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+      ],
+      "expected_information_gain": "Obtain the feature mean as a row vector with norm at most one.",
+      "shared_verified_context_digest": "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Every sampled vector has small norm.",
+      "selection_reason": "Build directly on the existing coordinate table and prove its compatibility with the inner product."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Propositions 8.3 and 8.4, the row vector",
+        "Mean features at an arbitrary stage in Proposition 8.4"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.table_inner",
+        "BanditRLProof.RL.BellmanRank.feature_means",
+        "BanditRLProof.RL.BellmanRank.table_size"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

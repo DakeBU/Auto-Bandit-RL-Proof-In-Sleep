@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Realizability and the shifted weight map after Definition 8.2, printed p. 97 / PDF p. 109",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The action space is nonempty. A designated hypothesis z has the true optimal action values at all preterminal dates. Apply either the V rank assumption or the Q rank assumption with its own sampling law and integrability conditions.",
+    "Exact preterminal action scores, nonempty actions and the relevant rank condition."
+  ],
+  "representation": [
+    "This closes the translation argument for the two bounded rank definitions. It does not instantiate the linear examples or derive a sample bound.",
+    "Use the correct zero column from exact realization separately in each implication. Each representation can use its own bounds and maps."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.realized_rank": {
+      "header": "theorem realized_rank :\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) (H d : ℕ) (Q : F → ℕ → S × A → ℝ)\n    (π : F → ℕ → S → A) (z : F), realizes M H (Q z) →\n    (vRank M μ H d Q π →\n      centeredBound H d (fun h f g => vError M μ H h (π f) (π g) (Q g)) z) ∧\n    (qRank M μ H d Q π →\n      centeredBound H d (fun h f g => qError M μ H h (π f) (Q g)) z)",
+      "sha256": "7af4ba1c32bb7f8fe4121fbfbe40bceef40d4666571c2f1f6adc99131988afbe"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RealizedRank.lean": "65e46c09620cd425550b05f0caf1c954d1a9b8e1b76a3f2c76c94755fd7ef49f"
+  },
+  "blind_packet_sha256": "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738",
+  "packet_digests": [
+    "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738"
+  ],
+  "reviewed_statement": "def centeredTarget : Prop :=\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) (H d : ℕ) (Q : F → ℕ → S × A → ℝ)\n    (π : F → ℕ → S → A) (z : F), realizes M H (Q z) →\n    (vRank M μ H d Q π →\n      centeredBound H d (fun h f g => vError M μ H h (π f) (π g) (Q g)) z) ∧\n    (qRank M μ H d Q π →\n      centeredBound H d (fun h f g => qError M μ H h (π f) (Q g)) z)",
+  "correspondence": "The unnumbered weight translation after Definition 8.2 is derived under the source realization hypothesis."
+}

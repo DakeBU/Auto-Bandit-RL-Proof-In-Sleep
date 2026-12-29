@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.7, counterexample to the almost sure reading, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use one increment taking values one, minus one, zero and zero with equal weights. The initial information reveals the square. At time one the whole outcome is known. The threshold and step bound both equal one.",
+    "The two parameter values from the four-point model.",
+    "The uniform measure on four outcomes.",
+    "The initial information reveals the square and the next observation reveals the outcome."
+  ],
+  "representation": [
+    "This is a counterexample to the almost sure comparison in A.7. The corrected theorem below bounds a joint event with a deterministic threshold for the variation.",
+    "Treat the displayed comparison with the unconditional probability as an almost sure assertion. Use a filtration which reveals the entire outcome at the next time."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.four_exponents": {
+      "header": "theorem four_exponents :\n    Real.exp (-1/(2*(0+1/3))) < 1/4 ∧ (1:ℝ)/4 < Real.exp (-1/(2*(1+1/3)))",
+      "sha256": "ae55b064742ff8ccc4a63dcff0e196a465899e16f9fb223af1f81742b88aa889"
+    },
+    "BanditRLProof.RL.ScalarConcentration.four_event": {
+      "header": "theorem four_event (s : Set (Fin 4)) :\n    fourLaw.real s = (s.indicator (1 : Fin 4 → ℝ) 0 + s.indicator 1 1 +\n      s.indicator 1 2 + s.indicator 1 3)/4",
+      "sha256": "4ccf18f9ca3c0d24be5ef7a42c475620c1b73e0d232fc5c443cf936a97ed54ed"
+    },
+    "BanditRLProof.RL.ScalarConcentration.four_comparison": {
+      "header": "theorem four_comparison :\n  ∃ F : Filtration ℕ (inferInstanceAs (MeasurableSpace (Fin 4))),\n    F 0 = MeasurableSpace.comap fourInfo inferInstance ∧ IsProbabilityMeasure fourLaw ∧\n    Measurable[F 1] fourStep ∧ Integrable fourStep fourLaw ∧\n    (∀ᵐ w ∂fourLaw, |fourStep w| ≤ 1) ∧\n    fourLaw[fourStep | F 0] =ᵐ[fourLaw] (fun _ => 0) ∧\n    let V := fourLaw[fun w => (fourStep w)^2 | F 0]\n    let p := fourLaw.real {w | 1 ≤ fourStep w}\n    p = 1/4 ∧ fourLaw.real {w | Real.exp (-1/(2*(V w + 1/3))) < p} = 1/2",
+      "sha256": "59797fba92c59eb87063e0dd54ad86f2a84aa3799c435a74b8227ecb7123edda"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FreedmanCounter.lean": "746a65332ebe2014c9c80f9391f26f1a86187c5bdda8dbfe89650306dd39480f"
+  },
+  "blind_packet_sha256": "bfcb25bb8f2dfc467c3f9820d0db88c2d8404117c10932e1ca60b338dd3c6608",
+  "packet_digests": [
+    "bfcb25bb8f2dfc467c3f9820d0db88c2d8404117c10932e1ca60b338dd3c6608"
+  ],
+  "reviewed_statement": "def comparisonTarget : Prop :=\n  ∃ F : Filtration ℕ (inferInstanceAs (MeasurableSpace (Fin 4))),\n    F 0 = MeasurableSpace.comap fourInfo inferInstance ∧ IsProbabilityMeasure fourLaw ∧\n    Measurable[F 1] fourStep ∧ Integrable fourStep fourLaw ∧\n    (∀ᵐ w ∂fourLaw, |fourStep w| ≤ 1) ∧\n    fourLaw[fourStep | F 0] =ᵐ[fourLaw] (fun _ => 0) ∧\n    let V := fourLaw[fun w => (fourStep w)^2 | F 0]\n    let p := fourLaw.real {w | 1 ≤ fourStep w}\n    p = 1/4 ∧ fourLaw.real {w | Real.exp (-1/(2*(V w + 1/3))) < p} = 1/2",
+  "correspondence": "A counterexample to an almost sure comparison of the random right side against the unconditional probability."
+}

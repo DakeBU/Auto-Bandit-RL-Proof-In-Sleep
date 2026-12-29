@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-POLICY-FACTOR-20261226",
+  "route": "reinforcement-learning/chapter-9/policy-factor",
+  "frontier_cell": "rl-policy-factor",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, state and pair visitation before Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "target": "Prove the normalized state indicator formula and the exact factorization of the discounted pair table.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/PolicyFactor.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.marginal_policy",
+    "BanditRLProof.PolicyGradient.discounted_state",
+    "BanditRLProof.PolicyGradient.discounted_factor"
+  ],
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+    "Finite spaces with measurable singletons. The single-time identity has no discount or reward assumption."
+  ],
+  "representation": [
+    "The identity holds for all states. It requires no particular choice of a conditional probability on an unreachable event.",
+    "The state mass is the existing sum of the pair table over its action coordinate."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the shared declarations and memory for planMass, visits, stationary values and performance difference. Reuse the finite planning quantities and the existing Monte Carlo comparison. Vector occupation and row cancellation need additional proofs."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.marginal_succ",
+      "BanditRLProof.DiscountedRL.average_flow",
+      "BanditRLProof.DiscountedRL.expected_hasSum",
+      "BanditRLProof.PolicyGradient.initial_objective",
+      "BanditRLProof.PolicyGradient.discounted_pair"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.marginal_policy",
+      "BanditRLProof.PolicyGradient.discounted_state",
+      "BanditRLProof.PolicyGradient.discounted_factor"
+    ],
+    "known_consumers": [
+      "Tests.PolicyFactorCanary.forbidden",
+      "Tests.PolicyFactorCanary.no_arrivals",
+      "Tests.PolicyFactorCanary.first_pair",
+      "Tests.PolicyFactorCanary.rare_state",
+      "Tests.PolicyFactorCanary.rare_pair"
+    ],
+    "planned_consumers": [
+      "Apply row centering to a sum weighted by pair masses."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Prove factorization at each time and then sum. This avoids division at unreachable states."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-policy-factor",
+    "blind_decoder": "Independent neutral_o reconstructed all nine statements, the initial action draw, the two normalizations and the exact role of centering. Packet SHA256 values 5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200",
+    "source_reviewer": "Independent repair_source verified the source, the frozen declarations and blind reconstruction. The history transition named a1 is nextStep. The formulas hold at unreachable states and do not presume a derivative identity.",
+    "remaining_semantic_delta": "The identity holds for all states. It requires no particular choice of a conditional probability on an unreachable event. The state mass is the existing sum of the pair table over its action coordinate."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The occupation formula uses the same policy and sampled trajectory as the earlier conditional calculation. Chapter 1 supplies the normalized planning table.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.marginal_policy",
+      "BanditRLProof.PolicyGradient.discounted_state",
+      "BanditRLProof.PolicyGradient.discounted_factor"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Does the policy still factor out after discounting?",
+    "banditrlwiki": "no-change-with-reason: The proof combines earlier planning and trajectory declarations without changing the underlying problems.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "These probabilities are induced by an arbitrary initial distribution and one stationary policy.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.PolicyFactor",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a forbidden action, an unreachable state, the initial pair at zero discount and a state visited only at the first step."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/PolicyFactor.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-policy-factor:5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200"
+      ],
+      "expected_information_gain": "Prove the normalized state indicator formula and the exact factorization of the discounted pair table.",
+      "shared_verified_context_digest": "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Retaining the state while drawing its action leaves the state law unchanged.",
+      "selection_reason": "Prove factorization at each time and then sum. This avoids division at unreachable states."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, state and pair visitation before Theorem 9.4",
+        "The occupation formula in the proof",
+        "Sampled future returns"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.marginal_policy",
+        "BanditRLProof.PolicyGradient.discounted_state",
+        "BanditRLProof.PolicyGradient.discounted_factor"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

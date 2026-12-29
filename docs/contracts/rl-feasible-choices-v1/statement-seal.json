@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 8, how a nonempty-set rule supplies the required choices, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A supplied sequence of choices attains the maximum whenever the tested set is nonempty. A realizing member is present, and the statistical tolerance is no larger than the chosen one.",
+    "Positive horizon, consistent policies, realization, simultaneous error at most b and the stated choice rule."
+  ],
+  "representation": [
+    "The proof does not describe choices on paths where accurate estimation fails.",
+    "Use an implication on each nonempty feasible set. Transfer smaller errors to a possibly larger supplied tolerance before exhibiting a survivor."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.feasible_choices": {
+      "header": "theorem feasible_choices :\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H T : ℕ) (b ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (f : ℕ → G)\n    (e : ℕ → ℕ → G → ℝ) (z : G),\n    0 < H → b ≤ ε → (∀ g, consistent H (q g) (π g)) → realizes M H (q z) →\n    let E := modeError useV M s H q π\n    let u := fun g => predicted H (q g) 0 s\n    accurate H T b e E f → followsChoices H T ε u e f →\n    accurate H T ε e E f ∧\n      ∀ t < T, optimistic H (Real.sqrt T * ε) u e t (f t)",
+      "sha256": "51035cb10ecaecc9575e8396a41ce8df4c9c49de26696501fdcbbe406c5b341a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FeasibleChoices.lean": "50ebd73ba5141364e80d336d770991b276f830e58c1ecc9e9d99aeb46730be0d"
+  },
+  "blind_packet_sha256": "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f",
+  "packet_digests": [
+    "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f"
+  ],
+  "reviewed_statement": "def followsChoices {G : Type*} (H T : ℕ) (ε : ℝ) (u : G → ℝ)\n    (e : ℕ → ℕ → G → ℝ) (f : ℕ → G) : Prop :=\n  ∀ t < T, (survivors H (Real.sqrt T * ε) e t).Nonempty →\n    optimistic H (Real.sqrt T * ε) u e t (f t)\n\ndef feasibleChoicesTarget : Prop :=\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H T : ℕ) (b ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (f : ℕ → G)\n    (e : ℕ → ℕ → G → ℝ) (z : G),\n    0 < H → b ≤ ε → (∀ g, consistent H (q g) (π g)) → realizes M H (q z) →\n    let E := modeError useV M s H q π\n    let u := fun g => predicted H (q g) 0 s\n    accurate H T b e E f → followsChoices H T ε u e f →\n    accurate H T ε e E f ∧\n      ∀ t < T, optimistic H (Real.sqrt T * ε) u e t (f t)",
+  "correspondence": "Only a pathwise assertion. No existence or measurability of general optimizing choices is established."
+}

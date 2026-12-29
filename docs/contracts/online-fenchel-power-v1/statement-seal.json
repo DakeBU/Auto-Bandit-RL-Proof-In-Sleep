@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 6.20, printed p. 71 / PDF p. 83",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On the real line take the pth power divided by p for nonnegative inputs. Set the value to positive infinity on the negative half-line. The exponent p is real and greater than one.",
+    "Real p greater than one.",
+    "Exponents p and q above one with reciprocal sum one."
+  ],
+  "representation": [
+    "The proof uses Mathlib’s weighted mean inequality. It invokes no theorem for Young’s inequality to establish the conjugate.",
+    "Off the printed half-line the extended cost is positive infinity. The resulting supremum agrees with the restricted one. Preserve real exponents, strict inequalities, reciprocal sum, slope sign and optimizer at zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.half_line_power_conjugate": {
+      "header": "theorem half_line_power_conjugate :\n  ∀ p : ℝ, 1 < p → ∀ u : ℝ,\n    let q := p / (p - 1)\n    let x := u ^ (1 / (p - 1))\n    fenchelConjugate (positivePower p) u =\n      (if u < 0 then 0 else ((u ^ q / q : ℝ) : EReal)) ∧\n    (0 ≤ u → 0 ≤ x ∧ (inner ℝ u x : EReal) - positivePower p x =\n      fenchelConjugate (positivePower p) u)",
+      "sha256": "45096a9d69b5979e829e152fb64862550b65c0f98925dac3e9c12d00bff1fbe4"
+    },
+    "BanditRL.OnlineConvex.young_from_half_line": {
+      "header": "theorem young_from_half_line :\n  ∀ p q : ℝ, 1 < p → 1 < q → 1/p + 1/q = 1 →\n    ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → x*y ≤ x ^ p / p + y ^ q / q",
+      "sha256": "c39bb77592a5a4ec229ea6f57c64ee1dfbe967a53a99281b7cad574537a503e2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelPower.lean": "e691c54b87f5674c82f0f8d55a4047409adb16c86f9cfbb430add9f1917c9efc"
+  },
+  "blind_packet_sha256": "e8bd14aa70faf72ba710744e9e9f9eb708aa3a4defe21373d029afb1e22ba704",
+  "packet_digests": [
+    "e8bd14aa70faf72ba710744e9e9f9eb708aa3a4defe21373d029afb1e22ba704"
+  ],
+  "reviewed_statement": "def positivePower (p x : ℝ) : EReal := if 0 ≤ x then ((x ^ p / p : ℝ) : EReal) else ⊤\n\ndef halfLineTarget : Prop :=\n  ∀ p : ℝ, 1 < p → ∀ u : ℝ,\n    let q := p / (p - 1)\n    let x := u ^ (1 / (p - 1))\n    fenchelConjugate (positivePower p) u =\n      (if u < 0 then 0 else ((u ^ q / q : ℝ) : EReal)) ∧\n    (0 ≤ u → 0 ≤ x ∧ (inner ℝ u x : EReal) - positivePower p x =\n      fenchelConjugate (positivePower p) u)\n\ndef youngTarget : Prop :=\n  ∀ p q : ℝ, 1 < p → 1 < q → 1/p + 1/q = 1 →\n    ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → x*y ≤ x ^ p / p + y ^ q / q",
+  "correspondence": "Full scalar Example 6.20 including Young’s inequality. No signed-base power or multidimensional extension."
+}

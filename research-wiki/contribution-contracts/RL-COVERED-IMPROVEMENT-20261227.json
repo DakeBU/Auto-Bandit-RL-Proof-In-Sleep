@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-COVERED-IMPROVEMENT-20261227",
+  "route": "reinforcement-learning/chapter-10/covered-improvement",
+  "frontier_cell": "rl-covered-improvement",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Covered starts and a counterexample for Lemma 10.7, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "target": "Prove the same-start and visited-state estimates and instantiate a two-state obstruction for the exact inverse step.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CoveredImprovement.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.lemma_10_7_same_start",
+    "BanditRLProof.PolicyGradient.natural_state_gain",
+    "BanditRLProof.PolicyGradient.locked_actual_gain_failure"
+  ],
+  "source_assumptions": [
+    "Work with finite logits, a positive rate and the actual natural update. The training start is ρ and the discount gap is δ. Compare the ordinary log term to the unnormalized change in return.",
+    "The same-start conclusion uses only the immediate visitation contribution."
+  ],
+  "representation": [
+    "The example refutes an unrestricted lower bound. It does not refute convergence from the training law.",
+    "The single-state conclusion supplies a weighted-sum route for the comparator distribution."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the true tilt and zero-row results, the signed action gain, the performance difference equality, the initial occupancy contribution and the explicit two-state model."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.lemma_10_7_supported",
+      "BanditRLProof.PolicyGradient.visit_positive",
+      "BanditRLProof.PolicyGradient.locked_improvement_obstruction"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.lemma_10_7_same_start",
+      "BanditRLProof.PolicyGradient.natural_state_gain",
+      "BanditRLProof.PolicyGradient.locked_actual_gain_failure"
+    ],
+    "known_consumers": [
+      "Tests.CoveredImprovementCanary.covered_training",
+      "Tests.CoveredImprovementCanary.covered_training_zero",
+      "Tests.CoveredImprovementCanary.visited_state_bound",
+      "Tests.CoveredImprovementCanary.reached_state_bound",
+      "Tests.CoveredImprovementCanary.strict_failure",
+      "Tests.CoveredImprovementCanary.strict_failure_number"
+    ],
+    "planned_consumers": [
+      "Sum the pointwise result with the stationary comparator visits."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Show the failure with the actual inverse step rather than assuming an arbitrary update."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-covered-improvement",
+    "blind_decoder": "Independent neutral_o identified the old training visits, the updated evaluation visits, the normalization, the signed scaled bounds and the positive-rate conclusions including the self-loop witness. Packet SHA256 values f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b",
+    "source_reviewer": "Independent repair_source checked the statement and proof on pp. 126–127 against the actual step. The unrestricted bound has a counterexample. Coverage of the evaluation start is sufficient and need not be necessary.",
+    "remaining_semantic_delta": "The example refutes an unrestricted lower bound. It does not refute convergence from the training law. The single-state conclusion supplies a weighted-sum route for the comparator distribution."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The probability tilt is available on visited rows. An evaluation law can place positive probability on a state where the true pseudoinverse leaves the policy unchanged.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.lemma_10_7_same_start",
+      "BanditRLProof.PolicyGradient.natural_state_gain",
+      "BanditRLProof.PolicyGradient.locked_actual_gain_failure"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which starts keep the full log bound?",
+    "banditrlwiki": "no-change-with-reason: At an unvisited training row the true step leaves the policy unchanged. Restricting the log summand to visited states preserves both inequalities for an arbitrary evaluation law.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This repairs the improvement lemma without changing its coefficient.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CoveredImprovement",
+      "python -B -m unittest tools.test_book_registry",
+      "How can a policy be monotone while violating a positive lower bound?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CoveredImprovement.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-covered-improvement:f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b"
+      ],
+      "expected_information_gain": "Prove the same-start and visited-state estimates and instantiate a two-state obstruction for the exact inverse step.",
+      "shared_verified_context_digest": "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "A positive initial atom gives a positive old visit immediately.",
+      "selection_reason": "Show the failure with the actual inverse step rather than assuming an arbitrary update."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Covered starts and a counterexample for Lemma 10.7",
+        "How the return is measured",
+        "The comparator start"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.lemma_10_7_same_start",
+        "BanditRLProof.PolicyGradient.natural_state_gain",
+        "BanditRLProof.PolicyGradient.locked_actual_gain_failure"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

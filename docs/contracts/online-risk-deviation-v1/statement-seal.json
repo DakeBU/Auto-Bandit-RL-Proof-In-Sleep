@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, Theorem 3.10, proof, printed p. 28 / PDF p. 40",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+    "Independent observations with a common law and a measurable prediction on each strict history."
+  ],
+  "representation": [
+    "The construction uses independent observations with a common law and measurable functions of strict histories. It requires neither convexity nor a regret guarantee.",
+    "Zero through T correspond to T plus one dates. The final prediction is unused."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.unit_loss_difference": {
+      "header": "theorem unit_loss_difference (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ)\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    (U : Ω → V) (Y : Ω → D) (hu : Measurable[m] U) (hy : Measurable[mΩ] Y)\n    (hl : @Measure.map Ω D mΩ _ Y P = ρ) (hi : Indep m (MeasurableSpace.comap Y inferInstance) P) :\n    let A := fun ω => population ρ f (U ω) - f (U ω) (Y ω)\n    Integrable A P ∧ (∀ ω, |A ω| ≤ 1) ∧ P[A | m] =ᵐ[P] fun _ => 0",
+      "sha256": "5108b265c2859e05a94ef9e963da6f666cde46ed42890e913b0987f661dcc6cd"
+    },
+    "BanditRL.OnlineRisk.deviation_law": {
+      "header": "theorem deviation_law (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hl : ∀ t < T, P.map (Z t) = ρ) (X : ℕ → Ω → V)\n    (hx : ∀ t < T, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω)) :\n    let M := fun i : Fin (T+1) => deviation ρ f Z X i.val\n    ∃ F : Filtration (Fin (T+1)) mΩ,\n      (∀ i, F i = MeasurableSpace.comap (observationPast Z i.val) inferInstance) ∧\n      M 0 = (fun _ => 0) ∧ Martingale M F P ∧\n      ∀ (i : Fin T) (ω : Ω), |M i.succ ω - M i.castSucc ω| ≤ 1",
+      "sha256": "dc360c8e14a002aae975a97a29a99e1e7e773940b77c68d5ed6b2ed66bf9acc9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRiskDeviation.lean": "f3da87ba6e86f567a4e91adc55e0c020f940ed07b9cf81eb44dc89362aebc9ff"
+  },
+  "blind_packet_sha256": "98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a",
+  "packet_digests": [
+    "98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a"
+  ],
+  "reviewed_statement": "theorem unit_loss_difference (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ)\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    (U : Ω → V) (Y : Ω → D) (hu : Measurable[m] U) (hy : Measurable[mΩ] Y)\n    (hl : @Measure.map Ω D mΩ _ Y P = ρ) (hi : Indep m (MeasurableSpace.comap Y inferInstance) P) :\n    let A := fun ω => population ρ f (U ω) - f (U ω) (Y ω)\n    Integrable A P ∧ (∀ ω, |A ω| ≤ 1) ∧ P[A | m] =ᵐ[P] fun _ => 0\n\ntheorem deviation_law (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hl : ∀ t < T, P.map (Z t) = ρ) (X : ℕ → Ω → V)\n    (hx : ∀ t < T, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω)) :\n    let M := fun i : Fin (T+1) => deviation ρ f Z X i.val\n    ∃ F : Filtration (Fin (T+1)) mΩ,\n      (∀ i, F i = MeasurableSpace.comap (observationPast Z i.val) inferInstance) ∧\n      M 0 = (fun _ => 0) ∧ Martingale M F P ∧\n      ∀ (i : Fin T) (ω : Ω), |M i.succ ω - M i.castSucc ω| ≤ 1",
+  "correspondence": "Population risk minus realized loss gives a conditionally centered unit-bounded difference. Its cumulative sum is a finite martingale for the observation filtration."
+}

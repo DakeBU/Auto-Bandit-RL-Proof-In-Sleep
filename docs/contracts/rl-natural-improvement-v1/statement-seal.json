@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 10.7 with the visitation condition made explicit, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Apply the Moore–Penrose natural update with positive step η, trained from a probability law ρ. Evaluate both policies from the same probability law μ. Write δ for the discount gap.",
+    "The unmasked expression is proved with a coverage premise."
+  ],
+  "representation": [
+    "Coverage is a sufficient condition. A particular uncovered law may also satisfy the full estimate if other gains compensate.",
+    "State visits and the initial training law can have different supports."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.visited_improvement": {
+      "header": "theorem visited_improvement {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    0 ≤ (1-γ) / η * (∑ s, μ.real {s} * visitedLogZ P ρ γ r η θ s) ∧\n      (1-γ) / η * (∑ s, μ.real {s} * visitedLogZ P ρ γ r η θ s) ≤\n        logitReturn P μ γ r (naturalStep P ρ γ r η θ) - logitReturn P μ γ r θ",
+      "sha256": "3f374d2c52f678468297a11d4c7ad6ebd58ad3d8119dedb232e18cca99cd6188"
+    },
+    "BanditRLProof.PolicyGradient.natural_monotone": {
+      "header": "theorem natural_monotone {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    logitReturn P μ γ r θ ≤ logitReturn P μ γ r (naturalStep P ρ γ r η θ)",
+      "sha256": "b6427b58fe3e313cc273688f5868ca70de8bf39c62ec2dfdd145f635d914dfe4"
+    },
+    "BanditRLProof.PolicyGradient.lemma_10_7_supported": {
+      "header": "theorem lemma_10_7_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (hs : ∀ s, 0 < μ.real {s} → 0 < policyVisits P ρ γ θ s) :\n    0 ≤ (1-γ) / η * (∑ s, μ.real {s} * naturalLogZ P γ r η θ s) ∧\n      (1-γ) / η * (∑ s, μ.real {s} * naturalLogZ P γ r η θ s) ≤\n        logitReturn P μ γ r (naturalStep P ρ γ r η θ) - logitReturn P μ γ r θ",
+      "sha256": "92dc937747ff5d58909ec9f008f528227e0ca333067ecafb3b04364f5e7e6716"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalImprovement.lean": "79a93459f370019697beba80aab0de1b212ce626d067565fd9446c498c34f4da"
+  },
+  "blind_packet_sha256": "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b",
+  "packet_digests": [
+    "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b"
+  ],
+  "reviewed_statement": "theorem visited_improvement {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    0 ≤ (1-γ) / η * (∑ s, μ.real {s} * visitedLogZ P ρ γ r η θ s) ∧\n      (1-γ) / η * (∑ s, μ.real {s} * visitedLogZ P ρ γ r η θ s) ≤\n        logitReturn P μ γ r (naturalStep P ρ γ r η θ) - logitReturn P μ γ r θ\n\ntheorem natural_monotone {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    logitReturn P μ γ r θ ≤ logitReturn P μ γ r (naturalStep P ρ γ r η θ)\n\ntheorem lemma_10_7_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (θ : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (hs : ∀ s, 0 < μ.real {s} → 0 < policyVisits P ρ γ θ s) :\n    0 ≤ (1-γ) / η * (∑ s, μ.real {s} * naturalLogZ P γ r η θ s) ∧\n      (1-γ) / η * (∑ s, μ.real {s} * naturalLogZ P γ r η θ s) ≤\n        logitReturn P μ γ r (naturalStep P ρ γ r η θ) - logitReturn P μ γ r θ",
+  "correspondence": "The printed all-start quantitative claim has an explicit counterexample."
+}

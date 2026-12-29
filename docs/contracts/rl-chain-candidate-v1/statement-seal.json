@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 10.1, bounding the candidate policy, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take the four-action chain with the specified endpoint transitions. Its initial state is zero, its discount is H/(H+1), and the only immediate rewards are terminal action payoffs in the unit interval.",
+    "The candidate is a genuine probability kernel."
+  ],
+  "representation": [
+    "The probability condition is needed on interior rows only for this estimate. Later statements retain the book's strict coordinate restrictions.",
+    "Only the interior threshold enters the scalar comparison."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_horizon_cost": {
+      "header": "theorem chain_horizon_cost (H : ℕ) :\n    (1-chainDiscount H)⁻¹ = (H:ℝ)+1",
+      "sha256": "725b9c4111bd164dd453e95957371ec792e4eeb9e669640c8aec9beec09e7388"
+    },
+    "BanditRLProof.PolicyGradient.chain_candidate_cap": {
+      "header": "theorem chain_candidate_cap (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] (s : Fin (H+2)) :\n    stateValue P π (chainPayoff H q) (chainDiscount H) s ∈ Set.Icc (0:ℝ) ((H:ℝ)+1)",
+      "sha256": "39fdbbab72088df7ad26161b94f8ca8ae493dc7c18bc85d8cf3e5a2393e5f9df"
+    },
+    "BanditRLProof.PolicyGradient.chain_candidate_bound": {
+      "header": "theorem chain_candidate_bound (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hp : ∀ j < H, (π (chainIndex H (j+1))).real {0} ≤ 1/4) :\n    stateValue P π (chainPayoff H q) (chainDiscount H) (chainIndex H 0) ≤ ((H:ℝ)+1)^2 / 3^H",
+      "sha256": "cee48ef7f205ef9920feb968648ad67922fb8684ef2728ef2c2c91980b142c3a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainCandidate.lean": "1b57ce995dd1e32696b46bfe4be8262a5f89d5b3ec3336dc694bc0ba1b4ba9e3"
+  },
+  "blind_packet_sha256": "3c6fd9a212a1503c9f5a90d8dc54d9bbf1f2660a95dd040fa87272916c6e63e8",
+  "packet_digests": [
+    "3c6fd9a212a1503c9f5a90d8dc54d9bbf1f2660a95dd040fa87272916c6e63e8"
+  ],
+  "reviewed_statement": "theorem chain_horizon_cost (H : ℕ) :\n    (1-chainDiscount H)⁻¹ = (H:ℝ)+1\n\ntheorem chain_candidate_cap (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] (s : Fin (H+2)) :\n    stateValue P π (chainPayoff H q) (chainDiscount H) s ∈ Set.Icc (0:ℝ) ((H:ℝ)+1)\n\ntheorem chain_candidate_bound (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hp : ∀ j < H, (π (chainIndex H (j+1))).real {0} ≤ 1/4) :\n    stateValue P π (chainPayoff H q) (chainDiscount H) (chainIndex H 0) ≤ ((H:ℝ)+1)^2 / 3^H",
+  "correspondence": "The upper estimate concerns the expected discounted return from zero."
+}

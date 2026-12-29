@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the stationarity equation, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For a ≥ 1 consider f(x) = ax − x exp(x²/2) on x ≥ 0. Write w = W(a√e/2) and z = √(2w−1).",
+    "The coefficient a is at least one."
+  ],
+  "representation": [
+    "For negative a the implementation truncates the input to zero. The displayed inverse equation assumes a nonnegative coefficient.",
+    "This is an algebraic equality. Global optimality needs a comparison at arbitrary x."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.penalty_equation": {
+      "header": "theorem penalty_equation (a : ℝ) (ha : 0 ≤ a) :\n    penaltyLevel a * Real.exp (penaltyLevel a) = a * Real.sqrt (Real.exp 1)/2",
+      "sha256": "bc28cd0756d64c040a4292544fbba227b661ac87f65420edcaa3b8408ba912eb"
+    },
+    "BanditRL.OnlineLower.penalty_threshold": {
+      "header": "theorem penalty_threshold (a : ℝ) (ha : 0 ≤ a) :\n    1/2 ≤ penaltyLevel a ↔ 1 ≤ a",
+      "sha256": "6f73e7e309ce46d55dab2c13eb846a0e03b85a38a060b4a40ce963f40df05cad"
+    },
+    "BanditRL.OnlineLower.penalty_stationary": {
+      "header": "theorem penalty_stationary (a : ℝ) (ha : 1 ≤ a) :\n    (1 + (Real.sqrt (2*penaltyLevel a-1))^2) *\n      Real.exp ((Real.sqrt (2*penaltyLevel a-1))^2/2) = a",
+      "sha256": "e5c9fbf69d8d4427231fa6a9e28c60dc0a1742828b450d93322cdcd88676c54d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePenaltyPoint.lean": "a2b594704f4bce8ec45fbf696dc685ada62b0da26761e945348d40fa8b535df4"
+  },
+  "blind_packet_sha256": "7b0f3f69d7555c5f5f123d174fb27d8cc1356b302958cf66080bc7765becb2ee",
+  "packet_digests": [
+    "7b0f3f69d7555c5f5f123d174fb27d8cc1356b302958cf66080bc7765becb2ee"
+  ],
+  "reviewed_statement": "theorem penalty_equation (a : ℝ) (ha : 0 ≤ a) :\n    penaltyLevel a * Real.exp (penaltyLevel a) = a * Real.sqrt (Real.exp 1)/2\n\ntheorem penalty_threshold (a : ℝ) (ha : 0 ≤ a) :\n    1/2 ≤ penaltyLevel a ↔ 1 ≤ a\n\ntheorem penalty_stationary (a : ℝ) (ha : 1 ≤ a) :\n    (1 + (Real.sqrt (2*penaltyLevel a-1))^2) *\n      Real.exp ((Real.sqrt (2*penaltyLevel a-1))^2/2) = a",
+  "correspondence": "The quantity √(2w−1) is the optimizer in the proof. The simplified rate uses a different W input and subtracts one after taking its root."
+}

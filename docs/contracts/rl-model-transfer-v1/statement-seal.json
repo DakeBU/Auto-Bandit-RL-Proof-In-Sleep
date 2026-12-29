@@ -1,0 +1,50 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.1, Lemmas 2.2 and 2.3 and the deterministic steps of Proposition 2.1, printed p. 22 / PDF p. 34",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=34"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite states and actions, common stationary randomized policy and discount in [0,1). The two models share the deterministic reward in [0,1].",
+    "The inverse bound allows arbitrary signed vectors. For the conditional planning implication use nonempty actions and the full row distance at most (1−γ)²ε."
+  ],
+  "representation": [
+    "Discrete measurable singletons and decidable equality for matrix indexing. Any second transition kernel includes a realized empirical model.",
+    "The conditional transfer permits zero tolerance. The last bound only requires equality of empirical action values with the optimal table. It does not infer state-value optimality."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.simulation": {
+      "header": "theorem simulation (π : Kernel S A) [IsMarkovKernel π] (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    actionValue P π r γ - actionValue H π r γ =\n      γ • ((1 - γ • policyMatrix H π)⁻¹ *ᵥ rowShift P H (stateValue P π r γ))",
+      "sha256": "57eff3ba7a8c29d75f651eaf648786cecdc45b10e0f72a303fc420f08fb192b1"
+    },
+    "BanditRLProof.DiscountedRL.resolvent_bound": {
+      "header": "theorem resolvent_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {M : Matrix ι ι ℝ} (hm : M ∈ rowStochastic ℝ ι) {γ : ℝ}\n    (hγ : 0 ≤ γ) (hlt : γ < 1) (v : ι → ℝ) :\n    ‖(1 - γ • M)⁻¹ *ᵥ v‖ ≤ (1-γ)⁻¹ * ‖v‖",
+      "sha256": "911cad100fbf8dc2e75a8463a117348985f5c432b1854e0c211d86f2c5eaff3f"
+    },
+    "BanditRLProof.DiscountedRL.uniform_value": {
+      "header": "theorem uniform_value (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (he : 0 ≤ ε) (h : closeRows P H ((1-γ)^2 * ε))\n    (π : Kernel S A) [IsMarkovKernel π] :\n    ‖actionValue P π r γ - actionValue H π r γ‖ ≤ ε",
+      "sha256": "e82a604582bcf2573bfbc2ce39e10c508f3e616945064897941d4fb21e5105b9"
+    },
+    "BanditRLProof.DiscountedRL.optimal_transfer": {
+      "header": "theorem optimal_transfer (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (he : 0 ≤ ε)\n    (hu : ∀ f : S → A, ‖evalQ P r γ f - evalQ H r γ f‖ ≤ ε) :\n    ‖topQ H r γ - topQ P r γ‖ ≤ ε",
+      "sha256": "fff2f3e4068d2bee40843df83ad2638554b93d8419f4305aead9af1f26160b6d"
+    },
+    "BanditRLProof.DiscountedRL.transfer_results": {
+      "header": "theorem transfer_results :\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 ≤ ε →\n    closeRows P H ((1-γ)^2 * ε) →\n    (∀ (π : Kernel S A) [IsMarkovKernel π],\n      ‖actionValue P π r γ - actionValue H π r γ‖ ≤ ε) ∧\n    ‖topQ H r γ - topQ P r γ‖ ≤ ε ∧\n    ∀ (π : Kernel S A) [IsMarkovKernel π], actionValue H π r γ = topQ H r γ →\n      ‖actionValue P π r γ - topQ P r γ‖ ≤ 2 * ε",
+      "sha256": "2662e77e68a75aee4c94acda29e39df57808148fcb7c235989240ad3bfc3dd8a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ModelTransfer.lean": "044e82f5a7d20ad7fa8f1dc223dd6190d0c6a49b377363381c93ac777a89d738"
+  },
+  "blind_packet_sha256": "789ae49b5070141f1fff5525422e70e71f118df9560f579ca59a73a20ccfbeb7",
+  "packet_digests": [
+    "789ae49b5070141f1fff5525422e70e71f118df9560f579ca59a73a20ccfbeb7",
+    "755369b764ff99577e8d34c44eac1d0246ca775c6f5135bc63330197507eb8b5"
+  ],
+  "reviewed_statement": "def perturbTarget : Prop :=\n  0 ≤ γ → γ < 1 → ∀ (π : Kernel S A) [IsMarkovKernel π],\n    ((∀ x, r x ∈ Set.Icc 0 1) →\n      actionValue P π r γ - actionValue H π r γ =\n        γ • ((1 - γ • policyMatrix H π)⁻¹ *ᵥ rowShift P H (stateValue P π r γ))) ∧\n    ∀ v : S × A → ℝ,\n      ‖(1 - γ • policyMatrix H π)⁻¹ *ᵥ v‖ ≤ (1 - γ)⁻¹ * ‖v‖\n\ndef transferTarget : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 ≤ ε →\n    closeRows P H ((1-γ)^2 * ε) →\n    (∀ (π : Kernel S A) [IsMarkovKernel π],\n      ‖actionValue P π r γ - actionValue H π r γ‖ ≤ ε) ∧\n    ‖topQ H r γ - topQ P r γ‖ ≤ ε ∧\n    ∀ (π : Kernel S A) [IsMarkovKernel π], actionValue H π r γ = topQ H r γ →\n      ‖actionValue P π r γ - topQ P r γ‖ ≤ 2 * ε",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The empirical deviation counterexample is checked separately from the generative model guarantee."
+}

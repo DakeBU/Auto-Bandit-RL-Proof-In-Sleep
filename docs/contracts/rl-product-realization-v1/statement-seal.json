@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.8, Joint realization in the product, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the bounded linear backup model. Each coordinate must satisfy the weight bound and the score bound on every state and action.",
+    "Nonempty actions, measurable attained envelopes, all-weight backup identity and radius invariance."
+  ],
+  "representation": [
+    "An arbitrary subclass could omit this witness. The conclusion uses the entire product.",
+    "A nonnegative radius and the full H-fold product. Zero coordinates are used outside the horizon."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.product_realization": {
+      "header": "theorem product_realization :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (W : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)),\n    0 ≤ W → boundedBackups M H φ W T →\n    let w := productWeight H φ W\n    let Q := productScore H φ W\n    (∃ z, realizes M H (Q z)) ∧ (∀ g, w g H = 0) ∧\n      (∀ g h, h < H → ‖w g h‖ ≤ W) ∧ (∀ g h, h < H → ∀ x, |Q g h x| ≤ (H:ℝ))",
+      "sha256": "7640a64543c9ee8ad8c45c14e48e181806f4a95790ff30f21a48733898ab2f67"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ProductRealization.lean": "8c166ce8429c520a74abd5400e526384167c0279f3fabe32313cd280985e41e8"
+  },
+  "blind_packet_sha256": "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34",
+  "packet_digests": [
+    "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34"
+  ],
+  "reviewed_statement": "def productWeight {S A : Type*} {d : ℕ} (H : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (W : ℝ)\n    (g : Fin H → ↥(weights (fun s a => φ (s,a)) W H))\n    (h : ℕ) : EuclideanSpace ℝ (Fin d) :=\n  if hh : h < H then (g ⟨h,hh⟩).val else 0\n\ndef productScore {S A : Type*} {d : ℕ} (H : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (W : ℝ)\n    (g : Fin H → ↥(weights (fun s a => φ (s,a)) W H)) (h : ℕ) :=\n  table (fun y => (φ y).ofLp) (productWeight H φ W g h).ofLp\n\ndef productRealizationTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (W : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)),\n    0 ≤ W → boundedBackups M H φ W T →\n    let w := productWeight H φ W\n    let Q := productScore H φ W\n    (∃ z, realizes M H (Q z)) ∧ (∀ g, w g H = 0) ∧\n      (∀ g h, h < H → ‖w g h‖ ≤ W) ∧ (∀ g h, h < H → ∀ x, |Q g h x| ≤ (H:ℝ))",
+  "correspondence": "An arbitrary subclass could omit this witness. The conclusion uses the entire product."
+}

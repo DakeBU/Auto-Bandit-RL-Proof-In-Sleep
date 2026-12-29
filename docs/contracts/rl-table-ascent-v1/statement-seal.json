@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 10.5, the call to Lemma 9.8, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Assume the Euclidean version of the table objective is differentiable and its gradient is β-Lipschitz with β positive. Use the reciprocal step and a positive integer horizon T.",
+    "No concavity or optimizer is required."
+  ],
+  "representation": [
+    "The specialized barrier objective still needs its improvement bound and the stated smoothness assumption before this gives a value guarantee.",
+    "Use a finite minimum over the first T input points of the actual table recursion."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.tabular_ascent_minimum": {
+      "header": "theorem tabular_ascent_minimum {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (β : ℝ) (hb : 0 < β) (hs : gradientSmooth (tableObjective J) β)\n    (θ : S → A → ℝ) (T : ℕ) (ht : 0 < T)\n    (hj : BddAbove (Set.range J)) :\n    (range T).inf' (nonempty_range_iff.mpr ht.ne')\n      (fun t => tableMagnitude (tableGradient J (gradientTrajectory J (1 / β) θ t)) ^ 2) ≤\n        2 * β * (sSup (Set.range J) - J θ) / T",
+      "sha256": "e5df1a3f3298bab24a9f343bac1c6ea2716d10a91b605f40ddd6d8e609372fb3"
+    },
+    "BanditRLProof.PolicyGradient.tabular_ascent_witness": {
+      "header": "theorem tabular_ascent_witness {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (β : ℝ) (hb : 0 < β) (hs : gradientSmooth (tableObjective J) β)\n    (θ : S → A → ℝ) (T : ℕ) (ht : 0 < T)\n    (B : ℝ) (hB : ∀ z, J z - J θ ≤ B) :\n    ∃ t < T, tableMagnitude (tableGradient J (gradientTrajectory J (1 / β) θ t)) ^ 2 ≤\n      2 * β * B / T",
+      "sha256": "73fdef0f085c4cb71b21756821febecb78dd9687d3cd4ef50eeb19c86b7ac669"
+    },
+    "BanditRLProof.PolicyGradient.tabular_ascent_threshold": {
+      "header": "theorem tabular_ascent_threshold {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (β : ℝ) (hb : 0 < β) (hs : gradientSmooth (tableObjective J) β)\n    (θ : S → A → ℝ) (T : ℕ) (ht : 0 < T)\n    (B : ℝ) (hB : ∀ z, J z - J θ ≤ B) (τ : ℝ) (hp : 0 < τ)\n    (hn : 2 * β * B / τ^2 ≤ (T : ℝ)) :\n    ∃ t < T, tableMagnitude (tableGradient J (gradientTrajectory J (1 / β) θ t)) ≤ τ",
+      "sha256": "43e06c33cbda1b876800a598a5652b197f51fccde9f763dce2671194f371d539"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TableAscent.lean": "fc311069a63e7b201e4bbd19e9ecf97e984eef4632d199735f14470691066249"
+  },
+  "blind_packet_sha256": "5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e",
+  "packet_digests": [
+    "5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e"
+  ],
+  "reviewed_statement": "theorem tabular_ascent_minimum {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (β : ℝ) (hb : 0 < β) (hs : gradientSmooth (tableObjective J) β)\n    (θ : S → A → ℝ) (T : ℕ) (ht : 0 < T)\n    (hj : BddAbove (Set.range J)) :\n    (range T).inf' (nonempty_range_iff.mpr ht.ne')\n      (fun t => tableMagnitude (tableGradient J (gradientTrajectory J (1 / β) θ t)) ^ 2) ≤\n        2 * β * (sSup (Set.range J) - J θ) / T\n\ntheorem tabular_ascent_witness {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (β : ℝ) (hb : 0 < β) (hs : gradientSmooth (tableObjective J) β)\n    (θ : S → A → ℝ) (T : ℕ) (ht : 0 < T)\n    (B : ℝ) (hB : ∀ z, J z - J θ ≤ B) :\n    ∃ t < T, tableMagnitude (tableGradient J (gradientTrajectory J (1 / β) θ t)) ^ 2 ≤\n      2 * β * B / T\n\ntheorem tabular_ascent_threshold {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (β : ℝ) (hb : 0 < β) (hs : gradientSmooth (tableObjective J) β)\n    (θ : S → A → ℝ) (T : ℕ) (ht : 0 < T)\n    (B : ℝ) (hB : ∀ z, J z - J θ ≤ B) (τ : ℝ) (hp : 0 < τ)\n    (hn : 2 * β * B / τ^2 ≤ (T : ℝ)) :\n    ∃ t < T, tableMagnitude (tableGradient J (gradientTrajectory J (1 / β) θ t)) ≤ τ",
+  "correspondence": "A prefix witness alone does not imply that every later iterate meets the tolerance."
+}

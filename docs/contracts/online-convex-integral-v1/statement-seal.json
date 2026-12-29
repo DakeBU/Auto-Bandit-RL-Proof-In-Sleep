@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem A.1, Fundamental Theorem of Calculus for Extended-real-valued Convex Functions, printed p. 291 / PDF p. 303",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let f be proper and convex with extended-real values on a finite-dimensional real inner-product space. Let x and y be in the ambient interior of its effective domain. At every point on the closed segment choose any subgradient.",
+    "Finite real heights and a supporting vector at each segment point.",
+    "Proper convex f, both endpoints interior to its domain and any subgradient selection along the segment."
+  ],
+  "representation": [
+    "The source attributes the result to Hiriart-Urruty and Lemaréchal (2004). The library argument implements the countable exception observation for finite-dimensional real inner-product spaces.",
+    "Keep both the extended-real difference and the real projection of each finite endpoint before subtracting. No assumption is made on the measurability of the vector-valued choice."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.support_line": {
+      "header": "theorem support_line {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (x y : E) (g : ℝ → E)\n    (hf : ∀ t ∈ Icc (0:ℝ) 1, ((f (t • y + (1-t) • x)).toReal : EReal) =\n      f (t • y + (1-t) • x))\n    (hg : ∀ t ∈ Icc (0:ℝ) 1, g t ∈ SourceSubdifferential f (t • y + (1-t) • x)) :\n    ∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1,\n      (f (s • y + (1-s) • x)).toReal + inner ℝ (g s) (y-x) * (t-s) ≤\n        (f (t • y + (1-t) • x)).toReal",
+      "sha256": "66173f398013f493713345c1d25723427b58b4f617bcb33efab304c6a4c05f8b"
+    },
+    "BanditRL.OnlineConvex.segment_difference": {
+      "header": "theorem segment_difference :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), SourceProper f → IsConvexExtended f →\n    ∀ x y : E, x ∈ interior (effectiveDomain f) → y ∈ interior (effectiveDomain f) →\n    let z := fun t : ℝ => t • y + (1-t) • x\n    ∀ g : ℝ → E, (∀ t ∈ Icc (0:ℝ) 1, g t ∈ SourceSubdifferential f (z t)) →\n    let u := fun t : ℝ => (f (z t)).toReal\n    let v := fun t : ℝ => inner ℝ (g t) (y-x)\n    {t ∈ Icc (0:ℝ) 1 | ¬ HasDerivAt u (v t) t}.Countable ∧\n    IntervalIntegrable v volume 0 1 ∧\n    (f y).toReal - (f x).toReal = (∫ t in (0:ℝ)..1, v t) ∧\n    f y - f x = ((∫ t in (0:ℝ)..1, v t : ℝ) : EReal)",
+      "sha256": "6df401b655dcc770c999aaaeb8a94693a8146bff107c10c6dbd5e8e6587f3cdc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineConvexIntegral.lean": "de1246bfe1550ac4f4f0fd02b4ad8a55580c5b4b81e87f2523b6f632526e9852"
+  },
+  "blind_packet_sha256": "d981ffc07d7168bff0ac2e4152e953f74e9980e2f893bbac261e8ecb74934c48",
+  "packet_digests": [
+    "d981ffc07d7168bff0ac2e4152e953f74e9980e2f893bbac261e8ecb74934c48"
+  ],
+  "reviewed_statement": "def differenceTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), SourceProper f → IsConvexExtended f →\n    ∀ x y : E, x ∈ interior (effectiveDomain f) → y ∈ interior (effectiveDomain f) →\n    let z := fun t : ℝ => t • y + (1-t) • x\n    ∀ g : ℝ → E, (∀ t ∈ Icc (0:ℝ) 1, g t ∈ SourceSubdifferential f (z t)) →\n    let u := fun t : ℝ => (f (z t)).toReal\n    let v := fun t : ℝ => inner ℝ (g t) (y-x)\n    {t ∈ Icc (0:ℝ) 1 | ¬ HasDerivAt u (v t) t}.Countable ∧\n    IntervalIntegrable v volume 0 1 ∧\n    (f y).toReal - (f x).toReal = (∫ t in (0:ℝ)..1, v t) ∧\n    f y - f x = ((∫ t in (0:ℝ)..1, v t : ℝ) : EReal)",
+  "correspondence": "The integrability and derivative conclusion concern the scalar projection. The source attribution to Hiriart-Urruty and Lemaréchal is preserved."
+}

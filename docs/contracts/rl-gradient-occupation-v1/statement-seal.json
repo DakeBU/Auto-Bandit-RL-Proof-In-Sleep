@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, Theorem 9.4, the two normalized occupation formulas, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+    "Finite state and action spaces with a real Hilbert parameter. The vector extension is zero at any absent action."
+  ],
+  "representation": [
+    "The equality concerns a fixed state start law, while the action at that state still varies with the parameter.",
+    "Action values and the state baseline are scalars. The action log gradients are vectors."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.finite_riesz": {
+      "header": "theorem finite_riesz {X Θ : Type*} [Fintype X] [NormedAddCommGroup Θ]\n    [InnerProductSpace ℝ Θ] [CompleteSpace Θ] (c : ℝ) (d f : X → ℝ) (g : X → Θ) :\n    InnerProductSpace.toDual ℝ Θ (c • ∑ x, d x • (f x • g x)) =\n      c • ∑ x, d x • (f x • InnerProductSpace.toDual ℝ Θ (g x))",
+      "sha256": "9bb1c237ae35c9c6c8458a28598d0cde70248f54a51fc02a6d832d567542b200"
+    },
+    "BanditRLProof.PolicyGradient.theorem_9_4_occupation": {
+      "header": "theorem theorem_9_4_occupation {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) :\n    HasGradientAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x, planMass P γ μ (π θ) x •\n        (actionValue P (π θ) r γ x • scoreVector π θ x)) θ",
+      "sha256": "0b4643538b7364e5e492774c15510b005232c44d9535f56beabcefcd825d59d6"
+    },
+    "BanditRLProof.PolicyGradient.theorem_9_4_advantage": {
+      "header": "theorem theorem_9_4_advantage {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) :\n    HasGradientAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x, planMass P γ μ (π θ) x •\n        (advantage P r γ (π θ) x • scoreVector π θ x)) θ",
+      "sha256": "4c767258cd34a72da4179b9bb44e483a4f7c99e22c60bb48857a731a474a14dd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GradientOccupation.lean": "86712de397f6cbed033f9497ce20e6ecf1cb8f964a9727abcc83a88ee397090d"
+  },
+  "blind_packet_sha256": "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5",
+  "packet_digests": [
+    "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+  ],
+  "reviewed_statement": "theorem finite_riesz {X Θ : Type*} [Fintype X] [NormedAddCommGroup Θ]\n    [InnerProductSpace ℝ Θ] [CompleteSpace Θ] (c : ℝ) (d f : X → ℝ) (g : X → Θ) :\n    InnerProductSpace.toDual ℝ Θ (c • ∑ x, d x • (f x • g x)) =\n      c • ∑ x, d x • (f x • InnerProductSpace.toDual ℝ Θ (g x))\n\ntheorem theorem_9_4_occupation {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) :\n    HasGradientAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x, planMass P γ μ (π θ) x •\n        (actionValue P (π θ) r γ x • scoreVector π θ x)) θ\n\ntheorem theorem_9_4_advantage {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) :\n    HasGradientAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x, planMass P γ μ (π θ) x •\n        (advantage P r γ (π θ) x • scoreVector π θ x)) θ",
+  "correspondence": "These are the two normalized expressions in the finite model with the explicit support convention. The unweighted score series stays separate."
+}

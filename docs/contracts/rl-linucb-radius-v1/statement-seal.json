@@ -1,0 +1,40 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.3.2, deterministic comparison in the proof of Proposition 5.7, printed p. 71 / PDF p. 83",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Positive dimension, positive scale s, positive coefficient bound W and a failure level strictly between zero and one.",
+    "Coefficient length at most W and squared feature length at most B squared over the prefix.",
+    "The linear reward identity over the prefix and the self-normalized score inequality at its endpoint."
+  ],
+  "representation": [
+    "The design uses regularization s squared divided by W squared. The feature bound permits real B by using its square, with the norm bounded by its absolute value.",
+    "The intermediate norm bound retains the actual coefficient length. The printed squared radius uses the coefficient cap. Only data at indices strictly below n enter the implication.",
+    "The last comparison of p. 72 is sufficient for membership. The determinant bound and enlargement of constants can create strict slack.",
+    "The noise scale s follows the convention of Proposition 5.7, with squared scale as variance proxy. No unit floor is applied."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.LinUCB.radius_comparison": {
+      "header": "theorem radius_comparison (d n : ℕ) (s W B p b : ℝ)\n    (hd : 0 < d) (hs : 0 < s) (hW : 0 < W) (hp : 0 < p) (hp' : p < 1)\n    (hb : 0 ≤ b) (hb' : b ≤ logCost d n (s^2 / W^2) B - 2 * Real.log p) :\n    (s + s * Real.sqrt b)^2 ≤ radiusSq d s W B p n",
+      "sha256": "12d47e37f13940827da862b6083a6782d7a6faaaa6dcd41134b925f870f96130"
+    },
+    "BanditRLProof.RL.LinUCB.local_coverage": {
+      "header": "theorem local_coverage :\n  ∀ {d : ℕ} (s W B p : ℝ) (u : Fin d → ℝ)\n    (x : ℕ → Fin d → ℝ) (r e : ℕ → ℝ) (n : ℕ),\n    0 < d → 0 < s → 0 < W → 0 < p → p < 1 → euclideanLength u ≤ W →\n    (∀ i < n, x i ⬝ᵥ x i ≤ B^2) →\n    (∀ i < n, r i = u ⬝ᵥ x i + e i) →\n    let l := s^2 / W^2\n    let V := Matrix.scalar (Fin d) l\n    let A := regularizedPrefixFeatureGram l x n\n    let z : Fin d → ℝ := fun j => ∑ i ∈ Finset.range n, x i j * e i\n    let b := 2 * Real.log (Real.sqrt A.det / Real.sqrt V.det / p)\n    z ⬝ᵥ (A⁻¹ *ᵥ z) ≤ s^2 * b →\n      matrixNorm A (finiteHorizonRidgeEstimate V\n        (fun i (_ : Unit) => x i) (fun i (_ : Unit) => r i) n () - u) ≤\n          Real.sqrt l * euclideanLength u + s * Real.sqrt b ∧\n      covered l (radiusSq d s W B p) x r u n",
+      "sha256": "96f73ecb4440e647670fcc81d3f23200e8b45d5c575a1b5ccaa460f8db903251"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinUCBRadius.lean": "640ecab644132bddcec91409b99065c303d7a2e550cb18aea2113c827b0cdd5a"
+  },
+  "blind_packet_sha256": "171f51fbe1b205439fced3f744d35278704b8dcf838f24d7e52689980bc26daa",
+  "packet_digests": [
+    "171f51fbe1b205439fced3f744d35278704b8dcf838f24d7e52689980bc26daa"
+  ],
+  "reviewed_statement": "def radiusSq (d : ℕ) (s W B p : ℝ) (n : ℕ) : ℝ :=\n  s^2 * (2 + 4 * d * Real.log (1 + (n:ℝ) * B^2 * W^2 / (d * s^2)) + 8 * Real.log (4/p))\n\ndef localTarget : Prop :=\n  ∀ {d : ℕ} (s W B p : ℝ) (u : Fin d → ℝ)\n    (x : ℕ → Fin d → ℝ) (r e : ℕ → ℝ) (n : ℕ),\n    0 < d → 0 < s → 0 < W → 0 < p → p < 1 → euclideanLength u ≤ W →\n    (∀ i < n, x i ⬝ᵥ x i ≤ B^2) →\n    (∀ i < n, r i = u ⬝ᵥ x i + e i) →\n    let l := s^2 / W^2\n    let V := Matrix.scalar (Fin d) l\n    let A := regularizedPrefixFeatureGram l x n\n    let z : Fin d → ℝ := fun j => ∑ i ∈ Finset.range n, x i j * e i\n    let b := 2 * Real.log (Real.sqrt A.det / Real.sqrt V.det / p)\n    z ⬝ᵥ (A⁻¹ *ᵥ z) ≤ s^2 * b →\n      matrixNorm A (finiteHorizonRidgeEstimate V\n        (fun i (_ : Unit) => x i) (fun i (_ : Unit) => r i) n () - u) ≤\n          Real.sqrt l * euclideanLength u + s * Real.sqrt b ∧\n      covered l (radiusSq d s W B p) x r u n",
+  "correspondence": "A deterministic inference at a fixed prefix, including the empty one. Probability of the assumed noise event is handled in the separate simultaneous statement."
+}

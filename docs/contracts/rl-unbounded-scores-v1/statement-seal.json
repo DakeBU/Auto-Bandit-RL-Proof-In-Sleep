@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.10 and 8.11, testing the unrestricted hypotheses, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use one state, one action, one stage and zero reward. Give candidate g the constant score g for every natural number g.",
+    "The specified zero-reward one-stage model and its singleton initial law."
+  ],
+  "representation": [
+    "This first computation provides the error table. A separate theorem rules out alternative bounded representations.",
+    "Use the one-stage zero-reward model on singleton spaces, with the natural index giving a constant score and the only policy available."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.unbounded_scores": {
+      "header": "theorem unbounded_scores :\n  let q := fun (g : ℕ) (_ : ℕ) (_ : Unit × Unit) => (g:ℝ)\n  let π := fun (_ : ℕ) (_ : ℕ) (_ : Unit) => ()\n  let μ := Measure.dirac ()\n  let u : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ => 1)\n  (∀ g, consistent 1 (q g) (π g)) ∧ realizes zeroStage 1 (q 0) ∧\n    (∀ h < 1, representsLaw (fun f => pairLaw zeroStage μ (π f) h)\n      (fun _ => u) (fun _ => u) ∧\n      representsLaw (fun f => stateLaw zeroStage μ (π f) h) (fun _ => u) (fun _ => u)) ∧\n    ∀ f g, qError zeroStage μ 1 0 (π f) (q g) = g ∧\n      vError zeroStage μ 1 0 (π f) (π g) (q g) = g",
+      "sha256": "ebce99882548fbe73f96676601a83f819c2c9ce8f8216cd2d534e186f3aa7b95"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UnboundedScores.lean": "46f4bc13b55e9f8dbb70ac5210804bd5aa2e4babd4e936e344f894472933ad74"
+  },
+  "blind_packet_sha256": "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5",
+  "packet_digests": [
+    "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+  ],
+  "reviewed_statement": "def unboundedScoresTarget : Prop :=\n  let q := fun (g : ℕ) (_ : ℕ) (_ : Unit × Unit) => (g:ℝ)\n  let π := fun (_ : ℕ) (_ : ℕ) (_ : Unit) => ()\n  let μ := Measure.dirac ()\n  let u : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ => 1)\n  (∀ g, consistent 1 (q g) (π g)) ∧ realizes zeroStage 1 (q 0) ∧\n    (∀ h < 1, representsLaw (fun f => pairLaw zeroStage μ (π f) h)\n      (fun _ => u) (fun _ => u) ∧\n      representsLaw (fun f => stateLaw zeroStage μ (π f) h) (fun _ => u) (fun _ => u)) ∧\n    ∀ f g, qError zeroStage μ 1 0 (π f) (q g) = g ∧\n      vError zeroStage μ 1 0 (π f) (π g) (q g) = g",
+  "correspondence": "This computation alone does not rule out a different factorization."
+}

@@ -1,0 +1,58 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, Lemma A.15 and the fixed-offset remark, printed p. 193 / PDF p. 205",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At a state and action write x for the d-dimensional feature with Euclidean norm at most one. The score is a fixed offset u plus the inner product of w and x plus β times the square root of the inverse quadratic form. Use one triple for all states. Take the attained maximum over actions at each state and clip to the interval from zero to H.",
+    "Positive N and finite counts X, Y and Z with N at most their product.",
+    "The two families attain their maxima statewise. The pointwise error is at most r.",
+    "Unit-ball features, admissible coefficients and matrices, and attained maxima followed by clipping.",
+    "A discrete state type and an arbitrary real score.",
+    "A positive target count bounded by the product of the three covering numbers.",
+    "All features have norm at most one. For every feasible triple and state an action realizes the maximum. The weight norm is at most L, β lies in [0,B], and V dominates λI."
+  ],
+  "representation": [
+    "The action type may be infinite, with actual maxima required for every admissible triple and state. The fixed offset can be any function satisfying that condition. The bounded offset in the remark and the zero offset in A.15 are included.",
+    "Give any state type its discrete topology. All bounded functions are continuous and their distance is the uniform distance. Require actual maxima at every state for every admissible triple. An arbitrary fixed offset suffices under that condition."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Covering.log_product_estimate": {
+      "header": "theorem log_product_estimate {N X Y Z : ℕ∞} (hp : 0 < N) (h : N ≤ X * (Y * Z))\n    (hx : X ≠ ⊤) (hy : Y ≠ ⊤) (hz : Z ≠ ⊤)\n    {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) {m k : ℕ}\n    (h1 : (X.toNat : ℝ) ≤ a^m) (h2 : (Y.toNat : ℝ) ≤ b) (h3 : (Z.toNat : ℝ) ≤ c^k) :\n    N ≠ ⊤ ∧ Real.log (N.toNat : ℝ) ≤\n      m * Real.log a + Real.log b + k * Real.log c",
+      "sha256": "b0e8e54a754260ed4b9ac909ccb2c6393853e04d7829a7954c97b2941c61f6c1"
+    },
+    "BanditRLProof.RL.Covering.max_clip_dist": {
+      "header": "theorem max_clip_dist {S A : Type*} [TopologicalSpace S]\n    (g h : A → S → ℝ) (G K : S → ℝ) (M r : ℝ) (hM : 0 < M) (hr : 0 ≤ r)\n    (f k : BoundedContinuousFunction S ℝ)\n    (hg : ∀ s, IsGreatest (Set.range fun a => g a s) (G s))\n    (hh : ∀ s, IsGreatest (Set.range fun a => h a s) (K s))\n    (hf : ∀ s, f s = min M (max 0 (G s))) (hk : ∀ s, k s = min M (max 0 (K s)))\n    (ht : ∀ a s, |g a s - h a s| ≤ r) : dist f k ≤ r",
+      "sha256": "a3528e2f74b7493e3a2e71713fea2dfbc9c81e79d0bb66faa80d1cb16a676c93"
+    },
+    "BanditRLProof.RL.Covering.three_scales": {
+      "header": "theorem three_scales {d : ℕ} {S A : Type*} [TopologicalSpace S]\n    (φ : S → A → EuclideanSpace ℝ (Fin d)) (u : S → A → ℝ) {B l H ε : ℝ}\n    (hφ : ∀ s a, ‖φ s a‖ ≤ 1) (hB : 0 < B) (hl : 0 < l) (hH : 0 < H) (he : 0 < ε)\n    (w w' : EuclideanSpace ℝ (Fin d)) (b b' : ℝ) (V W : Matrix (Fin d) (Fin d) ℝ)\n    (hb : b ∈ Icc 0 B) (hb' : b' ∈ Icc 0 B)\n    (hV : (V - Matrix.scalar (Fin d) l).PosSemidef)\n    (hW : (W - Matrix.scalar (Fin d) l).PosSemidef)\n    (f k : BoundedContinuousFunction S ℝ)\n    (hf : ∀ s, ∃ v : ℝ, IsGreatest (range fun a => u s a + optimisticScore w V b (φ s a)) v ∧\n      f s = min H (max 0 v))\n    (hk : ∀ s, ∃ v : ℝ, IsGreatest (range fun a => u s a + optimisticScore w' W b' (φ s a)) v ∧\n      k s = min H (max 0 v))\n    (dw : ‖w - w'‖ ≤ ε / 3) (db : |b - b'| ≤ Real.sqrt l * ε / 3)\n    (dv : ‖V⁻¹ - W⁻¹‖ ≤ (ε / (3 * B))^2) : dist f k ≤ ε",
+      "sha256": "fba63267b0ac90f30c56875473701f389ca150bfcbe730f60926069a1c6bf7e7"
+    },
+    "BanditRLProof.RL.Covering.clipped_maximum": {
+      "header": "theorem clipped_maximum {S A : Type*} [TopologicalSpace S] [DiscreteTopology S]\n    (g : S → A → ℝ) (H : ℝ) (hH : 0 < H) :\n    ∃ f : BoundedContinuousFunction S ℝ, ∀ s, f s = min H (max 0 (sSup (range (g s))))",
+      "sha256": "74aff6728095cc3f0978cf811065bfb8ce0c9553dde8ef65ea880c87d1d52f14"
+    },
+    "BanditRLProof.RL.Covering.parameter_log": {
+      "header": "theorem parameter_log {d : ℕ} {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]\n    [FiniteDimensional ℝ T] (hd : Module.finrank ℝ T = d * (d + 1) / 2)\n    (Z : Set T) {L B l ε : ℝ} (hL : 0 < L) (hB : 0 < B) (hl : 0 < l) (he : 0 < ε)\n    (hZ : Z ⊆ closedBall 0 (Real.sqrt d / l))\n    {a b c : ℝ≥0} (ha : (a : ℝ) = ε / 3) (hb : (b : ℝ) = Real.sqrt l * ε / 3)\n    (hc : (c : ℝ) = (ε / (3 * B))^2) {N : ℕ∞} (h0 : 0 < N)\n    (hp : N ≤ coveringNumber a (closedBall (0 : EuclideanSpace ℝ (Fin d)) L) *\n      (coveringNumber b (Icc 0 B) * coveringNumber c Z)) :\n    N ≠ ⊤ ∧ Real.log (N.toNat : ℝ) ≤\n      d * Real.log (1 + 6 * L / ε) + Real.log (1 + 6 * B / (Real.sqrt l * ε)) +\n      ((d : ℝ) * (d + 1) / 2) * Real.log (1 + 18 * B^2 * Real.sqrt d / (l * ε^2))",
+      "sha256": "f63f50a7e94380f5f76751b9163f2cc1caf0472f37bdef2a1bd831537d6e5896"
+    },
+    "BanditRLProof.RL.Covering.value_cover": {
+      "header": "theorem value_cover :\n  ∀ {d : ℕ} {S A : Type*} [TopologicalSpace S] [DiscreteTopology S]\n    (φ : S → A → EuclideanSpace ℝ (Fin d)) (u : S → A → ℝ) (L B l H : ℝ),\n    (∀ s a, ‖φ s a‖ ≤ 1) → 0 < L → 0 < B → 0 < l → 1 ≤ H →\n    (∀ (w : EuclideanSpace ℝ (Fin d)) (b : ℝ) (V : Matrix (Fin d) (Fin d) ℝ),\n      ‖w‖ ≤ L → b ∈ Icc 0 B → (V - Matrix.scalar (Fin d) l).PosSemidef →\n      ∀ s, ∃ v : ℝ, IsGreatest (range fun a => u s a + optimisticScore w V b (φ s a)) v) →\n    ∀ ε : ℝ≥0, 0 < ε → ε ≤ 1 →\n    let N := coveringNumber ε (valueSet φ u L B l H)\n    0 < N ∧ N ≠ ⊤ ∧\n    Real.log (N.toNat : ℝ) ≤\n      d * Real.log (1 + 6 * L / (ε : ℝ)) +\n      Real.log (1 + 6 * B / (Real.sqrt l * (ε : ℝ))) +\n      ((d : ℝ) * (d + 1) / 2) *\n        Real.log (1 + 18 * B^2 * Real.sqrt d / (l * (ε : ℝ)^2))",
+      "sha256": "d65d2dd952f401ae8cf767633c793df7779b30ef3604a3653a94a548902f71ae"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OptimisticCover.lean": "c98c9dba9796fab1a29db1b2ca3367936bdaa80d625df297ac0226528730a2d1"
+  },
+  "blind_packet_sha256": "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095",
+  "packet_digests": [
+    "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+  ],
+  "reviewed_statement": "def valueSet {d : ℕ} {S A : Type*} [TopologicalSpace S] [DiscreteTopology S]\n    (φ : S → A → EuclideanSpace ℝ (Fin d)) (u : S → A → ℝ) (L B l H : ℝ) :\n    Set (BoundedContinuousFunction S ℝ) :=\n  {f | ∃ (w : EuclideanSpace ℝ (Fin d)) (b : ℝ) (V : Matrix (Fin d) (Fin d) ℝ),\n    ‖w‖ ≤ L ∧ b ∈ Icc 0 B ∧ (V - Matrix.scalar (Fin d) l).PosSemidef ∧\n    ∀ s, ∃ v : ℝ, IsGreatest (range fun a => u s a + optimisticScore w V b (φ s a)) v ∧\n      f s = min H (max 0 v)}\n\ndef valueCoverTarget : Prop :=\n  ∀ {d : ℕ} {S A : Type*} [TopologicalSpace S] [DiscreteTopology S]\n    (φ : S → A → EuclideanSpace ℝ (Fin d)) (u : S → A → ℝ) (L B l H : ℝ),\n    (∀ s a, ‖φ s a‖ ≤ 1) → 0 < L → 0 < B → 0 < l → 1 ≤ H →\n    (∀ (w : EuclideanSpace ℝ (Fin d)) (b : ℝ) (V : Matrix (Fin d) (Fin d) ℝ),\n      ‖w‖ ≤ L → b ∈ Icc 0 B → (V - Matrix.scalar (Fin d) l).PosSemidef →\n      ∀ s, ∃ v : ℝ, IsGreatest (range fun a => u s a + optimisticScore w V b (φ s a)) v) →\n    ∀ ε : ℝ≥0, 0 < ε → ε ≤ 1 →\n    let N := coveringNumber ε (valueSet φ u L B l H)\n    0 < N ∧ N ≠ ⊤ ∧\n    Real.log (N.toNat : ℝ) ≤\n      d * Real.log (1 + 6 * L / (ε : ℝ)) +\n      Real.log (1 + 6 * B / (Real.sqrt l * (ε : ℝ))) +\n      ((d : ℝ) * (d + 1) / 2) *\n        Real.log (1 + 18 * B^2 * Real.sqrt d / (l * (ε : ℝ)^2))",
+  "correspondence": "Lemma A.15 and the offset remark with actual maxima, arbitrary discrete state type, positive finite internal size, and the three exact logarithmic terms."
+}

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument on the information in the observed signs, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix the parameter and the action rule. At time t the distribution is over histories of length t. Write Iₜ for the expected sum of squared coordinate scores of these histories, and Gₜ for the expected gap of the next action.",
+    "The one-round and prefix bounds require m > 0."
+  ],
+  "representation": [
+    "The expected squared score is bounded by a constant times the sum of earlier expected gaps at fixed θ. The player generally cannot observe these gaps.",
+    "Iₜ describes a length-t path while Gₜ describes the action that follows it."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.angular_info_start": {
+      "header": "theorem angular_info_start {m : ℕ} (A : List Bool → Fin m → ℝ) (θ : Fin m → ℝ) :\n    angularInfo A θ 0 = 0",
+      "sha256": "ebcafbb152d86f2a32be2b05c43a023a33ca1641a89c094e14084bd6b02f5fcc"
+    },
+    "BanditRLProof.RL.AngularLower.angular_info_step": {
+      "header": "theorem angular_info_step {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (t : ℕ) :\n    3*m*(angularInfo A θ (t+1) - angularInfo A θ t) ≤ 4*angularGap A θ t",
+      "sha256": "adedc7a8c00d9e1a20c229cd723471d199202b21f4bd1c1d093d850ecb9bf9ac"
+    },
+    "BanditRLProof.RL.AngularLower.info_continuous": {
+      "header": "theorem info_continuous {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    Continuous (fun θ => angularInfo A θ t)",
+      "sha256": "938790fddb3da88ec8fbe5bf24a40392be46768bc7f23f438e3e18221a6b4620"
+    },
+    "BanditRLProof.RL.AngularLower.angular_info_prefix": {
+      "header": "theorem angular_info_prefix {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (t : ℕ) :\n    3*m*angularInfo A θ t ≤ 4*∑ i ∈ range t, angularGap A θ i",
+      "sha256": "80f4aeb6fb4bd4be05599ef3f215ef1b6ea1457af5ed75fddd2ab92ca825c208"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CircleScoreEnergy.lean": "6aebd476ae7b8c4ec79670b33fec779a78aa3702208f77ad189583d05dfda7fb"
+  },
+  "blind_packet_sha256": "9cd75771a253eba8c040eee54371f4ab6d0e5ca735ac1b4cd687ceb4d7941f5f",
+  "packet_digests": [
+    "9cd75771a253eba8c040eee54371f4ab6d0e5ca735ac1b4cd687ceb4d7941f5f"
+  ],
+  "reviewed_statement": "theorem angular_info_start {m : ℕ} (A : List Bool → Fin m → ℝ) (θ : Fin m → ℝ) :\n    angularInfo A θ 0 = 0\n\ntheorem angular_info_step {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (t : ℕ) :\n    3*m*(angularInfo A θ (t+1) - angularInfo A θ t) ≤ 4*angularGap A θ t\n\ntheorem info_continuous {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    Continuous (fun θ => angularInfo A θ t)\n\ntheorem angular_info_prefix {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (t : ℕ) :\n    3*m*angularInfo A θ t ≤ 4*∑ i ∈ range t, angularGap A θ i",
+  "correspondence": "This step bounds the second moment for each fixed parameter."
+}

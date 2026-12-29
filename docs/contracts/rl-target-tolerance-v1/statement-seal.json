@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, from the desired gap to the tolerance, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix the horizon and dimension, common norm budgets and a positive requested policy gap.",
+    "Positive horizon, dimension and requested accuracy with both budgets at least one."
+  ],
+  "representation": [
+    "The numerical coefficient nine here includes the cost of recommending the policy from empirical scores.",
+    "Use the capped scale and the same coefficient nine as the conditional policy bound. Compare the squares using the chosen tolerance."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.target_tolerance": {
+      "header": "theorem target_tolerance :\n  ∀ (H d : ℕ) (B C α : ℝ), 0 < H → 0 < d → 1 ≤ B → 1 ≤ C → 0 < α →\n    let ε := targetTolerance H d B C α\n    0 < ε ∧ 9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)) ≤ α",
+      "sha256": "546f2c59b6725df965069d2d4770055b8e61b9677b82a24aca7d2cba61da6c2a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TargetTolerance.lean": "a6369212bd7845d1ef199d6425462b7cafdaa8a96eaa3617bd8ac184fd189dc6"
+  },
+  "blind_packet_sha256": "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03",
+  "packet_digests": [
+    "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03"
+  ],
+  "reviewed_statement": "def targetScale (H d : ℕ) (α : ℝ) : ℝ :=\n  min 1 (α^2 / (81 * d * (H:ℝ)^3))\n\ndef targetTolerance (H d : ℕ) (B C α : ℝ) : ℝ :=\n  let x := targetScale H d α\n  Real.sqrt (x / (3 * rankLog H d B C x))\n\ndef targetToleranceTarget : Prop :=\n  ∀ (H d : ℕ) (B C α : ℝ), 0 < H → 0 < d → 1 ≤ B → 1 ≤ C → 0 < α →\n    let ε := targetTolerance H d B C α\n    0 < ε ∧ 9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)) ≤ α",
+  "correspondence": "The cap covers large goals. No claim is made that this particular tolerance is necessary."
+}

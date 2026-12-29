@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOGISTIC-TRAINING-20261226",
+  "route": "online-learning/chapter-3/logistic-training",
+  "frontier_cell": "online-logistic-training",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Example 3.5, printed p. 26 / PDF p. 38",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+  },
+  "target": "Construct a minimizer for the right side and verify the inequality for the original risk on the left.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLogisticTraining.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.training_rate",
+    "BanditRL.OnlineTraining.example_3_5"
+  ],
+  "source_assumptions": [
+    "Finite indexed data, independent uniform draws with replacement and a policy fixed before the draws. The learner starts at zero and predicts before the new index is revealed.",
+    "Positive sample size, horizon and feature radius. All labels are binary. The policy is legal on every possible training path."
+  ],
+  "representation": [
+    "This is an empirical guarantee averaged over the training draws. The bound does not control prediction on a fresh population.",
+    "The expected loss is that of the unpenalized empirical objective at the pre-update average.",
+    "Only the comparator is penalized. A minimizer is produced as a witness."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing full-space support definition and support policy, the conversion theorem, the finite training bound and the concavity of the real logarithm. "
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.training_bound",
+      "BanditRL.OnlineTraining.quadratic_minimum",
+      "BanditRL.OnlineTraining.logistic_data"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.training_rate",
+      "BanditRL.OnlineTraining.example_3_5"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLogisticTrainingCanary.legal_tape",
+      "Tests.OnlineLogisticTrainingCanary.four_round_training",
+      "Tests.OnlineLogisticTrainingCanary.nonvacuous_minimum"
+    ],
+    "planned_consumers": [
+      "General stochastic rates, minimax lower bounds and high probability require separate results."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "First prove an arbitrary-comparator bound under a global support bound. Then substitute a minimizer for the quadratic comparison."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-logistic-training",
+    "blind_decoder": "Independent neutral_o reconstructed the eight anonymous clauses, including the quantifiers, the unpenalized left side, the attained minimum and the strict common direction.  Packet SHA256 values ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e",
+    "source_reviewer": "Independent dual_source read the printed material first and repair_source checked the qualifications separately. Both confirmed the square in the original prose as well as in the displayed formula. The preliminary plan misread the small superscript. The frozen statements remained unchanged. ",
+    "remaining_semantic_delta": "This is an empirical guarantee averaged over the training draws. The bound does not control prediction on a fresh population. The expected loss is that of the unpenalized empirical objective at the pre-update average. Only the comparator is penalized. A minimizer is produced as a witness."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "These are consequences in the fixed empirical training problem. No map between mathematical categories or new functorial structure is used.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.training_rate",
+      "BanditRL.OnlineTraining.example_3_5"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why compare with a penalized objective?",
+    "banditrlwiki": "no-change-with-reason: the existing policy and comparator definitions remain in use. The new reader pages explain the penalized comparator in Example 3.5.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Example 3.5 with positive radius and the printed squared Euclidean penalty under uniform independent training draws. The finite comparator estimate alone does not cover Remark 3.4.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLogisticTraining",
+      "python -B -m unittest tools.test_book_registry",
+      "Construct the canonical support policy on all tapes and prove the four-round training gap and the complete minimum comparison for the mixed unit pair."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLogisticTraining.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-logistic-training:ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e"
+      ],
+      "expected_information_gain": "Construct a minimizer for the right side and verify the inequality for the original risk on the left.",
+      "shared_verified_context_digest": "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The expected empirical gap is controlled by the training estimate.",
+      "selection_reason": "First prove an arbitrary-comparator bound under a global support bound. Then substitute a minimizer for the quadratic comparison."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 3.1, Example 3.5",
+        "Conversion from online to empirical risk, Theorem 3.1",
+        "Unit weights and fixed step, Example 3.2",
+        "Online subgradient descent, Algorithm 2.2"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.training_rate",
+        "BanditRL.OnlineTraining.example_3_5"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

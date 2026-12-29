@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Norm and closed orthant requirements for Corollary 7.22, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite coordinate set and a finite real exponent at least one. The orthant property uses an exponent at least two.",
+    "The orthant includes zero coordinates."
+  ],
+  "representation": [
+    "Compare the finite formula to Mathlib PiLp. Positive finite exponents survive conversion through the extended nonnegative reals.",
+    "The formula on the closed orthant agrees with the norm at half the exponent."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.power_piLp": {
+      "header": "theorem power_piLp {I : Type*} [Fintype I] {p : ℝ} (hp : 1 ≤ p) (x : I → ℝ) :\n    powerSize p x = ‖WithLp.toLp (ENNReal.ofReal p) x‖",
+      "sha256": "e02bd4e3517b3ba16cc4be4e6b444ebac08a3aa47aaad6642781fddda32caece"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_norm": {
+      "header": "theorem power_norm :\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 1 ≤ p →\n    normLaw (powerSize (I := I) p) ∧ absoluteSymmetry (powerSize (I := I) p)",
+      "sha256": "2333c50cadfb4e61dbe146c50f9dc293478d228265f8fde1cda830bf6a19989c"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_square": {
+      "header": "theorem power_square {I : Type*} [Fintype I] (p : ℝ) (x : I → ℝ) :\n    (powerSize p x)^2 = (∑ i, |x i| ^ p) ^ (2/p)",
+      "sha256": "9eb2bc54f4efd40a55e0d03980126d1476a4183ee4e803e5d7438a94d6eededf"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.orthant_half": {
+      "header": "theorem orthant_half {I : Type*} [Fintype I] (p : ℝ) (x : I → ℝ)\n    (hx : ∀ i, 0 ≤ x i) :\n    squareOrthant (powerSize p) x = powerSize (p/2) x",
+      "sha256": "633fd6e46d689ba219a9dfd45e3be58325fedd738a3aef3d12514e64f68b2567"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_orthant": {
+      "header": "theorem power_orthant :\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p →\n    orthantTriangle (powerSize (I := I) p)",
+      "sha256": "23aed16db642a5261ac2790b073675158e1e16432bacca426fc351f798c99a42"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePowerSize.lean": "38385e698dd793f0604c047a9652c965e8481fe4629a28ebd936f9fdd4501ef1"
+  },
+  "blind_packet_sha256": "7d9825bb6321f3c109bbb97b4843fdd30b3dd2e573b6bd4bf73896b926f2c1c3",
+  "packet_digests": [
+    "7d9825bb6321f3c109bbb97b4843fdd30b3dd2e573b6bd4bf73896b926f2c1c3"
+  ],
+  "reviewed_statement": "def powerSize {I : Type*} [Fintype I] (p : ℝ) (x : I → ℝ) : ℝ :=\n  (∑ i, |x i| ^ p) ^ (1 / p)\n\ndef powerNormTarget : Prop :=\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 1 ≤ p →\n    normLaw (powerSize (I := I) p) ∧ absoluteSymmetry (powerSize (I := I) p)\n\ndef powerOrthantTarget : Prop :=\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p →\n    orthantTriangle (powerSize (I := I) p)",
+  "correspondence": "An auxiliary verification for Corollary 7.22. The individual smoothness constants require a separate argument."
+}

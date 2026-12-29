@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-CONDITIONAL-RISK-20261226",
+  "route": "online-learning/chapter-3/conditional-risk",
+  "frontier_cell": "online-conditional-risk",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, Theorem 3.10, proof, printed p. 28 / PDF p. 40",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+  },
+  "target": "Derive the conditional risk identity and name the measurability assumptions on the loss and prediction.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineConditionalRisk.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineRisk.conditional_query",
+    "BanditRL.OnlineRisk.observation_filtration"
+  ],
+  "source_assumptions": [
+    "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+    "For the conditional mean use any sub-sigma algebra independent of the next draw. The filtration construction requires mutual independence of the observations through this horizon."
+  ],
+  "representation": [
+    "For the conditional identity U may use any information independent of Y. The history construction only needs independent observations and permits distinct laws.",
+    "A measurable rule on a sample history can use more information than a rule given only the historical losses."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked comparatorRegret in the shared OnlineLearning library, the independent query lemma from Theorem 3.1 and the two one-sided tails from Theorem 3.9. "
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineToBatch.independent_query",
+      "MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq",
+      "ProbabilityTheory.iIndepFun.indepFun_finset"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineRisk.conditional_query",
+      "BanditRL.OnlineRisk.observation_filtration",
+      "BanditRL.OnlineRisk.observationPast",
+      "BanditRL.OnlineRisk.population"
+    ],
+    "known_consumers": [
+      "Tests.OnlineConditionalRiskCanary.toss_measure",
+      "Tests.OnlineConditionalRiskCanary.toss_law",
+      "Tests.OnlineConditionalRiskCanary.iid",
+      "Tests.OnlineConditionalRiskCanary.unit_range",
+      "Tests.OnlineConditionalRiskCanary.two_means",
+      "Tests.OnlineConditionalRiskCanary.prediction_from_past",
+      "Tests.OnlineConditionalRiskCanary.cannot_read_current",
+      "BanditRL.OnlineRisk.unit_loss_difference",
+      "BanditRL.OnlineRisk.deviation_law"
+    ],
+    "planned_consumers": [
+      "Center each loss and form the deviation process."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Pair the prediction with a past-event indicator before using the independent query rule."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-conditional-risk",
+    "blind_decoder": "Independent neutral_o reconstructed the seven statements, the strict prefix, the risk and the two signed differences. The fixed minimizer is outside the event.  Packet SHA256 values 98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a",
+    "source_reviewer": "Independent dual_source and repair_source checked the book before consulting the blind reading. They identified the two measurability qualifications and distinguished mean risk from the risk of a mean. ",
+    "remaining_semantic_delta": "For the conditional identity U may use any information independent of Y. The history construction only needs independent observations and permits distinct laws. A measurable rule on a sample history can use more information than a rule given only the historical losses."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The proof uses set integrals, finite histories and real martingales. No categorical mapping is involved.",
+    "focus_targets": [
+      "BanditRL.OnlineRisk.conditional_query",
+      "BanditRL.OnlineRisk.observation_filtration"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does a fresh loss estimate?",
+    "banditrlwiki": "no-change-with-reason: the existing regret and martingale contracts remain in use. The reader pages explain the measurable conversion in Theorem 3.10.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Two steps of the Theorem 3.10 proof with explicit measurability and the exact strict-prefix filtration. The conditional equality holds almost surely.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineConditionalRisk",
+      "python -B -m unittest tools.test_book_registry",
+      "Verify the indexed product law for the fair bits. Check both conditional risks, the empty history and the impossibility of reading the current bit from that empty history."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineConditionalRisk.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-conditional-risk:98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a"
+      ],
+      "expected_information_gain": "Derive the conditional risk identity and name the measurability assumptions on the loss and prediction.",
+      "shared_verified_context_digest": "98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "For any event S known before Y, augment the prediction.",
+      "selection_reason": "Pair the prediction with a past-event indicator before using the independent query rule."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 3.1.2, Theorem 3.10, proof",
+        "Theorem 3.10 and the two tails of Theorem 3.9",
+        "Union bound and the convex case"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineRisk.conditional_query",
+        "BanditRL.OnlineRisk.observation_filtration"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

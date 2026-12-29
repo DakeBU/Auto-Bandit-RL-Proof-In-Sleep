@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Separate counterexample for the carrier condition in Theorem 6.26, printed p. 73 / PDF p. 85",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On the Euclidean plane, add the half squared norm to the larger of the shifted absolute first coordinate and the negative square root of the second. Assign infinite cost below the horizontal axis.",
+    "The specified extended objective.",
+    "The closed half-plane objective with its unit quadratic growth."
+  ],
+  "representation": [
+    "The example rules out inferring a convex subgradient domain from smoothness. The numerical strong Jensen inequality holds on the effective domain. The failure concerns the additional convex-set requirement in Definition 4.1.",
+    "An independent example in the Euclidean plane, defined on the closed upper half-plane with infinite cost outside. Its perturbation is a maximum of two convex functions. The signed endpoints are witnessed explicitly in the proof."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.edge_geometry": {
+      "header": "theorem edge_geometry :\n    SourceProper edgeCost ∧ SourceClosed edgeCost ∧ IsConvexExtended edgeCost ∧\n      quadraticSupports (fun x => ‖x‖) edgeCost 1",
+      "sha256": "f8809fa3c0edd048b2c154e0730d0ee65fc7682b25196eacd1b3397433a9110c"
+    },
+    "BanditRL.OnlineConvex.edge_counterexample": {
+      "header": "theorem edge_counterexample :\n  let E := EuclideanSpace ℝ (Fin 2)\n  let p := fun x : E => ‖x‖\n  let V := {x | (SourceSubdifferential edgeCost x).Nonempty}\n  SourceProper edgeCost ∧ SourceClosed edgeCost ∧ IsConvexExtended edgeCost ∧\n  quadraticSupports p edgeCost 1 ∧ smoothConjugate p edgeCost 1 ∧\n  (∃ x : E, x ∈ V ∧ -x ∈ V) ∧ (0 : E) ∉ V ∧ ¬ Convex ℝ V ∧\n  ¬ supportCurvature p edgeCost 1",
+      "sha256": "99349bb168e3fe0635653847863904b62b1d969df51c2507aea3009bc03e1311"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualEdge.lean": "6ea6fbe4912ee60f0d9dd5ec60c99c483cbd852aa03e233598b2ea39c492b373"
+  },
+  "blind_packet_sha256": "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c",
+  "packet_digests": [
+    "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c"
+  ],
+  "reviewed_statement": "def edgeCost (z : EuclideanSpace ℝ (Fin 2)) : EReal :=\n  if 0 ≤ z 1 then ((‖z‖^2 / 2 + max (|z 0| - 1) (-Real.sqrt (z 1)) : ℝ) : EReal) else ⊤\n\ndef edgeTarget : Prop :=\n  let E := EuclideanSpace ℝ (Fin 2)\n  let p := fun x : E => ‖x‖\n  let V := {x | (SourceSubdifferential edgeCost x).Nonempty}\n  SourceProper edgeCost ∧ SourceClosed edgeCost ∧ IsConvexExtended edgeCost ∧\n  quadraticSupports p edgeCost 1 ∧ smoothConjugate p edgeCost 1 ∧\n  (∃ x : E, x ∈ V ∧ -x ∈ V) ∧ (0 : E) ∉ V ∧ ¬ Convex ℝ V ∧\n  ¬ supportCurvature p edgeCost 1",
+  "correspondence": "Smoothness does not imply convexity of the domain of subgradients under the stated common assumptions. The failure concerns the convex carrier in Definition 4.1."
+}

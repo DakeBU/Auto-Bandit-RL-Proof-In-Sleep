@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-INVERSE-GEOMETRY-20261222",
+  "route": "reinforcement-learning/appendix-a/inverse-geometry",
+  "frontier_cell": "rl-inverse-geometry",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, inverse matrix estimates in the proof of A.15, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "target": "Derive the inverse Frobenius bound √d/λ and the quadratic interval from zero to 1/λ directly from the matrix constraint.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/InverseGeometry.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.Covering.dot_bound",
+    "BanditRLProof.RL.Covering.inverse_action",
+    "BanditRLProof.RL.Covering.frobenius_columns",
+    "BanditRLProof.RL.Covering.inverse_geometry"
+  ],
+  "source_assumptions": [
+    "Use real square matrices V of size d with V minus λ times the identity positive semidefinite, where λ is strictly positive. Features have Euclidean norm at most one.",
+    "Real vectors in the same finite coordinate space.",
+    "The difference V − λI is positive semidefinite and λ is positive.",
+    "A real square matrix with the Frobenius norm.",
+    "V − λI positive semidefinite and λ positive."
+  ],
+  "representation": [
+    "The ball contains every admissible inverse. A subsequent internal net keeps its centers in the admissible subset.",
+    "Use positive semidefiniteness after subtracting the scalar matrix. Enable the Frobenius norm explicitly. No invertibility or spectral bound is assumed."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing RL covering modules, OFUL confidence widths, optimistic scores, scalar regularization and inverse equation. Checked the Mathlib self-adjoint submodule, unordered pairs, matrix norms and bounded continuous functions. The OFUL scalar-identity lemma and inverse equation supply the positivity and exact inverse action. The earlier scalar bias bound controls a different quadratic norm."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.OFUL.scalarIdentity_posDef",
+      "BanditRLProof.OFUL.posDef_mulVec_nonsingInv_mulVec",
+      "Matrix.PosDef.inv",
+      "Matrix.frobenius_norm_def",
+      "abs_real_inner_le_norm"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.Covering.dot_bound",
+      "BanditRLProof.RL.Covering.inverse_action",
+      "BanditRLProof.RL.Covering.frobenius_columns",
+      "BanditRLProof.RL.Covering.inverse_geometry"
+    ],
+    "known_consumers": [
+      "Tests.InverseGeometryCanary.zero_dimension",
+      "Tests.InverseGeometryCanary.exact_floor",
+      "BanditRLProof.RL.Covering.score_perturbation",
+      "BanditRLProof.RL.Covering.value_cover"
+    ],
+    "planned_consumers": [
+      "Use the uniform inverse radius in covers for other classes with the same design constraint."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Derive a vector norm bound from the inverse equation. Apply it to individual coordinate vectors and sum the squared lengths."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-inverse-geometry",
+    "blind_decoder": "Independent neutral_o reconstructed four signatures from only the definitions, signatures and notation of packet AC20. The unit-ball feature estimates and the global Frobenius estimate follow from the same matrix floor, without a positive dimension hypothesis. Packet SHA256 values 72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095",
+    "source_reviewer": "Independent dual_source first reconstructed the source argument on printed pp. 193–194, then checked the signatures and blind reconstruction. Accepted both estimates. Self-adjointness and the lower quadratic bound are explicit.",
+    "remaining_semantic_delta": "The ball contains every admissible inverse. A subsequent internal net keeps its centers in the admissible subset. Use positive semidefiniteness after subtracting the scalar matrix. Enable the Frobenius norm explicitly. No invertibility or spectral bound is assumed."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is deterministic geometry of the fixed optimistic score family. It does not transfer a theorem between decision processes or observation models.",
+    "focus_targets": [
+      "BanditRLProof.RL.Covering.dot_bound",
+      "BanditRLProof.RL.Covering.inverse_action",
+      "BanditRLProof.RL.Covering.frobenius_columns",
+      "BanditRLProof.RL.Covering.inverse_geometry"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Bound the inverse in one direction and in every column",
+    "banditrlwiki": "no-change-with-reason: the comparison stays within the optimistic linear value class and its uniform metric.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The inverse estimates on p. 194 with the positive matrix floor as the only matrix assumption.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.InverseGeometry",
+      "python -B -m unittest tools.test_book_registry",
+      "The norm in zero dimensions and a matrix exactly at the positive floor 4I."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/InverseGeometry.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-inverse-geometry:72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+      ],
+      "expected_information_gain": "Derive the inverse Frobenius bound √d/λ and the quadratic interval from zero to 1/λ directly from the matrix constraint.",
+      "shared_verified_context_digest": "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Pair x with its image using Cauchy–Schwarz.",
+      "selection_reason": "Derive a vector norm bound from the inverse equation. Apply it to individual coordinate vectors and sum the squared lengths."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.1, inverse matrix estimates in the proof of A.15",
+        "Parameter constraints in Lemma A.15",
+        "Covering a ball by volume"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.Covering.dot_bound",
+        "BanditRLProof.RL.Covering.inverse_action",
+        "BanditRLProof.RL.Covering.frobenius_columns",
+        "BanditRLProof.RL.Covering.inverse_geometry"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

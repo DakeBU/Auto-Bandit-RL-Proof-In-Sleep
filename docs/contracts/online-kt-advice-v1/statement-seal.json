@@ -1,0 +1,50 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.6, Algorithm 13.4 and the following estimate, printed p. 220 / PDF p. 232",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=232"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At least two experts, a prior and comparator on the probability simplex.",
+    "Losses bounded coordinatewise by L. Positive L and positive integer horizon.",
+    "The additional ranking result uses a uniform prior, fractions from 1/d to 1 and arbitrary order among tied losses."
+  ],
+  "representation": [
+    "Each bet sees only the strictly earlier feedback of its own account. Zero initial mass gives zero bets.",
+    "The real-valued KL bound requires positive prior mass wherever comparator mass is positive. The general bound 2LT covers all comparators.",
+    "Negate the past coins to use the scalar loss convention. In zero-based time the denominator is t+1.",
+    "Derive the square-root estimate from the second moment. No global concavity assumption on a square root is needed.",
+    "The ranking result combines Remark 13.13 with the unnumbered estimate. It has no separate source number."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.kt_bets": {
+      "header": "theorem kt_bets (t : ℕ) (i : Fin d) :\n    bets π L g ktBettor t i =\n      coinTotal π L g ktBettor t i / ((t:ℝ)+1) *\n        (π i + ∑ j ∈ range t, coins π L g ktBettor j i * bets π L g ktBettor j i)",
+      "sha256": "cf62af55ddcca8ab12edc16a91e24dffff518ee4c3873f853686cd943df9b004"
+    },
+    "BanditRL.OnlineExperts.kt_pays": {
+      "header": "theorem kt_pays (T : ℕ) (ht : 1 ≤ T) : pays ktBettor T (logFloor T)",
+      "sha256": "a872243494d35de25044994b21d13af790c842315ac928b5488817aea84d08f7"
+    },
+    "BanditRL.OnlineExperts.kt_advice_regret": {
+      "header": "theorem kt_advice_regret (hp : π ∈ stdSimplex ℝ (Fin d)) (hl : 0 < L)\n    {T : ℕ} (ht : 1 ≤ T) (hg : ∀ t < T, ∀ i, |g t i| ≤ L)\n    (u : Fin d → ℝ) (hu : u ∈ stdSimplex ℝ (Fin d)) :\n    comparatorRegret (expertLoss g) (predict π L g ktBettor) u T ≤ 2 * L * (T:ℝ) ∧\n    (covered π u →\n      comparatorRegret (expertLoss g) (predict π L g ktBettor) u T ≤\n        L * Real.sqrt (8 * (T:ℝ) * (finiteKL u π + Real.log (T:ℝ) / 2 + 1)))",
+      "sha256": "7b70a8e6ea1dc7f20d3f8b3ad3eb22e41e2f7f77308b1956e3d685643aabb299"
+    },
+    "BanditRL.OnlineExperts.kt_rank_results": {
+      "header": "theorem kt_rank_results :   2 ≤ d → 0 < L → 1 ≤ T → (∀ t < T, ∀ i, |g t i| ≤ L) →\n  ∀ ε : ℝ, 1 / (d:ℝ) ≤ ε → ε ≤ 1 →\n  let p := predict (uniformLaw d) L g ktBettor\n  (∃ σ : Equiv.Perm (Fin d), Monotone (totalLoss g T ∘ σ)) ∧\n  (∃ j : Fin d, j.val + 1 = ⌈ε * (d:ℝ)⌉₊) ∧\n  ∀ σ : Equiv.Perm (Fin d), Monotone (totalLoss g T ∘ σ) →\n    ∀ j : Fin d, j.val + 1 = ⌈ε * (d:ℝ)⌉₊ →\n      rankRegret g p T σ j ≤ comparatorRegret (expertLoss g) p (prefixLaw σ j) T ∧\n      comparatorRegret (expertLoss g) p (prefixLaw σ j) T ≤\n        L * Real.sqrt (8 * (T:ℝ) * (Real.log ((d:ℝ) / ((j.val:ℝ)+1)) + Real.log (T:ℝ) / 2 + 1)) ∧\n      rankRegret g p T σ j ≤\n        L * Real.sqrt (8 * (T:ℝ) * (Real.log (1 / ε) + Real.log (T:ℝ) / 2 + 1))",
+      "sha256": "4b7767e3533132a2d20c21467bf20f720e0d7e304381e96d46832e652cb69bc4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineKTAdvice.lean": "b5de058e2e7a4b0d495c2b1b498e501222c4d873d952471134b0c6b8e5b92949"
+  },
+  "blind_packet_sha256": "24dab1ca4796941b691d57fe5e1d16f0bd34e12d185f2d9c1380e403ca97093e",
+  "packet_digests": [
+    "24dab1ca4796941b691d57fe5e1d16f0bd34e12d185f2d9c1380e403ca97093e",
+    "bc8aa1e2f8dc8d3e330e865a4f077d397b92435a71f1e1834a4df7b70ca91ccd"
+  ],
+  "reviewed_statement": "def ktAdviceTarget : Prop :=\n  2 ≤ d → π ∈ stdSimplex ℝ (Fin d) → 0 < L →\n  (∀ t i, bets π L g ktBettor t i =\n    coinTotal π L g ktBettor t i / ((t:ℝ)+1) *\n      (π i + ∑ j ∈ range t, coins π L g ktBettor j i * bets π L g ktBettor j i)) ∧\n  (∀ t, predict π L g ktBettor t ∈ stdSimplex ℝ (Fin d)) ∧\n  (∀ t g', (∀ j < t, g j = g' j) → predict π L g ktBettor t = predict π L g' ktBettor t) ∧\n  ∀ T : ℕ, 1 ≤ T → (∀ t < T, ∀ i, |g t i| ≤ L) →\n    pays ktBettor T (logFloor T) ∧\n    ∀ u ∈ stdSimplex ℝ (Fin d),\n      comparatorRegret (expertLoss g) (predict π L g ktBettor) u T ≤ 2 * L * (T:ℝ) ∧\n      (covered π u →\n        comparatorRegret (expertLoss g) (predict π L g ktBettor) u T ≤\n          L * Real.sqrt (8 * (T:ℝ) * (finiteKL u π + Real.log (T:ℝ) / 2 + 1)))\n\ndef ktRankTarget : Prop :=\n  2 ≤ d → 0 < L → 1 ≤ T → (∀ t < T, ∀ i, |g t i| ≤ L) →\n  ∀ ε : ℝ, 1 / (d:ℝ) ≤ ε → ε ≤ 1 →\n  let p := predict (uniformLaw d) L g ktBettor\n  (∃ σ : Equiv.Perm (Fin d), Monotone (totalLoss g T ∘ σ)) ∧\n  (∃ j : Fin d, j.val + 1 = ⌈ε * (d:ℝ)⌉₊) ∧\n  ∀ σ : Equiv.Perm (Fin d), Monotone (totalLoss g T ∘ σ) →\n    ∀ j : Fin d, j.val + 1 = ⌈ε * (d:ℝ)⌉₊ →\n      rankRegret g p T σ j ≤ comparatorRegret (expertLoss g) p (prefixLaw σ j) T ∧\n      comparatorRegret (expertLoss g) p (prefixLaw σ j) T ≤\n        L * Real.sqrt (8 * (T:ℝ) * (Real.log ((d:ℝ) / ((j.val:ℝ)+1)) + Real.log (T:ℝ) / 2 + 1)) ∧\n      rankRegret g p T σ j ≤\n        L * Real.sqrt (8 * (T:ℝ) * (Real.log (1 / ε) + Real.log (T:ℝ) / 2 + 1))",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The derived cutoff theorem expands its predicate verbatim."
+}

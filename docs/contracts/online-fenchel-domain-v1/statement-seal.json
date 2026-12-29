@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 6.15 and Example 6.16, printed p. 70 / PDF p. 82",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=82"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A proper function may take positive infinity. The scalar example uses the ordinary exponential on the whole real line.",
+    "Proper f.",
+    "Positive slope and a point distinct from log u.",
+    "The exponential on the full real line."
+  ],
+  "representation": [
+    "The pairing uses vectors of a single real inner product space. It need not exhaust the continuous dual in a general space. The properness equivalence, recovery and subgradient reciprocity retain finite dimension.",
+    "Strict inclusion is witnessed by the exponential. Other functions can have equality of the two sets."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.fenchel_domain": {
+      "header": "theorem fenchel_domain :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → EReal),\n    SourceProper f → (⋃ x, SourceSubdifferential f x) ⊆ effectiveDomain (fenchelConjugate f)",
+      "sha256": "3ba9c686ab0dbb516483e31a145f251e32b803eba35f88ca1eaecc6e7beaa3f3"
+    },
+    "BanditRL.OnlineConvex.exp_strict_peak": {
+      "header": "theorem exp_strict_peak (u : ℝ) (hu : 0 < u) (x : ℝ) (hx : x ≠ Real.log u) :\n    x*u - Real.exp x < u * Real.log u - u",
+      "sha256": "17f18c3a6b7b4e69e1aceea8f98e1b693bdb4d4a6251f554727637a08b765d08"
+    },
+    "BanditRL.OnlineConvex.exp_conjugate": {
+      "header": "theorem exp_conjugate :\n  let f : ℝ → EReal := fun x => Real.exp x\n  (∀ u : ℝ, fenchelConjugate f u =\n    if 0 < u then ((u * Real.log u - u : ℝ) : EReal) else if u = 0 then 0 else ⊤) ∧\n  (∀ u : ℝ, 0 < u → ∀ x : ℝ,\n    (∀ y : ℝ, y*u - Real.exp y ≤ x*u - Real.exp x) ↔ x = Real.log u) ∧\n  0 ∈ effectiveDomain (fenchelConjugate f) ∧\n  (∀ x : ℝ, 0 ∉ SourceSubdifferential f x ∧ deriv Real.exp x ≠ 0) ∧\n  (⋃ x, SourceSubdifferential f x) ⊂ effectiveDomain (fenchelConjugate f)",
+      "sha256": "c53c246b33d12b7fa90dba937a7bc263331956bfded32b9d52a668950149fbf3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelDomain.lean": "eeb8c1c0feee2745a301272a6957d4ae9e5a94453fda47eb0fb0595e1771b835"
+  },
+  "blind_packet_sha256": "8433775e954c727dcefbf065c3c65f33e59772d2b169195d44d3c88cc6b0f180",
+  "packet_digests": [
+    "8433775e954c727dcefbf065c3c65f33e59772d2b169195d44d3c88cc6b0f180"
+  ],
+  "reviewed_statement": "def domainTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → EReal),\n    SourceProper f → (⋃ x, SourceSubdifferential f x) ⊆ effectiveDomain (fenchelConjugate f)\n\ndef expTarget : Prop :=\n  let f : ℝ → EReal := fun x => Real.exp x\n  (∀ u : ℝ, fenchelConjugate f u =\n    if 0 < u then ((u * Real.log u - u : ℝ) : EReal) else if u = 0 then 0 else ⊤) ∧\n  (∀ u : ℝ, 0 < u → ∀ x : ℝ,\n    (∀ y : ℝ, y*u - Real.exp y ≤ x*u - Real.exp x) ↔ x = Real.log u) ∧\n  0 ∈ effectiveDomain (fenchelConjugate f) ∧\n  (∀ x : ℝ, 0 ∉ SourceSubdifferential f x ∧ deriv Real.exp x ≠ 0) ∧\n  (⋃ x, SourceSubdifferential f x) ⊂ effectiveDomain (fenchelConjugate f)",
+  "correspondence": "Corollary 6.15 uses a proper function. The strict inclusion is an example specific to the exponential. Existence of a maximizer at a general boundary point remains open."
+}

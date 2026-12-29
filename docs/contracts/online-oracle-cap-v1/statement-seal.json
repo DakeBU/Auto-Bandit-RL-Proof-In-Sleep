@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 4.2.3, tuning the fixed step, printed p. 44 / PDF p. 56",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=56"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The self-bound coefficient s and free tuning parameter α are positive. The total comparator loss L is nonnegative. Let A stand for the initial squared distance in the application.",
+    "All divisions use a positive denominator on their active branch."
+  ],
+  "representation": [
+    "This selection requires the total comparator cost in advance.",
+    "A separate zero-cost case implements the finite cap without an infinite candidate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.oracle_feasible": {
+      "header": "theorem oracle_feasible (s L α : ℝ) (hs : 0 < s) (hl : 0 ≤ L) (ha : 0 < α) :\n    0 < fixedOracle s L α ∧ fixedOracle s L α * s ≤ 1 / 2",
+      "sha256": "9a146d4e9643229653675c0bebba09baf9e8d93b2144c4ff2ad388ca1203852f"
+    },
+    "BanditRL.OnlineSmallLoss.oracle_uncapped": {
+      "header": "theorem oracle_uncapped (s L α A : ℝ) (hs : 0 < s) (hl : 0 < L) (ha : 0 < α) :\n    2 * (α / Real.sqrt (2 * s * L)) * s * L + A / (α / Real.sqrt (2 * s * L)) =\n      (A / α + α) * Real.sqrt (2 * s * L)",
+      "sha256": "9f053804a2af2e95d1c1ec2e9806af4e5cb7d311b47d97e4a502b0ee3b44bcf9"
+    },
+    "BanditRL.OnlineSmallLoss.oracle_envelope": {
+      "header": "theorem oracle_envelope (s L α A : ℝ) (hs : 0 < s) (hl : 0 ≤ L) (ha : 0 < α) :\n    2 * fixedOracle s L α * s * L + A / fixedOracle s L α ≤\n      max ((A / α + α) * Real.sqrt (2 * s * L)) (2 * s * (A + α^2))",
+      "sha256": "e3c2c741fd0bd930e59d3209d5f766bb6540802f43d5e01ae094a4b73a9bc255"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineOracleCap.lean": "38f82c6b2af958cbd8d0f2167a1f68ca79c1fd481f88fd019ec0baaa1c9c2a94"
+  },
+  "blind_packet_sha256": "9e214ab00e24ceedf5d24a89318e202dd68d1091b65bec50a56eafbf277765c3",
+  "packet_digests": [
+    "9e214ab00e24ceedf5d24a89318e202dd68d1091b65bec50a56eafbf277765c3"
+  ],
+  "reviewed_statement": "theorem oracle_feasible (s L α : ℝ) (hs : 0 < s) (hl : 0 ≤ L) (ha : 0 < α) :\n    0 < fixedOracle s L α ∧ fixedOracle s L α * s ≤ 1 / 2\n\ntheorem oracle_uncapped (s L α A : ℝ) (hs : 0 < s) (hl : 0 < L) (ha : 0 < α) :\n    2 * (α / Real.sqrt (2 * s * L)) * s * L + A / (α / Real.sqrt (2 * s * L)) =\n      (A / α + α) * Real.sqrt (2 * s * L)\n\ntheorem oracle_envelope (s L α A : ℝ) (hs : 0 < s) (hl : 0 ≤ L) (ha : 0 < α) :\n    2 * fixedOracle s L α * s * L + A / fixedOracle s L α ≤\n      max ((A / α + α) * Real.sqrt (2 * s * L)) (2 * s * (A + α^2))",
+  "correspondence": "The original two expressions match at the threshold."
+}

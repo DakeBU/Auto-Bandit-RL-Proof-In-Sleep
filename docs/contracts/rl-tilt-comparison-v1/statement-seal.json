@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The comparator identity in the proof of Theorem 10.8, printed p. 127 / PDF p. 139",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let p and q be softmax rows. An exponential tilt multiplies p by exp(cQ) and divides by a common sum Z. The comparator u is held fixed.",
+    "The fixed comparator need not itself be a softmax row."
+  ],
+  "representation": [
+    "To apply the identity to a particular state, first show that its new probabilities follow this tilt.",
+    "A tilt is conditional on the probability update."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.tilt_log_ratio": {
+      "header": "theorem tilt_log_ratio {A : Type*} [Fintype A] [Nonempty A]\n    (z w Q : A → ℝ) (c : ℝ)\n    (ht : ∀ a, softmaxProbability w a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c) (a : A) :\n    Real.log (softmaxProbability w a / softmaxProbability z a) =\n      c * Q a - Real.log (rowPartition z Q c)",
+      "sha256": "09bf779ced719a5a5442d38366e8a75bcd2d70c9025b42e37f61f0a456cc02b9"
+    },
+    "BanditRLProof.PolicyGradient.tilt_KL_drop": {
+      "header": "theorem tilt_KL_drop {A : Type*} [Fintype A] [Nonempty A]\n    (z w : A → ℝ)\n    (u : A → ℝ) (hu : ∀ a, 0 ≤ u a) :\n    actionKL u z - actionKL u w =\n      ∑ a, u a * Real.log (softmaxProbability w a / softmaxProbability z a)",
+      "sha256": "1f2b2094f732780c4512c18d1c44e2b56df2ba6a6a014b345a821cfc7142a357"
+    },
+    "BanditRLProof.PolicyGradient.tilt_comparator_identity": {
+      "header": "theorem tilt_comparator_identity {A : Type*} [Fintype A] [Nonempty A]\n    (z w Q : A → ℝ) (c : ℝ)\n    (ht : ∀ a, softmaxProbability w a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c)\n    (u : A → ℝ) (hu : ∀ a, 0 ≤ u a) (hs : ∑ a, u a = 1) :\n    c * (∑ a, u a * Q a) =\n      actionKL u z - actionKL u w + Real.log (rowPartition z Q c)",
+      "sha256": "c6337266f560262528345f7d27dd8f3bbcabb89f928b5cb53210a2c96c0f2f5a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TiltComparison.lean": "6044a8d8f526dd0175c030ce2d38a45167d12210a5cedada00d437e81d8d46ef"
+  },
+  "blind_packet_sha256": "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac",
+  "packet_digests": [
+    "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac"
+  ],
+  "reviewed_statement": "theorem tilt_log_ratio {A : Type*} [Fintype A] [Nonempty A]\n    (z w Q : A → ℝ) (c : ℝ)\n    (ht : ∀ a, softmaxProbability w a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c) (a : A) :\n    Real.log (softmaxProbability w a / softmaxProbability z a) =\n      c * Q a - Real.log (rowPartition z Q c)\n\ntheorem tilt_KL_drop {A : Type*} [Fintype A] [Nonempty A]\n    (z w : A → ℝ)\n    (u : A → ℝ) (hu : ∀ a, 0 ≤ u a) :\n    actionKL u z - actionKL u w =\n      ∑ a, u a * Real.log (softmaxProbability w a / softmaxProbability z a)\n\ntheorem tilt_comparator_identity {A : Type*} [Fintype A] [Nonempty A]\n    (z w Q : A → ℝ) (c : ℝ)\n    (ht : ∀ a, softmaxProbability w a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c)\n    (u : A → ℝ) (hu : ∀ a, 0 ≤ u a) (hs : ∑ a, u a = 1) :\n    c * (∑ a, u a * Q a) =\n      actionKL u z - actionKL u w + Real.log (rowPartition z Q c)",
+  "correspondence": "This calculation does not supply the state visitation premise."
+}

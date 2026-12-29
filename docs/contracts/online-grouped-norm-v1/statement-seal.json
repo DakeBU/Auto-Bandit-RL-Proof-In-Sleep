@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definitions 7.18 and 7.19, and a correction to the intervening assertion, printed p. 115 / PDF p. 127",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The definition takes a norm on each real column and an outer norm on the vector of column sizes.",
+    "For the correction the outer norm is invariant under signs and permutations. The coordinate index set is finite."
+  ],
+  "representation": [
+    "Represent the columns by a function into a real vector space. The scalar counterexample uses two Boolean labels.",
+    "Absolute symmetry is a predicate on any real-valued coordinate function. Both inputs of the counterexample satisfy the four norm laws."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.skew_norm": {
+      "header": "theorem skew_norm : normLaw skewSize",
+      "sha256": "efd5afeb387c64908bb313e69c23a0bba39dc40618984bda1c80af0c4b4c79ab"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.skew_failure": {
+      "header": "theorem skew_failure :\n  normLaw (fun x : ℝ => |x|) ∧ normLaw skewSize ∧ ¬ absoluteSymmetry skewSize ∧\n    ∃ X Y : Bool → ℝ, grouped (fun x : ℝ => |x|) skewSize X = 2 ∧\n      grouped (fun x : ℝ => |x|) skewSize Y = 2 ∧\n      grouped (fun x : ℝ => |x|) skewSize (X+Y) = 6 ∧\n      ¬ normLaw (grouped (fun x : ℝ => |x|) skewSize)",
+      "sha256": "43908778bc8f4feb373dca995e4201d8292b7d4e738b6a28537351a0bd2e883a"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.shrink_one": {
+      "header": "theorem shrink_one {I : Type*} {q : (I → ℝ) → ℝ} (hq : normLaw q)\n    (hs : absoluteSymmetry q) (x y : I → ℝ) (i : I) (h : |x i| ≤ |y i|)\n    (he : ∀ j, j ≠ i → x j = y j) : q x ≤ q y",
+      "sha256": "dc1b1ace0106d39ba9b62d35ca90434accc72636d0f9598aefdf46e8460a7b50"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.coordinate_mono": {
+      "header": "theorem coordinate_mono :\n  ∀ {I : Type*} [Fintype I] {q : (I → ℝ) → ℝ}, normLaw q → absoluteSymmetry q →\n    ∀ x y : I → ℝ, (∀ i, |x i| ≤ |y i|) → q x ≤ q y",
+      "sha256": "c8ec57a67f3cfb5f40cd34d95b2378ec871f3eb95ab0ecf10b1ed2f0cb49e4fb"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.grouped_norm": {
+      "header": "theorem grouped_norm :\n  ∀ {I E : Type*} [Fintype I] [AddCommGroup E] [Module ℝ E]\n    {p : E → ℝ} {q : (I → ℝ) → ℝ}, normLaw p → normLaw q →\n    absoluteSymmetry q → normLaw (grouped p q)",
+      "sha256": "57351580c3d2b2d55aeb04c82d9ab526d18d3be2b69917918b2e92eb8e03722b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGroupedNorm.lean": "e4a4d56c982deedb1d42c961b77d923051b3d22a7f09996db60c9efbb1ae2d58"
+  },
+  "blind_packet_sha256": "afd884de040c2eeadc3ce9c0ae4aa21bbb0c7b412c5ed78cfb67837d4a125ae1",
+  "packet_digests": [
+    "afd884de040c2eeadc3ce9c0ae4aa21bbb0c7b412c5ed78cfb67837d4a125ae1"
+  ],
+  "reviewed_statement": "def normLaw {E : Type*} [AddCommGroup E] [Module ℝ E] (p : E → ℝ) : Prop :=\n  (∀ x, 0 ≤ p x) ∧ (∀ x, p x = 0 ↔ x = 0) ∧\n  (∀ r : ℝ, ∀ x, p (r • x) = |r| * p x) ∧\n  ∀ x y, p (x+y) ≤ p x + p y\n\ndef grouped {I E : Type*} (p : E → ℝ) (q : (I → ℝ) → ℝ) (X : I → E) :=\n  q (fun i => p (X i))\n\ndef absoluteSymmetry {I : Type*} (q : (I → ℝ) → ℝ) : Prop :=\n  ∀ (σ : Equiv.Perm I) (s : I → ℝ), (∀ i, |s i| = 1) →\n    ∀ x : I → ℝ, q (fun i => s i * x (σ i)) = q x\n\ndef skewSize (x : Bool → ℝ) := 2 * |x false - x true| + |x false| + |x true|\n\ndef skewTarget : Prop :=\n  normLaw (fun x : ℝ => |x|) ∧ normLaw skewSize ∧ ¬ absoluteSymmetry skewSize ∧\n    ∃ X Y : Bool → ℝ, grouped (fun x : ℝ => |x|) skewSize X = 2 ∧\n      grouped (fun x : ℝ => |x|) skewSize Y = 2 ∧\n      grouped (fun x : ℝ => |x|) skewSize (X+Y) = 6 ∧\n      ¬ normLaw (grouped (fun x : ℝ => |x|) skewSize)\n\ndef coordinateTarget : Prop :=\n  ∀ {I : Type*} [Fintype I] {q : (I → ℝ) → ℝ}, normLaw q → absoluteSymmetry q →\n    ∀ x y : I → ℝ, (∀ i, |x i| ≤ |y i|) → q x ≤ q y\n\ndef groupTarget : Prop :=\n  ∀ {I E : Type*} [Fintype I] [AddCommGroup E] [Module ℝ E]\n    {p : E → ℝ} {q : (I → ℝ) → ℝ}, normLaw p → normLaw q →\n    absoluteSymmetry q → normLaw (grouped p q)",
+  "correspondence": "The unqualified sentence following Definition 7.18 fails. Absolute symmetry of the outer norm suffices. Necessity is not asserted."
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-ASCENT-SCALE-20261227",
+  "route": "reinforcement-learning/chapter-10/ascent-scale",
+  "frontier_cell": "rl-ascent-scale",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The row coefficient of (10.3), printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "target": "Recover both bounds and identify precisely where a positive floor is available.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/AscentScale.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.ascent_scale",
+    "BanditRLProof.PolicyGradient.ascent_row_entry"
+  ],
+  "source_assumptions": [
+    "A finite discounted process, a fixed training law and a stationary policy for the coefficient bound. The iteration uses free logits and the exact training return.",
+    "The coefficient estimate requires a nonnegative step."
+  ],
+  "representation": [
+    "The coefficient floor controls one state. It provides no uniform lower bound for the actions.",
+    "Use the normalized visit mass once and the unnormalized training objective."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the exact derivative and trajectory, the row comparison, the fixed-comparator limit theorem and the calibrated visit bounds."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.visit_lower",
+      "BanditRLProof.PolicyGradient.visit_interval",
+      "BanditRLProof.PolicyGradient.gradient_trajectory_entry"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.ascent_scale",
+      "BanditRLProof.PolicyGradient.ascent_row_entry"
+    ],
+    "known_consumers": [
+      "Tests.AscentScaleCanary.mark_range",
+      "Tests.AscentScaleCanary.endpoint_hit",
+      "Tests.AscentScaleCanary.endpoint_miss",
+      "Tests.AscentScaleCanary.untouched",
+      "Tests.AscentScaleCanary.reached_scale"
+    ],
+    "planned_consumers": [
+      "Supply a positive lower bound for the row argument."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the action probability outside the common coefficient."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-ascent-scale",
+    "blind_decoder": "Independent reader neutral_o identified the coefficient, old and new rows, monotonicity, conditional advantage limit and the interval open at zero. Packet SHA256 values 859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e",
+    "source_reviewer": "Independent reviewers dual_source and repair_source checked the source and all six targets, the positive-step qualification and the absence of an assumed lower bound on action probabilities.",
+    "remaining_semantic_delta": "The coefficient floor controls one state. It provides no uniform lower bound for the actions. Use the normalized visit mass once and the unnormalized training objective."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Each state has a positive coefficient floor. Bounded and centered advantages permit a reciprocal weight comparison. Value limits then agree with the full-history benchmark.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.ascent_scale",
+      "BanditRLProof.PolicyGradient.ascent_row_entry"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which part of the update stays away from zero?",
+    "banditrlwiki": "no-change-with-reason: Use exact return derivatives, monotone state values and a reciprocal weight comparison to derive the value limit omitted in the book. Strict positivity is explicit. The printed step ceiling is retained.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The row equality comes directly from the coordinate update.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.AscentScale",
+      "python -B -m unittest tools.test_book_registry",
+      "Use two absorbing states at zero discount. Check the reached coefficient and prove that the other row never changes."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/AscentScale.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-ascent-scale:859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e"
+      ],
+      "expected_information_gain": "Recover both bounds and identify precisely where a positive floor is available.",
+      "shared_verified_context_digest": "859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Bracket the normalized mass.",
+      "selection_reason": "Keep the action probability outside the common coefficient."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The row coefficient of (10.3)",
+        "Discounted visit lower bound",
+        "Tabular softmax"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.ascent_scale",
+        "BanditRLProof.PolicyGradient.ascent_row_entry"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

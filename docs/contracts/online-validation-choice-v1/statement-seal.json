@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, Theorem 3.17, printed p. 31 / PDF p. 43",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a finite nonempty list fixed before T independent validation observations, with T positive. All losses lie in the unit interval and are measurable at each fixed decision. The confidence parameter lies strictly between zero and one.",
+    "The list is fixed before observing validation data. The event is built before any rule for resolving ties."
+  ],
+  "representation": [
+    "The proof constructs a measurable event of simultaneous validity. A particular measurable algorithm for breaking ties is a separate construction.",
+    "The minimum is an attained finite infimum. Arbitrary decision types include the Euclidean case."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.validation_radius": {
+      "header": "theorem validation_radius {T n : ℕ} (hT : 0 < T) (hn : 0 < n) (δ : ℝ) (hδ : 0 < δ) (hlt : δ < 1) :\n    let ε := 2 * Real.sqrt (2 * Real.log (2 * n / δ) / T)\n    0 ≤ ε ∧ 2 * n * Real.exp (-ε^2 * T / 8) = δ",
+      "sha256": "2ee3bd161f1e3d003d067306e58eeb32bb8130a4268a36bc7126cd073dfe8b63"
+    },
+    "BanditRL.OnlineRisk.theorem_3_17": {
+      "header": "theorem theorem_3_17 {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P) (hl : ∀ t < T, P.map (Z t) = ρ)\n    (hT : 0 < T)\n    (S : Finset V) (sne : S.Nonempty) (δ : ℝ) (hδ : 0 < δ) (hlt : δ < 1) :\n    let ε := 2 * Real.sqrt (2 * Real.log (2 * S.card / δ) / T)\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ P.real E ∧\n      ∀ ω ∈ E, let a := sampleRisk f (observationPast Z T ω)\n               (∃ y ∈ S, ∀ x ∈ S, a y ≤ a x) ∧\n                 ∀ y ∈ S, (∀ x ∈ S, a y ≤ a x) →\n                   population ρ f y ≤ S.inf' sne (population ρ f) + ε",
+      "sha256": "b9193e8e435d1fd55538623ceeca3a7aac92245931f0f7c10d598ce2e67ecb0d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineValidation.lean": "39e68cbd6203de6b70af95720cfaa6ebcc76d79cf5a1518f2f6cfccca2e22035"
+  },
+  "blind_packet_sha256": "8a6c01739677fda3295e811bef80adca1493740d4d0f513f1c875bf4a3c744c7",
+  "packet_digests": [
+    "8a6c01739677fda3295e811bef80adca1493740d4d0f513f1c875bf4a3c744c7"
+  ],
+  "reviewed_statement": "theorem validation_radius {T n : ℕ} (hT : 0 < T) (hn : 0 < n) (δ : ℝ) (hδ : 0 < δ) (hlt : δ < 1) :\n    let ε := 2 * Real.sqrt (2 * Real.log (2 * n / δ) / T)\n    0 ≤ ε ∧ 2 * n * Real.exp (-ε^2 * T / 8) = δ\n\ntheorem theorem_3_17 {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P) (hl : ∀ t < T, P.map (Z t) = ρ)\n    (hT : 0 < T)\n    (S : Finset V) (sne : S.Nonempty) (δ : ℝ) (hδ : 0 < δ) (hlt : δ < 1) :\n    let ε := 2 * Real.sqrt (2 * Real.log (2 * S.card / δ) / T)\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ P.real E ∧\n      ∀ ω ∈ E, let a := sampleRisk f (observationPast Z T ω)\n               (∃ y ∈ S, ∀ x ∈ S, a y ≤ a x) ∧\n                 ∀ y ∈ S, (∀ x ∈ S, a y ≤ a x) →\n                   population ρ f y ≤ S.inf' sne (population ρ f) + ε",
+  "correspondence": "Theorem 3.17 with explicit nonempty set and sample conditions. The subsequent training and validation split is a different claim."
+}

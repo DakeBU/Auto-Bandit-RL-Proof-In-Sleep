@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 13.16 and the bound after Algorithm 13.5, printed p. 223 / PDF p. 235",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=235"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Countable pool with a finite nonempty active set each round. Positive summable initial capitals and positive scale.",
+    "Bounded active loss span. Any nonnegative comparator sequence, including those with divergent sum."
+  ],
+  "representation": [
+    "Natural indices. Only a finite union through the horizon is used to exchange sums in the proof.",
+    "An explicit summability result for comparator costs prevents any use of a default value for divergent sums. The full series of capital remains."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.stream_past": {
+      "header": "theorem stream_past (S' : ℕ → Finset ℕ) (g' : ℕ → ℕ → ℝ) (t : ℕ)\n    (h : ∀ j < t, S j = S' j ∧ g j = g' j) :\n    streamStake ε R S g t = streamStake ε R S' g' t ∧\n    (S t = S' t → streamPlay ε R S g t = streamPlay ε R S' g' t)",
+      "sha256": "96b66547480d37603d13ccd06f88b1f54d869a02b0a4c421c1117458c33e1eb6"
+    },
+    "BanditRL.OnlineExperts.stream_round": {
+      "header": "theorem stream_round (t : ℕ) (hr : 0 < R) (hs : (S t).Nonempty)\n    (h : ∀ i ∈ S t, ∀ j ∈ S t, g t i - g t j ≤ R) :\n    let p := streamPlay ε R S g\n    let z := streamStake ε R S g\n    let f := streamSlopes ε R S g\n    let y := streamFeed ε R S g\n    (∑ i ∈ S t, p t i) = 1 ∧ ∀ i,\n      0 ≤ p t i ∧ (i ∉ S t → p t i = 0) ∧\n      z t i = -(∑ j ∈ range t, f i j) / (((ticks (f i) t : ℝ)+1)*R) *\n        (ε i - ∑ j ∈ range t, f i j / R * z j i) ∧\n      y t i = localSignal (S t) (g t) (p t) i ∧\n      f i t = raySlope (z t i) (y t i) ∧ |f i t| ≤ R ∧ (i ∉ S t → f i t = 0)",
+      "sha256": "60f8ad235c2ec60ce51c4e880ff97643b1d8fae5c294d6e40b30604c0fc4edb2"
+    },
+    "BanditRL.OnlineExperts.visited_charge": {
+      "header": "theorem visited_charge (ε u : ℕ → ℝ) (S : ℕ → Finset ℕ) (T : ℕ) :\n    Summable (fun i => charge (ε i) (u i) (visits S T i)) ∧\n    (∑' i, charge (ε i) (u i) (visits S T i)) =\n      ∑ i ∈ visited S T, charge (ε i) (u i) (visits S T i)",
+      "sha256": "ff67c928c655444f9761bf5c83f2673ecd57f8bdd622028ea8c92dc43927e706"
+    },
+    "BanditRL.OnlineExperts.stream_cost": {
+      "header": "theorem stream_cost (hc : ∀ i, 0 < ε i) (he : Summable ε) (hr : 0 < R) (T : ℕ)\n    (hb : ∀ t < T, ∀ i, |streamSlopes ε R S g i t| ≤ R) (u : ℕ → ℝ) (hu : ∀ i, 0 ≤ u i) :\n    let p := streamPlay ε R S g\n    (∑ t ∈ range T, ∑ i ∈ S t, u i * (localMean (S t) (g t) (p t) - g t i)) ≤\n      R * (∑' i, charge (ε i) (u i) (visits S T i)) + R * ∑' i, ε i",
+      "sha256": "84c6faf2d08313f04672d1db156e60496dc5f62e099e9b69dc8c873779fa2906"
+    },
+    "BanditRL.OnlineExperts.stream_results": {
+      "header": "theorem stream_results :\n  (∀ (S' : ℕ → Finset ℕ) (g' : ℕ → ℕ → ℝ) (t : ℕ),\n    (∀ j < t, S j = S' j ∧ g j = g' j) →\n    streamStake ε R S g t = streamStake ε R S' g' t ∧\n    (S t = S' t → streamPlay ε R S g t = streamPlay ε R S' g' t)) ∧\n  ((∀ i, 0 < ε i) → Summable ε → 0 < R → ∀ T : ℕ,\n    (∀ t < T, (S t).Nonempty) →\n    (∀ t < T, ∀ i ∈ S t, ∀ j ∈ S t, g t i - g t j ≤ R) →\n    let p := streamPlay ε R S g\n    let z := streamStake ε R S g\n    let f := streamSlopes ε R S g\n    let y := streamFeed ε R S g\n    (∀ t < T, (∑ i ∈ S t, p t i) = 1 ∧ ∀ i,\n      0 ≤ p t i ∧ (i ∉ S t → p t i = 0) ∧\n      z t i = -(∑ j ∈ range t, f i j) / (((ticks (f i) t : ℝ)+1)*R) *\n        (ε i - ∑ j ∈ range t, f i j / R * z j i) ∧\n      y t i = localSignal (S t) (g t) (p t) i ∧\n      f i t = raySlope (z t i) (y t i) ∧ |f i t| ≤ R ∧ (i ∉ S t → f i t = 0)) ∧\n    (∀ i, (ticks (f i) T : ℝ) ≤ visits S T i) ∧\n    ∀ u : ℕ → ℝ, (∀ i, 0 ≤ u i) →\n      Summable (fun i => charge (ε i) (u i) (visits S T i)) ∧\n      (∑ t ∈ range T, ∑ i ∈ S t, u i * (localMean (S t) (g t) (p t) - g t i)) ≤\n        R * (∑' i, charge (ε i) (u i) (visits S T i)) + R * ∑' i, ε i)",
+      "sha256": "d9a739bbc13e2e4e003bf9bc585b24f6bf81837cc156f8e6f0dfc003f4096016"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineCountableKT.lean": "be202bc53ed0cc25dd6fc1d38092af601641bd8a9b6b44b0dbb1362ceb5e12f3"
+  },
+  "blind_packet_sha256": "12b9818ea06f044ba17a11bc451c48ae594ff46a624a25ab48fed73d0ec5390a",
+  "packet_digests": [
+    "12b9818ea06f044ba17a11bc451c48ae594ff46a624a25ab48fed73d0ec5390a"
+  ],
+  "reviewed_statement": "def streamTarget : Prop :=\n  (∀ (S' : ℕ → Finset ℕ) (g' : ℕ → ℕ → ℝ) (t : ℕ),\n    (∀ j < t, S j = S' j ∧ g j = g' j) →\n    streamStake ε R S g t = streamStake ε R S' g' t ∧\n    (S t = S' t → streamPlay ε R S g t = streamPlay ε R S' g' t)) ∧\n  ((∀ i, 0 < ε i) → Summable ε → 0 < R → ∀ T : ℕ,\n    (∀ t < T, (S t).Nonempty) →\n    (∀ t < T, ∀ i ∈ S t, ∀ j ∈ S t, g t i - g t j ≤ R) →\n    let p := streamPlay ε R S g\n    let z := streamStake ε R S g\n    let f := streamSlopes ε R S g\n    let y := streamFeed ε R S g\n    (∀ t < T, (∑ i ∈ S t, p t i) = 1 ∧ ∀ i,\n      0 ≤ p t i ∧ (i ∉ S t → p t i = 0) ∧\n      z t i = -(∑ j ∈ range t, f i j) / (((ticks (f i) t : ℝ)+1)*R) *\n        (ε i - ∑ j ∈ range t, f i j / R * z j i) ∧\n      y t i = localSignal (S t) (g t) (p t) i ∧\n      f i t = raySlope (z t i) (y t i) ∧ |f i t| ≤ R ∧ (i ∉ S t → f i t = 0)) ∧\n    (∀ i, (ticks (f i) T : ℝ) ≤ visits S T i) ∧\n    ∀ u : ℕ → ℝ, (∀ i, 0 ≤ u i) →\n      Summable (fun i => charge (ε i) (u i) (visits S T i)) ∧\n      (∑ t ∈ range T, ∑ i ∈ S t, u i * (localMean (S t) (g t) (p t) - g t i)) ≤\n        R * (∑' i, charge (ε i) (u i) (visits S T i)) + R * ∑' i, ε i)",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The history counterexample and stationary restriction are separately reconstructed where applicable."
+}

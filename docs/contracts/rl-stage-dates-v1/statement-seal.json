@@ -1,0 +1,40 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.3, equation (1.8) and greedy policies, printed p. 15 / PDF p. 27",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Known time-dependent probability transitions and deterministic measurable rewards in [0,1].",
+    "Positive horizon and nonempty action set. The model definition on p. 9 allows infinite spaces.",
+    "Maximizing actions in (1.8) and greedy choice on p. 15. No general measurable selection condition is supplied there."
+  ],
+  "representation": [
+    "The library indexes n remaining decisions and reads reward, transition and policy at n minus one. All three are reversed together.",
+    "With arbitrary actions, recursion equality uses suprema and totalized integrals. To interpret optimal values we require measurable envelopes and a measurable exact selector. An infinite discrete test has no maximizing action.",
+    "Finite nonempty actions supply both conditions. Every measurable tie choice is allowed. General measurable states and fixed padded histories retain forced starts outside the support."
+  ],
+  "signatures": {
+    "BanditRLProof.StageControl.switch_seed": {
+      "header": "theorem switch_seed [Nonempty A] : datesAgree M H",
+      "sha256": "e53263e204b370f7ef3843df74a35bb0d796fddb5d23fe0f37dd7c3ce89659be"
+    },
+    "BanditRLProof.StageControl.greedy_dates": {
+      "header": "theorem greedy_dates [Nonempty A] (hH : 0 < H)\n    (hm : ∀ h ≤ H, Measurable (envelope (atStage M H h)))\n    (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (hg : chooses M H f) : achieves M H f hf",
+      "sha256": "0c9e9400605152651a4a47f70563b452b2f67cb814491c82522cd86746313e00"
+    },
+    "BanditRLProof.StageControl.finite_dates": {
+      "header": "theorem finite_dates [Finite A] [Nonempty A] (hH : 0 < H) :\n    (∀ h ≤ H, ∀ s, IsGreatest (Set.range (fun a => atStage M H h (s,a)))\n        (envelope (atStage M H h) s)) ∧\n      (∃ f, (∀ h, Measurable (f h)) ∧ chooses M H f) ∧\n      ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n        chooses M H f → achieves M H f hf",
+      "sha256": "19a5decb1927a83cd78f6baa4a7c8dea0c13c70ed48a66cdfadcc67db3ad65e1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StageDates.lean": "c99a82bafe159d9a8ed2fd279d837ea3277d1bc423cc5d37e8c3e99ff27c8ae1"
+  },
+  "blind_packet_sha256": "5208583e5b516f0e5350b4361bacd43fef769dccdf482586ec9024000198cf14",
+  "reviewed_statement": "def chronoTarget : Prop :=\n  Nonempty A → 0 < H →\n    datesAgree M H ∧\n    ((∀ h ≤ H, Measurable (envelope (atStage M H h))) →\n      ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n        chooses M H f → achieves M H f hf) ∧\n    (Finite A →\n      (∀ h ≤ H, ∀ s, IsGreatest (Set.range (fun a => atStage M H h (s,a)))\n        (envelope (atStage M H h) s)) ∧\n      (∃ f, (∀ h, Measurable (f h)) ∧ chooses M H f) ∧\n      ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n        chooses M H f → achieves M H f hf)",
+  "correspondence": "The integration audit rebuilds the complete reviewed proposition from the exported declarations."
+}

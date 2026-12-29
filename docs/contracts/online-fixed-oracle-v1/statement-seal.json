@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 4.2.3, fourth fixed-rate display, printed p. 44 / PDF p. 56",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=56"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the projected subgradient policy with nonnegative self-bounded losses. The zero-loss case permits any positive rate satisfying the half condition. The tuned case uses positive s and α.",
+    "Fix the comparator before the oracle calculation."
+  ],
+  "representation": [
+    "The tuned result does not equip the learner with future information. It analyzes a run whose rate already depends on that information.",
+    "The legality premise and the regret expression refer to the same selected trajectory."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.fixed_zero_loss": {
+      "header": "theorem fixed_zero_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (hη : 0 < η) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) (hr : η * s ≤ 1 / 2)\n    (hz : ∀ t < T, loss t u = 0) :\n    (∑ t ∈ range T, (loss t (output V (fun _ => η) loss x₁ p t)).toReal) ≤ ‖u - x₁‖ ^ 2 / η",
+      "sha256": "d2806576d2223bd3f34270609b5aa6540a4a21fb4b65ee937d9fb864875619b5"
+    },
+    "BanditRL.OnlineSmallLoss.fixed_oracle_bound": {
+      "header": "theorem fixed_oracle_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (s α : ℝ) (hs : 0 < s) (ha : 0 < α)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (u : E) (hu : u ∈ V.carrier)\n    (hg : LegalFeedback V (fun _ => fixedOracle s (∑ t ∈ range T, (loss t u).toReal) α) loss x₁ p T) :\n    regret V (fun _ => fixedOracle s (∑ t ∈ range T, (loss t u).toReal) α) loss x₁ p u T ≤\n      max ((‖u - x₁‖ ^ 2 / α + α) * Real.sqrt (2 * s * (∑ t ∈ range T, (loss t u).toReal)))\n        (2 * s * (‖u - x₁‖ ^ 2 + α^2))",
+      "sha256": "425dd19c5ebe5d58a6a1e3be5c1725e1a49444edc0e7b5cddacd76934751b12b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFixedOracle.lean": "de2042f20134ccc33339f7949a9d6f06f8445cc330b57cba07d83bcdbf91a91e"
+  },
+  "blind_packet_sha256": "9e214ab00e24ceedf5d24a89318e202dd68d1091b65bec50a56eafbf277765c3",
+  "packet_digests": [
+    "9e214ab00e24ceedf5d24a89318e202dd68d1091b65bec50a56eafbf277765c3"
+  ],
+  "reviewed_statement": "theorem fixed_zero_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (hη : 0 < η) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) (hr : η * s ≤ 1 / 2)\n    (hz : ∀ t < T, loss t u = 0) :\n    (∑ t ∈ range T, (loss t (output V (fun _ => η) loss x₁ p t)).toReal) ≤ ‖u - x₁‖ ^ 2 / η\n\ntheorem fixed_oracle_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (s α : ℝ) (hs : 0 < s) (ha : 0 < α)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (u : E) (hu : u ∈ V.carrier)\n    (hg : LegalFeedback V (fun _ => fixedOracle s (∑ t ∈ range T, (loss t u).toReal) α) loss x₁ p T) :\n    regret V (fun _ => fixedOracle s (∑ t ∈ range T, (loss t u).toReal) α) loss x₁ p u T ≤\n      max ((‖u - x₁‖ ^ 2 / α + α) * Real.sqrt (2 * s * (∑ t ∈ range T, (loss t u).toReal)))\n        (2 * s * (‖u - x₁‖ ^ 2 + α^2))",
+  "correspondence": "The zero-loss conclusion avoids the inverse of a vanishing square root."
+}

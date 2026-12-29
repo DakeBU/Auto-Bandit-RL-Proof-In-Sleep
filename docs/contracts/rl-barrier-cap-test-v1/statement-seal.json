@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Applicability of Corollary 10.5, printed p. 123 / PDF p. 135",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The discount is 1/1000 and the accuracy is 20/999. Both laws are concentrated on the only state. The optimal occupancy has mismatch one. The prescribed barrier weight is 1/100.",
+    "Select the comparator against the full optimal value and apply the prescribed weight."
+  ],
+  "representation": [
+    "This is a derived feasibility test. It gives no alternative rate or conclusion about divergence.",
+    "The numerical bound and the gradient inequality constrain the same coefficient."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.paying_probe_separation": {
+      "header": "theorem paying_probe_separation (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    9/100 < |tableGradient (barrierObjective (logitReturn P (Measure.dirac ()) (1/1000) payingReward) (1/100)) 0 () true -\n      tableGradient (barrierObjective (logitReturn P (Measure.dirac ()) (1/1000) payingReward) (1/100)) probeLogits () true|",
+      "sha256": "4b2e2235d6f23ace131525952a05f6cc8dd0b2bd0d52f1321e925fecba299d56"
+    },
+    "BanditRLProof.PolicyGradient.paying_smooth_floor": {
+      "header": "theorem paying_smooth_floor (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] (β : ℝ)\n    (hb : 0 < β) (hs : gradientSmooth (tableObjective (barrierObjective (logitReturn P (Measure.dirac ()) (1/1000) payingReward) (1/100))) β) :\n    3/100 < β",
+      "sha256": "25e31e563806f4fbefac41cc5b6a7efe835da963e3d8c56362ca6440701f12d5"
+    },
+    "BanditRLProof.PolicyGradient.paying_cap_failure": {
+      "header": "theorem paying_cap_failure (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    let γ : ℝ := 1/1000\n    let ε : ℝ := 20/999\n    let μ := (Measure.dirac ())\n    ∃ σ : Kernel Unit Bool, ∃ inst : IsMarkovKernel σ,\n      letI := inst\n      let M := stateMismatch (fun u => μ.real {u}) (visits (planMass P γ μ σ))\n      let κ := barrierWeight γ ε M\n      let J := barrierObjective (logitReturn P μ γ payingReward) κ\n      stateValue P σ payingReward γ = topV P payingReward γ ∧\n        M = 1 ∧ κ = 1/100 ∧\n        ¬ ∃ β : ℝ, 0 < β ∧ gradientSmooth (tableObjective J) β ∧\n          β ≤ 8 * γ / (1-γ)^3 + 2 * κ / (Fintype.card Unit : ℝ)",
+      "sha256": "e3eb7cc7c6d4b51b6b9b68fce1d622119f07afe862283c2cbc01e7aea52c0cea"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BarrierCapTest.lean": "d1f94e0fd9fcebed59d972e65921375592f37e4dc2827c13d950e22c6dfafb4b"
+  },
+  "blind_packet_sha256": "6b425757cbb4dcc337ee436ba9d4f7558df3c84680fa897a03625c75309752c3",
+  "packet_digests": [
+    "6b425757cbb4dcc337ee436ba9d4f7558df3c84680fa897a03625c75309752c3"
+  ],
+  "reviewed_statement": "theorem paying_probe_separation (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    9/100 < |tableGradient (barrierObjective (logitReturn P (Measure.dirac ()) (1/1000) payingReward) (1/100)) 0 () true -\n      tableGradient (barrierObjective (logitReturn P (Measure.dirac ()) (1/1000) payingReward) (1/100)) probeLogits () true|\n\ntheorem paying_smooth_floor (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] (β : ℝ)\n    (hb : 0 < β) (hs : gradientSmooth (tableObjective (barrierObjective (logitReturn P (Measure.dirac ()) (1/1000) payingReward) (1/100))) β) :\n    3/100 < β\n\ntheorem paying_cap_failure (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    let γ : ℝ := 1/1000\n    let ε : ℝ := 20/999\n    let μ := (Measure.dirac ())\n    ∃ σ : Kernel Unit Bool, ∃ inst : IsMarkovKernel σ,\n      letI := inst\n      let M := stateMismatch (fun u => μ.real {u}) (visits (planMass P γ μ σ))\n      let κ := barrierWeight γ ε M\n      let J := barrierObjective (logitReturn P μ γ payingReward) κ\n      stateValue P σ payingReward γ = topV P payingReward γ ∧\n        M = 1 ∧ κ = 1/100 ∧\n        ¬ ∃ β : ℝ, 0 < β ∧ gradientSmooth (tableObjective J) β ∧\n          β ≤ 8 * γ / (1-γ)^3 + 2 * κ / (Fintype.card Unit : ℝ)",
+  "correspondence": "The source result is a conditional implication."
+}

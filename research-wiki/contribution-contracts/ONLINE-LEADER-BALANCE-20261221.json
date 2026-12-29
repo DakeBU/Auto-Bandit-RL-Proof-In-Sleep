@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LEADER-BALANCE-20261221",
+  "route": "online-learning/chapter-7/leader-balance",
+  "frontier_cell": "online-leader-balance",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.1, Algorithm 7.1, Lemma 7.1 and Remarks 7.2–7.4, printed p. 100 / PDF p. 112",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
+  },
+  "target": "Characterize FTRL choices, establish the regret identity for well-defined extended losses and exhibit the failure of unrestricted cancellation.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLeaderBalance.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.decisions",
+    "BanditRL.OnlineLearning.Leader.min_real",
+    "BanditRL.OnlineLearning.Leader.stability_sum",
+    "BanditRL.OnlineLearning.Leader.balance",
+    "BanditRL.OnlineLearning.Leader.real_balance",
+    "BanditRL.OnlineLearning.Leader.infinite_min"
+  ],
+  "source_assumptions": [
+    "Nonempty closed feasible set, ambient comparator, real regularizers and losses allowing positive infinity. The minimizers are given through the auxiliary terminal date.",
+    "No convexity assumption in the equality. Each regularizer uses the preceding losses in its objective."
+  ],
+  "representation": [
+    "Use arbitrary carriers and sets. For well-defined arithmetic exclude negative infinite losses, require a common feasible point of finite total loss and require the charged path or the comparator to have finite total loss.",
+    "Minimizer sets describe all admissible paths. The charged sequence can differ from the leaders."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "OnlineLearningRegret has real comparator regret. TsallisFTRLRegret treats a fixed regularizer for linear losses and feasible comparators. Mathlib supplies extended-real addition and order."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.comparatorRegret",
+      "BanditRL.OnlineLearning.comparatorRegret_eq_sum"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.decisions",
+      "BanditRL.OnlineLearning.Leader.min_real",
+      "BanditRL.OnlineLearning.Leader.stability_sum",
+      "BanditRL.OnlineLearning.Leader.balance",
+      "BanditRL.OnlineLearning.Leader.real_balance",
+      "BanditRL.OnlineLearning.Leader.infinite_min"
+    ],
+    "known_consumers": [
+      "Tests.LeaderCanary.charge_swap",
+      "BanditRL.OnlineKT.representation"
+    ],
+    "planned_consumers": [
+      "Bound the stability difference for strongly convex objectives."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Track the terminal leader separately and expose the exact scope where infinite costs are meaningful."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-leader-balance",
+    "blind_decoder": "Independent neutral_b reconstructed the two path lengths, all minimizers, time dependent shifts, unrestricted comparator and replacement sequence, common finite witness and one-sided finite loss condition. Packet SHA256 values b42ac1ebcb7b81d3cb57aa28e3fff909c5feb77a9f1d58b50d4751add3bcea86",
+    "source_reviewer": "Independent source_review checked pages 99 and 100 before the packet. The finite-value conditions are an explicit restriction. Ties preserve choices. No optimizer for a penalty in isolation is implied.",
+    "remaining_semantic_delta": "Use arbitrary carriers and sets. For well-defined arithmetic exclude negative infinite losses, require a common feasible point of finite total loss and require the charged path or the comparator to have finite total loss. Minimizer sets describe all admissible paths. The charged sequence can differ from the leaders."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The time varying, extended loss identity uses the common regret definition on its real specialization. It does not rely on an equivalence with a fixed penalty simplex model.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.decisions",
+      "BanditRL.OnlineLearning.Leader.min_real",
+      "BanditRL.OnlineLearning.Leader.stability_sum",
+      "BanditRL.OnlineLearning.Leader.balance",
+      "BanditRL.OnlineLearning.Leader.real_balance",
+      "BanditRL.OnlineLearning.Leader.infinite_min"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which terms cancel in the FTRL identity?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Algorithm 7.1 as a set of paths. Qualified Lemma 7.1 with arbitrary charges as in Remark 7.4. Remark 7.2 covers absence of convexity only. Remark 7.3 covers addition of constants only. In ordinary arithmetic the printed domain can admit undefined differences.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLeaderBalance",
+      "python -B -m unittest tools.test_book_registry",
+      "The test replaces the leader zero by the point three for charges and takes the comparator minus one. The terminal term is positive. Separate checked examples exhibit an infinite minimum and tied leaders."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLeaderBalance.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-leader-balance:b42ac1ebcb7b81d3cb57aa28e3fff909c5feb77a9f1d58b50d4751add3bcea86"
+      ],
+      "expected_information_gain": "Characterize FTRL choices, establish the regret identity for well-defined extended losses and exhibit the failure of unrestricted cancellation.",
+      "shared_verified_context_digest": "b42ac1ebcb7b81d3cb57aa28e3fff909c5feb77a9f1d58b50d4751add3bcea86"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Describe the complete set of minimizing choices and prove invariance to real shifts.",
+      "selection_reason": "Track the terminal leader separately and expose the exact scope where infinite costs are meaningful."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 6,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 7.1",
+        "Lemma 7.1",
+        "Remarks 7.2 to 7.4"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.decisions",
+        "BanditRL.OnlineLearning.Leader.min_real",
+        "BanditRL.OnlineLearning.Leader.stability_sum",
+        "BanditRL.OnlineLearning.Leader.balance",
+        "BanditRL.OnlineLearning.Leader.real_balance",
+        "BanditRL.OnlineLearning.Leader.infinite_min"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-MEAN-REGRET-20261228",
+  "route": "online-learning/chapter-5/mean-regret",
+  "frontier_cell": "online-mean-regret",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.3, the expected regret identity, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "target": "Prove equality between the expected regret against y and the regret of the mean policy against the same y.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineMeanRegret.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLower.seeded_linear_legal",
+    "BanditRL.OnlineLower.seeded_linear_integrable",
+    "BanditRL.OnlineLower.seeded_mean_cost"
+  ],
+  "source_assumptions": [
+    "Fix the vector sequence and a comparator y. At each time the earlier vectors give a deterministic history. Assume integrability of the action section for every such history.",
+    "The feasibility result uses pointwise-in-history almost sure feasibility."
+  ],
+  "representation": [
+    "Maximizing over comparators separately for every seed is a different operation.",
+    "The cost identity requires a probability measure and integrable sections."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the existing history-indexed policies, Bochner integration on a probability space, linearity of each inner product and the deterministic diameter bound."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLower.mean_linear_run",
+      "BanditRL.OnlineLower.policy_seed_integrable"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLower.seeded_linear_legal",
+      "BanditRL.OnlineLower.seeded_linear_integrable",
+      "BanditRL.OnlineLower.seeded_mean_cost"
+    ],
+    "known_consumers": [
+      "Tests.OnlineMeanRegretCanary.fixed_seed",
+      "Tests.OnlineMeanRegretCanary.fixed_seed_other",
+      "Tests.OnlineMeanRegretCanary.legal_all",
+      "Tests.OnlineMeanRegretCanary.measurable_regret",
+      "Tests.OnlineMeanRegretCanary.no_rounds",
+      "Tests.OnlineMeanRegretCanary.mean_regret"
+    ],
+    "planned_consumers": [
+      "Apply a deterministic lower bound to the mean rule."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the comparator and vector sequence fixed through the integral."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-mean-regret",
+    "blind_decoder": "Independent reader neutral_n recovered the order of quantifiers, the fixed histories, almost sure feasibility on one sequence, the integrability assumptions and the expected regret guarantee. Packet SHA256 values d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522",
+    "source_reviewer": "Independent reviewer dual_source checked the frozen signatures and the seeded-law examples. The deterministic signed lemma permits a rule without first proving that the mean falls in the domain.",
+    "remaining_semantic_delta": "Maximizing over comparators separately for every seed is a different operation. The cost identity requires a probability measure and integrable sections."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "An adverse input chosen after observing a realized random seed would answer a different question. The proof must choose one sequence and one comparator for the given distribution.",
+    "focus_targets": [
+      "BanditRL.OnlineLower.seeded_linear_legal",
+      "BanditRL.OnlineLower.seeded_linear_integrable",
+      "BanditRL.OnlineLower.seeded_mean_cost"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When can we exchange the mean and the regret?",
+    "banditrlwiki": "no-change-with-reason: For each seed law and bounded closed convex domain of positive diameter in finite dimensions, assume almost everywhere strong measurability and almost sure feasibility at every fixed strict history. For each horizon and nonnegative L there is one sequence of norm-L loss vectors and one feasible comparator with integrable regret and expected regret at least sqrt(2) LD sqrt(n) / 4. Choices may depend on the law and rule and are independent of the realized seed. No seedwise or tail guarantee is asserted.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "At a fixed comparator the mean-policy regret equals the expected seeded regret for linear losses.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineMeanRegret",
+      "python -B -m unittest tools.test_book_registry",
+      "Does the calculation require a different comparator for each seed?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineMeanRegret.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-mean-regret:d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522"
+      ],
+      "expected_information_gain": "Prove equality between the expected regret against y and the regret of the mean policy against the same y.",
+      "shared_verified_context_digest": "d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Only the histories visited on this fixed sequence enter.",
+      "selection_reason": "Keep the comparator and vector sequence fixed through the integral."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Remark 5.3, the expected regret identity",
+        "The bounded online linear problem"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLower.seeded_linear_legal",
+        "BanditRL.OnlineLower.seeded_linear_integrable",
+        "BanditRL.OnlineLower.seeded_mean_cost"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

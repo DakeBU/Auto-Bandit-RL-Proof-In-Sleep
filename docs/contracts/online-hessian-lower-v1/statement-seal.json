@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 4.3, second assertion and equation (4.2), printed p. 35 / PDF p. 47",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=47"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A real function twice continuously differentiable on an open neighborhood of a closed segment in finite-dimensional real inner product space.",
+    "Require an open set containing the entire segment. The lower bound is along the displacement."
+  ],
+  "representation": [
+    "The directional comparison is sufficient. No converse involving the Hessian is needed here.",
+    "The Hessian is the Fréchet derivative of the gradient. Use the existing divergence formula for the remainder."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.gradient_on_open": {
+      "header": "theorem gradient_on_open {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {F : E → ℝ} {U : Set E} (ho : IsOpen U) (hc : ContDiffOn ℝ 2 F U) :\n    DifferentiableOn ℝ (gradient F) U",
+      "sha256": "4d66e8b3d4d4294b1ffaf2fab90add31f6124d2f1af512d9bacc9e010f8edc8e"
+    },
+    "BanditRL.OnlineConvex.hessian_lower": {
+      "header": "theorem hessian_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {F p : E → ℝ} {μ : ℝ} {x y : E} {U : Set E}\n    (ho : IsOpen U) (hs : segment ℝ y x ⊆ U) (hc : ContDiffOn ℝ 2 F U)\n    (hh : ∀ a ∈ Icc (0 : ℝ) 1, μ * p (x-y)^2 ≤\n      inner ℝ (fderiv ℝ (gradient F) (y + a • (x-y)) (x-y)) (x-y)) :\n    F y + inner ℝ (gradient F y) (x-y) + μ/2 * p (x-y)^2 ≤ F x",
+      "sha256": "c4a5e296179920bc4c0a3b444849b1ff1ebc4702894ba6279ccec68ea2674b83"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHessianLower.lean": "5723ed324ccb0e0d239ce025eb681a300722c93ac10bd4fbbe58ed0adb2699d1"
+  },
+  "blind_packet_sha256": "3f893c938b320c15059118c934c6037b47a44db073f22089154333144d11efb7",
+  "packet_digests": [
+    "3f893c938b320c15059118c934c6037b47a44db073f22089154333144d11efb7"
+  ],
+  "reviewed_statement": "theorem gradient_on_open {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {F : E → ℝ} {U : Set E} (ho : IsOpen U) (hc : ContDiffOn ℝ 2 F U) :\n    DifferentiableOn ℝ (gradient F) U\n\ntheorem hessian_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {F p : E → ℝ} {μ : ℝ} {x y : E} {U : Set E}\n    (ho : IsOpen U) (hs : segment ℝ y x ⊆ U) (hc : ContDiffOn ℝ 2 F U)\n    (hh : ∀ a ∈ Icc (0 : ℝ) 1, μ * p (x-y)^2 ≤\n      inner ℝ (fderiv ℝ (gradient F) (y + a • (x-y)) (x-y)) (x-y)) :\n    F y + inner ℝ (gradient F y) (x-y) + μ/2 * p (x-y)^2 ≤ F x",
+  "correspondence": "The pairwise argument alone makes no domain-wide claim."
+}

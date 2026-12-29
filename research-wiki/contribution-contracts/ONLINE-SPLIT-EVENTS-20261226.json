@@ -1,0 +1,172 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SPLIT-EVENTS-20261226",
+  "route": "online-learning/chapter-3/split-events",
+  "frontier_cell": "online-split-events",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, combining the two success events, printed p. 32 / PDF p. 44",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+  },
+  "target": "Justify the confidence loss of twice delta, then deduce the mean comparison on the intersection.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineSplitEvents.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineRisk.two_success_events",
+    "BanditRL.OnlineRisk.compare_with_mean"
+  ],
+  "source_assumptions": [
+    "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+    "The first lemma only assumes marginal probability bounds. The deterministic lemma concerns a positive finite length."
+  ],
+  "representation": [
+    "The averaging step applies to risks as real numbers. It does not assume that predictors can be averaged.",
+    "The validation success set is a measurable subset of the whole product space."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse Theorem 3.10 and the independent validation guarantee derived from Theorem 3.17. Use the measurable held-out model and its deterministic empirical optimality."
+    ],
+    "reused_declarations": [
+      "MeasureTheory.measurePreserving_fst",
+      "MeasureTheory.measureReal_union_add_inter",
+      "Finset.sum_le_sum"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineRisk.two_success_events",
+      "BanditRL.OnlineRisk.compare_with_mean"
+    ],
+    "known_consumers": [
+      "Tests.OnlineSplitEventsCanary.dependent_events",
+      "Tests.OnlineSplitEventsCanary.vacuous_half",
+      "Tests.OnlineSplitEventsCanary.two_predictions",
+      "Tests.OnlineSplitEventsCanary.one_prediction"
+    ],
+    "planned_consumers": [
+      "Use the intersection to combine the online estimate with the risk of each winner."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the two uses of independence and the union bound distinct."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-split-events",
+    "blind_decoder": "Independent neutral_o reconstructed the ten claims, including the attained penalized minimum, two radii, training event lift, all ties and the empirical winner. Packet SHA256 values 75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a",
+    "source_reviewer": "Independent dual_source checked the printed training and validation statements first. The equal split uses the product with a fresh block, explicit measurability assumptions and the attained penalized minimum. The combined event does not require independence of the two successes.",
+    "remaining_semantic_delta": "The averaging step applies to risks as real numbers. It does not assume that predictors can be averaged. The validation success set is a measurable subset of the whole product space."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The application on page 32 needs both a training comparison to the penalized population minimum and a validation event on the same probability space.",
+    "focus_targets": [
+      "BanditRL.OnlineRisk.two_success_events",
+      "BanditRL.OnlineRisk.compare_with_mean"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Are the two successes independent?",
+    "banditrlwiki": "no-change-with-reason: The equal-split result uses a deterministic minimizer of risk plus the comparator penalty, measurable strict-prefix rules and an independent fresh block.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Neither the law of the trained list nor independence of the two success indicators is needed in this calculation.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineSplitEvents",
+      "python -B -m unittest tools.test_book_registry",
+      "Check an event repeated in both factors of the intersection, disjoint successes at half confidence and deterministic comparisons with one or two risks."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineSplitEvents.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-split-events:75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a"
+      ],
+      "expected_information_gain": "Justify the confidence loss of twice delta, then deduce the mean comparison on the intersection.",
+      "shared_verified_context_digest": "75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The first projection preserves the training measure.",
+      "selection_reason": "Keep the two uses of independence and the union bound distinct."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 3.2, combining the two success events",
+        "Online training risk",
+        "Finite validation"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineRisk.two_success_events",
+        "BanditRL.OnlineRisk.compare_with_mean"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

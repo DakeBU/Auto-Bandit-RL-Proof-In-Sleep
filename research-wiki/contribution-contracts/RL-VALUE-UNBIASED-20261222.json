@@ -1,0 +1,168 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-VALUE-UNBIASED-20261222",
+  "route": "reinforcement-learning/chapter-8/value-unbiased",
+  "frontier_cell": "rl-value-unbiased",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The mean identity after equation (8.3), printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "target": "Show equivalence of the two integrability conditions and prove the mean identity when they hold.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ValueUnbiased.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.value_mean"
+  ],
+  "source_assumptions": [
+    "An active date, a probability start, measurable roll-in, a consistent candidate with measurable greedy actions and a nonempty finite action set with measurable singletons.",
+    "Probability initial law, measurable roll-in, consistent candidate, finite nonempty actions with measurable singletons. The expectation identity requires integrability."
+  ],
+  "representation": [
+    "Every identity concerns one fixed candidate at one stage. A claim about selecting a candidate from the data requires additional analysis.",
+    "Keep separate laws for the target and the exploration samples. Use the transferred integrability premise to evaluate the signed integral."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing occupancy laws, error observations, FiniteLS sample product, FiniteLoss deviation, other empirical means in the library and Mathlib uniform actions and integration. Check the transfer of absolute integrability and the integral formula for a finite density."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.exploration_measure",
+      "BanditRLProof.RL.BellmanRank.sample_errors",
+      "BanditRLProof.RL.BellmanRank.importanceLoss",
+      "MeasureTheory.integrable_withDensity_iff_integrable_smul'",
+      "MeasureTheory.integral_withDensity_eq_integral_toReal_smul"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.value_mean"
+    ],
+    "known_consumers": [
+      "Tests.ValueUnbiasedCanary.target_suffices",
+      "Tests.ValueUnbiasedCanary.same_action",
+      "BanditRLProof.RL.BellmanRank.error_estimates"
+    ],
+    "planned_consumers": [
+      "Identify the mean of a V batch before proving any deviation estimate."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the full measure identity with the existing sample representation."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-value-unbiased",
+    "blind_decoder": "Independent neutral_o reconstructed six targets in AX41 and the additional Q law with general marginals in AX41b. Integrability under the target is equivalent to integrability of the weighted residual under exploration. Its mean is the V error. Packet SHA256 values 98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+    "source_reviewer": "Independent dual_source compared the statements with pp. 98–99 of the June 27, 2026 draft and confirmed the enlarged Q domain on a second reading. Accepted. Integrability is explicit and the equivalence strengthens the printed expectation. A global bound on candidate scores is unnecessary.",
+    "remaining_semantic_delta": "Every identity concerns one fixed candidate at one stage. A claim about selecting a candidate from the data requires additional analysis. Keep separate laws for the target and the exploration samples. Use the transferred integrability premise to evaluate the signed integral."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Retain the original transition kernel in the exploration law. A density depending only on the recorded state and action selects the evaluated policy, so the signed argument follows from equality of measures and integrability.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.value_mean"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When does the weighted V estimate have a mean?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Unnumbered expectation after (8.3) with the measure-theoretic conditions displayed.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ValueUnbiased",
+      "python -B -m unittest tools.test_book_registry",
+      "Derive integrability in a finite two-action model and equality with the Q target in a one-action model."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ValueUnbiased.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-value-unbiased:98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+      ],
+      "expected_information_gain": "Show equivalence of the two integrability conditions and prove the mean identity when they hold.",
+      "shared_verified_context_digest": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use a finite measurable density.",
+      "selection_reason": "Use the full measure identity with the existing sample representation."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The mean identity after equation (8.3)",
+        "Average V error"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.value_mean"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

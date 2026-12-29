@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the discrete regret bound, printed p. 57 / PDF p. 69",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=69"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let S be the sum of c. The gradients sum to −S. For U ≥ 0 choose u = U when S is nonnegative and u = −U otherwise. Write B for the betting gain.",
+    "Positive even T, 0 < 2q ≤ T, positive L and ε, nonnegative U and the terminal regret cap at zero for all legal paths."
+  ],
+  "representation": [
+    "The existence statement allows the comparator to depend on the selected path. The fixed learner cannot depend on future outcomes.",
+    "The price K equals (3ε/2)(1 + 2q/√T) exp(2q²/T + 3.1q⁴/T³)."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.tape_comparator": {
+      "header": "theorem tape_comparator (U : ℝ) (hU : 0 ≤ U) (c : ℕ → ℝ) (T : ℕ) :\n    |tapeComparator U c T| = U ∧ tapeComparator U c T * ktPrefix c T = U * |ktPrefix c T|",
+      "sha256": "4ce114c6cc3cebfca7cee4390c668cfbe8d72e588bd6b891c88b14516256a72d"
+    },
+    "BanditRL.OnlineLower.reverse_regret": {
+      "header": "theorem reverse_regret (A : LinearPolicy (E := ℝ)) (U : ℝ) (hU : 0 ≤ U) (c : ℕ → ℝ) (T : ℕ) :\n    linearCost A (-c) (tapeComparator U c T) T =\n      U * |ktPrefix c T| - ∑ t ∈ range T, c t * linearRun A (-c) t",
+      "sha256": "1223818b41208a83412a6328a8838d44097a3c5a7091b86f0e32c70655d07ec6"
+    },
+    "BanditRL.OnlineLower.discrete_olo_witness": {
+      "header": "theorem discrete_olo_witness (A : LinearPolicy (E := ℝ)) (T q : ℕ) (ht : 1 ≤ T) (hev : Even T) (hq : 0 < q) (h : 2*q ≤ T)\n    (L ε : ℝ) (hL : 0 < L) (he : 0 < ε)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ ε) (U : ℝ) (hU : 0 ≤ U) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| = L) ∧ ∃ u : ℝ, |u| = U ∧\n      2*U*q*L - 3*ε/2 * (2*(q:ℝ)/Real.sqrt T+1) * Real.exp (2*(q:ℝ)^2/T + 31/10*(q:ℝ)^4/(T:ℝ)^3) + ε ≤\n        ∑ t ∈ range T, g t * (linearRun A g t - u)",
+      "sha256": "7a25db2b3c123a972aa7f407bad53318c07e2a3bf5b36d4c8610f698a1c7ce0b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDiscreteOLO.lean": "e13bbb3f665eb3ebd47e87f9dba41d1593042db0df3cd00d7f5756547e4c87a2"
+  },
+  "blind_packet_sha256": "85b20d0a81dba3d99d2ce9c700dfb2fd76e4f500f4d4de056d92c68ad5875032",
+  "packet_digests": [
+    "85b20d0a81dba3d99d2ce9c700dfb2fd76e4f500f4d4de056d92c68ad5875032"
+  ],
+  "reviewed_statement": "theorem tape_comparator (U : ℝ) (hU : 0 ≤ U) (c : ℕ → ℝ) (T : ℕ) :\n    |tapeComparator U c T| = U ∧ tapeComparator U c T * ktPrefix c T = U * |ktPrefix c T|\n\ntheorem reverse_regret (A : LinearPolicy (E := ℝ)) (U : ℝ) (hU : 0 ≤ U) (c : ℕ → ℝ) (T : ℕ) :\n    linearCost A (-c) (tapeComparator U c T) T =\n      U * |ktPrefix c T| - ∑ t ∈ range T, c t * linearRun A (-c) t\n\ntheorem discrete_olo_witness (A : LinearPolicy (E := ℝ)) (T q : ℕ) (ht : 1 ≤ T) (hev : Even T) (hq : 0 < q) (h : 2*q ≤ T)\n    (L ε : ℝ) (hL : 0 < L) (he : 0 < ε)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ ε) (U : ℝ) (hU : 0 ≤ U) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| = L) ∧ ∃ u : ℝ, |u| = U ∧\n      2*U*q*L - 3*ε/2 * (2*(q:ℝ)/Real.sqrt T+1) * Real.exp (2*(q:ℝ)^2/T + 31/10*(q:ℝ)^4/(T:ℝ)^3) + ε ≤\n        ∑ t ∈ range T, g t * (linearRun A g t - u)",
+  "correspondence": "This is the integer estimate on printed page 57. Substituting an admissible rounded target and optimizing the resulting bracket are subsequent steps."
+}

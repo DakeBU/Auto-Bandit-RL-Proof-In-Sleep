@@ -1,0 +1,67 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemmas 7.5 and 7.7 on ordinary and proximal regularization, printed p. 101 / PDF p. 113",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=113"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A leader minimizes the regularizer plus all strictly earlier losses on V. Penalties are real and individual losses may be extended-real. Compare at any feasible y.",
+    "Unique existence uses finite dimension, positive strong convexity, finite values on V, ambient closedness of restricted real sublevels and one feasible supporting point. These conditions concern the current objective for 7.5 and the next one for 7.7.",
+    "For ordinary stability the current objective plus the current loss is finite on V and strongly convex. For proximal stability the current leader also minimizes the penalty increment. Each comparison quantifies over continuous linear loss supports on V."
+  ],
+  "representation": [
+    "Dates start at zero. Use the shared set of all permitted choices for extended-real losses. Finiteness is checked before using real arithmetic.",
+    "The ordinary correction uses the comparison point y. The proximal correction uses the current choice x. Both proofs compare against every feasible y, including any next leader.",
+    "A single feasible support and ambient closedness of restricted cuts suffice for existence. Attainment at the next date does not follow from the current regularity in 7.5 alone."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.unique_choice": {
+      "header": "theorem unique_choice :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal) (t : ℕ) (μ : ℝ),\n    regularOn V (obj ψ ℓ t) μ → ∃! x, x ∈ choices V ψ ℓ t",
+      "sha256": "198e29e023ac978ef8ad3291184fd14c6e09cdb210bf414a6978e8625ad2cd14"
+    },
+    "BanditRL.OnlineLearning.Leader.split_finite": {
+      "header": "theorem split_finite {a b : EReal} (h : ((a+b).toReal : EReal) = a+b) :\n    (a.toReal : EReal) = a ∧ (b.toReal : EReal) = b ∧\n    (a+b).toReal = a.toReal + b.toReal",
+      "sha256": "1abc8929dd8952b278eb03019e691575f0dc05a3b73ecddef8697f40e529c9bf"
+    },
+    "BanditRL.OnlineLearning.Leader.obj_update": {
+      "header": "theorem obj_update (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal) (t : ℕ) (z : E) :\n    obj ψ ℓ (t+1) z = obj ψ ℓ t z + ℓ t z + ((ψ (t+1) z - ψ t z : ℝ) : EReal)",
+      "sha256": "54282afde8193201244a9919b260d012c8d4c263054d44a854a9d06febe3ef21"
+    },
+    "BanditRL.OnlineLearning.Leader.update_real": {
+      "header": "theorem update_real {z : E}\n    (h : ((obj ψ ℓ t z + ℓ t z).toReal : EReal) = obj ψ ℓ t z + ℓ t z) :\n    (obj ψ ℓ (t+1) z).toReal =\n      (obj ψ ℓ t z).toReal + (ℓ t z).toReal + (ψ (t+1) z - ψ t z)",
+      "sha256": "547c2f3608b4feb6d5baf9e01145cf9ddde3f2a9a75c30dfda0c5f7beb4dc790"
+    },
+    "BanditRL.OnlineLearning.Leader.support_improvement": {
+      "header": "theorem support_improvement {f : E → ℝ} (hm : 0 < μ) (hc : StrongConvexOn V μ f)\n    (hx : x ∈ V) (hy : y ∈ V) (g : E →L[ℝ] ℝ)\n    (hs : ∀ z ∈ V, f x + g (z-x) ≤ f z) :\n    f x - f y ≤ g (x-y) - μ/2*‖x-y‖^2",
+      "sha256": "4b7db1c6f25e3a03a17d6c012ac540d7adf34455bc0c4517e5e019cd6e5ef9c4"
+    },
+    "BanditRL.OnlineLearning.Leader.dual_cost": {
+      "header": "theorem dual_cost (hm : 0 < μ) (g : E →L[ℝ] ℝ) (u : E) (D : ℝ) :\n    g u - μ/2*‖u‖^2 + D ≤ ‖g‖^2/(2*μ) + D",
+      "sha256": "d99fea4c5859ef4018de29ee31303b88eff26c1ed8956fc2d9d327eb51fb7c0d"
+    },
+    "BanditRL.OnlineLearning.Leader.add_loss_support": {
+      "header": "theorem add_loss_support (hx : x ∈ choices V ψ ℓ t)\n    (hf : ∀ z ∈ V, let a := obj ψ ℓ t z + ℓ t z; (a.toReal : EReal) = a)\n    (g : E →L[ℝ] ℝ) (hg : ∀ z ∈ V, ℓ t x + (g (z-x) : EReal) ≤ ℓ t z)\n    (z : E) (hz : z ∈ V) :\n    (obj ψ ℓ t x + ℓ t x).toReal + g (z-x) ≤ (obj ψ ℓ t z + ℓ t z).toReal",
+      "sha256": "a9737d0320b93636f4df1ad856ab7eecacc4dc248e62e3857e19fd52acf5b5f4"
+    },
+    "BanditRL.OnlineLearning.Leader.ordinary_step": {
+      "header": "theorem ordinary_step :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal) (t : ℕ) (μ : ℝ)\n    (x y : E) (g : E →L[ℝ] ℝ),\n    x ∈ choices V ψ ℓ t → y ∈ V → 0 < μ →\n    (∀ z ∈ V, let a := obj ψ ℓ t z + ℓ t z; (a.toReal : EReal) = a) →\n    StrongConvexOn V μ (fun z => (obj ψ ℓ t z + ℓ t z).toReal) →\n    (∀ z ∈ V, ℓ t x + (g (z-x) : EReal) ≤ ℓ t z) →\n    stepBounds ψ ℓ t x y y μ g",
+      "sha256": "efa60479941377f712c74ec4f99f91321daec000d22b0f91a36a39814837ec20"
+    },
+    "BanditRL.OnlineLearning.Leader.proximal_step": {
+      "header": "theorem proximal_step :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal) (t : ℕ) (μ : ℝ) (x : E),\n    x ∈ choices V ψ ℓ t → IsMinOn (fun z => ψ (t+1) z - ψ t z) V x →\n    regularOn V (obj ψ ℓ (t+1)) μ →\n    (∃! y, y ∈ choices V ψ ℓ (t+1)) ∧\n    ∀ y ∈ V, ∀ g : E →L[ℝ] ℝ, (∀ z ∈ V, ℓ t x + (g (z-x) : EReal) ≤ ℓ t z) →\n      stepBounds ψ ℓ t x y x μ g",
+      "sha256": "384268baf6c953e9576b15af4a5bde809d4907ca014a3cfbd6e479e1059f9816"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLeaderStep.lean": "c835e7d109b2e93147bd2788a40aab716e8d652ae52dbacacbbe24c6241069c6"
+  },
+  "blind_packet_sha256": "266fc872579f6d77e8307836616a0dfe5cafc0706483e7651724db131442a753",
+  "packet_digests": [
+    "266fc872579f6d77e8307836616a0dfe5cafc0706483e7651724db131442a753"
+  ],
+  "reviewed_statement": "def regularOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (F : E → EReal) (μ : ℝ) : Prop :=\n  0 < μ ∧ (∀ z ∈ V, ((F z).toReal : EReal) = F z) ∧\n    StrongConvexOn V μ (fun z => (F z).toReal) ∧\n    (∀ r : ℝ, IsClosed {z | z ∈ V ∧ F z ≤ (r : EReal)}) ∧\n    ∃ p ∈ V, ∃ g : E →L[ℝ] ℝ, ∀ z ∈ V, (F p).toReal + g (z-p) ≤ (F z).toReal\n\ndef stepBounds {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal) (t : ℕ) (x y w : E)\n    (μ : ℝ) (g : E →L[ℝ] ℝ) : Prop :=\n  let S := (obj ψ ℓ t x).toReal - (obj ψ ℓ (t+1) y).toReal + (ℓ t x).toReal\n  let D := ψ t w - ψ (t+1) w\n  S ≤ g (x-y) - μ/2*‖x-y‖^2 + D ∧\n    g (x-y) - μ/2*‖x-y‖^2 + D ≤ ‖g‖^2/(2*μ) + D\n\ndef uniqueTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal) (t : ℕ) (μ : ℝ),\n    regularOn V (obj ψ ℓ t) μ → ∃! x, x ∈ choices V ψ ℓ t\n\ndef ordinaryTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal) (t : ℕ) (μ : ℝ)\n    (x y : E) (g : E →L[ℝ] ℝ),\n    x ∈ choices V ψ ℓ t → y ∈ V → 0 < μ →\n    (∀ z ∈ V, let a := obj ψ ℓ t z + ℓ t z; (a.toReal : EReal) = a) →\n    StrongConvexOn V μ (fun z => (obj ψ ℓ t z + ℓ t z).toReal) →\n    (∀ z ∈ V, ℓ t x + (g (z-x) : EReal) ≤ ℓ t z) →\n    stepBounds ψ ℓ t x y y μ g\n\ndef proximalTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal) (t : ℕ) (μ : ℝ) (x : E),\n    x ∈ choices V ψ ℓ t → IsMinOn (fun z => ψ (t+1) z - ψ t z) V x →\n    regularOn V (obj ψ ℓ (t+1)) μ →\n    (∃! y, y ∈ choices V ψ ℓ (t+1)) ∧\n    ∀ y ∈ V, ∀ g : E →L[ℝ] ℝ, (∀ z ∈ V, ℓ t x + (g (z-x) : EReal) ≤ ℓ t z) →\n      stepBounds ψ ℓ t x y x μ g",
+  "correspondence": "Lemmas 7.5 and 7.7 with finite objective values on V where strong convexity is used. Ordinary stability holds in arbitrary dimension given a current minimizer and any feasible comparison point. The proximal result separately supplies a unique next decision. No general next existence is inferred from 7.5 alone."
+}

@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-INITIAL-OCCUPATION-20261226",
+  "route": "reinforcement-learning/chapter-9/initial-occupation",
+  "frontier_cell": "rl-initial-occupation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the objective and discounted visitation before Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "target": "Express the expected return under the sampled initial law as a state mixture and identify normalized pair visits.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/InitialOccupation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.initial_objective",
+    "BanditRLProof.PolicyGradient.discounted_pair"
+  ],
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+    "Use unit-interval rewards in the expected-return identity. A singleton indicator satisfies these bounds."
+  ],
+  "representation": [
+    "Indicator rewards count every visit to the pair, including the initial choice.",
+    "The policy kernel retains the state in the initial pair. The objective is the planning primal cost at the policy value."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the shared declarations and memory for planMass, visits, stationary values and performance difference. Reuse the finite planning quantities and the existing Monte Carlo comparison. Vector occupation and row cancellation need additional proofs."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.primalCost",
+      "BanditRLProof.DiscountedRL.planMass",
+      "BanditRLProof.DiscountedRL.expected_eq_integral_actionValue",
+      "BanditRLProof.DiscountedRL.integral_after_kernel"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.initial_objective",
+      "BanditRLProof.PolicyGradient.discounted_pair"
+    ],
+    "known_consumers": [
+      "Tests.InitialOccupationCanary.coin_mass",
+      "Tests.InitialOccupationCanary.bit_range",
+      "Tests.InitialOccupationCanary.two_starts",
+      "Tests.InitialOccupationCanary.unit_table",
+      "Tests.InitialOccupationCanary.twice_visits"
+    ],
+    "planned_consumers": [
+      "Expand discounted vectors in these same indicators."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the Chapter 1 mixed table and prove its trajectory interpretation."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-initial-occupation",
+    "blind_decoder": "Independent neutral_o reconstructed all nine statements, the initial action draw, the two normalizations and the exact role of centering. Packet SHA256 values 5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200",
+    "source_reviewer": "Independent repair_source verified the source, the frozen declarations and blind reconstruction. The history transition named a1 is nextStep. The formulas hold at unreachable states and do not presume a derivative identity.",
+    "remaining_semantic_delta": "Indicator rewards count every visit to the pair, including the initial choice. The policy kernel retains the state in the initial pair. The objective is the planning primal cost at the policy value."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The occupation formula uses the same policy and sampled trajectory as the earlier conditional calculation. Chapter 1 supplies the normalized planning table.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.initial_objective",
+      "BanditRLProof.PolicyGradient.discounted_pair"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does a starting distribution enter a return?",
+    "banditrlwiki": "no-change-with-reason: The proof combines earlier planning and trajectory declarations without changing the underlying problems.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The identities refer to a fixed policy on a finite table. They do not identify a derivative.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.InitialOccupation",
+      "python -B -m unittest tools.test_book_registry",
+      "Use two equally likely starting states, check total mass one and recover the expected indicator sum at discount one half."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/InitialOccupation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-initial-occupation:5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200"
+      ],
+      "expected_information_gain": "Express the expected return under the sampled initial law as a state mixture and identify normalized pair visits.",
+      "shared_verified_context_digest": "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The conditional distribution of the first action is the policy.",
+      "selection_reason": "Keep the Chapter 1 mixed table and prove its trajectory interpretation."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, the objective and discounted visitation before Theorem 9.4",
+        "The occupation formula in the proof",
+        "Sampled future returns"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.initial_objective",
+        "BanditRLProof.PolicyGradient.discounted_pair"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

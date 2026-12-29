@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-TRAINING-SCHEDULES-20261226",
+  "route": "online-learning/chapter-3/training-schedules",
+  "frontier_cell": "online-training-schedules",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Examples 3.2 and 3.3, printed p. 25 / PDF p. 37",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+  },
+  "target": "Apply the empirical hinge inequality to both schedules, preserving the loss scaling and the two averaging rules.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineTrainingSchedules.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.example_3_2",
+    "BanditRL.OnlineTraining.example_3_3"
+  ],
+  "source_assumptions": [
+    "The training set consists of N indexed examples.",
+    "Samples are drawn uniformly and independently with replacement.",
+    "The learner starts at zero and predicts before the new observation.",
+    "Labels are positive or negative one, features have norms at most R, and both schedules are evaluated with positive R and T."
+  ],
+  "representation": [
+    "The radius can be any positive upper bound on the input norms. The zero-feature objective is handled separately. This is an expectation over uniform training draws with replacement.",
+    "Each update on every possible sampled prefix selects a support of the weighted loss.",
+    "The result holds for every fixed comparison point, including each minimizer if one exists.",
+    "The source sum starts at one. The implementation adds one to its zero-based index."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked OnlineHuber.fullSpace, OnlineSubgradientPolicy.output_prefix, OnlineSubgradientPolicy.regret_fixed_coarse, OnlineConvex.example_2_27 and OnlineToBatch.theorem_3_1. "
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.trajectory_hinge",
+      "BanditRL.OnlineTraining.average_scale",
+      "BanditRL.OnlineTraining.root_mass",
+      "BanditRL.OnlineTraining.reciprocal_energy"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.example_3_2",
+      "BanditRL.OnlineTraining.example_3_3"
+    ],
+    "known_consumers": [
+      "Tests.OnlineTrainingSchedulesCanary.first_schedule",
+      "Tests.OnlineTrainingSchedulesCanary.next_schedule",
+      "Tests.OnlineTrainingSchedulesCanary.one_draw",
+      "Tests.OnlineTrainingSchedulesCanary.risk_interval",
+      "Tests.OnlineTrainingSchedulesCanary.reciprocal_point",
+      "Tests.OnlineTrainingSchedulesCanary.reciprocal_exact"
+    ],
+    "planned_consumers": [
+      "Compare with the logistic case in Example 3.5, where the comparator need not be optimal."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Specialize one shared inequality twice and retain the harmonic expression before bounding its two sums."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-training-schedules",
+    "blind_decoder": "Independent neutral_o reconstructed all seven statements from the anonymized packet, including the finite index space, the update history and the interpretation of every denominator.  Packet SHA256 values 1399bcc9e6de410fda9e7e638a6f247ddfea1ac49644b415869ed334b0ebddec",
+    "source_reviewer": "Independent dual_source checked the printed version of Orabona v10 pp. 24–25 before seeing the reconstruction. Independent repair_source separately accepted the trajectory conditions and the positive radius qualification. ",
+    "remaining_semantic_delta": "The radius can be any positive upper bound on the input norms. The zero-feature objective is handled separately. This is an expectation over uniform training draws with replacement. Each update on every possible sampled prefix selects a support of the weighted loss. The result holds for every fixed comparison point, including each minimizer if one exists. The source sum starts at one. The implementation adds one to its zero-based index."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "These are consequences in the fixed empirical training problem. No map between mathematical categories or new functorial structure is used.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.example_3_2",
+      "BanditRL.OnlineTraining.example_3_3"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How do two hinge training schedules compare?",
+    "banditrlwiki": "no-change-with-reason: the existing policy and comparator definitions remain in use. The new reader pages explain finite training risk from Chapter 3.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Examples 3.2 and 3.3 hold for the expected empirical risk of the average at positive radius. The objective is constant for zero features. No assertion about a best constant or existence of a minimizer is made.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineTrainingSchedules",
+      "python -B -m unittest tools.test_book_registry",
+      "Instantiate both schedules for the canonical selector. Recompute the one-round gap and the exact two-round average and training gap in the second schedule."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineTrainingSchedules.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-training-schedules:1399bcc9e6de410fda9e7e638a6f247ddfea1ac49644b415869ed334b0ebddec"
+      ],
+      "expected_information_gain": "Apply the empirical hinge inequality to both schedules, preserving the loss scaling and the two averaging rules.",
+      "shared_verified_context_digest": "1399bcc9e6de410fda9e7e638a6f247ddfea1ac49644b415869ed334b0ebddec"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Both the number of weights and the weight sum are T.",
+      "selection_reason": "Specialize one shared inequality twice and retain the harmonic expression before bounding its two sums."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 3.1, Examples 3.2 and 3.3",
+        "Online-to-batch conversion, Theorem 3.1",
+        "The hinge subdifferential, Example 2.27",
+        "Online subgradient descent, Algorithm 2.2"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.example_3_2",
+        "BanditRL.OnlineTraining.example_3_3"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

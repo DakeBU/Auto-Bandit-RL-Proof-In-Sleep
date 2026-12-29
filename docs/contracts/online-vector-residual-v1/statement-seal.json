@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Regret for Problem 4.2, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use projected subgradient descent with legal feedback, a feasible initial point and a fixed feasible comparator. Index rounds by j starting from one. Write r for the norm of a realized residual.",
+    "The leading coefficient on the square loss is one."
+  ],
+  "representation": [
+    "The problem imposes no uniform target or residual bound. A horizon-independent logarithmic coefficient requires extra control.",
+    "The regret comparison applies to each fixed feasible point, even if a best point has not been selected."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.vector_square_regret": {
+      "header": "theorem vector_square_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E) (hx : x₁ ∈ V.carrier)\n    (p : SupportPolicy (E := E)) (T : ℕ)\n    (hp : LegalFeedback V guessSchedule (vectorSquare z) x₁ p T) (u : E) (hu : u ∈ V.carrier) :\n    regret V guessSchedule (vectorSquare z) x₁ p u T ≤\n      ∑ t ∈ range T, ‖output V guessSchedule (vectorSquare z) x₁ p t - z t‖^2 / ((t:ℝ)+1)",
+      "sha256": "df7aac78e6706ccd18148bb6e4262fb49f751c99636b721857ad587f6daf879f"
+    },
+    "BanditRL.OnlineSubgradientPolicy.vector_square_bounded": {
+      "header": "theorem vector_square_bounded {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E) (hx : x₁ ∈ V.carrier)\n    (p : SupportPolicy (E := E)) (T : ℕ)\n    (hp : LegalFeedback V guessSchedule (vectorSquare z) x₁ p T)\n    (R : ℝ) (hb : ∀ t < T, ‖output V guessSchedule (vectorSquare z) x₁ p t - z t‖ ≤ R)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V guessSchedule (vectorSquare z) x₁ p u T ≤ R^2 * (1 + Real.log T)",
+      "sha256": "04d0793a31b675b9300879ad65e662b7c3d3a4e47a6142e5455b3485d5c339ce"
+    },
+    "BanditRL.OnlineSubgradientPolicy.problem_4_2": {
+      "header": "theorem problem_4_2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E) (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (u : E) (hu : u ∈ V.carrier) :\n    (∀ t, SourceProper (vectorSquare z t) ∧ curvature (vectorSquare z t) V.carrier 2) ∧\n    (∀ t < T, output V guessSchedule (vectorSquare z) x₁ canonicalPolicy (t+1) =\n      project V (output V guessSchedule (vectorSquare z) x₁ canonicalPolicy t +\n        (1 / ((t:ℝ)+1)) • (z t - output V guessSchedule (vectorSquare z) x₁ canonicalPolicy t))) ∧\n    regret V guessSchedule (vectorSquare z) x₁ canonicalPolicy u T ≤\n      ∑ t ∈ range T, ‖output V guessSchedule (vectorSquare z) x₁ canonicalPolicy t - z t‖^2 / ((t:ℝ)+1)",
+      "sha256": "5f350be5fc0f517249a864c19ae466f3e54ceca585c625eb85a6fa3aa3bf75eb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineVectorResidual.lean": "090964d991c5596947fc4ba5f8f24f9a370b0b4cd48863f926c83392faea2e9a"
+  },
+  "blind_packet_sha256": "492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f",
+  "packet_digests": [
+    "492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f"
+  ],
+  "reviewed_statement": "theorem vector_square_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E) (hx : x₁ ∈ V.carrier)\n    (p : SupportPolicy (E := E)) (T : ℕ)\n    (hp : LegalFeedback V guessSchedule (vectorSquare z) x₁ p T) (u : E) (hu : u ∈ V.carrier) :\n    regret V guessSchedule (vectorSquare z) x₁ p u T ≤\n      ∑ t ∈ range T, ‖output V guessSchedule (vectorSquare z) x₁ p t - z t‖^2 / ((t:ℝ)+1)\n\ntheorem vector_square_bounded {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E) (hx : x₁ ∈ V.carrier)\n    (p : SupportPolicy (E := E)) (T : ℕ)\n    (hp : LegalFeedback V guessSchedule (vectorSquare z) x₁ p T)\n    (R : ℝ) (hb : ∀ t < T, ‖output V guessSchedule (vectorSquare z) x₁ p t - z t‖ ≤ R)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V guessSchedule (vectorSquare z) x₁ p u T ≤ R^2 * (1 + Real.log T)\n\ntheorem problem_4_2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E) (hx : x₁ ∈ V.carrier) (T : ℕ)\n    (u : E) (hu : u ∈ V.carrier) :\n    (∀ t, SourceProper (vectorSquare z t) ∧ curvature (vectorSquare z t) V.carrier 2) ∧\n    (∀ t < T, output V guessSchedule (vectorSquare z) x₁ canonicalPolicy (t+1) =\n      project V (output V guessSchedule (vectorSquare z) x₁ canonicalPolicy t +\n        (1 / ((t:ℝ)+1)) • (z t - output V guessSchedule (vectorSquare z) x₁ canonicalPolicy t))) ∧\n    regret V guessSchedule (vectorSquare z) x₁ canonicalPolicy u T ≤\n      ∑ t ∈ range T, ‖output V guessSchedule (vectorSquare z) x₁ canonicalPolicy t - z t‖^2 / ((t:ℝ)+1)",
+  "correspondence": "The logarithmic rate is conditional."
+}

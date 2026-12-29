@@ -1,0 +1,52 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.6, equations (13.3)–(13.7) and Theorem 13.14, printed p. 219 / PDF p. 231",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=231"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At least two experts, a prior and comparator on the probability simplex.",
+    "Losses bounded coordinatewise by L. Positive L and positive integer horizon.",
+    "Exponential wealth floor for positive starting capital and all bounded coin histories.",
+    "For the KL bound, h is nondecreasing and concave on the real line with z ≤ h(f(z)) everywhere."
+  ],
+  "representation": [
+    "Each bet sees only the strictly earlier feedback of its own account. Zero initial mass gives zero bets.",
+    "The real-valued KL bound requires positive prior mass wherever comparator mass is positive. The general bound 2LT covers all comparators.",
+    "For arbitrary T use the floor at that horizon only. The proof uses the exponential tangent in place of the variational formula for KL."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.advice_mem": {
+      "header": "theorem advice_mem (hp : π ∈ stdSimplex ℝ (Fin d)) (x : Fin d → ℝ) :\n    advice π x ∈ stdSimplex ℝ (Fin d)",
+      "sha256": "bc8b28a5d5311fc12de877d64b2357ffdc5f351cbef69e98bb8640643c4884d3"
+    },
+    "BanditRL.OnlineExperts.round_budget": {
+      "header": "theorem round_budget (hp : π ∈ stdSimplex ℝ (Fin d)) (hl : 0 < L) (x z : Fin d → ℝ) :\n    (∑ i, outcome π L x z i * x i) ≤ 0",
+      "sha256": "b777b65e95dedf3cdfbb67846f8f81dcc7568a456ebb4ee228b2e040b88de29c"
+    },
+    "BanditRL.OnlineExperts.copy_pays": {
+      "header": "theorem copy_pays (hp : π ∈ stdSimplex ℝ (Fin d)) (hl : 0 < L)\n    (hg : ∀ t < T, ∀ i, |g t i| ≤ L) (hb : pays B T f) (i : Fin d) :\n    π i * Real.exp (f (coinTotal π L g B T i)) ≤\n      betBank B (π i) (fun t => coins π L g B t i) T",
+      "sha256": "0dbe6c7890f57219c6de0e470472ab13011dabf9c1d1b89e9bf3120c4a837262"
+    },
+    "BanditRL.OnlineExperts.total_budget": {
+      "header": "theorem total_budget (hp : π ∈ stdSimplex ℝ (Fin d)) (hl : 0 < L)\n    (hg : ∀ t < T, ∀ i, |g t i| ≤ L) (hb : pays B T f) :\n    (∑ i, π i * Real.exp (f (coinTotal π L g B T i))) ≤ 1",
+      "sha256": "75a04951dab0f165ef1bf6ec36e49d0901b98470d4186ce909d3a81d43fee965"
+    },
+    "BanditRL.OnlineExperts.expert_bound": {
+      "header": "theorem expert_bound (hp : π ∈ stdSimplex ℝ (Fin d)) (hl : 0 < L)\n    (hg : ∀ t < T, ∀ i, |g t i| ≤ L) (hb : pays B T f)\n    (u : Fin d → ℝ) (hu : u ∈ stdSimplex ℝ (Fin d)) :\n    comparatorRegret (expertLoss g) (predict π L g B) u T ≤ 2 * L * (T:ℝ) ∧\n    (covered π u →\n      ∀ h : ℝ → ℝ, ConcaveOn ℝ Set.univ h → Monotone h →\n      (∀ z, z ≤ h (f z)) →\n      comparatorRegret (expertLoss g) (predict π L g B) u T ≤ 2 * L * h (finiteKL u π))",
+      "sha256": "91fa7755bdd7bb9c13f65919cae55b2a258106e0c57af5b38f9d42b05e451570"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBettingReduction.lean": "a1d7c53d9d602937d3a56cab2ab22eb8de4d440a8157763a1ac398453bc75e39"
+  },
+  "blind_packet_sha256": "8321849b5564abf2f0629fe7114abca3012277f22bccca239ceebac770541181",
+  "packet_digests": [
+    "8321849b5564abf2f0629fe7114abca3012277f22bccca239ceebac770541181"
+  ],
+  "reviewed_statement": "def betTarget (B : Bettor) (T : ℕ) (f : ℝ → ℝ) : Prop :=\n  2 ≤ d → π ∈ stdSimplex ℝ (Fin d) → 0 < L → 1 ≤ T →\n  (∀ t < T, ∀ i, |g t i| ≤ L) → pays B T f →\n  (∀ t, predict π L g B t ∈ stdSimplex ℝ (Fin d)) ∧\n  (∀ t g', (∀ j < t, g j = g' j) → predict π L g B t = predict π L g' B t) ∧\n  (∀ t < T, (∀ i, |coins π L g B t i| ≤ 1) ∧\n    (∑ i, coins π L g B t i * bets π L g B t i) ≤ 0) ∧\n  (∀ i, π i * Real.exp (f (coinTotal π L g B T i)) ≤\n    betBank B (π i) (fun t => coins π L g B t i) T) ∧\n  (∑ i, π i * Real.exp (f (coinTotal π L g B T i))) ≤ 1 ∧\n  ∀ u ∈ stdSimplex ℝ (Fin d),\n    comparatorRegret (expertLoss g) (predict π L g B) u T ≤ 2 * L * (T:ℝ) ∧\n    (covered π u →\n      ∀ h : ℝ → ℝ, ConcaveOn ℝ Set.univ h → Monotone h →\n      (∀ z, z ≤ h (f z)) →\n      comparatorRegret (expertLoss g) (predict π L g B) u T ≤ 2 * L * h (finiteKL u π))",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The derived cutoff theorem expands its predicate verbatim."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the log gradient in Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Work with Markov policy rows on a real Hilbert parameter space. The positive entry result needs one differentiable probability. The centering step uses finite actions, measurable action singletons and derivatives of every entry.",
+    "The row theorem assumes finite actions only. An absent action contributes a zero vector by definition."
+  ],
+  "representation": [
+    "For arbitrary measurable spaces the first two auxiliary results concern singleton outer mass. The action-average statement uses measurable action singletons.",
+    "Use the inverse Riesz map to define the vector from the supported log functional."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.log_gradient": {
+      "header": "theorem log_gradient {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A)\n    (hd : DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ)\n    (hp : 0 < (π θ x.1).real {x.2}) :\n    HasGradientAt (fun u => Real.log ((π u x.1).real {x.2})) (scoreVector π θ x) θ",
+      "sha256": "c9221432637094a82b3713c0429a92de0e408098715b96e64d583693da05cb87"
+    },
+    "BanditRLProof.PolicyGradient.score_vector_absent": {
+      "header": "theorem score_vector_absent {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A) (hz : (π θ x.1).real {x.2} = 0) :\n    scoreVector π θ x = 0",
+      "sha256": "7d1313e8d86fb922b31566582d6a52feae214d6b0650f120e6b7954053282782"
+    },
+    "BanditRLProof.PolicyGradient.vector_center": {
+      "header": "theorem vector_center {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype A] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) (s : S) :\n    ∑ a, (π θ s).real {a} • scoreVector π θ (s,a) = 0",
+      "sha256": "7cbbe119eb16026146e354fc5dae3c995c9073d1d74682faff65386f282bc399"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GradientScore.lean": "19af0e8c59566698d79cd085554d3c4c98dd6f5c3395d876f1b4e2131531a661"
+  },
+  "blind_packet_sha256": "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5",
+  "packet_digests": [
+    "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+  ],
+  "reviewed_statement": "theorem log_gradient {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A)\n    (hd : DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ)\n    (hp : 0 < (π θ x.1).real {x.2}) :\n    HasGradientAt (fun u => Real.log ((π u x.1).real {x.2})) (scoreVector π θ x) θ\n\ntheorem score_vector_absent {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A) (hz : (π θ x.1).real {x.2} = 0) :\n    scoreVector π θ x = 0\n\ntheorem vector_center {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype A] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) (s : S) :\n    ∑ a, (π θ s).real {a} • scoreVector π θ (s,a) = 0",
+  "correspondence": "The zero vector off support asserts no log differentiability at zero."
+}

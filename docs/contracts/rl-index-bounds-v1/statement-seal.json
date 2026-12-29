@@ -1,0 +1,51 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.1.2, proof of Theorem 5.2, printed p. 66 / PDF p. 78",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=78"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Ordered initialization and T at least K.",
+    "Every later selected gap is bounded by twice the corresponding radius before T.",
+    "The policy logarithm L is nonnegative.",
+    "The two full regret bounds require every mean gap at most two. The pull count needs only a positive gap for its arm."
+  ],
+  "representation": [
+    "The count excludes the pull in progress. A last visit adds one to this count.",
+    "Pseudo-regret is a sum of gaps. The reciprocal sum includes only strictly positive gaps. Initialization is charged once."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Exploration.charge_count": {
+      "header": "theorem charge_count {B n : ℕ} {δ g : ℝ}\n    (hL : 0 ≤ Real.log (2 * (B:ℝ) / δ)) (hg : 0 < g) (hn : 0 < n)\n    (hw : g ≤ 2 * bookRadius B δ n) :\n    (n:ℝ) ≤ 8 * Real.log (2 * (B:ℝ) / δ) / g^2",
+      "sha256": "bb53b4a29e2350ca1c1d5b5760c115c186808bdc1ac45897e5aa835297d4a0d6"
+    },
+    "BanditRLProof.RL.Exploration.pulls_bound": {
+      "header": "theorem pulls_bound :\n  ∀ {K T : ℕ} {δ : ℝ} (μ : Fin K → ℝ) (x : ActionTrace (Fin K)),\n    K ≤ T → 0 ≤ logBudget K T δ → chargedPath T δ μ x →\n    ∀ a, 0 < realMeanGap μ a →\n    (pullCount x a T:ℝ) ≤ 1 + 8 * logBudget K T δ / (realMeanGap μ a)^2",
+      "sha256": "81cb74698df69ebeaff6d9c2c12291dfc9498cd7b0e4f1959c480309150e8243"
+    },
+    "BanditRLProof.RL.Exploration.gap_bound": {
+      "header": "theorem gap_bound :\n  ∀ {K T : ℕ} {δ : ℝ} (μ : Fin K → ℝ) (x : ActionTrace (Fin K)),\n    K ≤ T → 0 ≤ logBudget K T δ → chargedPath T δ μ x →\n    (∀ a, realMeanGap μ a ≤ 2) →\n    realMeanRegret μ x T ≤ 2 * K + gapCharge T δ μ",
+      "sha256": "09c2f4eac35b02acb9f7925d56fb3e53bd2ae61e083b0560e1e43313ef2cbea0"
+    },
+    "BanditRLProof.RL.Exploration.width_sum": {
+      "header": "theorem width_sum {K T : ℕ} {δ : ℝ} (μ : Fin K → ℝ) (x : ActionTrace (Fin K))\n    (hT : K ≤ T) (hL : 0 ≤ logBudget K T δ) (hx : chargedPath T δ μ x) :\n    (∑ t ∈ Ico K T, realMeanGap μ (x t)) ≤ 8 * Real.sqrt ((K:ℝ) * T * logBudget K T δ)",
+      "sha256": "9258a79687432d105278de90355ce8c61d761725681ae8c96cbf5ae2883080dc"
+    },
+    "BanditRLProof.RL.Exploration.free_bound": {
+      "header": "theorem free_bound :\n  ∀ {K T : ℕ} {δ : ℝ} (μ : Fin K → ℝ) (x : ActionTrace (Fin K)),\n    K ≤ T → 0 ≤ logBudget K T δ → chargedPath T δ μ x →\n    (∀ a, realMeanGap μ a ≤ 2) →\n    realMeanRegret μ x T ≤ 2 * K + 8 * Real.sqrt ((K:ℝ) * T * logBudget K T δ)",
+      "sha256": "a48da48244c2c56859330ad30d92546919beb7ea676507331dcf802740a8dad2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RLIndexBounds.lean": "f15fa9029436340deb3bcab98e87e6bfb383d2fd08b1c380bac76b50ba15a9fe"
+  },
+  "blind_packet_sha256": "a34268e06a25ab0fe86d22ff86ab0c182173a2da5af5acd1ca430d0ac35d61e4",
+  "packet_digests": [
+    "a34268e06a25ab0fe86d22ff86ab0c182173a2da5af5acd1ca430d0ac35d61e4"
+  ],
+  "reviewed_statement": "def chargedPath {K : ℕ} (T : ℕ) (δ : ℝ) (μ : Fin K → ℝ) (x : ActionTrace (Fin K)) : Prop :=\n  (∀ a : Fin K, x a.val = a) ∧\n    ∀ t, K ≤ t → t < T →\n      realMeanGap μ (x t) ≤ 2 * bookRadius (T*K) δ (pullCount x (x t) t)\n\ndef logBudget (K T : ℕ) (δ : ℝ) := Real.log (2 * ((T*K:ℕ):ℝ) / δ)\n\ndef gapCharge {K : ℕ} (T : ℕ) (δ : ℝ) (μ : Fin K → ℝ) :=\n  ∑ a ∈ univ.filter (fun a => 0 < realMeanGap μ a),\n    8 * logBudget K T δ / realMeanGap μ a\n\ndef pullsTarget : Prop :=\n  ∀ {K T : ℕ} {δ : ℝ} (μ : Fin K → ℝ) (x : ActionTrace (Fin K)),\n    K ≤ T → 0 ≤ logBudget K T δ → chargedPath T δ μ x →\n    ∀ a, 0 < realMeanGap μ a →\n    (pullCount x a T:ℝ) ≤ 1 + 8 * logBudget K T δ / (realMeanGap μ a)^2\n\ndef gapTarget : Prop :=\n  ∀ {K T : ℕ} {δ : ℝ} (μ : Fin K → ℝ) (x : ActionTrace (Fin K)),\n    K ≤ T → 0 ≤ logBudget K T δ → chargedPath T δ μ x →\n    (∀ a, realMeanGap μ a ≤ 2) →\n    realMeanRegret μ x T ≤ 2 * K + gapCharge T δ μ\n\ndef freeTarget : Prop :=\n  ∀ {K T : ℕ} {δ : ℝ} (μ : Fin K → ℝ) (x : ActionTrace (Fin K)),\n    K ≤ T → 0 ≤ logBudget K T δ → chargedPath T δ μ x →\n    (∀ a, realMeanGap μ a ≤ 2) →\n    realMeanRegret μ x T ≤ 2 * K + 8 * Real.sqrt ((K:ℝ) * T * logBudget K T δ)",
+  "correspondence": "These are deterministic consequences of a path condition. No policy compliance or concentration claim is assumed to follow from the bound."
+}

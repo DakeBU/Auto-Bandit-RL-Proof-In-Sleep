@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.1 and Remark 5.2, two endpoints on each path, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take two endpoints u and v. A direction z pairs with their difference to give its length D. Each round uses a signed copy of z scaled by a nonnegative L.",
+    "The aligned direction satisfies the scalar projection identity."
+  ],
+  "representation": [
+    "The selected endpoint stays fixed for every round on that path. It may depend on the chosen path.",
+    "Both comparator losses are evaluated on the same run."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.sign_linear_mean": {
+      "header": "theorem sign_linear_mean {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (u : E) (n : ℕ) :\n    cubeMean n (fun w => linearCost A (signTape z L w) u n) = 0",
+      "sha256": "e501595ed04151de953c7fc151edb7bb96f63d0f0a3674032929481e6890aff1"
+    },
+    "BanditRL.OnlineLower.sign_comparator_loss": {
+      "header": "theorem sign_comparator_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (z : E) (L : ℝ) (u : E) (n : ℕ) (w : Fin n → Bool) :\n    (∑ t ∈ range n, linearLoss (signTape z L w t) u) = L * walkSum w * inner ℝ z u",
+      "sha256": "c5c7bccbb5d15a3060714c0979d52caea066e73c79e1073228abae2cef00a4f9"
+    },
+    "BanditRL.OnlineLower.sign_endpoint_max": {
+      "header": "theorem sign_endpoint_max {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (v u : E) (hz : inner ℝ z (v-u) = ‖v-u‖) (hL : 0 ≤ L) (n : ℕ) (w : Fin n → Bool) :\n    max (linearCost A (signTape z L w) v n) (linearCost A (signTape z L w) u n) =\n      linearCost A (signTape z L w) ((1/2:ℝ) • (v+u)) n + L * ‖v-u‖ / 2 * |walkSum w|",
+      "sha256": "e4eadb02c9b834a739c6f899bf7b64b44118e82fdf30e45fc0943990e990575a"
+    },
+    "BanditRL.OnlineLower.sign_endpoint_mean": {
+      "header": "theorem sign_endpoint_mean {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (v u : E) (hz : inner ℝ z (v-u) = ‖v-u‖) (hL : 0 ≤ L) (n : ℕ) :\n    cubeMean n (fun w => max (linearCost A (signTape z L w) v n) (linearCost A (signTape z L w) u n)) =\n      L * ‖v-u‖ / 2 * walkAbs n",
+      "sha256": "18b4772f35042229aab42863bcc2c486226e83498775d646ca3e834b8b660cc9"
+    },
+    "BanditRL.OnlineLower.sign_endpoint_witness": {
+      "header": "theorem sign_endpoint_witness {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (v u : E) (hz : inner ℝ z (v-u) = ‖v-u‖) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ w : Fin n → Bool, ∃ y ∈ ({v,u} : Set E),\n      Real.sqrt 2 * L * ‖v-u‖ * Real.sqrt (n:ℝ) / 4 ≤ linearCost A (signTape z L w) y n",
+      "sha256": "18445f49cf3f1d69e99502f25c9b6190147e63508ba594828031dedd6da4f28a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEndpointRegret.lean": "626e81eca57d8df458ba00eb6c11963b4ee8034113b72e79cc35c7d32524cb9b"
+  },
+  "blind_packet_sha256": "86959804c559459aa188f045e9fed7c54a4a6a948a3a078e987561c9cc2b3c66",
+  "packet_digests": [
+    "86959804c559459aa188f045e9fed7c54a4a6a948a3a078e987561c9cc2b3c66"
+  ],
+  "reviewed_statement": "theorem sign_linear_mean {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (u : E) (n : ℕ) :\n    cubeMean n (fun w => linearCost A (signTape z L w) u n) = 0\n\ntheorem sign_comparator_loss {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (z : E) (L : ℝ) (u : E) (n : ℕ) (w : Fin n → Bool) :\n    (∑ t ∈ range n, linearLoss (signTape z L w t) u) = L * walkSum w * inner ℝ z u\n\ntheorem sign_endpoint_max {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (v u : E) (hz : inner ℝ z (v-u) = ‖v-u‖) (hL : 0 ≤ L) (n : ℕ) (w : Fin n → Bool) :\n    max (linearCost A (signTape z L w) v n) (linearCost A (signTape z L w) u n) =\n      linearCost A (signTape z L w) ((1/2:ℝ) • (v+u)) n + L * ‖v-u‖ / 2 * |walkSum w|\n\ntheorem sign_endpoint_mean {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (v u : E) (hz : inner ℝ z (v-u) = ‖v-u‖) (hL : 0 ≤ L) (n : ℕ) :\n    cubeMean n (fun w => max (linearCost A (signTape z L w) v n) (linearCost A (signTape z L w) u n)) =\n      L * ‖v-u‖ / 2 * walkAbs n\n\ntheorem sign_endpoint_witness {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (A : LinearPolicy (E := E)) (z : E) (L : ℝ) (v u : E) (hz : inner ℝ z (v-u) = ‖v-u‖) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ w : Fin n → Bool, ∃ y ∈ ({v,u} : Set E),\n      Real.sqrt 2 * L * ‖v-u‖ * Real.sqrt (n:ℝ) / 4 ≤ linearCost A (signTape z L w) y n",
+  "correspondence": "Subtracting the midpoint loss removes translation from the expected endpoint comparison."
+}

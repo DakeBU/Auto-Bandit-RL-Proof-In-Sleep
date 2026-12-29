@@ -1,0 +1,184 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-NONCONCAVE-SOFTMAX-20261226",
+  "route": "reinforcement-learning/chapter-9/nonconcave-softmax",
+  "frontier_cell": "rl-nonconcave-softmax",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.3, Proposition 9.7, printed p. 116 / PDF p. 128",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+  },
+  "target": "Exhibit two tables and verify that their midpoint violates the defining inequality for concavity.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/NonconcaveSoftmax.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.fork_gap",
+    "BanditRLProof.PolicyGradient.positive_fork_gap",
+    "BanditRLProof.PolicyGradient.fork_discounted",
+    "BanditRLProof.PolicyGradient.proposition_9_7"
+  ],
+  "source_assumptions": [
+    "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+    "A positive discount and a positive reward produce the strict inequality. The reward also respects the MDP bound."
+  ],
+  "representation": [
+    "The proposition gives a concrete witness on the full real parameter table. It does not require an optimizing parameter to exist.",
+    "The statement includes the Markov action rule at every table and uses the actual trajectory value."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reused the shared softmax probabilities, stationary paths and the Bellman consistency theorem. The new action kernel exposes the finite masses for the existing tabular parametrization."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.fork_endpoints",
+      "BanditRLProof.PolicyGradient.fork_midpoint",
+      "BanditRLProof.PolicyGradient.softmax_table_markov",
+      "BanditRLProof.PolicyGradient.fork_value",
+      "BanditRLProof.PolicyGradient.softmax_table_mass"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.fork_gap",
+      "BanditRLProof.PolicyGradient.positive_fork_gap",
+      "BanditRLProof.PolicyGradient.fork_discounted",
+      "BanditRLProof.PolicyGradient.proposition_9_7"
+    ],
+    "known_consumers": [
+      "Tests.NonconcaveSoftmaxCanary.half_discount_gap",
+      "Tests.NonconcaveSoftmaxCanary.unweighted_counterexample",
+      "Tests.NonconcaveSoftmaxCanary.half_discount_start",
+      "Tests.NonconcaveSoftmaxCanary.actual_midpoint",
+      "Tests.NonconcaveSoftmaxCanary.effect_of_discount",
+      "Tests.NonconcaveSoftmaxCanary.discounted_counterexample"
+    ],
+    "planned_consumers": [
+      "Distinguish a failure of concavity from quantitative smoothness and gradient bounds."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the strict gap and the discounted time of payment in the explanation."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-nonconcave-softmax",
+    "blind_decoder": "Independent neutral_o reconstructed all transitions, the reward, both objective scales, the position of the logits and the midpoint gap before receiving the source context. Packet SHA256 values 021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0",
+    "source_reviewer": "Independent repair_source verified the six rendered pages, five definitions and fourteen statements. The source fractions describe the unweighted sum, and the discounted path witness requires a positive discount and reward.",
+    "remaining_semantic_delta": "The proposition gives a concrete witness on the full real parameter table. It does not require an optimizing parameter to exist. The statement includes the Markov action rule at every table and uses the actual trajectory value."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The source example computes the expected two-move reward. Under the discounted value convention the only nonzero reward occurs one time step after the start.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.fork_gap",
+      "BanditRLProof.PolicyGradient.positive_fork_gap",
+      "BanditRLProof.PolicyGradient.fork_discounted",
+      "BanditRLProof.PolicyGradient.proposition_9_7"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why is the softmax value nonconcave?",
+    "banditrlwiki": "no-change-with-reason: The witness uses the actual start value with the discount factor for the second reward. The printed fractions are retained for the unweighted two-move expectation.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This is one explicit nonconcave objective. No claim about the convergence of a chosen optimizer follows.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.NonconcaveSoftmax",
+      "python -B -m unittest tools.test_book_registry",
+      "Check the gap at one half discount, the unweighted objective, two actual discounted values, the discount correction and a concrete nonconcavity witness."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/NonconcaveSoftmax.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-nonconcave-softmax:021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+      ],
+      "expected_information_gain": "Exhibit two tables and verify that their midpoint violates the defining inequality for concavity.",
+      "shared_verified_context_digest": "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "First multiply the two-move expression by any common scale c.",
+      "selection_reason": "Keep the strict gap and the discounted time of payment in the explanation."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 9.3, Proposition 9.7",
+        "The five-state diagram",
+        "The discounted state value"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.fork_gap",
+        "BanditRLProof.PolicyGradient.positive_fork_gap",
+        "BanditRLProof.PolicyGradient.fork_discounted",
+        "BanditRLProof.PolicyGradient.proposition_9_7"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

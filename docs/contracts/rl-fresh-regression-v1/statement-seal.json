@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 3.2, proof steps 1 and 3 for a fixed continuation, printed p. 41 / PDF p. 53",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=53"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For the probability bound use a valid rounded design, a fixed measurable continuation in an interval of width twice sigma and a linear population backup. Each sampled successor has its own independent coordinate.",
+    "For joint measurability use full rank rows and a jointly measurable family of continuations with pointwise linear backups. There is no law required on the parameter."
+  ],
+  "representation": [
+    "The input type need not be measurable. All quantification over inputs shares one success event. The nominal and actual counts remain distinct.",
+    "In the separate event lemma a nonintegrable section has integral zero by the Lean convention. Bounded measurable sections in the probability theorem are integrable."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.fresh_noise": {
+      "header": "theorem fresh_noise (P : X → Measure S) [∀ z, IsProbabilityMeasure (P z)]\n    (a : Fin n → X) (V : S → ℝ) (l : ℝ) (σ : ℝ≥0) (hm : Measurable V)\n    (hb : ∀ y, V y ∈ Set.Icc l (l+2*σ)) :\n    let ξ := fun i (ω : Fin n → S) => V (ω i) - ∫ y, V y ∂P (a i)\n    iIndepFun ξ (rowLaw P a) ∧ ∀ i, HasSubgaussianMGF (ξ i) (σ^2) (rowLaw P a)",
+      "sha256": "ba5c695b9a6b4e6e7d5e765f9c1eb71cbb846a61cacbf33438d4a74dcc03c69e"
+    },
+    "BanditRLProof.FixedRegression.recover_mean": {
+      "header": "theorem recover_mean (φ : X → Fin d → ℝ) (a : Fin n → X) (f : X → ℝ)\n    (hn : 0 < n) (hg : IsUnit (moment (φ ∘ a))) (hf : ∃ θ, ∀ z, θ ⬝ᵥ φ z = f z) :\n    ∀ z, estimate (φ ∘ a) (f ∘ a) ⬝ᵥ φ z = f z",
+      "sha256": "2324dc27a2145b1edb1940135fe2f8e01e0609c8d6d92a97070324763bf89f62"
+    },
+    "BanditRLProof.FixedRegression.measurable_estimate": {
+      "header": "theorem measurable_estimate [MeasurableSpace T] (x : Fin n → Fin d → ℝ)\n    (y : T → Fin n → ℝ) (hy : ∀ i, Measurable fun t => y t i) :\n    Measurable (fun t => estimate x (y t))",
+      "sha256": "db09ae8b8140a0e1bbaf25bfa9ae7d48519c8ce9af640785b74c5190f4f1b775"
+    },
+    "BanditRLProof.FixedRegression.closed_errors": {
+      "header": "theorem closed_errors (φ : X → Fin d → ℝ) (b : ℝ) :\n    IsClosed {u : Fin d → ℝ | ∀ z, (u ⬝ᵥ φ z)^2 ≤ b}",
+      "sha256": "1761defadb2f236e19786d66b1a0ab56954e06ff0f18b4ca08769824a1579c16"
+    },
+    "BanditRLProof.FixedRegression.fresh_fit": {
+      "header": "theorem fresh_fit :\n  ∀ {X S : Type*} [MeasurableSpace S] {d : ℕ} [NeZero d]\n    (φ : X → Fin d → ℝ) (P : X → Measure S) [∀ z, IsProbabilityMeasure (P z)]\n    (r : X → ℝ) (s : Finset X) (p : X → ℝ) (N : ℕ) (a : Fin (quota s p N) → X)\n    (V : S → ℝ) (l : ℝ) (σ : ℝ≥0) (δ : ℝ),\n    0 < N → validPlan φ s p → allocations s p N a →\n    Measurable V → (∀ y, V y ∈ Set.Icc l (l+2*σ)) →\n    (∃ θ, ∀ z, θ ⬝ᵥ φ z = backup P r V z) → 0 < δ → δ < 1 →\n    1 - δ ≤ (rowLaw P a).real {ω | accurate φ P r a V ω\n      ((d:ℝ) * (σ:ℝ)^2 * (Real.sqrt d + Real.sqrt (2 * Real.log (1/δ)))^2 / N)}",
+      "sha256": "c20518681dd9d51762a1f19375a5fe6c45610b56506a889c447b7c2dd6536f48"
+    },
+    "BanditRLProof.FixedRegression.measurable_update": {
+      "header": "theorem measurable_update (φ : X → Fin d → ℝ) (r : X → ℝ) (a : Fin n → X)\n    (V : T → S → ℝ) (hv : Measurable (Function.uncurry V)) :\n    Measurable fun w : T × (Fin n → S) => regStep φ r a (V w.1) w.2",
+      "sha256": "6516dc012c6e1baf5536c4b2b018e238fa01b95a3160a885fa885f3db734eb44"
+    },
+    "BanditRLProof.FixedRegression.measurable_accurate": {
+      "header": "theorem measurable_accurate :\n  ∀ {X S T : Type*} [MeasurableSpace S] [MeasurableSpace T] {d n : ℕ}\n    (φ : X → Fin d → ℝ) (P : X → Measure S) [∀ z, IsProbabilityMeasure (P z)]\n    (r : X → ℝ) (a : Fin n → X) (V : T → S → ℝ) (b : ℝ),\n    0 < n → IsUnit (moment (φ ∘ a)) → Measurable (Function.uncurry V) →\n    (∀ t, ∃ θ, ∀ z, θ ⬝ᵥ φ z = backup P r (V t) z) →\n    MeasurableSet {w : T × (Fin n → S) | accurate φ P r a (V w.1) w.2 b}",
+      "sha256": "191d49bb8139bf332b0cfd8921bbe0856a6b4d1ac73ef4e0db9a13839a2eec98"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FreshRegression.lean": "83dd78b617e9926592fbc157c2fd81994ae7f2e293691c5ecefa9d5925cf60d9"
+  },
+  "blind_packet_sha256": "9ddf40a8fc68881e471fb2fdcf1254a02c31e8e137dbb4fb7bbab9419311a835",
+  "packet_digests": [
+    "9ddf40a8fc68881e471fb2fdcf1254a02c31e8e137dbb4fb7bbab9419311a835"
+  ],
+  "reviewed_statement": "noncomputable def rowLaw (P : X → Measure S) (a : Fin n → X) :=\n  Measure.pi (fun i => P (a i))\n\nnoncomputable def backup (P : X → Measure S) (r : X → ℝ) (V : S → ℝ) (z : X) :=\n  r z + ∫ y, V y ∂P z\n\nnoncomputable def regStep (φ : X → Fin d → ℝ) (r : X → ℝ) (a : Fin n → X)\n    (V : S → ℝ) (ω : Fin n → S) :=\n  estimate (φ ∘ a) (fun i => r (a i) + V (ω i))\n\ndef accurate (φ : X → Fin d → ℝ) (P : X → Measure S) (r : X → ℝ) (a : Fin n → X)\n    (V : S → ℝ) (ω : Fin n → S) (b : ℝ) : Prop :=\n  ∀ z, (regStep φ r a V ω ⬝ᵥ φ z - backup P r V z)^2 ≤ b\n\ndef sliceTarget : Prop :=\n  ∀ {X S : Type*} [MeasurableSpace S] {d : ℕ} [NeZero d]\n    (φ : X → Fin d → ℝ) (P : X → Measure S) [∀ z, IsProbabilityMeasure (P z)]\n    (r : X → ℝ) (s : Finset X) (p : X → ℝ) (N : ℕ) (a : Fin (quota s p N) → X)\n    (V : S → ℝ) (l : ℝ) (σ : ℝ≥0) (δ : ℝ),\n    0 < N → validPlan φ s p → allocations s p N a →\n    Measurable V → (∀ y, V y ∈ Set.Icc l (l+2*σ)) →\n    (∃ θ, ∀ z, θ ⬝ᵥ φ z = backup P r V z) → 0 < δ → δ < 1 →\n    1 - δ ≤ (rowLaw P a).real {ω | accurate φ P r a V ω\n      ((d:ℝ) * (σ:ℝ)^2 * (Real.sqrt d + Real.sqrt (2 * Real.log (1/δ)))^2 / N)}\n\ndef eventTarget : Prop :=\n  ∀ {X S T : Type*} [MeasurableSpace S] [MeasurableSpace T] {d n : ℕ}\n    (φ : X → Fin d → ℝ) (P : X → Measure S) [∀ z, IsProbabilityMeasure (P z)]\n    (r : X → ℝ) (a : Fin n → X) (V : T → S → ℝ) (b : ℝ),\n    0 < n → IsUnit (moment (φ ∘ a)) → Measurable (Function.uncurry V) →\n    (∀ t, ∃ θ, ∀ z, θ ⬝ᵥ φ z = backup P r (V t) z) →\n    MeasurableSet {w : T × (Fin n → S) | accurate φ P r a (V w.1) w.2 b}",
+  "correspondence": "Theorem 3.2, single fresh stage for any fixed measurable bounded continuation with linear backup. Separate parameterized event lemma. No simultaneous guarantee across all continuations, or automatic independence after selecting a continuation on the current data."
+}

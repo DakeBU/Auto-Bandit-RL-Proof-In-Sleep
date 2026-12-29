@@ -1,0 +1,63 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 6.34 and the simplex boundary after Lemma 6.33, printed p. 81 / PDF p. 93",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=93"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite probability vectors with unit total mass. The comparator is nonnegative and the reference has positive coordinates.",
+    "At least two actions for unboundedness. A one-action simplex is treated separately.",
+    "The existing weighted entropy result uses positive weights and positive coordinates with the weighted mass constraint."
+  ],
+  "representation": [
+    "Use the existing unit-mass specialization of nonnegativeMassSimplex and existing vertices.",
+    "The finite formula agrees with KL at a nonnegative comparator and a positive reference. A zero denominator in total real arithmetic has a different meaning.",
+    "The lower bound is an unweighted boundary extension. The diameter claim concerns the whole domain."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.KLBoundary.continuous_first": {
+      "header": "theorem continuous_first {d : ℕ} (y : Fin d → ℝ) :\n    Continuous (fun x => finiteKL x y)",
+      "sha256": "ce6a232f06c96a6e6e568f2b1b676e2df11ee0d606a860a07a06735d27851f14"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.boundary_lower": {
+      "header": "theorem boundary_lower {d : ℕ} (x y : Fin d → ℝ) (hx : x ∈ nonnegativeMassSimplex d 1)\n    (hy : ∀ i, 0 < y i) (sy : (∑ i, y i) = 1) :\n    (∑ i, |x i - y i|)^2 / 2 ≤ finiteKL x y",
+      "sha256": "87b8e52a2aec3f0a84c1ea0f530ead2d68f3268cbccba69d48ffc9094c23adaa"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.vertex_mass": {
+      "header": "theorem vertex_mass {d : ℕ} (j : Fin d) :\n    massSimplexVertex (n := d) 1 j ∈ nonnegativeMassSimplex d 1",
+      "sha256": "b8553aa6b9e9b25a015f944e076a6e5eeabfdb98fa190f7fe2d35374b7bbe64d"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.vertex_value": {
+      "header": "theorem vertex_value {d : ℕ} (j : Fin d) (y : Fin d → ℝ)\n    (hy : ∀ i, 0 < y i) (sy : (∑ i, y i) = 1) :\n    divergence (massSimplexVertex (n := d) 1 j) y = -Real.log (y j)",
+      "sha256": "9802dd02c743c98fb90d2be3afcda90ecfcd090be2f484589533ae0c2e2e7dd9"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.small_mass": {
+      "header": "theorem small_mass {d : ℕ} (hd : 2 ≤ d) (j : Fin d) (t : ℝ) (ht : 0 < t) (ht' : t < 1) :\n    ∃ y : Fin d → ℝ, (∀ i, 0 < y i) ∧ (∑ i, y i) = 1 ∧ y j ≤ t",
+      "sha256": "2dca6f42052b61be8ade0397cc5a2843ae409d6055044eb4dccac258e58568c7"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.closed_comparator": {
+      "header": "theorem closed_comparator :\n  ∀ {d : ℕ} (x y : Fin d → ℝ), x ∈ nonnegativeMassSimplex d 1 →\n    (∀ i, 0 < y i) → (∑ i, y i) = 1 →\n    (∑ i, |x i - y i|)^2 / 2 ≤ finiteKL x y ∧\n      (finiteKL x y = 0 ↔ x = y)",
+      "sha256": "ea3ed7f7e66dc04c58b6e34a1e50c68083d699ee21c8ff0af41ba0adeb51c00e"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.arbitrary_diameter": {
+      "header": "theorem arbitrary_diameter :\n  ∀ {d : ℕ}, 2 ≤ d → ∀ (j : Fin d) (M : ℝ),\n    ∃ y : Fin d → ℝ, (∀ i, 0 < y i) ∧ (∑ i, y i) = 1 ∧\n      massSimplexVertex (n := d) 1 j ∈ nonnegativeMassSimplex d 1 ∧\n      M < divergence (massSimplexVertex (n := d) 1 j) y",
+      "sha256": "1bc7bfc3e5e14db25de52b3fd0ce5d23c8c4f076c102e4900afb0221342a7727"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.singleton_diameter": {
+      "header": "theorem singleton_diameter :\n  ∀ x y : Fin 1 → ℝ, x ∈ nonnegativeMassSimplex 1 1 →\n    y ∈ nonnegativeMassSimplex 1 1 → divergence x y = 0",
+      "sha256": "4c56159877ae2a6631e6b58d56a1a69795ffc9dcd9a4135ca7642fff6d7a3aee"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEntropyEdge.lean": "2a42ff3d2a32952e03908cd4ca42cae93e33d8e8a052b6ac6c83cab9bea938a5"
+  },
+  "blind_packet_sha256": "1a7c4078b197dc9f61964d489e14bcd244d54aeb404a58b33f34e494bce71679",
+  "packet_digests": [
+    "1a7c4078b197dc9f61964d489e14bcd244d54aeb404a58b33f34e494bce71679"
+  ],
+  "reviewed_statement": "def boundaryTarget : Prop :=\n  ∀ {d : ℕ} (x y : Fin d → ℝ), x ∈ nonnegativeMassSimplex d 1 →\n    (∀ i, 0 < y i) → (∑ i, y i) = 1 →\n    (∑ i, |x i - y i|)^2 / 2 ≤ finiteKL x y ∧\n      (finiteKL x y = 0 ↔ x = y)\n\ndef diameterTarget : Prop :=\n  ∀ {d : ℕ}, 2 ≤ d → ∀ (j : Fin d) (M : ℝ),\n    ∃ y : Fin d → ℝ, (∀ i, 0 < y i) ∧ (∑ i, y i) = 1 ∧\n      massSimplexVertex (n := d) 1 j ∈ nonnegativeMassSimplex d 1 ∧\n      M < divergence (massSimplexVertex (n := d) 1 j) y\n\ndef singletonTarget : Prop :=\n  ∀ x y : Fin 1 → ℝ, x ∈ nonnegativeMassSimplex 1 1 →\n    y ∈ nonnegativeMassSimplex 1 1 → divergence x y = 0",
+  "correspondence": "The original weighted interpolation is already present on the strictly positive weighted simplex. This extension treats the unweighted comparator boundary and the diameter behind Remark 6.34. It asserts no divergence along every trajectory and no time-varying regret guarantee."
+}

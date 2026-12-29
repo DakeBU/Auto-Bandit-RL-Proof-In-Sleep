@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1, scalar comparison for neighboring values, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Consider a scalar sequence X on the finite chain. Write Wᵢ = 2H+3ⁱ, c = H/(H+1) and Mᵢ(X) for the weighted neighbor average with probability pᵢ to the right.",
+    "The left forcing allowance is B times the boundary slack."
+  ],
+  "representation": [
+    "The comparison assumes a terminal bound. At the left endpoint the allowance is at most the generic interior expression.",
+    "A maximum over the finite index range suffices even though X is defined on all naturals."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_weight_reflect": {
+      "header": "theorem chain_weight_reflect (H : ℕ) :\n    chainDiscount H * chainWeight H 1 ≤ chainWeight H 0",
+      "sha256": "d85a60c7c28e9b9d963c5a3b804b8a236ccfb90c3196cacef7914413ef10a32a"
+    },
+    "BanditRLProof.PolicyGradient.chain_weight_interior": {
+      "header": "theorem chain_weight_interior (H j : ℕ) (p : ℝ) (hp : p ≤ 1/4) :\n    p * chainWeight H (j+2) + (1-p) * chainWeight H j ≤ chainWeight H (j+1)",
+      "sha256": "6769dd8f6ea5950b8f8de63cab0156eb01610a5fa05e3d37dcc159255521bd18"
+    },
+    "BanditRLProof.PolicyGradient.chain_comparison": {
+      "header": "theorem chain_comparison (H : ℕ) (p X : ℕ → ℝ) (B : ℝ) (hb : 0 ≤ B)\n    (hp : ∀ j < H, p (j+1) ∈ Set.Icc (0:ℝ) (1/4))\n    (hl : X 0 ≤ B * chainWeight H 0 - chainDiscount H * B * chainWeight H 1 +\n      chainDiscount H * X 1)\n    (hi : ∀ j < H, X (j+1) ≤ (1-chainDiscount H) * B * chainWeight H (j+1) +\n      chainDiscount H * (p (j+1) * X (j+2) + (1-p (j+1)) * X j))\n    (ht : X (H+1) ≤ B * chainWeight H (H+1)) :\n    ∀ i ≤ H+1, X i ≤ B * chainWeight H i",
+      "sha256": "ce9df1ce36f9e66a7700b570038f2e430ae2f46473744c804ddc415cc1bc49b8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainComparison.lean": "c235904d463c48d12663254e9fd8069e1910db47a4c686c83c7cf11099b6d192"
+  },
+  "blind_packet_sha256": "becd34ffae91385347c1b6ddfd0096384bdc01cc1ab033f7acaf1eb096ca5819",
+  "packet_digests": [
+    "becd34ffae91385347c1b6ddfd0096384bdc01cc1ab033f7acaf1eb096ca5819"
+  ],
+  "reviewed_statement": "theorem chain_weight_reflect (H : ℕ) :\n    chainDiscount H * chainWeight H 1 ≤ chainWeight H 0\n\ntheorem chain_weight_interior (H j : ℕ) (p : ℝ) (hp : p ≤ 1/4) :\n    p * chainWeight H (j+2) + (1-p) * chainWeight H j ≤ chainWeight H (j+1)\n\ntheorem chain_comparison (H : ℕ) (p X : ℕ → ℝ) (B : ℝ) (hb : 0 ≤ B)\n    (hp : ∀ j < H, p (j+1) ∈ Set.Icc (0:ℝ) (1/4))\n    (hl : X 0 ≤ B * chainWeight H 0 - chainDiscount H * B * chainWeight H 1 +\n      chainDiscount H * X 1)\n    (hi : ∀ j < H, X (j+1) ≤ (1-chainDiscount H) * B * chainWeight H (j+1) +\n      chainDiscount H * (p (j+1) * X (j+2) + (1-p (j+1)) * X j))\n    (ht : X (H+1) ≤ B * chainWeight H (H+1)) :\n    ∀ i ≤ H+1, X i ≤ B * chainWeight H i",
+  "correspondence": "This is a comparison for scalar recurrences with explicit forcing terms."
+}

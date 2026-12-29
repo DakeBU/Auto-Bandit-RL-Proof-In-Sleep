@@ -75,7 +75,7 @@ PAPER_TITLE = (
 PRIMARY_TEXTBOOK_TITLE = "Bandit Algorithms"
 PRIMARY_TEXTBOOK_AUTHORS = "Tor Lattimore and Csaba Szepesvári"
 PRIMARY_TEXTBOOK_URL = "https://tor-lattimore.com/downloads/book/book.pdf"
-ASSET_VERSION = "20261227-proof-practice-online-learning"
+ASSET_VERSION = "20261229-book-graph"
 CATALOG_PAGE_SIZE = 20
 MILESTONE_PAGE_SIZE = 12
 MODULE_PAGE_SIZE = 30
@@ -327,6 +327,7 @@ def compact_statement(lines: list[str], start: int) -> str:
         visible, _ = strip_lean_comments(raw, block_comment_depth)
         is_result_let = delimiter_depth == 0 and bool(re.match(r"^\s*let\s", visible))
         preserve_layout = preserve_layout or is_result_let
+        pending_let = False
         assignment_index: int | None = None
         index = 0
         while index < len(raw):
@@ -359,9 +360,21 @@ def compact_statement(lines: list[str], start: int) -> str:
                 delimiter_depth += 1
             elif char in ")]}":
                 delimiter_depth = max(0, delimiter_depth - 1)
-            elif raw.startswith(":=", index) and delimiter_depth == 0 and not is_result_let:
-                assignment_index = index
-                break
+            elif delimiter_depth == 0 and (
+                (raw.startswith("let", index) and raw[index + 3:index + 4].isspace())
+                or (raw.startswith("letI", index) and raw[index + 4:].lstrip().startswith(":="))
+            ):
+                # A quantified result can introduce a local binding on the same
+                # line as its binders. Only the binding's own := belongs to it.
+                prefix = raw[:index].rstrip()
+                if not prefix or prefix.endswith(",") or (prefix.endswith(":") and raw.startswith("letI", index)):
+                    pending_let = True
+            elif delimiter_depth == 0 and raw.startswith(":=", index):
+                if pending_let:
+                    pending_let = False
+                else:
+                    assignment_index = index
+                    break
             index += 1
         if assignment_index is not None:
             source_lines.append(raw[:assignment_index].rstrip())
@@ -1857,9 +1870,9 @@ def render_reading_guide(page_path: str, chapter: dict[str, Any], reading: dict[
             '<div class="proof-bridge-copy">'
             f'<strong>{html.escape(step["title"])}</strong>'
             f'<p>{html.escape(step["detail"])}</p>'
+            f'{render_proof_step_references(step)}'
             '</div>'
             f'{render_math_statement(f"Step {index} equation", step["math"], step["fallback"])}'
-            + render_proof_step_references(step)
             + '</li>'
             for index, step in enumerate(proof_bridge["steps"], start=1)
         )
@@ -1911,6 +1924,7 @@ def render_reading_guide(page_path: str, chapter: dict[str, Any], reading: dict[
                     ("Assumptions", "assumptions"),
                     ("Algorithm parameters", "parameters"),
                     ("Regret notion", "regret"),
+                    ("Evaluation target", "evaluation"),
                     ("Guarantee", "guarantee"),
                 )
                 contract_items = "".join(
@@ -4627,6 +4641,72 @@ def build_roadmap(
     )
 
 
+def graph_search_entry(
+    node: dict[str, Any], kind: int, status: int, shard: int, prefixes: dict[str, int]
+) -> list[Any]:
+    """Store repeated Lean namespaces once. Other nodes retain their explicit labels."""
+    node_id = node["id"]
+    if not node_id.startswith(("declaration:", "module:")):
+        return [node_id, kind, status, shard, node["label"], node["subtitle"]]
+    # Unqualified declarations and the root module have only the type prefix.
+    split = max(node_id.index(":"), node_id.rfind(".")) + 1
+    prefix_id = prefixes.setdefault(node_id[:split], len(prefixes))
+    return [node_id[split:], kind, status, shard, prefix_id]
+
+
+def compact_module_names(node: dict[str, Any]) -> dict[str, Any]:
+    """Omit only the exact module names the graph viewer can recover from the ID."""
+    if node.get("kind") == "Lean module" and node["id"].startswith("module:"):
+        name = node["id"].removeprefix("module:")
+        if name and node.get("subtitle") == name and node.get("label") == name.removeprefix("BanditRLProof."):
+            return {key: value for key, value in node.items() if key not in ("label", "subtitle")}
+    return node
+
+
+def compact_module_route(node: dict[str, Any]) -> dict[str, Any]:
+    """Omit a standard module URL only when its exact slug follows from the ID."""
+    if node.get("kind") != "Lean module" or "module_route" in node:
+        return node
+    match = re.fullmatch(r"module:([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)", node["id"])
+    if not match or len(match[1]) > 96:
+        return node
+    slug = match[1].lower().replace(".", "-")
+    if node.get("url") != f"../modules/{slug}/index.html":
+        return node
+    return {**{k: v for k, v in node.items() if k != "url"}, "module_route": True}
+
+
+def compact_chapter_route(node: dict[str, Any]) -> dict[str, Any]:
+    """Store the default chapter link and location once in the viewer."""
+    if node.get("kind") != "book chapter" or "chapter_route" in node:
+        return node
+    slug = node["id"].removeprefix("chapter:")
+    if node["id"] == slug or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", slug):
+        return node
+    defaults = {
+        "url": f"../chapters/{slug}/index.html",
+        "parent": "group:book-map",
+        "shard": "views/book.json",
+        "statement": "",
+    }
+    if any(node.get(k) != v for k, v in defaults.items()):
+        return node
+    return {**{k: v for k, v in node.items() if k not in defaults}, "chapter_route": True}
+
+
+def indexed_graph_edges(nodes: list[dict], edges: list[dict]) -> list[list]:
+    """Encode both endpoints by position in the same slice, preserving edge order."""
+    positions = {node["id"]: i for i, node in enumerate(nodes)}
+    if len(positions) != len(nodes):
+        raise ValueError("duplicate node in graph slice")
+    rows = []
+    for edge in edges:
+        if edge.keys() != {"source", "target", "relation"}:
+            raise ValueError("cannot omit graph edge metadata")
+        rows.append([positions[edge["source"]], positions[edge["target"]], edge["relation"]])
+    return rows
+
+
 def build_lean_graph(
     output: Path,
     modules: list[dict[str, Any]],
@@ -5085,17 +5165,45 @@ def build_lean_graph(
             for edge in edges
             if edge["source"] in included_ids and edge["target"] in included_ids
         ]
+        # The viewer searches search-index.json independently of loaded branches.
+        # Keep the full search text in graph.json, and omit empty lists as before.
         sliced_nodes = [
-            nodes[node_id]
+            {
+                k: v
+                for k, v in nodes[node_id].items()
+                if k != "search" and (k not in ("missing", "settings") or v != [])
+            }
             if node_id in full_ids
             else compact_graph_node(nodes[node_id])
             for node_id in nodes
             if node_id in included_ids
         ]
+        # The teaching view includes every module. Keep its IDs, links, parent
+        # and order intact without transmitting each Lean name three times.
+        if relative_path == "views/book.json":
+            sliced_nodes = [
+                compact_chapter_route(compact_module_route(compact_module_names(node)))
+                for node in sliced_nodes
+            ]
+
+        def encode(value: dict[str, Any]) -> str:
+            return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+        def slice_data(indexed: bool) -> dict[str, Any]:
+            return {
+                **graph_meta,
+                "schema_version": 2 if indexed else 1,
+                "views": views,
+                "nodes": sliced_nodes,
+                "edges": indexed_graph_edges(sliced_nodes, sliced_edges) if indexed else sliced_edges,
+            }
+
         target = graph_dir / relative_path
-        slice_payload = {**graph_meta, "views": views, "nodes": sliced_nodes, "edges": sliced_edges}
-        encode = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        slice_payload = slice_data(relative_path in {"views/book.json", "views/milestones.json"})
         serialized = encode(slice_payload)
+        if relative_path.startswith("modules/") and len(serialized.encode("utf-8")) >= 1_000_000:
+            slice_payload = slice_data(True)
+            serialized = encode(slice_payload)
         if len(serialized.encode("utf-8")) > 1_200_000:
             statements = {node["id"]: node["statement"] for node in sliced_nodes
                           if node.get("statement")}
@@ -5206,32 +5314,31 @@ def build_lean_graph(
         )
 
     # Frequent shards use shorter indices; each entry still decodes to its
-    # original shard. Keep the current schema and status compression unchanged.
+    # original shard. Both recurring strings use stable dictionaries.
     shard_frequencies = Counter(node["shard"] for node in nodes.values())
     search_shards = sorted(shard_frequencies, key=lambda shard: (-shard_frequencies[shard], shard))
     search_shard_ids = {shard: index for index, shard in enumerate(search_shards)}
     search_statuses = sorted({node["status"] for node in nodes.values()})
     search_status_ids = {status: index for index, status in enumerate(search_statuses)}
-    search_entries: list[list[Any]] = []
-    for node in nodes.values():
-        # The browser derives declaration/module labels from the ID. Omit the
-        # trailing empty strings while preserving every indexed node and shard.
-        derived_label = node["id"].startswith(("declaration:", "module:"))
-        search_entries.append(
-            [
-                node["id"],
-                node["kind"],
-                search_status_ids[node["status"]],
-                search_shard_ids[node["shard"]],
-            ] + ([] if derived_label else [node["label"], node["subtitle"]])
+    search_kinds = sorted({node["kind"] for node in nodes.values()})
+    search_kind_ids = {kind: index for index, kind in enumerate(search_kinds)}
+    search_prefixes: dict[str, int] = {}
+    search_entries = [
+        graph_search_entry(
+            node, search_kind_ids[node["kind"]], search_status_ids[node["status"]],
+            search_shard_ids[node["shard"]], search_prefixes,
         )
+        for node in nodes.values()
+    ]
     search_index_path = graph_dir / "search-index.json"
     write_text_lf(
         search_index_path,
         json.dumps(
             {
-                "schema_version": 3,
+                "schema_version": 5,
                 "generated_at": generated_at,
+                "prefixes": list(search_prefixes),
+                "kinds": search_kinds,
                 "statuses": search_statuses,
                 "shards": search_shards,
                 "entries": search_entries,
@@ -5990,7 +6097,8 @@ def validate_readings(chapters: list[dict[str, Any]], readings: list[dict[str, A
                 if not isinstance(theorem.get("pdf_page"), int) or theorem["pdf_page"] < 1:
                     raise SystemExit(f"reading {reading['slug']} has a theorem without a valid PDF page")
                 contract = theorem.get("contract", {})
-                required_contract = {"model", "assumptions", "parameters", "regret", "guarantee"}
+                metric = "evaluation" if "evaluation" in contract else "regret"
+                required_contract = {"model", "assumptions", "parameters", metric, "guarantee"}
                 if set(contract) != required_contract or any(not str(contract[key]).strip() for key in required_contract):
                     raise SystemExit(
                         f"reading {reading['slug']} theorem {theorem.get('label')} lacks the complete source contract"

@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, the score comparison and fixed offset on p. 194, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Compare two OFUL scores at the same unit-ball feature x. Both design matrices dominate λI with λ positive. Both coefficients lie in the interval from zero to B. An arbitrary common real offset is added to each score.",
+    "A real square matrix and a feature of norm at most one.",
+    "Two nonnegative real numbers.",
+    "Both matrices dominate λI, λ is positive, both coefficients are between zero and B, and the feature norm is at most one."
+  ],
+  "representation": [
+    "The weights may be arbitrary for this pointwise inequality. Their radius enters later when counting a finite net. No probability statement is used.",
+    "Use the existing OFUL.optimisticScore. Apply the comparison separately at every state and action. The pointwise result also covers B = 0 and arbitrary weights."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Covering.frobenius_quadratic": {
+      "header": "theorem frobenius_quadratic {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ)\n    (x : EuclideanSpace ℝ (Fin d)) (hx : ‖x‖ ≤ 1) :\n    |dotProduct x (A.mulVec x)| ≤ ‖A‖",
+      "sha256": "17bf805c4987df5401e622bc686f263d1e6d9eb960761b09a8ff76fece0ddcaf"
+    },
+    "BanditRLProof.RL.Covering.root_gap": {
+      "header": "theorem root_gap {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :\n    |Real.sqrt x - Real.sqrt y| ≤ Real.sqrt |x - y|",
+      "sha256": "106b53c9c70c85fece2e3104f4a0256170f7fe2c00e0246408da0916d2acb4ac"
+    },
+    "BanditRLProof.RL.Covering.score_perturbation": {
+      "header": "theorem score_perturbation :\n  ∀ {d : ℕ} (x w w' : EuclideanSpace ℝ (Fin d)) (u b b' B l : ℝ)\n    (V W : Matrix (Fin d) (Fin d) ℝ),\n    ‖x‖ ≤ 1 → 0 < l → b ∈ Icc 0 B → b' ∈ Icc 0 B →\n    (V - Matrix.scalar (Fin d) l).PosSemidef →\n    (W - Matrix.scalar (Fin d) l).PosSemidef →\n    |dotProduct x ((V⁻¹ - W⁻¹).mulVec x)| ≤ ‖V⁻¹ - W⁻¹‖ ∧\n    |(u + optimisticScore w V b x) - (u + optimisticScore w' W b' x)| ≤\n      ‖w - w'‖ + |b - b'| / Real.sqrt l + B * Real.sqrt ‖V⁻¹ - W⁻¹‖",
+      "sha256": "210f50b45a1b8ecb8d85a13d5935007d40c52e4264c468d612815d7bc33a6a3f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScorePerturbation.lean": "9eb4d2a7f177dfc4dba5e910617a96aa0acc8fe00927d1f95feed68c6d09d8b9"
+  },
+  "blind_packet_sha256": "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095",
+  "packet_digests": [
+    "72acf4c8f0f07b4688eb037ddeffd23f336514a1f8c2ff370529a500ffd99095"
+  ],
+  "reviewed_statement": "def perturbTarget : Prop :=\n  ∀ {d : ℕ} (x w w' : EuclideanSpace ℝ (Fin d)) (u b b' B l : ℝ)\n    (V W : Matrix (Fin d) (Fin d) ℝ),\n    ‖x‖ ≤ 1 → 0 < l → b ∈ Icc 0 B → b' ∈ Icc 0 B →\n    (V - Matrix.scalar (Fin d) l).PosSemidef →\n    (W - Matrix.scalar (Fin d) l).PosSemidef →\n    |dotProduct x ((V⁻¹ - W⁻¹).mulVec x)| ≤ ‖V⁻¹ - W⁻¹‖ ∧\n    |(u + optimisticScore w V b x) - (u + optimisticScore w' W b' x)| ≤\n      ‖w - w'‖ + |b - b'| / Real.sqrt l + B * Real.sqrt ‖V⁻¹ - W⁻¹‖",
+  "correspondence": "The pairwise estimate in the proof of A.15 and cancellation of a common offset, including zero width."
+}

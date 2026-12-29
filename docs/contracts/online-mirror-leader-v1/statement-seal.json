@@ -1,0 +1,83 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.3.1, Example 7.13 and Remark 7.14, printed p. 107 / PDF p. 119",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=119"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite-dimensional real inner product space, unconstrained decisions, a real potential on the entire space and a fixed positive rate.",
+    "Linear feedback is shared. In the general equivalence differentiability is assumed at the visited points. The paths are given.",
+    "Equality of two chosen paths additionally uses global injectivity of the total gradient function. The quadratic case constructs the path directly."
+  ],
+  "representation": [
+    "Decision zero is the initial point and T observations yield T plus one decisions including the last update.",
+    "The Bregman expression uses the derivative at the previous point. Its positivity is unnecessary for the comparison.",
+    "The general proof avoids evaluating a conjugate gradient outside its domain. The shifted quadratic example is original."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.scaled_choice": {
+      "header": "theorem scaled_choice (ψ : E → ℝ) {η : ℝ} (hη : 0 < η) (g : ℕ → E) (i : ℕ) (x : E) :\n    x ∈ choices Set.univ (fun _ u => η⁻¹ * ψ u)\n      (fun j u => (inner ℝ (g j) u : EReal)) i ↔\n      IsMinOn (fun z => ψ z - inner ℝ (η • dualState g i) z) Set.univ x",
+      "sha256": "ee4bb0fe1e0acce2318c7fffc288076157c872a2490a86885c805a5f45a97f42"
+    },
+    "BanditRL.OnlineLearning.Leader.leader_gradient": {
+      "header": "theorem leader_gradient (ψ : E → ℝ) {η : ℝ} (hη : 0 < η) (g : ℕ → E) (i : ℕ) (x : E)\n    (hd : DifferentiableAt ℝ ψ x)\n    (hx : x ∈ choices Set.univ (fun _ u => η⁻¹ * ψ u)\n      (fun j u => (inner ℝ (g j) u : EReal)) i) :\n    gradient ψ x = η • dualState g i",
+      "sha256": "9e68bba5b33aec5cc2b8e5316dac23a2afea908fb49a5e99802f66e2f9caddaa"
+    },
+    "BanditRL.OnlineLearning.Leader.update_state": {
+      "header": "theorem update_state (g : ℕ → E) (i : ℕ) :\n    dualState g (i+1) = dualState g i - g i",
+      "sha256": "f466f6719ea9b705e9c2c6b4c6e640a12ae9e9ad53a424fd790832284801ad17"
+    },
+    "BanditRL.OnlineLearning.Leader.mirror_move": {
+      "header": "theorem mirror_move (ψ : E → ℝ) {η : ℝ} (hη : 0 < η) (g : ℕ → E) (i : ℕ) (x : E)\n    (hd : DifferentiableAt ℝ ψ x)\n    (hx : x ∈ choices Set.univ (fun _ u => η⁻¹ * ψ u)\n      (fun j u => (inner ℝ (g j) u : EReal)) i) :\n    mirrorChoices ψ η (g i) x =\n      choices Set.univ (fun _ u => η⁻¹ * ψ u) (fun j u => (inner ℝ (g j) u : EReal)) (i+1)",
+      "sha256": "6ebb30fb3574f3b17791344257e09b237d0c46cce7154538988f87a552311f00"
+    },
+    "BanditRL.OnlineLearning.Leader.mirror_init": {
+      "header": "theorem mirror_init (ψ : E → ℝ) {η : ℝ} (hη : 0 < η) (g : ℕ → E) (x : E) :\n    x ∈ choices Set.univ (fun _ u => η⁻¹ * ψ u)\n      (fun j u => (inner ℝ (g j) u : EReal)) 0 ↔ IsMinOn ψ Set.univ x",
+      "sha256": "0bb9e27f9e010d0f1820c66634cdf7be2cb61ae1b507a298a4734744adb3905e"
+    },
+    "BanditRL.OnlineLearning.Leader.same_paths": {
+      "header": "theorem same_paths :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (η : ℝ) (g x : ℕ → E) (T : ℕ), 0 < η →\n    (∀ i ≤ T, DifferentiableAt ℝ ψ (x i)) →\n    (mirrorPath ψ η g x T ↔\n      play Set.univ (fun _ u => η⁻¹ * ψ u) (fun j u => (inner ℝ (g j) u : EReal)) x (T+1))",
+      "sha256": "2808195fe72ef8c8dad6ff6115da80c32a85d86a0314fb0dc2264697bec173ff"
+    },
+    "BanditRL.OnlineLearning.Leader.common_gradient": {
+      "header": "theorem common_gradient :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (η : ℝ) (g x y : ℕ → E) (T : ℕ), 0 < η →\n    (∀ i ≤ T, DifferentiableAt ℝ ψ (x i) ∧ DifferentiableAt ℝ ψ (y i)) →\n    Function.Injective (gradient ψ) → mirrorPath ψ η g x T →\n    play Set.univ (fun _ u => η⁻¹ * ψ u) (fun j u => (inner ℝ (g j) u : EReal)) y (T+1) →\n    ∀ i ≤ T, gradient ψ (x i) = η • dualState g i ∧ x i = y i",
+      "sha256": "eb773684573c1e8b727b8c2e35ef3d2b4aabd0f659760c7ea9d1dd700b08db09"
+    },
+    "BanditRL.OnlineLearning.Leader.quadratic_leaders": {
+      "header": "theorem quadratic_leaders {η : ℝ} (hη : 0 < η) (g : ℕ → E) (i : ℕ) :\n    choices Set.univ (ballPenalty (fun _ => η⁻¹))\n      (fun j z => (inner ℝ (g j) z : EReal)) i = {η • dualState g i}",
+      "sha256": "0034ef5097424015d7666cd8deaa026a9fdb00964d3928d4a421e77ef91133bf"
+    },
+    "BanditRL.OnlineLearning.Leader.half_gradient": {
+      "header": "theorem half_gradient (x : E) : HasGradientAt (fun z : E => ‖z‖^2 / 2) x x",
+      "sha256": "55a779a57a6e457dff237b44a360df3db88293e05d3e9083ce5f93109c3cc5ac"
+    },
+    "BanditRL.OnlineLearning.Leader.mirror_square": {
+      "header": "theorem mirror_square (η : ℝ) (x v z : E) :\n    inner ℝ (η • v) z + divergence (fun u => ‖u‖^2 / 2) z x =\n      ‖x - η • v - z‖^2 / 2 + (‖x‖^2 - ‖x - η • v‖^2) / 2",
+      "sha256": "dce5b8d7b3260b7aebb34c662b8a007f708906a5076153015b5a2773ad89ff0a"
+    },
+    "BanditRL.OnlineLearning.Leader.mirror_single": {
+      "header": "theorem mirror_single (η : ℝ) (x v : E) :\n    mirrorChoices (fun z => ‖z‖^2 / 2) η v x = {x - η • v}",
+      "sha256": "d01b540f34202e25656a9a09cb73100ba41f4e804c95d162b01a781409e3d70e"
+    },
+    "BanditRL.OnlineLearning.Leader.quadratic_paths": {
+      "header": "theorem quadratic_paths :\n    ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (η : ℝ) (g : ℕ → E), 0 < η →\n    (∀ i, choices Set.univ (ballPenalty (fun _ => η⁻¹))\n      (fun j z => (inner ℝ (g j) z : EReal)) i = {η • dualState g i}) ∧\n    (∀ x v : E, mirrorChoices (fun z => ‖z‖^2 / 2) η v x = {x - η • v}) ∧\n    (∀ T, mirrorPath (fun z => ‖z‖^2 / 2) η g (fun i => η • dualState g i) T)",
+      "sha256": "416ae6fb72e90cded81b5c72fa52fa5797c5d9f149293cc9e00c4e0751053e4f"
+    },
+    "BanditRL.OnlineLearning.Leader.shift_failure": {
+      "header": "theorem shift_failure :\n    ∃ φ : ℕ → ℝ → ℝ, φ 0 = (fun z => ‖z‖^2 / 2) ∧\n    φ 1 = (fun z => ‖z-1‖^2 / 2) ∧\n    (¬ ∃ c d : ℝ, ∀ z, φ 1 z = c * φ 0 z + d) ∧\n    choices Set.univ φ (fun _ _ => 0) 0 = {0} ∧\n    choices Set.univ φ (fun _ _ => 0) 1 = {1} ∧\n    ∀ η : ℝ, 0 < η → mirrorChoices (fun z : ℝ => ‖z‖^2 / 2) η 0 0 = {0}",
+      "sha256": "ea27309113e553af2c7242edeaae0d84922566d82a3be72d092378c62345fa0f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorLeader.lean": "2e735799498946d5c8032cbeb42237fb49adf136380b597ed37da0f94edfcf89"
+  },
+  "blind_packet_sha256": "ba7d9ed9df92866bc9d0d89506a86f791a4f74ff7a6c182c6c04597a427d6ec4",
+  "packet_digests": [
+    "ba7d9ed9df92866bc9d0d89506a86f791a4f74ff7a6c182c6c04597a427d6ec4"
+  ],
+  "reviewed_statement": "def mirrorChoices (ψ : E → ℝ) (η : ℝ) (g x : E) : Set E :=\n  {z | IsMinOn (fun u => inner ℝ (η • g) u + divergence ψ u x) Set.univ z}\n\ndef mirrorPath (ψ : E → ℝ) (η : ℝ) (g x : ℕ → E) (T : ℕ) : Prop :=\n  IsMinOn ψ Set.univ (x 0) ∧ ∀ i < T, x (i+1) ∈ mirrorChoices ψ η (g i) (x i)\n\nend\n\ndef sameTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (η : ℝ) (g x : ℕ → E) (T : ℕ), 0 < η →\n    (∀ i ≤ T, DifferentiableAt ℝ ψ (x i)) →\n    (mirrorPath ψ η g x T ↔\n      play Set.univ (fun _ u => η⁻¹ * ψ u) (fun j u => (inner ℝ (g j) u : EReal)) x (T+1))\n\ndef equalTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (η : ℝ) (g x y : ℕ → E) (T : ℕ), 0 < η →\n    (∀ i ≤ T, DifferentiableAt ℝ ψ (x i) ∧ DifferentiableAt ℝ ψ (y i)) →\n    Function.Injective (gradient ψ) → mirrorPath ψ η g x T →\n    play Set.univ (fun _ u => η⁻¹ * ψ u) (fun j u => (inner ℝ (g j) u : EReal)) y (T+1) →\n    ∀ i ≤ T, gradient ψ (x i) = η • dualState g i ∧ x i = y i\n\ndef quadraticTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (η : ℝ) (g : ℕ → E), 0 < η →\n    (∀ i, choices Set.univ (ballPenalty (fun _ => η⁻¹))\n      (fun j z => (inner ℝ (g j) z : EReal)) i = {η • dualState g i}) ∧\n    (∀ x v : E, mirrorChoices (fun z => ‖z‖^2 / 2) η v x = {x - η • v}) ∧\n    (∀ T, mirrorPath (fun z => ‖z‖^2 / 2) η g (fun i => η • dualState g i) T)\n\ndef shiftTarget : Prop :=\n  ∃ φ : ℕ → ℝ → ℝ, φ 0 = (fun z => ‖z‖^2 / 2) ∧\n    φ 1 = (fun z => ‖z-1‖^2 / 2) ∧\n    (¬ ∃ c d : ℝ, ∀ z, φ 1 z = c * φ 0 z + d) ∧\n    choices Set.univ φ (fun _ _ => 0) 0 = {0} ∧\n    choices Set.univ φ (fun _ _ => 0) 1 = {1} ∧\n    ∀ η : ℝ, 0 < η → mirrorChoices (fun z : ℝ => ‖z‖^2 / 2) η 0 0 = {0}",
+  "correspondence": "Section 7.3.1 on the whole space with real potentials, and Example 7.13. The algebra needs only differentiability at chosen points. The shifted center illustrates Remark 7.14 without claiming any result about the algorithms referenced later. Restricted effective domains remain separate."
+}

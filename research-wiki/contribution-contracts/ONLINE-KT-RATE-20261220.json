@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-KT-RATE-20261220",
+  "route": "online-learning/chapter-13/euclidean-kt-osd",
+  "frontier_cell": "online-kt-rate",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Section 13.4 equation (13.2), printed 216. Separate replacement using Algorithms 2.2, 12.3 and 13.2 and Theorem 12.16.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=228"
+  },
+  "target": "Prove a sufficient Euclidean rate with a direction coefficient of 5/2 on the published trajectory. Include compatible support sequences and a recursive learner.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineKTRateRules.lean",
+    "BanditRLProof/OnlineKTRateSchedule.lean",
+    "BanditRLProof/OnlineKTRate.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineKTRate.bound_support",
+    "BanditRL.OnlineKTRate.scalar_bound",
+    "BanditRL.OnlineKTRate.direction_bound",
+    "BanditRL.OnlineKTRate.replacement"
+  ],
+  "source_assumptions": [
+    "Finite-dimensional real inner-product space.",
+    "The initial wealth ε is positive.",
+    "The Lipschitz constant L is positive.",
+    "Each loss is globally L-Lipschitz for t < T.",
+    "Each supplied functional supports the played loss globally at its play.",
+    "For the recursive branch only, a continuous supporting functional exists at each point on each required round."
+  ],
+  "representation": [
+    "The source coefficient 1 is replaced by 5/2. This theorem is independent of the invalid printed bound.",
+    "The inner product identifies continuous linear feedback with the direction update vector.",
+    "The initial direction is zero. Both histories use rounds before t only. The schedule at zero-based index n uses n + 1.",
+    "Classical selection sees the current whole loss after play. The empty horizon and zero comparator are included."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "OnlineSubgradientDescent, OnlineUnboundedOSD, OnlineKTCoordinate, OnlineKTOCO, OnlineMagnitudeDirection, OnlineAdaptiveEnergy and the fixed witness."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineKT.ktPredict_regret",
+      "BanditRL.OnlineMagnitudeDirection.slope_bound",
+      "BanditRL.OnlineSubgradientDescent.regret_variable_bound",
+      "BanditRL.OnlineMagnitudeDirection.split_regret",
+      "BanditRL.OnlineMagnitudeDirection.finite_supports",
+      "BanditRL.OnlineAdaptiveEnergy.sum_div_sqrt_prefix"
+    ],
+    "new_shared_declarations": [],
+    "known_consumers": [
+      "Tests.OnlineKTRateCanary"
+    ],
+    "planned_consumers": [
+      "Future investigations of constants in the direction regret."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Specialize the variable-step bound to the diameter of the unit ball. Use the existing recursive algorithm and the scalar KT bound."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer of the Euclidean replacement",
+    "blind_decoder": "Independent neutral_c agent reconstructed the two histories, projected direction, support assumptions and both branches. Neutral packet SHA256 1eeb548098afb75e902661b9b171015c30bcae573a5dddbafc0705445324a654",
+    "source_reviewer": "Independent rl_source agent checked the repair and its derivation against PDF pages 32, 215 to 216, 225 to 226 and 228 and recorded the coefficient change.",
+    "remaining_semantic_delta": "The source coefficient 1 is replaced by 5/2. This theorem is independent of the invalid printed bound. The inner product identifies continuous linear feedback with the direction update vector. The initial direction is zero. Both histories use rounds before t only. The schedule at zero-based index n uses n + 1. Classical selection sees the current whole loss after play. The empty horizon and zero comparator are included."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The Euclidean constant depends on a particular diameter and schedule. The general reduction is already represented.",
+    "focus_targets": [
+      "BanditRL.OnlineKTRate.bound_support",
+      "BanditRL.OnlineKTRate.scalar_bound",
+      "BanditRL.OnlineKTRate.direction_bound",
+      "BanditRL.OnlineKTRate.replacement"
+    ],
+    "visual_review": "Preview at 390 and 1366 pixels. Four statement disclosures and 15 formulas checked. The graph connects the split to both regret estimates.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Section 13.4 connects the refutation to the derived bound.",
+    "banditrlwiki": "no-change-with-reason: the full-information example leaves bandit settings unchanged.",
+    "results_ledger": "no-change-with-reason: no bandit milestone changes.",
+    "roadmap": "no-change-with-reason: no chapter closure follows.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Independent replacement for equation (13.2) of v10 on the Euclidean unit ball with the same OSD schedule. Sharpness and general p remain open. The source claim remains refuted.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineKTRateCanary",
+      "The sealed propositions and all learner definitions matched. The same predictions on 512 rounds violate the printed bound and satisfy the replacement."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI decoder and source reviewer checked the statements and algorithmic interpretation. Proof checking uses Lean.",
+    "test_paths": [
+      "Tests/OnlineKTRateCanary.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The separate replacement is proved as stated. The refuted formula has its own contract.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "diameter-rate:1eeb548098afb75e902661b9b171015c30bcae573a5dddbafc0705445324a654"
+      ],
+      "expected_information_gain": "Quantify the sufficient term with no change to the algorithm.",
+      "shared_verified_context_digest": "1eeb548098afb75e902661b9b171015c30bcae573a5dddbafc0705445324a654"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One derivation with separate statement review and fixed-sequence check.",
+      "canonical_route": "Apply the variable-step diameter estimate before combining with KT.",
+      "selection_reason": "Keep the printed OSD parameters fixed."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Four derived statements with the coefficient change visible. Independent reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 2.2",
+        "Algorithm 12.3",
+        "Algorithm 13.2",
+        "Equation (13.2)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineKTRate.bound_support",
+        "BanditRL.OnlineKTRate.scalar_bound",
+        "BanditRL.OnlineKTRate.direction_bound",
+        "BanditRL.OnlineKTRate.replacement"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

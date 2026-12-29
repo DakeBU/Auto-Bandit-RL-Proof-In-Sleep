@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-VARIANCE-ADJUSTMENT-20261222",
+  "route": "reinforcement-learning/appendix-a/variance-adjustment",
+  "frontier_cell": "rl-variance-adjustment",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Correction to Lemma A.7, variance adjustment, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "target": "Recover a unit conditional exponential bound for one adjusted increment.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/VarianceAdjustment.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.ScalarConcentration.adjusted_integrable",
+    "BanditRLProof.RL.ScalarConcentration.adjusted_step"
+  ],
+  "source_assumptions": [
+    "The ambient-measurable increment X is integrable, has zero conditional mean given G and satisfies an almost sure absolute bound b. Take nonnegative t with tb below three.",
+    "Measurable X and V with absolute step bound b and V between zero and b squared almost surely.",
+    "Integrable ambient-measurable X with bounded magnitude and zero conditional mean."
+  ],
+  "representation": [
+    "This step belongs to the corrected argument for the joint event. All conditional comparisons hold almost surely.",
+    "For the integrability lemma the bounded term V is arbitrary. The unit conditional estimate specializes it to the conditional second moment."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the scalar Bernstein argument, conditional expectations, the fixed-tilt martingale iteration, direct finite integration and the exponential Markov bound. Pull the predictable factor through the conditional expectation after checking integrability."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.conditional_bernstein",
+      "MeasureTheory.Integrable.of_bound",
+      "MeasureTheory.condExp_mul_of_stronglyMeasurable_left",
+      "Real.exp_add",
+      "Real.add_one_le_exp"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.adjusted_integrable",
+      "BanditRLProof.RL.ScalarConcentration.adjusted_step"
+    ],
+    "known_consumers": [
+      "Tests.VarianceAdjustmentCanary.signed_adjustment",
+      "Tests.VarianceAdjustmentCanary.negative_multiplier",
+      "BanditRLProof.RL.ScalarConcentration.compensated_moment"
+    ],
+    "planned_consumers": [
+      "Apply filtered iteration with an adjusted increment at tilt one."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Subtract the predictable correction before integrating and use the tangent lower bound for the exponential."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-variance-adjustment",
+    "blind_decoder": "Independent neutral_o reconstructed AT37a and the final repair packet AT37c separately. The change from AT37b specifies ambient measurability explicitly. Every real multiple of the adjusted step has an integrable exponential. Its exponential at unit multiplier has conditional expectation at most one. Packet SHA256 values 4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8",
+    "source_reviewer": "Independent dual_source reviewed AT37a against the June 27, 2026 RL draft p. 190. Independent repair_source separately read p. 190 and reviewed AT37c. Accepted with the explicit ambient measurability of X. The correction coefficient is fixed by t and b.",
+    "remaining_semantic_delta": "This step belongs to the corrected argument for the joint event. All conditional comparisons hold almost surely. For the integrability lemma the bounded term V is arbitrary. The unit conditional estimate specializes it to the conditional second moment."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Both the finite counterexample and the general corrected estimate use the original probability space and the actual conditional second moments.",
+    "focus_targets": [
+      "BanditRLProof.RL.ScalarConcentration.adjusted_integrable",
+      "BanditRLProof.RL.ScalarConcentration.adjusted_step"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Subtract the part already known to the past",
+    "banditrlwiki": "no-change-with-reason: the scalar estimates reuse concentration bounds on the original probability space without a change of learning model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A derived statement for the corrected estimate. The adjusted step need not be conditionally centered.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.VarianceAdjustment",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a negative multiplier and the active pair example with an unknown sign."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/VarianceAdjustment.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-variance-adjustment:4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8"
+      ],
+      "expected_information_gain": "Recover a unit conditional exponential bound for one adjusted increment.",
+      "shared_verified_context_digest": "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the triangle inequality.",
+      "selection_reason": "Subtract the predictable correction before integrating and use the tangent lower bound for the exponential."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Correction to Lemma A.7, variance adjustment",
+        "The conditional exponential estimate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.ScalarConcentration.adjusted_integrable",
+        "BanditRLProof.RL.ScalarConcentration.adjusted_step"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.1, Theorem 3.9, printed p. 27 / PDF p. 39",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A real martingale indexed by dates zero through T on a filtered probability space. The initial value may be random. At each step the absolute difference is at most B almost surely.",
+    "Use a positive increment bound, a positive horizon and a nonnegative threshold for the two displayed tails."
+  ],
+  "representation": [
+    "For the exponential bound we require B and T positive and epsilon nonnegative. At zero horizon the endpoints already coincide.",
+    "The source does not state a threshold range. The zero martingale with negative threshold shows why the restriction matters.",
+    "Zero increments imply equality of endpoints without interpreting a zero denominator."
+  ],
+  "signatures": {
+    "BanditRL.OnlineDeviation.theorem_3_9": {
+      "header": "theorem theorem_3_9 (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {T : ℕ} (F : Filtration (Fin (T+1)) mΩ) (Z : Fin (T+1) → Ω → ℝ)\n    (hz : Martingale Z F μ) (B : ℝ≥0) (hB : 0 < B)\n    (hd : ∀ i : Fin T, ∀ᵐ ω ∂μ, |Z i.succ ω - Z i.castSucc ω| ≤ (B : ℝ))\n    (hT : 0 < T) (ε : ℝ) (hε : 0 ≤ ε) :\n    μ.real {ω | ε ≤ Z (Fin.last T) ω - Z 0 ω} ≤\n      Real.exp (-ε^2 / (2 * (B : ℝ)^2 * T)) ∧\n    μ.real {ω | ε ≤ Z 0 ω - Z (Fin.last T) ω} ≤\n      Real.exp (-ε^2 / (2 * (B : ℝ)^2 * T))",
+      "sha256": "bf31242111cd3dc8941363b0f54834a5fe48c8b9a99a1a93ff2dc682bf6c9a0f"
+    },
+    "BanditRL.OnlineDeviation.zero_differences": {
+      "header": "theorem zero_differences (μ : Measure Ω) {T : ℕ} (Z : Fin (T+1) → Ω → ℝ)\n    (hd : ∀ i : Fin T, ∀ᵐ ω ∂μ, |Z i.succ ω - Z i.castSucc ω| ≤ 0) :\n    Z (Fin.last T) =ᵐ[μ] Z 0",
+      "sha256": "435e4bfae684078d88e74de0d91748f18cfea0ea105e42788ec9d1184c79c27b"
+    },
+    "BanditRL.OnlineDeviation.negative_threshold": {
+      "header": "theorem negative_threshold (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration (Fin 2) mΩ) :\n    let Z := fun _ : Fin 2 => fun _ : Ω => (0 : ℝ)\n    Martingale Z F μ ∧ (∀ i : Fin 1, ∀ᵐ ω ∂μ, |Z i.succ ω - Z i.castSucc ω| ≤ 1) ∧\n      Real.exp (-(-1 : ℝ)^2 / (2 * 1^2 * 1)) <\n        μ.real {ω | (-1 : ℝ) ≤ Z (Fin.last 1) ω - Z 0 ω}",
+      "sha256": "ce1fc3d0f954d7bb28c11ee22c75033bc6e6bab167bff7b0d485b0f5b8c77fe7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMartingaleTails.lean": "2515d6fe70e85730e622332f13522593cfdbb3eca1657ed7f9ef4689c0ad125d"
+  },
+  "blind_packet_sha256": "6ee944cbe6ea7eebe2b1a9617dd3b1862ccbd9ab1c22a202b2204912382b3e1a",
+  "packet_digests": [
+    "6ee944cbe6ea7eebe2b1a9617dd3b1862ccbd9ab1c22a202b2204912382b3e1a"
+  ],
+  "reviewed_statement": "theorem theorem_3_9 (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {T : ℕ} (F : Filtration (Fin (T+1)) mΩ) (Z : Fin (T+1) → Ω → ℝ)\n    (hz : Martingale Z F μ) (B : ℝ≥0) (hB : 0 < B)\n    (hd : ∀ i : Fin T, ∀ᵐ ω ∂μ, |Z i.succ ω - Z i.castSucc ω| ≤ (B : ℝ))\n    (hT : 0 < T) (ε : ℝ) (hε : 0 ≤ ε) :\n    μ.real {ω | ε ≤ Z (Fin.last T) ω - Z 0 ω} ≤\n      Real.exp (-ε^2 / (2 * (B : ℝ)^2 * T)) ∧\n    μ.real {ω | ε ≤ Z 0 ω - Z (Fin.last T) ω} ≤\n      Real.exp (-ε^2 / (2 * (B : ℝ)^2 * T))\n\ntheorem zero_differences (μ : Measure Ω) {T : ℕ} (Z : Fin (T+1) → Ω → ℝ)\n    (hd : ∀ i : Fin T, ∀ᵐ ω ∂μ, |Z i.succ ω - Z i.castSucc ω| ≤ 0) :\n    Z (Fin.last T) =ᵐ[μ] Z 0\n\ntheorem negative_threshold (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration (Fin 2) mΩ) :\n    let Z := fun _ : Fin 2 => fun _ : Ω => (0 : ℝ)\n    Martingale Z F μ ∧ (∀ i : Fin 1, ∀ᵐ ω ∂μ, |Z i.succ ω - Z i.castSucc ω| ≤ 1) ∧\n      Real.exp (-(-1 : ℝ)^2 / (2 * 1^2 * 1)) <\n        μ.real {ω | (-1 : ℝ) ≤ Z (Fin.last 1) ω - Z 0 ω}",
+  "correspondence": "Theorem 3.9 on a finite horizon with epsilon nonnegative and B and T positive. The initial value may be random. The two tails each have coefficient one. No stronger absolute-value or maximum bound is claimed."
+}

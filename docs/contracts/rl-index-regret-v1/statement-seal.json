@@ -1,0 +1,61 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.1.2, Theorem 5.2, printed p. 65 / PDF p. 77",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix positive K and T at least K.",
+    "Fix δ strictly between zero and one.",
+    "Stationary probability kernels supported almost surely on [−1,1].",
+    "Generate independent rewards over arms and pull numbers.",
+    "Use ordered initialization and maximize the observed confidence score through T minus one on every stream."
+  ],
+  "representation": [
+    "The product sampling law supplies the independence used for the prefix concentration step.",
+    "Each compliant map is quantified separately. Maximizing ties may be nonmeasurable or anticipatory. The failure bound is in outer measure.",
+    "Use only positive gaps when several arms are optimal. The rate uses ln(TK/δ) while the algorithm keeps ln(2TK/δ)."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Exploration.bounded_gaps": {
+      "header": "theorem bounded_gaps {K : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν]\n    (hb : ∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1)\n    (a : Fin K) : realMeanGap (realKernelMean ν) a ≤ 2",
+      "sha256": "c15e06f4e411e5fd2a5697ec15fd708147e42f59c6c363f2a63ac59e154b9a2a"
+    },
+    "BanditRLProof.RL.Exploration.budget_pos": {
+      "header": "theorem budget_pos {K T : ℕ} {δ : ℝ} (hK : 0 < K) (hT : K ≤ T) (hd : 0 < δ)\n    (hd1 : δ < 1) : 0 < logBudget K T δ",
+      "sha256": "a486e521d4f674138fc6c5981cfbd1a1101a78eab3c0136ede2f91529f1b1a7e"
+    },
+    "BanditRLProof.RL.Exploration.index_regret": {
+      "header": "theorem index_regret :\n  ∀ {K T : ℕ} {δ : ℝ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ _hK : 0 < K, K ≤ T → 0 < δ → δ < 1 →\n    ∀ (x : ArmRewardStream K → ActionTrace (Fin K)), (∀ ω, followsIndex T δ ω (x ω)) →\n    armStreamMeasure ν {ω | indexLimit T δ (realKernelMean ν) <\n      realKernelRegret ν (x ω) T} ≤ ENNReal.ofReal δ",
+      "sha256": "dd709ed99165f61d208b564a9e0594b81ba71f0f507255dc6dc2620b28a289eb"
+    },
+    "BanditRLProof.RL.Exploration.run_regret": {
+      "header": "theorem run_regret :\n  ∀ {K T : ℕ} {δ : ℝ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ hK : 0 < K, K ≤ T → 0 < δ → δ < 1 →\n    armStreamMeasure ν {ω | indexLimit T δ (realKernelMean ν) <\n      realKernelRegret ν (ucbRun hK T δ ω) T} ≤ ENNReal.ofReal δ",
+      "sha256": "468dd4033beb5686a3e1601f3d98ffd69bfc6077cc324867b2868200b3e9286b"
+    },
+    "BanditRLProof.RL.Exploration.compare_logs": {
+      "header": "theorem compare_logs {K T : ℕ} {δ : ℝ} (hm : 2 ≤ T*K) (hd : 0 < δ)\n    (hd1 : δ < 1) :\n    logBudget K T δ ≤ 2 * Real.log (((T*K:ℕ):ℝ) / δ)",
+      "sha256": "ee1670c09ae6f1282fe9485e9cbf3dd79367f64b7fc63f5830500d273f73995c"
+    },
+    "BanditRLProof.RL.Exploration.rate_compare": {
+      "header": "theorem rate_compare {K T : ℕ} {δ : ℝ} (μ : Fin K → ℝ) (hK : 0 < K)\n    (hT : K ≤ T) (hd : 0 < δ) (hd1 : δ < 1) :\n    indexLimit T δ μ ≤ rateLimit T δ μ",
+      "sha256": "1aa37825c93cb739c11866456213ced02e7da2c9298b61d1900b2b989fc7ded5"
+    },
+    "BanditRLProof.RL.Exploration.rate_regret": {
+      "header": "theorem rate_regret :\n  ∀ {K T : ℕ} {δ : ℝ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ _hK : 0 < K, K ≤ T → 0 < δ → δ < 1 →\n    ∀ (x : ArmRewardStream K → ActionTrace (Fin K)), (∀ ω, followsIndex T δ ω (x ω)) →\n    armStreamMeasure ν {ω | rateLimit T δ (realKernelMean ν) <\n      realKernelRegret ν (x ω) T} ≤ ENNReal.ofReal δ",
+      "sha256": "379932869294271c76480b154fe280b61e2f558badaea088e6134d45b544741e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RLIndexRegret.lean": "82a9526df367bc542428ae3581ef002ff0fb044e491af94aa2ba6e8e5b5a6cf9"
+  },
+  "blind_packet_sha256": "b025a89838a767b36eef41f5925f95cfed8a20274b8037b942f9c7e3b98104a1",
+  "packet_digests": [
+    "b025a89838a767b36eef41f5925f95cfed8a20274b8037b942f9c7e3b98104a1"
+  ],
+  "reviewed_statement": "def indexLimit {K : ℕ} (T : ℕ) (δ : ℝ) (μ : Fin K → ℝ) :=\n  2 * (K:ℝ) + min (8 * Real.sqrt ((K:ℝ) * T * logBudget K T δ)) (gapCharge T δ μ)\n\ndef rateLimit {K : ℕ} (T : ℕ) (δ : ℝ) (μ : Fin K → ℝ) :=\n  let L := Real.log (((T*K:ℕ):ℝ) / δ)\n  2 * (K:ℝ) + 16 * min (Real.sqrt ((K:ℝ) * T * L))\n    (∑ a ∈ univ.filter (fun a => 0 < realMeanGap μ a), L / realMeanGap μ a)\n\ndef uniformRegretTarget : Prop :=\n  ∀ {K T : ℕ} {δ : ℝ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ _hK : 0 < K, K ≤ T → 0 < δ → δ < 1 →\n    ∀ (x : ArmRewardStream K → ActionTrace (Fin K)), (∀ ω, followsIndex T δ ω (x ω)) →\n    armStreamMeasure ν {ω | indexLimit T δ (realKernelMean ν) <\n      realKernelRegret ν (x ω) T} ≤ ENNReal.ofReal δ\n\ndef runRegretTarget : Prop :=\n  ∀ {K T : ℕ} {δ : ℝ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ hK : 0 < K, K ≤ T → 0 < δ → δ < 1 →\n    armStreamMeasure ν {ω | indexLimit T δ (realKernelMean ν) <\n      realKernelRegret ν (ucbRun hK T δ ω) T} ≤ ENNReal.ofReal δ\n\ndef rateTarget : Prop :=\n  ∀ {K T : ℕ} {δ : ℝ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ _hK : 0 < K, K ≤ T → 0 < δ → δ < 1 →\n    ∀ (x : ArmRewardStream K → ActionTrace (Fin K)), (∀ ω, followsIndex T δ ω (x ω)) →\n    armStreamMeasure ν {ω | rateLimit T δ (realKernelMean ν) <\n      realKernelRegret ν (x ω) T} ≤ ENNReal.ofReal δ",
+  "correspondence": "Fixed-horizon pseudo-regret for bounded independent arm streams. The event bound is per compliant map. No simultaneous assertion over all horizons or realized payoffs."
+}

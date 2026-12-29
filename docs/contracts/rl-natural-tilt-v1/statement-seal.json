@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The visited-state update, printed p. 125 / PDF p. 137",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a state with strictly positive normalized visitation at the current logits. Use the same policy to compute advantage, action weights and the mean of the inverse direction.",
+    "Both statements are local to a visited state."
+  ],
+  "representation": [
+    "Positive visitation is a condition on the current state and policy.",
+    "The coefficient c equals η divided by the discount gap."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.natural_step_supported": {
+      "header": "theorem natural_step_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) (hs : 0 < policyVisits P ρ γ θ s) (a : A) :\n    letI := softmax_table_markov θ\n    naturalStep P ρ γ r η θ s a = θ s a + η / (1-γ) * advantage P r γ (softmaxTable θ) (s,a) + η * logitRowMean θ (naturalDirection P ρ γ r θ) s",
+      "sha256": "91a232e711d18868044ba7f3e14cd90bc4650cf385bfe17c67135e686447ff42"
+    },
+    "BanditRLProof.PolicyGradient.natural_policy_supported": {
+      "header": "theorem natural_policy_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) (hs : 0 < policyVisits P ρ γ θ s) (a : A) :\n    letI := softmax_table_markov θ\n    softmaxProbability (naturalStep P ρ γ r η θ s) a =\n        softmaxProbability (θ s) a * Real.exp (η / (1-γ) * advantage P r γ (softmaxTable θ) (s,a)) /\n          rowPartition (θ s) (fun i => advantage P r γ (softmaxTable θ) (s,i)) (η / (1-γ))",
+      "sha256": "17f794716df3f0e4bdf016e952d8bcde7561aa085e950cbc3907db1dfec612b7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalTilt.lean": "26ca09996dc632fc699d6f5c29091b6780c750c57278673265c0f453d50b3937"
+  },
+  "blind_packet_sha256": "ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72",
+  "packet_digests": [
+    "ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72"
+  ],
+  "reviewed_statement": "theorem natural_step_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) (hs : 0 < policyVisits P ρ γ θ s) (a : A) :\n    letI := softmax_table_markov θ\n    naturalStep P ρ γ r η θ s a = θ s a + η / (1-γ) * advantage P r γ (softmaxTable θ) (s,a) + η * logitRowMean θ (naturalDirection P ρ γ r θ) s\n\ntheorem natural_policy_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) (hs : 0 < policyVisits P ρ γ θ s) (a : A) :\n    letI := softmax_table_markov θ\n    softmaxProbability (naturalStep P ρ γ r η θ s) a =\n        softmaxProbability (θ s) a * Real.exp (η / (1-γ) * advantage P r γ (softmaxTable θ) (s,a)) /\n          rowPartition (θ s) (fun i => advantage P r γ (softmaxTable θ) (s,i)) (η / (1-γ))",
+  "correspondence": "These identities specify an update without asserting its improvement."
+}

@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma A.15, the last equality in the induction step, printed p. 297 / PDF p. 309",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Write D(k) for twice k plus the shift at a fixed positive row n. The recurrence uses real k between half the row and its upper endpoint. The positivity argument also applies at k plus one.",
+    "No restriction for the algebraic identity.",
+    "Positive real n and k at least n divided by two.",
+    "Nonnegative real n.",
+    "Positive n with n/2 at most k at most n."
+  ],
+  "representation": [
+    "The proof extends the numerical comparison to real indices. Binomial coefficients are used only at natural indices.",
+    "For positive real n and n/2 at most k at most n the denominator and the two comparison denominators are positive. The recurrence includes the upper endpoint."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBinomial.denominator_form": {
+      "header": "theorem denominator_form (k n : ℝ) :\n    tailDenom k n = k - n/2 + Real.sqrt ((k - n/2)^2+n+1) - 1",
+      "sha256": "8a3e0ba2858cc8cc9fa183d4daff6deec5f44f7ec10319d5f016978d7ea2d111"
+    },
+    "BanditRL.OnlineBinomial.denominator_pos": {
+      "header": "theorem denominator_pos (k n : ℝ) (hn : 0 < n) (hk : n/2 ≤ k) :\n    0 < tailDenom k n",
+      "sha256": "af4e8d7ecd992d0d3345483be8d7f418d16e8c367ca6a50fc9bd4d7fc1bda4c6"
+    },
+    "BanditRL.OnlineBinomial.denominator_top": {
+      "header": "theorem denominator_top (n : ℝ) (hn : 0 ≤ n) : tailDenom n n = n",
+      "sha256": "8611c9aa6582ac63141f9eca16effd576ee34bd33557ff7917be1b3cc3e9f1b0"
+    },
+    "BanditRL.OnlineBinomial.tail_step": {
+      "header": "theorem tail_step :\n  ∀ k n : ℝ, 0 < n → n/2 ≤ k → k ≤ n →\n    0 < tailDenom k n ∧\n    (n-k)/tailDenom (k+1) n + 1 ≥ (n-k)/(tailDenom k n + 2) + 1 ∧\n    (n-k)/(tailDenom k n + 2) + 1 = k/tailDenom k n",
+      "sha256": "25072d2bd7311f725c8929ecdc4a45a3c281ffdac6f89036c0c3ad5d495173ab"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTailDenominator.lean": "255aa913d4eaae2cfb6a6de6b9311a38819526e9d6d33c58e0a0f5871ca60167"
+  },
+  "blind_packet_sha256": "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f",
+  "packet_digests": [
+    "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f"
+  ],
+  "reviewed_statement": "def tailDenom (k n : ℝ) : ℝ := 2*k + tailShift k n\n\ndef recurrenceTarget : Prop :=\n  ∀ k n : ℝ, 0 < n → n/2 ≤ k → k ≤ n →\n    0 < tailDenom k n ∧\n    (n-k)/tailDenom (k+1) n + 1 ≥ (n-k)/(tailDenom k n + 2) + 1 ∧\n    (n-k)/(tailDenom k n + 2) + 1 = k/tailDenom k n",
+  "correspondence": "All divisions used in the recurrence have positive denominators even when the difference n minus k vanishes."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.13, final recovery clause under Definition 2.3, printed p. 69 / PDF p. 81",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a closed convex extended-real function on a finite-dimensional real inner product space. Proper functions never take minus infinity and have at least one real value.",
+    "Closed and convex, with both infinities permitted.",
+    "The specified scalar w on the entire real line."
+  ],
+  "representation": [
+    "The pairing uses vectors of a single real inner product space. It need not exhaust the continuous dual in a general space. The properness equivalence, recovery and subgradient reciprocity retain finite dimension.",
+    "The first claims of Theorem 6.13 about shape and properness remain valid. Only the unrestricted recovery sentence fails under these definitions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.exact_recovery": {
+      "header": "theorem exact_recovery :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), SourceClosed f → IsConvexExtended f →\n    (fenchelConjugate (fenchelConjugate f) = f ↔\n      SourceProper f ∨ f = (fun _ => ⊤) ∨ f = (fun _ => ⊥))",
+      "sha256": "83887769352d8b5e610ed2fff442986305fe987f62430d96b8001947cb744281"
+    },
+    "BanditRL.OnlineConvex.failed_recovery": {
+      "header": "theorem failed_recovery :\n  SourceClosed well ∧ IsConvexExtended well ∧ ¬ SourceProper well ∧\n  fenchelConjugate well = (fun _ => ⊤) ∧\n  fenchelConjugate (fenchelConjugate well) 1 = ⊥ ∧ well 1 = ⊤",
+      "sha256": "cdfbb33587738f88a138f432743554fae36ee49ab810a347d6218a4cc0c5de99"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelRecovery.lean": "80cf2e48f77947c51b2e2857df14b85bdaf415b7e2d904957c7733004d8e27ed"
+  },
+  "blind_packet_sha256": "3d3c88ecb39c4ba3bfbdcae62f39da5dbf220cb65e9e1cf69a25c37b70bd7f45",
+  "packet_digests": [
+    "3d3c88ecb39c4ba3bfbdcae62f39da5dbf220cb65e9e1cf69a25c37b70bd7f45"
+  ],
+  "reviewed_statement": "def well (x : ℝ) : EReal := if x = 0 then ⊥ else ⊤\n\ndef recoveryTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), SourceClosed f → IsConvexExtended f →\n    (fenchelConjugate (fenchelConjugate f) = f ↔\n      SourceProper f ∨ f = (fun _ => ⊤) ∨ f = (fun _ => ⊥))\n\ndef witnessTarget : Prop :=\n  SourceClosed well ∧ IsConvexExtended well ∧ ¬ SourceProper well ∧\n  fenchelConjugate well = (fun _ => ⊤) ∧\n  fenchelConjugate (fenchelConjugate well) 1 = ⊥ ∧ well 1 = ⊤",
+  "correspondence": "The unqualified last sentence of Theorem 6.13 fails under Definition 2.3. The correction is exact for closed convex functions in finite dimension. The cited reference has not been evaluated under its own conventions."
+}

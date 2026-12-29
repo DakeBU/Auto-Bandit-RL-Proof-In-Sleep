@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 3.1, the general expected training-risk bound, printed p. 33 / PDF p. 45",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite training set with binary labels in a finite-dimensional real inner product space with its Borel structure. R is a positive bound on all feature norms. The online rule selects legal subgradients on every sequence of independent uniform draws.",
+    "The policy can depend on the horizon but must be legal on every sample tape for that horizon."
+  ],
+  "representation": [
+    "The limit concerns the expectation as training runs are repeated at each horizon with its prescribed constant step.",
+    "The uniform finite bound still contains the leading R over two from the stochastic estimate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.problem_3_1": {
+      "header": "theorem problem_3_1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R) :\n    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ ∀ T : ℕ, 0 < T → ∀ p : SupportPolicy (E := E),\n      (∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T) →\n      0 ≤ trainedLogisticRisk z y R p T - sInf (Set.range (empirical (logisticLoss z y))) ∧\n      trainedLogisticRisk z y R p T - sInf (Set.range (empirical (logisticLoss z y))) ≤\n        (R / 2 + a + b * Real.log (T : ℝ)^2) / Real.sqrt (T : ℝ)",
+      "sha256": "1079925dcd54b50d6be5056059d147c54c8aeba00270ab8dd807bb8b3d80a573"
+    },
+    "BanditRL.OnlineTraining.log_squared_over_root": {
+      "header": "theorem log_squared_over_root (a b : ℝ) :\n    Tendsto (fun T : ℕ => (a + b * Real.log (T : ℝ)^2) / Real.sqrt (T : ℝ))\n      atTop (𝓝 0)",
+      "sha256": "6abfcf4ac1db3569558d91af1aad3ea257022cc7faa2f08f8f7ce4835b0b91ce"
+    },
+    "BanditRL.OnlineTraining.logistic_training_limit": {
+      "header": "theorem logistic_training_limit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R) :\n    Tendsto (fun T => trainedLogisticRisk z y R canonicalPolicy T) atTop\n      (𝓝 (sInf (Set.range (empirical (logisticLoss z y)))))",
+      "sha256": "a0502359b00ba7f95b14b92a7e9f6be3e08597efe4eb914e527bbd64693dab22"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticConvergence.lean": "03bbc3bd28f93bf5474a6d0c44d0e1477a4707afb552ee84fe78748c39409d46"
+  },
+  "blind_packet_sha256": "f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4",
+  "packet_digests": [
+    "f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4"
+  ],
+  "reviewed_statement": "theorem problem_3_1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R) :\n    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ ∀ T : ℕ, 0 < T → ∀ p : SupportPolicy (E := E),\n      (∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 p T) →\n      0 ≤ trainedLogisticRisk z y R p T - sInf (Set.range (empirical (logisticLoss z y))) ∧\n      trainedLogisticRisk z y R p T - sInf (Set.range (empirical (logisticLoss z y))) ≤\n        (R / 2 + a + b * Real.log (T : ℝ)^2) / Real.sqrt (T : ℝ)\n\ntheorem log_squared_over_root (a b : ℝ) :\n    Tendsto (fun T : ℕ => (a + b * Real.log (T : ℝ)^2) / Real.sqrt (T : ℝ))\n      atTop (𝓝 0)\n\ntheorem logistic_training_limit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hr : 0 < R) :\n    Tendsto (fun T => trainedLogisticRisk z y R canonicalPolicy T) atTop\n      (𝓝 (sInf (Set.range (empirical (logisticLoss z y)))))",
+  "correspondence": "This proves an expectation limit and a finite-horizon estimate. No almost-sure or last-iterate conclusion is claimed."
+}

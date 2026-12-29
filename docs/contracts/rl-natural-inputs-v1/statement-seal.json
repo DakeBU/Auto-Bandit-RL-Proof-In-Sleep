@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Inputs to the natural gradient, printed p. 125 / PDF p. 137",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "In a finite discounted model take the same policy and initial law throughout. The reward is between zero and one, and the discount belongs to [0,1).",
+    "The probability interpretation requires a normalized starting law."
+  ],
+  "representation": [
+    "An initial law can miss states even when the policy gives every action positive probability.",
+    "R is the advantage divided by the discount gap."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.penrose_inverse_spec": {
+      "header": "theorem penrose_inverse_spec {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (F : E →ₗ[ℝ] E) :\n    PenrosePair F (penroseInverse F)",
+      "sha256": "c23c1e2601e89d531c2efb2dde115aa6534c46e7dce735ceb6e0f950c51a759d"
+    },
+    "BanditRLProof.PolicyGradient.policy_visits_law": {
+      "header": "theorem policy_visits_law {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) :\n    (∀ s, 0 ≤ policyVisits P ρ γ θ s) ∧ ∑ s, policyVisits P ρ γ θ s = 1",
+      "sha256": "85320e5bdaa097ca861d9afd9498e70866386c55b3eeff6bb03925ebf9dc906a"
+    },
+    "BanditRLProof.PolicyGradient.discounted_advantage_center": {
+      "header": "theorem discounted_advantage_center {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) :\n    logitRowMean θ (discountedAdvantage P γ r θ) s = 0",
+      "sha256": "f1a2fb2a03728d94bccfbbd7d67a902cdef0218e093b535d983bd5d2c96fec15"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalInputs.lean": "150182c28e7b3785fb21e3249f480daffe70185e7acbc16e82725980a0b5c133"
+  },
+  "blind_packet_sha256": "a7c525ded2011abc86e5a1604a79a1e51d6021afe78b8a07317c42a58f0ffd1b",
+  "packet_digests": [
+    "a7c525ded2011abc86e5a1604a79a1e51d6021afe78b8a07317c42a58f0ffd1b"
+  ],
+  "reviewed_statement": "theorem penrose_inverse_spec {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (F : E →ₗ[ℝ] E) :\n    PenrosePair F (penroseInverse F)\n\ntheorem policy_visits_law {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) :\n    (∀ s, 0 ≤ policyVisits P ρ γ θ s) ∧ ∑ s, policyVisits P ρ γ θ s = 1\n\ntheorem discounted_advantage_center {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) :\n    logitRowMean θ (discountedAdvantage P γ r θ) s = 0",
+  "correspondence": "The inverse construction is generic. The distribution and mean statements impose their own model assumptions."
+}

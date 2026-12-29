@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.5, the scaled coin experiment, printed p. 54 / PDF p. 66",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=66"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The player sees previous outcomes before choosing the next signed stake. Each coin is either minus L or plus L.",
+    "The policy may use all earlier outcomes."
+  ],
+  "representation": [
+    "The suffix after the horizon is only a representation convention. Later outcomes cannot change earlier stakes.",
+    "Both tapes receive the same initial capital and scale."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.coin_tape_support": {
+      "header": "theorem coin_tape_support {n : ℕ} (L : ℝ) (w : Fin n → Bool) (t : ℕ) (ht : t < n) :\n    coinTape L w t = -L ∨ coinTape L w t = L",
+      "sha256": "653955fbf346986eedf3514455b1bbb48a665055dc31306beb04ba25a199c007"
+    },
+    "BanditRL.OnlineLower.coin_tape_sum": {
+      "header": "theorem coin_tape_sum {n : ℕ} (L : ℝ) (w : Fin n → Bool) :\n    ktPrefix (coinTape L w) n = L * ∑ i, signedOutcome (w i)",
+      "sha256": "17c2902b37ec6b0ba82be19cfa0048b3ee8581d1122747975aba170658ba4023"
+    },
+    "BanditRL.OnlineLower.stake_before_coin": {
+      "header": "theorem stake_before_coin {n : ℕ} (L ε : ℝ) (B : Bettor) (i : Fin n) (w v : Fin n → Bool)\n    (hp : ∀ j < i, w j = v j) :\n    stake B ε (coinTape L w) i.val = stake B ε (coinTape L v) i.val",
+      "sha256": "a8c09b48a8c22ddce2c0edae04c947c0834e3bed1cbba3aa80e89e162de50984"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledCoin.lean": "fa7fb5cc4e8ec40ad08a1ada6cf2909d4bfc6b05d05caf12f15fb84e9ef1d0a4"
+  },
+  "blind_packet_sha256": "ccdc6a09838e9852282a2e5611548c1eb554e972ccca00e8418ae23f0767ba3d",
+  "packet_digests": [
+    "ccdc6a09838e9852282a2e5611548c1eb554e972ccca00e8418ae23f0767ba3d"
+  ],
+  "reviewed_statement": "theorem coin_tape_support {n : ℕ} (L : ℝ) (w : Fin n → Bool) (t : ℕ) (ht : t < n) :\n    coinTape L w t = -L ∨ coinTape L w t = L\n\ntheorem coin_tape_sum {n : ℕ} (L : ℝ) (w : Fin n → Bool) :\n    ktPrefix (coinTape L w) n = L * ∑ i, signedOutcome (w i)\n\ntheorem stake_before_coin {n : ℕ} (L ε : ℝ) (B : Bettor) (i : Fin n) (w v : Fin n → Bool)\n    (hp : ∀ j < i, w j = v j) :\n    stake B ε (coinTape L w) i.val = stake B ε (coinTape L v) i.val",
+  "correspondence": "The two words may differ arbitrarily from the current round onward."
+}

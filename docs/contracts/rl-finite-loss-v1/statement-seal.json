@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, Lemma A.18 for finite loss classes, printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let the observation space be any measurable space with probability law ν. Take m independent observations with law ν and a nonempty finite family of real measurable functions, each bounded in absolute value by B.",
+    "Positive sample count and positive bound.",
+    "A measurable loss on a probability space and m independent samples.",
+    "Finite nonempty loss class, each member measurable and bounded in absolute value by B on the observation space. The sample is independent with a shared probability law."
+  ],
+  "representation": [
+    "The event is on the law of m independent draws. A high-probability estimate along an adaptive trajectory needs an argument appropriate to that observation model.",
+    "Use an arbitrary measurable observation space and the m-fold product of one law. A nonempty finite index type selects measurable losses. Their common absolute bound may vanish."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.sum_scale": {
+      "header": "theorem sum_scale (m : ℕ) (B p : ℝ) (hm : 0 < m) (hB : 0 < B) (hp : 0 < p)\n    (hp' : p ≤ 1) :\n    let V := ∑ _ : Fin m, Concentration.intervalVarianceProxy (-B) B\n    0 < (V : ℝ) ∧ Concentration.subGaussianSumConfidenceRadius V p =\n      B * Real.sqrt (2 * Real.log (2 / p) / m) * m",
+      "sha256": "96065272aaec95fc0599d8bbc8f9a769e9ffc07a6bc9fa75d253dfa08078f174"
+    },
+    "BanditRLProof.RL.UniformLoss.single_loss": {
+      "header": "theorem single_loss {Z : Type*} [MeasurableSpace Z] (ν : Measure Z)\n    [IsProbabilityMeasure ν] (m : ℕ) (B p : ℝ) (f : Z → ℝ) (hm : 0 < m)\n    (hB : 0 ≤ B) (hp : 0 < p) (hp' : p ≤ 1) (hf : Measurable f) (hb : ∀ z, |f z| ≤ B) :\n    Measure.pi (fun _ : Fin m => ν)\n      {D | deviation ν f D ≤ B * Real.sqrt (2 * Real.log (2/p) / m)}ᶜ ≤\n        ENNReal.ofReal p",
+      "sha256": "e28e1bf89857211242a4b7e5b99bb097ad6de01946953c7b5619a86f555f93be"
+    },
+    "BanditRLProof.RL.UniformLoss.finite_class": {
+      "header": "theorem finite_class :\n  ∀ {Z G : Type*} [MeasurableSpace Z] [Fintype G] [Nonempty G]\n    (ν : Measure Z) [IsProbabilityMeasure ν] (m : ℕ) (B p : ℝ) (f : G → Z → ℝ),\n    0 < m → 0 ≤ B → 0 < p → p < 1 →\n    (∀ g, Measurable (f g)) → (∀ g z, |f g z| ≤ B) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    let b := B * Real.sqrt (2 * Real.log (2 * Fintype.card G / p) / m)\n    ∃ E : Set (Fin m → Z), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ D ∈ E, (⨆ g, deviation ν (f g) D) ≤ b",
+      "sha256": "e96ac19ab8950fe9a4fa8758bba08348f9699c5a1ea710d669fc7f2d45a4aaf6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FiniteLoss.lean": "86fc1eb63325e41e30799b5c6f73d454503fb26a60c74998f217453390c6d917"
+  },
+  "blind_packet_sha256": "45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b",
+  "packet_digests": [
+    "45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b"
+  ],
+  "reviewed_statement": "def deviation {Z : Type*} [MeasurableSpace Z] {m : ℕ} (ν : Measure Z)\n    (f : Z → ℝ) (D : Fin m → Z) : ℝ :=\n  |(∑ i, f (D i)) / (m : ℝ) - ∫ z, f z ∂ν|\n\ndef finiteTarget : Prop :=\n  ∀ {Z G : Type*} [MeasurableSpace Z] [Fintype G] [Nonempty G]\n    (ν : Measure Z) [IsProbabilityMeasure ν] (m : ℕ) (B p : ℝ) (f : G → Z → ℝ),\n    0 < m → 0 ≤ B → 0 < p → p < 1 →\n    (∀ g, Measurable (f g)) → (∀ g z, |f g z| ≤ B) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    let b := B * Real.sqrt (2 * Real.log (2 * Fintype.card G / p) / m)\n    ∃ E : Set (Fin m → Z), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ D ∈ E, (⨆ g, deviation ν (f g) D) ≤ b",
+  "correspondence": "Lemma A.18 for a finite nonempty class and positive independent sample size, with a general measurable observation space."
+}

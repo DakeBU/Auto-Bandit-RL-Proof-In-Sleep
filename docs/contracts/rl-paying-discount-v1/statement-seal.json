@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A one-state check on the assumptions, printed p. 123 / PDF p. 135",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "There is one state and the two actions are true and false. Only true pays one. Every transition stays in the same state. The discount is nonnegative and strictly below one.",
+    "The reward depends on the selected action."
+  ],
+  "representation": [
+    "The one-state reduction tests only this family of processes.",
+    "The ratio uses the state marginal of normalized occupancy."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.paying_value_discount": {
+      "header": "theorem paying_value_discount (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (π : Kernel Unit Bool) [IsMarkovKernel π] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    stateValue P π payingReward γ () = (π ()).real {true} / (1-γ)",
+      "sha256": "7df33c344efe25089f942d6ef09767163ef8c74a61b1fbb7c31e9322d4edce4e"
+    },
+    "BanditRLProof.PolicyGradient.paying_return_discount": {
+      "header": "theorem paying_return_discount (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (θ : Unit → Bool → ℝ) :\n    logitReturn P (Measure.dirac ()) γ payingReward θ =\n      softmaxProbability (θ ()) true / (1-γ)",
+      "sha256": "0e4f70ad8b8dbfab7c173930451f103eacdacb0566096fb34735f4b8035f01b6"
+    },
+    "BanditRLProof.PolicyGradient.singleton_state_mismatch": {
+      "header": "theorem singleton_state_mismatch (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (σ : Kernel Unit Bool) [IsMarkovKernel σ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    stateMismatch (fun u => (Measure.dirac ()).real {u})\n      (visits (planMass P γ (Measure.dirac ()) σ)) = 1",
+      "sha256": "82ac6b587fa0fee82229bc4ae479cf6fdcd780773c47a03ae2f2e76420012a10"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PayingDiscount.lean": "ce94ce12df29bdd472b0f9a611e525274b1c924da2b912c5c991b1a4c07690b9"
+  },
+  "blind_packet_sha256": "6b425757cbb4dcc337ee436ba9d4f7558df3c84680fa897a03625c75309752c3",
+  "packet_digests": [
+    "6b425757cbb4dcc337ee436ba9d4f7558df3c84680fa897a03625c75309752c3"
+  ],
+  "reviewed_statement": "theorem paying_value_discount (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (π : Kernel Unit Bool) [IsMarkovKernel π] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    stateValue P π payingReward γ () = (π ()).real {true} / (1-γ)\n\ntheorem paying_return_discount (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (θ : Unit → Bool → ℝ) :\n    logitReturn P (Measure.dirac ()) γ payingReward θ =\n      softmaxProbability (θ ()) true / (1-γ)\n\ntheorem singleton_state_mismatch (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (σ : Kernel Unit Bool) [IsMarkovKernel σ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    stateMismatch (fun u => (Measure.dirac ()).real {u})\n      (visits (planMass P γ (Measure.dirac ()) σ)) = 1",
+  "correspondence": "The result is a derived input to an applicability test."
+}

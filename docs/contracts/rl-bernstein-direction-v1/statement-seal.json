@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.4.1, Lemma 2.10, printed p. 29 / PDF p. 41",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty state and action sets, deterministic rewards in [0,1] and discount in [0,1).",
+    "A positive number N of independent draws from each row law and a failure budget strictly between zero and one."
+  ],
+  "representation": [
+    "Finite discrete measurable tables. Each sample is measurable. The iid assumption is within a row. Dependence across rows is allowed.",
+    "The displayed directions use true optimal values defined by a supremum over history-dependent policies."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.exp_rational": {
+      "header": "theorem exp_rational {x b : ℝ} (hx : |x| ≤ b) (hb : b < 2) :\n    Real.exp x ≤ 1 + x + x^2 / (2-b)",
+      "sha256": "e2442cbe33159624a3998480d6563c4906b2f863ae5a5a1530c0bd5baa650305"
+    },
+    "BanditRLProof.DiscountedRL.bernstein_tilt": {
+      "header": "theorem bernstein_tilt {n v B L : ℝ} (hn : 0 < n) (hv : 0 ≤ v) (hb : 0 < B) (hl : 0 < L) :\n    ∃ t : ℝ, 0 ≤ t ∧ t*B < 2 ∧\n      -t * (n * (Real.sqrt (2*L/n) * Real.sqrt v + B * (2*L/(3*n)))) +\n        n * (t^2 / (2-t*B) * v) ≤ -L",
+      "sha256": "1fc800363657cd92079a1e514e4a52d0efaac55a80903c6857abcee9e37bf5b3"
+    },
+    "BanditRLProof.DiscountedRL.bernstein_mgf": {
+      "header": "theorem bernstein_mgf (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure S) [IsProbabilityMeasure ν] (X : Ω → S) (hx : Measurable X)\n    (hl : μ.map X = ν) (f : S → ℝ) {B v t : ℝ}\n    (hb : ∀ s, |f s| ≤ B) (hm : (∫ s, f s ∂ν) = 0) (hv : (∫ s, (f s)^2 ∂ν) = v)\n    (ht : 0 ≤ t) (hd : t*B < 2) :\n    mgf (fun ω => f (X ω)) μ t ≤ Real.exp (t^2 / (2-t*B) * v)",
+      "sha256": "7c13129834b300b4f6c460012207c8264cd81ad60ed64887d5533b7bfed213ed"
+    },
+    "BanditRLProof.DiscountedRL.bernstein_average": {
+      "header": "theorem bernstein_average (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure S) [IsProbabilityMeasure ν] (X : Fin N → Ω → S)\n    (hx : ∀ i, Measurable (X i)) (hi : iIndepFun X μ) (hl : ∀ i, μ.map (X i) = ν)\n    (f : S → ℝ) {B v L : ℝ} (hb : 0 < B) (hL : 0 < L)\n    (hf : ∀ s, |f s| ≤ B) (hm : (∫ s, f s ∂ν) = 0) (hv : (∫ s, (f s)^2 ∂ν) = v) :\n    μ.real {ω | Real.sqrt (2*L/N) * Real.sqrt v + B * (2*L/(3*N)) ≤\n      (∑ i, f (X i ω)) / N} ≤ Real.exp (-L)",
+      "sha256": "3460061be5742f92cc0ffcf0d958ea9a25ee54a25b382634c0229fc3e55cd0ef"
+    },
+    "BanditRLProof.DiscountedRL.bernstein_rows": {
+      "header": "theorem bernstein_rows (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (X : S × A → Fin N → Ω → S)\n    (hx : ∀ x i, Measurable (X x i)) (hi : ∀ x, iIndepFun (X x) μ)\n    (hl : ∀ x i, μ.map (X x i) = P x)\n    (v : S → ℝ) {B L : ℝ} (hb : 0 < B) (hL : 0 < L)\n    (hv : ∀ s, v s ∈ Set.Icc 0 B) :\n    ∃ E : Set Ω, MeasurableSet E ∧\n      1 - (2 * Fintype.card S * (Fintype.card A:ℝ)) * Real.exp (-L) ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x, |rowShift P (sampledKernel X ω) v x| ≤\n        Real.sqrt (2 * L / N) * Real.sqrt (rowVariance P v x) + B * (2 * L / (3*N))",
+      "sha256": "db9e19de5eaa1e50a7cc7263bf0f9f8833f210ce1d466ad8a1e2b7d85389db29"
+    },
+    "BanditRLProof.DiscountedRL.bernstein_results": {
+      "header": "theorem bernstein_results :\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E, ∀ x,\n    let L := Real.log (2 * Fintype.card S * Fintype.card A / δ)\n    let v := topV P r γ\n    |rowShift P (sampledKernel X ω) v x| ≤\n      Real.sqrt (2 * L / N) * Real.sqrt (rowVariance P v x) +\n      (1-γ)⁻¹ * (2 * L / (3*N))",
+      "sha256": "93533fad5978300719d1cd3bb978c82b697ed5b9826d14eb644edba15779eafb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BernsteinDirection.lean": "ca0359d619092b8f9d4f26929b7cec432aab984488f093b1d0c86781a8622859"
+  },
+  "blind_packet_sha256": "150f3abf8e70b13560c29a44f2c8eaae159db74abf3558f89965c26c29469c57",
+  "packet_digests": [
+    "150f3abf8e70b13560c29a44f2c8eaae159db74abf3558f89965c26c29469c57"
+  ],
+  "reviewed_statement": "def bernsteinTarget : Prop :=\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E, ∀ x,\n    let L := Real.log (2 * Fintype.card S * Fintype.card A / δ)\n    let v := topV P r γ\n    |rowShift P (sampledKernel X ω) v x| ≤\n      Real.sqrt (2 * L / N) * Real.sqrt (rowVariance P v x) +\n      (1-γ)⁻¹ * (2 * L / (3*N))",
+  "correspondence": "Reconstruct the sealed guarantees with the exported declarations. Each of the three directional comparisons has its own frozen statement and independent review."
+}

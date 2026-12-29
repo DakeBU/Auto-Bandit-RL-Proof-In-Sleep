@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A derived illustration of Remark 4.34, printed p. 48 / PDF p. 60",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=60"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a finite nonempty family of real losses on Euclidean space. A sample stream specifies one member per round. The coordinate learner starts inside a product of closed intervals.",
+    "The data family stays fixed while sample indices may change."
+  ],
+  "representation": [
+    "The finite streams and the specific support policy are choices for this illustration. The source remark recommends a conversion.",
+    "A stream is a function on a finite index set. The chosen queries use the original box learner."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.box_as_domain": {
+      "header": "theorem box_as_domain {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i)) :\n    ∃ V : BanditRL.OnlineGradientDescent.Domain (EuclideanSpace ℝ ι),\n      ∀ z : EuclideanSpace ℝ ι, z ∈ V.carrier ↔ ∀ i, z i ∈ Icc (a i) (b i)",
+      "sha256": "7a1d0e9195ccd53070a82e0dcfd69c5b16cc73194164453e931e23d0f046c038"
+    },
+    "BanditRL.OnlineAdaGrad.sample_box_prefix": {
+      "header": "theorem sample_box_prefix {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    {T : ℕ} (t : ℕ) (ht : t ≤ T) (ω ω' : Fin T → Fin N)\n    (he : ∀ j : Fin T, j.val < t → ω j = ω' j) :\n    boxSample a b x₁ f ω t = boxSample a b x₁ f ω' t",
+      "sha256": "8368b98c476e9fa66c0c5002b22d3be7c693f0326237581216bed98e6f225493"
+    },
+    "BanditRL.OnlineAdaGrad.sample_box_feasible": {
+      "header": "theorem sample_box_feasible {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    {T : ℕ} (ω : Fin T → Fin N) (s : ℕ) (i : ι) :\n    boxSample a b x₁ f ω s i ∈ Icc (a i) (b i)",
+      "sha256": "00d3e6e338cfa3a0fccae5d2bb6f3bf1b604f093aa69bc909cccbe37737f6885"
+    },
+    "BanditRL.OnlineAdaGrad.sample_box_average": {
+      "header": "theorem sample_box_average {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    {T : ℕ} (ht : 0 < T) (ω : Fin T → Fin N) (i : ι) :\n    ((range T).centerMass (fun _ => (1 : ℝ)) (boxSample a b x₁ f ω)) i ∈ Icc (a i) (b i)",
+      "sha256": "b243f5cec930114e25a94ec39c4357c71da20170b5246e9f5e9eb7dd01753f91"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxSample.lean": "686b0aacaccae5718ce576959992c495cc7d749da049232cb86a196352c04d72"
+  },
+  "blind_packet_sha256": "1d49e92925863aa3d38e2d3b9076010e0e01e11baafaf232aa10ee052508eac6",
+  "packet_digests": [
+    "1d49e92925863aa3d38e2d3b9076010e0e01e11baafaf232aa10ee052508eac6"
+  ],
+  "reviewed_statement": "theorem box_as_domain {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i)) :\n    ∃ V : BanditRL.OnlineGradientDescent.Domain (EuclideanSpace ℝ ι),\n      ∀ z : EuclideanSpace ℝ ι, z ∈ V.carrier ↔ ∀ i, z i ∈ Icc (a i) (b i)\n\ntheorem sample_box_prefix {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    {T : ℕ} (t : ℕ) (ht : t ≤ T) (ω ω' : Fin T → Fin N)\n    (he : ∀ j : Fin T, j.val < t → ω j = ω' j) :\n    boxSample a b x₁ f ω t = boxSample a b x₁ f ω' t\n\ntheorem sample_box_feasible {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    {T : ℕ} (ω : Fin T → Fin N) (s : ℕ) (i : ι) :\n    boxSample a b x₁ f ω s i ∈ Icc (a i) (b i)\n\ntheorem sample_box_average {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    {T : ℕ} (ht : 0 < T) (ω : Fin T → Fin N) (i : ι) :\n    ((range T).centerMass (fun _ => (1 : ℝ)) (boxSample a b x₁ f ω)) i ∈ Icc (a i) (b i)",
+  "correspondence": "The initial point witnesses feasibility even on a collapsed interval."
+}

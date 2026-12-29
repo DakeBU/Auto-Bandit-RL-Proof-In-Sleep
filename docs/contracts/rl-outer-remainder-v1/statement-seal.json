@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, exchanging summation and expectation in Lemma 9.5, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take a sequence of vectors in a real Banach space with a common nonnegative norm bound. The discount ranges from zero inclusive to one exclusive.",
+    "The discount is in the half-open unit interval. The vectors are uniformly bounded in norm and the random version uses a probability measure."
+  ],
+  "representation": [
+    "The bound is pointwise across outcomes and times. The result covers dependence between vectors.",
+    "Absolute summability controls integration. Finite cutoffs use the natural order."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.outer_remainder": {
+      "header": "theorem outer_remainder {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (γ B : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (hB : 0 ≤ B)\n    (v : ℕ → E) (hv : ∀ n, ‖v n‖ ≤ B) :\n    Summable (fun n => ‖γ ^ n • v n‖) ∧\n      ∀ T : ℕ, ‖(∑' n, γ ^ n • v n) - ∑ n ∈ range T, γ ^ n • v n‖ ≤ γ ^ T * B / (1 - γ)",
+      "sha256": "75eec3091b7e1b7a7948038f2f9ba846dd36fc33af54ad3d03d245dd0741cc2f"
+    },
+    "BanditRLProof.PolicyGradient.discounted_mean": {
+      "header": "theorem discounted_mean {Ω : Type*} [MeasurableSpace Ω]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (ν : Measure Ω) [IsProbabilityMeasure ν] (γ B : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (hB : 0 ≤ B) (v : ℕ → Ω → E) (hi : ∀ n, Integrable (v n) ν)\n    (hv : ∀ n ω, ‖v n ω‖ ≤ B) :\n    let Y := fun ω => ∑' n, γ ^ n • v n ω\n    Integrable Y ν ∧ HasSum (fun n => γ ^ n • ∫ ω, v n ω ∂ν) (∫ ω, Y ω ∂ν) ∧\n      ∀ T : ℕ, ‖(∫ ω, Y ω ∂ν) - ∫ ω, ∑ n ∈ range T, γ ^ n • v n ω ∂ν‖ ≤\n        γ ^ T * B / (1 - γ)",
+      "sha256": "ec6bc519ef546b98556ca42ad012d1ffa8f8313efb6883f0289c9279f6554ed4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OuterRemainder.lean": "7e1d0e2bc09d0bc5f76e4b5a8bbe60d3c69329212ba11f39f672138bd4fddee3"
+  },
+  "blind_packet_sha256": "a8392c950c31fc0eaeaf86d87bd2aa52470b7dc666176602f2818c50c659423b",
+  "packet_digests": [
+    "a8392c950c31fc0eaeaf86d87bd2aa52470b7dc666176602f2818c50c659423b"
+  ],
+  "reviewed_statement": "theorem outer_remainder {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (γ B : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (hB : 0 ≤ B)\n    (v : ℕ → E) (hv : ∀ n, ‖v n‖ ≤ B) :\n    Summable (fun n => ‖γ ^ n • v n‖) ∧\n      ∀ T : ℕ, ‖(∑' n, γ ^ n • v n) - ∑ n ∈ range T, γ ^ n • v n‖ ≤ γ ^ T * B / (1 - γ)\n\ntheorem discounted_mean {Ω : Type*} [MeasurableSpace Ω]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (ν : Measure Ω) [IsProbabilityMeasure ν] (γ B : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (hB : 0 ≤ B) (v : ℕ → Ω → E) (hi : ∀ n, Integrable (v n) ν)\n    (hv : ∀ n ω, ‖v n ω‖ ≤ B) :\n    let Y := fun ω => ∑' n, γ ^ n • v n ω\n    Integrable Y ν ∧ HasSum (fun n => γ ^ n • ∫ ω, v n ω ∂ν) (∫ ω, Y ω ∂ν) ∧\n      ∀ T : ℕ, ‖(∫ ω, Y ω ∂ν) - ∫ ω, ∑ n ∈ range T, γ ^ n • v n ω ∂ν‖ ≤\n        γ ^ T * B / (1 - γ)",
+  "correspondence": "The error concerns the outer series only. It gives no permission to cut a future return within a retained term."
+}

@@ -1,0 +1,166 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TRANSITION-BUDGETS-20261222",
+  "route": "reinforcement-learning/chapter-8/transition-budgets",
+  "frontier_cell": "rl-transition-budgets",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.12, the dimension and the numerical budgets, printed p. 103 / PDF p. 115",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=115"
+  },
+  "target": "The safe column budget is B times twice the horizon plus one. With conditional means bounded by H at positive horizon, B times H suffices.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TransitionBudgets.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.transition_budgets"
+  ],
+  "source_assumptions": [
+    "Assume normalized transitions with constant B and consistent candidates whose preterminal scores have magnitude at most the horizon H.",
+    "Normalized transitions over finite states with measurable singletons, a common initial probability, measurable consistent candidates, absolute scores at most H and nonempty measurable actions."
+  ],
+  "representation": [
+    "The conditional result supplies a sufficient hypothesis for the printed constants. It does not assert that the hypothesis is necessary.",
+    "Retain the absolute score hypothesis and derive the mean bound twice H plus one. Give the printed choice under an added mean cap H for positive H."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing stage model, probability kernels, occupancy equations, bounded means, singleton identities and bounded V rank definition. Use the step-mean estimate and the conditional V rank theorem at two different caps."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.normalized_value_rank",
+      "BanditRLProof.RL.BellmanRank.bounded_step_mean",
+      "BanditRLProof.RL.BellmanRank.valueBudgets"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.transition_budgets"
+    ],
+    "known_consumers": [
+      "Tests.TransitionBudgetsCanary.safe_budget",
+      "Tests.TransitionBudgetsCanary.smaller_budget"
+    ],
+    "planned_consumers": [
+      "Supply valid parameters to V rank applications without assuming signs of the scores."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Preserve the dimension conclusion and state both numerical implications with their separate hypotheses."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-transition-budgets",
+    "blind_decoder": "Independent neutral_o verified the BJ53 digest and reconstructed all seven targets using only the packet. The safe V rank budgets are one and B times twice H plus one. Positive horizon and conditional means bounded by H also permit one and B times H. Packet SHA256 values fc07e48ee476a6b91783de1d94551ccb953a51c8fc5202903e59e0940661a6a6",
+    "source_reviewer": "Independent dual_source first inspected pp. 95, 96 and 103. Independent repair_source checked the specified normalization, realizable example and both budget statements. Accepted with explicit correction. A larger admissible normalization can absorb the change at positive horizon.",
+    "remaining_semantic_delta": "The conditional result supplies a sufficient hypothesis for the printed constants. It does not assert that the hypothesis is necessary. Retain the absolute score hypothesis and derive the mean bound twice H plus one. Give the printed choice under an added mean cap H for positive H."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Separate the dimension claim from the numerical budget at a specified normalization constant. Allow a common initial law and measurable actions while summing over a finite state space.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.transition_budgets"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which column budget follows from the stated score range?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "No sharpness or minimality of these sufficient budgets is asserted.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TransitionBudgets",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a horizon of three and normalization two. The safe column bound is fourteen, and the extra mean bound gives six."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TransitionBudgets.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-transition-budgets:fc07e48ee476a6b91783de1d94551ccb953a51c8fc5202903e59e0940661a6a6"
+      ],
+      "expected_information_gain": "The safe column budget is B times twice the horizon plus one. With conditional means bounded by H at positive horizon, B times H suffices.",
+      "shared_verified_context_digest": "fc07e48ee476a6b91783de1d94551ccb953a51c8fc5202903e59e0940661a6a6"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The bounded step mean lemma supplies a cap everywhere.",
+      "selection_reason": "Preserve the dimension conclusion and state both numerical implications with their separate hypotheses."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proposition 8.12, the dimension and the numerical budgets",
+        "Unit reward range",
+        "Definition 8.1"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.transition_budgets"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

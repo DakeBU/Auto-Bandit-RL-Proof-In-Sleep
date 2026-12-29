@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Regularized logistic training, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+    "Compared with the hinge, the origin value is smaller and the same upper bound suffices."
+  ],
+  "representation": [
+    "The bounds control expected regularized training loss. They provide no guarantee on an unseen sample or a matching minimax lower bound.",
+    "Use the earlier unregularized logistic data facts before constructing the new empirical objective."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.logistic_at_zero_parameter": {
+      "header": "theorem logistic_at_zero_parameter {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    empirical (logisticLoss z y) 0 = Real.log 2",
+      "sha256": "c9dd402314ca134879ee1905e9e7463da6ede0659175488be6e720afc322828e"
+    },
+    "BanditRL.OnlineTraining.logistic_zero_cap": {
+      "header": "theorem logistic_zero_cap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    empirical (logisticLoss z y) 0 ≤ 1",
+      "sha256": "c140f3bdc443f595dcc381dace04c0c3819be8697f4f09a724efd068c5d5c43a"
+    },
+    "BanditRL.OnlineTraining.logistic_penalty_rates": {
+      "header": "theorem logistic_penalty_rates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) :\n    penaltyGuarantee μ R (logisticLoss z y)",
+      "sha256": "5a0dab7b813a935a1fbfbe0f1bb432646dedf371ef4a8caefb3607319fe73552"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticPenalty.lean": "eef35b5348f3a07235f935b65485db29183461def60cd078f45844e15b232e3c"
+  },
+  "blind_packet_sha256": "f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128",
+  "packet_digests": [
+    "f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128"
+  ],
+  "reviewed_statement": "theorem logistic_at_zero_parameter {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    empirical (logisticLoss z y) 0 = Real.log 2\n\ntheorem logistic_zero_cap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) :\n    empirical (logisticLoss z y) 0 ≤ 1\n\ntheorem logistic_penalty_rates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) :\n    penaltyGuarantee μ R (logisticLoss z y)",
+  "correspondence": "The proof does not assert a constant independent of all regularization parameters."
+}

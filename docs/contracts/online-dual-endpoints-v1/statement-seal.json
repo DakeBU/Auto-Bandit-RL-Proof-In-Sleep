@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 5.2, the endpoint measurement, printed p. 59 / PDF p. 71",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=71"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let v and u be distinct points of a real normed space. The player responds to strict histories of linear functionals. We are free to pick one unit functional before constructing the loss sequence.",
+    "The scalar selection uses a measured distance identity. Only the final lift needs a unit functional."
+  ],
+  "representation": [
+    "This endpoint argument imposes no constraint on the actions. A domain restriction is applied separately in the exercise.",
+    "Uniform averaging over signs produces an existential sequence against the chosen deterministic strategy."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.dual_separated_points": {
+      "header": "theorem dual_separated_points {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (v u : E) (hne : v ≠ u) :\n    ∃ φ : E →L[ℝ] ℝ, ‖φ‖ = 1 ∧ φ v - φ u = ‖v-u‖",
+      "sha256": "4bb5b21416b31596dacd29df2c08a26f4e6c3e27e44bc41f1f080fc30d88cc43"
+    },
+    "BanditRL.OnlineLower.dual_projected_witness": {
+      "header": "theorem dual_projected_witness {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (φ : E →L[ℝ] ℝ) (v u : E)\n    (hp : φ v - φ u = ‖v-u‖) (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ G : ℕ → ℝ, (∀ t < n, ‖G t‖ = L) ∧ ∃ y ∈ ({v,u} : Set E),\n      Real.sqrt 2 * L * ‖v-u‖ * Real.sqrt (n:ℝ) / 4 ≤\n        linearCost (dualScalar A φ) G (φ y) n",
+      "sha256": "e04bdd4e82facdc2b14287f4dcd1a59d7066974142e79fea285b8b844c90b877"
+    },
+    "BanditRL.OnlineLower.dual_endpoint_witness": {
+      "header": "theorem dual_endpoint_witness {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (v u : E) (hne : v ≠ u)\n    (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E →L[ℝ] ℝ, (∀ t < n, ‖g t‖ = L) ∧ ∃ y ∈ ({v,u} : Set E),\n      Real.sqrt 2 * L * ‖v-u‖ * Real.sqrt (n:ℝ) / 4 ≤\n        comparatorRegret (fun t x => g t x) (dualPlay A g) y n",
+      "sha256": "75218a24973354209f1506f0d453400fd7ff0a56920fd6e7a4f0396685e252c5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualEndpoints.lean": "94d4329ee074a0ea4eb1b61d4a91791c6907232c24b1a0c312ddca634f448cbf"
+  },
+  "blind_packet_sha256": "5150ac5d19278089e0ef19eaf9778e755b6fb759613202c80a02a7b1e16833ec",
+  "packet_digests": [
+    "5150ac5d19278089e0ef19eaf9778e755b6fb759613202c80a02a7b1e16833ec"
+  ],
+  "reviewed_statement": "theorem dual_separated_points {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (v u : E) (hne : v ≠ u) :\n    ∃ φ : E →L[ℝ] ℝ, ‖φ‖ = 1 ∧ φ v - φ u = ‖v-u‖\n\ntheorem dual_projected_witness {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (φ : E →L[ℝ] ℝ) (v u : E)\n    (hp : φ v - φ u = ‖v-u‖) (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ G : ℕ → ℝ, (∀ t < n, ‖G t‖ = L) ∧ ∃ y ∈ ({v,u} : Set E),\n      Real.sqrt 2 * L * ‖v-u‖ * Real.sqrt (n:ℝ) / 4 ≤\n        linearCost (dualScalar A φ) G (φ y) n\n\ntheorem dual_endpoint_witness {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (v u : E) (hne : v ≠ u)\n    (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E →L[ℝ] ℝ, (∀ t < n, ‖g t‖ = L) ∧ ∃ y ∈ ({v,u} : Set E),\n      Real.sqrt 2 * L * ‖v-u‖ * Real.sqrt (n:ℝ) / 4 ≤\n        comparatorRegret (fun t x => g t x) (dualPlay A g) y n",
+  "correspondence": "The scalar witness comes from the existing proof of Theorem 5.1. The dual lift solves a separate part of Problem 5.2."
+}

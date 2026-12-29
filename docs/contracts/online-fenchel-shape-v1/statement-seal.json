@@ -1,0 +1,58 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 6.12 and the first sentence of Theorem 6.13, printed p. 69 / PDF p. 81",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Pair vectors in the same real inner product space. The function may take either infinity. Proper means that it never takes minus infinity and takes a real value somewhere.",
+    "Any extended-real function.",
+    "An arbitrary extended-real input.",
+    "Proper input.",
+    "One value of f equals minus infinity.",
+    "Constant positive infinity.",
+    "The input is convex in the extended-real sense."
+  ],
+  "representation": [
+    "The pairing uses vectors of a single real inner product space. It need not exhaust the continuous dual in a general space. The properness equivalence, recovery and subgradient reciprocity retain finite dimension.",
+    "The pairing always uses vectors from the same space. Only the equivalence of properness uses finite dimension."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.fenchel_cap": {
+      "header": "theorem fenchel_cap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (u : E) (r : ℝ) :\n    fenchelConjugate f u ≤ (r : EReal) ↔\n      ∀ x, ((inner ℝ u x - r : ℝ) : EReal) ≤ f x",
+      "sha256": "20aa2cdd58100c48fbc9d65a4c32fed3a9bde7a25c4e2fb6592c8ec4fc242305"
+    },
+    "BanditRL.OnlineConvex.fenchel_shape": {
+      "header": "theorem fenchel_shape :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → EReal),\n    SourceClosed (fenchelConjugate f) ∧ IsConvexExtended (fenchelConjugate f)",
+      "sha256": "2c5e97a6d61fb0750b919731a135b048069113b308ab235c3a0214f491ccb28b"
+    },
+    "BanditRL.OnlineConvex.fenchel_ne_bot": {
+      "header": "theorem fenchel_ne_bot {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (hf : SourceProper f) (u : E) : fenchelConjugate f u ≠ ⊥",
+      "sha256": "254dab076925fb73a705e0cebe7df44c1be5f84efc64e06b7ebaad8ff2dae07e"
+    },
+    "BanditRL.OnlineConvex.fenchel_of_bottom": {
+      "header": "theorem fenchel_of_bottom {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (x : E) (hx : f x = ⊥) :\n    fenchelConjugate f = (fun _ => ⊤)",
+      "sha256": "813f6add519935fcce5c289729d20fb8b65f7785bd3a030d0f707b9d512a652d"
+    },
+    "BanditRL.OnlineConvex.fenchel_of_top": {
+      "header": "theorem fenchel_of_top {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] :\n    fenchelConjugate (fun _ : E => ⊤) = (fun _ => ⊥)",
+      "sha256": "9c465706ef9822458897d9cb5e43ca8affc9aefbf76f7e705fae51c04c708157"
+    },
+    "BanditRL.OnlineConvex.fenchel_proper": {
+      "header": "theorem fenchel_proper :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), IsConvexExtended f →\n      (SourceProper (fenchelConjugate f) ↔ SourceProper f)",
+      "sha256": "152e580e4992b8175aec067b99ba589020e2553d5d35669df1e820813665de29"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelShape.lean": "156d36180d6a9cc22327f4ffac757a07389af3ec39f49269877b73105cd934f4"
+  },
+  "blind_packet_sha256": "2c52099088e686a7fe5c20dcf4913c44f8e1ae73ef5f07c574fa483c19199487",
+  "packet_digests": [
+    "2c52099088e686a7fe5c20dcf4913c44f8e1ae73ef5f07c574fa483c19199487"
+  ],
+  "reviewed_statement": "def shapeTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → EReal),\n    SourceClosed (fenchelConjugate f) ∧ IsConvexExtended (fenchelConjugate f)\n\ndef properTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), IsConvexExtended f →\n      (SourceProper (fenchelConjugate f) ↔ SourceProper f)",
+  "correspondence": "Covers the shape and properness claims of Theorem 6.13. The final recovery clause is classified separately."
+}

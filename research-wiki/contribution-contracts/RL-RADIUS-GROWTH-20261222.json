@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-RADIUS-GROWTH-20261222",
+  "route": "reinforcement-learning/appendix-a/radius-growth",
+  "frontier_cell": "rl-radius-growth",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, quantitative form of the order estimate at the end of A.17, printed p. 196 / PDF p. 208",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+  },
+  "target": "Deduce the bound with log coefficient 8q+34 and explicit additive terms two and √λ inside the factor Hd.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/RadiusGrowth.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.UniformLoss.envelope_log",
+    "BanditRLProof.RL.UniformLoss.entropy_growth",
+    "BanditRLProof.RL.UniformLoss.radius_growth"
+  ],
+  "source_assumptions": [
+    "Use the stage radius with the three-term entropy inequality of A.17. Choose R at least two and at least as large as d, K and the reciprocal failure budget. Both parameter caps L and B are at most R raised to a natural power q.",
+    "R at least one and nonnegative c and x with the indicated power bounds.",
+    "Positive dimension and caps, regularizer at least one and R at least two dominating d and K.",
+    "The three-term entropy estimate, N at least one and the common scale R dominating d, K and 1/δ. Positive caps bounded by R to power q."
+  ],
+  "representation": [
+    "This is a deterministic consequence of the stated entropy inequality. It bounds the published radius. No assertion about the smallest possible radius is needed.",
+    "Bound both positive caps by a common power R^q. Require R at least two, d, K and 1/p. The numerical implication assumes the entropy estimate proved for the actual covering number in A.17."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the stage confidence radius, the OFUL and concentration libraries, the internal net and union estimates, and Mathlib asymptotic and finite product results. Use exactly the stage radius. Control log arguments by powers of the common scale before bounding multiplicities and taking the square root."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.StageConfidence.radius",
+      "Real.log_pow",
+      "Real.log_le_log",
+      "Real.sqrt_le_iff",
+      "one_le_pow₀"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.UniformLoss.envelope_log",
+      "BanditRLProof.RL.UniformLoss.entropy_growth",
+      "BanditRLProof.RL.UniformLoss.radius_growth"
+    ],
+    "known_consumers": [
+      "Tests.RadiusGrowthCanary.unit_model",
+      "Tests.RadiusGrowthCanary.coefficient_six"
+    ],
+    "planned_consumers": [
+      "Use the explicit regularizer term to identify parameter regimes in which the radius has logarithmic dependence on the budget."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the additive two and square root of λ inside the factor Hd. Use fixed q and a polynomially bounded R to obtain the advertised order for fixed λ."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-radius-growth",
+    "blind_decoder": "Independent neutral_o reconstructed the four targets from the neutral packet AF23 without the source. The size N may be real and at least one. The domain permits exponent zero and imposes no upper bound on λ. Packet SHA256 values 45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b",
+    "source_reviewer": "Independent dual_source reconstructed printed pp. 195–198 before comparing the signatures and blind reading. Accepted with an explicit difference. This is a quantitative consequence of the entropy inequality, retaining the regularizer that is implicit in the order statement.",
+    "remaining_semantic_delta": "This is a deterministic consequence of the stated entropy inequality. It bounds the published radius. No assertion about the smallest possible radius is needed. Bound both positive caps by a common power R^q. Require R at least two, d, K and 1/p. The numerical implication assumes the entropy estimate proved for the actual covering number in A.17."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The estimates concern a deterministic radius and empirical losses for a fixed sample law. No change of policy or environment model is involved.",
+    "focus_targets": [
+      "BanditRLProof.RL.UniformLoss.envelope_log",
+      "BanditRLProof.RL.UniformLoss.entropy_growth",
+      "BanditRLProof.RL.UniformLoss.radius_growth"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Keep the regularizer in the growth estimate",
+    "banditrlwiki": "no-change-with-reason: these estimates concern the size of an RL stage radius and single-stage empirical losses in Appendix A.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Qualified explicit rate for the radius in A.17, under the given entropy and polynomial cap assumptions.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.RadiusGrowth",
+      "python -B -m unittest tools.test_book_registry",
+      "One center, unit dimension, unit regularizer and caps, and a failure probability of one half. Check the first logarithm bound at exponent zero."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/RadiusGrowth.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-radius-growth:45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b"
+      ],
+      "expected_information_gain": "Deduce the bound with log coefficient 8q+34 and explicit additive terms two and √λ inside the factor Hd.",
+      "shared_verified_context_digest": "45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The regularizer is at least one.",
+      "selection_reason": "Keep the additive two and square root of λ inside the factor Hd. Use fixed q and a polynomially bounded R to obtain the advertised order for fixed λ."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.1, quantitative form of the order estimate at the end of A.17",
+        "The optimistic class in A.15",
+        "Linear means in (A.3)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.UniformLoss.envelope_log",
+        "BanditRLProof.RL.UniformLoss.entropy_growth",
+        "BanditRLProof.RL.UniformLoss.radius_growth"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

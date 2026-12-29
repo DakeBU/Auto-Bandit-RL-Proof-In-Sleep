@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of the normalized upper limit, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix U and L positive. At target n use a budget εₙ with 0 < K₁ ≤ εₙ ≤ K₂. For the displayed ratios use n > 1. Write z = ln n, cₙ = ln(2UL/εₙ), Dₙ = UL√(nz) and Bₙ = εₙ + (UL√n/√z)(z − (ln z)/2 + cₙ − 1).",
+    "Both budget bounds are uniform in n. The comparator magnitude and gradient bound are fixed and positive."
+  ],
+  "representation": [
+    "The limit concerns a sequence of upper bounds for policies tuned separately to each horizon. A path can have much smaller regret.",
+    "The proof works along the natural numbers. Identities with positive logarithms are used only for n greater than one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.horizon_refund": {
+      "header": "theorem horizon_refund (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => ε n/(U*L*Real.sqrt (n*Real.log n))) atTop (𝓝 0)",
+      "sha256": "94204d666ea72c2bfdb4921bb6fd36b252419c604c62fdd977fe0d3593fc4930"
+    },
+    "BanditRL.OnlineLower.horizon_log_fee": {
+      "header": "theorem horizon_log_fee (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => (Real.log (2*U*L/ε n) - 1)/Real.log n) atTop (𝓝 0)",
+      "sha256": "58eccb99fd451c0601844d07185dad0ee4c5c63b3ec5a1d9c0e70428fcde01c8"
+    },
+    "BanditRL.OnlineLower.tuned_limit": {
+      "header": "theorem tuned_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => tunedRate n U L (ε n)/(U*L*Real.sqrt (n*Real.log n))) atTop (𝓝 1)",
+      "sha256": "60318d76ffceef8559a5d9c6b48811437900f2048a94ac7cde53e975c4b91d0a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTunedLimit.lean": "443b763333cdcfa7911083febdb4d5eda6620082be1b368a7949c5104d26fe45"
+  },
+  "blind_packet_sha256": "7a1a335d2bacbcb57c2e7f88f946fc1c63d0b0a418231db2b4f3226f71434914",
+  "packet_digests": [
+    "7a1a335d2bacbcb57c2e7f88f946fc1c63d0b0a418231db2b4f3226f71434914"
+  ],
+  "reviewed_statement": "theorem horizon_refund (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => ε n/(U*L*Real.sqrt (n*Real.log n))) atTop (𝓝 0)\n\ntheorem horizon_log_fee (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => (Real.log (2*U*L/ε n) - 1)/Real.log n) atTop (𝓝 0)\n\ntheorem tuned_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => tunedRate n U L (ε n)/(U*L*Real.sqrt (n*Real.log n))) atTop (𝓝 1)",
+  "correspondence": "The normalized upper formula has a limit. This result alone does not identify the best possible constant."
+}

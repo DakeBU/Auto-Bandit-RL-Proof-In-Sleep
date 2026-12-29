@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use positive H with discount H/(H+1) and a feasible table x. All actions at the start go to state one. At the last state all actions self-loop and only the first pays one. Let F be the starting value extension.",
+    "A feasible table has every first probability below one quarter for the quantitative bounds."
+  ],
+  "representation": [
+    "This step uses the explicitly chosen smooth representative. Agreement of derivatives for different local representatives is a separate question.",
+    "The norm is the Euclidean multilinear operator norm at the specified extension."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_objective_local": {
+      "header": "theorem chain_objective_local (H : ℕ) (h : 1 ≤ H)\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H) :\n    ContDiffAt ℝ ∞ (chainObjective H) x",
+      "sha256": "3b27a40a356084f921539826768ecf5caeafb66d034e947d2fcf541f9763178c"
+    },
+    "BanditRLProof.PolicyGradient.chain_table_small": {
+      "header": "theorem chain_table_small (H : ℕ) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hf : ∀ s, x (s,0) < 1/4) (j : ℕ) :\n    chainRight H x (j+1) ≤ 1/4",
+      "sha256": "4d9edb69490e5f03da9bf85aacb01dad50fabca0231a5bd0ecf49132abff60a5"
+    },
+    "BanditRLProof.PolicyGradient.chain_objective_decay": {
+      "header": "theorem chain_objective_decay (H : ℕ) (h : 1 ≤ H)\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H) (hf : ∀ s, x (s,0) < 1/4)\n    (k : ℕ) (hk : (k:ℝ) ≤ (H:ℝ) / (40 * Real.log (2*(H:ℝ))) - 1) :\n    ‖iteratedFDeriv ℝ k (chainObjective H) x‖ ≤ (1/3:ℝ)^((H:ℝ)/4)",
+      "sha256": "373f7866060dc934ba8d9ef9636df0f63ccc1713f3cafccec2597768510b2861"
+    },
+    "BanditRLProof.PolicyGradient.chain_objective_shortfall": {
+      "header": "theorem chain_objective_shortfall (H : ℕ) (h : 1 ≤ H)\n    (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ t, P t = Measure.dirac (chainMove H t))\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H) (hf : ∀ s, x (s,0) < 1/4) :\n    ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2 / 3^H ≤ topV P\n      (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0) -\n      chainObjective H x",
+      "sha256": "880ae5e2464161afc09e93ce9fbf5eff444af779aff6f27ab35183afa21ec6cb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainObstruction.lean": "5924e824da492827e7f7bce83d4758c8b49e7071b8f00cc67c53dd3517325fe6"
+  },
+  "blind_packet_sha256": "91df4c850f1af970a284751e9ac439ea3b18abea0a0f210033553760cf962213",
+  "packet_digests": [
+    "91df4c850f1af970a284751e9ac439ea3b18abea0a0f210033553760cf962213"
+  ],
+  "reviewed_statement": "theorem chain_objective_local (H : ℕ) (h : 1 ≤ H)\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H) :\n    ContDiffAt ℝ ∞ (chainObjective H) x\n\ntheorem chain_table_small (H : ℕ) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hf : ∀ s, x (s,0) < 1/4) (j : ℕ) :\n    chainRight H x (j+1) ≤ 1/4\n\ntheorem chain_objective_decay (H : ℕ) (h : 1 ≤ H)\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H) (hf : ∀ s, x (s,0) < 1/4)\n    (k : ℕ) (hk : (k:ℝ) ≤ (H:ℝ) / (40 * Real.log (2*(H:ℝ))) - 1) :\n    ‖iteratedFDeriv ℝ k (chainObjective H) x‖ ≤ (1/3:ℝ)^((H:ℝ)/4)\n\ntheorem chain_objective_shortfall (H : ℕ) (h : 1 ≤ H)\n    (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ t, P t = Measure.dirac (chainMove H t))\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H) (hf : ∀ s, x (s,0) < 1/4) :\n    ((H:ℝ)+1)/8 - ((H:ℝ)+1)^2 / 3^H ≤ topV P\n      (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0) -\n      chainObjective H x",
+  "correspondence": "The derivative estimate and value shortfall use the same x."
+}

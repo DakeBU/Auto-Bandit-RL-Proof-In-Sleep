@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 6.19 and Example 6.21, printed p. 71 / PDF p. 83",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let p be any norm on a finite-dimensional real inner product space. Its signed support on the unit ball is the dual norm D. Both input functions take real values.",
+    "Any genuine norm p."
+  ],
+  "representation": [
+    "These are exact value formulas. The norm and its half square have different sets of maximizing points.",
+    "The ambient inner product supplies the pairing. The independent real function p satisfies all four norm axioms. Signed support is the existing real supremum over its closed unit ball and is attained by finite-dimensional compactness."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.squared_norm_conjugate": {
+      "header": "theorem squared_norm_conjugate :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ u : E,\n    fenchelConjugate (fun x => ((p x ^ 2 / 2 : ℝ) : EReal)) u =\n      ((dualSize p u ^ 2 / 2 : ℝ) : EReal)",
+      "sha256": "5f3a5b44b2811045c9de630dfc962d3f3bd87f9207a726b5d1e04bf4bd33abeb"
+    },
+    "BanditRL.OnlineConvex.norm_conjugate": {
+      "header": "theorem norm_conjugate :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ u : E,\n    fenchelConjugate (fun x => (p x : EReal)) u = if dualSize p u ≤ 1 then 0 else ⊤",
+      "sha256": "cc0b2c8fa17590834ed943a5dc2b2a9eb28f7fdb5c44e2a4d209ccdaa804a3ff"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelNorm.lean": "e89548e2eae06f50d25ae11df7f5a24973658baa959b4e2af68cba32df5aa97b"
+  },
+  "blind_packet_sha256": "2c8a7f0dd6f2367b09c5e4dbb5e20bad66190bca57c211809f2c19f4a34ccf52",
+  "packet_digests": [
+    "2c8a7f0dd6f2367b09c5e4dbb5e20bad66190bca57c211809f2c19f4a34ccf52"
+  ],
+  "reviewed_statement": "def squareTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ u : E,\n    fenchelConjugate (fun x => ((p x ^ 2 / 2 : ℝ) : EReal)) u =\n      ((dualSize p u ^ 2 / 2 : ℝ) : EReal)\n\ndef normTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ u : E,\n    fenchelConjugate (fun x => (p x : EReal)) u = if dualSize p u ≤ 1 then 0 else ⊤",
+  "correspondence": "These are exact value identities for all finite dimensions. They retain the norm used in the unit ball and the inner product used for pairing."
+}

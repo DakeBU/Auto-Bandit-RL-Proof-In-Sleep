@@ -1,0 +1,172 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-MARGIN-SMOOTH-20261227",
+  "route": "online-learning/chapter-4/margin-smooth",
+  "frontier_cell": "online-margin-smooth",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 4.31, the smoothness exercise, printed p. 45 / PDF p. 57",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=57"
+  },
+  "target": "Prove a single modulus for smoothness and for the bound on every subgradient.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineMarginSmooth.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineSmallLoss.square_margin_smooth",
+    "BanditRL.OnlineSmallLoss.square_margin_self"
+  ],
+  "source_assumptions": [
+    "Consider features with norm at most R in a finite-dimensional Euclidean space. Restrict the self-bound to any set V after establishing smoothness on the whole space.",
+    "The feature bound is uniform over the intended family."
+  ],
+  "representation": [
+    "This estimate by itself does not supply a comparator of zero loss.",
+    "Use the established equivalence between Euclidean gradient smoothness and the derivative condition."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use finite_floor, theorem_2_22_gradient and smooth_gradient for arbitrary norms. Use sourceHinge, the cross-book smooth_equiv, self_mono and adaptive_zero_loss for the labeled example."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.smooth_equiv",
+      "BanditRL.OnlineSmallLoss.self_mono"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineSmallLoss.square_margin_smooth",
+      "BanditRL.OnlineSmallLoss.square_margin_self"
+    ],
+    "known_consumers": [
+      "Tests.OnlineMarginSmoothCanary.unit_smooth",
+      "Tests.OnlineMarginSmoothCanary.sharp_modulus",
+      "Tests.OnlineMarginSmoothCanary.zero_radius",
+      "Tests.OnlineMarginSmoothCanary.flat_cost",
+      "Tests.OnlineMarginSmoothCanary.empty_region"
+    ],
+    "planned_consumers": [
+      "Apply the modulus with signed features on all actual rounds."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Share the Euclidean gradient equivalence with the policy gradient argument."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-margin-smooth",
+    "blind_decoder": "Independent neutral_o recovered all ten statements. The decoding preserved the whole-space infimum, zero gradient at the join, legal feedback, current energy, the two signs and the single common comparator. Packet SHA256 values 7dbc0ce366eb979e431260d8241a04b37ef4907ab8ce63c5e508509dc8f2d713",
+    "source_reviewer": "Independent repair_source checked pp. 42–45. The context requires a global lower bound and global smoothness. The specific coefficient follows from the exercise and the regret theorem. No mistake count is asserted.",
+    "remaining_semantic_delta": "This estimate by itself does not supply a comparator of zero loss. Use the established equivalence between Euclidean gradient smoothness and the derivative condition."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Squaring the hinge makes the slope vanish at the margin. A uniform feature bound then controls the change of gradient and gives a regret bound independent of time when one comparator pays zero.",
+    "focus_targets": [
+      "BanditRL.OnlineSmallLoss.square_margin_smooth",
+      "BanditRL.OnlineSmallLoss.square_margin_self"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Where do both factors of the radius enter?",
+    "banditrlwiki": "no-change-with-reason: Lipschitz gradients control all supports. One fixed comparator with unit margin on every round gives a horizon-free bound on squared hinge regret.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Unit radius permits equality in the Lipschitz estimate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineMarginSmooth",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a feature of norm one, a zero feature and a restriction to the empty set."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineMarginSmooth.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-margin-smooth:7dbc0ce366eb979e431260d8241a04b37ef4907ab8ce63c5e508509dc8f2d713"
+      ],
+      "expected_information_gain": "Prove a single modulus for smoothness and for the bound on every subgradient.",
+      "shared_verified_context_digest": "7dbc0ce366eb979e431260d8241a04b37ef4907ab8ce63c5e508509dc8f2d713"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "In Euclidean geometry the dual norm of a derivative difference is the norm of the gradient difference.",
+      "selection_reason": "Share the Euclidean gradient equivalence with the policy gradient argument."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Example 4.31, the smoothness exercise",
+        "All-support self-bounds",
+        "The smoothness implication"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineSmallLoss.square_margin_smooth",
+        "BanditRL.OnlineSmallLoss.square_margin_self"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

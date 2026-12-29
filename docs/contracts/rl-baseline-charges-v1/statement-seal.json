@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.6, predictable baseline and finite sums, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use independent fair signs and a discount of one half. The baseline at time t is four to the power t while every previous action was negative, and zero thereafter.",
+    "The actions are fair and independent of each strict prefix. The prefix formula holds without a probabilistic assumption."
+  ],
+  "representation": [
+    "The conditioning argument uses the filtration of strict prefixes. The identity for the partial sums needs no probabilistic hypotheses.",
+    "The baseline grows through the first positive sign. The action at the current time is observed after choosing the baseline."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.net_charge": {
+      "header": "theorem net_charge {Ω : Type*} (c : ℕ → Ω → Bool) (t : ℕ) :\n    charge c t = netStep c (fun i h => ((1:ℝ)/2)^i * stakeBefore i h) t",
+      "sha256": "1b225bdc229bd3e2329ef188ac7926247345fdf47fe814a08e7e0ba817d31371"
+    },
+    "BanditRLProof.PolicyGradient.predictable_charge": {
+      "header": "theorem predictable_charge {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ) (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ) (t : ℕ) :\n    Measurable[F t] (fun ω => stakeBefore t (past c t ω)) ∧\n    Integrable (charge c t) μ ∧\n    μ[charge c t | F t] =ᵐ[μ] (fun _ => 0) ∧ (∫ ω, charge c t ω ∂μ) = 0",
+      "sha256": "db87a3d6f62adbc03842ebf576ee5b7f130e79af09c3d4b352b55e5b841e1628"
+    },
+    "BanditRLProof.PolicyGradient.prefix_charge": {
+      "header": "theorem prefix_charge {Ω : Type*} (c : ℕ → Ω → Bool) (ω : Ω) (n : ℕ) :\n    (∑ t ∈ range n, charge c t ω) =\n      1 - (if ∀ i < n, c i ω = false then (2:ℝ)^n else 0)",
+      "sha256": "96135bef374f9bf791b54e26417c512253256e6718a4c100ed658e5abb05293a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BaselineCharges.lean": "17f14c14f0fc06c96efa79031018f84d93227dc022920a59b2b12f0588c7b1e4"
+  },
+  "blind_packet_sha256": "330cf02bdbc600e7f408f94ff880d452589bf53fe3e1561cf6d950ee7d208c99",
+  "packet_digests": [
+    "330cf02bdbc600e7f408f94ff880d452589bf53fe3e1561cf6d950ee7d208c99"
+  ],
+  "reviewed_statement": "theorem net_charge {Ω : Type*} (c : ℕ → Ω → Bool) (t : ℕ) :\n    charge c t = netStep c (fun i h => ((1:ℝ)/2)^i * stakeBefore i h) t\n\ntheorem predictable_charge {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ) (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ) (t : ℕ) :\n    Measurable[F t] (fun ω => stakeBefore t (past c t ω)) ∧\n    Integrable (charge c t) μ ∧\n    μ[charge c t | F t] =ᵐ[μ] (fun _ => 0) ∧ (∫ ω, charge c t ω ∂μ) = 0\n\ntheorem prefix_charge {Ω : Type*} (c : ℕ → Ω → Bool) (ω : Ω) (n : ℕ) :\n    (∑ t ∈ range n, charge c t ω) =\n      1 - (if ∀ i < n, c i ω = false then (2:ℝ)^n else 0)",
+  "correspondence": "A predictable baseline satisfying the fixed-time assertions in the proof of Lemma 9.6. No uniform bound on its size is imposed in the printed statement."
+}

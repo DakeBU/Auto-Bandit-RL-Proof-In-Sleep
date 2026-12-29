@@ -1,0 +1,184 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-WEIGHTED-POWER-20261221",
+  "route": "online-learning/chapter-7/weighted-power",
+  "frontier_cell": "online-weighted-power",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A weighted square estimate for the single-norm calculation in Corollary 7.22, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "target": "Prove the weighted square estimate on every finite coordinate set, including the endpoint and zero input.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineWeightedPower.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.GroupNorm.power_pair",
+    "BanditRL.OnlineLearning.GroupNorm.power_weight_sum",
+    "BanditRL.OnlineLearning.GroupNorm.power_increment_sum",
+    "BanditRL.OnlineLearning.GroupNorm.weighted_endpoint",
+    "BanditRL.OnlineLearning.GroupNorm.weighted_power"
+  ],
+  "source_assumptions": [
+    "Two finite vectors with matching coordinate sets. Real exponent at least two.",
+    "No nonzero coordinate or norm premise."
+  ],
+  "representation": [
+    "The energy is the sum of absolute powers. The weighted sum uses exponent p minus two on the base.",
+    "At two the zero powers have value one. Above two use the conjugate pair p divided by p minus two and p divided by two."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the finite nonnegative Hölder estimate and real powers. Check the endpoint before simplifying reciprocal exponents."
+    ],
+    "reused_declarations": [
+      "Real.inner_le_Lp_mul_Lq_of_nonneg",
+      "Real.holderConjugate_iff",
+      "Real.rpow_mul",
+      "BanditRL.OnlineLearning.GroupNorm.power_square"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.power_pair",
+      "BanditRL.OnlineLearning.GroupNorm.power_weight_sum",
+      "BanditRL.OnlineLearning.GroupNorm.power_increment_sum",
+      "BanditRL.OnlineLearning.GroupNorm.weighted_endpoint",
+      "BanditRL.OnlineLearning.GroupNorm.weighted_power",
+      "BanditRL.OnlineLearning.GroupNorm.powerEnergy"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineLearning.GroupNorm.weighted_power",
+      "Tests.OnlineWeightedPowerCanary.zero_direction",
+      "Tests.OnlineWeightedPowerCanary.endpoint_zero"
+    ],
+    "planned_consumers": [
+      "Bound the positive term of the second derivative along a line."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Isolate the estimate with exactly the base exponent one minus two divided by p."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-weighted-power",
+    "blind_decoder": "Independent neutral_b recovered the weighted sum and both zero-base cases, including equality at two. Packet SHA256 values 9765b7f6b2ea9b424fe842908b72d6498b1bc2b087ce1bc7b1f4dc71e6ebd017",
+    "source_reviewer": "Independent source_review verified the source exponent range and accepted the weighted inequality as a derived estimate only.",
+    "remaining_semantic_delta": "The energy is the sum of absolute powers. The weighted sum uses exponent p minus two on the base. At two the zero powers have value one. Above two use the conjugate pair p divided by p minus two and p divided by two."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "At two the weight factor is constant and the formal finite conjugate pair is unavailable.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.GroupNorm.power_pair",
+      "BanditRL.OnlineLearning.GroupNorm.power_weight_sum",
+      "BanditRL.OnlineLearning.GroupNorm.power_increment_sum",
+      "BanditRL.OnlineLearning.GroupNorm.weighted_endpoint",
+      "BanditRL.OnlineLearning.GroupNorm.weighted_power"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Bound a weighted sum of squared increments",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A weighted quadratic estimate for the later smoothness calculation. No smoothness claim follows from this inequality alone.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineWeightedPower",
+      "python -B -m unittest tools.test_book_registry",
+      "Zero direction, equality at the all-zero base for two and the five-halves conjugate pair."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineWeightedPower.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-weighted-power:9765b7f6b2ea9b424fe842908b72d6498b1bc2b087ce1bc7b1f4dc71e6ebd017"
+      ],
+      "expected_information_gain": "Prove the weighted square estimate on every finite coordinate set, including the endpoint and zero input.",
+      "shared_verified_context_digest": "9765b7f6b2ea9b424fe842908b72d6498b1bc2b087ce1bc7b1f4dc71e6ebd017"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Check conjugacy for strict exponents.",
+      "selection_reason": "Isolate the estimate with exactly the base exponent one minus two divided by p."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 7.22",
+        "Single power estimate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.GroupNorm.power_pair",
+        "BanditRL.OnlineLearning.GroupNorm.power_weight_sum",
+        "BanditRL.OnlineLearning.GroupNorm.power_increment_sum",
+        "BanditRL.OnlineLearning.GroupNorm.weighted_endpoint",
+        "BanditRL.OnlineLearning.GroupNorm.weighted_power"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

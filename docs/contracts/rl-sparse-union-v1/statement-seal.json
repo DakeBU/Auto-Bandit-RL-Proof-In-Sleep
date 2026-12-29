@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, sparse feature selection after Lemma A.20 with a corrected Q estimate, printed p. 199 / PDF p. 211",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Each s-element subset of D coordinates indexes a feature map with s output coordinates. Use one map for both weights. Features have norm at most one, rewards lie in the unit interval and all admissible residuals are measurable.",
+    "Unit feature bound, rewards in the unit interval, nonempty actions and measurable admissible losses."
+  ],
+  "representation": [
+    "The maps indexed by different supports need not come from a common parent feature. This is a one-stage deviation bound. The Bellman rank used on p. 100 is a separate parameter.",
+    "Allow an arbitrary admissible s-dimensional feature map per support. The total failure probability may be anywhere in the open unit interval."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.sparse_union": {
+      "header": "theorem sparse_union :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    {D s : ℕ} (φ : ↥(choices D s) → S → A → EuclideanSpace ℝ (Fin s)) (r : S → A → ℝ)\n    (ν : Measure (S × A × S)) [IsProbabilityMeasure ν] (W H p : ℝ) (m : ℕ),\n    0 < s → s ≤ D → 0 ≤ W → 1 ≤ H → 0 < p → p < 1 → 0 < m →\n    (∀ i x a, ‖φ i x a‖ ≤ 1) → (∀ x a, r x a ∈ Icc 0 1) →\n    let C := fun i => weights (φ i) W H\n    (∀ i, ∀ u ∈ C i, ∀ v ∈ C i, Measurable (qLoss (φ i) r u v)) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    ∃ E : Set (Fin m → S × A × S), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ X ∈ E, (⨆ i, ⨆ u : ↥(C i), ⨆ v : ↥(C i),\n        deviation ν (qLoss (φ i) r u.val v.val) X) ≤\n        sparseRadius D s m W H p",
+      "sha256": "b6b411e41d9d7c143650ad8f4adf5dec1046e5932c1efb31fc3f5d455507d361"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SparseUnion.lean": "68951d4538b2f007d81613370b4f0a981adff18694f51e001eeb500ee08ed114"
+  },
+  "blind_packet_sha256": "d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0",
+  "packet_digests": [
+    "d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0"
+  ],
+  "reviewed_statement": "def sparseRadius (D s m : ℕ) (W H p : ℝ) : ℝ :=\n  3 * H * Real.sqrt (2 * (2 * (s:ℝ) * Real.log (1 + 4 * W * m) +\n    s * Real.log (Real.exp 1 * D / s) + Real.log (2 / p)) / m) + 2 / m\n\ndef sparseTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    {D s : ℕ} (φ : ↥(choices D s) → S → A → EuclideanSpace ℝ (Fin s)) (r : S → A → ℝ)\n    (ν : Measure (S × A × S)) [IsProbabilityMeasure ν] (W H p : ℝ) (m : ℕ),\n    0 < s → s ≤ D → 0 ≤ W → 1 ≤ H → 0 < p → p < 1 → 0 < m →\n    (∀ i x a, ‖φ i x a‖ ≤ 1) → (∀ x a, r x a ∈ Icc 0 1) →\n    let C := fun i => weights (φ i) W H\n    (∀ i, ∀ u ∈ C i, ∀ v ∈ C i, Measurable (qLoss (φ i) r u v)) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    ∃ E : Set (Fin m → S × A × S), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ X ∈ E, (⨆ i, ⨆ u : ↥(C i), ⨆ v : ↥(C i),\n        deviation ν (qLoss (φ i) r u.val v.val) X) ≤\n        sparseRadius D s m W H p",
+  "correspondence": "A single-stage Q result after substituting the log support bound. It gives neither the V assertion nor a full PAC sample bound."
+}

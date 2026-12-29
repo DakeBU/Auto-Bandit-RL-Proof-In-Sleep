@@ -1,0 +1,195 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-PACED-BETTING-20261221",
+  "route": "online-learning/chapter-13/shifted-betting",
+  "frontier_cell": "online-paced-betting",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.7, equations (13.8) and (13.9), printed p. 221 / PDF p. 233",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=233"
+  },
+  "target": "Derive (13.8), the quadratic FTRL estimate, the exponential floor and the finite KL expert guarantee (13.9).",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlinePacedBetting.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineExperts.log_path",
+    "BanditRL.OnlineExperts.fraction_min",
+    "BanditRL.OnlineExperts.ftrl_estimate",
+    "BanditRL.OnlineExperts.pace_growth",
+    "BanditRL.OnlineExperts.pace_expert"
+  ],
+  "source_assumptions": [
+    "Signed coins in the unit interval of absolute values. Each fraction has magnitude at most one half.",
+    "Positive shift, positive integer horizon and positive starting wealth.",
+    "For expert prediction take at least two experts, a probability prior, a simplex comparator, a positive coordinate loss bound and the known horizon shift T/4."
+  ],
+  "representation": [
+    "The exact minimizer and the regret inequality hold for all real comparison fractions, covering the feasible interval. A telescoping square proves the negative correction directly.",
+    "Use zero-based time. The second fraction through the last are included in the correction. The last regularizer convention is implicit in the final expression.",
+    "The expert result uses the comparator second moment and assumes positive prior weight wherever the comparator is positive. It is independent of any external scalar path."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "OnlineBettingReduction, OnlineKTAdvice, signed logarithmic estimates, finite telescoping sums and derivative sign criteria."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineKT.ktPrefix",
+      "BanditRL.OnlineKT.ktPrefix_succ",
+      "BanditRL.OnlineExperts.Bettor",
+      "BanditRL.OnlineExperts.betBank",
+      "BanditRL.OnlineExperts.pays",
+      "BanditRL.OnlineExperts.budget_KL",
+      "BanditRL.OnlineExperts.total_budget",
+      "BanditRL.OnlineExperts.mean_square",
+      "BanditRL.OnlineExperts.regret_coins"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineExperts.fraction",
+      "BanditRL.OnlineExperts.growth",
+      "BanditRL.OnlineExperts.paced",
+      "BanditRL.OnlineExperts.paceFloor",
+      "BanditRL.OnlineExperts.pace_stake",
+      "BanditRL.OnlineExperts.pace_bank",
+      "BanditRL.OnlineExperts.pace_pays",
+      "BanditRL.OnlineExperts.pace_special"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineExperts.pace_expert",
+      "BanditRL.OnlineExperts.play_update",
+      "BanditRL.OnlineExperts.play_regret",
+      "Tests.PaceCanary.four_rounds"
+    ],
+    "planned_consumers": [
+      "Known-horizon learners with another verified wealth estimate."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the existing expert reduction. A finite telescoping identity retains the last negative square of the FTRL bound."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-paced-betting",
+    "blind_decoder": "Independent neutral_b recovered the precise update, signs, shifted regularizer and support condition. The missing horizon argument in the first predicate was supplied and the corrected quantifiers checked again. Packet SHA256 values 908af5406f099a8f56a4f0471d6d2f74a9a82c1ca3a7f81b1d8c202bfcc0c588",
+    "source_reviewer": "Independent source_review accepted (13.8) through (13.9), including the second-moment argument and the finite KL condition.",
+    "remaining_semantic_delta": "The exact minimizer and the regret inequality hold for all real comparison fractions, covering the feasible interval. A telescoping square proves the negative correction directly. Use zero-based time. The second fraction through the last are included in the correction. The last regularizer convention is implicit in the final expression. The expert result uses the comparator second moment and assumes positive prior weight wherever the comparator is positive. It is independent of any external scalar path."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Reusing a scalar certificate in the existing expert reduction does not establish a new functor law.",
+    "focus_targets": [
+      "BanditRL.OnlineExperts.log_path",
+      "BanditRL.OnlineExperts.fraction_min",
+      "BanditRL.OnlineExperts.ftrl_estimate",
+      "BanditRL.OnlineExperts.pace_growth",
+      "BanditRL.OnlineExperts.pace_expert"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How much wealth survives a balanced sequence?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The expert strategy fixes a known positive horizon and uses supported comparators. The scalar guarantee covers arbitrary positive initial balances and all admissible paths.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlinePacedBetting",
+      "python -B -m unittest tools.test_book_registry",
+      "Four alternating coins retain three quarters of the balance. The KT comparison switches order between 64 and 1024 rounds at divergence log two."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlinePacedBetting.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-paced-betting:908af5406f099a8f56a4f0471d6d2f74a9a82c1ca3a7f81b1d8c202bfcc0c588"
+      ],
+      "expected_information_gain": "Derive (13.8), the quadratic FTRL estimate, the exponential floor and the finite KL expert guarantee (13.9).",
+      "shared_verified_context_digest": "908af5406f099a8f56a4f0471d6d2f74a9a82c1ca3a7f81b1d8c202bfcc0c588"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Lower bound log growth on the closed half interval.",
+      "selection_reason": "Use the existing expert reduction. A finite telescoping identity retains the last negative square of the FTRL bound."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Equation (13.8)",
+        "Quadratic FTRL and the exponential lower bound",
+        "Equation (13.9)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineExperts.log_path",
+        "BanditRL.OnlineExperts.fraction_min",
+        "BanditRL.OnlineExperts.ftrl_estimate",
+        "BanditRL.OnlineExperts.pace_growth",
+        "BanditRL.OnlineExperts.pace_expert"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

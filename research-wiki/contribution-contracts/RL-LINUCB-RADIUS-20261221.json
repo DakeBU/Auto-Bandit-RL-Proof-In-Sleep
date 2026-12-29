@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-LINUCB-RADIUS-20261221",
+  "route": "reinforcement-learning/chapter-5/linucb-radius",
+  "frontier_cell": "rl-linucb-radius",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.3.2, deterministic comparison in the proof of Proposition 5.7, printed p. 71 / PDF p. 83",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
+  },
+  "target": "Derive the confidence implication on pp. 71–72, including the intermediate bound with the actual parameter length and the exact squared radius from Theorem 5.4.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/LinUCBRadius.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.LinUCB.radius_comparison",
+    "BanditRLProof.RL.LinUCB.local_coverage"
+  ],
+  "source_assumptions": [
+    "Positive dimension, positive scale s, positive coefficient bound W and a failure level strictly between zero and one.",
+    "Coefficient length at most W and squared feature length at most B squared over the prefix.",
+    "The linear reward identity over the prefix and the self-normalized score inequality at its endpoint."
+  ],
+  "representation": [
+    "The design uses regularization s squared divided by W squared. The feature bound permits real B by using its square, with the norm bounded by its absolute value.",
+    "The intermediate norm bound retains the actual coefficient length. The printed squared radius uses the coefficient cap. Only data at indices strictly below n enter the implication.",
+    "The last comparison of p. 72 is sufficient for membership. The determinant bound and enlargement of constants can create strict slack.",
+    "The noise scale s follows the convention of Proposition 5.7, with squared scale as variance proxy. No unit floor is applied."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked OFULConfidenceEllipsoid and OFULScalarRegularizationBias together with LinUCBPotential and LinUCBRegret. These supply the normal equation, bias and determinant steps. The printed radius comparison remains to be supplied."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.LinUCB.potential",
+      "BanditRLProof.RL.LinUCB.covered",
+      "BanditRLProof.RL.LinUCB.logCost",
+      "BanditRLProof.OFUL.finiteHorizonRidgeEstimate_error_matrixNorm_le_score_add_bias",
+      "BanditRLProof.OFUL.matrixNorm_nonsingInv_mulVec_sq",
+      "BanditRLProof.OFUL.finiteHorizon_scalarRegularizationBias_le",
+      "BanditRLProof.OFUL.matrixNorm_sq"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.LinUCB.radius_comparison",
+      "BanditRLProof.RL.LinUCB.local_coverage",
+      "BanditRLProof.RL.LinUCB.radiusSq"
+    ],
+    "known_consumers": [
+      "BanditRLProof.RL.LinUCB.all_coverage",
+      "Tests.LinUCBRadiusCanary.empty_prefix",
+      "Tests.LinUCBRadiusCanary.slack_at_three"
+    ],
+    "planned_consumers": [
+      "Apply pointwise to other predictable designs satisfying the same noise condition."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the direct norm bound on the ridge error, retain the precise intermediate coefficient length and bound the squared norm using the logarithmic determinant inequality."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-linucb-radius",
+    "blind_decoder": "Independent neutral_n recovered a deterministic implication at an arbitrary prefix, with the score bound as an input, both norm and membership as outputs, all constants unchanged and no dependence on future observations. Packet SHA256 values 171f51fbe1b205439fced3f744d35278704b8dcf838f24d7e52689980bc26daa",
+    "source_reviewer": "Independent lin_source accepted the X9 statement against pp. 68 and 71–72. The last step is sufficient and cannot justify an equivalence by algebra alone.",
+    "remaining_semantic_delta": "The design uses regularization s squared divided by W squared. The feature bound permits real B by using its square, with the norm bounded by its absolute value. The intermediate norm bound retains the actual coefficient length. The printed squared radius uses the coefficient cap. Only data at indices strictly below n enter the implication. The last comparison of p. 72 is sufficient for membership. The determinant bound and enlargement of constants can create strict slack. The noise scale s follows the convention of Proposition 5.7, with squared scale as variance proxy. No unit floor is applied."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This specializes ridge estimates and the determinant comparison within one model. There is no transport between different statistical models.",
+    "focus_targets": [
+      "BanditRLProof.RL.LinUCB.radius_comparison",
+      "BanditRLProof.RL.LinUCB.local_coverage"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: From the noise score to a confidence ellipsoid",
+    "banditrlwiki": "no-change-with-reason: the RL book uses the existing OFUL regression identity and bias estimate. Its confidence result uses the predictable all-time bound from the appendix.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A deterministic inference at a fixed prefix, including the empty one. Probability of the assumed noise event is handled in the separate simultaneous statement.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.LinUCBRadius",
+      "python -B -m unittest tools.test_book_registry",
+      "Covered empty prefix and squared radius below one for a small positive scale. Three unit observations in one dimension give membership without the tighter norm bound."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/LinUCBRadius.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-linucb-radius:171f51fbe1b205439fced3f744d35278704b8dcf838f24d7e52689980bc26daa"
+      ],
+      "expected_information_gain": "Derive the confidence implication on pp. 71–72, including the intermediate bound with the actual parameter length and the exact squared radius from Theorem 5.4.",
+      "shared_verified_context_digest": "171f51fbe1b205439fced3f744d35278704b8dcf838f24d7e52689980bc26daa"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The noise term has norm at most s times the square root of b. The design dominates λI, so the bias is bounded by the square root of λ times the length of u.",
+      "selection_reason": "Use the direct norm bound on the ridge error, retain the precise intermediate coefficient length and bound the squared norm using the logarithmic determinant inequality."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Equation (5.1) and the schedule of Theorem 5.4 on p. 68",
+        "The two error bounds in Section 5.3.2 on pp. 71–72"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.LinUCB.radius_comparison",
+        "BanditRLProof.RL.LinUCB.local_coverage"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

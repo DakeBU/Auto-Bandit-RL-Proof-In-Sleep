@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-FENCHEL-NORM-20261221",
+  "route": "online-learning/chapter-6/fenchel-norm",
+  "frontier_cell": "online-fenchel-norm",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 6.19 and Example 6.21, printed p. 71 / PDF p. 83",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+  },
+  "target": "Compute the conjugates of p² divided by two and of p for any norm, with no dimension or nonzero-slope exception in the conclusions.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineFenchelNorm.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.squared_norm_conjugate",
+    "BanditRL.OnlineConvex.norm_conjugate"
+  ],
+  "source_assumptions": [
+    "Let p be any norm on a finite-dimensional real inner product space. Its signed support on the unit ball is the dual norm D. Both input functions take real values.",
+    "Any genuine norm p."
+  ],
+  "representation": [
+    "These are exact value formulas. The norm and its half square have different sets of maximizing points.",
+    "The ambient inner product supplies the pairing. The independent real function p satisfies all four norm axioms. Signed support is the existing real supremum over its closed unit ball and is attained by finite-dimensional compactness."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Searched OnlineGroupedNorm, OnlineGroupedDual, OnlineSmoothRelative, OnlineLipschitzSubgradient, OnlineFenchel and the shared conjugacy modules. The general norm is independent of the Euclidean pairing. Use the new radius criterion and the existing ray lemma instead of a Euclidean-only formula."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.dualSize",
+      "BanditRL.OnlineConvex.dual_bounds",
+      "BanditRL.OnlineConvex.dual_norm_law",
+      "BanditRL.OnlineConvex.prescribed_radius",
+      "BanditRL.OnlineConvex.bounded_slope",
+      "BanditRL.OnlineConvex.fenchel_cap",
+      "BanditRL.OnlineConvex.fenchelConjugate"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.squared_norm_conjugate",
+      "BanditRL.OnlineConvex.norm_conjugate"
+    ],
+    "known_consumers": [
+      "Tests.OnlineFenchelNormCanary.scalar_ball",
+      "Tests.OnlineFenchelNormCanary.zero_square",
+      "Tests.OnlineFenchelNormCanary.doubled_size"
+    ],
+    "planned_consumers": [
+      "Use the exact conjugate of the regularizer in dual calculations."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Bound the objective by a real quadratic and use its equality point. For the norm itself compare with zero and test growth along a support maximizer."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-fenchel-norm",
+    "blind_decoder": "Independent neutral_o recovered both values, including the half factor, the closed endpoint, the infinite exterior, and zero dimension. Neither statement requires an optimizer as input. Packet SHA256 values 2c8a7f0dd6f2367b09c5e4dbb5e20bad66190bca57c211809f2c19f4a34ccf52",
+    "source_reviewer": "Independent dual_source accepted H12 against Examples 6.19 and 6.21. The quadratic witness belongs in the proof and the norm formula includes equality at dual size one.",
+    "remaining_semantic_delta": "These are exact value formulas. The norm and its half square have different sets of maximizing points. The ambient inner product supplies the pairing. The independent real function p satisfies all four norm axioms. Signed support is the existing real supremum over its closed unit ball and is attained by finite-dimensional compactness."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The vector pairing and the optimization domain belong to a single convex analysis model. No transfer to a distinct learning or observation model is claimed.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.squared_norm_conjugate",
+      "BanditRL.OnlineConvex.norm_conjugate"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Conjugates of a norm and its half square",
+    "banditrlwiki": "no-change-with-reason: the existing signed support and conjugate definitions are reused within the same model and the online learning book.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "These are exact value identities for all finite dimensions. They retain the norm used in the unit ball and the inner product used for pairing.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineFenchelNorm",
+      "python -B -m unittest tools.test_book_registry",
+      "Both endpoints of the scalar dual ball and one exterior point, the zero slope for any norm, and the half square for twice the absolute value evaluated at four."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineFenchelNorm.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-fenchel-norm:2c8a7f0dd6f2367b09c5e4dbb5e20bad66190bca57c211809f2c19f4a34ccf52"
+      ],
+      "expected_information_gain": "Compute the conjugates of p² divided by two and of p for any norm, with no dimension or nonzero-slope exception in the conclusions.",
+      "shared_verified_context_digest": "2c8a7f0dd6f2367b09c5e4dbb5e20bad66190bca57c211809f2c19f4a34ccf52"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the prescribed radius lemma at the dual value itself.",
+      "selection_reason": "Bound the objective by a real quadratic and use its equality point. For the norm itself compare with zero and test growth along a support maximizer."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Example 6.19 and Example 6.21",
+        "Dual norm and prescribed radius",
+        "Definition 6.12",
+        "Example 6.21"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.squared_norm_conjugate",
+        "BanditRL.OnlineConvex.norm_conjugate"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

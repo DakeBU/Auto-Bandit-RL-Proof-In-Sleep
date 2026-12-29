@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A finite run of Algorithm 6.1 under Lemma 6.10, printed p. 67 / PDF p. 79",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the closed mirror model of Lemma 6.10 with positive steps before the horizon. The initial point lies in V and in the interior of X. The gradient stream can be arbitrary when constructing the trajectory.",
+    "The mirror model, an admissible start and positive steps before T.",
+    "A realized run under the mirror model and a loss supported at the prediction."
+  ],
+  "representation": [
+    "A default value is used to write a total sequence in Lean. The trace is proved present at every index used in the statement, so the default never supplies a played point.",
+    "Build an ordinary indexed sequence only after proving the trace has an actual value at each needed index. Loss support enters the normalized inequality."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.mirror_plays": {
+      "header": "theorem mirror_plays :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ x₀ ∈ V ∩ interior X, ∀ (η : ℕ → ℝ) (g : ℕ → E) (T : ℕ),\n      (∀ t < T, 0 < η t) → ∃ x, mirrorPlays ψ X V x₀ η g x T",
+      "sha256": "639a86b2b8eb06a4f9579636e2b8f259a165495bcd4b0380173d182b3f5f01a5"
+    },
+    "BanditRL.OnlineConvex.plays_bound": {
+      "header": "theorem plays_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} {η : ℕ → ℝ} {g x : ℕ → E} {T : ℕ} (h : mirrorPlays ψ X V x₀ η g x T)\n    {t : ℕ} (ht : t < T) (hη : 0 < η t) {ℓ : E → ℝ}\n    (hg : g t ∈ SourceSubdifferential (restrictedPenalty V ℓ) (x t)) {u : E} (hu : u ∈ V) :\n    ℓ (x t) - ℓ u ≤ (divergence ψ u (x t) - divergence ψ u (x (t+1))) * (η t)⁻¹ +\n      η t / (2*μ) * (dualSize p (g t))^2",
+      "sha256": "4177c122c67b3af9e982e5a0cc965fcbae167301137bae62e180b5d65ced12b6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorPlay.lean": "278761ddf9351d660b3a9d14aae0a50228fb1cdf308b25bcccf7ce5f34fc6672"
+  },
+  "blind_packet_sha256": "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627",
+  "packet_digests": [
+    "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627"
+  ],
+  "reviewed_statement": "def mirrorPlays {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (ψ : E → ℝ) (X V : Set E) (x₀ : E) (η : ℕ → ℝ) (g x : ℕ → E) (T : ℕ) : Prop :=\n  x 0 = x₀ ∧\n  (∀ t ≤ T, x t ∈ V ∩ interior X ∧ mirrorTrace ψ V x₀ η g t = some (x t)) ∧\n  ∀ t < T, mirrorCandidates ψ V (η t) (g t) (x t) = {x (t+1)}\n\ndef playsTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ x₀ ∈ V ∩ interior X, ∀ (η : ℕ → ℝ) (g : ℕ → E) (T : ℕ),\n      (∀ t < T, 0 < η t) → ∃ x, mirrorPlays ψ X V x₀ η g x T",
+  "correspondence": "Derived finite trajectory consequence of Algorithm 6.1 and Lemma 6.10. No claim of uniqueness for an extension after the finite prefix."
+}

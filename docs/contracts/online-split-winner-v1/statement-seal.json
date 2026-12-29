@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, the trained and validated model, printed p. 32 / PDF p. 44",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+    "The probability result uses a deterministic measurable online rule, a pathwise regret guarantee and an independent fresh block."
+  ],
+  "representation": [
+    "The product experiment consists of two independent blocks. A separate equivalence with a single concatenated observation vector is outside this statement.",
+    "The final event is defined by the population risk of the specific output, using the same benchmark as the simultaneous comparison."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.split_model_measurable": {
+      "header": "theorem split_model_measurable {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace V]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f)) (n : ℕ) [NeZero n]\n    (Z : ℕ → Ω → D) (hz : ∀ t < n, Measurable (Z t))\n    (X : ℕ → Ω → V)\n    (hx : ∀ t < n, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω)) :\n    Measurable (heldOutModel f (fun i : Fin n => X i.val) n)",
+      "sha256": "f799d22bc8c058c788c3b1c34c277dcfa750d1514caddf438b3feecfc46d4e30"
+    },
+    "BanditRL.OnlineRisk.train_then_validate": {
+      "header": "theorem train_then_validate {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace V]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0:ℝ) 1) (n : ℕ) [NeZero n]\n    (Z : ℕ → Ω → D) (hz : ∀ t < n, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin n => Z i.val) P) (hl : ∀ t < n, P.map (Z t) = ρ)\n    (X : ℕ → Ω → V)\n    (hx : ∀ t < n, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω))\n    (R : V → ℕ → ℝ)\n    (hr : ∀ (ω : Ω) (u : V),\n      comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u n ≤ R u n)\n    (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1)\n    (hmin : ∃ v : V, ∀ u : V, population ρ f v + R v n / n ≤ population ρ f u + R u n / n) :\n    ∃ v : V, (∀ u : V, population ρ f v + R v n / n ≤ population ρ f u + R u n / n) ∧\n      let E := {p : Ω × (Fin n → D) | population ρ f (heldOutModel f (fun i : Fin n => X i.val) n p) ≤\n        population ρ f v + 2 * R v n / (2*n) +\n          8 * Real.sqrt (Real.log (2*n/δ) / (2*n))}\n      MeasurableSet E ∧ 1 - 2 * δ ≤ (P.prod (Measure.pi (fun _ : Fin n => ρ))).real E",
+      "sha256": "7431a0bddd552e6730026090af063eb366aaeabe9a6b46a72c9b66047c3baf5b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSplitWinner.lean": "861a4ba173ccca2532eccb32fd06174acbc063f1769d9538509ff0b3e787cd60"
+  },
+  "blind_packet_sha256": "75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a",
+  "packet_digests": [
+    "75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a"
+  ],
+  "reviewed_statement": "theorem split_model_measurable {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace V]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f)) (n : ℕ) [NeZero n]\n    (Z : ℕ → Ω → D) (hz : ∀ t < n, Measurable (Z t))\n    (X : ℕ → Ω → V)\n    (hx : ∀ t < n, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω)) :\n    Measurable (heldOutModel f (fun i : Fin n => X i.val) n)\n\ntheorem train_then_validate {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace V]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0:ℝ) 1) (n : ℕ) [NeZero n]\n    (Z : ℕ → Ω → D) (hz : ∀ t < n, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin n => Z i.val) P) (hl : ∀ t < n, P.map (Z t) = ρ)\n    (X : ℕ → Ω → V)\n    (hx : ∀ t < n, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω))\n    (R : V → ℕ → ℝ)\n    (hr : ∀ (ω : Ω) (u : V),\n      comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u n ≤ R u n)\n    (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1)\n    (hmin : ∃ v : V, ∀ u : V, population ρ f v + R v n / n ≤ population ρ f u + R u n / n) :\n    ∃ v : V, (∀ u : V, population ρ f v + R v n / n ≤ population ρ f u + R u n / n) ∧\n      let E := {p : Ω × (Fin n → D) | population ρ f (heldOutModel f (fun i : Fin n => X i.val) n p) ≤\n        population ρ f v + 2 * R v n / (2*n) +\n          8 * Real.sqrt (Real.log (2*n/δ) / (2*n))}\n      MeasurableSet E ∧ 1 - 2 * δ ≤ (P.prod (Measure.pi (fun _ : Fin n => ρ))).real E",
+  "correspondence": "A positive probability lower bound requires delta below one half. Small samples can give a radius exceeding one."
+}

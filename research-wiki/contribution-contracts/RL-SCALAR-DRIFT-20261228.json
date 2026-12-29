@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SCALAR-DRIFT-20261228",
+  "route": "reinforcement-learning/chapter-5/scalar-drift",
+  "frontier_cell": "rl-scalar-drift",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Evaluate the multiplier at a boundary hit and apply both rates.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ScalarDrift.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.FixedPrior.weight_measurable",
+    "BanditRLProof.RL.FixedPrior.weight_bound",
+    "BanditRLProof.RL.FixedPrior.tested_identity",
+    "BanditRLProof.RL.FixedPrior.projected_drift"
+  ],
+  "source_assumptions": [
+    "Let S denote the balance before a reward Z. The observed action J(S) has proposed mean mJ(S). The drift condition requires integrability and zero integral of f(S)(Z−mJ(S)) for every bounded measurable f.",
+    "Require the drift equation for every bounded measurable function of the balance."
+  ],
+  "representation": [
+    "Only functions of the current balance enter the observed drift test.",
+    "The test includes integrability on a general measure space."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the stopped policy, the two residual identities, the telescoping estimate and the fixed-prior dominated convergence comparison."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.FixedPrior.tested_identity",
+      "BanditRLProof.RL.FixedPrior.weight_measurable",
+      "BanditRLProof.RL.FixedPrior.weight_bound"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.FixedPrior.weight_measurable",
+      "BanditRLProof.RL.FixedPrior.weight_bound",
+      "BanditRLProof.RL.FixedPrior.tested_identity",
+      "BanditRLProof.RL.FixedPrior.projected_drift",
+      "BanditRLProof.RL.FixedPrior.driftWeight",
+      "BanditRLProof.RL.FixedPrior.observedMean"
+    ],
+    "known_consumers": [
+      "Tests.ScalarDriftCanary.not_active",
+      "Tests.ScalarDriftCanary.interior",
+      "Tests.ScalarDriftCanary.centered_test",
+      "Tests.ScalarDriftCanary.actual_mean",
+      "Tests.ScalarDriftCanary.drift_mismatch",
+      "Tests.ScalarDriftCanary.two_signs"
+    ],
+    "planned_consumers": [
+      "Obtain the two moments for each round."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Restrict each multiplier to testing states so that it is uniformly bounded."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-scalar-drift",
+    "blind_decoder": "Independent reconstruction identified the probability law, integrability and the parameter-dependent witnesses in the representation. Packet SHA256 values 3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7",
+    "source_reviewer": "The reviewer checked the exponential factor and the order of the fixed prior, risk family and horizon-dependent witnesses. The construction of the experiment remains separate.",
+    "remaining_semantic_delta": "Only functions of the current balance enter the observed drift test. The test includes integrability on a general measure space."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The policy sees a raw balance. Testing its prediction error against functions of this balance recovers the two identities used in the oriented risk calculation.",
+    "focus_targets": [
+      "BanditRLProof.RL.FixedPrior.weight_measurable",
+      "BanditRLProof.RL.FixedPrior.weight_bound",
+      "BanditRLProof.RL.FixedPrior.tested_identity",
+      "BanditRLProof.RL.FixedPrior.projected_drift"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How do observed and oriented errors agree?",
+    "banditrlwiki": "no-change-with-reason: The calculation assumes integrable conditional risks represented by admissible observation experiments. The prior and the probe remain fixed across horizons.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The observed test suffices for these two identities.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ScalarDrift",
+      "python -B -m unittest tools.test_book_registry",
+      "Why is the multiplier bounded even when the raw state space is unbounded?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ScalarDrift.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-scalar-drift:3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7"
+      ],
+      "expected_information_gain": "Evaluate the multiplier at a boundary hit and apply both rates.",
+      "shared_verified_context_digest": "3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "On the active interval the oriented state has magnitude below b.",
+      "selection_reason": "Restrict each multiplier to testing states so that it is uniformly bounded."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Auxiliary analysis for Theorem 5.5",
+        "Decision set and conditional rewards"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.FixedPrior.weight_measurable",
+        "BanditRLProof.RL.FixedPrior.weight_bound",
+        "BanditRLProof.RL.FixedPrior.tested_identity",
+        "BanditRLProof.RL.FixedPrior.projected_drift"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

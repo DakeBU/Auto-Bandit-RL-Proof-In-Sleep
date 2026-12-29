@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.10 and 8.11, controlling the integrands, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix an active stage, a consistent score and a common absolute bound on the preterminal scores.",
+    "Measurable spaces, nonempty action space, a consistent score and its preterminal bound."
+  ],
+  "representation": [
+    "The stage must precede the horizon. This lemma does not obtain a score budget from the reward range.",
+    "Apply the pointwise residual bound before integration at a fixed pair. The terminal continuation vanishes."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.bounded_step_mean": {
+      "header": "theorem bounded_step_mean :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (H h : ℕ) (q : ℕ → S × A → ℝ)\n    (π : ℕ → S → A) (B : ℝ),\n    h < H → consistent H q π → (∀ i < H, ∀ x, |q i x| ≤ B) →\n    ∀ x, |stepMean M H h q x| ≤ 2*B+1",
+      "sha256": "61fc652f9b6efc8e444ec6417c103b50302863a2853003abad1d78801e8ec604"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BoundedStepMean.lean": "7b3707a747f0c968c744c5d5352300ccd2b97df817c6e24e23476af489bb21bd"
+  },
+  "blind_packet_sha256": "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5",
+  "packet_digests": [
+    "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+  ],
+  "reviewed_statement": "def boundedStepTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (H h : ℕ) (q : ℕ → S × A → ℝ)\n    (π : ℕ → S → A) (B : ℝ),\n    h < H → consistent H q π → (∀ i < H, ∀ x, |q i x| ≤ B) →\n    ∀ x, |stepMean M H h q x| ≤ 2*B+1",
+  "correspondence": "No score restriction follows from bounded rewards alone."
+}

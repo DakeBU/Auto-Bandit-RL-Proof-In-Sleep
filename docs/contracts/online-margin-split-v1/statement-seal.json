@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 3.1, which margins can escape?, printed p. 33 / PDF p. 45",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=45"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A linear map A sends a parameter in a real vector space to N real scores. There is no norm assumption on the parameters. All comparisons between score vectors are coordinatewise.",
+    "The three results are about finite score vectors in the image of a real linear map."
+  ],
+  "representation": [
+    "Masking a row replaces its score by zero. Its logistic loss will equal the logarithm of two.",
+    "The masked map keeps the original index type and sets selected linear functionals to zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.common_escape": {
+      "header": "theorem common_escape {E : Type*} [AddCommGroup E] [Module ℝ E] {N : ℕ}\n    (A : E →ₗ[ℝ] (Fin N → ℝ)) :\n    ∃ v, ∀ i, 0 ≤ A v i ∧ (movable A i → 1 ≤ A v i)",
+      "sha256": "b607e424a01e5de26753015ccfd471e9abe15f5abb5b6cd7cae4d76b064895f8"
+    },
+    "BanditRL.OnlineTraining.lift_fixed": {
+      "header": "theorem lift_fixed {E : Type*} [AddCommGroup E] [Module ℝ E] {N : ℕ}\n    (A : E →ₗ[ℝ] (Fin N → ℝ)) (x : E)\n    (hx : ∀ i, 0 ≤ fixedMargins A x i) :\n    ∃ u, (∀ i, 0 ≤ A u i) ∧ ∀ i, ¬ movable A i → A u i = A x i",
+      "sha256": "494ba5a45c6878235521ecd5ace7d5af2633791d4f3081f7f048f42f0a18f97f"
+    },
+    "BanditRL.OnlineTraining.fixed_nonnegative": {
+      "header": "theorem fixed_nonnegative {E : Type*} [AddCommGroup E] [Module ℝ E] {N : ℕ}\n    (A : E →ₗ[ℝ] (Fin N → ℝ)) :\n    ∀ q ∈ LinearMap.range (fixedMargins A), (∀ i, 0 ≤ q i) → q = 0",
+      "sha256": "b2c1a9140c4d0c28e0271c34b3277b37f43ec71232e05934555839c814538d0a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMarginSplit.lean": "557c028bc6afbf7490341681715da80f80eeb554265bfd747c919cf220380c73"
+  },
+  "blind_packet_sha256": "3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240",
+  "packet_digests": [
+    "3e0e8cc1ea3634f7d18401ade13b82d713844950d191bc9a257effa293f64240"
+  ],
+  "reviewed_statement": "theorem common_escape {E : Type*} [AddCommGroup E] [Module ℝ E] {N : ℕ}\n    (A : E →ₗ[ℝ] (Fin N → ℝ)) :\n    ∃ v, ∀ i, 0 ≤ A v i ∧ (movable A i → 1 ≤ A v i)\n\ntheorem lift_fixed {E : Type*} [AddCommGroup E] [Module ℝ E] {N : ℕ}\n    (A : E →ₗ[ℝ] (Fin N → ℝ)) (x : E)\n    (hx : ∀ i, 0 ≤ fixedMargins A x i) :\n    ∃ u, (∀ i, 0 ≤ A u i) ∧ ∀ i, ¬ movable A i → A u i = A x i\n\ntheorem fixed_nonnegative {E : Type*} [AddCommGroup E] [Module ℝ E] {N : ℕ}\n    (A : E →ₗ[ℝ] (Fin N → ℝ)) :\n    ∀ q ∈ LinearMap.range (fixedMargins A), (∀ i, 0 ≤ q i) → q = 0",
+  "correspondence": "This is a derived step in the solution of the exercise. No procedure for computing the optimal direction is assumed."
+}

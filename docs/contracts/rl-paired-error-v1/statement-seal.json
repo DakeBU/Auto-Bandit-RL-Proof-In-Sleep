@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.9, correction to the factor column, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use measurable feature maps of norm at most one, paired representations, an initial probability law and any measurable roll-in policy.",
+    "Initial probability law, measurable policy and unit-bounded measurable features representing both score and value models."
+  ],
+  "representation": [
+    "The coefficient budget for a whole candidate class requires its own bounds.",
+    "Separate the on-policy feature means from the tested coefficient differences. Put the successor coefficient in the order optimal minus candidate."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.paired_error": {
+      "header": "theorem paired_error :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (ψ : S → EuclideanSpace ℝ (Fin d))\n    (q : ℕ → S × A → ℝ) (θ w θ₀ w₀ : ℕ → EuclideanSpace ℝ (Fin d))\n    (π : ℕ → S → A),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → Measurable ψ → (∀ s, ‖ψ s‖ ≤ 1) →\n    pairedScores H φ ψ q θ w → pairedScores H φ ψ (atStage M H) θ₀ w₀ →\n    (∀ i, Measurable (π i)) → ∀ h < H,\n    let x := ∫ z, φ z ∂pairLaw M μ π h\n    let y := ∫ s, ψ s ∂stateLaw M μ π (h+1)\n    ‖featureBlocks x y‖ ≤ 2 ∧\n      qError M μ H h π q = ⟪featureBlocks x y,\n        featureBlocks (θ h - θ₀ h) (valueVector H w₀ (h+1) - valueVector H w (h+1))⟫",
+      "sha256": "5827bce95727ae04cc8ce4b75c22bf551c939375119344179a5c5bf4ed1ad834"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PairedError.lean": "9daa985fd1909b5745e2429278a54c45633d83fddb7fa3baea0183f25ec3833a"
+  },
+  "blind_packet_sha256": "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee",
+  "packet_digests": [
+    "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee"
+  ],
+  "reviewed_statement": "def pairedErrorTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (ψ : S → EuclideanSpace ℝ (Fin d))\n    (q : ℕ → S × A → ℝ) (θ w θ₀ w₀ : ℕ → EuclideanSpace ℝ (Fin d))\n    (π : ℕ → S → A),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → Measurable ψ → (∀ s, ‖ψ s‖ ≤ 1) →\n    pairedScores H φ ψ q θ w → pairedScores H φ ψ (atStage M H) θ₀ w₀ →\n    (∀ i, Measurable (π i)) → ∀ h < H,\n    let x := ∫ z, φ z ∂pairLaw M μ π h\n    let y := ∫ s, ψ s ∂stateLaw M μ π (h+1)\n    ‖featureBlocks x y‖ ≤ 2 ∧\n      qError M μ H h π q = ⟪featureBlocks x y,\n        featureBlocks (θ h - θ₀ h) (valueVector H w₀ (h+1) - valueVector H w (h+1))⟫",
+  "correspondence": "Row and column belong to separate indices. Their roles do not require any choice of a greedy roll-in for the identity."
+}

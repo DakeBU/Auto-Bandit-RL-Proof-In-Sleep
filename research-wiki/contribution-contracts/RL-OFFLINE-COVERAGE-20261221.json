@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-OFFLINE-COVERAGE-20261221",
+  "route": "reinforcement-learning/chapter-3/offline-coverage",
+  "frontier_cell": "rl-offline-coverage",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumption 3.4, coverage and the offline leverage inequality, printed p. 42 / PDF p. 54",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54"
+  },
+  "target": "Formalize the coverage condition, derive its uniform leverage consequence and apply it to a fixed offline regression.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/OfflineCoverage.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.FixedRegression.scale_cap",
+    "BanditRLProof.FixedRegression.coverage_cap",
+    "BanditRLProof.FixedRegression.offline_fit"
+  ],
+  "source_assumptions": [
+    "A positive definite reference with leverage at most the positive feature dimension. Each empirical moment dominates that reference divided by a common factor at least one.",
+    "The fixed single-stage regression requires positive count, full rank, the implied leverage bound, independent successors, a bounded measurable continuation and a linear backup."
+  ],
+  "representation": [
+    "Parameterize coverage by its witness kappa. The book uses the moment of an optimal distribution. The implication uses only positive definiteness and the reference leverage cap.",
+    "Use the empirical average at each date with its own fixed rows. No rounding factors are needed."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the common monotonicity and evaluation lemmas, product noise calculation and fixed design norm theorem."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.FixedRegression.preserve_cap",
+      "BanditRLProof.FixedRegression.evaluation_cap",
+      "BanditRLProof.FixedRegression.fixed_design",
+      "BanditRLProof.FixedRegression.fresh_noise"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.FixedRegression.scale_cap",
+      "BanditRLProof.FixedRegression.coverage_cap",
+      "BanditRLProof.FixedRegression.offline_fit",
+      "BanditRLProof.FixedRegression.covered"
+    ],
+    "known_consumers": [
+      "BanditRLProof.FixedRegression.coverage_cap",
+      "BanditRLProof.FixedRegression.offline_fit",
+      "Tests.CoverageCanary.sharp"
+    ],
+    "planned_consumers": [
+      "Apply to offline policy optimization and fixed-policy evaluation under explicit independence conditions."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep arbitrary full rank reference moments with the cap, including the moment used in the source. The fixed regression theorem accepts the two consequences directly."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-offline-coverage",
+    "blind_decoder": "Independent neutral_b recovered the direction of the matrix inequality, stage quantifiers, actual normalization and fresh regression event with factor kappa. Packet SHA256 values 11aa0db2f4ed605b05632f4680ce108ee33e5db86be681fb4cecb9d4edf5433a",
+    "source_reviewer": "Independent rl_source checked printed pages 42 to 44. Accepted the general reference and the one-stage fit, distinguishing within-batch independence from conditional independence across dates.",
+    "remaining_semantic_delta": "Parameterize coverage by its witness kappa. The book uses the moment of an optimal distribution. The implication uses only positive definiteness and the reference leverage cap. Use the empirical average at each date with its own fixed rows. No rounding factors are needed."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The same matrix order comparison works for every supplied reference with the stated cap.",
+    "focus_targets": [
+      "BanditRLProof.FixedRegression.scale_cap",
+      "BanditRLProof.FixedRegression.coverage_cap",
+      "BanditRLProof.FixedRegression.offline_fit"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How much does uneven coverage cost?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Assumption 3.4 with a specified witness and its leverage consequence for any reference satisfying the design bound. One-stage regression with independent successors for a fixed continuation. No multistage conclusion is inferred from within-batch independence.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OfflineCoverage",
+      "python -B -m unittest tools.test_book_registry",
+      "For scalar features one and two, put all reference mass on two and collect only one. The empirical moment is one. The unobserved leverage is four and attains the bound at coverage factor four."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OfflineCoverage.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-offline-coverage:11aa0db2f4ed605b05632f4680ce108ee33e5db86be681fb4cecb9d4edf5433a"
+      ],
+      "expected_information_gain": "Formalize the coverage condition, derive its uniform leverage consequence and apply it to a fixed offline regression.",
+      "shared_verified_context_digest": "11aa0db2f4ed605b05632f4680ce108ee33e5db86be681fb4cecb9d4edf5433a"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Invert the scaled reference to obtain the coverage factor.",
+      "selection_reason": "Keep arbitrary full rank reference moments with the cap, including the moment used in the source. The fixed regression theorem accepts the two consequences directly."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Assumption 3.4 and its leverage consequence",
+        "Theorem 3.5, single fixed regression step"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.FixedRegression.scale_cap",
+        "BanditRLProof.FixedRegression.coverage_cap",
+        "BanditRLProof.FixedRegression.offline_fit"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

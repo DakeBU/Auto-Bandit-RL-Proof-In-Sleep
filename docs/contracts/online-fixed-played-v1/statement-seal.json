@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 4.2.3, first fixed-rate display, printed p. 44 / PDF p. 56",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=56"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a positive constant rate, an initial feasible play and an arbitrary comparator in a closed convex domain. Losses are globally nonnegative and self-bounded on that domain for the Euclidean norm.",
+    "Work with globally nonnegative losses as in the normalized form on the page."
+  ],
+  "representation": [
+    "The bound remains implicit until the played loss has a coefficient strictly below one.",
+    "The code sums finite values of extended losses. Properness and support at a feasible point ensure finiteness there."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.fixed_play_energy": {
+      "header": "theorem fixed_play_energy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T) :\n    (∑ t ∈ range T, ‖selected V (fun _ => η) loss x₁ p t‖ ^ 2) ≤\n      2 * s * (∑ t ∈ range T, (loss t (output V (fun _ => η) loss x₁ p t)).toReal)",
+      "sha256": "a5399cce90241e79e475f1c5c78cbe551afca98ea7a2b0495205ca4f04ea0cca"
+    },
+    "BanditRL.OnlineSmallLoss.fixed_implicit": {
+      "header": "theorem fixed_implicit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (hη : 0 < η) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (fun _ => η) loss x₁ p u T ≤\n      ‖u - x₁‖ ^ 2 / (2 * η) + η * s * (∑ t ∈ range T, (loss t (output V (fun _ => η) loss x₁ p t)).toReal)",
+      "sha256": "328213c98b1601ad8fa58c34ee192e334dc8266c09a7cd71bf2e850b135a39cb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFixedPlayed.lean": "a4e345c742a93d3a3749fd3e2ccc28f2039dcde72558cc775f3bf806a7cc32e7"
+  },
+  "blind_packet_sha256": "9e214ab00e24ceedf5d24a89318e202dd68d1091b65bec50a56eafbf277765c3",
+  "packet_digests": [
+    "9e214ab00e24ceedf5d24a89318e202dd68d1091b65bec50a56eafbf277765c3"
+  ],
+  "reviewed_statement": "theorem fixed_play_energy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T) :\n    (∑ t ∈ range T, ‖selected V (fun _ => η) loss x₁ p t‖ ^ 2) ≤\n      2 * s * (∑ t ∈ range T, (loss t (output V (fun _ => η) loss x₁ p t)).toReal)\n\ntheorem fixed_implicit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (η : ℝ) (hη : 0 < η) (s : ℝ) (hs : 0 ≤ s)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (hx : x₁ ∈ V.carrier) (T : ℕ) (hn : ∀ t < T, ∀ y, 0 ≤ loss t y)\n    (hf : ∀ t < T, SelfBoundedOn (fun z => ‖z‖) (loss t) V.carrier s)\n    (hg : LegalFeedback V (fun _ => η) loss x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (fun _ => η) loss x₁ p u T ≤\n      ‖u - x₁‖ ^ 2 / (2 * η) + η * s * (∑ t ∈ range T, (loss t (output V (fun _ => η) loss x₁ p t)).toReal)",
+  "correspondence": "The comparator affects the bound but does not enter the step rule."
+}

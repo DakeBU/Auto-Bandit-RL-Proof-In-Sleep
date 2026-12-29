@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-COMPARATOR-ERROR-20261222",
+  "route": "reinforcement-learning/chapter-8/comparator-error",
+  "frontier_cell": "rl-comparator-error",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proof of Theorem 8.6, the absolute error of a comparison policy, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "target": "Retain the quantity that can be compared with the selection criterion.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ComparatorError.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.comparator_error"
+  ],
+  "source_assumptions": [
+    "A path of feasible candidates, simultaneous accuracy and a rank factorization at each stage with common row and column budgets.",
+    "Positive regularizer, dimension and round count, simultaneous accuracy, common budgets and feasibility at each round."
+  ],
+  "representation": [
+    "Choosing the regularizer and controlling the estimation event are separate steps in the PAC theorem.",
+    "Choose one factorization per stage once for all rounds. Use the actual diagonal sum required for the empirical comparison."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the OFUL matrix and determinant results, RL LinUCB potential, rank factors, the history test and the recommendation criterion. Find the norm estimates, the absolute residual bound and the unmodified diagonal sum."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.survivor_energy",
+      "BanditRLProof.RL.BellmanRank.simultaneous_widths",
+      "BanditRLProof.RL.BellmanRank.weighted_residual",
+      "BanditRLProof.RL.BellmanRank.diagonalSum",
+      "BanditRLProof.RL.BellmanRank.factors",
+      "BanditRLProof.RL.BellmanRank.logAverage"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.comparator_error"
+    ],
+    "known_consumers": [
+      "Tests.ComparatorErrorCanary.empty_diagonal",
+      "Tests.ComparatorErrorCanary.first_iterate"
+    ],
+    "planned_consumers": [
+      "Control the error of the returned policy after the regularization and sample size choices."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Preserve the absolute sum from the argument before translating it to a policy gap."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-comparator-error",
+    "blind_decoder": "Independent neutral_o checked the BC46 digest and reconstructed the seven propositions using only the expanded packet. One t below T has diagonal sum at most H times both square roots under the common budgets and survival premises. Packet SHA256 values a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda",
+    "source_reviewer": "Independent dual_source read printed pp. 106, 107, 99, 100 and 97 before comparing the reconstruction with the packet. Accepted. A stronger intermediate bound than a policy gap is needed and is retained. There is no claim that this t can be located from data.",
+    "remaining_semantic_delta": "Choosing the regularizer and controlling the estimation event are separate steps in the PAC theorem. Choose one factorization per stage once for all rounds. Use the actual diagonal sum required for the empirical comparison."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Apply the project prefix Gram matrix to the factors of the true errors. A single round must work simultaneously at every stage to compare a policy with the empirical recommendation.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.comparator_error"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What must the comparison policy control?",
+    "banditrlwiki": "no-change-with-reason: the existing Gram and width identities apply directly to each fixed sequence of factors without any transformation of the feedback model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Deterministic proof on paths with simultaneous accuracy and feasible choices. No PAC assertion here.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ComparatorError",
+      "python -B -m unittest tools.test_book_registry",
+      "Empty horizon and a single round with exact estimates and unit factor budgets."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ComparatorError.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-comparator-error:a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+      ],
+      "expected_information_gain": "Retain the quantity that can be compared with the selection criterion.",
+      "shared_verified_context_digest": "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The factors are fixed for all rounds at that stage.",
+      "selection_reason": "Preserve the absolute sum from the argument before translating it to a policy gap."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proof of Theorem 8.6, the absolute error of a comparison policy",
+        "The two squared norm bounds",
+        "The returned iterate in Algorithm 8"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.comparator_error"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

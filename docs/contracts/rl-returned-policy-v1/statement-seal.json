@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 8, performance of the recommended policy, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A nonempty finite run at a fixed start. Every round satisfies the conditions of the self Bellman error bound and the same accuracy event.",
+    "Positive horizon and round count, consistency, realization, selected rank, simultaneous accuracy and optimistic choices."
+  ],
+  "representation": [
+    "The argument still needs an upper bound on a recorded absolute error sum and a probability bound for the event.",
+    "Quantify over all empirical minimizers and all recorded comparators. The policy gap and the comparator error sum have different roles."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.returned_policy": {
+      "header": "theorem returned_policy :\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H T d : ℕ) (ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (f : ℕ → G)\n    (e : ℕ → ℕ → G → ℝ) (z : G) (hc : ∀ g, consistent H (q g) (π g)),\n    0 < H → 0 < T → realizes M H (q z) → modeRank useV M s H d q π →\n    accurate H T ε e (modeError useV M s H q π) f →\n    (∀ t < T, optimistic H (Real.sqrt T * ε) (fun g => predicted H (q g) 0 s) e t (f t)) →\n    let E := modeError useV M s H q π\n    let best := fun t => t < T ∧ ∀ j < T, selfEstimate H e f t ≤ selfEstimate H e f j\n    (∃ t, best t) ∧ ∀ t, best t → ∀ j < T,\n      envelope (atStage M H 0) s - returnAt M H (π (f t)) (hc (f t)).1 0 s ≤\n        diagonalSum H E (f j) + 2*H*ε",
+      "sha256": "2d715b9cb6a172f8f7969a6726a24d9c34ae0a136e82b4122a205a6f58161aa2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ReturnedPolicy.lean": "14a4299c47be398b34dff9f0675a3cc9e22644aecbd746d3a0f7a987ec7f68ac"
+  },
+  "blind_packet_sha256": "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c",
+  "packet_digests": [
+    "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c"
+  ],
+  "reviewed_statement": "def outputTarget : Prop :=\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H T d : ℕ) (ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (f : ℕ → G)\n    (e : ℕ → ℕ → G → ℝ) (z : G) (hc : ∀ g, consistent H (q g) (π g)),\n    0 < H → 0 < T → realizes M H (q z) → modeRank useV M s H d q π →\n    accurate H T ε e (modeError useV M s H q π) f →\n    (∀ t < T, optimistic H (Real.sqrt T * ε) (fun g => predicted H (q g) 0 s) e t (f t)) →\n    let E := modeError useV M s H q π\n    let best := fun t => t < T ∧ ∀ j < T, selfEstimate H e f t ≤ selfEstimate H e f j\n    (∃ t, best t) ∧ ∀ t, best t → ∀ j < T,\n      envelope (atStage M H 0) s - returnAt M H (π (f t)) (hc (f t)).1 0 s ≤\n        diagonalSum H E (f j) + 2*H*ε",
+  "correspondence": "Conditional performance step of the final comparison. No claim that a suitable comparator has already been found or that an accuracy event has been proved."
+}

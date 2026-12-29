@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.13, the sparse support specialization, printed p. 104 / PDF p. 116",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a nonempty collection of distinct supports of size d in N coordinates. The associated candidate groups cover the class and each comes with the same weighted uniform rate.",
+    "Equal-size support family covering the class, per-support V rates, consistency, realization, common rank budgets and a supplied run satisfying the sampling, measurability and choice conditions."
+  ],
+  "representation": [
+    "The infinite linear class rate for a fixed action priority remains a separate task. This conditional result does not establish or disprove that rate.",
+    "Index the group cover by a nonempty finite set of equal-size supports. Use the count estimate to set a conservative threshold, retaining the actual count in the measured joint event."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.sparse_guarantee": {
+      "header": "theorem sparse_guarantee :\n  ∀ {G S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [MeasurableSingletonClass A] [Fintype A] [MeasurableSpace Ω] [MeasurableSpace Y]\n    (N : ℕ) (Φ : Finset (Finset (Fin N))) (U : ↥Φ → Set G)\n    (M : Model S A) (x : S) (H d m : ℕ) (B C K W δ α : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (z : G)\n    (hc : ∀ g, consistent H (q g) (π g)) (P : Measure Ω) [IsProbabilityMeasure P]\n    (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → (S × A) × S),\n    0 < H → 0 < d → 0 ≤ K → 0 ≤ W → 0 < δ → δ < 1 → 0 < α →\n    d ≤ N → Φ.Nonempty → (∀ i ∈ Φ, i.card = d) →\n    (∀ g, ∃ i, g ∈ U i) → realizes M H (q z) →\n    let L := weightedFamily M H q π\n    let r := supportRadius K W (Fintype.card A) d\n    (∀ i, uniformRate H (fun h (g : ↥(U i)) => L h g.val) r) →\n    let ε := targetTolerance H d B C α\n    let T := rankRounds H d B C ε\n    supportBatch K W (Fintype.card A) d ε\n      (d * Real.log (Real.exp 1 * N / d) + Real.log (T*(H:ℝ)/δ)) ≤ m →\n    let E := modeError true M x H q π\n    budgeted H d B C E →\n    let ν := fun h i => explorationLaw M (Measure.dirac x) h (π i)\n    let b := r m (δ / (T * (H:ℝ)) / Fintype.card ↥Φ)\n    (∀ t < T, ∀ h < H, freshBatch P (past t) (D t h) (fun y => ν h (pick t y))) →\n    (∀ t < T, ∀ h < H, MeasurableSet (batchEvent m (L h) (fun y => E h (pick t y)) b)) →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    (∀ᵐ ω ∂P, followsChoices H T ε (fun g => predicted H (q g) 0 x) (e ω) (f ω)) →\n    ∃ V : Set Ω, MeasurableSet V ∧ ENNReal.ofReal (1-δ) ≤ P V ∧\n      ∀ ω ∈ V, recommendedValue M x H T q π hc (e ω) (f ω) α",
+      "sha256": "7c5c31d412eba3613bb777516aa3f6f4a5b081c389b7e1a1e2ea9ed41aca4442"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SparseGuarantee.lean": "c1e6b07e1bb63251dd4ad45d5d093afa329da912d45a5149be0803879144ea6e"
+  },
+  "blind_packet_sha256": "3c8fb13d4d3929a0fa677dc19cb8c311fef1508d8fc8ce0795021c548f06b40d",
+  "packet_digests": [
+    "3c8fb13d4d3929a0fa677dc19cb8c311fef1508d8fc8ce0795021c548f06b40d"
+  ],
+  "reviewed_statement": "def sparseGuaranteeTarget : Prop :=\n  ∀ {G S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [MeasurableSingletonClass A] [Fintype A] [MeasurableSpace Ω] [MeasurableSpace Y]\n    (N : ℕ) (Φ : Finset (Finset (Fin N))) (U : ↥Φ → Set G)\n    (M : Model S A) (x : S) (H d m : ℕ) (B C K W δ α : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (z : G)\n    (hc : ∀ g, consistent H (q g) (π g)) (P : Measure Ω) [IsProbabilityMeasure P]\n    (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → (S × A) × S),\n    0 < H → 0 < d → 0 ≤ K → 0 ≤ W → 0 < δ → δ < 1 → 0 < α →\n    d ≤ N → Φ.Nonempty → (∀ i ∈ Φ, i.card = d) →\n    (∀ g, ∃ i, g ∈ U i) → realizes M H (q z) →\n    let L := weightedFamily M H q π\n    let r := supportRadius K W (Fintype.card A) d\n    (∀ i, uniformRate H (fun h (g : ↥(U i)) => L h g.val) r) →\n    let ε := targetTolerance H d B C α\n    let T := rankRounds H d B C ε\n    supportBatch K W (Fintype.card A) d ε\n      (d * Real.log (Real.exp 1 * N / d) + Real.log (T*(H:ℝ)/δ)) ≤ m →\n    let E := modeError true M x H q π\n    budgeted H d B C E →\n    let ν := fun h i => explorationLaw M (Measure.dirac x) h (π i)\n    let b := r m (δ / (T * (H:ℝ)) / Fintype.card ↥Φ)\n    (∀ t < T, ∀ h < H, freshBatch P (past t) (D t h) (fun y => ν h (pick t y))) →\n    (∀ t < T, ∀ h < H, MeasurableSet (batchEvent m (L h) (fun y => E h (pick t y)) b)) →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    (∀ᵐ ω ∂P, followsChoices H T ε (fun g => predicted H (q g) 0 x) (e ω) (f ω)) →\n    ∃ V : Set Ω, MeasurableSet V ∧ ENNReal.ofReal (1-δ) ≤ P V ∧\n      ∀ ω ∈ V, recommendedValue M x H T q π hc (e ω) (f ω) α",
+  "correspondence": "Neither the rank nor the single-support statistical estimate follows from indexing by supports alone."
+}

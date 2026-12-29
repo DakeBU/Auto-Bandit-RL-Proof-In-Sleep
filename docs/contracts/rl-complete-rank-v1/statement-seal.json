@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.4, linear Bellman completeness and Q-Bellman rank, printed p. 98 / PDF p. 110",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "An initial probability law, measurable features of norm at most one and consistent measurable greedy policies. The weights lie in a ball of nonnegative radius R, the scores have magnitude at most H and the terminal weight is zero. The stage operators satisfy the all-weight identity and preserve the ball.",
+    "Probability initialization, nonempty actions, measurable unit features, all-weight bounded backup condition and consistent bounded score sequences with zero terminal weight."
+  ],
+  "representation": [
+    "This proves an upper bound on Q-Bellman rank under the conditions on p. 98. It does not establish a minimum dimension or a PAC guarantee.",
+    "Take a family of weight sequences with nonnegative radius, zero terminal coefficient, preterminal score cap H and fixed measurable maximizing policies."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.complete_rank": {
+      "header": "theorem complete_rank :\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n    (w : F → ℕ → EuclideanSpace ℝ (Fin d)) (π : F → ℕ → S → A),\n    0 ≤ R → Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → boundedBackups M H φ R T →\n    (∀ g, w g H = 0) → (∀ g h, h < H → ‖w g h‖ ≤ R) →\n    let Q := fun g h => table (fun y => (φ y).ofLp) (w g h).ofLp\n    (∀ g h, h < H → ∀ x, |Q g h x| ≤ (H:ℝ)) → (∀ g, consistent H (Q g) (π g)) →\n    qRank M μ H d Q π ∧\n    ∀ h < H, factors (fun f g => qError M μ H h (π f) (Q g))\n      (fun f => ∫ x, φ x ∂pairLaw M μ (π f) h)\n      (fun g => w g h - T h (w g (h+1))) 1 (max 1 (2*R))",
+      "sha256": "dbb65fe356ca568614eb5242a60608fe4ae2eb87056e67abf53a64b4e429327b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CompleteRank.lean": "2c9cf30b857dc693957c52531ab69300793244408f4ce02f7d73a2dcae5d14e1"
+  },
+  "blind_packet_sha256": "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a",
+  "packet_digests": [
+    "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+  ],
+  "reviewed_statement": "def completeTarget : Prop :=\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n    (w : F → ℕ → EuclideanSpace ℝ (Fin d)) (π : F → ℕ → S → A),\n    0 ≤ R → Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → boundedBackups M H φ R T →\n    (∀ g, w g H = 0) → (∀ g h, h < H → ‖w g h‖ ≤ R) →\n    let Q := fun g h => table (fun y => (φ y).ofLp) (w g h).ofLp\n    (∀ g h, h < H → ∀ x, |Q g h x| ≤ (H:ℝ)) → (∀ g, consistent H (Q g) (π g)) →\n    qRank M μ H d Q π ∧\n    ∀ h < H, factors (fun f g => qError M μ H h (π f) (Q g))\n      (fun f => ∫ x, φ x ∂pairLaw M μ (π f) h)\n      (fun g => w g h - T h (w g (h+1))) 1 (max 1 (2*R))",
+  "correspondence": "Proposition 8.4 with its stated score restriction and a separate check on the full product of admissible parameters."
+}

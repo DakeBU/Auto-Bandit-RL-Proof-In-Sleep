@@ -1,0 +1,72 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.2 and the regret comparison before Lemma 7.10, printed p. 105 / PDF p. 117",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Legal source play in a nonempty closed convex set. Each loss is proper and globally supported at every feasible point. One selected support is used per round.",
+    "The scaled run uses a real closed strongly convex penalty on the carrier. Rates are positive at actual dates.",
+    "The regret chain for a given play uses any finite-dimensional real normed space, a supplied minimum and real losses with relative supports at the played points."
+  ],
+  "representation": [
+    "Current minimizing sets use only earlier feedback and the current penalty. The penalty itself must be available before play.",
+    "The source run identifies global subgradients with functionals by Riesz duality. Finite losses on the carrier allow an arbitrary real extension outside it in the general normed chain.",
+    "Only the actual selected functionals enter the bounds. Both the rate index and the date are zero based. The terminal rate repeats the last one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.linear_past": {
+      "header": "theorem linear_past :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (φ χ : ℕ → E → ℝ) (g h : ℕ → E →L[ℝ] ℝ) (i : ℕ),\n    (∀ z ∈ V, φ i z = χ i z) → (∀ j < i, g j = h j) →\n    choices V φ (linear g) i = choices V χ (linear h) i",
+      "sha256": "da62b4068c2600088642d70b4de154c935966713919f1f6362ed6871b9e8e79b"
+    },
+    "BanditRL.OnlineLearning.Leader.selected_vec": {
+      "header": "theorem selected_vec (f : E → EReal) (x : E) :\n    vec (InnerProductSpace.toDual ℝ E (currentSubgradient f x)) = currentSubgradient f x",
+      "sha256": "f2bd94a3668189b9489a788284f5ee4cf501d5d4d5fcb0414ed7a2188245c171"
+    },
+    "BanditRL.OnlineLearning.Leader.linear_extend": {
+      "header": "theorem linear_extend {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (φ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal)\n    (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (z : E)\n    (h : linearized V φ ℓ x g i) (hc : ∀ j < i, vec (g j) = currentSubgradient (ℓ j) (x j))\n    (hz : z ∈ choices V.carrier φ (linear g) i) (hl : SubdifferentiableOn V (ℓ i)) :\n    ∃ y k, linearized V φ ℓ y k (i+1) ∧\n      ∀ j < i+1, vec (k j) = currentSubgradient (ℓ j) (y j)",
+      "sha256": "a01b46d2a78ee1aedf6181243f68b133185d414ba36a4ff36cd4817e75c9d397"
+    },
+    "BanditRL.OnlineLearning.Leader.linear_run": {
+      "header": "theorem linear_run :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal)\n    (T : ℕ) (η : ℕ → ℝ) (m : ℝ),\n    penaltyLaw V.carrier ψ μ → (∀ i < T, 0 < η i) →\n    (∀ i < T, SubdifferentiableOn V (ℓ i)) →\n    ∃ x g, linearized V (scaledPenalty ψ m η T) ℓ x g T ∧\n      ∀ i < T, vec (g i) = currentSubgradient (ℓ i) (x i)",
+      "sha256": "424d10379643a16a6ce2fc03828a1b7aa6c7e52b46ecd7ff43e623ef651aff0e"
+    },
+    "BanditRL.OnlineLearning.Leader.relative_transfer": {
+      "header": "theorem relative_transfer {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ℓ : ℕ → E → ℝ) (x : ℕ → E)\n    (g : ℕ → E →L[ℝ] ℝ) (T : ℕ) (u : E) (hu : u ∈ V)\n    (hg : ∀ i < T, ∀ z ∈ V, ℓ i (x i) + g i (z-x i) ≤ ℓ i z) :\n    comparatorRegret ℓ x u T ≤ comparatorRegret (fun i z => g i z) x u T",
+      "sha256": "b21f16524987065577dc9b0f9329c66c298938bf6fa02d641dd5d4c3ce69c567"
+    },
+    "BanditRL.OnlineLearning.Leader.corrections_nonpos": {
+      "header": "theorem corrections_nonpos {E : Type*} (V : Set E) (ψ : E → ℝ) (η : ℕ → ℝ) (x : ℕ → E)\n    (p : E) (T : ℕ) (hp : IsMinOn ψ V p) (hx : ∀ i < T, x i ∈ V)\n    (hη : ∀ i < T, 0 < η i) (hdec : ∀ i, i+1 < T → η (i+1) ≤ η i) :\n    ∑ i ∈ range (T-1), (1 / η i - 1 / η (i+1)) * (ψ (x (i+1)) - ψ p) ≤ 0",
+      "sha256": "b4f34ef8c42b2f2b868ed1cb884ecb7b0114612297c60b6666d4a68c8cb1373f"
+    },
+    "BanditRL.OnlineLearning.Leader.dual_chain": {
+      "header": "theorem dual_chain :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → ℝ)\n    (T : ℕ) (η : ℕ → ℝ) (p : E) (x : ℕ → E) (u : E) (g : ℕ → E →L[ℝ] ℝ),\n    penaltyLaw V ψ μ → 0 < T → (∀ i < T, 0 < η i) →\n    p ∈ V → IsMinOn ψ V p →\n    play V (scaledPenalty ψ (ψ p) η T) (fun i z => (g i z : EReal)) x T → u ∈ V →\n    (∀ i < T, ∀ z ∈ V, ℓ i (x i) + g i (z-x i) ≤ ℓ i z) →\n    let L := comparatorRegret (fun i z => g i z) x u T\n    let B := (ψ u - ψ p) / η (T-1) + ∑ i ∈ range T, η i / (2*μ) * ‖g i‖^2\n    comparatorRegret ℓ x u T ≤ L ∧\n    L ≤ B + (∑ i ∈ range (T-1), (1 / η i - 1 / η (i+1)) * (ψ (x (i+1)) - ψ p)) ∧\n    ((∀ i, i+1 < T → η (i+1) ≤ η i) → L ≤ B)",
+      "sha256": "622f676eca1aaa98b2b8a336d87842ae4d694db2303c547fba95b5cb0d2183d6"
+    },
+    "BanditRL.OnlineLearning.Leader.linear_support": {
+      "header": "theorem linear_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Domain (E := E)} {φ : ℕ → E → ℝ} {ℓ : ℕ → E → EReal}\n    {x : ℕ → E} {g : ℕ → E →L[ℝ] ℝ} {T : ℕ}\n    (h : linearized V φ ℓ x g T) (i : ℕ) (hi : i < T) (z : E) (hz : z ∈ V.carrier) :\n    (ℓ i (x i)).toReal + g i (z-x i) ≤ (ℓ i z).toReal",
+      "sha256": "9eedf56158f0fa2e7c53062f8be194446357bdb6c77f624e22546735f9e7238b"
+    },
+    "BanditRL.OnlineLearning.Leader.linear_transfer": {
+      "header": "theorem linear_transfer :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (φ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal)\n    (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (T : ℕ) (u : E),\n    linearized V φ ℓ x g T → u ∈ V.carrier →\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      comparatorRegret (fun i z => g i z) x u T",
+      "sha256": "379c9628eb9757f27ebf68c28911acb44cc97efd725767f9c1db4076f5a9d3fd"
+    },
+    "BanditRL.OnlineLearning.Leader.linear_cost": {
+      "header": "theorem linear_cost :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal)\n    (T : ℕ) (η : ℕ → ℝ) (p : E) (x : ℕ → E) (u : E) (g : ℕ → E →L[ℝ] ℝ),\n    penaltyLaw V.carrier ψ μ → 0 < T → (∀ i < T, 0 < η i) →\n    p ∈ V.carrier → IsMinOn ψ V.carrier p →\n    linearized V (scaledPenalty ψ (ψ p) η T) ℓ x g T → u ∈ V.carrier →\n    let R := comparatorRegret (fun i z => (ℓ i z).toReal) x u T\n    let B := (ψ u - ψ p) / η (T-1) + ∑ i ∈ range T, η i / (2*μ) * ‖g i‖^2\n    R ≤ B + (∑ i ∈ range (T-1), (1 / η i - 1 / η (i+1)) * (ψ (x (i+1)) - ψ p)) ∧\n    ((∀ i, i+1 < T → η (i+1) ≤ η i) → R ≤ B)",
+      "sha256": "11009eff45be430dcc8bd78c44e0453eb91c6779675e18906690adca34bba5cf"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLinearizedLeader.lean": "9e9fdea564cc70fe968322642c9d0af5ba0b3b2b2f39e61d4a77a41ffaac321c"
+  },
+  "blind_packet_sha256": "c8cb43fe277adaffd1bdf06e5000e4760b10fd6c83acfcec0c196a943a618cd1",
+  "packet_digests": [
+    "c8cb43fe277adaffd1bdf06e5000e4760b10fd6c83acfcec0c196a943a618cd1",
+    "0d18ddaa8547509ad3afce280079b8c059bfafb5a82b4c716d658e85db656bac"
+  ],
+  "reviewed_statement": "def linearized {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (φ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal)\n    (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (T : ℕ) : Prop :=\n  play V.carrier φ (linear g) x T ∧\n    ∀ i < T, SubdifferentiableOn V (ℓ i) ∧ vec (g i) ∈ SourceSubdifferential (ℓ i) (x i)\n\ndef pastTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (φ χ : ℕ → E → ℝ) (g h : ℕ → E →L[ℝ] ℝ) (i : ℕ),\n    (∀ z ∈ V, φ i z = χ i z) → (∀ j < i, g j = h j) →\n    choices V φ (linear g) i = choices V χ (linear h) i\n\ndef runTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal)\n    (T : ℕ) (η : ℕ → ℝ) (m : ℝ),\n    penaltyLaw V.carrier ψ μ → (∀ i < T, 0 < η i) →\n    (∀ i < T, SubdifferentiableOn V (ℓ i)) →\n    ∃ x g, linearized V (scaledPenalty ψ m η T) ℓ x g T ∧\n      ∀ i < T, vec (g i) = currentSubgradient (ℓ i) (x i)\n\ndef transferTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (φ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal)\n    (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (T : ℕ) (u : E),\n    linearized V φ ℓ x g T → u ∈ V.carrier →\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      comparatorRegret (fun i z => g i z) x u T\n\ndef costTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal)\n    (T : ℕ) (η : ℕ → ℝ) (p : E) (x : ℕ → E) (u : E) (g : ℕ → E →L[ℝ] ℝ),\n    penaltyLaw V.carrier ψ μ → 0 < T → (∀ i < T, 0 < η i) →\n    p ∈ V.carrier → IsMinOn ψ V.carrier p →\n    linearized V (scaledPenalty ψ (ψ p) η T) ℓ x g T → u ∈ V.carrier →\n    let R := comparatorRegret (fun i z => (ℓ i z).toReal) x u T\n    let B := (ψ u - ψ p) / η (T-1) + ∑ i ∈ range T, η i / (2*μ) * ‖g i‖^2\n    R ≤ B + (∑ i ∈ range (T-1), (1 / η i - 1 / η (i+1)) * (ψ (x (i+1)) - ψ p)) ∧\n    ((∀ i, i+1 < T → η (i+1) ≤ η i) → R ≤ B)\n\ndef dualTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → ℝ)\n    (T : ℕ) (η : ℕ → ℝ) (p : E) (x : ℕ → E) (u : E) (g : ℕ → E →L[ℝ] ℝ),\n    penaltyLaw V ψ μ → 0 < T → (∀ i < T, 0 < η i) →\n    p ∈ V → IsMinOn ψ V p →\n    play V (scaledPenalty ψ (ψ p) η T) (fun i z => (g i z : EReal)) x T → u ∈ V →\n    (∀ i < T, ∀ z ∈ V, ℓ i (x i) + g i (z-x i) ≤ ℓ i z) →\n    let L := comparatorRegret (fun i z => g i z) x u T\n    let B := (ψ u - ψ p) / η (T-1) + ∑ i ∈ range T, η i / (2*μ) * ‖g i‖^2\n    comparatorRegret ℓ x u T ≤ L ∧\n    L ≤ B + (∑ i ∈ range (T-1), (1 / η i - 1 / η (i+1)) * (ψ (x (i+1)) - ψ p)) ∧\n    ((∀ i, i+1 < T → η (i+1) ≤ η i) → L ≤ B)",
+  "correspondence": "Algorithm 7.2 uses global supports after play. Existence is derived for scaled strongly convex penalties. The general normed chain assumes a legal trajectory. The second inequality on page 105 can fail for positive increasing rates. Keep the signed sum from Corollary 7.6 or impose nonincreasing rates. No claim about empirical superiority."
+}

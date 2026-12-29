@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-ORTHANT-GAP-20261222",
+  "route": "online-learning/chapter-6/orthant-gap",
+  "frontier_cell": "online-orthant-gap",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 6.6 and the possible asymmetry of Bregman divergence, printed p. 64 / PDF p. 76",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+  },
+  "target": "Prove the generator conditions on the full orthant and transfer the existing coordinate identity to the shared divergence, including an asymmetric example.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineOrthantGap.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.nonnegative_interior",
+    "BanditRL.OnlineConvex.entropy_strict",
+    "BanditRL.OnlineConvex.entropy_asymmetry",
+    "BanditRL.OnlineConvex.orthant_gap"
+  ],
+  "source_assumptions": [
+    "Use d real coordinates with coordinatewise nonnegativity. Sum the functions t log t with value zero at zero. The derivative acts on a direction by the coordinate pairing.",
+    "The full nonnegative orthant.",
+    "Two distinct nonnegative vectors.",
+    "The one-coordinate entropy generator.",
+    "Nonnegative comparison vector and strictly positive base."
+  ],
+  "representation": [
+    "The coordinate formula holds also in zero dimensions. The nonsymmetric pair lives in one dimension and has positive entries in both orders.",
+    "Finite real coordinates with their coordinate derivative represent the pairing. Zero log products vanish. No normalization or positive dimension is required."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Inspected OnlineBregmanProximal, OnlineMirrorLeader, OnlineBallLeader, OnlineBregmanProjection, OnlineMirrorUpdate, OnlineEntropyKLBoundary and OnlineMirrorTwoStep. The KLBoundary formula already handles zero coordinates. Transfer it to the common divergence after checking the geometry."
+    ],
+    "reused_declarations": [
+      "Real.strictConvexOn_mul_log",
+      "BanditRL.OnlineEntropy.KLBoundary.generalized_identity",
+      "BanditRL.OnlineEntropy.KLBoundary.entropy",
+      "BanditRL.OnlineBregman.divergence"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.nonnegative_interior",
+      "BanditRL.OnlineConvex.entropy_strict",
+      "BanditRL.OnlineConvex.entropy_asymmetry",
+      "BanditRL.OnlineConvex.orthant_gap"
+    ],
+    "known_consumers": [
+      "Tests.OnlineOrthantGapCanary.zero_dimension",
+      "Tests.OnlineOrthantGapCanary.unequal_mass"
+    ],
+    "planned_consumers": [
+      "Relate interior entropic updates to coordinate KL estimates for unnormalized masses."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Apply scalar strict convexity at a differing coordinate, then use the existing entropy proof for the exact expression."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-orthant-gap",
+    "blind_decoder": "Independent neutral_o reconstructed all six propositions from the types and definitions in packet Y16. The first vector can have zeros. The positive base is exactly the ordinary interior. The asymmetric one-dimensional pair is existential. Packet SHA256 values 9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca",
+    "source_reviewer": "Independent dual_source read printed pp. 62–65 and 77 before checking the packet and the reconstructed statements. Accepted the zero-coordinate convention, inclusion of dimension zero and the asymmetry example.",
+    "remaining_semantic_delta": "The coordinate formula holds also in zero dimensions. The nonsymmetric pair lives in one dimension and has positive entries in both orders. Finite real coordinates with their coordinate derivative represent the pairing. Zero log products vanish. No normalization or positive dimension is required."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The vector pairing and the optimization domain belong to a single convex analysis model. No transfer to a distinct learning or observation model is claimed.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.nonnegative_interior",
+      "BanditRL.OnlineConvex.entropy_strict",
+      "BanditRL.OnlineConvex.entropy_asymmetry",
+      "BanditRL.OnlineConvex.orthant_gap"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Entropy on the nonnegative orthant",
+    "banditrlwiki": "no-change-with-reason: the chord, projection and divergence arguments use the same real convex optimization model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Generalized relative entropy on the closed orthant with an interior base and an explicit nonsymmetric instance.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineOrthantGap",
+      "python -B -m unittest tools.test_book_registry",
+      "The zero-dimensional orthant and the unequal masses zero and two. The proof compares one and exp(2) in both orders."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineOrthantGap.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-orthant-gap:9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+      ],
+      "expected_information_gain": "Prove the generator conditions on the full orthant and transfer the existing coordinate identity to the shared divergence, including an asymmetric example.",
+      "shared_verified_context_digest": "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Two different vectors differ at some index. The scalar entropy is strictly convex there and convex on the remaining coordinates.",
+      "selection_reason": "Apply scalar strict convexity at a differing coordinate, then use the existing entropy proof for the exact expression."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Example 6.6 and the possible asymmetry of Bregman divergence",
+        "Definition 6.4 and the order of the arguments",
+        "Algorithm 6.1 and the boundary issue",
+        "Example 6.29 for comparison with Euclidean geometry"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.nonnegative_interior",
+        "BanditRL.OnlineConvex.entropy_strict",
+        "BanditRL.OnlineConvex.entropy_asymmetry",
+        "BanditRL.OnlineConvex.orthant_gap"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equations (8.1) and (8.2), average Bellman errors, printed p. 96 / PDF p. 108",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The policy of f determines the state law. A second policy is a fixed measurable maximizer of the measurable scores of g. Use the reward and transition at the same date and the predicted value at the next date.",
+    "Consistent measurable scores and a nonempty action space.",
+    "A measurable roll-in policy, a consistent evaluated selector and nonempty actions."
+  ],
+  "representation": [
+    "The identities use totalized real integrals for arbitrary initial measures. The probability interpretation uses probability initialization, measurable roll-in and well-defined expectations.",
+    "Represent both expressions by nested integrals. The roll-in policy is the first argument, the second selector supplied to the V version is greedy for the actual score argument."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.mean_measurable": {
+      "header": "theorem mean_measurable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Nonempty A] (M : Model S A) {H : ℕ} {q : ℕ → S × A → ℝ}\n    {ρ : ℕ → S → A} (hc : consistent H q ρ) (h : ℕ) (hh : h < H) :\n    Measurable (stepMean M H h q)",
+      "sha256": "0402abf13c5afd403dc70844a8a076ffd020a644c129de9af68b4f448eb13445"
+    },
+    "BanditRLProof.RL.BellmanRank.error_actions": {
+      "header": "theorem error_actions :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) (H h : ℕ), h < H →\n    ∀ (π ρ : ℕ → S → A) (q : ℕ → S × A → ℝ),\n    (∀ i, Measurable (π i)) → consistent H q ρ →\n    (vError M μ H h π ρ q = ∫ s, (∫ y, predicted H q h s - M.r h (s,ρ h s) -\n      predicted H q (h+1) y ∂M.P h (s,ρ h s)) ∂stateLaw M μ π h) ∧\n    (qError M μ H h π q = ∫ s, stepMean M H h q (s,π h s) ∂stateLaw M μ π h) ∧\n    qError M μ H h ρ q = vError M μ H h ρ ρ q",
+      "sha256": "6174497b5ff0e1e25ba687d29d2e5e63e536e0d0910b861eafab6dffe312f86f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AverageResidual.lean": "256b8718e153376d3f9850271ab9ca9f8c69baaf483979ce8a82d4795e52f5d4"
+  },
+  "blind_packet_sha256": "445e69496b8600e9a1eca64e29a13bfe391463f5d7a07700c4088225dd8fe615",
+  "packet_digests": [
+    "445e69496b8600e9a1eca64e29a13bfe391463f5d7a07700c4088225dd8fe615"
+  ],
+  "reviewed_statement": "def residual {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H h : ℕ) (q : ℕ → S × A → ℝ) (x : S × A) (y : S) : ℝ :=\n  q h x - M.r h x - predicted H q (h+1) y\n\ndef stepMean {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H h : ℕ) (q : ℕ → S × A → ℝ) (x : S × A) : ℝ :=\n  ∫ y, residual M H h q x y ∂M.P h x\n\ndef vError {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) (H h : ℕ)\n    (π ρ : ℕ → S → A) (q : ℕ → S × A → ℝ) : ℝ :=\n  ∫ s, stepMean M H h q (s,ρ h s) ∂stateLaw M μ π h\n\ndef qError {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) (H h : ℕ)\n    (π : ℕ → S → A) (q : ℕ → S × A → ℝ) : ℝ :=\n  ∫ x, stepMean M H h q x ∂pairLaw M μ π h\n\ndef actionsTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) (H h : ℕ), h < H →\n    ∀ (π ρ : ℕ → S → A) (q : ℕ → S × A → ℝ),\n    (∀ i, Measurable (π i)) → consistent H q ρ →\n    (vError M μ H h π ρ q = ∫ s, (∫ y, predicted H q h s - M.r h (s,ρ h s) -\n      predicted H q (h+1) y ∂M.P h (s,ρ h s)) ∂stateLaw M μ π h) ∧\n    (qError M μ H h π q = ∫ s, stepMean M H h q (s,π h s) ∂stateLaw M μ π h) ∧\n    qError M μ H h ρ q = vError M μ H h ρ ρ q",
+  "correspondence": "Substitution for equations (8.1) and (8.2), with statistical interpretation limited to well-defined expectations."
+}

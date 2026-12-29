@@ -1,0 +1,44 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Examples 3.2 and 3.3, printed p. 25 / PDF p. 37",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The training set consists of N indexed examples.",
+    "Samples are drawn uniformly and independently with replacement.",
+    "The learner starts at zero and predicts before the new observation.",
+    "The hinge schedules use binary labels and a radius bound on all inputs."
+  ],
+  "representation": [
+    "Output rescaling is also a formal identity for negative factors and zero total weight under totalized division. Both source schedules use positive weights with positive sum.",
+    "The source uses positive weights. The standalone output identity is more general and allows a negative common multiplier.",
+    "The zero-feature result covers all real labels without interpreting division by zero as a step size."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.trajectory_hinge": {
+      "header": "theorem trajectory_hinge [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R)\n    (α : ℕ → ℝ) (hα : ∀ t < T, 0 < α t) (η : ℝ) (hη : 0 < η)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => η)\n      (tapeLoss (labeledHinge z y) α ω) 0 p T) (u : E) :\n    trainingGap (labeledHinge z y) α α η p T u ≤\n      (‖u‖ ^ 2 / (2 * η) + η / 2 * (∑ t ∈ range T, (α t * R) ^ 2)) /\n        (∑ t ∈ range T, α t)",
+      "sha256": "7c782cbee642b1b0b1f140ca4e0a1592048bf559b77292b61a41c29e94d658cb"
+    },
+    "BanditRL.OnlineTraining.average_scale": {
+      "header": "theorem average_scale {N : ℕ} [NeZero N] (f : E → Fin N → ℝ) (α β : ℕ → ℝ)\n    (c : ℝ) (hc : c ≠ 0) (η : ℝ) (p : SupportPolicy (E := E)) (T : ℕ) (u : E) :\n    trainingGap f α (fun t => c * β t) η p T u = trainingGap f α β η p T u",
+      "sha256": "3c4091be5a9c8db5ea818a5c396bf6fb6deba997e96936666f2570727e07ef18"
+    },
+    "BanditRL.OnlineTraining.zero_features": {
+      "header": "theorem zero_features {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hz : ∀ i, ‖z i‖ ≤ 0)\n    (α β : ℕ → ℝ) (η : ℝ) (p : SupportPolicy (E := E)) (T : ℕ) (u : E) :\n    (∀ x, empirical (labeledHinge z y) x = 1) ∧ trainingGap (labeledHinge z y) α β η p T u = 0",
+      "sha256": "7660b2b3cd96f8dfc724761fd862616335bf4bf7d4e75d7fcf6f05977637e801"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTrainingAverages.lean": "c3a894d0954cbf49897b333c48ec4497f825462ab48c66d082a153563bfbe3c2"
+  },
+  "blind_packet_sha256": "1399bcc9e6de410fda9e7e638a6f247ddfea1ac49644b415869ed334b0ebddec",
+  "packet_digests": [
+    "1399bcc9e6de410fda9e7e638a6f247ddfea1ac49644b415869ed334b0ebddec"
+  ],
+  "reviewed_statement": "theorem trajectory_hinge [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R)\n    (α : ℕ → ℝ) (hα : ∀ t < T, 0 < α t) (η : ℝ) (hη : 0 < η)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => η)\n      (tapeLoss (labeledHinge z y) α ω) 0 p T) (u : E) :\n    trainingGap (labeledHinge z y) α α η p T u ≤\n      (‖u‖ ^ 2 / (2 * η) + η / 2 * (∑ t ∈ range T, (α t * R) ^ 2)) /\n        (∑ t ∈ range T, α t)\n\ntheorem average_scale {N : ℕ} [NeZero N] (f : E → Fin N → ℝ) (α β : ℕ → ℝ)\n    (c : ℝ) (hc : c ≠ 0) (η : ℝ) (p : SupportPolicy (E := E)) (T : ℕ) (u : E) :\n    trainingGap f α (fun t => c * β t) η p T u = trainingGap f α β η p T u\n\ntheorem zero_features {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (hz : ∀ i, ‖z i‖ ≤ 0)\n    (α β : ℕ → ℝ) (η : ℝ) (p : SupportPolicy (E := E)) (T : ℕ) (u : E) :\n    (∀ x, empirical (labeledHinge z y) x = 1) ∧ trainingGap (labeledHinge z y) α β η p T u = 0",
+  "correspondence": "Pathwise legality suffices for the fixed-step hinge comparison. Common nonzero scaling preserves the reported center, and zero inputs give constant risk."
+}

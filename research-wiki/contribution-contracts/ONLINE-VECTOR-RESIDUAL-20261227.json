@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-VECTOR-RESIDUAL-20261227",
+  "route": "online-learning/chapter-4/vector-residual",
+  "frontier_cell": "online-vector-residual",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Regret for Problem 4.2, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "target": "Obtain the residual sum for arbitrary legal feedback, its conditional logarithmic bound and the three-part solution for the library chooser.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineVectorResidual.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineSubgradientPolicy.vector_square_regret",
+    "BanditRL.OnlineSubgradientPolicy.vector_square_bounded",
+    "BanditRL.OnlineSubgradientPolicy.problem_4_2"
+  ],
+  "source_assumptions": [
+    "Use projected subgradient descent with legal feedback, a feasible initial point and a fixed feasible comparator. Index rounds by j starting from one. Write r for the norm of a realized residual.",
+    "The leading coefficient on the square loss is one."
+  ],
+  "representation": [
+    "The problem imposes no uniform target or residual bound. A horizon-independent logarithmic coefficient requires extra control.",
+    "The regret comparison applies to each fixed feasible point, even if a best point has not been selected."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use quadratic lower planes, the existing projected policy and canonical feedback, the scalar guess schedule, the curvature-sum bound and the harmonic estimate."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineSubgradientPolicy.theorem_4_7",
+      "BanditRL.OnlineSubgradientPolicy.bounded_regret",
+      "BanditRL.OnlineSubgradientPolicy.vector_square_slope"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineSubgradientPolicy.vector_square_regret",
+      "BanditRL.OnlineSubgradientPolicy.vector_square_bounded",
+      "BanditRL.OnlineSubgradientPolicy.problem_4_2"
+    ],
+    "known_consumers": [
+      "Tests.OnlineVectorResidualCanary.residual_cost",
+      "Tests.OnlineVectorResidualCanary.realized_two",
+      "Tests.OnlineVectorResidualCanary.outside_log",
+      "Tests.OnlineVectorResidualCanary.vacuous_radius",
+      "Tests.OnlineVectorResidualCanary.every_round",
+      "Tests.OnlineVectorResidualCanary.zero_cost",
+      "Tests.OnlineVectorResidualCanary.terminal_state"
+    ],
+    "planned_consumers": [
+      "Compare the realized and bounded estimates on small-loss streams."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the residual-dependent expression in the final solution."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-vector-residual",
+    "blind_decoder": "Independent neutral_n recovered the unique global support, actual projection, zero-based indices, weighted squared-error estimate and the extra hypothesis needed for a logarithmic bound. Packet SHA256 values 492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f",
+    "source_reviewer": "Independent dual_source verified the composite domain predicate against the library and checked pp. 20, 34, 37–38 and 49. Supports describe the global loss, even at the boundary. Decisions precede current feedback.",
+    "remaining_semantic_delta": "The problem imposes no uniform target or residual bound. A horizon-independent logarithmic coefficient requires extra control. The regret comparison applies to each fixed feasible point, even if a best point has not been selected."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Using the half-square would change the modulus and the schedule. Omitting the projection or assuming a residual bound would silently change the problem.",
+    "focus_targets": [
+      "BanditRL.OnlineSubgradientPolicy.vector_square_regret",
+      "BanditRL.OnlineSubgradientPolicy.vector_square_bounded",
+      "BanditRL.OnlineSubgradientPolicy.problem_4_2"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What controls regret without a target bound?",
+    "banditrlwiki": "no-change-with-reason: A target need not belong to the decision domain. The unconditional bound uses the realized residuals. A uniform logarithmic estimate needs an additional residual bound.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The logarithmic rate is conditional.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineVectorResidual",
+      "python -B -m unittest tools.test_book_registry",
+      "Can the logarithmic estimate use a constant independent of the targets?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineVectorResidual.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-vector-residual:492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f"
+      ],
+      "expected_information_gain": "Obtain the residual sum for arbitrary legal feedback, its conditional logarithmic bound and the three-part solution for the library chooser.",
+      "shared_verified_context_digest": "492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use a positive modulus of two for each round.",
+      "selection_reason": "Keep the residual-dependent expression in the final solution."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Regret for Problem 4.2",
+        "The strong-convexity sum",
+        "The harmonic estimate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineSubgradientPolicy.vector_square_regret",
+        "BanditRL.OnlineSubgradientPolicy.vector_square_bounded",
+        "BanditRL.OnlineSubgradientPolicy.problem_4_2"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

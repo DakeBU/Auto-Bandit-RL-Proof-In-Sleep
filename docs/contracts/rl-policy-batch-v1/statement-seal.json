@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Estimating the average Q error, printed p. 98 / PDF p. 110",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A measurable state space and nonempty measurable action space, an initial probability law, a measurable roll-in policy and a consistent candidate at an active date.",
+    "Measurable roll-in and consistent score, an initial probability law and integrability on the on-policy triple law."
+  ],
+  "representation": [
+    "Any nonempty measurable action space is allowed here. The evaluated candidate supplies a measurable greedy selector.",
+    "Allow any nonempty measurable action space and a joint law on batches. Each projection must have the stated on-policy law."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.policy_batch": {
+      "header": "theorem policy_batch :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H h m : ℕ),\n    h < H → 0 < m → ∀ (π ρ : ℕ → S → A) (q : ℕ → S × A → ℝ),\n    (∀ i, Measurable (π i)) → consistent H q ρ →\n    let L := Function.uncurry (residual M H h q)\n    let ξ := observationLaw M μ h π π\n    ∀ (D : Measure (Fin m → (S × A) × S)) [IsProbabilityMeasure D],\n    (∀ i, MeasurePreserving (Function.eval i) D ξ) → Integrable L ξ →\n    Integrable (batchMean L) D ∧ (∫ d, batchMean L d ∂D) = qError M μ H h π q",
+      "sha256": "1ce84de82d90b320d633ed803f71525e441bcff86b8fb56c36b42eb8ccb8e310"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PolicyBatch.lean": "c0db836b3bf701dba857852c4f9b427b88c3681b7da0c86050f3917242bbc063"
+  },
+  "blind_packet_sha256": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+  "packet_digests": [
+    "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+  ],
+  "reviewed_statement": "def onPolicyTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H h m : ℕ),\n    h < H → 0 < m → ∀ (π ρ : ℕ → S → A) (q : ℕ → S × A → ℝ),\n    (∀ i, Measurable (π i)) → consistent H q ρ →\n    let L := Function.uncurry (residual M H h q)\n    let ξ := observationLaw M μ h π π\n    ∀ (D : Measure (Fin m → (S × A) × S)) [IsProbabilityMeasure D],\n    (∀ i, MeasurePreserving (Function.eval i) D ξ) → Integrable L ξ →\n    Integrable (batchMean L) D ∧ (∫ d, batchMean L d ∂D) = qError M μ H h π q",
+  "correspondence": "Unnumbered Q expectation from p. 98. No finite-action or independence restriction is needed for this identity."
+}

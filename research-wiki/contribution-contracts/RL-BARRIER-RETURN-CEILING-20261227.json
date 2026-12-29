@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-BARRIER-RETURN-CEILING-20261227",
+  "route": "reinforcement-learning/chapter-10/barrier-return-ceiling",
+  "frontier_cell": "rl-barrier-return-ceiling",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Starting policy and large tolerances, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "target": "Use the zero table for initialization and the reward range for the large-tolerance branch.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/BarrierReturnCeiling.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.zero_table_uniform",
+    "BanditRLProof.PolicyGradient.optimal_return_ceiling",
+    "BanditRLProof.PolicyGradient.large_tolerance_gap"
+  ],
+  "source_assumptions": [
+    "Finite discounted control with rewards between zero and one. The evaluation law is fixed. An optimal stationary comparator attains the unrestricted benchmark at every state.",
+    "The comparator represents the actual optimum."
+  ],
+  "representation": [
+    "A smaller tolerance can require an optimization argument.",
+    "The evaluation uses unpenalized returns."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the ascent threshold on the same table sequence, the uniform barrier gap, the mismatch lower bound and scalar budget, Theorem 10.4 and simultaneous optimality."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.logitReturn",
+      "BanditRLProof.DiscountedRL.topV"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.zero_table_uniform",
+      "BanditRLProof.PolicyGradient.optimal_return_ceiling",
+      "BanditRLProof.PolicyGradient.large_tolerance_gap"
+    ],
+    "known_consumers": [
+      "Tests.BarrierReturnCeilingCanary.free_range",
+      "Tests.BarrierReturnCeilingCanary.only_uniform",
+      "Tests.BarrierReturnCeilingCanary.bool_uniform",
+      "Tests.BarrierReturnCeilingCanary.full_unit",
+      "Tests.BarrierReturnCeilingCanary.reward_zero",
+      "Tests.BarrierReturnCeilingCanary.ceiling_at_one",
+      "Tests.BarrierReturnCeilingCanary.large_accuracy"
+    ],
+    "planned_consumers": [
+      "Find a small gradient on the actual trajectory."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use a direct estimate when the tolerance reaches the ceiling."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-barrier-return-ceiling",
+    "blind_decoder": "Independent neutral_o reconstructed the actual trajectory, the two distributions, the finite minimum and the order of the quantifiers. The numerical upper bound by itself cannot establish gradient smoothness. Packet SHA256 values 4564392dc7cf241a0fa8348970b0541f3be28cc4e26d28f801e53cdd84109c9e",
+    "source_reviewer": "Independent dual_source checked pp. 116 and 121–124 and both supporting interfaces. The proof must assume smoothness and its coefficient bound together. A direct return estimate covers large tolerances.",
+    "remaining_semantic_delta": "A smaller tolerance can require an optimization argument. The evaluation uses unpenalized returns."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A rate for training gradients alone leaves two questions. Which policy in the observed prefix has a small evaluation gap, and does the calculation cover accuracies above the return ceiling?",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.zero_table_uniform",
+      "BanditRLProof.PolicyGradient.optimal_return_ceiling",
+      "BanditRLProof.PolicyGradient.large_tolerance_gap"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When the return range settles the question",
+    "banditrlwiki": "no-change-with-reason: Use the unregularized evaluation return for the performance gap. A uniform start gives a training objective gap bound. The coefficient 320 suffices even for accuracies above the return ceiling.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This case works without bounding the size of the tuned weight.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.BarrierReturnCeiling",
+      "python -B -m unittest tools.test_book_registry",
+      "Which table can witness the guarantee when the tolerance is large?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/BarrierReturnCeiling.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-barrier-return-ceiling:4564392dc7cf241a0fa8348970b0541f3be28cc4e26d28f801e53cdd84109c9e"
+      ],
+      "expected_information_gain": "Use the zero table for initialization and the reward range for the large-tolerance branch.",
+      "shared_verified_context_digest": "4564392dc7cf241a0fa8348970b0541f3be28cc4e26d28f801e53cdd84109c9e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The comparison then remains exact after averaging under the evaluation law.",
+      "selection_reason": "Use a direct estimate when the tolerance reaches the ceiling."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Starting policy and large tolerances",
+        "Choice of the objective",
+        "The value comparison"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.zero_table_uniform",
+        "BanditRLProof.PolicyGradient.optimal_return_ceiling",
+        "BanditRLProof.PolicyGradient.large_tolerance_gap"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

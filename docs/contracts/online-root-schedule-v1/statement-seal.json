@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A concrete square-root schedule for Remark 4.10, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite-dimensional real Euclidean space with a nonempty closed convex feasible set. Use any upper bound D on feasible distances and a positive common bound L on selected support norms.",
+    "D bounds pairwise distances. L bounds selected norms and must be positive for the rate."
+  ],
+  "representation": [
+    "The upper bound is derived here from the variable-step result. The printed remark gives a qualitative comparison.",
+    "Use the exact history-based policy with the new schedule."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.root_positive": {
+      "header": "theorem root_positive (L : ℝ) (hL : 0 < L) (t : ℕ) :\n    0 < rootSchedule L t",
+      "sha256": "4e63a57966224e6b0361019112e76f4301baa66b86c2366796b3c577355c42b4"
+    },
+    "BanditRL.OnlineSubgradientPolicy.root_antitone": {
+      "header": "theorem root_antitone (L : ℝ) (hL : 0 < L) :\n    Antitone (rootSchedule L)",
+      "sha256": "a37a4c356277c320816480f8cfa5bc5d12bc49502b9d7a9e97d1318f0b21a0c7"
+    },
+    "BanditRL.OnlineSubgradientPolicy.root_regret": {
+      "header": "theorem root_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D L : ℝ) (hL : 0 < L)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (ht : 0 < T) (hx : x₁ ∈ V.carrier)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x-y‖ ≤ D)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hg : LegalFeedback V (rootSchedule L) loss x₁ p T)\n    (hb : ∀ t < T, ‖selected V (rootSchedule L) loss x₁ p t‖ ≤ L)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (rootSchedule L) loss x₁ p u T ≤ rootEstimate D L T",
+      "sha256": "f41e1a5794cbe3c578bfccd805494399500ef9c7561fe7bb95fd74e00a6476d4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRootSchedule.lean": "0721efd4306e14de20a643ef47bf32556649c242b3222f7570a8f82a8ca89ee8"
+  },
+  "blind_packet_sha256": "7ed69433b703a482aa5f81615fbee84411c6de3f1558c65bb0ed0204341625f5",
+  "packet_digests": [
+    "7ed69433b703a482aa5f81615fbee84411c6de3f1558c65bb0ed0204341625f5"
+  ],
+  "reviewed_statement": "theorem root_positive (L : ℝ) (hL : 0 < L) (t : ℕ) :\n    0 < rootSchedule L t\n\ntheorem root_antitone (L : ℝ) (hL : 0 < L) :\n    Antitone (rootSchedule L)\n\ntheorem root_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D L : ℝ) (hL : 0 < L)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (ht : 0 < T) (hx : x₁ ∈ V.carrier)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x-y‖ ≤ D)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hg : LegalFeedback V (rootSchedule L) loss x₁ p T)\n    (hb : ∀ t < T, ‖selected V (rootSchedule L) loss x₁ p t‖ ≤ L)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (rootSchedule L) loss x₁ p u T ≤ rootEstimate D L T",
+  "correspondence": "The estimate is not claimed optimal."
+}

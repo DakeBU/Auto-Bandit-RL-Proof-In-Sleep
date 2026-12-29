@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TIE-OVERFIT-20261222",
+  "route": "reinforcement-learning/appendix-a/tie-overfit",
+  "frontier_cell": "rl-tie-overfit",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, the importance-weighted V loss of Lemma A.19(2), printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "target": "Obtain mean −1 and sample average −2 for one admissible pair on each sample with distinct states.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TieOverfit.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.UniformLoss.tie_loss",
+    "BanditRLProof.RL.UniformLoss.tie_mean",
+    "BanditRLProof.RL.UniformLoss.score_fit"
+  ],
+  "source_assumptions": [
+    "Draw a uniform state and an independent fair binary action. Return to the same state and give reward one. Both actions have the same one-dimensional feature. The policy reads their common score using a preselected rule.",
+    "Binary actions with identical features and reward one.",
+    "Uniform states, independent fair actions and the same state as successor.",
+    "Nonempty sample with distinct states in the repeated-state model."
+  ],
+  "representation": [
+    "The fixed choice is measurable and may use the common score. Every action is greedy, so the greedy inequality holds at every weight.",
+    "Use the uniform state and action law pushed forward by the map that repeats the initial state as successor. Represent each scalar by a one-coordinate Euclidean vector."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the earlier two-point loss examples, internal weight constraints, the uniform binary action law and finite product measures. Use the actual Q residual and admissible weight set. Integrate the two actions at a fixed state and extend the observed action labels along the injective state map."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.UniformLoss.qLoss",
+      "BanditRLProof.RL.UniformLoss.weights",
+      "BanditRLProof.RL.UniformLoss.deviation",
+      "BanditRLProof.RL.UniformLoss.score_selection",
+      "BanditRLProof.RL.UniformLoss.uniformPairs",
+      "BanditRLProof.DiscountedRL.fair_mass",
+      "Function.Injective.extend_apply",
+      "MeasureTheory.integral_prod",
+      "MeasureTheory.integral_map"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.UniformLoss.tie_loss",
+      "BanditRLProof.RL.UniformLoss.tie_mean",
+      "BanditRLProof.RL.UniformLoss.score_fit",
+      "BanditRLProof.RL.UniformLoss.repeatedLaw",
+      "BanditRLProof.RL.UniformLoss.vLoss",
+      "BanditRLProof.RL.UniformLoss.tieFeature",
+      "BanditRLProof.RL.UniformLoss.tiePolicy"
+    ],
+    "known_consumers": [
+      "Tests.TieOverfitCanary.selected",
+      "Tests.TieOverfitCanary.unselected"
+    ],
+    "planned_consumers": [
+      "Exclude all samples with distinct states from any uniform success event with threshold below one."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Set the two weights equal so the scores cancel. After fixing the rule use the observed action labels only to choose the weight."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-tie-overfit",
+    "blind_decoder": "Independent neutral_o reconstructed the four signatures from AH25 with no source identity. The selector is fixed before sampling. Every sample with distinct states admits a common admissible weight giving mean minus one, losses minus two at every observation and absolute deviation one. Packet SHA256 values 6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03",
+    "source_reviewer": "Independent dual_source read printed pp. 96 and 197–198 before comparing the frozen signatures and blind reading. Accepted for tied scores and an allowed score-dependent choice. The example satisfies the stage-local constraints and the greedy inequality at every parameter.",
+    "remaining_semantic_delta": "The fixed choice is measurable and may use the common score. Every action is greedy, so the greedy inequality holds at every weight. Use the uniform state and action law pushed forward by the map that repeats the initial state as successor. Represent each scalar by a one-coordinate Euclidean vector."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This is a stage-local construction in a single transition model. No map transporting policies or guarantees between environments is used.",
+    "focus_targets": [
+      "BanditRLProof.RL.UniformLoss.tie_loss",
+      "BanditRLProof.RL.UniformLoss.tie_mean",
+      "BanditRLProof.RL.UniformLoss.score_fit"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Fit every observed action on distinct states",
+    "banditrlwiki": "no-change-with-reason: the example concerns a fixed rule for resolving tied action scores in RL Appendix A.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A construction with a fixed measurable selector. It makes no realizability claim for an entire learning problem.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TieOverfit",
+      "python -B -m unittest tools.test_book_registry",
+      "With an always-true selector at weight zero, a true action gives minus two and a false action gives zero."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TieOverfit.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-tie-overfit:6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03"
+      ],
+      "expected_information_gain": "Obtain mean −1 and sample average −2 for one admissible pair on each sample with distinct states.",
+      "shared_verified_context_digest": "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The one-dimensional Euclidean norm is the absolute value.",
+      "selection_reason": "Set the two weights equal so the scores cancel. After fixing the rule use the observed action labels only to choose the weight."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.2, the importance-weighted V loss of Lemma A.19(2)",
+        "Tie convention in Chapter 8",
+        "Activation pattern argument"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.UniformLoss.tie_loss",
+        "BanditRLProof.RL.UniformLoss.tie_mean",
+        "BanditRLProof.RL.UniformLoss.score_fit"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

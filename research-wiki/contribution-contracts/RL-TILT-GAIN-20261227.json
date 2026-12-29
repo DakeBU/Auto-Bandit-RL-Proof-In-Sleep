@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TILT-GAIN-20261227",
+  "route": "reinforcement-learning/chapter-10/tilt-gain",
+  "frontier_cell": "rl-tilt-gain",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The action calculation for Lemma 10.7, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "target": "Show the centered partition bound, the exact new-row identity and the two inequalities for the scaled gain.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TiltGain.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.centered_partition_ge_one",
+    "BanditRLProof.PolicyGradient.tilt_gain_exact",
+    "BanditRLProof.PolicyGradient.tilt_gain_sandwich"
+  ],
+  "source_assumptions": [
+    "A softmax row p is tilted to q by exp(cQ) with normalizing sum Z. The signal is centered under p for the two inequalities.",
+    "Center under the old row and evaluate the gain under the new one."
+  ],
+  "representation": [
+    "A return comparison still needs the state weights and the behavior of rows without a tilt.",
+    "No division by a signed multiplier is used."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the online finite entropy sum, uniform-row divergence, softmax normalization, positive partition and the tangent bounds for log and exp."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.tilt_comparator_identity",
+      "BanditRLProof.PolicyGradient.actionKL_nonneg"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.centered_partition_ge_one",
+      "BanditRLProof.PolicyGradient.tilt_gain_exact",
+      "BanditRLProof.PolicyGradient.tilt_gain_sandwich"
+    ],
+    "known_consumers": [
+      "Tests.TiltGainCanary.zero_signal",
+      "Tests.TiltGainCanary.binary_signal",
+      "Tests.TiltGainCanary.zero_gain",
+      "Tests.TiltGainCanary.signed_gain",
+      "Tests.TiltGainCanary.opposite_bound",
+      "Tests.TiltGainCanary.positive_bound"
+    ],
+    "planned_consumers": [
+      "Transfer the gain to the return via the performance difference formula."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the tangent inequality in the centered case of Jensen."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-tilt-gain",
+    "blind_decoder": "Independent neutral_n recovered all twelve formulas, the separate roles of normalization and centering, and the sign of the multiplier. Packet SHA256 values b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac",
+    "source_reviewer": "Independent dual_source checked the two action laws on pp. 126–128. Preserve the order in the cost difference and require the actual tilt before applying the identity to a state.",
+    "remaining_semantic_delta": "A return comparison still needs the state weights and the behavior of rows without a tilt. No division by a signed multiplier is used."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The updated row and the optimal comparator play different roles. A comparator may put zero on actions, and a step at a missing state may fail to tilt its row.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.centered_partition_ge_one",
+      "BanditRLProof.PolicyGradient.tilt_gain_exact",
+      "BanditRLProof.PolicyGradient.tilt_gain_sandwich"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How large is the gain after reweighting?",
+    "banditrlwiki": "no-change-with-reason: The comparison allows zero action masses. The gain bound keeps the possibly signed multiplier. A state must satisfy the tilt before this identity applies there.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A row calculation alone does not prove the full improvement lemma.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TiltGain",
+      "python -B -m unittest tools.test_book_registry",
+      "How does the gain depend on which row supplies the average?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TiltGain.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-tilt-gain:b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac"
+      ],
+      "expected_information_gain": "Show the centered partition bound, the exact new-row identity and the two inequalities for the scaled gain.",
+      "shared_verified_context_digest": "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Multiply by p and sum. The linear part vanishes.",
+      "selection_reason": "Use the tangent inequality in the centered case of Jensen."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The action calculation for Lemma 10.7",
+        "The gain on the next page"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.centered_partition_ge_one",
+        "BanditRLProof.PolicyGradient.tilt_gain_exact",
+        "BanditRLProof.PolicyGradient.tilt_gain_sandwich"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

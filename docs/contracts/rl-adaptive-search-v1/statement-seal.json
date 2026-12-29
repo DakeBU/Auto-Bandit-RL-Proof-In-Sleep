@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, alternative adaptive comparison for Steps 2–4, printed p. 205 / PDF p. 217",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite discrete query space, a measurable search rule and update, measurable key singletons, observable deterministic responses and fresh additive unit Gaussian noise.",
+    "The sums require finite keys, at most b exceptional keys per query, a common reference successor and an absolute mean discrepancy at most delta for all other keys. Initial state law is common."
+  ],
+  "representation": [
+    "The state may retain the entire observation history. Use descending indices with n for a step with n plus one calls remaining.",
+    "Define the probability of identifying a given key by iterated scalar integration. Every compared key has the same query at a fixed state."
+  ],
+  "signatures": {
+    "BanditRLProof.LowerBounds.unit_integrable": {
+      "header": "theorem unit_integrable {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]\n    {f : X → ℝ} (hf : Measurable f) (hb : ∀ x, f x ∈ Set.Icc (0:ℝ) 1) : Integrable f μ",
+      "sha256": "06bdcc955ee9a6085ab7f97d3460c6b9c5a0dbce8707a2e9620a3085a33c46cb"
+    },
+    "BanditRLProof.LowerBounds.recovery_regular": {
+      "header": "theorem recovery_regular :\n  ∀ {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ) (k : A) (n : ℕ),\n    Measurable (recovery D S r k n) ∧ ∀ x, recovery D S r k n x ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "78b4e72a0df4b7e1ac571df1aa424e7652ac16440fec1d8dd7c4ed6f1bf8edbb"
+    },
+    "BanditRLProof.LowerBounds.shift_integral": {
+      "header": "theorem shift_integral (r : ℝ) (f : ℝ → ℝ) (hf : Measurable f) :\n    (∫ z, f (r + z) ∂gaussianReal 0 1) = ∫ y, f y ∂gaussianReal r 1",
+      "sha256": "5711bf242969eed0fa93a795389321696826b6828b8e89dde75172dadc7db899"
+    },
+    "BanditRLProof.LowerBounds.integrated_total": {
+      "header": "theorem integrated_total {A X : Type*} [Fintype A] [MeasurableSpace X]\n    (ν : Measure X) [IsProbabilityMeasure ν] (f : A → X → ℝ)\n    (hf : ∀ k, Measurable (f k)) (hb : ∀ k x, f k x ∈ Set.Icc (0:ℝ) 1)\n    (B : ℝ) (h : ∀ x, (∑ k, f k x) ≤ B) :\n    (∑ k, ∫ x, f k x ∂ν) ≤ B",
+      "sha256": "ace8ba15d39f2c1098da3c227d5354161af97cb8958dfb118c4abce34f023f46"
+    },
+    "BanditRLProof.LowerBounds.search_step": {
+      "header": "theorem search_step {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ)\n    (k : A) (n : ℕ) (x : X) (y : Y) (t δ : ℝ)\n    (hs : S k (D.ask n x) = y) (hr : |r k (D.ask n x) - t| ≤ δ) :\n    recovery D S r k (n+1) x ≤\n      (∫ z, recovery D S r k n (D.move n x y (t+z)) ∂gaussianReal 0 1) + δ/2",
+      "sha256": "9dc838d2a91c4eeeb1caf98e9c5f18204af36efc98e10a3fb062957e3ab39b8a"
+    },
+    "BanditRLProof.LowerBounds.adaptive_sum": {
+      "header": "theorem adaptive_sum :\n  ∀ {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q] [Fintype A]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ)\n    (s₀ : Q → Y) (r₀ : Q → ℝ) (E : Q → Finset A) (b : ℕ) (δ : ℝ),\n    0 ≤ δ → (∀ q, (E q).card ≤ b) →\n    (∀ q k, k ∉ E q → S k q = s₀ q ∧ |r k q - r₀ q| ≤ δ) →\n    ∀ (n : ℕ) (x : X), (∑ k, recovery D S r k n x) ≤\n      1 + n * ((b:ℝ) + Fintype.card A * (δ/2))",
+      "sha256": "35a05e825af5d8b362fc1148b1dc18d701408f5c78b2eb3751d29780ef21d760"
+    },
+    "BanditRLProof.LowerBounds.seeded_sum": {
+      "header": "theorem seeded_sum :\n  ∀ {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q] [Fintype A]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ)\n    (s₀ : Q → Y) (r₀ : Q → ℝ) (E : Q → Finset A) (b : ℕ) (δ : ℝ),\n    0 ≤ δ → (∀ q, (E q).card ≤ b) →\n    (∀ q k, k ∉ E q → S k q = s₀ q ∧ |r k q - r₀ q| ≤ δ) →\n    ∀ (n : ℕ) (ν : Measure X) [IsProbabilityMeasure ν],\n      (∑ k, ∫ x, recovery D S r k n x ∂ν) ≤\n        1 + n * ((b:ℝ) + Fintype.card A * (δ/2))",
+      "sha256": "f2a7d3dc22b2c3a22b7fcde08ff7e946fc085bd8b13130b2b881970de602551f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/LowerBounds/AdaptiveSearch.lean": "ed90c82f82059273fa99fdc9a7a9fd4855e2e62786683a12d0dc269d3791841d"
+  },
+  "blind_packet_sha256": "cd0d9bfb327fafe62a4e8248f429100173161fb3e262101c8865fc3a95a88d39",
+  "packet_digests": [
+    "cd0d9bfb327fafe62a4e8248f429100173161fb3e262101c8865fc3a95a88d39"
+  ],
+  "reviewed_statement": "structure SearchRule (A Q Y X : Type*) [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] where\n  ask : ℕ → X → Q\n  move : ℕ → X → Y → ℝ → X\n  guess : X → A\n  ask_meas : ∀ n, Measurable (ask n)\n  move_meas : ∀ n, Measurable (fun z : X × Y × ℝ => move n z.1 z.2.1 z.2.2)\n  guess_meas : Measurable guess\n\ndef recovery {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] (D : SearchRule A Q Y X)\n    (S : A → Q → Y) (r : A → Q → ℝ) (k : A) : ℕ → X → ℝ\n  | 0, x => if D.guess x = k then 1 else 0\n  | n+1, x =>\n    let q := D.ask n x\n    ∫ z, recovery D S r k n (D.move n x (S k q) (r k q + z)) ∂gaussianReal 0 1\n\ndef regularTarget : Prop :=\n  ∀ {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ) (k : A) (n : ℕ),\n    Measurable (recovery D S r k n) ∧ ∀ x, recovery D S r k n x ∈ Set.Icc (0:ℝ) 1\n\ndef adaptiveTarget : Prop :=\n  ∀ {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q] [Fintype A]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ)\n    (s₀ : Q → Y) (r₀ : Q → ℝ) (E : Q → Finset A) (b : ℕ) (δ : ℝ),\n    0 ≤ δ → (∀ q, (E q).card ≤ b) →\n    (∀ q k, k ∉ E q → S k q = s₀ q ∧ |r k q - r₀ q| ≤ δ) →\n    ∀ (n : ℕ) (x : X), (∑ k, recovery D S r k n x) ≤\n      1 + n * ((b:ℝ) + Fintype.card A * (δ/2))\n\ndef seedTarget : Prop :=\n  ∀ {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q] [Fintype A]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ)\n    (s₀ : Q → Y) (r₀ : Q → ℝ) (E : Q → Finset A) (b : ℕ) (δ : ℝ),\n    0 ≤ δ → (∀ q, (E q).card ≤ b) →\n    (∀ q k, k ∉ E q → S k q = s₀ q ∧ |r k q - r₀ q| ≤ δ) →\n    ∀ (n : ℕ) (ν : Measure X) [IsProbabilityMeasure ν],\n      (∑ k, ∫ x, recovery D S r k n x ∂ν) ≤\n        1 + n * ((b:ℝ) + Fintype.card A * (δ/2))",
+  "correspondence": "The sum over keys is bounded at a fixed state and under a common initial law. No per-key upper bound is claimed."
+}

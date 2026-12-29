@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, a replacement for the Q bound of Lemma A.19(1), printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix one stage and draw m independent transitions from the same law. Use weights with norm at most W and every absolute score at most H, unit-bounded features, rewards in the unit interval and measurable residuals.",
+    "Nonempty actions, unit feature bound, rewards in the unit interval and measurable residuals for every admissible pair."
+  ],
+  "representation": [
+    "This is a sufficient replacement for A.19(1). It allows a supremum on any nonempty action set and recovers the book residual at attained maxima. The conclusion supplies a measurable event without assuming measurability of an uncountable supremum.",
+    "For any probability law on transitions assume that the admissible losses are measurable. The finite net event witnesses the conclusion for an uncountable class."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.q_uniform": {
+      "header": "theorem q_uniform :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (φ : S → A → EuclideanSpace ℝ (Fin d)) (r : S → A → ℝ)\n    (ν : Measure (S × A × S)) [IsProbabilityMeasure ν] (W H p : ℝ) (m : ℕ),\n    0 ≤ W → 1 ≤ H → 0 < p → p < 1 → 0 < m →\n    (∀ s a, ‖φ s a‖ ≤ 1) → (∀ s a, r s a ∈ Icc 0 1) →\n    let C := weights φ W H\n    (∀ u ∈ C, ∀ v ∈ C, Measurable (qLoss φ r u v)) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    ∃ E : Set (Fin m → S × A × S), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ D ∈ E, (⨆ u : ↥C, ⨆ v : ↥C, deviation ν (qLoss φ r u.val v.val) D) ≤\n        qRadius d m W H p",
+      "sha256": "33719005cb520e94bbd06c51f7de7bb7ebfc4587283b913d9c8046313870f83d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/QUniform.lean": "12a403604798ae6ebc9640825e6d560a4750b7b9ba2ae65963eb292e8ce348f2"
+  },
+  "blind_packet_sha256": "7f896bd78f787c1f4c0c377cf75b27f17e879c3bbf408c02a4f61e1732a5f1cc",
+  "packet_digests": [
+    "7f896bd78f787c1f4c0c377cf75b27f17e879c3bbf408c02a4f61e1732a5f1cc"
+  ],
+  "reviewed_statement": "def qRadius (d m : ℕ) (W H p : ℝ) : ℝ :=\n  3 * H * Real.sqrt (2 * (2 * (d:ℝ) * Real.log (1 + 4 * W * m) +\n    Real.log (2 / p)) / m) + 2 / m\n\ndef qUniformTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (φ : S → A → EuclideanSpace ℝ (Fin d)) (r : S → A → ℝ)\n    (ν : Measure (S × A × S)) [IsProbabilityMeasure ν] (W H p : ℝ) (m : ℕ),\n    0 ≤ W → 1 ≤ H → 0 < p → p < 1 → 0 < m →\n    (∀ s a, ‖φ s a‖ ≤ 1) → (∀ s a, r s a ∈ Icc 0 1) →\n    let C := weights φ W H\n    (∀ u ∈ C, ∀ v ∈ C, Measurable (qLoss φ r u v)) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    ∃ E : Set (Fin m → S × A × S), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ D ∈ E, (⨆ u : ↥C, ⨆ v : ↥C, deviation ν (qLoss φ r u.val v.val) D) ≤\n        qRadius d m W H p",
+  "correspondence": "A corrected sufficient bound for A.19(1). Its explicit constants differ from the statement on p. 197. There is no conclusion for the V loss."
+}

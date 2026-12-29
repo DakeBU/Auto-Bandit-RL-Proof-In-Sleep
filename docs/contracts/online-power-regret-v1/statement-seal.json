@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.4 and both regret inequalities at the top of printed page 117, printed p. 117 / PDF p. 129",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Conjugate exponents p and q with q at least two, positive scale and finite real inner product columns.",
+    "A nonnegative uniform bound on observed squared block features for the second estimate only. Arbitrary labels and fixed comparator."
+  ],
+  "representation": [
+    "Index decisions from zero with a strictly preceding score. The chosen absolute-loss slope at a tie is zero.",
+    "The maximum can be any valid bound. The empty horizon is evaluated directly."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.block_holder": {
+      "header": "theorem block_holder {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p q : ℝ} (hpq : Real.HolderConjugate p q) (X U : I → E) :\n    paired X U ≤ blockSize q X * blockSize p U",
+      "sha256": "3a1c12fd09a3e30668acf1e2c4aeb4ce81433e240c463f908f427fc830876e61"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.block_end": {
+      "header": "theorem block_end {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p q α : ℝ} (hpq : Real.HolderConjugate p q) (ha : 0 < α)\n    (X U : I → E) (T : ℕ) (ht : T ≠ 0) :\n    blockPotential q α U X T ≤ α * Real.sqrt T / 2 * (blockSize p U)^2",
+      "sha256": "04daa2f25d6ef25915491d9f57aeb98204fe8c204ab191b16f0ac50240731766"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.block_change": {
+      "header": "theorem block_change {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {q : ℝ} (hq : 2 ≤ q) (α : ℝ) (Z : ℕ → I → E) (y : ℕ → ℝ) (k : ℕ) :\n    let θ := groupScore q α Z y\n    (blockSize q (θ (k+1) - θ k))^2 ≤ (blockSize q (Z k))^2",
+      "sha256": "62da058cc01ffab63d80fe0f171615f9931b7283c9d6caafa7fe06e58516c100"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.block_step": {
+      "header": "theorem block_step {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {q α : ℝ} (hq : 2 ≤ q) (ha : 0 < α) (Z : ℕ → I → E) (y : ℕ → ℝ)\n    (U : I → E) (k : ℕ) :\n    let θ := groupScore q α Z y\n    let D := fun t : ℕ => blockPotential q α U (θ t) t\n    paired (θ k - θ (k+1)) (groupPlay q α k (θ k) - U) ≤\n      D (k+1) - D k + q/(2*α) * ((blockSize q (Z k))^2 / Real.sqrt ((k:ℝ)+1))",
+      "sha256": "ec9f0176b17f259ab53d3fd1952cc0b5a1baa024f32a018fa9b847de40b92602"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_regret": {
+      "header": "theorem power_regret :\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p q α : ℝ}, Real.HolderConjugate p q → 2 ≤ q → 0 < α →\n    ∀ (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (T : ℕ),\n      groupGap q α Z y U T ≤ α * Real.sqrt T / 2 * (blockSize p U)^2 +\n        q / (2*α) * ∑ k ∈ range T, (blockSize q (Z k))^2 / Real.sqrt ((k:ℝ)+1)",
+      "sha256": "26a42c9be37951c25c749faf014482361b8db5abb852764f4bf836a16891880b"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.feature_maximum": {
+      "header": "theorem feature_maximum {q α M : ℝ} (hq : 0 ≤ q) (ha : 0 < α) (hm : 0 ≤ M)\n    (T : ℕ) (v : ℕ → ℝ) (hv : ∀ k < T, v k ≤ M) :\n    q/(2*α) * (∑ k ∈ range T, v k / Real.sqrt ((k:ℝ)+1)) ≤ q * Real.sqrt T / α * M",
+      "sha256": "4983c31a4ca666c59fc827093be95be5db12a21e29a66dcbb575a57490bc02cc"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_maximum": {
+      "header": "theorem power_maximum :\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p q α M : ℝ}, Real.HolderConjugate p q → 2 ≤ q → 0 < α → 0 ≤ M →\n    ∀ (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (T : ℕ),\n      (∀ k < T, (blockSize q (Z k))^2 ≤ M) →\n      groupGap q α Z y U T ≤ α * Real.sqrt T / 2 * (blockSize p U)^2 +\n        q * Real.sqrt T / α * M",
+      "sha256": "3073a20c02fdec72f701660653f2c5deb9f7573d576facf56dc2564733a8e5c5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePowerRegret.lean": "e030872c21dcfce3c50d4b82d27a7cbd9696d5b4daaeb5d8928901f30e00b02e"
+  },
+  "blind_packet_sha256": "f7775031ae95f80f537f945cdb22e6037befb94d4913c3a85c1e082abdcd9530",
+  "packet_digests": [
+    "f7775031ae95f80f537f945cdb22e6037befb94d4913c3a85c1e082abdcd9530"
+  ],
+  "reviewed_statement": "def blockPotential {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (q α : ℝ) (U X : I → E) (k : ℕ) :=\n  paired X U - (blockSize q X)^2 / (2 * α * Real.sqrt k)\n\ndef powerRegretTarget : Prop :=\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p q α : ℝ}, Real.HolderConjugate p q → 2 ≤ q → 0 < α →\n    ∀ (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (T : ℕ),\n      groupGap q α Z y U T ≤ α * Real.sqrt T / 2 * (blockSize p U)^2 +\n        q / (2*α) * ∑ k ∈ range T, (blockSize q (Z k))^2 / Real.sqrt ((k:ℝ)+1)\n\ndef powerMaximumTarget : Prop :=\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p q α M : ℝ}, Real.HolderConjugate p q → 2 ≤ q → 0 < α → 0 ≤ M →\n    ∀ (Z : ℕ → I → E) (y : ℕ → ℝ) (U : I → E) (T : ℕ),\n      (∀ k < T, (blockSize q (Z k))^2 ≤ M) →\n      groupGap q α Z y U T ≤ α * Real.sqrt T / 2 * (blockSize p U)^2 +\n        q * Real.sqrt T / α * M",
+  "correspondence": "Both estimates at the top of page 117 with their original constants. The scalar comparison also bounds the weighted right side by the second one."
+}

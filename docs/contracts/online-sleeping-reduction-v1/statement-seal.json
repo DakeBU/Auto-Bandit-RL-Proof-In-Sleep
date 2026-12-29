@@ -1,0 +1,56 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 12.2, Theorem 12.13, Remarks 12.14–15 and Problem 12.3, printed p. 202 / PDF p. 214",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=214"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Nonnegative base weights determined by strict past feedback. Finite experts and at least one active expert each round.",
+    "Provide an active fallback law before the loss. Use the loss span only on active coordinates.",
+    "Theorem 12.13 uses binary activity and nonnegative comparator weights."
+  ],
+  "representation": [
+    "Fractional confidence is a separate exercise extension. Masks are checked up to the horizon. The fallback law is supplied on every round and used only at zero mass.",
+    "The linear identity holds algebraically for all real weights. A simplex guarantee transfers only on the simplex.",
+    "The uniform law on positive coordinates is defined for any mask. The equivalence with existence of an arbitrary active law requires a nonnegative mask."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.sleep_past": {
+      "header": "theorem sleep_past (t : ℕ) (a' q' g' : ℕ → Fin d → ℝ)\n    (h : ∀ j < t, a j = a' j ∧ q j = q' j ∧ g j = g' j) :\n    proposal A a q g t = proposal A a' q' g' t ∧\n    (a t = a' t → q t = q' t → activePlay A a q g t = activePlay A a' q' g' t)",
+      "sha256": "02675bf7201dc260b7ae8f75143b3d4bd6d6f551fc111280e6f803b119176a9b"
+    },
+    "BanditRL.OnlineExperts.uniform_active_iff": {
+      "header": "theorem uniform_active_iff (b : Fin d → ℝ) :\n    (∃ i, 0 < b i) ↔ activeLaw b (uniformActive b)",
+      "sha256": "850f7de413c306ea58b564aee250c5972c917d36b08cb88430fe6573ae3f03b2"
+    },
+    "BanditRL.OnlineExperts.sleep_range": {
+      "header": "theorem sleep_range {T : ℕ} (ha : ∀ t < T, ∀ i, a t i ∈ Set.Icc (0:ℝ) 1)\n    (hq : ∀ t < T, activeLaw (a t) (q t))\n    (R : ℝ) (hr : 0 ≤ R) (hs : ∀ t < T, spread (a t) (g t) R) :\n    ∀ t < T, ∀ i, |observed A a q g t i| ≤ R",
+      "sha256": "d386ee476d77273354e07a86b9cb8a58f284caf3e676654901a15cc669fe17b6"
+    },
+    "BanditRL.OnlineExperts.sleep_equal": {
+      "header": "theorem sleep_equal {T : ℕ} (hz : ∀ t h i, 0 ≤ A t h i)\n    (ha : ∀ t < T, ∀ i, a t i ∈ Set.Icc (0:ℝ) 1)\n    (hq : ∀ t < T, activeLaw (a t) (q t)) (u : Fin d → ℝ) :\n    let y := observed A a q g\n    let z := proposal A a q g\n    sleepingRegret a g (activePlay A a q g) u T =\n      (∑ t ∈ range T, ∑ i, y t i * (z t i - u i)) ∧\n    sleepingRegret a g (activePlay A a q g) u T = comparatorRegret (expertLoss y) z u T",
+      "sha256": "547d8539065be90f7db808507f2175c3901e09cd3f7e740fd5ff651edf24577a"
+    },
+    "BanditRL.OnlineExperts.sleep_transfer": {
+      "header": "theorem sleep_transfer {T : ℕ} (hz : ∀ t h i, 0 ≤ A t h i)\n    (ha : ∀ t < T, ∀ i, a t i ∈ Set.Icc (0:ℝ) 1)\n    (hq : ∀ t < T, activeLaw (a t) (q t))\n    (B : (Fin d → ℝ) → ℝ)\n    (hb : ∀ u : Fin d → ℝ, (∀ i, 0 ≤ u i) →\n      comparatorRegret (expertLoss (observed A a q g)) (proposal A a q g) u T ≤ B u) :\n    ∀ u : Fin d → ℝ, (∀ i, 0 ≤ u i) →\n      sleepingRegret a g (activePlay A a q g) u T ≤ B u",
+      "sha256": "3e7494eecf748442774c32793a69640b28433efb4185a3720d9a0fece7f0251d"
+    },
+    "BanditRL.OnlineExperts.simplex_sleep": {
+      "header": "theorem simplex_sleep {T : ℕ} (hz : ∀ t h, A t h ∈ stdSimplex ℝ (Fin d))\n    (ha : ∀ t < T, ∀ i, a t i ∈ Set.Icc (0:ℝ) 1)\n    (hq : ∀ t < T, activeLaw (a t) (q t)) :\n    (∀ t < T, activeLaw (a t) (activePlay A a q g t)) ∧\n    ∀ B : (Fin d → ℝ) → ℝ,\n      (∀ u ∈ stdSimplex ℝ (Fin d),\n        comparatorRegret (expertLoss (observed A a q g)) (proposal A a q g) u T ≤ B u) →\n      ∀ u ∈ stdSimplex ℝ (Fin d), sleepingRegret a g (activePlay A a q g) u T ≤ B u",
+      "sha256": "12ea4bece497cee49b8cd9ed4dfdfed84069b21f69e829edc89cc1510534d12f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSleepingReduction.lean": "e8a11f121659e39c651afc26fd516ca3b99c94483980d8de4834f8d86ac96126"
+  },
+  "blind_packet_sha256": "cd0133ea7caece933f43838a8796c1f9773c7aac9318abb94b870448f58e2d63",
+  "packet_digests": [
+    "cd0133ea7caece933f43838a8796c1f9773c7aac9318abb94b870448f58e2d63",
+    "3be3b041994463e0ab5ab54fcd2213447ae35b44dcb6f8ef53f8a1c36792161b"
+  ],
+  "reviewed_statement": "def sleepTarget : Prop :=\n  (∀ t h i, 0 ≤ A t h i) →\n  ∀ T : ℕ, (∀ t < T, ∀ i, a t i ∈ Set.Icc (0:ℝ) 1) →\n    (∀ t < T, ∃ i, 0 < a t i) → (∀ t < T, activeLaw (a t) (q t)) →\n    let p := activePlay A a q g\n    let z := proposal A a q g\n    let y := observed A a q g\n    (∀ t (a' q' g' : ℕ → Fin d → ℝ), (∀ j < t, a j = a' j ∧ q j = q' j ∧ g j = g' j) →\n      z t = proposal A a' q' g' t ∧ (a t = a' t → q t = q' t → p t = activePlay A a' q' g' t)) ∧\n    (∀ t < T, activeLaw (a t) (p t) ∧\n      (∀ i, y t i = a t i * (g t i - expertLoss g t (p t))) ∧\n      (∑ i, y t i * z t i) = 0) ∧\n    (∀ R : ℝ, 0 ≤ R → (∀ t < T, spread (a t) (g t) R) → ∀ t < T, ∀ i, |y t i| ≤ R) ∧\n    (∀ u : Fin d → ℝ, (∀ i, 0 ≤ u i) →\n      sleepingRegret a g p u T = (∑ t ∈ range T, ∑ i, y t i * (z t i - u i)) ∧\n      sleepingRegret a g p u T = comparatorRegret (expertLoss y) z u T) ∧\n    (∀ B : (Fin d → ℝ) → ℝ,\n      (∀ u : Fin d → ℝ, (∀ i, 0 ≤ u i) → comparatorRegret (expertLoss y) z u T ≤ B u) →\n      ∀ u : Fin d → ℝ, (∀ i, 0 ≤ u i) → sleepingRegret a g p u T ≤ B u) ∧\n    (∀ i, sleepingRegret a g p (fun j => if j = i then 1 else 0) T =\n      ∑ t ∈ range T, a t i * (expertLoss g t (p t) - g t i)) ∧\n    ((∀ t < T, ∀ i, a t i = 1) → ∀ u ∈ stdSimplex ℝ (Fin d),\n      sleepingRegret a g p u T = comparatorRegret (expertLoss g) p u T)\n\ndef restrictedTarget : Prop :=\n  (∀ b : Fin d → ℝ, (∃ i, 0 < b i) ↔ activeLaw b (uniformActive b)) ∧\n  (∀ b : Fin d → ℝ, (∀ i, 0 ≤ b i) →\n    ((∃ i, 0 < b i) ↔ ∃ p, activeLaw b p)) ∧\n  (∀ T : ℕ, (∀ t h, A t h ∈ stdSimplex ℝ (Fin d)) →\n    (∀ t < T, ∀ i, a t i ∈ Set.Icc (0:ℝ) 1) →\n    (∀ t < T, activeLaw (a t) (q t)) →\n    let p := activePlay A a q g\n    let z := proposal A a q g\n    let y := observed A a q g\n    (∀ t < T, activeLaw (a t) (p t)) ∧\n    ∀ B : (Fin d → ℝ) → ℝ,\n      (∀ u ∈ stdSimplex ℝ (Fin d), comparatorRegret (expertLoss y) z u T ≤ B u) →\n      ∀ u ∈ stdSimplex ℝ (Fin d), sleepingRegret a g p u T ≤ B u)",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The counterexample and branch repair are separately reconstructed when present."
+}

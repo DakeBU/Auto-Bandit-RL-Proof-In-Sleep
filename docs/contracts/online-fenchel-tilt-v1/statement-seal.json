@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.26, existence and uniqueness step under global quadratic support, printed p. 73 / PDF p. 85",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let f be proper, closed and convex on a finite-dimensional real inner product space. Assume at least one subgradient exists. For a norm p and positive μ, require every subgradient to give a quadratic lower bound against every comparison point.",
+    "Proper f.",
+    "Proper objective with global quadratic supports and positive μ.",
+    "Proper closed convex objective, nonempty subgradient domain, positive μ and global quadratic supports."
+  ],
+  "representation": [
+    "This is the attainment step of the global quadratic support formulation. It requires no convexity of the set of supported points.",
+    "Global quadratic support compares a supported point with every comparison point. This is an explicit intermediate property. Properness, closedness, convexity, positive curvature and the existence of one support are retained in the main target."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.support_iff_tilt": {
+      "header": "theorem support_iff_tilt {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {f : E → EReal} (hf : SourceProper f) (x u : E) :\n    u ∈ SourceSubdifferential f x ↔\n      (inner ℝ u x : EReal) - f x = fenchelConjugate f u",
+      "sha256": "5e888582c3f508b751b999ddec67c7eacb746c89590c9f00abafa3bddcc23d2a"
+    },
+    "BanditRL.OnlineConvex.support_distance": {
+      "header": "theorem support_distance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) {f : E → EReal}\n    (hf : SourceProper f) {μ : ℝ} (hm : 0 < μ) (hq : quadraticSupports p f μ)\n    {x y u v : E} (hx : u ∈ SourceSubdifferential f x) (hy : v ∈ SourceSubdifferential f y) :\n    p (x-y) ≤ (1/μ) * dualSize p (u-v)",
+      "sha256": "a0ce1725995e4943ba2b12eb7138d6dc9282c4153574b63fb0e8db2721c90f6d"
+    },
+    "BanditRL.OnlineConvex.tilted_maximum": {
+      "header": "theorem tilted_maximum :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (f : E → EReal) (μ : ℝ),\n    SourceProper f → SourceClosed f → IsConvexExtended f → 0 < μ →\n    (∃ x, (SourceSubdifferential f x).Nonempty) →\n    quadraticSupports p f μ → ∀ u : E,\n      (∃ a : ℝ, fenchelConjugate f u = (a : EReal)) ∧\n      ∃! x : E, (inner ℝ u x : EReal) - f x = fenchelConjugate f u",
+      "sha256": "3092eb15e9ec39f61b6565eb8a39b909902285f203ce9c72c06a0ad5c993c33b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelTilt.lean": "89bce9507dccaf8ee269c19a81f8fe8c48eede93d1b0010542d1a05aabc76f41"
+  },
+  "blind_packet_sha256": "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c",
+  "packet_digests": [
+    "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c"
+  ],
+  "reviewed_statement": "def quadraticSupports {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (p : E → ℝ) (f : E → EReal) (μ : ℝ) : Prop :=\n  ∀ x u : E, u ∈ SourceSubdifferential f x → ∀ y : E,\n    f x + ((inner ℝ u (y-x) + μ/2 * p (y-x)^2 : ℝ) : EReal) ≤ f y\n\ndef tiltTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (f : E → EReal) (μ : ℝ),\n    SourceProper f → SourceClosed f → IsConvexExtended f → 0 < μ →\n    (∃ x, (SourceSubdifferential f x).Nonempty) →\n    quadraticSupports p f μ → ∀ u : E,\n      (∃ a : ℝ, fenchelConjugate f u = (a : EReal)) ∧\n      ∃! x : E, (inner ℝ u x : EReal) - f x = fenchelConjugate f u",
+  "correspondence": "Global support to finite attained conjugacy. The separate carrier module proves how the stronger comparison follows from strong convexity on the convex subgradient domain."
+}

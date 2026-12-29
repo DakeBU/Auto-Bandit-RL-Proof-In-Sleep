@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.9 and the direction bound, printed p. 117 / PDF p. 129",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=129"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The current vector is square integrable on the full space and known at the conditioning level. The draw is measurable up to null sets on the full space and its squared error has a conditional cap.",
+    "Only the last two bounds use conditional unbiasedness. The reference is known at the conditioning level. The random direction is measurable on the full space up to null sets."
+  ],
+  "representation": [
+    "The assumptions here have to be verified for any particular gradient estimator.",
+    "Combine the error and the known signal in the space of square integrable random variables."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.oracle_square": {
+      "header": "theorem oracle_square {Ω : Type*} [mΩ : MeasurableSpace Ω] {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (v g : Ω → E)\n    (hv : StronglyMeasurable[m] v) (hs : MemLp v 2 μ)\n    (hg : AEStronglyMeasurable[mΩ] g μ) (σ : ℝ)\n    (hb : noiseBound (mΩ := mΩ) μ m (fun w => g w - v w) σ) :\n    MemLp g 2 μ",
+      "sha256": "464b1b80b69359e09d39aebdbfca36dc16f5de9594fdeada0201a055219ccf63"
+    },
+    "BanditRLProof.PolicyGradient.conditional_oracle": {
+      "header": "theorem conditional_oracle {Ω : Type*} [mΩ : MeasurableSpace Ω] {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (v g : Ω → E)\n    (hv : StronglyMeasurable[m] v) (hs : MemLp v 2 μ)\n    (hg : AEStronglyMeasurable[mΩ] g μ) (σ : ℝ)\n    (hb : noiseBound (mΩ := mΩ) μ m (fun w => g w - v w) σ)\n    (hu : μ[g | m] =ᵐ[μ] v) :\n    MemLp g 2 μ ∧\n      (μ[fun w => inner ℝ (v w) (g w) | m] =ᵐ[μ] fun w => ‖v w‖^2) ∧\n      (μ[fun w => ‖g w‖^2 | m] ≤ᵐ[μ] fun w => ‖v w‖^2 + σ^2)",
+      "sha256": "eb765675d1991ba598143579797d3b7ef445b08b0753f850ffd46fb4b9ccaff8"
+    },
+    "BanditRLProof.PolicyGradient.oracle_energy": {
+      "header": "theorem oracle_energy {Ω : Type*} [mΩ : MeasurableSpace Ω] {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (v g : Ω → E)\n    (hv : StronglyMeasurable[m] v) (hs : MemLp v 2 μ)\n    (hg : AEStronglyMeasurable[mΩ] g μ) (σ : ℝ)\n    (hb : noiseBound (mΩ := mΩ) μ m (fun w => g w - v w) σ)\n    (hu : μ[g | m] =ᵐ[μ] v) :\n    (∫ w, ‖g w‖^2 ∂μ) ≤ (∫ w, ‖v w‖^2 ∂μ) + σ^2",
+      "sha256": "86343811627182b549ddd97a62774be115969cb8b1a7b810b13da64214b2507d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OracleEnergy.lean": "34cc7e6514235785361021883baeea1298f9174241825fd7bc41e2116110d845"
+  },
+  "blind_packet_sha256": "b8924cbdfa2874a8dcd5dc137ba7fe39fd1db88d516288ef008a6858a3153272",
+  "packet_digests": [
+    "b8924cbdfa2874a8dcd5dc137ba7fe39fd1db88d516288ef008a6858a3153272"
+  ],
+  "reviewed_statement": "theorem oracle_square {Ω : Type*} [mΩ : MeasurableSpace Ω] {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (v g : Ω → E)\n    (hv : StronglyMeasurable[m] v) (hs : MemLp v 2 μ)\n    (hg : AEStronglyMeasurable[mΩ] g μ) (σ : ℝ)\n    (hb : noiseBound (mΩ := mΩ) μ m (fun w => g w - v w) σ) :\n    MemLp g 2 μ\n\ntheorem conditional_oracle {Ω : Type*} [mΩ : MeasurableSpace Ω] {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (v g : Ω → E)\n    (hv : StronglyMeasurable[m] v) (hs : MemLp v 2 μ)\n    (hg : AEStronglyMeasurable[mΩ] g μ) (σ : ℝ)\n    (hb : noiseBound (mΩ := mΩ) μ m (fun w => g w - v w) σ)\n    (hu : μ[g | m] =ᵐ[μ] v) :\n    MemLp g 2 μ ∧\n      (μ[fun w => inner ℝ (v w) (g w) | m] =ᵐ[μ] fun w => ‖v w‖^2) ∧\n      (μ[fun w => ‖g w‖^2 | m] ≤ᵐ[μ] fun w => ‖v w‖^2 + σ^2)\n\ntheorem oracle_energy {Ω : Type*} [mΩ : MeasurableSpace Ω] {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (v g : Ω → E)\n    (hv : StronglyMeasurable[m] v) (hs : MemLp v 2 μ)\n    (hg : AEStronglyMeasurable[mΩ] g μ) (σ : ℝ)\n    (hb : noiseBound (mΩ := mΩ) μ m (fun w => g w - v w) σ)\n    (hu : μ[g | m] =ᵐ[μ] v) :\n    (∫ w, ‖g w‖^2 ∂μ) ≤ (∫ w, ‖v w‖^2 ∂μ) + σ^2",
+  "correspondence": "The moment bounds do not certify any particular sampling algorithm."
+}

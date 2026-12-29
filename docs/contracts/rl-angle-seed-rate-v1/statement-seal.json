@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using an independent seed for angular decisions, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A rule on m angle pairs uses the same seed throughout the run and chooses actions measurably in that seed at every fixed history. Its seed law is independent of the uniform angular prior. Take m to be the integer part of d/2.",
+    "The seed has one fixed probability law and the parameter prior is common to all seeds."
+  ],
+  "representation": [
+    "The result is for a specified sign experiment and measurable seeded angular rules. The Euclidean instance, noise assumptions and representation of general policies still require separate checks.",
+    "The outer mean averages the seeded risk over the constructed parameter distribution."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.random_angle_rate": {
+      "header": "theorem random_angle_rate {Ω : Type*} [MeasurableSpace Ω] (d n : ℕ)\n    (hd : 2 ≤ d) (hn : 1 ≤ n) (ht : (d:ℝ)^2 ≤ 16*n)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin (d/2) → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h)) :\n    (d:ℝ)*Real.sqrt n/20 ≤ (∫ θ, ∫ ω, angleRisk (A ω) θ n ∂ν ∂angularPrior (d/2))",
+      "sha256": "175c74de8a98746280c2aa7ce4f350ddf737721fa8bcf43aacc7199e4aca04a4"
+    },
+    "BanditRLProof.RL.AngularLower.random_angle_book_constant": {
+      "header": "theorem random_angle_book_constant {Ω : Type*} [MeasurableSpace Ω] (d n : ℕ)\n    (hd : 2 ≤ d) (hn : max (256:ℝ) ((d:ℝ)^2/16) ≤ n)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin (d/2) → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h)) :\n    (d:ℝ)*Real.sqrt n/2500 ≤ (∫ θ, ∫ ω, angleRisk (A ω) θ n ∂ν ∂angularPrior (d/2))",
+      "sha256": "9d292f312857c6fb1552699fede441bc4e121a7f7946e54a3dddbef5d21f789d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AngleSeedRate.lean": "3002c050818f815253be274ca1379c215b622ec81da2f128a28d5eaa792a8967"
+  },
+  "blind_packet_sha256": "0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92",
+  "packet_digests": [
+    "0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92"
+  ],
+  "reviewed_statement": "theorem random_angle_rate {Ω : Type*} [MeasurableSpace Ω] (d n : ℕ)\n    (hd : 2 ≤ d) (hn : 1 ≤ n) (ht : (d:ℝ)^2 ≤ 16*n)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin (d/2) → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h)) :\n    (d:ℝ)*Real.sqrt n/20 ≤ (∫ θ, ∫ ω, angleRisk (A ω) θ n ∂ν ∂angularPrior (d/2))\n\ntheorem random_angle_book_constant {Ω : Type*} [MeasurableSpace Ω] (d n : ℕ)\n    (hd : 2 ≤ d) (hn : max (256:ℝ) ((d:ℝ)^2/16) ≤ n)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin (d/2) → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h)) :\n    (d:ℝ)*Real.sqrt n/2500 ≤ (∫ θ, ∫ ω, angleRisk (A ω) θ n ∂ν ∂angularPrior (d/2))",
+  "correspondence": "The proof handles measurable rules in the sign experiment."
+}

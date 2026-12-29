@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, combining the two success events, printed p. 32 / PDF p. 44",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+    "The first lemma only assumes marginal probability bounds. The deterministic lemma concerns a positive finite length."
+  ],
+  "representation": [
+    "The averaging step applies to risks as real numbers. It does not assume that predictors can be averaged.",
+    "The validation success set is a measurable subset of the whole product space."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.two_success_events": {
+      "header": "theorem two_success_events {Ω Y : Type*} [MeasurableSpace Ω] [MeasurableSpace Y]\n    (P : Measure Ω) [IsProbabilityMeasure P] (Q : Measure Y) [IsProbabilityMeasure Q]\n    (A : Set Ω) (B : Set (Ω × Y)) (ha : MeasurableSet A) (hb : MeasurableSet B)\n    (δ : ℝ) (hu : 1 - δ ≤ P.real A) (hv : 1 - δ ≤ (P.prod Q).real B) :\n    MeasurableSet (Prod.fst ⁻¹' A ∩ B) ∧\n      1 - 2 * δ ≤ (P.prod Q).real (Prod.fst ⁻¹' A ∩ B)",
+      "sha256": "0ecf7174b3e8734a5307bbb7578f8077c4e2d01548f07bedae5046f81a166730"
+    },
+    "BanditRL.OnlineRisk.compare_with_mean": {
+      "header": "theorem compare_with_mean (n : ℕ) [NeZero n] (a : ℕ → ℝ) (y e : ℝ)\n    (h : ∀ i : Fin n, y ≤ a i.val + e) :\n    y ≤ (∑ i ∈ range n, a i) / (n:ℝ) + e",
+      "sha256": "47773ae92f526d11261e41ad12cbc0ff2d44cb8465b855f5e5cab9c111cac4e2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSplitEvents.lean": "ba260ed155ad5aa3e1dc7bdc327a1181b3ea880f36251e40b0987d9de83b4bf3"
+  },
+  "blind_packet_sha256": "75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a",
+  "packet_digests": [
+    "75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a"
+  ],
+  "reviewed_statement": "theorem two_success_events {Ω Y : Type*} [MeasurableSpace Ω] [MeasurableSpace Y]\n    (P : Measure Ω) [IsProbabilityMeasure P] (Q : Measure Y) [IsProbabilityMeasure Q]\n    (A : Set Ω) (B : Set (Ω × Y)) (ha : MeasurableSet A) (hb : MeasurableSet B)\n    (δ : ℝ) (hu : 1 - δ ≤ P.real A) (hv : 1 - δ ≤ (P.prod Q).real B) :\n    MeasurableSet (Prod.fst ⁻¹' A ∩ B) ∧\n      1 - 2 * δ ≤ (P.prod Q).real (Prod.fst ⁻¹' A ∩ B)\n\ntheorem compare_with_mean (n : ℕ) [NeZero n] (a : ℕ → ℝ) (y e : ℝ)\n    (h : ∀ i : Fin n, y ≤ a i.val + e) :\n    y ≤ (∑ i ∈ range n, a i) / (n:ℝ) + e",
+  "correspondence": "Neither the law of the trained list nor independence of the two success indicators is needed in this calculation."
+}

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 10.5, the ratio lower bound, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The reference and target are nonnegative probability masses on a nonempty finite set. A state of zero reference mass must have zero target mass. Apply this to normalized discounted visitation under an arbitrary stationary policy.",
+    "The target must vanish where the reference is zero."
+  ],
+  "representation": [
+    "The lower bound alone gives no upper bound on the mismatch.",
+    "Use the actual discounted state marginal."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.mismatch_unit": {
+      "header": "theorem mismatch_unit {S : Type*} [Fintype S] [Nonempty S] (m d : S → ℝ)\n    (hm : ∀ u, 0 ≤ m u) (hd : ∀ u, 0 ≤ d u)\n    (hms : ∑ u, m u = 1) (hds : ∑ u, d u = 1)\n    (hc : ∀ u, m u = 0 → d u = 0) :\n    1 ≤ stateMismatch m d",
+      "sha256": "aff22a9606f27bf3a325004207bc7002743240a81ed7dbc3d54d83d364786543"
+    },
+    "BanditRLProof.PolicyGradient.occupancy_mismatch_unit": {
+      "header": "theorem occupancy_mismatch_unit {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (σ : Kernel S A) [IsMarkovKernel σ]\n    (hcover : ∀ u, μ.real {u} = 0 → visits (planMass P γ ρ σ) u = 0) :\n    1 ≤ stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ))",
+      "sha256": "1e6fc9d7e17f47fe3f6ae3f97e70b0772387d266f35f92644025cc01a7f065ab"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/MismatchProbability.lean": "ab5f8c648b303fe9e90b536e85e1bbaa13eb48d7fdecac29cc58285d3f4658fd"
+  },
+  "blind_packet_sha256": "3d1ce7b5a4e8a649b0cbb505bb91ef48574a745b9e7bb2be2be165ec5f1d6519",
+  "packet_digests": [
+    "3d1ce7b5a4e8a649b0cbb505bb91ef48574a745b9e7bb2be2be165ec5f1d6519"
+  ],
+  "reviewed_statement": "theorem mismatch_unit {S : Type*} [Fintype S] [Nonempty S] (m d : S → ℝ)\n    (hm : ∀ u, 0 ≤ m u) (hd : ∀ u, 0 ≤ d u)\n    (hms : ∑ u, m u = 1) (hds : ∑ u, d u = 1)\n    (hc : ∀ u, m u = 0 → d u = 0) :\n    1 ≤ stateMismatch m d\n\ntheorem occupancy_mismatch_unit {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (σ : Kernel S A) [IsMarkovKernel σ]\n    (hcover : ∀ u, μ.real {u} = 0 → visits (planMass P γ ρ σ) u = 0) :\n    1 ≤ stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ))",
+  "correspondence": "The reference law and the target visitation may differ."
+}

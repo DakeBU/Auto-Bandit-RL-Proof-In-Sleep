@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SAMPLE-GRADIENT-20261226",
+  "route": "reinforcement-learning/chapter-9/sample-gradient",
+  "frontier_cell": "rl-sample-gradient",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, Lemma 9.5, Monte Carlo gradient estimation, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "target": "Establish unbiasedness for the estimator with complete sampled futures and identify the limit of its outer partial means.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/SampleGradient.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.lemma_9_5",
+    "BanditRLProof.PolicyGradient.gradient_outer_limit"
+  ],
+  "source_assumptions": [
+    "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+    "The score has its natural value on support and a zero extension elsewhere. Use ambient derivatives at the point."
+  ],
+  "representation": [
+    "The theorem uses the stationary discounted path starting with a fresh policy action. The limit retains full future returns.",
+    "The estimator is a vector-valued random variable with an integrable series interpretation."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Consulted the common gradient work, scalar softmax example, direct derivative, vector occupation and weighted sample comparison. Reuse these results with the real Hilbert duality map."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.gradient_means",
+      "BanditRLProof.PolicyGradient.theorem_9_4_path",
+      "BanditRLProof.PolicyGradient.finite_weight_mean"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.lemma_9_5",
+      "BanditRLProof.PolicyGradient.gradient_outer_limit"
+    ],
+    "known_consumers": [
+      "Tests.SampleGradientCanary.sampled_vector",
+      "Tests.SampleGradientCanary.half_discount",
+      "Tests.SampleGradientCanary.two_coordinates",
+      "Tests.SampleGradientCanary.directional_readout",
+      "Tests.SampleGradientCanary.partial_sample_limit"
+    ],
+    "planned_consumers": [
+      "Study baselines and episode truncation with their own hypotheses."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Identify the integrable sample mean with the already proved action-value gradient."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-sample-gradient",
+    "blind_decoder": "Independent neutral_o recovered the vector score, three discounted identities, integrability of the sample and the outer limit. The partial sum leaves every included future intact. Packet SHA256 values e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5",
+    "source_reviewer": "Independent repair_source checked the original formulas, all frozen signatures and the staged derivative inputs. The raw infinite series stays separate. The log gradient is genuine on support and extended by zero at an absent action.",
+    "remaining_semantic_delta": "The theorem uses the stationary discounted path starting with a fresh policy action. The limit retains full future returns. The estimator is a vector-valued random variable with an integrable series interpretation."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The book asks for a vector gradient and a trajectory estimator. The derivative already proved acts on parameter displacements. Riesz representation gives the required vector and allows a direct check on an actual path.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.lemma_9_5",
+      "BanditRLProof.PolicyGradient.gradient_outer_limit"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does the sampled gradient estimate on average?",
+    "banditrlwiki": "no-change-with-reason: Discounted policy gradient formulas use a supported action score and the actual path law. The raw infinite score is a separate convergence question.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The outer limit gives no finite episode cutoff rate. The raw score series is separate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.SampleGradient",
+      "python -B -m unittest tools.test_book_registry",
+      "Use opposite inner-product logits in a one-state system. Verify the mean for any allowed discount, then test two coordinates and a directional change at discount one half."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/SampleGradient.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-sample-gradient:e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+      ],
+      "expected_information_gain": "Establish unbiasedness for the estimator with complete sampled futures and identify the limit of its outer partial means.",
+      "shared_verified_context_digest": "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Both random vectors are integrable with equal means.",
+      "selection_reason": "Identify the integrable sample mean with the already proved action-value gradient."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, Lemma 9.5, Monte Carlo gradient estimation",
+        "The gradient identities",
+        "The conditional future return"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.lemma_9_5",
+        "BanditRLProof.PolicyGradient.gradient_outer_limit"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

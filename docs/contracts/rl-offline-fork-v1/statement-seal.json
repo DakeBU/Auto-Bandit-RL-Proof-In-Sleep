@@ -1,0 +1,102 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 4.6, lack of coverage and offline learning, printed p. 57 / PDF p. 69",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=69"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Discount strictly between zero and one. Initial state zero and rewards in the unit interval. Independent logged rows with a common state and action law.",
+    "An independent random seed with any probability law. For each log and seed the initial action laws agree across models. Returns are measurable as functions of the seed."
+  ],
+  "representation": [
+    "Three states replace the one-state witness. The first action selects a reward forever. Each logged row shows the safe action, its reward and its successor.",
+    "Policies read past state-action pairs in reverse order. For deterministic rewards, model-indexed output rules can also implement reward-dependent responses. Only the first action distributions have to match.",
+    "Risk is an iterated expectation over logs and seeds. Single policy outputs are a special case. The fair seed illustrates sharpness for this pair."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.OfflineFork.constant_sample": {
+      "header": "theorem constant_sample (n : ℕ) (z : Row) :\n    Measure.pi (fun _ : Fin n => Measure.dirac z) = Measure.dirac (fun _ => z)",
+      "sha256": "0ecd49aadb7c95c7d39cf58adb80bff2384cb0ce74fa7b8d4024c85879366e59"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.sample_point": {
+      "header": "theorem sample_point (m : Bool) (n : ℕ) :\n    observations m n = Measure.dirac (fun _ => ((0,false),1/2,1))",
+      "sha256": "1290ca33324e06197cdebd755d06a209f1c9264e1f7fcb3760f0619e3ccf7971"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.payoff_range": {
+      "header": "theorem payoff_range (m : Bool) (x : Fin 3 × Bool) : payoff m x ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "5c5c8c1c0230c60f51f5d3d5e6181f978407c69b31210ad12ebb798541b7d767"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.identical_data": {
+      "header": "theorem identical_data :\n  ∀ n : ℕ, observations true n = observations false n ∧\n    observations true n = Measure.dirac (fun _ => ((0,false),1/2,1)) ∧\n    sampleLaw {(0,true)} = 0 ∧\n    ∀ m x, payoff m x ∈ Set.Icc 0 1 ∧ transition x = Measure.dirac (nextState x)",
+      "sha256": "77679b871f6ea040b0260867b0d0d5e5731530b102cfa387ad2287d41dfde518"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.locked": {
+      "header": "theorem locked (m : Bool) (x : Fin 3 × Bool) (a : Bool) :\n    payoff m (nextState x,a) = payoff m x",
+      "sha256": "317f0d349f5c496d2647c149263bdf36b61756cac5a724a991e24282f516c912"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.scaled_bound": {
+      "header": "theorem scaled_bound (m : Bool) {γ : ℝ} (hlt : γ < 1) (x : Fin 3 × Bool) :\n    |payoff m x * (1-γ)⁻¹| ≤ (1-γ)⁻¹",
+      "sha256": "3bb9b025f831290790cfbc16f0563d2d9df56bbb537116a3df6c10c9eab6b043"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.locked_average": {
+      "header": "theorem locked_average (m : Bool) {γ : ℝ} (hlt : γ < 1) (π : Policy (Fin 3) Bool)\n    (z : Record (Fin 3) Bool) :\n    (∫ y, payoff m y.now * (1-γ)⁻¹ ∂evolve transition π z) = payoff m z.now * (1-γ)⁻¹",
+      "sha256": "57165f68d65516646d3764394d36bc2be5ae6bf951c665eb2907ea61261f246f"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.locked_value": {
+      "header": "theorem locked_value (m : Bool) {γ : ℝ} (hγ : 0 < γ) (hlt : γ < 1)\n    (π : Policy (Fin 3) Bool) (z : Record (Fin 3) Bool) :\n    fromPoint (evolve transition π) (fun y => payoff m y.now) γ z =\n      payoff m z.now * (1-γ)⁻¹",
+      "sha256": "ed8adaf22af91cdf17acd585d738a91198e9fd8fa4c13a2a85590540b05b17d9"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.initial_value": {
+      "header": "theorem initial_value :\n  ∀ (γ : ℝ), 0 < γ → γ < 1 → ∀ (m : Bool) (π : Policy (Fin 3) Bool),\n    historyV transition π (payoff m) γ 0 =\n      ∫ a, payoff m (0,a) * (1-γ)⁻¹ ∂(π [] 0 : Measure Bool)",
+      "sha256": "cdfc373b973d1419fc3154975c5c9f4a554c88938780845274fec8c9c06bd102"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.scaled_integrable": {
+      "header": "theorem scaled_integrable (ν : Measure Bool) [IsProbabilityMeasure ν] (m : Bool)\n    {γ : ℝ} (hlt : γ < 1) :\n    Integrable (fun a => payoff m (0,a) * (1-γ)⁻¹) ν",
+      "sha256": "d4656c7efb8c6410952f596586a919a956e59aef48773cdefcbe8401a5ca57db"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.hist_bound": {
+      "header": "theorem hist_bound {γ : ℝ} (hγ : 0 < γ) (hlt : γ < 1)\n    (m : Bool) (π : Policy (Fin 3) Bool) :\n    ‖historyV transition π (payoff m) γ 0‖ ≤ (1-γ)⁻¹",
+      "sha256": "65aef9c52fc751d6ec160003fb84e93d5712046d5392bdbfd53dc2a6780c71a6"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.optimal_each": {
+      "header": "theorem optimal_each {γ : ℝ} (hγ : 0 < γ) (hlt : γ < 1) (m : Bool) :\n    topV transition (payoff m) γ 0 = payoff m (0,m) * (1-γ)⁻¹ ∧\n    historyV transition (fixedRule (fun _ => m)) (payoff m) γ 0 =\n      payoff m (0,m) * (1-γ)⁻¹",
+      "sha256": "6965cb3d8361e50564cc1c6adec7c51eba451f07ca9bc72bfaca09130764ae2d"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.best_value": {
+      "header": "theorem best_value :\n  ∀ (γ : ℝ), 0 < γ → γ < 1 →\n    topV transition (payoff true) γ 0 = (1-γ)⁻¹ ∧\n    topV transition (payoff false) γ 0 = (1-γ)⁻¹ / 2 ∧\n    ∀ m, historyV transition (fixedRule (fun _ => m)) (payoff m) γ 0 =\n      topV transition (payoff m) γ 0",
+      "sha256": "a0fb97d2cb6a33281184e6f92b70325ecaa8e02aca3321219febfcf5a45cbc0d"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.paired_return": {
+      "header": "theorem paired_return {γ : ℝ} (hγ : 0 < γ) (hlt : γ < 1)\n    (π ρ : Policy (Fin 3) Bool) (he : π [] 0 = ρ [] 0) :\n    historyV transition π (payoff true) γ 0 +\n      historyV transition ρ (payoff false) γ 0 = (1-γ)⁻¹",
+      "sha256": "58abcc9b4b62b95a968ba72f3de1a6bee9f992c873f7eb733c9fd5641472e737"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.risk_eq": {
+      "header": "theorem risk_eq {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (γ : ℝ) (n : ℕ)\n    (A : (Fin n → Row) → Ω → Bool → Policy (Fin 3) Bool) (m : Bool) :\n    risk μ γ n A m = ∫ ω, topV transition (payoff m) γ 0 -\n      historyV transition (A (fun _ => ((0,false),1/2,1)) ω m) (payoff m) γ 0 ∂μ",
+      "sha256": "55b69cb2a8393fb5f23b3215e353c8c778c36e42023d692919c590b4f90af1f3"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.offline_lower": {
+      "header": "theorem offline_lower :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (γ : ℝ) (n : ℕ) (A : (Fin n → Row) → Ω → Bool → Policy (Fin 3) Bool),\n    0 < γ → γ < 1 →\n    (∀ d ω, A d ω true [] 0 = A d ω false [] 0) →\n    (∀ d m, Measurable (fun ω => historyV transition (A d ω m) (payoff m) γ 0)) →\n    risk μ γ n A true + risk μ γ n A false = (1-γ)⁻¹ / 2 ∧\n      (1-γ)⁻¹ / 4 ≤ max (risk μ γ n A true) (risk μ γ n A false)",
+      "sha256": "d9927d5964f8f2b12395193e080f17a7db4f29959a24ea1c949136ac641aafc1"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.single_output": {
+      "header": "theorem single_output {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (γ : ℝ) (n : ℕ) (A : (Fin n → Row) → Ω → Policy (Fin 3) Bool)\n    (hγ : 0 < γ) (hlt : γ < 1)\n    (hm : ∀ d m, Measurable (fun ω => historyV transition (A d ω) (payoff m) γ 0)) :\n    (1-γ)⁻¹ / 4 ≤ max (risk μ γ n (fun d ω _ => A d ω) true)\n      (risk μ γ n (fun d ω _ => A d ω) false)",
+      "sha256": "8e4f13b7f3336e3dd6009be645dfde2ae4e7c486ae220865986aa8ef055807cd"
+    },
+    "BanditRLProof.DiscountedRL.OfflineFork.fair_risk": {
+      "header": "theorem fair_risk (μ : Measure Bool) [IsProbabilityMeasure μ]\n    (hp : ∀ b, μ.real {b} = 1/2) {γ : ℝ} (hγ : 0 < γ) (hlt : γ < 1) (n : ℕ) (m : Bool) :\n    risk μ γ n (fun _ b _ => fixedRule (fun _ => b)) m = (1-γ)⁻¹ / 4",
+      "sha256": "aa6f01dc9a8804c9c5204e6d655139aa2aacc3cc8879e73d2bfa41c525e84ae2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OfflineFork.lean": "842b0e5313dbc146c6b43a4ac15cc8f870fb01f9b2155eb0f9b0635ad886c630"
+  },
+  "blind_packet_sha256": "85457565b751a609c0f3ba596d74a376ba0765a8f9b2bde3ebb411959915ddf7",
+  "packet_digests": [
+    "85457565b751a609c0f3ba596d74a376ba0765a8f9b2bde3ebb411959915ddf7"
+  ],
+  "reviewed_statement": "abbrev Row := (Fin 3 × Bool) × ℝ × Fin 3\n\ndef lane (x : Fin 3 × Bool) : Bool :=\n  if x.1 = 0 then x.2 else decide (x.1 = 2)\n\ndef nextState (x : Fin 3 × Bool) : Fin 3 :=\n  if lane x then 2 else 1\n\ndef transition : Kernel (Fin 3 × Bool) (Fin 3) :=\n  Kernel.deterministic nextState (measurable_of_countable _)\n\ninstance transition_markov : IsMarkovKernel transition := by\n  unfold transition\n  infer_instance\n\ndef payoff (m : Bool) (x : Fin 3 × Bool) : ℝ :=\n  if lane x then (if m then 1 else 0) else 1/2\n\ndef sampleLaw : Measure (Fin 3 × Bool) := Measure.dirac (0,false)\n\ndef observations (m : Bool) (n : ℕ) : Measure (Fin n → Row) :=\n  Measure.pi fun _ : Fin n => sampleLaw.map (fun x => (x,payoff m x,nextState x))\n\ndef risk {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (γ : ℝ) (n : ℕ)\n    (A : (Fin n → Row) → Ω → Bool → Policy (Fin 3) Bool) (m : Bool) : ℝ :=\n  ∫ d, ∫ ω, topV transition (payoff m) γ 0 -\n    historyV transition (A d ω m) (payoff m) γ 0 ∂μ ∂observations m n\n\ndef dataTarget : Prop :=\n  ∀ n : ℕ, observations true n = observations false n ∧\n    observations true n = Measure.dirac (fun _ => ((0,false),1/2,1)) ∧\n    sampleLaw {(0,true)} = 0 ∧\n    ∀ m x, payoff m x ∈ Set.Icc 0 1 ∧ transition x = Measure.dirac (nextState x)\n\ndef valueTarget : Prop :=\n  ∀ (γ : ℝ), 0 < γ → γ < 1 → ∀ (m : Bool) (π : Policy (Fin 3) Bool),\n    historyV transition π (payoff m) γ 0 =\n      ∫ a, payoff m (0,a) * (1-γ)⁻¹ ∂(π [] 0 : Measure Bool)\n\ndef bestTarget : Prop :=\n  ∀ (γ : ℝ), 0 < γ → γ < 1 →\n    topV transition (payoff true) γ 0 = (1-γ)⁻¹ ∧\n    topV transition (payoff false) γ 0 = (1-γ)⁻¹ / 2 ∧\n    ∀ m, historyV transition (fixedRule (fun _ => m)) (payoff m) γ 0 =\n      topV transition (payoff m) γ 0\n\ndef lowerTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (γ : ℝ) (n : ℕ) (A : (Fin n → Row) → Ω → Bool → Policy (Fin 3) Bool),\n    0 < γ → γ < 1 →\n    (∀ d ω, A d ω true [] 0 = A d ω false [] 0) →\n    (∀ d m, Measurable (fun ω => historyV transition (A d ω m) (payoff m) γ 0)) →\n    risk μ γ n A true + risk μ γ n A false = (1-γ)⁻¹ / 2 ∧\n      (1-γ)⁻¹ / 4 ≤ max (risk μ γ n A true) (risk μ γ n A false)",
+  "correspondence": "Proposition 4.6 with a replacement construction. Every sample size and every admissible randomized learner give worst expected loss at least one quarter of the maximum discounted return. The construction permits model-dependent later actions. The printed one-state proof would need a restriction on reward feedback or subsequent behavior."
+}

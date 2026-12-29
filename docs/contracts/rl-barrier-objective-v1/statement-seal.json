@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (10.4) and the starting value used in Corollary 10.5, printed p. 122 / PDF p. 134",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Any real objective J on a finite nonempty table of logits, with an additional barrier of weight κ.",
+    "The identities hold for any coefficient. Use nonnegativity for the upper comparison."
+  ],
+  "representation": [
+    "The comparison is pointwise. It does not say that the two objectives have the same maximizer.",
+    "Keep a generic base objective. The return instance uses μ and the barrier always uses uniform states."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.barrier_average": {
+      "header": "theorem barrier_average {S A : Type*} [Fintype S] [Fintype A] [Nonempty S] [Nonempty A]\n    (J : (S → A → ℝ) → ℝ) (κ : ℝ) (θ : S → A → ℝ) :\n    barrierObjective J κ θ = J θ - κ * ((1 / (Fintype.card S : ℝ)) * ∑ u, uniformRowKL (θ u))",
+      "sha256": "65735542590ffb96595c76b572bbb627c5d2f99aed67804c3e6e24bfeea6e656"
+    },
+    "BanditRLProof.PolicyGradient.barrier_bounds": {
+      "header": "theorem barrier_bounds {S A : Type*} [Fintype S] [Fintype A] [Nonempty S] [Nonempty A]\n    (J : (S → A → ℝ) → ℝ) (κ : ℝ) (hk : 0 ≤ κ) (θ : S → A → ℝ) :\n    barrierObjective J κ θ ≤ J θ ∧ barrierObjective J κ 0 = J 0",
+      "sha256": "d3176c6a91039e7f89c379b03a992af9024f1a8a6e2f7c5a07200fe09be7d343"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BarrierObjective.lean": "96ddab37b7da443f01a5486471b68bc755f6328f4c35d8d6f9e6b7826378ff76"
+  },
+  "blind_packet_sha256": "692fd86c402ec412aa1b784f83e325ea839dc411ab3d1c12a9678dc3153621bf",
+  "packet_digests": [
+    "692fd86c402ec412aa1b784f83e325ea839dc411ab3d1c12a9678dc3153621bf"
+  ],
+  "reviewed_statement": "theorem barrier_average {S A : Type*} [Fintype S] [Fintype A] [Nonempty S] [Nonempty A]\n    (J : (S → A → ℝ) → ℝ) (κ : ℝ) (θ : S → A → ℝ) :\n    barrierObjective J κ θ = J θ - κ * ((1 / (Fintype.card S : ℝ)) * ∑ u, uniformRowKL (θ u))\n\ntheorem barrier_bounds {S A : Type*} [Fintype S] [Fintype A] [Nonempty S] [Nonempty A]\n    (J : (S → A → ℝ) → ℝ) (κ : ℝ) (hk : 0 ≤ κ) (θ : S → A → ℝ) :\n    barrierObjective J κ θ ≤ J θ ∧ barrierObjective J κ 0 = J 0",
+  "correspondence": "The objective value changes if the constant is dropped."
+}

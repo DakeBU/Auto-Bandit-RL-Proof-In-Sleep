@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-ASCENT-STEP-20261226",
+  "route": "reinforcement-learning/chapter-9/ascent-step",
+  "frontier_cell": "rl-ascent-step",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.8, improvement in one step, printed p. 116 / PDF p. 128",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+  },
+  "target": "Recover the one-step inequality of Lemma 9.8 from the gradient condition.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/AscentStep.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.direction_lower",
+    "BanditRLProof.PolicyGradient.ascent_gain",
+    "BanditRLProof.PolicyGradient.reciprocal_gain"
+  ],
+  "source_assumptions": [
+    "A differentiable real objective on a finite-dimensional real inner product space. The gradient is β-Lipschitz with β nonnegative. The reciprocal step uses β strictly positive.",
+    "The general direction and gradient comparisons allow β equal to zero. The reciprocal comparison needs a positive modulus."
+  ],
+  "representation": [
+    "This lower bound concerns one move. The finite-time guarantee also uses the objective upper bound.",
+    "The linear prediction is the inner product of the gradient with the signed displacement."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reused euclidean_dual, supportValue, smoothRelative and smooth_remainder in Online Learning. Gradient conversion and telescoping use Mathlib."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.smooth_equiv",
+      "BanditRL.OnlineLearning.GroupNorm.smooth_remainder",
+      "real_inner_self_eq_norm_sq"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.direction_lower",
+      "BanditRLProof.PolicyGradient.ascent_gain",
+      "BanditRLProof.PolicyGradient.reciprocal_gain"
+    ],
+    "known_consumers": [
+      "Tests.AscentStepCanary.reverse_direction",
+      "Tests.AscentStepCanary.signed_step_exact",
+      "Tests.AscentStepCanary.no_change",
+      "Tests.AscentStepCanary.half_step",
+      "Tests.AscentStepCanary.exact_increase",
+      "Tests.AscentStepCanary.oversized"
+    ],
+    "planned_consumers": [
+      "Sum the gains along a run or insert a random direction before conditioning."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the arbitrary direction separate to support the stochastic calculation."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-ascent-step",
+    "blind_decoder": "Independent neutral_o recovered the signed support, all eight statements, the real step range and the positive horizon for the minimum. Packet SHA256 values d9b3c4a47b176365b02bcd51e56054f5b41efaadd09d6a66788ee3ce896e3a58",
+    "source_reviewer": "Independent dual_source verified the source, signatures and prior modules. The last update lands at T. Its gradient is outside the minimum. The reciprocal choice assumes a positive modulus.",
+    "remaining_semantic_delta": "This lower bound concerns one move. The finite-time guarantee also uses the objective upper bound. The linear prediction is the inner product of the gradient with the signed displacement."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The RL chapter writes smoothness using gradients. The shared remainder theorem measures a difference of linear functionals on the unit ball. Their exact equality makes the same theorem applicable.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.direction_lower",
+      "BanditRLProof.PolicyGradient.ascent_gain",
+      "BanditRLProof.PolicyGradient.reciprocal_gain"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How much of the predicted gain survives?",
+    "banditrlwiki": "no-change-with-reason: Equation (9.3) uses the ordinary gradient. The deterministic bound uses a positive reciprocal step and makes no claim about the last gradient or distance to an optimizer.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This is a deterministic bound evaluated at the current point.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.AscentStep",
+      "python -B -m unittest tools.test_book_registry",
+      "On the negative square, test a negative step, a zero step, exact gain at the reciprocal step and a step large enough to decrease the objective."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/AscentStep.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-ascent-step:d9b3c4a47b176365b02bcd51e56054f5b41efaadd09d6a66788ee3ce896e3a58"
+      ],
+      "expected_information_gain": "Recover the one-step inequality of Lemma 9.8 from the gradient condition.",
+      "shared_verified_context_digest": "d9b3c4a47b176365b02bcd51e56054f5b41efaadd09d6a66788ee3ce896e3a58"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Insert the target point into the shared estimate.",
+      "selection_reason": "Keep the arbitrary direction separate to support the stochastic calculation."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 9.8, improvement in one step",
+        "A noisy gradient",
+        "A nonconcave example"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.direction_lower",
+        "BanditRLProof.PolicyGradient.ascent_gain",
+        "BanditRLProof.PolicyGradient.reciprocal_gain"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

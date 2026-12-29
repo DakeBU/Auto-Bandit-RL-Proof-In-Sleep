@@ -1,0 +1,39 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Example 3.5, printed p. 26 / PDF p. 38",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "In finite dimension, consider the mean logistic risk and the sum of a nonnegative continuous objective and a positive quadratic penalty.",
+    "The empirical sample has at least one row. Labels are binary and features have norm bounded by R.",
+    "The existence lemma uses a continuous nonnegative objective and a strictly positive coefficient."
+  ],
+  "representation": [
+    "Closed bounded balls are compact in the finite dimensional space used here.",
+    "Sampled losses are measurable in the parameter and the finite index. The nonempty mean is positive.",
+    "The ball centered at zero is compact by finite dimensionality."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.logistic_data": {
+      "header": "theorem logistic_data [MeasurableSpace E] [BorelSpace E] {N : ℕ} [NeZero N]\n    (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) :\n    (∀ x, 0 < empirical (logisticLoss z y) x) ∧ Continuous (empirical (logisticLoss z y)) ∧\n    Measurable (fun r : E × Fin N => logisticLoss z y r.1 r.2) ∧\n    (∀ i, SubdifferentiableOn fullSpace (fun x => (logisticLoss z y x i : EReal))) ∧\n    ∀ i x b, b ∈ SourceSubdifferential (fun v => (logisticLoss z y v i : EReal)) x → ‖b‖ ≤ R",
+      "sha256": "0ab8263a1f1265593cab8926c5a85621e73c042ba8695abe704232f04a936c87"
+    },
+    "BanditRL.OnlineTraining.quadratic_minimum": {
+      "header": "theorem quadratic_minimum (F : E → ℝ) (hf : Continuous F) (hn : ∀ x, 0 ≤ F x)\n    (c : ℝ) (hc : 0 < c) :\n    ∃ v : E, ∀ u : E, F v + c * ‖v‖ ^ 2 ≤ F u + c * ‖u‖ ^ 2",
+      "sha256": "b2d30e96a6503cbc89f144efd32ec21da4b43776566d7fbad94831fa0c5b5879"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticMinimum.lean": "683121f2784790009a62fdf2f0ed534e45c95db35eb422b26390bf271a9fbdb2"
+  },
+  "blind_packet_sha256": "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e",
+  "packet_digests": [
+    "ce2f15c332c5a9d049fa55cc65d34f59283983e89a1303ec1f6c019e6dbc999e"
+  ],
+  "reviewed_statement": "theorem logistic_data [MeasurableSpace E] [BorelSpace E] {N : ℕ} [NeZero N]\n    (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) :\n    (∀ x, 0 < empirical (logisticLoss z y) x) ∧ Continuous (empirical (logisticLoss z y)) ∧\n    Measurable (fun r : E × Fin N => logisticLoss z y r.1 r.2) ∧\n    (∀ i, SubdifferentiableOn fullSpace (fun x => (logisticLoss z y x i : EReal))) ∧\n    ∀ i x b, b ∈ SourceSubdifferential (fun v => (logisticLoss z y v i : EReal)) x → ‖b‖ ≤ R\n\ntheorem quadratic_minimum (F : E → ℝ) (hf : Continuous F) (hn : ∀ x, 0 ≤ F x)\n    (c : ℝ) (hc : 0 < c) :\n    ∃ v : E, ∀ u : E, F v + c * ‖v‖ ^ 2 ≤ F u + c * ‖u‖ ^ 2",
+  "correspondence": "The bound on all supports, the regularity of the sample risk and attainment for a positive quadratic penalty are support results for the printed minimum."
+}

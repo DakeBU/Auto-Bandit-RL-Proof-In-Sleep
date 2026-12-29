@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, Remark 3.11 (partial), printed p. 29 / PDF p. 41",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty fixed list of N observations in a measurable space. Indices record positions, including duplicates.",
+    "Independent uniform positions are used for replacement sampling. The integral identity needs a measurable real test function."
+  ],
+  "representation": [
+    "The sum identity holds for one fixed function g. It does not equate the losses incurred by two adaptive trajectories.",
+    "Use a pushforward of the uniform index law. Duplicate observations remain separate positions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSampling.data_integral": {
+      "header": "theorem data_integral {D : Type*} [MeasurableSpace D] {N : ℕ} [NeZero N]\n    (S : Fin N → D) (g : D → ℝ) (hg : Measurable g) :\n    Integrable g (dataLaw S) ∧ (∫ z, g z ∂dataLaw S) = (∑ i, g (S i)) / (N : ℝ)",
+      "sha256": "08c449f8c8c07a9e1d53d0a92e510ce357adf139b0bbb7189dce2c7126e964db"
+    },
+    "BanditRL.OnlineSampling.replacement_product": {
+      "header": "theorem replacement_product {D : Type*} [MeasurableSpace D] {N : ℕ} [NeZero N]\n    (S : Fin N → D) (T : ℕ) :\n    MeasurePreserving (fun (a : Fin T → Fin N) (i : Fin T) => S (a i))\n      (Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure))\n      (Measure.pi (fun _ : Fin T => dataLaw S))",
+      "sha256": "e62f1064ca119ed2daad4b19af6fd22eaef99cda19e79cab65e60b03356118f3"
+    },
+    "BanditRL.OnlineSampling.fixed_order": {
+      "header": "theorem fixed_order {D : Type*} {N : ℕ} (S : Fin N → D)\n    (g : D → ℝ) (σ : Equiv.Perm (Fin N)) :\n    ∑ i, g (S (σ i)) = ∑ i, g (S i)",
+      "sha256": "2238fb9f18c83dd0c8d3be4ac8e1e040e976daf5f5d9dd6dad1c6689b26328fc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEmpiricalLaw.lean": "ce06f89bbf561bb9762e26cf5781852ef73a6e0ceba08a4f1adcb085b8305bf6"
+  },
+  "blind_packet_sha256": "b2101f7f4106ada40ca2c6646d78c176d665d04b30b4f730c994448666f59399",
+  "packet_digests": [
+    "b2101f7f4106ada40ca2c6646d78c176d665d04b30b4f730c994448666f59399"
+  ],
+  "reviewed_statement": "theorem data_integral {D : Type*} [MeasurableSpace D] {N : ℕ} [NeZero N]\n    (S : Fin N → D) (g : D → ℝ) (hg : Measurable g) :\n    Integrable g (dataLaw S) ∧ (∫ z, g z ∂dataLaw S) = (∑ i, g (S i)) / (N : ℝ)\n\ntheorem replacement_product {D : Type*} [MeasurableSpace D] {N : ℕ} [NeZero N]\n    (S : Fin N → D) (T : ℕ) :\n    MeasurePreserving (fun (a : Fin T → Fin N) (i : Fin T) => S (a i))\n      (Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure))\n      (Measure.pi (fun _ : Fin T => dataLaw S))\n\ntheorem fixed_order {D : Type*} {N : ℕ} (S : Fin N → D)\n    (g : D → ℝ) (σ : Equiv.Perm (Fin N)) :\n    ∑ i, g (S (σ i)) = ∑ i, g (S i)",
+  "correspondence": "The fixed-data empirical sampling part of Remark 3.11 with a supporting identity for reindexing a fixed loss."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, substitution of the failure probability, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A given finite-class rate, positive numbers of rounds, stages and observations, and a total failure probability strictly between zero and one.",
+    "Positive horizon, positive round count and total tolerance in the open unit interval.",
+    "Given rate at all positive batch sizes and admissible probability levels."
+  ],
+  "representation": [
+    "The allocation lemma alone is conditional on having a rate. Its two applications use nonnegative envelopes and nonempty candidate classes.",
+    "Split the budget by the number of round and stage pairs. Require both counts positive so the probability argument is valid."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.allocated_radius": {
+      "header": "theorem allocated_radius (B : ℝ) (n H T m : ℕ) (δ : ℝ)\n    (hH : 0 < H) (hT : 0 < T) (hd : 0 < δ) (hd' : δ < 1) :\n    let p := δ / (T * (H:ℝ))\n    0 < p ∧ p < 1 ∧ finiteRadius B n m p =\n      B * Real.sqrt (2 * Real.log (2 * n * T * (H:ℝ) / δ) / m)",
+      "sha256": "c6f5abeed42dfabf26c6493e3b1c58f7d0ed5001f078f209420116b6d9214d84"
+    },
+    "BanditRLProof.RL.BellmanRank.allocated_error": {
+      "header": "theorem allocated_error :\n  ∀ {G Z : Type*} [MeasurableSpace Z] [Fintype G] (H : ℕ)\n    (L : ℕ → G → Z → ℝ) (B : ℝ) (T m : ℕ) (δ : ℝ),\n    uniformRate H L (finiteRadius B (Fintype.card G)) →\n    0 < H → 0 < T → 0 < m → 0 < δ → δ < 1 →\n    ∀ h < H, ∀ (ν : Measure Z) [IsProbabilityMeasure ν],\n    uniformEvent ν (L h) m (δ / (T * (H:ℝ)))\n      (B * Real.sqrt (2 * Real.log (2 * Fintype.card G * T * (H:ℝ) / δ) / m))",
+      "sha256": "31b422a1ded37fa5e01b57b953576bc17ae3dd9c40b07a0d28441149a147bfba"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AllocatedError.lean": "98fa7605f261cc2c0d86938a248bdddb450115ffda62569970d14373058c4b09"
+  },
+  "blind_packet_sha256": "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448",
+  "packet_digests": [
+    "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+  ],
+  "reviewed_statement": "def allocationTarget : Prop :=\n  ∀ {G Z : Type*} [MeasurableSpace Z] [Fintype G] (H : ℕ)\n    (L : ℕ → G → Z → ℝ) (B : ℝ) (T m : ℕ) (δ : ℝ),\n    uniformRate H L (finiteRadius B (Fintype.card G)) →\n    0 < H → 0 < T → 0 < m → 0 < δ → δ < 1 →\n    ∀ h < H, ∀ (ν : Measure Z) [IsProbabilityMeasure ν],\n    uniformEvent ν (L h) m (δ / (T * (H:ℝ)))\n      (B * Real.sqrt (2 * Real.log (2 * Fintype.card G * T * (H:ℝ) / δ) / m))",
+  "correspondence": "The one-batch probability substitution in Corollary 8.7."
+}

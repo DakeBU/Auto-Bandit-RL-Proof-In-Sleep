@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Identifying the coordinates used in (10.3), printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A real objective on a finite table. A Fréchet derivative at the table is supplied for the pairing statements.",
+    "A derivative is required for the generic pairing."
+  ],
+  "representation": [
+    "The function-space norm in Lean is the sup norm. The formula is a coordinate pairing, with no identification of that norm with the Euclidean norm.",
+    "Use the existing table units with the ordinary sum of entrywise products."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.table_expansion": {
+      "header": "theorem table_expansion {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A] (v : S → A → ℝ) :\n    ∑ s, ∑ a, v s a • logitUnit s a = v",
+      "sha256": "c98cf2dcf550229140e9d883327f3263f96f31c85fc93e5550350ff705532a27"
+    },
+    "BanditRLProof.PolicyGradient.coordinate_differential": {
+      "header": "theorem coordinate_differential {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ) (L : (S → A → ℝ) →L[ℝ] ℝ) (hL : HasFDerivAt J L θ)\n    (s : S) (a : A) :\n    tableGradient J θ s a = L (logitUnit s a)",
+      "sha256": "2a1988433131e569834eb125a66d558838873dc0645be6e169fbbb4cbde68d80"
+    },
+    "BanditRLProof.PolicyGradient.table_pairing": {
+      "header": "theorem table_pairing {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ) (L : (S → A → ℝ) →L[ℝ] ℝ) (hL : HasFDerivAt J L θ)\n    (v : S → A → ℝ) :\n    L v = ∑ s, ∑ a, tableGradient J θ s a * v s a",
+      "sha256": "324ad48dd3cf33a6d8cc06f5859dc2a520dfaed656c60616d5b368e3bbdac9da"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TableGradient.lean": "cc60fa9cba4bddd5555dde590009607d538866d7c3ecee3eea4f9b99f03f72d6"
+  },
+  "blind_packet_sha256": "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0",
+  "packet_digests": [
+    "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0"
+  ],
+  "reviewed_statement": "theorem table_expansion {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A] (v : S → A → ℝ) :\n    ∑ s, ∑ a, v s a • logitUnit s a = v\n\ntheorem coordinate_differential {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ) (L : (S → A → ℝ) →L[ℝ] ℝ) (hL : HasFDerivAt J L θ)\n    (s : S) (a : A) :\n    tableGradient J θ s a = L (logitUnit s a)\n\ntheorem table_pairing {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ) (L : (S → A → ℝ) →L[ℝ] ℝ) (hL : HasFDerivAt J L θ)\n    (v : S → A → ℝ) :\n    L v = ∑ s, ∑ a, tableGradient J θ s a * v s a",
+  "correspondence": "The chapter uses the Euclidean gradient. This argument supplies its coordinate meaning."
+}

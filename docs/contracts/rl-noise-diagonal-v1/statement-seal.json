@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, the order of quantifiers in (A.2) and A.16, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Draw w uniformly from the unit interval with full information at every time. Use one state, a scalar feature equal to one, regularizer one and noise bound one. Index constant functions by their value z in [0,1/16].",
+    "Uniform measure on the real unit interval.",
+    "Unit feature and regularizer with a one-center net.",
+    "Scalar unit features, one state, full filtration and constant functions with values in [0,1/16]."
+  ],
+  "representation": [
+    "A single probability-one event for all pairs excludes this construction. For countable classes, countably many null sets suffice to recover such an event.",
+    "Use a single draw from normalized Lebesgue measure on the unit interval. All coordinates of the noise sequence use the same indicator of a singleton. The class contains every value from zero to one sixteenth on a one-point state space."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformNoise.spike_null": {
+      "header": "theorem spike_null (f : BoundedContinuousFunction Unit ℝ) :\n    spike f =ᵐ[volume.restrict (Icc (0 : ℝ) 1)] 0",
+      "sha256": "0259e71e4473d6ec9038dcefce04149f4a766d8af4b68b6074ed4525e0bc5eba"
+    },
+    "BanditRLProof.RL.UniformNoise.diagonal_excess": {
+      "header": "theorem diagonal_excess :\n    Real.sqrt (2 * Real.log (Real.sqrt 65 / Real.sqrt 1 * 1 / (1/2))) +\n      2 * (1/16) * Real.sqrt 64 < Real.sqrt (64 * ((65:ℝ)⁻¹ * 64))",
+      "sha256": "b6b5ef11a8679dbecd53e3b3c375c8851ee0677e14a91a3e0e1f5a6527b3f6c1"
+    },
+    "BanditRLProof.RL.UniformNoise.diagonal_failure": {
+      "header": "theorem diagonal_failure :\n  let μ : Measure ℝ := volume.restrict (Icc 0 1)\n  let F : Filtration ℕ (inferInstance : MeasurableSpace ℝ) := ⊤\n  let C : Set (BoundedContinuousFunction Unit ℝ) := {f | f () ∈ Icc 0 (1/16)}\n  let N : Finset (BoundedContinuousFunction Unit ℝ) := {0}\n  let x : ℕ → ℝ → Fin 1 → ℝ := fun _ _ _ => 1\n  IsProbabilityMeasure μ ∧ N.card = 1 ∧ (N : Set _) ⊆ C ∧ IsCover (1/16) C (N : Set _) ∧\n  (∀ f ∈ C, ∀ s, f s ∈ Icc 0 1) ∧\n  (∀ t j, StronglyMeasurable[F t] (fun w => x t w j)) ∧\n  (∀ t w, euclideanLength (x t w) ≤ 1) ∧\n  (∀ f ∈ C, ∀ t : ℕ, StronglyMeasurable[F (t+1)] (spike f) ∧\n    (μ[spike f | F t] =ᵐ[μ] 0) ∧ ∀ w, |spike f w| ≤ 1) ∧\n  (∀ f ∈ C, ∀ g ∈ C, ∀ᵐ w ∂μ, |spike f w - spike g w| ≤ 2 * dist f g) ∧\n  μ {w | ∀ f ∈ C,\n    let V := Matrix.scalar (Fin 1) (1:ℝ)\n    let M := V + finiteHorizonFeatureGram x 64 w\n    let y := finiteHorizonNoiseScore x (fun _ => spike f) 64 w\n    matrixNorm M⁻¹ y ≤ Real.sqrt (2 * Real.log\n      (Real.sqrt M.det / Real.sqrt V.det * N.card / (1/2))) + 2 * (1/16) * Real.sqrt 64} = 0",
+      "sha256": "8fef82a7c2bcc07a086cdcf849f433cf3ef9b3a7f5ed824a046317e9d7421af1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NoiseDiagonal.lean": "2213f4eb8be52d54f9aa7de0d786aad54ecff537423c2f16fff4cfad8b22af28"
+  },
+  "blind_packet_sha256": "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc",
+  "packet_digests": [
+    "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc"
+  ],
+  "reviewed_statement": "def spike (f : BoundedContinuousFunction Unit ℝ) (w : ℝ) : ℝ :=\n  if w = 16 * f () then 1 else 0\n\ndef diagonalTarget : Prop :=\n  let μ : Measure ℝ := volume.restrict (Icc 0 1)\n  let F : Filtration ℕ (inferInstance : MeasurableSpace ℝ) := ⊤\n  let C : Set (BoundedContinuousFunction Unit ℝ) := {f | f () ∈ Icc 0 (1/16)}\n  let N : Finset (BoundedContinuousFunction Unit ℝ) := {0}\n  let x : ℕ → ℝ → Fin 1 → ℝ := fun _ _ _ => 1\n  IsProbabilityMeasure μ ∧ N.card = 1 ∧ (N : Set _) ⊆ C ∧ IsCover (1/16) C (N : Set _) ∧\n  (∀ f ∈ C, ∀ s, f s ∈ Icc 0 1) ∧\n  (∀ t j, StronglyMeasurable[F t] (fun w => x t w j)) ∧\n  (∀ t w, euclideanLength (x t w) ≤ 1) ∧\n  (∀ f ∈ C, ∀ t : ℕ, StronglyMeasurable[F (t+1)] (spike f) ∧\n    (μ[spike f | F t] =ᵐ[μ] 0) ∧ ∀ w, |spike f w| ≤ 1) ∧\n  (∀ f ∈ C, ∀ g ∈ C, ∀ᵐ w ∂μ, |spike f w - spike g w| ≤ 2 * dist f g) ∧\n  μ {w | ∀ f ∈ C,\n    let V := Matrix.scalar (Fin 1) (1:ℝ)\n    let M := V + finiteHorizonFeatureGram x 64 w\n    let y := finiteHorizonNoiseScore x (fun _ => spike f) 64 w\n    matrixNorm M⁻¹ y ≤ Real.sqrt (2 * Real.log\n      (Real.sqrt M.det / Real.sqrt V.det * N.card / (1/2))) + 2 * (1/16) * Real.sqrt 64} = 0",
+  "correspondence": "Derived counterexample to the implication from pairwise almost sure (A.2) to the uniform radius in A.16. A simultaneous almost sure premise excludes it."
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-GRADIENT-OCCUPATION-20261226",
+  "route": "reinforcement-learning/chapter-9/gradient-occupation",
+  "frontier_cell": "rl-gradient-occupation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, Theorem 9.4, the two normalized occupation formulas, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "target": "Prove both vector formulas for the objective including the initial action distribution.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/GradientOccupation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.finite_riesz",
+    "BanditRLProof.PolicyGradient.theorem_9_4_occupation",
+    "BanditRLProof.PolicyGradient.theorem_9_4_advantage"
+  ],
+  "source_assumptions": [
+    "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+    "Finite state and action spaces with a real Hilbert parameter. The vector extension is zero at any absent action."
+  ],
+  "representation": [
+    "The equality concerns a fixed state start law, while the action at that state still varies with the parameter.",
+    "Action values and the state baseline are scalars. The action log gradients are vectors."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Consulted the common gradient work, scalar softmax example, direct derivative, vector occupation and weighted sample comparison. Reuse these results with the real Hilbert duality map."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.score_occupation_derivative",
+      "BanditRLProof.PolicyGradient.advantage_shift",
+      "BanditRLProof.PolicyGradient.vector_center"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.finite_riesz",
+      "BanditRLProof.PolicyGradient.theorem_9_4_occupation",
+      "BanditRLProof.PolicyGradient.theorem_9_4_advantage"
+    ],
+    "known_consumers": [
+      "Tests.GradientOccupationCanary.valid_prize",
+      "Tests.GradientOccupationCanary.actor_stationary",
+      "Tests.GradientOccupationCanary.actor_gap",
+      "Tests.GradientOccupationCanary.response_vector"
+    ],
+    "planned_consumers": [
+      "Use vector occupation to move back to expected paths."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Transfer the previously established derivative by finite real linearity."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-gradient-occupation",
+    "blind_decoder": "Independent neutral_o recovered the vector score, three discounted identities, integrability of the sample and the outer limit. The partial sum leaves every included future intact. Packet SHA256 values e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5",
+    "source_reviewer": "Independent repair_source checked the original formulas, all frozen signatures and the staged derivative inputs. The raw infinite series stays separate. The log gradient is genuine on support and extended by zero at an absent action.",
+    "remaining_semantic_delta": "The equality concerns a fixed state start law, while the action at that state still varies with the parameter. Action values and the state baseline are scalars. The action log gradients are vectors."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The book asks for a vector gradient and a trajectory estimator. The derivative already proved acts on parameter displacements. Riesz representation gives the required vector and allows a direct check on an actual path.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.finite_riesz",
+      "BanditRLProof.PolicyGradient.theorem_9_4_occupation",
+      "BanditRLProof.PolicyGradient.theorem_9_4_advantage"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why does the same gradient use either Q or advantage?",
+    "banditrlwiki": "no-change-with-reason: Discounted policy gradient formulas use a supported action score and the actual path law. The raw infinite score is a separate convergence question.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "These are the two normalized expressions in the finite model with the explicit support convention. The unweighted score series stays separate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.GradientOccupation",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a one-state process with opposite logits. Compute the normalized pair masses, the difference in action values and the gradient for every allowed discount."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/GradientOccupation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-gradient-occupation:e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+      ],
+      "expected_information_gain": "Prove both vector formulas for the objective including the initial action distribution.",
+      "shared_verified_context_digest": "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The real Riesz map respects finite sums and scalar multiplication.",
+      "selection_reason": "Transfer the previously established derivative by finite real linearity."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, Theorem 9.4, the two normalized occupation formulas",
+        "Action centering in the proof",
+        "The Monte Carlo estimator"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.finite_riesz",
+        "BanditRLProof.PolicyGradient.theorem_9_4_occupation",
+        "BanditRLProof.PolicyGradient.theorem_9_4_advantage"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

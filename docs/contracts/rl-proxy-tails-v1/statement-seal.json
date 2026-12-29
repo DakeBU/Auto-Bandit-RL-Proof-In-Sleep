@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem A.3, Sub-Gaussian tail bound, printed p. 189 / PDF p. 201",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let X be a real variable with the centered sub-Gaussian moment bound at scale s. Choose a strictly positive threshold e. Treat zero scale separately.",
+    "A moment bound at nonnegative proxy v and a positive threshold.",
+    "Definition A.2 at scale s and a strictly positive threshold."
+  ],
+  "representation": [
+    "The positive and absolute tails are the two conclusions on the page. The reflected tail is an additional conclusion. The zero proxy case avoids a zero denominator.",
+    "Closed events with positive thresholds. The exponential is used only when the variance proxy is strictly positive. A zero proxy forces equality almost surely."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.proxy_tails": {
+      "header": "theorem proxy_tails {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (Y : Ω → ℝ) (v : ℝ≥0) (h : HasSubgaussianMGF Y v P)\n    (e : ℝ) (he : 0 < e) :\n    let z := Real.exp (-(e^2)/(2*(v:ℝ)))\n    (0 < v → P.real {w | e ≤ Y w} ≤ z ∧ P.real {w | e ≤ -Y w} ≤ z ∧\n      P.real {w | e ≤ |Y w|} ≤ 2*z) ∧\n    (v = 0 → P.real {w | e ≤ |Y w|} = 0)",
+      "sha256": "9d68627eeb1c4959f96f0aa97c56c6f31f546cdcf00cbf1568ce9b7c02bae793"
+    },
+    "BanditRLProof.RL.ScalarConcentration.centered_deviation": {
+      "header": "theorem centered_deviation :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Ω → ℝ) (s : ℝ≥0), HasSubgaussianMGF (fun w => X w - P[X]) (s^2) P →\n    ∀ e : ℝ, 0 < e →\n    let z := Real.exp (-(e^2)/(2*(s:ℝ)^2))\n    (0 < s → P.real {w | e ≤ X w - P[X]} ≤ z ∧\n      P.real {w | e ≤ P[X] - X w} ≤ z ∧ P.real {w | e ≤ |X w - P[X]|} ≤ 2*z) ∧\n    (s = 0 → P.real {w | e ≤ |X w - P[X]|} = 0)",
+      "sha256": "58208944f3a1194c682c432087ea75c04be5bef5e55db6b975e8cfab8468c7b5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ProxyTails.lean": "ab898f4a32ec2ebdcb6220f577365f653fe7499e01725cd89bf5f34b9b361a71"
+  },
+  "blind_packet_sha256": "031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e",
+  "packet_digests": [
+    "031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e"
+  ],
+  "reviewed_statement": "def deviationTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Ω → ℝ) (s : ℝ≥0), HasSubgaussianMGF (fun w => X w - P[X]) (s^2) P →\n    ∀ e : ℝ, 0 < e →\n    let z := Real.exp (-(e^2)/(2*(s:ℝ)^2))\n    (0 < s → P.real {w | e ≤ X w - P[X]} ≤ z ∧\n      P.real {w | e ≤ P[X] - X w} ≤ z ∧ P.real {w | e ≤ |X w - P[X]|} ≤ 2*z) ∧\n    (s = 0 → P.real {w | e ≤ |X w - P[X]|} = 0)",
+  "correspondence": "The result covers every strictly positive threshold with a separate exact zero-probability case."
+}

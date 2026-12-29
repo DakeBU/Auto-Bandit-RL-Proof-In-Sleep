@@ -1,0 +1,196 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-INDEX-POLICY-20261221",
+  "route": "reinforcement-learning/chapter-5/index-policy",
+  "frontier_cell": "rl-index-policy",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.1.2, Algorithm 4 and the optimism step, printed p. 65 / PDF p. 77",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+  },
+  "target": "Verify Algorithm 4 on the observed history and derive the selected-arm gap from simultaneous accuracy at one decision.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/RLIndexPolicy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.Exploration.run_counts",
+    "BanditRLProof.RL.Exploration.index_prefix",
+    "BanditRLProof.RL.Exploration.initial_play",
+    "BanditRLProof.RL.Exploration.maximizing_play",
+    "BanditRLProof.RL.Exploration.run_policy",
+    "BanditRLProof.RL.Exploration.optimistic_gap"
+  ],
+  "source_assumptions": [
+    "K is positive for the recursive policy.",
+    "Each observation consumes the next reward of the selected arm.",
+    "At a decision after initialization and before T, every score error in its mean estimate is bounded by the corresponding radius for the conditional gap claim."
+  ],
+  "representation": [
+    "Zero-based arms and dates with earlier pulls only. The implementation retains the first maximizer. The specification permits all maximizing ties.",
+    "The recursion extends to all dates. If T is smaller than K, initialization extends beyond the budget. The statistical theorem requires T at least K.",
+    "One-step accuracy is a premise of the deterministic implication. The final probability theorem discharges it using observed confidence."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked UCB confidenceScore, prefix observations and the finite score maximizer. The existing realWidth uses a different time-dependent logarithm."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.Exploration.bookRadius",
+      "BanditRLProof.UCB.confidenceScore",
+      "BanditRLProof.UCB.scoreArgmax",
+      "BanditRLProof.UCB.scoreArgmax_spec",
+      "BanditRLProof.UCB.sumRewards_rewardFromArmStream_eq_armPrefixSum",
+      "BanditRLProof.UCB.meanGap_le_two_radius_of_confidenceScore_max"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.Exploration.run_counts",
+      "BanditRLProof.RL.Exploration.index_prefix",
+      "BanditRLProof.RL.Exploration.initial_play",
+      "BanditRLProof.RL.Exploration.maximizing_play",
+      "BanditRLProof.RL.Exploration.run_policy",
+      "BanditRLProof.RL.Exploration.optimistic_gap",
+      "BanditRLProof.RL.Exploration.ucbStep",
+      "BanditRLProof.RL.Exploration.ucbState",
+      "BanditRLProof.RL.Exploration.ucbRun",
+      "BanditRLProof.RL.Exploration.indexAt",
+      "BanditRLProof.RL.Exploration.followsIndex"
+    ],
+    "known_consumers": [
+      "BanditRLProof.RL.Exploration.index_regret",
+      "BanditRLProof.RL.Exploration.run_regret",
+      "Tests.RLIndexPolicyCanary.first_index"
+    ],
+    "planned_consumers": [
+      "Compare compliant choices at ties for fixed-horizon confidence policies."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Reuse the confidence score and apply it to observed stream prefixes with the exact fixed logarithm. Verify the recursive counts."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-index-policy",
+    "blind_decoder": "Independent neutral_b recovered prior counts, the exact radius, first-index implementation, arbitrary ties in the specification and the conditional one-step gap. Packet SHA256 values 7b2a39f468296946d692a907d2fa1b74d591651a35152a49fbe45043929709ba",
+    "source_reviewer": "Independent rl_source accepted the three claims on pp. 64–66, separating the extension beyond T and the deterministic implication from any probability statement.",
+    "remaining_semantic_delta": "Zero-based arms and dates with earlier pulls only. The implementation retains the first maximizer. The specification permits all maximizing ties. The recursion extends to all dates. If T is smaller than K, initialization extends beyond the budget. The statistical theorem requires T at least K. One-step accuracy is a premise of the deterministic implication. The final probability theorem discharges it using observed confidence."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The implementation and path predicate describe the same observation protocol with different tie specificity.",
+    "focus_targets": [
+      "BanditRLProof.RL.Exploration.run_counts",
+      "BanditRLProof.RL.Exploration.index_prefix",
+      "BanditRLProof.RL.Exploration.initial_play",
+      "BanditRLProof.RL.Exploration.maximizing_play",
+      "BanditRLProof.RL.Exploration.run_policy",
+      "BanditRLProof.RL.Exploration.optimistic_gap"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which observations may UCB use?",
+    "banditrlwiki": "no-change-with-reason: the existing Bandit cases retain their confidence schedules. This reader follows the RL draft.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Algorithm 4 with a concrete tie rule. The deterministic gap inequality assumes one-step accuracy. No standalone measurability theorem or probability guarantee is attached here.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.RLIndexPolicy",
+      "python -B -m unittest tools.test_book_registry",
+      "Two-arm first score, equality resolved to arm zero and strictly larger observation resolved to arm one."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/RLIndexPolicy.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-index-policy:7b2a39f468296946d692a907d2fa1b74d591651a35152a49fbe45043929709ba"
+      ],
+      "expected_information_gain": "Verify Algorithm 4 on the observed history and derive the selected-arm gap from simultaneous accuracy at one decision.",
+      "shared_verified_context_digest": "7b2a39f468296946d692a907d2fa1b74d591651a35152a49fbe45043929709ba"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The lower estimate error of arm b is at most its radius.",
+      "selection_reason": "Reuse the confidence score and apply it to observed stream prefixes with the exact fixed logarithm. Verify the recursive counts."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 6,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 4",
+        "Theorem 5.2, optimism and selected-gap step"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.Exploration.run_counts",
+        "BanditRLProof.RL.Exploration.index_prefix",
+        "BanditRLProof.RL.Exploration.initial_play",
+        "BanditRLProof.RL.Exploration.maximizing_play",
+        "BanditRLProof.RL.Exploration.run_policy",
+        "BanditRLProof.RL.Exploration.optimistic_gap"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

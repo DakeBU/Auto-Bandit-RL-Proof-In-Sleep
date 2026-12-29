@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Testing the start law, printed p. 125 / PDF p. 137",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Two Boolean states and two Boolean actions. Every transition leaves its starting state unchanged. Only the true action in the true state earns one. The discount is one half.",
+    "The laws are allowed to concentrate on a single state."
+  ],
+  "representation": [
+    "This example isolates a possible lack of coverage in a discounted control problem.",
+    "Boolean false denotes the first state."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.locked_pay_range": {
+      "header": "theorem locked_pay_range (x : Bool × Bool) :\n    lockedPay x ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "7a2443b1076484660ac8aa6a0821b97d51ce5398ee790674fbaa1ee1369b111c"
+    },
+    "BanditRLProof.PolicyGradient.locked_state_value": {
+      "header": "theorem locked_state_value (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) (π : Kernel Bool Bool) [IsMarkovKernel π] (s : Bool) :\n    stateValue P π lockedPay (1/2) s = if s then 2 * (π s).real {true} else 0",
+      "sha256": "8b3fbfd32f52d727d33bac36b27dee452716c5e0914930758acb0d67e0dadcc2"
+    },
+    "BanditRLProof.PolicyGradient.locked_return": {
+      "header": "theorem locked_return (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) (θ : Bool → Bool → ℝ) (s : Bool) :\n    logitReturn P (Measure.dirac s) (1/2) lockedPay θ =\n      if s then 2 * softmaxProbability (θ s) true else 0",
+      "sha256": "77bf6c8629e2172b8f6b4dcdad8c4eeaf2f4009e7d06d85c5b01f4c8ac9c0169"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LockedValue.lean": "d0a87978e5dd152defb545a2b248ccbc76daa82a4838b78d4656fc86be900c99"
+  },
+  "blind_packet_sha256": "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169",
+  "packet_digests": [
+    "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169"
+  ],
+  "reviewed_statement": "theorem locked_pay_range (x : Bool × Bool) :\n    lockedPay x ∈ Set.Icc (0:ℝ) 1\n\ntheorem locked_state_value (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) (π : Kernel Bool Bool) [IsMarkovKernel π] (s : Bool) :\n    stateValue P π lockedPay (1/2) s = if s then 2 * (π s).real {true} else 0\n\ntheorem locked_return (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) (θ : Bool → Bool → ℝ) (s : Bool) :\n    logitReturn P (Measure.dirac s) (1/2) lockedPay θ =\n      if s then 2 * softmaxProbability (θ s) true else 0",
+  "correspondence": "This is a derived scope test."
+}

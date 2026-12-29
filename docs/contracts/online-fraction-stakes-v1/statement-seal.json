@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.5, from fractions to amounts, printed p. 54 / PDF p. 66",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=66"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Start with positive wealth. A signed fraction β is chosen from the strict past and multiplied by the wealth available before the round.",
+    "Initial wealth is positive."
+  ],
+  "representation": [
+    "The product identity holds for general fractions. Safety also requires the scale and fraction restrictions.",
+    "The API signs an amount while the source signs a fraction."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.fraction_stakes_at": {
+      "header": "theorem fraction_stakes_at (β : Bettor) (ε : ℝ) (he : 0 < ε) (c : ℕ → ℝ) (t : ℕ) :\n    stake (fractionStakes β) ε c t =\n      β ε t (fun j => c j.val) * (ε * ∏ i ∈ range t, (1 + c i * β ε i (fun j => c j.val)))",
+      "sha256": "a89f0363aa7f1fc25777b4d1bedeb6c8d16174eeccc466fafafa27b691f0722f"
+    },
+    "BanditRL.OnlineLower.fraction_bank_product": {
+      "header": "theorem fraction_bank_product (β : Bettor) (ε : ℝ) (he : 0 < ε) (c : ℕ → ℝ) (T : ℕ) :\n    betBank (fractionStakes β) ε c T =\n      ε * ∏ t ∈ range T, (1 + c t * β ε t (fun j => c j.val))",
+      "sha256": "8a551564cba41101dba5fa426caaa5974775cf7dd80be651455519c66071441b"
+    },
+    "BanditRL.OnlineLower.fraction_bank_safe": {
+      "header": "theorem fraction_bank_safe (β : Bettor) (L ε : ℝ) (hL : 0 < L) (he : 0 < ε)\n    (c : ℕ → ℝ) (T : ℕ) (hc : ∀ t < T, c t = -L ∨ c t = L)\n    (hb : ∀ t < T, |β ε t (fun j => c j.val)| ≤ 1/L) :\n    0 ≤ betBank (fractionStakes β) ε c T",
+      "sha256": "70684b5cfd3ad0ab78b9f7128af6473db1fb790f9177a2afed5635353b0d13b6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFractionStakes.lean": "0653c282a7d66b0f18d7a80fa8b02d618c1766e780f4b92c431f0c89c0003a39"
+  },
+  "blind_packet_sha256": "ccdc6a09838e9852282a2e5611548c1eb554e972ccca00e8418ae23f0767ba3d",
+  "packet_digests": [
+    "ccdc6a09838e9852282a2e5611548c1eb554e972ccca00e8418ae23f0767ba3d"
+  ],
+  "reviewed_statement": "theorem fraction_stakes_at (β : Bettor) (ε : ℝ) (he : 0 < ε) (c : ℕ → ℝ) (t : ℕ) :\n    stake (fractionStakes β) ε c t =\n      β ε t (fun j => c j.val) * (ε * ∏ i ∈ range t, (1 + c i * β ε i (fun j => c j.val)))\n\ntheorem fraction_bank_product (β : Bettor) (ε : ℝ) (he : 0 < ε) (c : ℕ → ℝ) (T : ℕ) :\n    betBank (fractionStakes β) ε c T =\n      ε * ∏ t ∈ range T, (1 + c t * β ε t (fun j => c j.val))\n\ntheorem fraction_bank_safe (β : Bettor) (L ε : ℝ) (hL : 0 < L) (he : 0 < ε)\n    (c : ℕ → ℝ) (T : ℕ) (hc : ∀ t < T, c t = -L ∨ c t = L)\n    (hb : ∀ t < T, |β ε t (fun j => c j.val)| ≤ 1/L) :\n    0 ≤ betBank (fractionStakes β) ε c T",
+  "correspondence": "The additive and multiplicative game descriptions coincide for the constructed stake rule."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 10.1, existence and uniqueness of policy coordinates, printed p. 119 / PDF p. 131",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A table of free coordinates assigns three real numbers to each state. A four-action policy is a Markov kernel on the same countable measurable state space with measurable singletons.",
+    "Countable states and measurable singletons are explicit."
+  ],
+  "representation": [
+    "The result is for a fixed labeling of four actions. It does not identify policies by agreement along a particular trajectory.",
+    "The four-action measure is determined by singletons."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.direct_kernel_criterion": {
+      "header": "theorem direct_kernel_criterion {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ) :\n    (∃ π : Kernel S (Fin 4), IsMarkovKernel π ∧\n      ∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i) ↔\n      ∀ s, (∀ i, 0 ≤ z s i) ∧ ∑ i, z s i ≤ 1",
+      "sha256": "fb6867670d12fcf2065be7fbc126ade125af60f15282676f76d727021f5ebbf0"
+    },
+    "BanditRLProof.PolicyGradient.direct_kernel_recover": {
+      "header": "theorem direct_kernel_recover {S : Type*} [MeasurableSpace S] [Countable S]\n    [MeasurableSingletonClass S] (π : Kernel S (Fin 4)) [IsMarkovKernel π] :\n    ∃ (z : S → Fin 3 → ℝ) (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4)),\n      directKernel z hz = π",
+      "sha256": "33997b9b1f5e0c6a2210a8539c17b6c41939f3e5e14489b2fcba40feb3b59467"
+    },
+    "BanditRLProof.PolicyGradient.direct_kernel_injective": {
+      "header": "theorem direct_kernel_injective {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ) (w : S → Fin 3 → ℝ)\n    (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4))\n    (hw : ∀ s, directRow (w s) ∈ stdSimplex ℝ (Fin 4))\n    (he : directKernel z hz = directKernel w hw) :\n    z = w",
+      "sha256": "d78d9fc6d8222fdf739bc6c03b99cba09827d9ed58fbaf6cca4580120424f5c3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DirectRecovery.lean": "a726bff6e08fe9e668fd0331ec1c26b1f4ecdebc7f55dbe4b60541543d79947e"
+  },
+  "blind_packet_sha256": "57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba",
+  "packet_digests": [
+    "57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba"
+  ],
+  "reviewed_statement": "theorem direct_kernel_criterion {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ) :\n    (∃ π : Kernel S (Fin 4), IsMarkovKernel π ∧\n      ∀ s (i : Fin 3), (π s).real {i.castSucc} = z s i) ↔\n      ∀ s, (∀ i, 0 ≤ z s i) ∧ ∑ i, z s i ≤ 1\n\ntheorem direct_kernel_recover {S : Type*} [MeasurableSpace S] [Countable S]\n    [MeasurableSingletonClass S] (π : Kernel S (Fin 4)) [IsMarkovKernel π] :\n    ∃ (z : S → Fin 3 → ℝ) (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4)),\n      directKernel z hz = π\n\ntheorem direct_kernel_injective {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ) (w : S → Fin 3 → ℝ)\n    (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4))\n    (hw : ∀ s, directRow (w s) ∈ stdSimplex ℝ (Fin 4))\n    (he : directKernel z hz = directKernel w hw) :\n    z = w",
+  "correspondence": "Every policy in this setting corresponds to exactly one feasible input table."
+}

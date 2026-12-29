@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, Theorem 3.10, proof, printed p. 28 / PDF p. 40",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=40"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+    "For the conditional mean use any sub-sigma algebra independent of the next draw. The filtration construction requires mutual independence of the observations through this horizon."
+  ],
+  "representation": [
+    "For the conditional identity U may use any information independent of Y. The history construction only needs independent observations and permits distinct laws.",
+    "A measurable rule on a sample history can use more information than a rule given only the historical losses."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.conditional_query": {
+      "header": "theorem conditional_query (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ)\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    (U : Ω → V) (Y : Ω → D) (hu : Measurable[m] U) (hy : Measurable[mΩ] Y)\n    (hl : @Measure.map Ω D mΩ _ Y P = ρ) (hi : Indep m (MeasurableSpace.comap Y inferInstance) P) :\n    P[fun ω => f (U ω) (Y ω) | m] =ᵐ[P] fun ω => population ρ f (U ω)",
+      "sha256": "0e1f74ba0d15e0ab1b8ba89053964d99f29ba03762e42e19cc83e8eef258000b"
+    },
+    "BanditRL.OnlineRisk.observation_filtration": {
+      "header": "theorem observation_filtration (P : Measure Ω) [IsProbabilityMeasure P]\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P) :\n    ∃ F : Filtration (Fin (T+1)) mΩ,\n      (∀ i, F i = MeasurableSpace.comap (observationPast Z i.val) inferInstance) ∧\n      ∀ i : Fin T, Measurable[F i.succ] (Z i.val) ∧\n        Indep (F i.castSucc) (MeasurableSpace.comap (Z i.val) inferInstance) P",
+      "sha256": "ee84250b0f9d0487f755cef6bdbeeb3910728cc492d4e1f26d482bde7d9d96a6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineConditionalRisk.lean": "fb0510e097f97b80164101d0b0096f78e95ab009d56057866f11d18d78ed3b6c"
+  },
+  "blind_packet_sha256": "98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a",
+  "packet_digests": [
+    "98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a"
+  ],
+  "reviewed_statement": "theorem conditional_query (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ)\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    (U : Ω → V) (Y : Ω → D) (hu : Measurable[m] U) (hy : Measurable[mΩ] Y)\n    (hl : @Measure.map Ω D mΩ _ Y P = ρ) (hi : Indep m (MeasurableSpace.comap Y inferInstance) P) :\n    P[fun ω => f (U ω) (Y ω) | m] =ᵐ[P] fun ω => population ρ f (U ω)\n\ntheorem observation_filtration (P : Measure Ω) [IsProbabilityMeasure P]\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P) :\n    ∃ F : Filtration (Fin (T+1)) mΩ,\n      (∀ i, F i = MeasurableSpace.comap (observationPast Z i.val) inferInstance) ∧\n      ∀ i : Fin T, Measurable[F i.succ] (Z i.val) ∧\n        Indep (F i.castSucc) (MeasurableSpace.comap (Z i.val) inferInstance) P",
+  "correspondence": "Two steps of the Theorem 3.10 proof with explicit measurability and the exact strict-prefix filtration. The conditional equality holds almost surely."
+}

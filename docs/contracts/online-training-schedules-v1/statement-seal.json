@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Examples 3.2 and 3.3, printed p. 25 / PDF p. 37",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The training set consists of N indexed examples.",
+    "Samples are drawn uniformly and independently with replacement.",
+    "The learner starts at zero and predicts before the new observation.",
+    "Labels are positive or negative one, features have norms at most R, and both schedules are evaluated with positive R and T."
+  ],
+  "representation": [
+    "The radius can be any positive upper bound on the input norms. The zero-feature objective is handled separately. This is an expectation over uniform training draws with replacement.",
+    "Each update on every possible sampled prefix selects a support of the weighted loss.",
+    "The result holds for every fixed comparison point, including each minimizer if one exists.",
+    "The source sum starts at one. The implementation adds one to its zero-based index."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.example_3_2": {
+      "header": "theorem example_3_2 [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hR : 0 < R)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (labeledHinge z y) (fun _ => 1) ω) 0 p T) (u : E) :\n    trainingGap (labeledHinge z y) (fun _ => 1) (fun _ => 1) (1 / (R * Real.sqrt (T : ℝ))) p T u ≤\n      R * (‖u‖ ^ 2 + 1) / (2 * Real.sqrt (T : ℝ))",
+      "sha256": "5131d6e5bcc1b2295a34ff98099c70438afb25f7e6cf3c5644a212ac82e9ea0f"
+    },
+    "BanditRL.OnlineTraining.example_3_3": {
+      "header": "theorem example_3_3 [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hR : 0 < R)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1)\n      (tapeLoss (labeledHinge z y) (fun t : ℕ => 1 / (R * Real.sqrt ((t : ℝ) + 1))) ω) 0 p T) (u : E) :\n    let M := (∑ t ∈ range T, 1 / (R * Real.sqrt ((t : ℝ) + 1)))\n    let B := ‖u‖ ^ 2 / (2 * M) + 1 / (2 * M) * (∑ t ∈ range T, 1 / ((t : ℝ) + 1))\n    trainingGap (labeledHinge z y) (fun t : ℕ => 1 / (R * Real.sqrt ((t : ℝ) + 1)))\n      (fun t : ℕ => 1 / Real.sqrt ((t : ℝ) + 1)) 1 p T u ≤ B ∧\n    B ≤ R * (‖u‖ ^ 2 + 1 + Real.log (T : ℝ)) / (4 * Real.sqrt ((T : ℝ) + 1) - 4)",
+      "sha256": "eda6f0167d3922cbb1278cfd6a690c0b85e62482f9660fb4fa84caa885f222e2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTrainingSchedules.lean": "1aeea2bee4e70d5f619cf2944059ba32ec42f1062404c4121bb271289276e0dd"
+  },
+  "blind_packet_sha256": "1399bcc9e6de410fda9e7e638a6f247ddfea1ac49644b415869ed334b0ebddec",
+  "packet_digests": [
+    "1399bcc9e6de410fda9e7e638a6f247ddfea1ac49644b415869ed334b0ebddec"
+  ],
+  "reviewed_statement": "theorem example_3_2 [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hR : 0 < R)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1 / (R * Real.sqrt (T : ℝ)))\n      (tapeLoss (labeledHinge z y) (fun _ => 1) ω) 0 p T) (u : E) :\n    trainingGap (labeledHinge z y) (fun _ => 1) (fun _ => 1) (1 / (R * Real.sqrt (T : ℝ))) p T u ≤\n      R * (‖u‖ ^ 2 + 1) / (2 * Real.sqrt (T : ℝ))\n\ntheorem example_3_3 [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (z : Fin N → E) (y : Fin N → ℝ)\n    (hy : ∀ i, y i = -1 ∨ y i = 1) (R : ℝ) (hz : ∀ i, ‖z i‖ ≤ R) (hR : 0 < R)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => 1)\n      (tapeLoss (labeledHinge z y) (fun t : ℕ => 1 / (R * Real.sqrt ((t : ℝ) + 1))) ω) 0 p T) (u : E) :\n    let M := (∑ t ∈ range T, 1 / (R * Real.sqrt ((t : ℝ) + 1)))\n    let B := ‖u‖ ^ 2 / (2 * M) + 1 / (2 * M) * (∑ t ∈ range T, 1 / ((t : ℝ) + 1))\n    trainingGap (labeledHinge z y) (fun t : ℕ => 1 / (R * Real.sqrt ((t : ℝ) + 1)))\n      (fun t : ℕ => 1 / Real.sqrt ((t : ℝ) + 1)) 1 p T u ≤ B ∧\n    B ≤ R * (‖u‖ ^ 2 + 1 + Real.log (T : ℝ)) / (4 * Real.sqrt ((T : ℝ) + 1) - 4)",
+  "correspondence": "Examples 3.2 and 3.3 hold for the expected empirical risk of the average at positive radius. The objective is constant for zero features. No assertion about a best constant or existence of a minimizer is made."
+}

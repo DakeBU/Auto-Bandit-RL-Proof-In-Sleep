@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The log derivative before Lemma 10.2, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite table of real logits with a nonempty action set. One coordinate changes along a real line through the current table.",
+    "Decidable equality selects a single row and action. The probability kernel uses measurable singletons."
+  ],
+  "representation": [
+    "These are derivatives of log probabilities. Visitation and advantage enter only in the objective derivative.",
+    "Embed the one-entry perturbation in the real table space and apply the continuous score."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.logit_log_derivative": {
+      "header": "theorem logit_log_derivative {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (s : S) (a : A) (u : S) (b : A) :\n    HasDerivAt (fun t : ℝ =>\n      Real.log (softmaxProbability ((θ + t • logitUnit s a) u) b))\n      (if u = s then (if b = a then 1 else 0) - softmaxProbability (θ u) a else 0) 0",
+      "sha256": "0719f0a8719209d629bff42bc11d25e9caf0f7ecd5a770d0989515eaf23094ca"
+    },
+    "BanditRLProof.PolicyGradient.logit_entry": {
+      "header": "theorem logit_entry {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    (θ : S → A → ℝ) (x : S × A) :\n    HasFDerivAt (fun z => (softmaxTable z x.1).real {x.2})\n      (fderiv ℝ (fun z => (softmaxTable z x.1).real {x.2}) θ) θ",
+      "sha256": "95e76d31444bb284f078865cb811581e377c4bf1dae1164f7caa06cce42e196b"
+    },
+    "BanditRLProof.PolicyGradient.logit_score": {
+      "header": "theorem logit_score {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (s : S) (a : A) (u : S) (b : A) :\n    supportedScore softmaxTable θ (u,b) (logitUnit s a) =\n      if u = s then (if b = a then 1 else 0) - softmaxProbability (θ u) a else 0",
+      "sha256": "dacf3cb15fcd2609882a099950953f44ef7fc2f714809f405f4f21248a9f9434"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LogitUnit.lean": "c86f855e40b26cddd846464b99a1f0b2daedab59b5703aaa43ff195bdf427871"
+  },
+  "blind_packet_sha256": "e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f",
+  "packet_digests": [
+    "e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f"
+  ],
+  "reviewed_statement": "theorem logit_log_derivative {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (s : S) (a : A) (u : S) (b : A) :\n    HasDerivAt (fun t : ℝ =>\n      Real.log (softmaxProbability ((θ + t • logitUnit s a) u) b))\n      (if u = s then (if b = a then 1 else 0) - softmaxProbability (θ u) a else 0) 0\n\ntheorem logit_entry {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    (θ : S → A → ℝ) (x : S × A) :\n    HasFDerivAt (fun z => (softmaxTable z x.1).real {x.2})\n      (fderiv ℝ (fun z => (softmaxTable z x.1).real {x.2}) θ) θ\n\ntheorem logit_score {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (s : S) (a : A) (u : S) (b : A) :\n    supportedScore softmaxTable θ (u,b) (logitUnit s a) =\n      if u = s then (if b = a then 1 else 0) - softmaxProbability (θ u) a else 0",
+  "correspondence": "Finite logits ensure full support on actions. They say nothing about state coverage."
+}

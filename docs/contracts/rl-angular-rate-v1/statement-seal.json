@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Consider numerical sequences r, A and J. Costs r are nonnegative and J starts at zero. Assume a tangent bound, an energy increment bound and a mixed moment inequality at each step. These assumptions are the unresolved link to a bandit instance.",
+    "The mixed moment is assumed before summing, as are the tangent bound and the round energy bound."
+  ],
+  "representation": [
+    "No fixed distribution of instances has been constructed here. The three inequalities for actual interaction histories and randomized policies are still needed for this approach to Theorem 5.5.",
+    "The sequences are scalar inputs without an implicit sampling distribution."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.alignment_cost": {
+      "header": "theorem alignment_cost (m b r A J R : ℝ) (hm : 0 < m)\n    (ha : A ≤ 4*m*r) (hj : 3*m*J ≤ 4*R)\n    (hy : 2*b*m*(m-2*m*r) ≤ b^2*A + m^2*J) :\n    3*b*m ≤ 6*b*m*r + 6*b^2*r + 2*R",
+      "sha256": "e3038b00dc2065e63ca738f1c9deaaf26c3af7fe54c8541fdb682ac2472f1ac5"
+    },
+    "BanditRLProof.RL.AngularLower.angular_budget": {
+      "header": "theorem angular_budget (m : ℝ) (n : ℕ) (hm : 0 < m)\n    (r A J : ℕ → ℝ) (hr : ∀ i < n, 0 ≤ r i)\n    (ha : ∀ i < n, A i ≤ 4*m*r i) (hj : J 0 = 0)\n    (hs : ∀ i < n, 3*m*(J (i+1)-J i) ≤ 4*r i)\n    (hy : ∀ i < n, 2*Real.sqrt n*m*(m-2*m*r i) ≤ (n:ℝ)*A i + m^2*J i) :\n    3*Real.sqrt n*m*n ≤ (6*Real.sqrt n*m + 8*n)*(∑ i ∈ range n, r i)",
+      "sha256": "5926391620c3007185ffec5bef756ab57be713065a2b96c6957d0d9b38ded748"
+    },
+    "BanditRLProof.RL.AngularLower.angular_rate": {
+      "header": "theorem angular_rate (d n : ℕ) (m : ℝ) (hd : 2 ≤ d) (hn : 1 ≤ n) (ht : (d:ℝ)^2 ≤ 16*n)\n    (hm : m = ((d/2:ℕ) : ℝ))\n    (r A J : ℕ → ℝ) (hr : ∀ i < n, 0 ≤ r i)\n    (ha : ∀ i < n, A i ≤ 4*m*r i) (hj : J 0 = 0)\n    (hs : ∀ i < n, 3*m*(J (i+1)-J i) ≤ 4*r i)\n    (hy : ∀ i < n, 2*Real.sqrt n*m*(m-2*m*r i) ≤ (n:ℝ)*A i + m^2*J i) :\n    (d:ℝ)*Real.sqrt n/20 ≤ ∑ i ∈ range n, r i",
+      "sha256": "cdb26b154baca0f8974391e77516acaf5ce49edd3facb073c3799cbb5bf6927c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AngularRate.lean": "f48be771bc301ad6afcf666b111e571b2d2985e876a9c888ff1dcbcc3cd9677e"
+  },
+  "blind_packet_sha256": "c93758e0d7ffec45b33604851b9860c19f3afa2583f469d1a56fe050cca25cc4",
+  "packet_digests": [
+    "c93758e0d7ffec45b33604851b9860c19f3afa2583f469d1a56fe050cca25cc4"
+  ],
+  "reviewed_statement": "theorem alignment_cost (m b r A J R : ℝ) (hm : 0 < m)\n    (ha : A ≤ 4*m*r) (hj : 3*m*J ≤ 4*R)\n    (hy : 2*b*m*(m-2*m*r) ≤ b^2*A + m^2*J) :\n    3*b*m ≤ 6*b*m*r + 6*b^2*r + 2*R\n\ntheorem angular_budget (m : ℝ) (n : ℕ) (hm : 0 < m)\n    (r A J : ℕ → ℝ) (hr : ∀ i < n, 0 ≤ r i)\n    (ha : ∀ i < n, A i ≤ 4*m*r i) (hj : J 0 = 0)\n    (hs : ∀ i < n, 3*m*(J (i+1)-J i) ≤ 4*r i)\n    (hy : ∀ i < n, 2*Real.sqrt n*m*(m-2*m*r i) ≤ (n:ℝ)*A i + m^2*J i) :\n    3*Real.sqrt n*m*n ≤ (6*Real.sqrt n*m + 8*n)*(∑ i ∈ range n, r i)\n\ntheorem angular_rate (d n : ℕ) (m : ℝ) (hd : 2 ≤ d) (hn : 1 ≤ n) (ht : (d:ℝ)^2 ≤ 16*n)\n    (hm : m = ((d/2:ℕ) : ℝ))\n    (r A J : ℕ → ℝ) (hr : ∀ i < n, 0 ≤ r i)\n    (ha : ∀ i < n, A i ≤ 4*m*r i) (hj : J 0 = 0)\n    (hs : ∀ i < n, 3*m*(J (i+1)-J i) ≤ 4*r i)\n    (hy : ∀ i < n, 2*Real.sqrt n*m*(m-2*m*r i) ≤ (n:ℝ)*A i + m^2*J i) :\n    (d:ℝ)*Real.sqrt n/20 ≤ ∑ i ∈ range n, r i",
+  "correspondence": "The conditional numerical rate has been proved. It does not supply the full lower bound of Theorem 5.5."
+}

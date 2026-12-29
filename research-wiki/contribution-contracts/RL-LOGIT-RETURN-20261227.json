@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-LOGIT-RETURN-20261227",
+  "route": "reinforcement-learning/chapter-10/logit-return",
+  "frontier_cell": "rl-logit-return",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 10.2 and equation (10.2), printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "target": "Compute both derivatives in a two-state example and identify the vanishing factor.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/LogitReturn.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json",
+    "website/scripts/build_site.py"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.lemma_10_2",
+    "BanditRLProof.PolicyGradient.covered_logit_zero"
+  ],
+  "source_assumptions": [
+    "Finite state and action sets, a fixed starting law and transition kernel, rewards in the unit interval, real logits and a discount in [0,1).",
+    "The line changes a single unconstrained real logit. The criterion assumes positive initial mass at that state."
+  ],
+  "representation": [
+    "The formula applies without full state coverage. The zero criterion here is a local consequence at a covered state.",
+    "Apply the existing derivative to the objective with policy-dependent action choice from time zero."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse average_flow, row_difference, discounted_factor, log_derivative, tabular_policy, score_on_support and score_advantage_derivative with the original softmax kernel."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.score_advantage_derivative",
+      "BanditRLProof.PolicyGradient.logit_entry",
+      "BanditRLProof.PolicyGradient.logit_occupation",
+      "BanditRLProof.PolicyGradient.visit_positive"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.lemma_10_2",
+      "BanditRLProof.PolicyGradient.covered_logit_zero",
+      "BanditRLProof.PolicyGradient.logitReturn"
+    ],
+    "known_consumers": [
+      "Tests.LogitReturnCanary.exact_slope",
+      "Tests.LogitReturnCanary.no_discount",
+      "Tests.LogitReturnCanary.half_discount",
+      "Tests.LogitReturnCanary.covered_nonzero",
+      "Tests.LogitReturnCanary.coverage_matters"
+    ],
+    "planned_consumers": [
+      "Use these coordinates to examine changes in a policy row."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the derivative and the additional converse as distinct results."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-logit-return",
+    "blind_decoder": "Independent neutral_o recovered the two definitions, ten statements, normalization, local coverage condition and coordinate path. Packet SHA256 values e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f",
+    "source_reviewer": "Independent dual_source checked the source, elaborated statements, blind reading and fifteen dependencies. The derivative formula needs no coverage assumption. The local equivalence uses positive initial mass.",
+    "remaining_semantic_delta": "The formula applies without full state coverage. The zero criterion here is a local consequence at a covered state. Apply the existing derivative to the objective with policy-dependent action choice from time zero."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Changing one logit gives a local policy score. Relating it to the derivative of return requires two distributions, the action law in its row and the discounted probability of visiting the row.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.lemma_10_2",
+      "BanditRLProof.PolicyGradient.covered_logit_zero"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When is a zero derivative informative?",
+    "banditrlwiki": "no-change-with-reason: The lower bound on state visits precedes the softmax calculation. The derivative formula permits states of zero mass. A local converse requires coverage.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json",
+      "website/scripts/build_site.py"
+    ]
+  },
+  "truth_boundary": "No rare-chain bound, parameter update or global convergence result is claimed.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.LogitReturn",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a positive derivative at discount zero and one half. Exhibit a zero derivative with nonzero advantage at an unreachable state.",
+      "python -B -m unittest tools.test_source_declaration_boundaries",
+      "Compare exact Lean headers with the three rendered results that contain an anonymous local instance. Check every earlier declaration identity, signature and URL."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/LogitReturn.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-logit-return:e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f"
+      ],
+      "expected_information_gain": "Compute both derivatives in a two-state example and identify the vanishing factor.",
+      "shared_verified_context_digest": "e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Perturb a single entry through the given table.",
+      "selection_reason": "Keep the derivative and the additional converse as distinct results."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 10.2 and equation (10.2)",
+        "Coverage of states",
+        "The general policy gradient"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.lemma_10_2",
+        "BanditRLProof.PolicyGradient.covered_logit_zero"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.1, splitting the finite sign average, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A word of length n contains independent fair bits. True contributes one to the sum and false contributes negative one. Every word has weight one divided by two to the power n.",
+    "The coordinate may be chosen anywhere in a nonempty word."
+  ],
+  "representation": [
+    "This average uses the uniform Boolean cube. Other bit laws generally need different weights.",
+    "The finite mean uses all Boolean words exactly once."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.cube_split": {
+      "header": "theorem cube_split (n : ℕ) (i : Fin (n+1)) (f : (Fin (n+1) → Bool) → ℝ) :\n    cubeMean (n+1) f = cubeMean n (fun w =>\n      (f (Fin.insertNth (α := fun _ => Bool) i true w) +\n        f (Fin.insertNth (α := fun _ => Bool) i false w)) / 2)",
+      "sha256": "a27e2d3a4a38c9da120180402c8b9f58a6e84da880bec1ea8c96e4e99c12a842"
+    },
+    "BanditRL.OnlineLower.walk_insert": {
+      "header": "theorem walk_insert (n : ℕ) (i : Fin (n+1)) (b : Bool) (w : Fin n → Bool) :\n    walkSum (Fin.insertNth (α := fun _ => Bool) i b w) = walkSum w + signedOutcome b",
+      "sha256": "c2c7d0b63e4a0d79924da0f55ee4c4b51fe1629cf830e05328fd9e86532dbd2a"
+    },
+    "BanditRL.OnlineLower.walk_lattice": {
+      "header": "theorem walk_lattice (n : ℕ) (w : Fin n → Bool) :\n    ∃ z : ℤ, walkSum w = (z:ℝ)",
+      "sha256": "cf979733aafa85013981fa3dbd8a0f2c3aaa7e56e0f4a51b006e03e2447ee480"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSignCube.lean": "6086115ff2f5c6a35614ad79b3e958d1100fe7f18be64f5d060781ee28d2003f"
+  },
+  "blind_packet_sha256": "2fbd425ad8e722a0ae6e4d3afd64a8977fc1b8fc1d1b25a070c3b6539a3e9f6c",
+  "packet_digests": [
+    "2fbd425ad8e722a0ae6e4d3afd64a8977fc1b8fc1d1b25a070c3b6539a3e9f6c"
+  ],
+  "reviewed_statement": "theorem cube_split (n : ℕ) (i : Fin (n+1)) (f : (Fin (n+1) → Bool) → ℝ) :\n    cubeMean (n+1) f = cubeMean n (fun w =>\n      (f (Fin.insertNth (α := fun _ => Bool) i true w) +\n        f (Fin.insertNth (α := fun _ => Bool) i false w)) / 2)\n\ntheorem walk_insert (n : ℕ) (i : Fin (n+1)) (b : Bool) (w : Fin n → Bool) :\n    walkSum (Fin.insertNth (α := fun _ => Bool) i b w) = walkSum w + signedOutcome b\n\ntheorem walk_lattice (n : ℕ) (w : Fin n → Bool) :\n    ∃ z : ℤ, walkSum w = (z:ℝ)",
+  "correspondence": "A Boolean cube equipped with equal weights gives the finite fair-sign law."
+}

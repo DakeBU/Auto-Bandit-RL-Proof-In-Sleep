@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, the V estimator, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A fixed measurable greedy policy per candidate, preterminal scores bounded by H and a finite nonempty action type with measurable singletons.",
+    "Finite nonempty actions with measurable singletons, consistent selectors and preterminal score cap H.",
+    "Finite nonempty class and finite nonempty actions with measurable singletons. Consistent scores have absolute value at most H."
+  ],
+  "representation": [
+    "The concentration statement compares a loss to its own population mean for any triple law. Interpreting that mean as the V error uses the exploration law separately.",
+    "Use the measurable weighted family with pointwise magnitude bounded by the action count times the raw envelope."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.weighted_bound": {
+      "header": "theorem weighted_bound {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [Fintype A] [Nonempty A]\n    (M : Model S A) {H : ℕ} {q : G → ℕ → S × A → ℝ} {ρ : G → ℕ → S → A}\n    (hc : ∀ g, consistent H (q g) (ρ g)) (hb : ∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ))\n    (h : ℕ) (hh : h < H) (g : G) (z : (S × A) × S) :\n    |weightedFamily M H q ρ h g z| ≤ 3*Fintype.card A*H",
+      "sha256": "8ace6e63f83defa65ac4eefa66cb238447344c9780e34fb6602774374940fccd"
+    },
+    "BanditRLProof.RL.BellmanRank.weighted_approximation": {
+      "header": "theorem weighted_approximation :\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] [Fintype G] [Nonempty G] (M : Model S A) (H : ℕ)\n    (q : G → ℕ → S × A → ℝ) (ρ : G → ℕ → S → A),\n    (∀ g, consistent H (q g) (ρ g)) → (∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ)) →\n    uniformRate H (weightedFamily M H q ρ)\n      (finiteRadius (3*Fintype.card A*H) (Fintype.card G))",
+      "sha256": "4d83294208c2098fb9099f0ee4e7257335146b1730b305b00bf30d8d02116e5c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/WeightedApproximation.lean": "c25a73577c5e28996e64adebcf2943a327fb88b4888c06a1408b83ddbfd8fd97"
+  },
+  "blind_packet_sha256": "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448",
+  "packet_digests": [
+    "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+  ],
+  "reviewed_statement": "def weightedFamily {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype A] (M : Model S A) (H : ℕ) (q : G → ℕ → S × A → ℝ)\n    (ρ : G → ℕ → S → A) (h : ℕ) (g : G) : (S × A) × S → ℝ :=\n  importanceLoss M H h (ρ g) (q g)\n\ndef weightedClassTarget : Prop :=\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] [Fintype G] [Nonempty G] (M : Model S A) (H : ℕ)\n    (q : G → ℕ → S × A → ℝ) (ρ : G → ℕ → S → A),\n    (∀ g, consistent H (q g) (ρ g)) → (∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ)) →\n    uniformRate H (weightedFamily M H q ρ)\n      (finiteRadius (3*Fintype.card A*H) (Fintype.card G))",
+  "correspondence": "The V estimate before budget allocation under finite actions with measurable singletons."
+}

@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "One-step estimate for Algorithm 7.4 on printed page 116, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite tuple of real inner product columns. Real q at least two and positive scale α.",
+    "Score before update, arbitrary increment and zero-based decision number k."
+  ],
+  "representation": [
+    "Use the exact groupPlay formula with denominator scaled by the square root of k plus one.",
+    "Treat an all-zero score separately from a nonzero vector containing zero columns."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.block_norm": {
+      "header": "theorem block_norm {I E : Type*} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {q : ℝ} (hq : 1 ≤ q) : normLaw (blockSize (I := I) (E := E) q)",
+      "sha256": "c3c3928a4be8eb8f2267bd717ac60d22bc544667236dce2c9e38f6cb5e80f315"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.column_linear": {
+      "header": "theorem column_linear {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (q : ℝ) (X H : I → E) :\n    let r := fun i => ‖X i‖\n    let z := fun i => ‖X i + H i‖\n    powerSlope q r (z-r) ≤\n      (∑ i, ‖X i‖ ^ (q-2) * ⟪H i, X i⟫_ℝ) +\n      powerCharge q r (fun i => ‖H i‖) / 2",
+      "sha256": "eece40f40d131b6a097e459f65136097b04912397cb524a6afa552933ffa72cd"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.play_pair": {
+      "header": "theorem play_pair {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {q α : ℝ} (hq : 2 ≤ q) (ha : 0 < α) (k : ℕ) (X H : I → E) (hx : X ≠ 0) :\n    let r := fun i => ‖X i‖\n    α * Real.sqrt ((k:ℝ)+1) * paired H (groupPlay q α k X) =\n      (powerEnergy q r) ^ (2/q-1) * ∑ i, ‖X i‖ ^ (q-2) * ⟪H i, X i⟫_ℝ",
+      "sha256": "465785b6eae5077a260f025de74abbf56ca47c293eb686736db817cfd3843b33"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.play_linear": {
+      "header": "theorem play_linear {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {q α : ℝ} (hq : 2 ≤ q) (ha : 0 < α) (k : ℕ) (X H : I → E) (hx : X ≠ 0) :\n    let r := fun i => ‖X i‖\n    let z := fun i => ‖X i + H i‖\n    squareSlope q r (z-r) ≤\n      2 * (α * Real.sqrt ((k:ℝ)+1) * paired H (groupPlay q α k X)) + (blockSize q H)^2",
+      "sha256": "a8844e2e44efd3212f5f76a1c034fa025947542ae8c8e8c5cbcc6dad22a22a9a"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.play_model": {
+      "header": "theorem play_model :\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {q α : ℝ}, 2 ≤ q → 0 < α → ∀ (k : ℕ) (X H : I → E),\n    let c := α * Real.sqrt ((k:ℝ)+1)\n    (blockSize q (X+H))^2 / 2 ≤ (blockSize q X)^2 / 2 +\n      c * paired H (groupPlay q α k X) + q/2 * (blockSize q H)^2",
+      "sha256": "c36ae070925e8bdae998a1d493b5a2c1ada1521770b8f37f89f4158f761b13b4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePlayModel.lean": "b1ecb9526da3c33fc2cee5e726a18198e9522c96121c41b7cabdf7c96cc124a9"
+  },
+  "blind_packet_sha256": "c268bfca5a4fa9881ebda39b89e2da26170c45f23c2a90213279b4017c6af8cd",
+  "packet_digests": [
+    "c268bfca5a4fa9881ebda39b89e2da26170c45f23c2a90213279b4017c6af8cd"
+  ],
+  "reviewed_statement": "def blockSize {I E : Type*} [Fintype I] [NormedAddCommGroup E] (q : ℝ) (X : I → E) :=\n  grouped (fun z : E => ‖z‖) (powerSize q) X\n\ndef playModelTarget : Prop :=\n  ∀ {I E : Type*} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {q α : ℝ}, 2 ≤ q → 0 < α → ∀ (k : ℕ) (X H : I → E),\n    let c := α * Real.sqrt ((k:ℝ)+1)\n    (blockSize q (X+H))^2 / 2 ≤ (blockSize q X)^2 / 2 +\n      c * paired H (groupPlay q α k X) + q/2 * (blockSize q H)^2",
+  "correspondence": "Upper estimate specialized to the formula used in Algorithm 7.4, valid on any real inner product space."
+}

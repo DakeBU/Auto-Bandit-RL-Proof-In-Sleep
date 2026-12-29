@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the discounted trajectory formula in Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a stationary policy family on a real Hilbert parameter space. Fix the parameter and take ambient derivatives of all action probabilities there. In the finite trajectory model use measurable singletons, a fixed initial state law and dynamics, rewards in the unit interval and a nonnegative discount below one.",
+    "The integrable mean comparison does not require derivatives. The gradient statement does."
+  ],
+  "representation": [
+    "The mean comparison requires only a fixed vector table. Its interpretation as a derivative also uses differentiability.",
+    "Expectation is a vector integral with respect to the pair trajectory law."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.gradient_means": {
+      "header": "theorem gradient_means {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    let U := fun ω : ℕ → S × A => ∑' t : ℕ, γ^t •\n      (futurePay r γ t ω • scoreVector π θ (ω t))\n    let V := fun ω : ℕ → S × A => ∑' t : ℕ, γ^t •\n      (actionValue P (π θ) r γ (ω t) • scoreVector π θ (ω t))\n    Integrable U ν ∧ Integrable V ν ∧ (∫ ω, U ω ∂ν) = (∫ ω, V ω ∂ν)",
+      "sha256": "4af45296e225b2a50630027aeb4092e698771b0141571687ec23bc98139e0e25"
+    },
+    "BanditRLProof.PolicyGradient.theorem_9_4_path": {
+      "header": "theorem theorem_9_4_path {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    let V := fun ω : ℕ → S × A => ∑' t : ℕ, γ^t •\n      (actionValue P (π θ) r γ (ω t) • scoreVector π θ (ω t))\n    HasGradientAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ) (∫ ω, V ω ∂ν) θ",
+      "sha256": "9949beb2ebaa87a24536dd632a32199f51c985d2cd747d6136984345a316fe29"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GradientPath.lean": "01fc77717d3398b5542dce39829331a8e27fe3fa7beee4c68cd53d93cd5ded69"
+  },
+  "blind_packet_sha256": "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5",
+  "packet_digests": [
+    "e175e06b8fae7250164bf89016ce8b41a96d09afa709b513b3181d9332a37da5"
+  ],
+  "reviewed_statement": "theorem gradient_means {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    let U := fun ω : ℕ → S × A => ∑' t : ℕ, γ^t •\n      (futurePay r γ t ω • scoreVector π θ (ω t))\n    let V := fun ω : ℕ → S × A => ∑' t : ℕ, γ^t •\n      (actionValue P (π θ) r γ (ω t) • scoreVector π θ (ω t))\n    Integrable U ν ∧ Integrable V ν ∧ (∫ ω, U ω ∂ν) = (∫ ω, V ω ∂ν)\n\ntheorem theorem_9_4_path {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    let V := fun ω : ℕ → S × A => ∑' t : ℕ, γ^t •\n      (actionValue P (π θ) r γ (ω t) • scoreVector π θ (ω t))\n    HasGradientAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ) (∫ ω, V ω ∂ν) θ",
+  "correspondence": "Only the discounted weighted paths are asserted integrable here."
+}

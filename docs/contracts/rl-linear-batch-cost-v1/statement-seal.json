@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.8, The cost of the chosen batch, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the sufficient batch schedule with budgets one and C equal to the maximum of one and twice W.",
+    "Positive integers d and H, nonnegative W and p strictly between zero and one."
+  ],
+  "representation": [
+    "The upper bound applies to the specified threshold. Arbitrarily larger valid batches are not bounded by this expression.",
+    "The target α lies in the interval (0,1]. The bound is for the explicit integer batch size."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.linear_batch_cost": {
+      "header": "theorem linear_batch_cost :\n  ∀ (H d : ℕ) (W p α : ℝ),\n    0 < H → 0 < d → 0 ≤ W → 0 < p → p < 1 → 0 < α → α ≤ 1 →\n    let C := max 1 (2*W)\n    let ε := targetTolerance H d 1 C α\n    let L := rankLog H d 1 C (targetScale H d α)\n    let u := 78732 * (d:ℝ)^2 * (H:ℝ)^5 * L / α^2\n    (linearBatch H d W ε p : ℝ) ≤ u * (2 + Real.log ((1 + 4*W)*u) + Real.log (2/p))",
+      "sha256": "efb704b74dc18ddf1aa4f620b5c375a6d9b31de7a1e2bbd4162817287d714d0d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearBatchCost.lean": "388a6eb4fba53fb47c0ab56225db12a0122fb7a40d6a6fd4f646728ba1e618a1"
+  },
+  "blind_packet_sha256": "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34",
+  "packet_digests": [
+    "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34"
+  ],
+  "reviewed_statement": "def linearCostTarget : Prop :=\n  ∀ (H d : ℕ) (W p α : ℝ),\n    0 < H → 0 < d → 0 ≤ W → 0 < p → p < 1 → 0 < α → α ≤ 1 →\n    let C := max 1 (2*W)\n    let ε := targetTolerance H d 1 C α\n    let L := rankLog H d 1 C (targetScale H d α)\n    let u := 78732 * (d:ℝ)^2 * (H:ℝ)^5 * L / α^2\n    (linearBatch H d W ε p : ℝ) ≤ u * (2 + Real.log ((1 + 4*W)*u) + Real.log (2/p))",
+  "correspondence": "The upper bound applies to the specified threshold. Arbitrarily larger valid batches are not bounded by this expression."
+}

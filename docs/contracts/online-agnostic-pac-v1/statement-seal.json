@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, excess risk and Definition 3.16, printed p. 30 / PDF p. 42",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A parameter selects a loss measurable in the observation. Work with real integrable risks that are bounded below under every data probability. A deterministic learner returns a parameter using only the sample length and the ordered sample.",
+    "The deterministic proper algorithm and threshold are fixed before the distribution. The guarantee applies separately to each length above the threshold."
+  ],
+  "representation": [
+    "The real-valued version explicitly requires integrability under every data law, a lower bound on the risks and a measurable success event.",
+    "The real-valued specialization includes explicit integrability, a lower bound and measurable success. Each parameter indexes a hypothesis, even if several parameters give identical losses."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.excess_iff": {
+      "header": "theorem excess_iff {D V : Type*} [MeasurableSpace D] (ρ : Measure D) (f : V → D → ℝ)\n    (hb : BddBelow (Set.range (population ρ f))) (y : V) (ε : ℝ) :\n    excessRisk ρ f y ≤ ε ↔ ∀ x, population ρ f y ≤ population ρ f x + ε",
+      "sha256": "8ee54f3b64d752955bf75805b9cdd022294339f459076faf458c89bc5ada9472"
+    },
+    "BanditRL.OnlineRisk.risk_well_defined": {
+      "header": "theorem risk_well_defined {D V : Type*} [MeasurableSpace D] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1) :\n    (∀ x, Integrable (f x) ρ) ∧ BddBelow (Set.range (population ρ f))",
+      "sha256": "527e5f1ae4c3917374a8a1aa5e2337e3b80f994e41e5dff2ba655beaddefb0ee"
+    },
+    "BanditRL.OnlineRisk.finite_floor": {
+      "header": "theorem finite_floor {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V]\n    (ρ : Measure D) (f : V → D → ℝ) :\n    sInf (Set.range (population ρ f)) = univ.inf' univ_nonempty (population ρ f)",
+      "sha256": "3e8247d6641e6c33c3e2baccc49123ef4e122c448dfe819f7e04cf8f1893316b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineAgnosticPAC.lean": "26e6c92f484931ec06158d70ff942e67d31f53c6255d17684da0c9c9dd30f648"
+  },
+  "blind_packet_sha256": "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907",
+  "packet_digests": [
+    "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907"
+  ],
+  "reviewed_statement": "theorem excess_iff {D V : Type*} [MeasurableSpace D] (ρ : Measure D) (f : V → D → ℝ)\n    (hb : BddBelow (Set.range (population ρ f))) (y : V) (ε : ℝ) :\n    excessRisk ρ f y ≤ ε ↔ ∀ x, population ρ f y ≤ population ρ f x + ε\n\ntheorem risk_well_defined {D V : Type*} [MeasurableSpace D] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1) :\n    (∀ x, Integrable (f x) ρ) ∧ BddBelow (Set.range (population ρ f))\n\ntheorem finite_floor {D V : Type*} [MeasurableSpace D] [Fintype V] [Nonempty V]\n    (ρ : Measure D) (f : V → D → ℝ) :\n    sInf (Set.range (population ρ f)) = univ.inf' univ_nonempty (population ρ f)",
+  "correspondence": "The formalized setting uses real risks and a deterministic proper learner. No zero-risk candidate is assumed."
+}

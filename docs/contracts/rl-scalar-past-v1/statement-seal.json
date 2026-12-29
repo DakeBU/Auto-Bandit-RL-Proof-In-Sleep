@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a round i. A sigma algebra G makes all earlier observations measurable. The current reward Z is integrable on the ambient probability space. Write Y for a version of its conditional mean given G.",
+    "Use a sub-sigma algebra for conditioning and an ambient probability measure for integration."
+  ],
+  "representation": [
+    "Only the multiplier must be measurable for the smaller sigma algebra in the general residual identity.",
+    "The multiplier has a pointwise uniform bound."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.balance_past": {
+      "header": "theorem balance_past {Ω : Type*} (G : MeasurableSpace Ω)\n    (b : ℝ) (r : ℕ → Ω → ℝ) (i : ℕ) (hp : ∀ t < i, Measurable[G] (r t)) :\n    Measurable[G] (beforeSum b r i)",
+      "sha256": "8c3deeda1bf5dd399129274b79e288f9981e46aa848af7abf98c0f782a2e632c"
+    },
+    "BanditRLProof.RL.FixedPrior.action_past": {
+      "header": "theorem action_past {Ω : Type*} (G : MeasurableSpace Ω)\n    (a l h b : ℝ) (r : ℕ → Ω → ℝ) (i : ℕ) (hp : ∀ t < i, Measurable[G] (r t)) :\n    Measurable[G] (fun ω => scalarAction a l h b (beforeSum b r i ω))",
+      "sha256": "a6624f6c8055a2cf24eeffecb8d51211261876605b33301cc3cdbd0de95d6df6"
+    },
+    "BanditRLProof.RL.FixedPrior.residual_multiplier": {
+      "header": "theorem residual_multiplier {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] {G : MeasurableSpace Ω} (hG : G ≤ mΩ)\n    (Z Y W : Ω → ℝ) (hi : Integrable Z μ) (hw : Measurable[G] W)\n    (hb : ∃ K : ℝ, ∀ ω, |W ω| ≤ K) (hc : μ[Z | G] =ᵐ[μ] Y) :\n    Integrable (fun ω => W ω*(Z ω-Y ω)) μ ∧\n      (∫ ω, W ω*(Z ω-Y ω) ∂μ) = 0",
+      "sha256": "508987353d969aa8964e834e3a783582a3f7d9fe2191f5176215e9eb6bf5f901"
+    },
+    "BanditRLProof.RL.FixedPrior.history_test": {
+      "header": "theorem history_test {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] {G : MeasurableSpace Ω} (hG : G ≤ mΩ)\n    (m a l h b : ℝ) (r : ℕ → Ω → ℝ) (i : ℕ)\n    (hp : ∀ t < i, Measurable[G] (r t)) (hi : Integrable (r i) μ)\n    (hc : μ[r i | G] =ᵐ[μ] fun ω => m*scalarAction a l h b (beforeSum b r i ω)) :\n    @observedMean Ω mΩ μ m a l h b (beforeSum b r i) (r i)",
+      "sha256": "372ec1e1a7bf1b9e5dd391285434d87bd039a18e291650e44c56449318fca42c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarPast.lean": "621220916b75cd01a9268ed5b03e92d4255fb7eec34e1a8dd2472458355add19"
+  },
+  "blind_packet_sha256": "6edb5aa7ca64102c607c1380e3b2f9296b6470eb01c5fbf16b3f10e242579b2e",
+  "packet_digests": [
+    "6edb5aa7ca64102c607c1380e3b2f9296b6470eb01c5fbf16b3f10e242579b2e"
+  ],
+  "reviewed_statement": "theorem balance_past {Ω : Type*} (G : MeasurableSpace Ω)\n    (b : ℝ) (r : ℕ → Ω → ℝ) (i : ℕ) (hp : ∀ t < i, Measurable[G] (r t)) :\n    Measurable[G] (beforeSum b r i)\n\ntheorem action_past {Ω : Type*} (G : MeasurableSpace Ω)\n    (a l h b : ℝ) (r : ℕ → Ω → ℝ) (i : ℕ) (hp : ∀ t < i, Measurable[G] (r t)) :\n    Measurable[G] (fun ω => scalarAction a l h b (beforeSum b r i ω))\n\ntheorem residual_multiplier {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] {G : MeasurableSpace Ω} (hG : G ≤ mΩ)\n    (Z Y W : Ω → ℝ) (hi : Integrable Z μ) (hw : Measurable[G] W)\n    (hb : ∃ K : ℝ, ∀ ω, |W ω| ≤ K) (hc : μ[Z | G] =ᵐ[μ] Y) :\n    Integrable (fun ω => W ω*(Z ω-Y ω)) μ ∧\n      (∫ ω, W ω*(Z ω-Y ω) ∂μ) = 0\n\ntheorem history_test {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] {G : MeasurableSpace Ω} (hG : G ≤ mΩ)\n    (m a l h b : ℝ) (r : ℕ → Ω → ℝ) (i : ℕ)\n    (hp : ∀ t < i, Measurable[G] (r t)) (hi : Integrable (r i) μ)\n    (hc : μ[r i | G] =ᵐ[μ] fun ω => m*scalarAction a l h b (beforeSum b r i ω)) :\n    @observedMean Ω mΩ μ m a l h b (beforeSum b r i) (r i)",
+  "correspondence": "A bounded signed multiplier chosen from the conditioning information preserves centering."
+}

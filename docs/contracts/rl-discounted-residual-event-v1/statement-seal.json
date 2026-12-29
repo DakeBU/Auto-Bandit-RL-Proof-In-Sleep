@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, Markov step in Theorem 9.4, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Start a Markov chain from any probability on countably many points with measurable singletons. Fix an event determined by the history through time t.",
+    "The first identity requires a bounded real test function. The second uses bounded rewards and nonnegative discount below one."
+  ],
+  "representation": [
+    "This event is measurable through the current action. It must remain the same event when the time index increases.",
+    "The prefix sigma algebra includes the present observation. The same event is used after advancing the clock."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.prefix_transition": {
+      "header": "theorem prefix_transition {X : Type*} [MeasurableSpace X] [Countable X] [MeasurableSingletonClass X]\n    (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]\n    (f : X → ℝ) (B : ℝ) (hf : ∀ x, ‖f x‖ ≤ B) (t : ℕ)\n    (D : Set (ℕ → X)) (hD : MeasurableSet[piLE (X := fun _ : ℕ => X) t] D) :\n    (∫ ω in D, f (ω (t + 1)) ∂paths K μ) =\n      ∫ ω in D, (∫ y, f y ∂K (ω t)) ∂paths K μ",
+      "sha256": "982e4a5f5c559de51acae243aaa8ada114fe9cce7983f1aef48fb347ded06d58"
+    },
+    "BanditRLProof.PolicyGradient.residual_step": {
+      "header": "theorem residual_step {X : Type*} [MeasurableSpace X] [Countable X] [MeasurableSingletonClass X]\n    (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ)\n    (D : Set (ℕ → X)) (hD : MeasurableSet[piLE (X := fun _ : ℕ => X) t] D) :\n    (∫ ω in D, futurePay r γ t ω - fromPoint K r γ (ω t) ∂paths K μ) =\n      γ * ∫ ω in D, futurePay r γ (t + 1) ω - fromPoint K r γ (ω (t + 1)) ∂paths K μ",
+      "sha256": "51666ec43781eeade7a54f1554ac479f3af7e439d9059fd1fce215f730d785d0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DiscountedResidualEvent.lean": "48197f26177aab4e94df218710c3173683ba7f0a8100f18576cca447aed7b2f5"
+  },
+  "blind_packet_sha256": "2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5",
+  "packet_digests": [
+    "2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5"
+  ],
+  "reviewed_statement": "theorem prefix_transition {X : Type*} [MeasurableSpace X] [Countable X] [MeasurableSingletonClass X]\n    (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]\n    (f : X → ℝ) (B : ℝ) (hf : ∀ x, ‖f x‖ ≤ B) (t : ℕ)\n    (D : Set (ℕ → X)) (hD : MeasurableSet[piLE (X := fun _ : ℕ => X) t] D) :\n    (∫ ω in D, f (ω (t + 1)) ∂paths K μ) =\n      ∫ ω in D, (∫ y, f y ∂K (ω t)) ∂paths K μ\n\ntheorem residual_step {X : Type*} [MeasurableSpace X] [Countable X] [MeasurableSingletonClass X]\n    (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ)\n    (D : Set (ℕ → X)) (hD : MeasurableSet[piLE (X := fun _ : ℕ => X) t] D) :\n    (∫ ω in D, futurePay r γ t ω - fromPoint K r γ (ω t) ∂paths K μ) =\n      γ * ∫ ω in D, futurePay r γ (t + 1) ω - fromPoint K r γ (ω (t + 1)) ∂paths K μ",
+  "correspondence": "A transition identity and discounted recursion supporting the Markov step. These do not identify the gradient."
+}

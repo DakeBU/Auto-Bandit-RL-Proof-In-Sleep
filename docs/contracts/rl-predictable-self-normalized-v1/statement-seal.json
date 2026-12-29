@@ -1,0 +1,35 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix A.5, Lemma A.9 with predictable features, printed p. 191 / PDF p. 203",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A standard Borel probability model with positive finite dimension, positive definite V, positive s and failure level strictly between zero and one.",
+    "The feature is known before the current noise. The noise is measurable at the next stage and has conditional sub-Gaussian MGF with deterministic proxy s squared."
+  ],
+  "representation": [
+    "The corrected feature requirement uses the preceding information field in printed coordinates. The Lean feature at index i uses information at i and the noise is revealed at i plus one.",
+    "The conditional MGF predicate gives exponential integrability and an almost-everywhere simultaneous tilt bound. It already controls the centered noise so a separate centering premise is unnecessary.",
+    "The squared and square-root bounds hold on the same event, with the original determinant ratio, constants and failure parameter. Time zero is included.",
+    "This proof uses a positive noise scale and a standard Borel probability space. The features can be unbounded and the noise need not be independent across time."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.SelfNormalized.uniform": {
+      "header": "theorem uniform :\n  ∀ {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ)\n    (F : Filtration ℕ m) (x : ℕ → Ω → Fin d → ℝ) (e : ℕ → Ω → ℝ)\n    (s p : ℝ), 0 < d → V.PosDef → 0 < s → 0 < p → p < 1 →\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    StronglyAdapted F (fun t w => match t with\n      | 0 => 0\n      | i+1 => e i w) →\n    (∀ i, HasCondSubgaussianMGF (F i) (F.le i) (e i) (constantSquaredVarianceProxy s i) μ) →\n    ENNReal.ofReal (1 - p) ≤ μ {w | ∀ n : ℕ,\n      let A := V + finiteHorizonFeatureGram x n w\n      let z := finiteHorizonNoiseScore x e n w\n      let q := (WithLp.ofLp z) ⬝ᵥ (A⁻¹ *ᵥ (WithLp.ofLp z))\n      let b := 2 * Real.log (Real.sqrt A.det / Real.sqrt V.det / p)\n      q ≤ s^2 * b ∧ Real.sqrt q ≤ s * Real.sqrt b}",
+      "sha256": "25feacf37d78dc7dd4055a329b3ece23858073fb93288b93ddaed019554c6eb4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PredictableSelfNormalized.lean": "1044e4a223f0e8384f84c4beb9e32e216516b61926fdc45a805f4b97f59b3e03"
+  },
+  "blind_packet_sha256": "fff3bbbf28753214255745533aba224b1cd3a93035ac92026a80fe09f7003e17",
+  "packet_digests": [
+    "fff3bbbf28753214255745533aba224b1cd3a93035ac92026a80fe09f7003e17"
+  ],
+  "reviewed_statement": "def uniformTarget : Prop :=\n  ∀ {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ)\n    (F : Filtration ℕ m) (x : ℕ → Ω → Fin d → ℝ) (e : ℕ → Ω → ℝ)\n    (s p : ℝ), 0 < d → V.PosDef → 0 < s → 0 < p → p < 1 →\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    StronglyAdapted F (fun t w => match t with\n      | 0 => 0\n      | i+1 => e i w) →\n    (∀ i, HasCondSubgaussianMGF (F i) (F.le i) (e i) (constantSquaredVarianceProxy s i) μ) →\n    ENNReal.ofReal (1 - p) ≤ μ {w | ∀ n : ℕ,\n      let A := V + finiteHorizonFeatureGram x n w\n      let z := finiteHorizonNoiseScore x e n w\n      let q := (WithLp.ofLp z) ⬝ᵥ (A⁻¹ *ᵥ (WithLp.ofLp z))\n      let b := 2 * Real.log (Real.sqrt A.det / Real.sqrt V.det / p)\n      q ≤ s^2 * b ∧ Real.sqrt q ≤ s * Real.sqrt b}",
+  "correspondence": "Predictable repair of Lemma A.9 with one simultaneous event in the stated model. The original adapted-only statement has a separate counterexample. Theorem 5.4, Corollary 5.6 and Proposition 5.7 do not follow from this step alone."
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SIGNED-ERRORS-20261222",
+  "route": "reinforcement-learning/chapter-8/signed-errors",
+  "frontier_cell": "rl-signed-errors",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.16, equality with the signed diagonal sum, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "target": "Recover the same signed sum under either action convention.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/SignedErrors.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.prediction_integrable",
+    "BanditRLProof.RL.BellmanRank.signed_errors"
+  ],
+  "source_assumptions": [
+    "Use a fixed start and a consistent score function. Under the associated policy each dated observation has an integrable residual.",
+    "Probability start, consistency and integrable diagonal losses at all preterminal dates.",
+    "A fixed start, consistent candidate and integrable diagonal residuals."
+  ],
+  "representation": [
+    "The optimal policy value enters later through optimism of the chosen prediction.",
+    "Take the difference of state expectations at every date and telescope over the finite horizon, with probability initialization specialized to a point for the final equality."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the history-aware evaluator, dated policy identities, pair marginals, observation law, sampled residual identity, centered factors and recommendation comparison. Use decreasing induction for integrability and the finite telescoping formula on the difference of the mean recursions."
+    ],
+    "reused_declarations": [
+      "Nat.decreasingInduction",
+      "Finset.sum_range_sub'",
+      "BanditRLProof.RL.BellmanRank.prediction_mean",
+      "BanditRLProof.RL.BellmanRank.policy_mean",
+      "BanditRLProof.RL.BellmanRank.dated_return",
+      "BanditRLProof.RL.BellmanRank.predicted_measurable",
+      "BanditRLProof.RL.BellmanRank.return_measurable",
+      "BanditRLProof.RL.BellmanRank.error_actions"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.prediction_integrable",
+      "BanditRLProof.RL.BellmanRank.signed_errors"
+    ],
+    "known_consumers": [
+      "Tests.SignedErrorsCanary.empty_sum",
+      "Tests.SignedErrorsCanary.cancellation",
+      "BanditRLProof.RL.BellmanRank.mode_signed"
+    ],
+    "planned_consumers": [
+      "Transfer a prediction error to self Bellman errors in either mode."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Prove a signed identity first so that the cost of dropping cancellation is visible."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-signed-errors",
+    "blind_decoder": "Independent neutral_o decoded all seven BA44 statements from definitions and elaborated binders. The initial prediction minus the actual return equals each of the Q and V sums on the diagonal. Packet SHA256 values f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c",
+    "source_reviewer": "Independent dual_source first checked pp. 105, 96, 97, 99 and 107 against the pinned source, then compared the blind reading and statements. Accepted, with the same policy in both slots. The initial state is fixed and all dated residuals on the diagonal are integrable.",
+    "remaining_semantic_delta": "The optimal policy value enters later through optimism of the chosen prediction. Take the difference of state expectations at every date and telescope over the finite horizon, with probability initialization specialized to a point for the final equality."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the same state-action observation and dated evaluator throughout. The signed mean identities allow both sampling conventions to share the policy argument.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.prediction_integrable",
+      "BanditRLProof.RL.BellmanRank.signed_errors"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why do the signed errors add up?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The signed equality in the proof of Lemma 8.16. No uniform bound on the score family, optimism, or factorization is needed here.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.SignedErrors",
+      "python -B -m unittest tools.test_book_registry",
+      "Verify the zero-horizon equality. A one-state example has signed residuals minus one and one and the prediction equals the actual return at date zero."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/SignedErrors.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-signed-errors:f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c"
+      ],
+      "expected_information_gain": "Recover the same signed sum under either action convention.",
+      "shared_verified_context_digest": "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The zero prediction is integrable and the policy has finished.",
+      "selection_reason": "Prove a signed identity first so that the cost of dropping cancellation is visible."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 8.16, equality with the signed diagonal sum",
+        "Diagonal agreement between Q and V errors"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.prediction_integrable",
+        "BanditRLProof.RL.BellmanRank.signed_errors"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

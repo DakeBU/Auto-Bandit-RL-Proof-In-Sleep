@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a full-turn integral for each history, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a deterministic action rule with m positive angle pairs. At a fixed sign history h, write p for its probability at θ and sⱼ for its score in angle j. The action at h stays fixed while θ varies.",
+    "The rule depends on the observed string and stays fixed when the parameter varies."
+  ],
+  "representation": [
+    "The identity holds after averaging over the prior. A bound on the mixed moment is still needed for a cumulative lower bound.",
+    "The prior mean is taken after weighting each string by its probability."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.averaged_coordinate": {
+      "header": "theorem averaged_coordinate {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (h : List Bool) (j : Fin m) :\n    (∫ θ, Real.sin (A h j - θ j) * (angularMass A θ h * angularScore A θ h j) ∂angularPrior m) =\n    ∫ θ, Real.cos (A h j - θ j) * angularMass A θ h ∂angularPrior m",
+      "sha256": "f695e6db45248294495f1f4af5365812da661777f82d56030828efad83cc5b40"
+    },
+    "BanditRLProof.RL.AngularLower.averaged_history": {
+      "header": "theorem averaged_history {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (h : List Bool) :\n    (∫ θ, ∑ j, Real.sin (A h j - θ j) * (angularMass A θ h * angularScore A θ h j) ∂angularPrior m) =\n    ∫ θ, ∑ j, Real.cos (A h j - θ j) * angularMass A θ h ∂angularPrior m",
+      "sha256": "499ac6a1998774454f1666ab04144932bb6b0df54edb463d69b0642f49184572"
+    },
+    "BanditRLProof.RL.AngularLower.averaged_alignment": {
+      "header": "theorem averaged_alignment {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    (∫ θ, angularMixed A θ t ∂angularPrior m) =\n      (m:ℝ) - 2*m*(∫ θ, angularGap A θ t ∂angularPrior m)",
+      "sha256": "2b42a70ae71c34834131a0435885d5101f72fb3a9acb1e896ed26f17482187e7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CircleAlignment.lean": "5fec5832197749ea6f3f70217a504c6ff28c968ff5aca32fc4b9dcae305027b4"
+  },
+  "blind_packet_sha256": "070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa",
+  "packet_digests": [
+    "070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa"
+  ],
+  "reviewed_statement": "theorem averaged_coordinate {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (h : List Bool) (j : Fin m) :\n    (∫ θ, Real.sin (A h j - θ j) * (angularMass A θ h * angularScore A θ h j) ∂angularPrior m) =\n    ∫ θ, Real.cos (A h j - θ j) * angularMass A θ h ∂angularPrior m\n\ntheorem averaged_history {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (h : List Bool) :\n    (∫ θ, ∑ j, Real.sin (A h j - θ j) * (angularMass A θ h * angularScore A θ h j) ∂angularPrior m) =\n    ∫ θ, ∑ j, Real.cos (A h j - θ j) * angularMass A θ h ∂angularPrior m\n\ntheorem averaged_alignment {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ) (t : ℕ) :\n    (∫ θ, angularMixed A θ t ∂angularPrior m) =\n      (m:ℝ) - 2*m*(∫ θ, angularGap A θ t ∂angularPrior m)",
+  "correspondence": "An average identity alone does not force every parameter to have a large gap."
+}

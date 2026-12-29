@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.7, an aligned last gradient, printed p. 56 / PDF p. 68",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=68"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The algorithm uses past gradients in a real inner product space. A legal gradient has norm at most L. The scalar a bounds regret at zero for every legal history of length t + 1.",
+    "L is positive and L times the action norm is at most w."
+  ],
+  "representation": [
+    "A cap for one particular continuation would not justify testing an aligned gradient. The bound must hold for every legal continuation.",
+    "Lean takes the inverse of zero to be zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineOrigin.probe_spec": {
+      "header": "theorem probe_spec (L : ℝ) (hL : 0 < L) (x : E) :\n    ‖probeDirection L x‖ ≤ L ∧ inner ℝ (probeDirection L x) x = L * ‖x‖",
+      "sha256": "e7ec1117c1a70e21ffcc6711b6afc9322e29e30b16f2c1070530ae8a5860271e"
+    },
+    "BanditRL.OnlineOrigin.last_round_cap": {
+      "header": "theorem last_round_cap (A : LinearPolicy (E := E)) (L : ℝ) (hL : 0 < L) (a : ℝ) (t : ℕ)\n    (safe : ∀ z : ℕ → E, (∀ i < t+1, ‖z i‖ ≤ L) → linearCost A z 0 (t+1) ≤ a)\n    (g : ℕ → E) (hg : ∀ i < t, ‖g i‖ ≤ L) :\n    L * ‖linearRun A g t‖ ≤ a - linearCost A g 0 t",
+      "sha256": "4ee533eb7e52a6e36183baad62c539ca63b738ae87221aa92aa06c0515b24c23"
+    },
+    "BanditRL.OnlineOrigin.rescale_action": {
+      "header": "theorem rescale_action (L : ℝ) (hL : 0 < L) (x : E) (w : ℝ) (h : L * ‖x‖ ≤ w) :\n    x = w • (w⁻¹ • x) ∧ ‖w⁻¹ • x‖ ≤ 1/L",
+      "sha256": "ae87f64ba8cba189c0677a92dce49126d28231fbda8a33947129ec4980f8423b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineOriginProbe.lean": "cb1a592bc528ed80db7e8fb23162da409d0698f58c0608d23ea0f52c7c5daa2b"
+  },
+  "blind_packet_sha256": "dee037686dd22758e73233bf89097addcf933a472625d1d78377054192aec75e",
+  "packet_digests": [
+    "dee037686dd22758e73233bf89097addcf933a472625d1d78377054192aec75e"
+  ],
+  "reviewed_statement": "theorem probe_spec (L : ℝ) (hL : 0 < L) (x : E) :\n    ‖probeDirection L x‖ ≤ L ∧ inner ℝ (probeDirection L x) x = L * ‖x‖\n\ntheorem last_round_cap (A : LinearPolicy (E := E)) (L : ℝ) (hL : 0 < L) (a : ℝ) (t : ℕ)\n    (safe : ∀ z : ℕ → E, (∀ i < t+1, ‖z i‖ ≤ L) → linearCost A z 0 (t+1) ≤ a)\n    (g : ℕ → E) (hg : ∀ i < t, ‖g i‖ ≤ L) :\n    L * ‖linearRun A g t‖ ≤ a - linearCost A g 0 t\n\ntheorem rescale_action (L : ℝ) (hL : 0 < L) (x : E) (w : ℝ) (h : L * ‖x‖ ≤ w) :\n    x = w • (w⁻¹ • x) ∧ ‖w⁻¹ • x‖ ≤ 1/L",
+  "correspondence": "The aligned probe supplies the one-step constraint used in the proof of Theorem 5.7."
+}

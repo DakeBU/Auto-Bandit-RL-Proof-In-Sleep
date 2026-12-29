@@ -1,0 +1,47 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.3.1, Lemmas 5.11 and 5.12, printed p. 71 / PDF p. 83",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=83"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The regularization coefficient is positive.",
+    "A positive dimension is used for the logarithmic bound.",
+    "The squared Euclidean lengths of the actions in the prefix are bounded by B squared for the potential bound."
+  ],
+  "representation": [
+    "The prefix ends strictly before t. The determinant product needs no action norm bound and includes zero dimensions.",
+    "For nonnegative B the action bound agrees with the printed norm inequality. Squaring the bound also allows real B with absolute value as the norm cap.",
+    "Both results allow the empty prefix. The case of positive dimension is explicit where d is a divisor."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.LinUCB.width_square": {
+      "header": "theorem width_square {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (t : ℕ) (hl : 0 < l) :\n    (widthAt l x t)^2 =\n      x t ⬝ᵥ ((regularizedPrefixFeatureGram l x t)⁻¹ *ᵥ x t)",
+      "sha256": "836da37d37a01e3486a5a87ce08a2329dd198fd16b8c1cc73e638dc783549756"
+    },
+    "BanditRLProof.RL.LinUCB.growth": {
+      "header": "theorem growth :\n  ∀ {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (T : ℕ), 0 < l →\n    (regularizedPrefixFeatureGram l x T).det =\n      (regularizedPrefixFeatureGram l x 0).det *\n        ∏ t ∈ Finset.range T, (1 + (widthAt l x t)^2)",
+      "sha256": "d91f550a8ff4e4d70a4673501696d393259c2c2eb73d9580fff09df898881c73"
+    },
+    "BanditRLProof.RL.LinUCB.normalize_det": {
+      "header": "theorem normalize_det {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (T : ℕ) (hl : 0 < l) :\n    (regularizedPrefixFeatureGram l x T).det / (regularizedPrefixFeatureGram l x 0).det =\n      (1 + l⁻¹ • prefixFeatureGram x T).det",
+      "sha256": "e941e743911da979d2ae1486978603bc7c32e1e524d87f32e55bc015ab831d57"
+    },
+    "BanditRLProof.RL.LinUCB.potential": {
+      "header": "theorem potential :\n  ∀ {d : ℕ} (l B : ℝ) (x : ℕ → Fin d → ℝ) (T : ℕ), 0 < d → 0 < l →\n    (∀ t < T, x t ⬝ᵥ x t ≤ B^2) →\n    let g := Real.log ((regularizedPrefixFeatureGram l x T).det /\n      (regularizedPrefixFeatureGram l x 0).det)\n    g = Real.log ((1 + l⁻¹ • prefixFeatureGram x T).det) ∧ g ≤ logCost d T l B ∧\n      (∑ t ∈ Finset.range T, min ((widthAt l x t)^2) 1) ≤ 2 * logCost d T l B",
+      "sha256": "55788b41a6065f6e84ce931fe4e9a1aeac8fbb6ca0b1d09dfce881c1f7bd106c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinUCBPotential.lean": "344466241933ece715a23686883a2794a4ba1fb9fe823e2b7fafcec174346589"
+  },
+  "blind_packet_sha256": "d6ce759bd5de25b7fde3cdd96794f03ab683e282085f04997dd407894c28016b",
+  "packet_digests": [
+    "d6ce759bd5de25b7fde3cdd96794f03ab683e282085f04997dd407894c28016b"
+  ],
+  "reviewed_statement": "def widthAt {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (t : ℕ) : ℝ :=\n  confidenceWidth (regularizedPrefixFeatureGram l x t) (x t)\n\ndef logCost (d T : ℕ) (l B : ℝ) : ℝ :=\n  d * Real.log (1 + (T:ℝ) * B^2 / ((d:ℝ) * l))\n\ndef growthTarget : Prop :=\n  ∀ {d : ℕ} (l : ℝ) (x : ℕ → Fin d → ℝ) (T : ℕ), 0 < l →\n    (regularizedPrefixFeatureGram l x T).det =\n      (regularizedPrefixFeatureGram l x 0).det *\n        ∏ t ∈ Finset.range T, (1 + (widthAt l x t)^2)\n\ndef potentialTarget : Prop :=\n  ∀ {d : ℕ} (l B : ℝ) (x : ℕ → Fin d → ℝ) (T : ℕ), 0 < d → 0 < l →\n    (∀ t < T, x t ⬝ᵥ x t ≤ B^2) →\n    let g := Real.log ((regularizedPrefixFeatureGram l x T).det /\n      (regularizedPrefixFeatureGram l x 0).det)\n    g = Real.log ((1 + l⁻¹ • prefixFeatureGram x T).det) ∧ g ≤ logCost d T l B ∧\n      (∑ t ∈ Finset.range T, min ((widthAt l x t)^2) 1) ≤ 2 * logCost d T l B",
+  "correspondence": "For bounded prefixes the logarithmic estimate controls the sum of individually clipped squared widths. No unclipped sum guarantee is needed."
+}

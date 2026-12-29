@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem A.1, domain and existence of a subgradient selection, printed p. 291 / PDF p. 303",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a proper convex extended-real function on a finite-dimensional real inner-product space. The two endpoints belong to the ambient interior of its effective domain.",
+    "Proper convex f and two points interior to its effective domain."
+  ],
+  "representation": [
+    "The result gives an unrestricted choice on the segment. The later argument establishes integrability only for its scalar projection.",
+    "A proper function never takes negative infinity and is finite somewhere. Its effective domain excludes positive infinity. Segment membership implies exact conversion after taking the real value."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.interior_segment": {
+      "header": "theorem interior_segment :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), SourceProper f → IsConvexExtended f →\n    ∀ x y : E, x ∈ interior (effectiveDomain f) → y ∈ interior (effectiveDomain f) →\n    let z := fun t : ℝ => t • y + (1-t) • x\n    (∀ t ∈ Icc (0:ℝ) 1, z t ∈ interior (effectiveDomain f) ∧\n      ((f (z t)).toReal : EReal) = f (z t)) ∧\n    ∃ g : ℝ → E, ∀ t ∈ Icc (0:ℝ) 1, g t ∈ SourceSubdifferential f (z t)",
+      "sha256": "c50c0fa3af1f7175d63beb460b6c7343490c919d0dca8c595a88a4079ca35e29"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineInteriorSegment.lean": "9624ec4eeafc163ab1dde726209af41f1d02913502e1705a38c3d075a62f0755"
+  },
+  "blind_packet_sha256": "d981ffc07d7168bff0ac2e4152e953f74e9980e2f893bbac261e8ecb74934c48",
+  "packet_digests": [
+    "d981ffc07d7168bff0ac2e4152e953f74e9980e2f893bbac261e8ecb74934c48"
+  ],
+  "reviewed_statement": "def segmentTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), SourceProper f → IsConvexExtended f →\n    ∀ x y : E, x ∈ interior (effectiveDomain f) → y ∈ interior (effectiveDomain f) →\n    let z := fun t : ℝ => t • y + (1-t) • x\n    (∀ t ∈ Icc (0:ℝ) 1, z t ∈ interior (effectiveDomain f) ∧\n      ((f (z t)).toReal : EReal) = f (z t)) ∧\n    ∃ g : ℝ → E, ∀ t ∈ Icc (0:ℝ) 1, g t ∈ SourceSubdifferential f (z t)",
+  "correspondence": "The choice exists on this segment. This result guarantees neither a selection algorithm nor a choice on all domain boundaries."
+}

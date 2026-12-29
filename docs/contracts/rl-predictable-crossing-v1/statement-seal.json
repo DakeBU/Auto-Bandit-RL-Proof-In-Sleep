@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix A.5, a crossing inequality for Lemma A.9, printed p. 191 / PDF p. 203",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A standard Borel probability space with a filtration and positive finite dimension.",
+    "Coordinatewise strongly measurable features known before the next noise and noise adapted one stage later.",
+    "Deterministic nonnegative variance proxies with the conditional sub-Gaussian MGF assumption, and a positive definite initial matrix."
+  ],
+  "representation": [
+    "The score is unweighted while the Gram matrix weights each outer product by the corresponding variance proxy.",
+    "The library MGF predicate includes exponential integrability and an almost-everywhere bound for all real tilts under the conditional kernel.",
+    "The crossing uses an inclusive comparison, covers every natural prefix including zero and allows any positive threshold parameter p. Its useful range is below one.",
+    "No deterministic bound is assumed on the original features. Caps are applied only in the finite-horizon proof."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.SelfNormalized.padded_sum": {
+      "header": "theorem padded_sum (n N : ℕ) (hn : n ≤ N) (a b : ℕ → ℝ)\n    (ha : ∀ i < n, b i = a i) (hb : ∀ i, n ≤ i → i < N → b i = 0) :\n    (∑ i ∈ Finset.range N, b i) = ∑ i ∈ Finset.range n, a i",
+      "sha256": "fdaae0ca6bb094e8af121dfd0e4828fdb62e5d4089f3a3b8a519cf7aca1e7210"
+    },
+    "BanditRLProof.RL.SelfNormalized.freeze": {
+      "header": "theorem freeze {Ω : Type*} {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ)\n    (x y : ℕ → Ω → Fin d → ℝ) (e f : ℕ → Ω → ℝ) (c : ℕ → ℝ≥0)\n    (n N : ℕ) (w : Ω) (hn : n ≤ N)\n    (hx : ∀ i < n, y i w = x i w) (he : ∀ i < n, f i w = e i w)\n    (hz : ∀ i, n ≤ i → i < N → y i w = 0) :\n    finiteHorizonDetRatioInvGramExponential V y f c N w =\n      finiteHorizonDetRatioInvGramExponential V x e c n w",
+      "sha256": "cc210a8d49046e3610a63a32d639fb25159deaaff459da96c49e5690e1d87e05"
+    },
+    "BanditRLProof.RL.SelfNormalized.prefix_measurable": {
+      "header": "theorem prefix_measurable {Ω : Type*} [m : MeasurableSpace Ω] {d : ℕ}\n    (V : Matrix (Fin d) (Fin d) ℝ) (hp : V.PosDef) (F : Filtration ℕ m)\n    (x : ℕ → Ω → Fin d → ℝ) (e : ℕ → Ω → ℝ) (c : ℕ → ℝ≥0)\n    (hx : ∀ i j, StronglyMeasurable[F i] (fun w => x i w j))\n    (he : StronglyAdapted F (fun t w => match t with\n      | 0 => 0\n      | i+1 => e i w)) (n : ℕ) :\n    Measurable[F n] (finiteHorizonDetRatioInvGramExponential V x e c n)",
+      "sha256": "c4762dc2c4c12cc4cd7f49b52792d786020150d09cb833b64958672cb759cde3"
+    },
+    "BanditRLProof.RL.SelfNormalized.crossing": {
+      "header": "theorem crossing :\n  ∀ {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ)\n    (F : Filtration ℕ m) (x : ℕ → Ω → Fin d → ℝ) (e : ℕ → Ω → ℝ) (c : ℕ → ℝ≥0)\n    (p : ℝ), 0 < d → V.PosDef → 0 < p →\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    StronglyAdapted F (fun t w => match t with\n      | 0 => 0\n      | i+1 => e i w) →\n    (∀ i, HasCondSubgaussianMGF (F i) (F.le i) (e i) (c i) μ) →\n    μ {w | ∃ n : ℕ, (ENNReal.ofReal p)⁻¹ ≤\n      finiteHorizonDetRatioInvGramExponential V x e c n w} ≤ ENNReal.ofReal p",
+      "sha256": "f5046623788edeabb397f354a9ce73da4dffc8a710b733d4c6db9d9169500914"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PredictableCrossing.lean": "b740e737fb45b4f616293c2fbec853a7ea539876070057e088e47c4001dc090e"
+  },
+  "blind_packet_sha256": "c8235a417c87fea09465047df4b7468b30b9ab6cc423bc2f38a137911ac824af",
+  "packet_digests": [
+    "c8235a417c87fea09465047df4b7468b30b9ab6cc423bc2f38a137911ac824af"
+  ],
+  "reviewed_statement": "def crossingTarget : Prop :=\n  ∀ {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ)\n    (F : Filtration ℕ m) (x : ℕ → Ω → Fin d → ℝ) (e : ℕ → Ω → ℝ) (c : ℕ → ℝ≥0)\n    (p : ℝ), 0 < d → V.PosDef → 0 < p →\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    StronglyAdapted F (fun t w => match t with\n      | 0 => 0\n      | i+1 => e i w) →\n    (∀ i, HasCondSubgaussianMGF (F i) (F.le i) (e i) (c i) μ) →\n    μ {w | ∃ n : ℕ, (ENNReal.ofReal p)⁻¹ ≤\n      finiteHorizonDetRatioInvGramExponential V x e c n w} ≤ ENNReal.ofReal p",
+  "correspondence": "An all-time bound for the evaluated exponential mixture under predictable features and deterministic variance proxies. It does not cover random proxies or merely adapted features."
+}

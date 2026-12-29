@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, sparse feature specialization after Lemma A.20, printed p. 199 / PDF p. 211",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The index family contains each subset of exactly s distinct coordinates from D available coordinates. The natural numbers satisfy one at most s at most D.",
+    "Nonnegative x and natural s at most D.",
+    "Positive support size s at most D."
+  ],
+  "representation": [
+    "This is the combinatorial step on p. 199. It does not by itself imply the sample complexity of the learning algorithm.",
+    "Use a finset of s-element subsets of the finite type of D coordinate indices. Distinct subsets can produce the same feature map."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.binomial_term": {
+      "header": "theorem binomial_term (D s : ℕ) (hs : s ≤ D) (x : ℝ) (hx : 0 ≤ x) :\n    x^s * (D.choose s:ℝ) ≤ (x+1)^D",
+      "sha256": "6de262cd4de636e81a9dc3516ce7d9ec46b98fa5e94f930f979ee936673c2e68"
+    },
+    "BanditRLProof.RL.UniformLoss.count_subsets": {
+      "header": "theorem count_subsets :\n  ∀ (D s : ℕ), 0 < s → s ≤ D →\n    (choices D s).Nonempty ∧ (choices D s).card = D.choose s ∧\n    Real.log ((choices D s).card : ℝ) ≤ s * Real.log (Real.exp 1 * D / s)",
+      "sha256": "19da7074bcd605b0deb5849937aa278080c94087d1873c6860fcd7c3d42c08d6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SubsetCount.lean": "d9486e6cafcfc5ac08df51895674fca5ece823b21cc42a454ba15d48759e1e9a"
+  },
+  "blind_packet_sha256": "d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0",
+  "packet_digests": [
+    "d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0"
+  ],
+  "reviewed_statement": "def choices (D s : ℕ) : Finset (Finset (Fin D)) :=\n  Finset.powersetCard s Finset.univ\n\ndef countingTarget : Prop :=\n  ∀ (D s : ℕ), 0 < s → s ≤ D →\n    (choices D s).Nonempty ∧ (choices D s).card = D.choose s ∧\n    Real.log ((choices D s).card : ℝ) ≤ s * Real.log (Real.exp 1 * D / s)",
+  "correspondence": "The unnumbered support cardinality and log bound on p. 199. No algorithmic guarantee follows from counting alone."
+}

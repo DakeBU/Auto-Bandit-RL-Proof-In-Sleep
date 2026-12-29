@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-PROJECTED-CENTERS-20261227",
+  "route": "online-learning/chapter-4/projected-centers",
+  "frontier_cell": "online-projected-centers",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Uniform and linear prediction averages, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "target": "Write both averages and locate the first and last terms.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineProjectedCenters.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.uniform_center",
+    "BanditRL.OnlineTraining.weighted_center",
+    "BanditRL.OnlineTraining.uniform_expected"
+  ],
+  "source_assumptions": [
+    "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+    "The two algebraic identities apply to arbitrary point sequences. The risk result uses the stipulated sampling law."
+  ],
+  "representation": [
+    "For one round the uniform bound is G squared divided by twice the curvature. An asymptotic expression containing only log T would vanish at this horizon.",
+    "Formal index zero represents the first point. Normalization uses the first T indices."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the current history and tape, uniform evaluation, the general weighted conversion and the pathwise weighted regret inequality. The full-space constant-step case specializes to the previous trainingGap."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.index_mass",
+      "BanditRL.OnlineTraining.projected_weighted",
+      "BanditRL.OnlineTraining.constant_step",
+      "BanditRL.OnlineTraining.uniform_budget"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.uniform_center",
+      "BanditRL.OnlineTraining.weighted_center",
+      "BanditRL.OnlineTraining.uniform_expected"
+    ],
+    "known_consumers": [
+      "Tests.OnlineProjectedCentersCanary.empty_uniform",
+      "Tests.OnlineProjectedCentersCanary.empty_weighted",
+      "Tests.OnlineProjectedCentersCanary.pair_uniform",
+      "Tests.OnlineProjectedCentersCanary.pair_index",
+      "Tests.OnlineProjectedCentersCanary.expected_equal"
+    ],
+    "planned_consumers": [
+      "Compare with the bound for linearly weighted feedback."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Include the first harmonic term to cover T equal to one."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-projected-centers",
+    "blind_decoder": "Independent neutral_o reconstructed both averages, all ten targets, the finite uniform product distribution, timing and the two distinct curvature schedules. Packet SHA256 values b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f",
+    "source_reviewer": "Independent repair_source verified the source, twelve dependencies and the frozen statements. The bounds are for expected empirical risk at a center of predictions against a fixed comparator.",
+    "remaining_semantic_delta": "For one round the uniform bound is G squared divided by twice the curvature. An asymptotic expression containing only log T would vanish at this horizon. Formal index zero represents the first point. Normalization uses the first T indices."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A weighted regret estimate concerns one list of sampled losses. A claim about the empirical risk of the averaged model also needs a causal predictor and the correct sampling law.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.uniform_center",
+      "BanditRL.OnlineTraining.weighted_center",
+      "BanditRL.OnlineTraining.uniform_expected"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which point is returned after T rounds?",
+    "banditrlwiki": "no-change-with-reason: For the two weighted prediction averages in Example 4.12, apply the online-to-batch conversion to independently drawn uniform sample indices. This yields explicit expected empirical risk bounds against feasible comparators.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A different step schedule can change the whole sequence.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineProjectedCenters",
+      "python -B -m unittest tools.test_book_registry",
+      "Compute the two centers of zero and one, then evaluate the uniform bound for a single prediction."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineProjectedCenters.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-projected-centers:b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f"
+      ],
+      "expected_information_gain": "Write both averages and locate the first and last terms.",
+      "shared_verified_context_digest": "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Round t has cumulative curvature μt.",
+      "selection_reason": "Include the first harmonic term to cover T equal to one."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Uniform and linear prediction averages",
+        "Weighted conversion",
+        "The two step sizes"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.uniform_center",
+        "BanditRL.OnlineTraining.weighted_center",
+        "BanditRL.OnlineTraining.uniform_expected"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.6, Bernstein inequality for the sample mean, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "There are n independent measurable observations with common mean m, individual variances at most s squared and deviations from m at most b almost surely. Take positive n and nonnegative b.",
+    "A measurable variable with an almost sure bound around m.",
+    "Measurable observations with bounded centered values, zero variances and a common mean.",
+    "Independent variables with common mean and the stated bounds.",
+    "Independent observations, common expectation, bounded deviations and bounded variances."
+  ],
+  "representation": [
+    "The heading in the book refers to identical distributions. The proof uses the common mean and common bounds stated in its text. The lower tail and the singular case are explicit extensions.",
+    "Use the actual variance, joint independence and common bounds. The underlying laws can differ."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.bounded_shift": {
+      "header": "theorem bounded_shift {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (X : Ω → ℝ) (b m : ℝ) (hm : Measurable X)\n    (hb : ∀ᵐ w ∂P, |X w - m| ≤ b) : MemLp X 2 P",
+      "sha256": "5e483a3728fa9336b7382f66b714c9a1db0f7fba4135a1955791fbe3d1d32f59"
+    },
+    "BanditRLProof.RL.ScalarConcentration.zero_variance_average": {
+      "header": "theorem zero_variance_average {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (n : ℕ) (hn : 1 ≤ n) (X : Fin n → Ω → ℝ)\n    (b m : ℝ) (hm : ∀ i, Measurable (X i)) (he : ∀ i, P[X i] = m)\n    (hv : ∀ i, Var[X i; P] ≤ 0) (hb : ∀ i, ∀ᵐ w ∂P, |X i w-m| ≤ b) :\n    ∀ᵐ w ∂P, (∑ i, X i w)/n = m",
+      "sha256": "21432ef0d417ac0b6b64e998aae06efbddc0930b644814457b9343bd31b4ecf8"
+    },
+    "BanditRLProof.RL.ScalarConcentration.bernstein_upper": {
+      "header": "theorem bernstein_upper {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (n : ℕ) (hn : 1 ≤ n) (X : Fin n → Ω → ℝ)\n    (b s m : ℝ) (hb : 0 ≤ b) (hi : iIndepFun X P) (hm : ∀ i, Measurable (X i))\n    (he : ∀ i, P[X i] = m) (hv : ∀ i, Var[X i; P] ≤ s^2)\n    (ha : ∀ i, ∀ᵐ w ∂P, |X i w-m| ≤ b) (e : ℝ) (hp : 0 < e) :\n    P.real {w | e ≤ (∑ i, X i w)/n - m} ≤\n      if 2*s^2+(2/3)*b*e = 0 then (0:ℝ)\n      else Real.exp (-((n:ℝ)*e^2)/(2*s^2+(2/3)*b*e))",
+      "sha256": "fa1cb5987a3fa3328604419d065c64d586a8d3626b6d634fec6009d02d2af1fa"
+    },
+    "BanditRLProof.RL.ScalarConcentration.bernstein_tails": {
+      "header": "theorem bernstein_tails :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (X : Fin n → Ω → ℝ) (b s m : ℝ), 0 ≤ b →\n    iIndepFun X P → (∀ i, Measurable (X i)) →\n    (∀ i, P[X i] = m) → (∀ i, Var[X i; P] ≤ s^2) →\n    (∀ i, ∀ᵐ w ∂P, |X i w - m| ≤ b) →\n    let Z := fun w => (∑ i, X i w)/n\n    ∀ e : ℝ, 0 < e →\n    let z := if 2*s^2+(2/3)*b*e = 0 then (0:ℝ)\n      else Real.exp (-((n:ℝ)*e^2)/(2*s^2+(2/3)*b*e))\n    P.real {w | e ≤ Z w - m} ≤ z ∧ P.real {w | e ≤ m - Z w} ≤ z ∧\n      P.real {w | e ≤ |Z w - m|} ≤ 2*z",
+      "sha256": "f52829581e51af143cccf6d10dc076d82412e57f88c3baf3538c6ec72c7b05e1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BernsteinAverage.lean": "7e40254a7f110cf15f8a16bbac2c2d4c8462806bff0dcbcfbc3aff83962ded56"
+  },
+  "blind_packet_sha256": "4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532",
+  "packet_digests": [
+    "4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532"
+  ],
+  "reviewed_statement": "def signedTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (X : Fin n → Ω → ℝ) (b s m : ℝ), 0 ≤ b →\n    iIndepFun X P → (∀ i, Measurable (X i)) →\n    (∀ i, P[X i] = m) → (∀ i, Var[X i; P] ≤ s^2) →\n    (∀ i, ∀ᵐ w ∂P, |X i w - m| ≤ b) →\n    let Z := fun w => (∑ i, X i w)/n\n    ∀ e : ℝ, 0 < e →\n    let z := if 2*s^2+(2/3)*b*e = 0 then (0:ℝ)\n      else Real.exp (-((n:ℝ)*e^2)/(2*s^2+(2/3)*b*e))\n    P.real {w | e ≤ Z w - m} ≤ z ∧ P.real {w | e ≤ m - Z w} ≤ z ∧\n      P.real {w | e ≤ |Z w - m|} ≤ 2*z",
+  "correspondence": "The threshold is positive. A negative scale representative makes no difference because it appears only squared."
+}

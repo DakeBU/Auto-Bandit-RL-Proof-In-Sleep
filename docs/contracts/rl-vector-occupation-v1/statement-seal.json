@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, occupation step in the proof of Theorem 9.4, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+    "The table is arbitrary and its target is a real Banach space. No sign or score condition enters."
+  ],
+  "representation": [
+    "The first argument works on an arbitrary path in a finite type. Only the second step uses the state-action model.",
+    "The scalar paths are the existing discounted indicator returns."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.path_vector_basis": {
+      "header": "theorem path_vector_basis {X : Type*} [Fintype X]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (v : X → E) (ω : ℕ → X) :\n    HasSum (fun t : ℕ => γ^t • v (ω t))\n      (∑ x, pathReturn (({x} : Set X).indicator 1) γ ω • v x)",
+      "sha256": "e22386b1d380dcd4280c1f5c815e75d95475c9997258a0377368e82cf6bea647"
+    },
+    "BanditRLProof.PolicyGradient.vector_occupation": {
+      "header": "theorem vector_occupation {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (v : S × A → E) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    (∫ ω, ∑' t : ℕ, γ^t • v (ω t) ∂ν) =\n      (1-γ)⁻¹ • ∑ x, planMass P γ μ π x • v x",
+      "sha256": "01da9a00173157432c2a3cf23007a2824b8a6e0b84b23ebfa886aea2607a07d4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VectorOccupation.lean": "02a8ea11f9453c7fa163911685a3ada1f1353276cd8f0d25f1b7db6265e63993"
+  },
+  "blind_packet_sha256": "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200",
+  "packet_digests": [
+    "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200"
+  ],
+  "reviewed_statement": "theorem path_vector_basis {X : Type*} [Fintype X]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (v : X → E) (ω : ℕ → X) :\n    HasSum (fun t : ℕ => γ^t • v (ω t))\n      (∑ x, pathReturn (({x} : Set X).indicator 1) γ ω • v x)\n\ntheorem vector_occupation {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (v : S × A → E) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    (∫ ω, ∑' t : ℕ, γ^t • v (ω t) ∂ν) =\n      (1-γ)⁻¹ • ∑ x, planMass P γ μ π x • v x",
+  "correspondence": "The occupation calculation works without a gradient interpretation of the vector."
+}

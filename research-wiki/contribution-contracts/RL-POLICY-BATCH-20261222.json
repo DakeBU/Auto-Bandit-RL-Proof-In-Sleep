@@ -1,0 +1,166 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-POLICY-BATCH-20261222",
+  "route": "reinforcement-learning/chapter-8/policy-batch",
+  "frontier_cell": "rl-policy-batch",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Estimating the average Q error, printed p. 98 / PDF p. 110",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+  },
+  "target": "Establish integrability of the average and unbiasedness for the Q error.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/PolicyBatch.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.policy_batch"
+  ],
+  "source_assumptions": [
+    "A measurable state space and nonempty measurable action space, an initial probability law, a measurable roll-in policy and a consistent candidate at an active date.",
+    "Measurable roll-in and consistent score, an initial probability law and integrability on the on-policy triple law."
+  ],
+  "representation": [
+    "Any nonempty measurable action space is allowed here. The evaluated candidate supplies a measurable greedy selector.",
+    "Allow any nonempty measurable action space and a joint law on batches. Each projection must have the stated on-policy law."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing occupancy laws, error observations, FiniteLS sample product, FiniteLoss deviation, other empirical means in the library and Mathlib uniform actions and integration. Apply the common-marginal identity and the existing Q sample integral."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.marginal_mean",
+      "BanditRLProof.RL.BellmanRank.sample_errors",
+      "BanditRLProof.RL.BellmanRank.qError"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.policy_batch"
+    ],
+    "known_consumers": [
+      "Tests.PolicyBatchCanary.copied",
+      "Tests.PolicyBatchCanary.infinite_actions",
+      "BanditRLProof.RL.BellmanRank.error_estimates"
+    ],
+    "planned_consumers": [
+      "Isolate Q unbiasedness without imposing the requirements for uniform exploration."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Record the larger Q domain separately after reviewing AX41."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-policy-batch",
+    "blind_decoder": "Independent neutral_o reconstructed six targets in AX41 and the additional Q law with general marginals in AX41b. On any nonempty measurable actions, matching triple marginals and integrability imply an integrable unbiased on-policy average even with dependence. Packet SHA256 values 98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+    "source_reviewer": "Independent dual_source compared the statements with pp. 98–99 of the June 27, 2026 draft and confirmed the enlarged Q domain on a second reading. Accepted in AX41b. The candidate selector witnesses consistency but the roll-in policy supplies the recorded action.",
+    "remaining_semantic_delta": "Any nonempty measurable action space is allowed here. The evaluated candidate supplies a measurable greedy selector. Allow any nonempty measurable action space and a joint law on batches. Each projection must have the stated on-policy law."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Retain the original transition kernel in the exploration law. A density depending only on the recorded state and action selects the evaluated policy, so the signed argument follows from equality of measures and integrability.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.policy_batch"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which policy chooses the action in the Q estimate?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Unnumbered Q expectation from p. 98. No finite-action or independence restriction is needed for this identity.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.PolicyBatch",
+      "python -B -m unittest tools.test_book_registry",
+      "Use a batch of duplicated observations and a model with the natural numbers as actions."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/PolicyBatch.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-policy-batch:98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+      ],
+      "expected_information_gain": "Establish integrability of the average and unbiasedness for the Q error.",
+      "shared_verified_context_digest": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The marginal is the on-policy observation law.",
+      "selection_reason": "Record the larger Q domain separately after reviewing AX41."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Estimating the average Q error",
+        "Equation (8.2), the Q convention"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.policy_batch"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

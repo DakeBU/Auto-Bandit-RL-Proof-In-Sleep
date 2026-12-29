@@ -1,0 +1,65 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 1, least squares value iteration, printed p. 39 / PDF p. 51",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite horizon with a finite batch of observed pairs, rewards and successors at each decision date.",
+    "Measurable real feature vectors on state-action pairs and a nonempty finite action set for the measurable policy. The inverse characterization additionally requires positive counts and invertible moments."
+  ],
+  "representation": [
+    "Dates run from zero to H exclusive. Batch size is indexed by date. The terminal coefficient is zero.",
+    "The scalar target uses the observed reward and the maximum next prediction at the recorded successor. Choose any least squares minimizer."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.fit_exists": {
+      "header": "theorem fit_exists (x : Fin n → Fin d → ℝ) (y : Fin n → ℝ) :\n    ∃ w, IsMinOn (objective x y) Set.univ w",
+      "sha256": "50ce08de71b9b1a83bc24ce947a1f6774b0c944d37d9ac8fe47ef6016b79ae60"
+    },
+    "BanditRLProof.FixedRegression.pythagoras": {
+      "header": "theorem pythagoras (x : Fin n → Fin d → ℝ) (y : Fin n → ℝ)\n    (hx : IsUnit (moment x)) (w : Fin d → ℝ) :\n    (n:ℝ)⁻¹ * objective x y w = (n:ℝ)⁻¹ * objective x y (estimate x y) +\n      (w-estimate x y) ⬝ᵥ (moment x *ᵥ (w-estimate x y))",
+      "sha256": "ff6976d5baa76ca91915431f0a538794dbbdb73ef286df7508bf96b6efa6b554"
+    },
+    "BanditRLProof.FixedRegression.fit_iff": {
+      "header": "theorem fit_iff (x : Fin n → Fin d → ℝ) (y : Fin n → ℝ) (hn : 0 < n)\n    (hx : IsUnit (moment x)) (w : Fin d → ℝ) :\n    IsMinOn (objective x y) Set.univ w ↔ w = estimate x y",
+      "sha256": "54a6bbf569f32ee50c0d1825ab156790572fc9c195cb58a6fc115de065a6f873"
+    },
+    "BanditRLProof.FixedRegression.datedFit_step": {
+      "header": "theorem datedFit_step (H : ℕ) (F : ℕ → (Fin d → ℝ) → Fin d → ℝ) {h : ℕ} (hh : h < H) :\n    datedFit H F h = F h (datedFit H F (h+1))",
+      "sha256": "34be251a3fb89804c69f8477a8d80819a16545af28842e2afccc56503eac42d1"
+    },
+    "BanditRLProof.FixedRegression.follows_of_min": {
+      "header": "theorem follows_of_min {m : ℕ → ℕ} (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : ∀ h, Batch S A (m h)) (F : ℕ → (Fin d → ℝ) → Fin d → ℝ)\n    (hf : ∀ h < H, ∀ u, IsMinOn\n      (objective (φ ∘ (D h).pair) (targets φ (D h) u)) Set.univ (F h u)) :\n    follows H φ D (datedFit H F)",
+      "sha256": "a5c383abfc2af9f1ebc6a0fb4ec81a9bf4931bb3f38decf6b0b42e45654df335"
+    },
+    "BanditRLProof.FixedRegression.greedy_tables": {
+      "header": "theorem greedy_tables [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Finite A]\n    (φ : S × A → Fin d → ℝ) (hφ : Measurable φ) (w : ℕ → Fin d → ℝ) :\n    ∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n      ∀ h s a, table φ (w h) (s,a) ≤ table φ (w h) (s,f h s)",
+      "sha256": "75c73087aaee710dcb06a42575cbb5320bf1c8308eb2c3370940d0e55013848d"
+    },
+    "BanditRLProof.FixedRegression.least_squares": {
+      "header": "theorem least_squares :\n  ∀ {d n : ℕ} (x : Fin n → Fin d → ℝ) (y : Fin n → ℝ),\n    (∃ w, IsMinOn (objective x y) Set.univ w) ∧\n    (0 < n → IsUnit (moment x) →\n      ∀ w, IsMinOn (objective x y) Set.univ w ↔ w = estimate x y)",
+      "sha256": "51ec0f91e35714393870fd47baeedf665f5ef52f47a88608db91873690353c9d"
+    },
+    "BanditRLProof.FixedRegression.inverse_run": {
+      "header": "theorem inverse_run {m : ℕ → ℕ} (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : ∀ h, Batch S A (m h))\n    (hx : ∀ h < H, 0 < m h ∧ IsUnit (moment (φ ∘ (D h).pair)))\n    (w : ℕ → Fin d → ℝ) :\n    follows H φ D w ↔ w H = 0 ∧ ∀ h < H, w h =\n      estimate (φ ∘ (D h).pair) (targets φ (D h) (w (h+1)))",
+      "sha256": "36d15f451e7c11deaa812ef54bc52df4e06ad324eec4801ae1d3ffc9e9653a86"
+    },
+    "BanditRLProof.FixedRegression.fitted": {
+      "header": "theorem fitted :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Finite A]\n    {d : ℕ} {m : ℕ → ℕ} (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : ∀ h, Batch S A (m h)), Measurable φ →\n    (∃ w, follows H φ D w) ∧\n    (∀ w, follows H φ D w →\n      (∀ z, table φ (w H) z = 0) ∧\n      ∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n        ∀ h < H, ∀ s a, table φ (w h) (s,a) ≤ table φ (w h) (s,f h s))",
+      "sha256": "9b992f9faed3b00c417c52bc7ba78350b6dd4b9fb9ccd2069c635eb6f1e81299"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FittedIteration.lean": "d7c9f786f800565de11a6e90d3be1413c00e93a35a15ebbb9b1d3ac27f19fef7"
+  },
+  "blind_packet_sha256": "33145288c7452cdeda9bd26e4663280ac156dc6ae5e13fa915efb65a0b5c45ae",
+  "packet_digests": [
+    "33145288c7452cdeda9bd26e4663280ac156dc6ae5e13fa915efb65a0b5c45ae"
+  ],
+  "reviewed_statement": "noncomputable def objective (x : Fin n → Fin d → ℝ) (y : Fin n → ℝ)\n    (w : Fin d → ℝ) : ℝ := ∑ i, (w ⬝ᵥ x i - y i)^2\n\nstructure Batch (S A : Type*) (n : ℕ) where\n  pair : Fin n → S × A\n  reward : Fin n → ℝ\n  next : Fin n → S\n\nnoncomputable def table (φ : S × A → Fin d → ℝ) (w : Fin d → ℝ) (z : S × A) :=\n  w ⬝ᵥ φ z\n\nnoncomputable def targets (φ : S × A → Fin d → ℝ) (B : Batch S A n)\n    (w : Fin d → ℝ) (i : Fin n) :=\n  B.reward i + StageControl.envelope (table φ w) (B.next i)\n\ndef follows {m : ℕ → ℕ} (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : ∀ h, Batch S A (m h)) (w : ℕ → Fin d → ℝ) : Prop :=\n  w H = 0 ∧ ∀ h < H, IsMinOn\n    (objective (φ ∘ (D h).pair) (targets φ (D h) (w (h+1)))) Set.univ (w h)\n\ndef stepTarget : Prop :=\n  ∀ {d n : ℕ} (x : Fin n → Fin d → ℝ) (y : Fin n → ℝ),\n    (∃ w, IsMinOn (objective x y) Set.univ w) ∧\n    (0 < n → IsUnit (moment x) →\n      ∀ w, IsMinOn (objective x y) Set.univ w ↔ w = estimate x y)\n\ndef fittedTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Finite A]\n    {d : ℕ} {m : ℕ → ℕ} (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : ∀ h, Batch S A (m h)), Measurable φ →\n    (∃ w, follows H φ D w) ∧\n    (∀ w, follows H φ D w →\n      (∀ z, table φ (w H) z = 0) ∧\n      ∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n        ∀ h < H, ∀ s a, table φ (w h) (s,a) ≤ table φ (w h) (s,f h s))",
+  "correspondence": "Algorithm 1 for given data, finite nonempty actions and measurable features. Existence of a run and a measurable greedy selector for every run. No requirement to pick a minimum norm solution. No performance bound or claim of joint measurability in the batches."
+}

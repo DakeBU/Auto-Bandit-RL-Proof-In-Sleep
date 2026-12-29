@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.7, a single causal fraction rule, printed p. 56 / PDF p. 68",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=68"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A linear policy acts in a real inner product space using only past gradients of norm at most L. Write Cₜ for its cost at zero before round t and wₜ = a − Cₜ for remaining capital under a fixed terminal budget a.",
+    "Positive L, nonnegative nondecreasing budgets for positive times and the stated regret cap at zero for every legal sequence and positive horizon."
+  ],
+  "representation": [
+    "The source theorem states a nonnegative nondecreasing positive-time budget sequence. The terminal lemma uses only the uniform cap at the chosen horizon.",
+    "The budget hypotheses start at time one. The helper for equal histories uses fewer structural assumptions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineOrigin.strict_fraction": {
+      "header": "theorem strict_fraction (A : LinearPolicy (E := E)) (a : ℝ) (g : ℕ → E) (t : ℕ) :\n    linearRun (originFraction A a) g t =\n      (a - linearCost A g 0 t)⁻¹ • linearRun A g t",
+      "sha256": "571a33a98a3b046beae8072e1702040c830fa354bd91ff54cef86d956bbd027a"
+    },
+    "BanditRL.OnlineOrigin.prefix_from_terminal": {
+      "header": "theorem prefix_from_terminal (A : LinearPolicy (E := E)) (T : ℕ) (L : ℝ) (hL : 0 < L) (a : ℝ)\n    (safe : ∀ g : ℕ → E, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ a)\n    (g : ℕ → E) (t : ℕ) (ht : t ≤ T) (hg : ∀ i < t, ‖g i‖ ≤ L) :\n    linearCost A g 0 t ≤ a",
+      "sha256": "161e3ef1a878066bab846ac358cb3b8d814b07b7a83ebb70f8b0c3104e8f81b8"
+    },
+    "BanditRL.OnlineOrigin.terminal_fraction": {
+      "header": "theorem terminal_fraction (A : LinearPolicy (E := E)) (T : ℕ) (L : ℝ) (hL : 0 < L) (a : ℝ)\n    (safe : ∀ g : ℕ → E, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ a)\n    (g : ℕ → E) (t : ℕ) (ht : t < T) (hg : ∀ i < t, ‖g i‖ ≤ L) :\n    linearRun A g t = (a - linearCost A g 0 t) • linearRun (originFraction A a) g t ∧\n      ‖linearRun (originFraction A a) g t‖ ≤ 1/L",
+      "sha256": "a59a6ed7678ea995c14371b33106a69b16a849eb8646ca742698dda7f7603ab9"
+    },
+    "BanditRL.OnlineOrigin.theorem_5_7": {
+      "header": "theorem theorem_5_7 (A : LinearPolicy (E := E)) (L : ℝ) (hL : 0 < L) (ε : ℕ → ℝ)\n    (he : ∀ t, 1 ≤ t → 0 ≤ ε t) (hm : MonotoneOn ε (Set.Ici 1))\n    (safe : ∀ t, 1 ≤ t → ∀ z : ℕ → E, (∀ i < t, ‖z i‖ ≤ L) → linearCost A z 0 t ≤ ε t)\n    (T : ℕ) :\n    ∃ β : LinearPolicy (E := E), ∀ g : ℕ → E, ∀ t < T, (∀ i < t, ‖g i‖ ≤ L) →\n      0 ≤ ε T - linearCost A g 0 t ∧\n      linearRun A g t = (ε T - linearCost A g 0 t) • linearRun β g t ∧\n      ‖linearRun β g t‖ ≤ 1/L",
+      "sha256": "ce0a5ee1acbb090ee4350af71c741c88593943697c86aaf622370a24f4d4f067"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineOrigin.lean": "fa9f475eab1dedb492dcc06568177eef5810ebfbe808a200d805920077295dc0"
+  },
+  "blind_packet_sha256": "dee037686dd22758e73233bf89097addcf933a472625d1d78377054192aec75e",
+  "packet_digests": [
+    "dee037686dd22758e73233bf89097addcf933a472625d1d78377054192aec75e"
+  ],
+  "reviewed_statement": "theorem strict_fraction (A : LinearPolicy (E := E)) (a : ℝ) (g : ℕ → E) (t : ℕ) :\n    linearRun (originFraction A a) g t =\n      (a - linearCost A g 0 t)⁻¹ • linearRun A g t\n\ntheorem prefix_from_terminal (A : LinearPolicy (E := E)) (T : ℕ) (L : ℝ) (hL : 0 < L) (a : ℝ)\n    (safe : ∀ g : ℕ → E, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ a)\n    (g : ℕ → E) (t : ℕ) (ht : t ≤ T) (hg : ∀ i < t, ‖g i‖ ≤ L) :\n    linearCost A g 0 t ≤ a\n\ntheorem terminal_fraction (A : LinearPolicy (E := E)) (T : ℕ) (L : ℝ) (hL : 0 < L) (a : ℝ)\n    (safe : ∀ g : ℕ → E, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ a)\n    (g : ℕ → E) (t : ℕ) (ht : t < T) (hg : ∀ i < t, ‖g i‖ ≤ L) :\n    linearRun A g t = (a - linearCost A g 0 t) • linearRun (originFraction A a) g t ∧\n      ‖linearRun (originFraction A a) g t‖ ≤ 1/L\n\ntheorem theorem_5_7 (A : LinearPolicy (E := E)) (L : ℝ) (hL : 0 < L) (ε : ℕ → ℝ)\n    (he : ∀ t, 1 ≤ t → 0 ≤ ε t) (hm : MonotoneOn ε (Set.Ici 1))\n    (safe : ∀ t, 1 ≤ t → ∀ z : ℕ → E, (∀ i < t, ‖z i‖ ≤ L) → linearCost A z 0 t ≤ ε t)\n    (T : ℕ) :\n    ∃ β : LinearPolicy (E := E), ∀ g : ℕ → E, ∀ t < T, (∀ i < t, ‖g i‖ ≤ L) →\n      0 ≤ ε T - linearCost A g 0 t ∧\n      linearRun A g t = (ε T - linearCost A g 0 t) • linearRun β g t ∧\n      ‖linearRun β g t‖ ≤ 1/L",
+  "correspondence": "The main theorem retains the budget sequence and the empty horizon. The terminal result is an additional sufficient condition for later use."
+}

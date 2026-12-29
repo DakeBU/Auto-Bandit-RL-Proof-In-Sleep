@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-EMPIRICAL-WINNER-20261226",
+  "route": "online-learning/chapter-3/empirical-winner",
+  "frontier_cell": "online-empirical-winner",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, an empirical risk minimizer after Definition 3.16, printed p. 31 / PDF p. 43",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+  },
+  "target": "Prove minimality of one selected parameter and measurability of both its selection and its success event.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineEmpiricalWinner.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineRisk.empirical_minimum",
+    "BanditRL.OnlineRisk.measurable_winner",
+    "BanditRL.OnlineRisk.measurable_error"
+  ],
+  "source_assumptions": [
+    "Use a finite nonempty parameter type and fix its enumeration once. Each parameter’s loss is a measurable function of the observation. The algorithm receives the ordered sample.",
+    "A finite nonempty type supplies the fixed enumeration. Section measurability is sufficient for coordinate measurability."
+  ],
+  "representation": [
+    "The proof of event measurability equips the finite parameter type with its discrete measurable structure internally.",
+    "The existing finite maximizer replaces only for a strict improvement and therefore resolves ties consistently."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked project memory and declarations for population risk and the finite real maximizer. Reuse the shared sample risk, the selector and its measurability and the fixed-list validation theorem."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineRisk.sampleRisk",
+      "BanditRLProof.FiniteRealArgmax.choose",
+      "BanditRLProof.FiniteRealArgmax.score_le_choose",
+      "BanditRLProof.FiniteRealArgmax.measurable_choose_of_forall_measurable",
+      "BanditRLProof.FiniteRealArgmax.measurable_selected_score_of_forall_measurable"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineRisk.empirical_minimum",
+      "BanditRL.OnlineRisk.measurable_winner",
+      "BanditRL.OnlineRisk.measurable_error",
+      "BanditRL.OnlineRisk.empiricalWinner"
+    ],
+    "known_consumers": [
+      "Tests.OnlineEmpiricalWinnerCanary.unique_winner",
+      "Tests.OnlineEmpiricalWinnerCanary.tied_risk",
+      "Tests.OnlineEmpiricalWinnerCanary.empty_algebra",
+      "Tests.OnlineEmpiricalWinnerCanary.binary_output",
+      "Tests.OnlineEmpiricalWinnerCanary.event_at_zero"
+    ],
+    "planned_consumers": [
+      "Use this same rule at every sample size and for every unknown data law."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Maximize negative empirical risk to reuse the fixed measurable selector."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-empirical-winner",
+    "blind_decoder": "Independent neutral_o reconstructed the four definitions and ten statements, including the order of the quantifiers, the strict-improvement tie rule and the sample threshold. Packet SHA256 values 38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907",
+    "source_reviewer": "Independent dual_source checked the ordinary real-risk specialization of Definition 3.16 and the finite-class consequence. The success event is measured at each eligible size. Duplicate parameters count separately.",
+    "remaining_semantic_delta": "The proof of event measurability equips the finite parameter type with its discrete measurable structure internally. The existing finite maximizer replaces only for a strict improvement and therefore resolves ties consistently."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The fixed finite hypothesis family uses the existing loss model and validation bound. A deterministic empirical selector suffices for this case.",
+    "focus_targets": [
+      "BanditRL.OnlineRisk.empirical_minimum",
+      "BanditRL.OnlineRisk.measurable_winner",
+      "BanditRL.OnlineRisk.measurable_error"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which minimizer does the learner actually return?",
+    "banditrlwiki": "no-change-with-reason: The measurable finite maximizer from the Bandit library now also supports finite-class learning. The learning problem is unchanged.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Minimality and measurability are verified. Statistical accuracy uses a separate uniform bound.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineEmpiricalWinner",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a repeated label, a tie, the auxiliary empty average, a binary measurable output and the event of zero excess."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineEmpiricalWinner.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-empirical-winner:38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907"
+      ],
+      "expected_information_gain": "Prove minimality of one selected parameter and measurability of both its selection and its success event.",
+      "shared_verified_context_digest": "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Take the sum of its losses over measurable sample projections.",
+      "selection_reason": "Maximize negative empirical risk to reuse the fixed measurable selector."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 3.2, an empirical risk minimizer after Definition 3.16",
+        "The agnostic learning requirement",
+        "The validation event"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineRisk.empirical_minimum",
+        "BanditRL.OnlineRisk.measurable_winner",
+        "BanditRL.OnlineRisk.measurable_error"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 6.6 and the possible asymmetry of Bregman divergence, printed p. 64 / PDF p. 76",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use d real coordinates with coordinatewise nonnegativity. Sum the functions t log t with value zero at zero. The derivative acts on a direction by the coordinate pairing.",
+    "The full nonnegative orthant.",
+    "Two distinct nonnegative vectors.",
+    "The one-coordinate entropy generator.",
+    "Nonnegative comparison vector and strictly positive base."
+  ],
+  "representation": [
+    "The coordinate formula holds also in zero dimensions. The nonsymmetric pair lives in one dimension and has positive entries in both orders.",
+    "Finite real coordinates with their coordinate derivative represent the pairing. Zero log products vanish. No normalization or positive dimension is required."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.nonnegative_interior": {
+      "header": "theorem nonnegative_interior (d : ℕ) :\n    interior {x : Fin d → ℝ | ∀ i, 0 ≤ x i} = {x | ∀ i, 0 < x i}",
+      "sha256": "36629f349a7d8e936d3c768d9323f38abfc65e04e3e64f28b429c908399ed607"
+    },
+    "BanditRL.OnlineConvex.entropy_strict": {
+      "header": "theorem entropy_strict (d : ℕ) :\n    StrictConvexOn ℝ {x : Fin d → ℝ | ∀ i, 0 ≤ x i} entropy",
+      "sha256": "6706df09712b8fd8e4d012331276cb72f7eda235dd6e65cbd1b1a882518827e1"
+    },
+    "BanditRL.OnlineConvex.entropy_asymmetry": {
+      "header": "theorem entropy_asymmetry :\n    ∃ x y : Fin 1 → ℝ, (∀ i, 0 < x i) ∧ (∀ i, 0 < y i) ∧\n      divergence entropy x y ≠ divergence entropy y x",
+      "sha256": "4531f62ae728ce59adca24cde570d3d4c9ffff6b7151fd95c25b211e2fd7a8bc"
+    },
+    "BanditRL.OnlineConvex.orthant_gap": {
+      "header": "theorem orthant_gap :\n  (∀ d : ℕ,\n    let X : Set (Fin d → ℝ) := {x | ∀ i, 0 ≤ x i}\n    interior X = {x | ∀ i, 0 < x i} ∧\n    StrictConvexOn ℝ X entropy ∧ DifferentiableOn ℝ entropy (interior X) ∧\n    ∀ x ∈ X, ∀ y ∈ interior X,\n      divergence entropy x y = ∑ i, (x i * Real.log (x i / y i) - x i + y i)) ∧\n  (∃ x y : Fin 1 → ℝ, (∀ i, 0 < x i) ∧ (∀ i, 0 < y i) ∧\n    divergence entropy x y ≠ divergence entropy y x)",
+      "sha256": "ee215bd6332683635828dfa2262be252231328b5c35a04f4375fe62c898274e6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineOrthantGap.lean": "ee8c7d5813e457061c6c74d2e0e62538b7d25e09da5dc4b4477821a9ff4103d8"
+  },
+  "blind_packet_sha256": "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca",
+  "packet_digests": [
+    "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+  ],
+  "reviewed_statement": "def orthantTarget : Prop :=\n  (∀ d : ℕ,\n    let X : Set (Fin d → ℝ) := {x | ∀ i, 0 ≤ x i}\n    interior X = {x | ∀ i, 0 < x i} ∧\n    StrictConvexOn ℝ X entropy ∧ DifferentiableOn ℝ entropy (interior X) ∧\n    ∀ x ∈ X, ∀ y ∈ interior X,\n      divergence entropy x y = ∑ i, (x i * Real.log (x i / y i) - x i + y i)) ∧\n  (∃ x y : Fin 1 → ℝ, (∀ i, 0 < x i) ∧ (∀ i, 0 < y i) ∧\n    divergence entropy x y ≠ divergence entropy y x)",
+  "correspondence": "Generalized relative entropy on the closed orthant with an interior base and an explicit nonsymmetric instance."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, Remark 3.11 (partial), printed p. 29 / PDF p. 41",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The original sample consists of independent draws from one population. A fixed order or a fresh independent seed selects a permutation.",
+    "The sample law is a finite product. An independent seed selects a permutation with measurable coordinate selectors."
+  ],
+  "representation": [
+    "The conclusion integrates over the original sample. A fixed list with distinct entries typically gives dependent observations under shuffling.",
+    "The uniform case takes a finite enumeration of the permutation group. The output distribution averages over the source sample."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSampling.iid_reordering": {
+      "header": "theorem iid_reordering {D : Type*} [MeasurableSpace D] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    {T : ℕ} (σ : Equiv.Perm (Fin T)) :\n    MeasurePreserving (fun (S : Fin T → D) i => S (σ i))\n      (Measure.pi (fun _ : Fin T => ρ)) (Measure.pi (fun _ : Fin T => ρ))",
+      "sha256": "174ec84de854feae3355c1af855490c5bf31fca4478255a4f6b1225c0e4143a0"
+    },
+    "BanditRL.OnlineSampling.independent_reordering": {
+      "header": "theorem independent_reordering {D K : Type*} [MeasurableSpace D] [MeasurableSpace K]\n    (ρ : Measure D) [IsProbabilityMeasure ρ] (ν : Measure K) [IsProbabilityMeasure ν]\n    {T : ℕ} (σ : K → Equiv.Perm (Fin T)) (hs : ∀ i, Measurable (fun k => σ k i)) :\n    let μ := Measure.pi (fun _ : Fin T => ρ)\n    MeasurePreserving (fun (p : K × (Fin T → D)) i => p.2 (σ p.1 i)) (ν.prod μ) μ",
+      "sha256": "0f73708458dd6ed20ec2d74eddbd2f286be0d48e6367dc4d7fe01f6140f14717"
+    },
+    "BanditRL.OnlineSampling.uniform_reordering": {
+      "header": "theorem uniform_reordering {D : Type*} [MeasurableSpace D] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    {T n : ℕ} [NeZero n] (e : Fin n ≃ Equiv.Perm (Fin T)) :\n    let μ := Measure.pi (fun _ : Fin T => ρ)\n    MeasurePreserving (fun (p : Fin n × (Fin T → D)) i => p.2 (e p.1 i))\n      ((PMF.uniformOfFintype (Fin n)).toMeasure.prod μ) μ",
+      "sha256": "dc7981b2ee02d020fa3e9122be9763fba657b0543e9c0ca4984e0096e244d2f7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineIndependentShuffle.lean": "09153d3f87580d3a06ac69b5b0d00254844f7f58db61b5235c92400ae5f5b225"
+  },
+  "blind_packet_sha256": "b2101f7f4106ada40ca2c6646d78c176d665d04b30b4f730c994448666f59399",
+  "packet_digests": [
+    "b2101f7f4106ada40ca2c6646d78c176d665d04b30b4f730c994448666f59399"
+  ],
+  "reviewed_statement": "theorem iid_reordering {D : Type*} [MeasurableSpace D] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    {T : ℕ} (σ : Equiv.Perm (Fin T)) :\n    MeasurePreserving (fun (S : Fin T → D) i => S (σ i))\n      (Measure.pi (fun _ : Fin T => ρ)) (Measure.pi (fun _ : Fin T => ρ))\n\ntheorem independent_reordering {D K : Type*} [MeasurableSpace D] [MeasurableSpace K]\n    (ρ : Measure D) [IsProbabilityMeasure ρ] (ν : Measure K) [IsProbabilityMeasure ν]\n    {T : ℕ} (σ : K → Equiv.Perm (Fin T)) (hs : ∀ i, Measurable (fun k => σ k i)) :\n    let μ := Measure.pi (fun _ : Fin T => ρ)\n    MeasurePreserving (fun (p : K × (Fin T → D)) i => p.2 (σ p.1 i)) (ν.prod μ) μ\n\ntheorem uniform_reordering {D : Type*} [MeasurableSpace D] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    {T n : ℕ} [NeZero n] (e : Fin n ≃ Equiv.Perm (Fin T)) :\n    let μ := Measure.pi (fun _ : Fin T => ρ)\n    MeasurePreserving (fun (p : Fin n × (Fin T → D)) i => p.2 (e p.1 i))\n      ((PMF.uniformOfFintype (Fin n)).toMeasure.prod μ) μ",
+  "correspondence": "The random-sample observation of Remark 3.11, extended to arbitrary independent measurable permutations. This gives no independence conditional on the original list."
+}

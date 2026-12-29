@@ -1,0 +1,100 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumptions 3.11 and 3.12, the layered construction and Lemma 3.14, printed p. 49 / PDF p. 61",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Positive horizon H, positive number m of ordinary states per date and a last-layer mean t between zero and the reciprocal H-th power of the square root of m.",
+    "The observed population is uniform over the ordinary state and action pairs. Both actions are available at every state.",
+    "All-policy linearity here is for stochastic Markov rules, possibly time dependent. Initial aggregate values also cover history-dependent rules."
+  ],
+  "representation": [
+    "Reuse labels for states at different dates. A Boolean action and a finite index identify one of the 2m coordinates. The true action jumps to the aggregate.",
+    "Policy values are computed in the model with the expected last reward. Terminal transitions are extended deterministically and have no effect on the return.",
+    "The normalized outer product sum is the exact population second moment. The support omits aggregate inputs but can include aggregate successors."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.observed_basis": {
+      "header": "theorem observed_basis (i j : Bool × Fin m) :\n    layerFeature (observedInput i) j = if j = i then 1 else 0",
+      "sha256": "e40a6d361a5cae61d3a2ae5515e89726857617feef5d5ddbac7857efa111eee3"
+    },
+    "BanditRLProof.FixedRegression.special_dot": {
+      "header": "theorem special_dot (w : Bool × Fin m → ℝ) (a : Bool) :\n    w ⬝ᵥ layerFeature (Sum.inl (),a) =\n    (∑ i : Fin m, w (true,i)) * (Real.sqrt m)⁻¹",
+      "sha256": "7c699caa3e36f41e1652a08cb25bd0a6b705d62d78f2c6f4ad3cfa795fccca66"
+    },
+    "BanditRLProof.FixedRegression.observed_gram": {
+      "header": "theorem observed_gram (m : ℕ) :\n    (∑ i : Bool × Fin m, vecMulVec (layerFeature (observedInput i))\n      (layerFeature (observedInput i))) = (1 : Matrix (Bool × Fin m) (Bool × Fin m) ℝ)",
+      "sha256": "6b341baa789eacb868bf51fc93e4de3e9cbff1178aa31fe11463653182fdf5be"
+    },
+    "BanditRLProof.FixedRegression.layer_coverage": {
+      "header": "theorem layer_coverage :\n  ∀ (m : ℕ), 0 < m →\n    (∀ z : Layer m × Bool, layerFeature z ⬝ᵥ layerFeature z = 1) ∧\n    (∀ i : Bool × Fin m, (observedInput i).1 ≠ Sum.inl ()) ∧\n    ((2*(m:ℝ))⁻¹ • ∑ i : Bool × Fin m,\n      vecMulVec (layerFeature (observedInput i)) (layerFeature (observedInput i))) =\n      (2*(m:ℝ))⁻¹ • (1 : Matrix (Bool × Fin m) (Bool × Fin m) ℝ)",
+      "sha256": "9354ab73b1f73b318eb5243e8e28c083991c9cf05df11e44e1359c64d190388d"
+    },
+    "BanditRLProof.FixedRegression.amplitude_bounds": {
+      "header": "theorem amplitude_bounds (hm : 0 < m) (ht : t ∈ Set.Icc 0 ((Real.sqrt m)⁻¹ ^ H))\n    (h : ℕ) : amplitude m H t h ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "62748c884b5df80deefd435541a0fc082ad64d01c170d282ac7572c6d3349041"
+    },
+    "BanditRLProof.FixedRegression.amplitude_step": {
+      "header": "theorem amplitude_step (m H : ℕ) (t : ℝ) {h : ℕ} (hh : h < H) :\n    amplitude m H t h = amplitude m H t (h+1) * Real.sqrt m",
+      "sha256": "1d881cc1d178bb1bde6f6f44fbfcdbecc3ac06c7c7a249026eb0ac5a0bf9e51d"
+    },
+    "BanditRLProof.FixedRegression.layer_bounded": {
+      "header": "theorem layer_bounded (hm : 0 < m) (ht : t ∈ Set.Icc 0 ((Real.sqrt m)⁻¹ ^ H))\n    (h : ℕ) (z : Layer m × Bool) : layerMean H t h z ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "75507858512e4b0fbb0b85adcb1295e502192a3b494fa7927192ee32ae5d6846"
+    },
+    "BanditRLProof.FixedRegression.layer_singletons": {
+      "header": "theorem layer_singletons (m : ℕ) : MeasurableSingletonClass (Layer m)",
+      "sha256": "7e7d084f331d5fe27568c71178baff3d30333e635817aab41fd3fc2c5967fb60"
+    },
+    "BanditRLProof.FixedRegression.layer_exists": {
+      "header": "theorem layer_exists :\n  ∀ (m H : ℕ) (t : ℝ), 0 < m → 0 < H → t ∈ Set.Icc 0 ((Real.sqrt m)⁻¹ ^ H) →\n    ∃ M : Model (Layer m) Bool, layerSpec H t M",
+      "sha256": "9de562333f93554b14bffb621fc07ce457ba77217de67607550b82e349c7d961"
+    },
+    "BanditRLProof.FixedRegression.state_lift": {
+      "header": "theorem state_lift (K : ℕ → Kernel S A) (hk : ∀ k, IsMarkovKernel (K k)) :\n    ∃ π : Rule S A, stateOnly π ∧ ∀ k p s, π.law k (p,s) = K k s",
+      "sha256": "f0f7d7fe67ce829295146e7ea8593f7a8d8f940eb0f10a0f5b27fc73c76adafc"
+    },
+    "BanditRLProof.FixedRegression.forced_state": {
+      "header": "theorem forced_state (M : Model S A) (π : Rule S A) (hπ : stateOnly π) (k : ℕ)\n    (p q : Past S A) (z : S × A) :\n    runQ M π k p z = runQ M π k q z",
+      "sha256": "8a3a54908e5eb4a2378347330cf2392cd3a8009ce7d88bbcb9e94234d02a7df2"
+    },
+    "BanditRLProof.FixedRegression.layer_return": {
+      "header": "theorem layer_return {h : ℕ} (hh : h < H) (p : Past (Layer m) Bool)\n    (z : Layer m × Bool) :\n    runQ (reverseData M H) π (H-h) p z = layerMean H t h z +\n      runV (reverseData M H) π (H-(h+1)) (push p z) (layerStep z)",
+      "sha256": "5db058caae691f2ef502d57e5ca2f1200ffafa5500c05dcde7710f03f64ea866"
+    },
+    "BanditRLProof.FixedRegression.special_value": {
+      "header": "theorem special_value (h : ℕ) (hh : h ≤ H) (p : Past (Layer m) Bool) :\n    runV (reverseData M H) π (H-h) p (Sum.inl ()) =\n      if h < H then amplitude m H t h else 0",
+      "sha256": "3bd5b253a73798a42791b57e1a922a77c86c922d855056af30f7ae474881a68b"
+    },
+    "BanditRLProof.FixedRegression.jump_value": {
+      "header": "theorem jump_value {h : ℕ} (hh : h < H) (p : Past (Layer m) Bool) (i : Fin m) :\n    runQ (reverseData M H) π (H-h) p (Sum.inr i,true) = amplitude m H t (h+1)",
+      "sha256": "faab48240287a7323e95282853684de5362b08784ff2e3aad1fa8c5c9041aa39"
+    },
+    "BanditRLProof.FixedRegression.special_action": {
+      "header": "theorem special_action {h : ℕ} (hh : h < H) (p : Past (Layer m) Bool) (a : Bool) :\n    runQ (reverseData M H) π (H-h) p (Sum.inl (),a) = amplitude m H t h",
+      "sha256": "d5fc3857bc30bb98b83447a6478ccaf0a056cdbc54b7ec36f56e71ca88f29631"
+    },
+    "BanditRLProof.FixedRegression.layer_linear": {
+      "header": "theorem layer_linear (hm : 0 < m) (hs : layerSpec H t M) : policySpan M H layerFeature",
+      "sha256": "0efc2c652111f0bd8f513bfc711a816c1f85da31341b96fac7ec6511501a9e48"
+    },
+    "BanditRLProof.FixedRegression.layer_span": {
+      "header": "theorem layer_span :\n  ∀ (m H : ℕ) (t : ℝ) (M : Model (Layer m) Bool), 0 < m → 0 < H →\n    t ∈ Set.Icc 0 ((Real.sqrt m)⁻¹ ^ H) → layerSpec H t M →\n    policySpan M H layerFeature ∧\n    ∀ π : Rule (Layer m) Bool, ∀ p,\n      runV (reverseData M H) π H p (Sum.inl ()) = t * Real.sqrt m ^ H",
+      "sha256": "076adff33cd36c85ce72fc60bc53db72ab1c8aff2c3125c32e64376dbc77590b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LayeredValues.lean": "859b72169d60a9c03681e82d0e18a9688de24966688c5d741f6ae04f7e5f8042"
+  },
+  "blind_packet_sha256": "6d7cb84dac4f5558bc64e33b0353e8a937004987af7d666617dbdb7fe32b13f9",
+  "packet_digests": [
+    "6d7cb84dac4f5558bc64e33b0353e8a937004987af7d666617dbdb7fe32b13f9",
+    "09492839af2bfcde991c3bf7d7a286015ac77addb8843f28af235e294ca230f1"
+  ],
+  "reviewed_statement": "abbrev Layer (m : ℕ) := Unit ⊕ Fin m\n\ndef observedInput (i : Bool × Fin m) : Layer m × Bool := (Sum.inr i.2,i.1)\n\nnoncomputable def layerFeature (z : Layer m × Bool) (j : Bool × Fin m) : ℝ :=\n  match z.1 with\n  | Sum.inl _ => if j.1 then (Real.sqrt m)⁻¹ else 0\n  | Sum.inr i => if j = (z.2,i) then 1 else 0\n\ndef layerStep (z : Layer m × Bool) : Layer m :=\n  if z.2 then Sum.inl () else z.1\n\nnoncomputable def amplitude (m H : ℕ) (t : ℝ) (h : ℕ) :=\n  t * Real.sqrt m ^ (H-h)\n\nnoncomputable def layerMean (H : ℕ) (t : ℝ) (h : ℕ) (z : Layer m × Bool) : ℝ :=\n  match z.1 with\n  | Sum.inl _ => amplitude m H t h - if h+1 < H then amplitude m H t (h+1) else 0\n  | Sum.inr _ => if h+1 < H then 0 else t\n\ndef layerSpec (H : ℕ) (t : ℝ) (M : Model (Layer m) Bool) : Prop :=\n  ∀ h < H, ∀ z, M.r h z = layerMean H t h z ∧\n    M.P h z = Measure.dirac (layerStep z)\n\ndef stateOnly {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (π : Rule S A) : Prop :=\n  ∀ k p q s, π.law k (p,s) = π.law k (q,s)\n\ndef policySpan {S A J : Type*} [MeasurableSpace S] [MeasurableSpace A] [Fintype J]\n    (M : Model S A) (H : ℕ) (φ : S × A → J → ℝ) : Prop :=\n  ∀ π : Rule S A, stateOnly π → ∀ h < H, ∃ w : J → ℝ,\n    ∀ p z, runQ (reverseData M H) π (H-h) p z = w ⬝ᵥ φ z\n\ndef layerCoverageTarget : Prop :=\n  ∀ (m : ℕ), 0 < m →\n    (∀ z : Layer m × Bool, layerFeature z ⬝ᵥ layerFeature z = 1) ∧\n    (∀ i : Bool × Fin m, (observedInput i).1 ≠ Sum.inl ()) ∧\n    ((2*(m:ℝ))⁻¹ • ∑ i : Bool × Fin m,\n      vecMulVec (layerFeature (observedInput i)) (layerFeature (observedInput i))) =\n      (2*(m:ℝ))⁻¹ • (1 : Matrix (Bool × Fin m) (Bool × Fin m) ℝ)\n\ndef layerExistTarget : Prop :=\n  ∀ (m H : ℕ) (t : ℝ), 0 < m → 0 < H → t ∈ Set.Icc 0 ((Real.sqrt m)⁻¹ ^ H) →\n    ∃ M : Model (Layer m) Bool, layerSpec H t M\n\ndef layerSpanTarget : Prop :=\n  ∀ (m H : ℕ) (t : ℝ) (M : Model (Layer m) Bool), 0 < m → 0 < H →\n    t ∈ Set.Icc 0 ((Real.sqrt m)⁻¹ ^ H) → layerSpec H t M →\n    policySpan M H layerFeature ∧\n    ∀ π : Rule (Layer m) Bool, ∀ p,\n      runV (reverseData M H) π H p (Sum.inl ()) = t * Real.sqrt m ^ H",
+  "correspondence": "Assumptions 3.11 and 3.12 in this finite construction and Lemma 3.14 for mean rewards. Population covariance is not a statement about each realized sample. The sampled sign law and the statistical reduction are separate obligations."
+}

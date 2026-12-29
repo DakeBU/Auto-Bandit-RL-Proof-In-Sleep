@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1, initial and interior equations, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use any stationary probability kernel π on the four actions. Its discounted return V comes from the library path law, with discount γ in [0,1) and a terminal payoff q in [0,1].",
+    "Use any legal action probabilities and any allowed discount."
+  ],
+  "representation": [
+    "The simplified two-neighbor equation is for interior states alone. The absorbing state still has immediate reward.",
+    "The proof uses stateValue as an expected infinite return."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_value_step": {
+      "header": "theorem chain_value_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] (s : Fin (H+2)) :\n    stateValue P π (chainPayoff H q) γ s =\n      ∫ a, chainPayoff H q (s,a) + γ * stateValue P π (chainPayoff H q) γ (chainMove H (s,a)) ∂(π s)",
+      "sha256": "a73800585d67fc629423aea0e193c3475ed775748b2590f76b4ad322ccd6a61a"
+    },
+    "BanditRLProof.PolicyGradient.chain_initial_step": {
+      "header": "theorem chain_initial_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] :\n    stateValue P π (chainPayoff H q) γ (chainIndex H 0) =\n      γ * stateValue P π (chainPayoff H q) γ (chainIndex H 1)",
+      "sha256": "96835fb0cc2b486bc3ad527471a7324dbe82fe398303c0b85c9fb153a5ba9221"
+    },
+    "BanditRLProof.PolicyGradient.chain_interior_step": {
+      "header": "theorem chain_interior_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] (j : ℕ) (hj : j < H) :\n    let V := stateValue P π (chainPayoff H q) γ\n    let p := (π (chainIndex H (j+1))).real {0}\n    V (chainIndex H (j+1)) =\n      γ * (p * V (chainIndex H (j+2)) + (1-p) * V (chainIndex H j))",
+      "sha256": "99f9f62ef97c02f7d7874b8395ecdc368bbf307536d11f6239c2ced33dd9ff3a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainBalance.lean": "54fcbbcfaf00a40125e16b158926d3dc3d13b26a571205012e1facbf01059545"
+  },
+  "blind_packet_sha256": "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b",
+  "packet_digests": [
+    "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b"
+  ],
+  "reviewed_statement": "theorem chain_value_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] (s : Fin (H+2)) :\n    stateValue P π (chainPayoff H q) γ s =\n      ∫ a, chainPayoff H q (s,a) + γ * stateValue P π (chainPayoff H q) γ (chainMove H (s,a)) ∂(π s)\n\ntheorem chain_initial_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] :\n    stateValue P π (chainPayoff H q) γ (chainIndex H 0) =\n      γ * stateValue P π (chainPayoff H q) γ (chainIndex H 1)\n\ntheorem chain_interior_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] (j : ℕ) (hj : j < H) :\n    let V := stateValue P π (chainPayoff H q) γ\n    let p := (π (chainIndex H (j+1))).real {0}\n    V (chainIndex H (j+1)) =\n      γ * (p * V (chainIndex H (j+2)) + (1-p) * V (chainIndex H j))",
+  "correspondence": "This is a consequence of the path laws for the specified model."
+}

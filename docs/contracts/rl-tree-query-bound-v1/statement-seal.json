@@ -1,0 +1,46 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, a fixed-budget identification bound for the adjusted model, printed p. 205 / PDF p. 217",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite discrete actions, discrete path states, legal date and history pairs, and the adjusted mean model.",
+    "The sum and budget bounds require separated unit directions, measurable queries, a common rule and initial law, and a positive cutoff at most H.",
+    "For the budget assume at least twenty actions and at least two to the cutoff, with success at least one tenth on every key."
+  ],
+  "representation": [
+    "Encode all matching histories, including unreachable lists and the absorbing state, into a finite domain.",
+    "Return the exact next state and a scalar with the adjusted expectation and independent unit normal noise. The final output is a single guess."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.model_reply": {
+      "header": "theorem model_reply :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    {d H : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ) (k : A) (q : LayerQuery A H),\n    let M := adjustedMDP ρ v k H\n    M.transition q.val.2 = Measure.dirac (nextReply k q) ∧\n    M.reward q.val.2.1 q.val.2.2 = meanReply ρ v k q",
+      "sha256": "fc168c8a173f82d5a5572ba0747357641d5fe3520f6c5f0a0d9b2999b0d61943"
+    },
+    "BanditRLProof.LinearTree.tree_total": {
+      "header": "theorem tree_total :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    {d H : ℕ} [MeasurableSpace (LayerQuery A H)] [MeasurableSingletonClass (LayerQuery A H)]\n    {X : Type*} [MeasurableSpace X] (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (D : SearchRule A (LayerQuery A H) (PathState A) X)\n      (ν : Measure X) [IsProbabilityMeasure ν] (n m : ℕ), 0 < m → m ≤ H →\n      (∑ k, ∫ x, recovery D nextReply (meanReply ρ v) k n x ∂ν) ≤\n        1 + n * ((m:ℝ) + Fintype.card A * (3/4 * (1/2:ℝ)^m))",
+      "sha256": "eba7ac6b9ac531c82e90e317a497eec63acbd6109198fcebfdd388037a251757"
+    },
+    "BanditRLProof.LinearTree.budget_arithmetic": {
+      "header": "theorem budget_arithmetic (N n m : ℕ) (hm : 0 < m) (hN : 20 ≤ N) (hmN : 2^m ≤ N)\n    (hb : (N:ℝ)/10 ≤ 1 + n * ((m:ℝ) + N * (3/4 * (1/2:ℝ)^m))) :\n    2^m ≤ 40*n*m",
+      "sha256": "126eb82562a2243fa772b1324eca8bc0b409969ae6508e7e4e98ad3a095cf533"
+    },
+    "BanditRLProof.LinearTree.tree_budget": {
+      "header": "theorem tree_budget :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    {d H : ℕ} [MeasurableSpace (LayerQuery A H)] [MeasurableSingletonClass (LayerQuery A H)]\n    {X : Type*} [MeasurableSpace X] (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (D : SearchRule A (LayerQuery A H) (PathState A) X)\n      (ν : Measure X) [IsProbabilityMeasure ν] (n m : ℕ), 0 < m → m ≤ H →\n      20 ≤ Fintype.card A → 2^m ≤ Fintype.card A →\n      (∀ k, (1:ℝ)/10 ≤ ∫ x, recovery D nextReply (meanReply ρ v) k n x ∂ν) →\n      2^m ≤ 40*n*m",
+      "sha256": "306e453c5ed1041d15cfd45fa4a7a1a5240196d477358cc5381a2fb37e1c5916"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TreeQueryBound.lean": "a1bb9dfaeee8ee9647edf337aead46499bebd7290df2b12f9f7f9a8eac537c6e"
+  },
+  "blind_packet_sha256": "4296b838e3999aebcef9d349350de3f991f5dcd637599ad9c6bcf6fb48adec68",
+  "packet_digests": [
+    "4296b838e3999aebcef9d349350de3f991f5dcd637599ad9c6bcf6fb48adec68"
+  ],
+  "reviewed_statement": "abbrev LayerQuery (A : Type*) (H : ℕ) :=\n  {z : Fin H × PathState A × A // listed z.1.val (view z.2.1)}\n\ndef nextReply {A : Type*} [DecidableEq A] {H : ℕ} (k : A) (q : LayerQuery A H) :=\n  pathNext k q.val.2.1 q.val.2.2\n\ndef meanReply {A : Type*} [DecidableEq A] {H d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (k : A) (q : LayerQuery A H) : ℝ :=\n  adjustedMean ρ v k H q.val.1.val (view q.val.2.1) q.val.2.2\n\ndef linkTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    {d H : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ) (k : A) (q : LayerQuery A H),\n    let M := adjustedMDP ρ v k H\n    M.transition q.val.2 = Measure.dirac (nextReply k q) ∧\n    M.reward q.val.2.1 q.val.2.2 = meanReply ρ v k q\n\ndef sumTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    {d H : ℕ} [MeasurableSpace (LayerQuery A H)] [MeasurableSingletonClass (LayerQuery A H)]\n    {X : Type*} [MeasurableSpace X] (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (D : SearchRule A (LayerQuery A H) (PathState A) X)\n      (ν : Measure X) [IsProbabilityMeasure ν] (n m : ℕ), 0 < m → m ≤ H →\n      (∑ k, ∫ x, recovery D nextReply (meanReply ρ v) k n x ∂ν) ≤\n        1 + n * ((m:ℝ) + Fintype.card A * (3/4 * (1/2:ℝ)^m))\n\ndef budgetTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    {d H : ℕ} [MeasurableSpace (LayerQuery A H)] [MeasurableSingletonClass (LayerQuery A H)]\n    {X : Type*} [MeasurableSpace X] (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (D : SearchRule A (LayerQuery A H) (PathState A) X)\n      (ν : Measure X) [IsProbabilityMeasure ν] (n m : ℕ), 0 < m → m ≤ H →\n      20 ≤ Fintype.card A → 2^m ≤ Fintype.card A →\n      (∀ k, (1:ℝ)/10 ≤ ∫ x, recovery D nextReply (meanReply ρ v) k n x ∂ν) →\n      2^m ≤ 40*n*m",
+  "correspondence": "This proves a finite identification bound for the adjusted means. It does not certify the original policy-learning theorem, packing or stronger intermediate rate."
+}

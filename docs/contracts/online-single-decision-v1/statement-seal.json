@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, unnumbered consequence after Theorem 3.10, printed p. 29 / PDF p. 41",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+    "Retain the qualified sampling, measurable strict histories and pathwise regret bound of Theorem 3.10. The penalized risk attains its minimum and the failure level lies strictly between zero and one."
+  ],
+  "representation": [
+    "These examples locate failures of specific geometric steps. They make no claim about sharpness of the confidence penalty.",
+    "The chosen comparator is deterministic. The two midpoint examples address geometry only."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.single_decision": {
+      "header": "theorem single_decision {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (V : Set E) (F : E → ℝ) (hc : ConvexOn ℝ V F)\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hF : ∀ v : V, F v = population ρ f v)\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hl : ∀ t < T, P.map (Z t) = ρ) (X : ℕ → Ω → V)\n    (hx : ∀ t < T, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω))\n    (hT : 0 < T) (R : V → ℕ → ℝ)\n    (hr : ∀ (ω : Ω) (u : V),\n      comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u T ≤ R u T)\n    (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)\n    (hmin : ∃ v : V, ∀ u : V, population ρ f v + R v T / T ≤ population ρ f u + R u T / T) :\n    ∃ (v : V) (A : Ω → V), (∀ u : V, population ρ f v + R v T / T ≤ population ρ f u + R u T / T) ∧\n      Measurable A ∧ (∀ ω, (A ω : E) = (T : ℝ)⁻¹ • ∑ t ∈ range T, (X t ω : E)) ∧\n      Measurable (fun ω => population ρ f (A ω)) ∧\n      1 - δ ≤ P.real {ω | population ρ f (A ω) ≤\n        population ρ f v + R v T / T + 2 * Real.sqrt (2 * Real.log (2/δ) / T)}",
+      "sha256": "fa5d01937f41d7f32a8f033960d554cf3b4d7005dc19e71e73408d6c8168dd50"
+    },
+    "BanditRL.OnlineRisk.midpoint_infeasible": {
+      "header": "theorem midpoint_infeasible :\n    let V : Set ℝ := {-1, 1}\n    (-1 : ℝ) ∈ V ∧ (1 : ℝ) ∈ V ∧ ((-1 : ℝ) + 1) / 2 ∉ V",
+      "sha256": "410744c0e9cefa2c68239d6cc2781f3c55f193fd9b9ff75ce2a9b13b6b54d4f2"
+    },
+    "BanditRL.OnlineRisk.midpoint_higher_risk": {
+      "header": "theorem midpoint_higher_risk :\n    let V := Set.Icc (-1 : ℝ) 1\n    let F := fun x : ℝ => 1 - x ^ 2\n    Convex ℝ V ∧ (∀ x ∈ V, F x ∈ Set.Icc (0 : ℝ) 1) ∧\n      (-1 : ℝ) ∈ V ∧ (1 : ℝ) ∈ V ∧ (F (-1) + F 1) / 2 < F ((-1 + 1) / 2)",
+      "sha256": "830242077e09acb643b9cc9e94f8e2a6de2e7f3b5a6f98909fd1f13040f80710"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSingleDecision.lean": "819134842fd244bde6f86956f6cfdc323b2599dfb151e15ce9231cccf0bd02fb"
+  },
+  "blind_packet_sha256": "69bd001266385572db77f6a451aa12f5c8c764a3e576d8d6ac3f00f497b0610f",
+  "packet_digests": [
+    "69bd001266385572db77f6a451aa12f5c8c764a3e576d8d6ac3f00f497b0610f"
+  ],
+  "reviewed_statement": "theorem single_decision {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (V : Set E) (F : E → ℝ) (hc : ConvexOn ℝ V F)\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hF : ∀ v : V, F v = population ρ f v)\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hl : ∀ t < T, P.map (Z t) = ρ) (X : ℕ → Ω → V)\n    (hx : ∀ t < T, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω))\n    (hT : 0 < T) (R : V → ℕ → ℝ)\n    (hr : ∀ (ω : Ω) (u : V),\n      comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u T ≤ R u T)\n    (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)\n    (hmin : ∃ v : V, ∀ u : V, population ρ f v + R v T / T ≤ population ρ f u + R u T / T) :\n    ∃ (v : V) (A : Ω → V), (∀ u : V, population ρ f v + R v T / T ≤ population ρ f u + R u T / T) ∧\n      Measurable A ∧ (∀ ω, (A ω : E) = (T : ℝ)⁻¹ • ∑ t ∈ range T, (X t ω : E)) ∧\n      Measurable (fun ω => population ρ f (A ω)) ∧\n      1 - δ ≤ P.real {ω | population ρ f (A ω) ≤\n        population ρ f v + R v T / T + 2 * Real.sqrt (2 * Real.log (2/δ) / T)}\n\ntheorem midpoint_infeasible :\n    let V : Set ℝ := {-1, 1}\n    (-1 : ℝ) ∈ V ∧ (1 : ℝ) ∈ V ∧ ((-1 : ℝ) + 1) / 2 ∉ V\n\ntheorem midpoint_higher_risk :\n    let V := Set.Icc (-1 : ℝ) 1\n    let F := fun x : ℝ => 1 - x ^ 2\n    Convex ℝ V ∧ (∀ x ∈ V, F x ∈ Set.Icc (0 : ℝ) 1) ∧\n      (-1 : ℝ) ∈ V ∧ (1 : ℝ) ∈ V ∧ (F (-1) + F 1) / 2 < F ((-1 + 1) / 2)",
+  "correspondence": "The consequence after Theorem 3.10 under the existing explicit measurability conditions. Convexity of population risk suffices even for sample losses that can fail convexity. The result concerns the arithmetic mean."
+}

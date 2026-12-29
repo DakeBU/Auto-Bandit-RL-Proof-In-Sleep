@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 6.4.3, the two-step update after Theorem 6.31, printed p. 77 / PDF p. 89",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A strictly convex generator on X is differentiable in its interior. The feasible set V is a nonempty closed convex subset of X. The scaled cost extended by infinity off X is closed.",
+    "Nonempty closed V contained in X and strictly convex F with closed extension.",
+    "An interior optimum w and differentiability of the generator there.",
+    "Strictly convex generator differentiable in the interior, closed scaled extension and nonempty closed convex V contained in X."
+  ],
+  "representation": [
+    "The proof requires closedness of the scaled cost extended off X and assumes the first optimum is interior. The result describes a single update.",
+    "The scaled objective is closed after extension by infinity off X. The first minimizer is supplied in the interior. The projection is over V contained in X."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.restricted_attainment": {
+      "header": "theorem restricted_attainment {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {F : E → ℝ} {X V : Set E} (hs : StrictConvexOn ℝ X F)\n    (hc : SourceClosed (restrictedPenalty X F)) (hn : V.Nonempty) (hsub : V ⊆ X)\n    (hv : IsClosed V) {w : E} (hw : w ∈ X) (hm : IsMinOn F X w) :\n    ∃ z ∈ V, IsMinOn F V z",
+      "sha256": "b8b5471595a51df921ef05fe070845b68f4d1d876169e5d7a3cc160cbf78da3a"
+    },
+    "BanditRL.OnlineConvex.interior_difference": {
+      "header": "theorem interior_difference {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {ψ : E → ℝ} {X : Set E} (x a : E) {w : E}\n    (hw : w ∈ interior X) (hd : DifferentiableAt ℝ ψ w)\n    (hm : IsMinOn (fun z => inner ℝ a z + divergence ψ z x) X w) (u : E) :\n    inner ℝ a u + divergence ψ u x - (inner ℝ a w + divergence ψ w x) =\n      divergence ψ u w",
+      "sha256": "865eab3f59ac93a5bb5c4463ef7cf2bed6349148ffdbc366f039d907f075c3f8"
+    },
+    "BanditRL.OnlineConvex.two_step_update": {
+      "header": "theorem two_step_update :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E), StrictConvexOn ℝ X ψ →\n    DifferentiableOn ℝ ψ (interior X) → V.Nonempty → V ⊆ X → IsClosed V → Convex ℝ V →\n    ∀ x ∈ V, x ∈ interior X → ∀ η : ℝ, 0 < η → ∀ g : E,\n    let F := fun z => inner ℝ (η • g) z + divergence ψ z x\n    SourceClosed (restrictedPenalty X F) →\n    ∀ w ∈ interior X, IsMinOn F X w →\n      (∃! z, z ∈ bregmanProjection ψ V w) ∧\n      {z | z ∈ V ∧ IsMinOn (fun y => inner ℝ g y + (1/η) * divergence ψ y x) V z} =\n        bregmanProjection ψ V w",
+      "sha256": "2ba8b40c82d210d343831e66353ddb4a822451d912b5ad744864264932b57cdc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorTwoStep.lean": "f8f0a615be989eb2c75aed4212146190e4029424fa7395314d8498928daf1146"
+  },
+  "blind_packet_sha256": "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b",
+  "packet_digests": [
+    "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b"
+  ],
+  "reviewed_statement": "def twoStepTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E), StrictConvexOn ℝ X ψ →\n    DifferentiableOn ℝ ψ (interior X) → V.Nonempty → V ⊆ X → IsClosed V → Convex ℝ V →\n    ∀ x ∈ V, x ∈ interior X → ∀ η : ℝ, 0 < η → ∀ g : E,\n    let F := fun z => inner ℝ (η • g) z + divergence ψ z x\n    SourceClosed (restrictedPenalty X F) →\n    ∀ w ∈ interior X, IsMinOn F X w →\n      (∃! z, z ∈ bregmanProjection ψ V w) ∧\n      {z | z ∈ V ∧ IsMinOn (fun y => inner ℝ g y + (1/η) * divergence ψ y x) V z} =\n        bregmanProjection ψ V w",
+  "correspondence": "The unnumbered two-step reformulation on p. 77 assumes an interior first solution and closed extension. The general affine identity away from an optimum is a separate item."
+}

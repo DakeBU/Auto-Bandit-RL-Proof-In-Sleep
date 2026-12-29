@@ -1,0 +1,42 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, Theorem 3.10, printed p. 27 / PDF p. 39",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A jointly measurable loss with values in the closed unit interval. Each prediction is a measurable function of the observations strictly before the current draw.",
+    "Positive T, failure level strictly between zero and one, independent observations of the common law, regret on every path against every comparator and an attained population minimum including the regret price."
+  ],
+  "representation": [
+    "The average here is over T population risks. Jensen’s inequality gives a further guarantee for the averaged decision only when the feasible set and risk are convex.",
+    "The measurable feasible type can be a subtype of Euclidean space. The theorem assumes measurable strict-history maps and a jointly measurable loss.",
+    "On a single path a constant unit loss and a variable bit loss can tie despite a risk gap of one half. The sign in front of the comparator deviation is essential."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.unit_threshold": {
+      "header": "theorem unit_threshold (P : Measure Ω) [IsProbabilityMeasure P]\n    {T : ℕ} (hT : 0 < T) (F : Filtration (Fin (T+1)) mΩ) (M : Fin (T+1) → Ω → ℝ)\n    (hm : Martingale M F P) (hd : ∀ i : Fin T, ∀ᵐ ω ∂P, |M i.succ ω - M i.castSucc ω| ≤ 1)\n    (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :\n    let r := (T : ℝ) * Real.sqrt (2 * Real.log (2/δ) / T)\n    P.real {ω | r ≤ M (Fin.last T) ω - M 0 ω} ≤ δ/2 ∧\n    P.real {ω | r ≤ M 0 ω - M (Fin.last T) ω} ≤ δ/2",
+      "sha256": "cbe6759731351a424521ca568242ebb61294fa31ee8a42acc299fe05c34291fb"
+    },
+    "BanditRL.OnlineRisk.budget_comparison": {
+      "header": "theorem budget_comparison (ρ : Measure D) (f : V → D → ℝ)\n    (Z : ℕ → Ω → D) (X : ℕ → Ω → V) (u : V) (T : ℕ) (hT : 0 < T)\n    (ω : Ω) (R q : ℝ)\n    (hr : comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u T ≤ R)\n    (hp : deviation ρ f Z X T ω ≤ T * q)\n    (hc : -deviation ρ f Z (fun _ _ => u) T ω ≤ T * q) :\n    (∑ t ∈ range T, population ρ f (X t ω)) / (T : ℝ) ≤ population ρ f u + R/T + 2*q",
+      "sha256": "aa22e090e7c0b749caf534092a2ead87477b2863337529b0185664648e6dc257"
+    },
+    "BanditRL.OnlineRisk.theorem_3_10": {
+      "header": "theorem theorem_3_10 (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hl : ∀ t < T, P.map (Z t) = ρ) (X : ℕ → Ω → V)\n    (hx : ∀ t < T, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω))\n    (hT : 0 < T) (R : V → ℕ → ℝ)\n    (hr : ∀ (ω : Ω) (u : V),\n      comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u T ≤ R u T)\n    (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)\n    (hmin : ∃ v : V, ∀ u : V, population ρ f v + R v T / T ≤ population ρ f u + R u T / T) :\n    ∃ v : V, (∀ u : V, population ρ f v + R v T / T ≤ population ρ f u + R u T / T) ∧\n      1 - δ ≤ P.real {ω | (∑ t ∈ range T, population ρ f (X t ω)) / (T : ℝ) ≤\n        population ρ f v + R v T / T + 2 * Real.sqrt (2 * Real.log (2/δ) / T)}",
+      "sha256": "d55b2306b7935aa83bbe594e02d98721563e537c3421ddddf7553257e79e7c12"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRiskConversion.lean": "ab5f413261971eaea1cbece3cb6194f4e9b784a5cec57213831e58cc3bda34e7"
+  },
+  "blind_packet_sha256": "98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a",
+  "packet_digests": [
+    "98642e7dee3d747c17f33311b9601d0a3dc8545b8f676f78a5ceced2fb6d201a"
+  ],
+  "reviewed_statement": "theorem unit_threshold (P : Measure Ω) [IsProbabilityMeasure P]\n    {T : ℕ} (hT : 0 < T) (F : Filtration (Fin (T+1)) mΩ) (M : Fin (T+1) → Ω → ℝ)\n    (hm : Martingale M F P) (hd : ∀ i : Fin T, ∀ᵐ ω ∂P, |M i.succ ω - M i.castSucc ω| ≤ 1)\n    (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :\n    let r := (T : ℝ) * Real.sqrt (2 * Real.log (2/δ) / T)\n    P.real {ω | r ≤ M (Fin.last T) ω - M 0 ω} ≤ δ/2 ∧\n    P.real {ω | r ≤ M 0 ω - M (Fin.last T) ω} ≤ δ/2\n\ntheorem budget_comparison (ρ : Measure D) (f : V → D → ℝ)\n    (Z : ℕ → Ω → D) (X : ℕ → Ω → V) (u : V) (T : ℕ) (hT : 0 < T)\n    (ω : Ω) (R q : ℝ)\n    (hr : comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u T ≤ R)\n    (hp : deviation ρ f Z X T ω ≤ T * q)\n    (hc : -deviation ρ f Z (fun _ _ => u) T ω ≤ T * q) :\n    (∑ t ∈ range T, population ρ f (X t ω)) / (T : ℝ) ≤ population ρ f u + R/T + 2*q\n\ntheorem theorem_3_10 (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hl : ∀ t < T, P.map (Z t) = ρ) (X : ℕ → Ω → V)\n    (hx : ∀ t < T, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω))\n    (hT : 0 < T) (R : V → ℕ → ℝ)\n    (hr : ∀ (ω : Ω) (u : V),\n      comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u T ≤ R u T)\n    (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)\n    (hmin : ∃ v : V, ∀ u : V, population ρ f v + R v T / T ≤ population ρ f u + R u T / T) :\n    ∃ v : V, (∀ u : V, population ρ f v + R v T / T ≤ population ρ f u + R u T / T) ∧\n      1 - δ ≤ P.real {ω | (∑ t ∈ range T, population ρ f (X t ω)) / (T : ℝ) ≤\n        population ρ f v + R v T / T + 2 * Real.sqrt (2 * Real.log (2/δ) / T)}",
+  "correspondence": "Theorem 3.10 with explicit measurability assumptions and exact confidence penalty. The conclusion concerns average population risk over T predictions. The statement does not assert a simultaneous deviation bound over all comparators."
+}

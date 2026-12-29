@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, empirical risk and the proof of Theorem 3.17, printed p. 31 / PDF p. 43",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=43"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A candidate assigns a measurable real loss to each observation. Its empirical risk is the average over the sample positions. The deterministic comparison uses a finite nonempty candidate set.",
+    "Positive length for the empirical law. Measurable loss sections suffice. The minimizer comparison uses a nonempty finite set and a common pointwise error."
+  ],
+  "representation": [
+    "Finiteness and nonemptiness give both minima. The comparison uses no probability model.",
+    "Positions have equal weight and repetitions remain. Attainment is part of the deterministic conclusion."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.risk_under_data": {
+      "header": "theorem risk_under_data {D V : Type*} [MeasurableSpace D] (f : V → D → ℝ)\n    (hf : ∀ x, Measurable (f x)) {T : ℕ} [NeZero T] (z : Fin T → D) (x : V) :\n    population (dataLaw z) f x = sampleRisk f z x",
+      "sha256": "e7c8fd61e7c9300f29e06afe54ead0e7e769529634fd02cebb7c9869c8369da9"
+    },
+    "BanditRL.OnlineRisk.sample_measurable": {
+      "header": "theorem sample_measurable {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x))\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t)) (x : V) :\n    Measurable (fun ω => sampleRisk f (observationPast Z T ω) x)",
+      "sha256": "e40e4a7097f4184f7e4a6f6bfd4492791dde00087a8692154c0afce8a4f15f67"
+    },
+    "BanditRL.OnlineRisk.minimizer_transfer": {
+      "header": "theorem minimizer_transfer {V : Type*} (S : Finset V) (sne : S.Nonempty) (r a : V → ℝ) (q : ℝ)\n    (hd : ∀ x ∈ S, |r x - a x| ≤ q) :\n    (∃ y ∈ S, ∀ x ∈ S, a y ≤ a x) ∧\n      ∀ y ∈ S, (∀ x ∈ S, a y ≤ a x) → r y ≤ S.inf' sne r + 2 * q",
+      "sha256": "35e6b48e4a4a9d8b757e0be2de0d0b9fa2f5e20e6165fa52ca6260d32d5f9847"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEmpiricalRisk.lean": "b753857c6edbbbe2596dc8d94858247a70f6eb3864d91e6af138e0f5ed8c0038"
+  },
+  "blind_packet_sha256": "8a6c01739677fda3295e811bef80adca1493740d4d0f513f1c875bf4a3c744c7",
+  "packet_digests": [
+    "8a6c01739677fda3295e811bef80adca1493740d4d0f513f1c875bf4a3c744c7"
+  ],
+  "reviewed_statement": "theorem risk_under_data {D V : Type*} [MeasurableSpace D] (f : V → D → ℝ)\n    (hf : ∀ x, Measurable (f x)) {T : ℕ} [NeZero T] (z : Fin T → D) (x : V) :\n    population (dataLaw z) f x = sampleRisk f z x\n\ntheorem sample_measurable {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x))\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t)) (x : V) :\n    Measurable (fun ω => sampleRisk f (observationPast Z T ω) x)\n\ntheorem minimizer_transfer {V : Type*} (S : Finset V) (sne : S.Nonempty) (r a : V → ℝ) (q : ℝ)\n    (hd : ∀ x ∈ S, |r x - a x| ≤ q) :\n    (∃ y ∈ S, ∀ x ∈ S, a y ≤ a x) ∧\n      ∀ y ∈ S, (∀ x ∈ S, a y ≤ a x) → r y ≤ S.inf' sne r + 2 * q",
+  "correspondence": "The transfer alone makes no statistical assertion about how often the uniform error bound holds."
+}

@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, equation (3.1) in the proof of Theorem 3.1, printed p. 24 / PDF p. 36",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The data are independent and identically distributed.",
+    "The internal randomness of the learner is independent of the sample vector.",
+    "Predictions are chosen before seeing the current example.",
+    "Each actual loss uses the current sample.",
+    "The weights are deterministic and positive."
+  ],
+  "representation": [
+    "Only independence within each prediction and sample pair enters this identity. Weights may be negative here. Positive weights are needed for the convex average in Theorem 3.1.",
+    "The loss is jointly measurable and real-valued.",
+    "The realized query loss is integrable at each used date.",
+    "Independence within each current pair suffices.",
+    "The identity also holds for signed weights and the empty sum."
+  ],
+  "signatures": {
+    "BanditRL.OnlineToBatch.independent_query": {
+      "header": "theorem independent_query {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace E]\n    {P : Measure Ω} [IsProbabilityMeasure P] {ρ : Measure D} [IsProbabilityMeasure ρ]\n    (f : E → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (X : Ω → E) (Z : Ω → D) (hx : Measurable X) (hz : Measurable Z)\n    (hlaw : P.map Z = ρ) (hind : IndepFun X Z P)\n    (hi : Integrable (fun ω => f (X ω) (Z ω)) P) :\n    Integrable (fun ω => ∫ z, f (X ω) z ∂ρ) P ∧\n    (∫ ω, ∫ z, f (X ω) z ∂ρ ∂P) = ∫ ω, f (X ω) (Z ω) ∂P",
+      "sha256": "7006a5ddb8672f69ecd91041ad6d8f741da2bf9937f10f2bbef9f4755b2bc32b"
+    },
+    "BanditRL.OnlineToBatch.equation_3_1": {
+      "header": "theorem equation_3_1 {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace E]\n    {P : Measure Ω} [IsProbabilityMeasure P] {ρ : Measure D} [IsProbabilityMeasure ρ]\n    (f : E → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (Z : ℕ → Ω → D) (X : ℕ → Ω → E) (α : ℕ → ℝ) (T : ℕ)\n    (hz : ∀ t < T, Measurable (Z t)) (hlaw : ∀ t < T, P.map (Z t) = ρ)\n    (hx : ∀ t < T, Measurable (X t)) (hind : ∀ t < T, IndepFun (X t) (Z t) P)\n    (hi : ∀ t < T, Integrable (fun ω => f (X t ω) (Z t ω)) P) :\n    Integrable (fun ω => ∑ t ∈ range T, α t * ∫ z, f (X t ω) z ∂ρ) P ∧\n    Integrable (fun ω => ∑ t ∈ range T, α t * f (X t ω) (Z t ω)) P ∧\n    (∫ ω, ∑ t ∈ range T, α t * ∫ z, f (X t ω) z ∂ρ ∂P) =\n      ∫ ω, ∑ t ∈ range T, α t * f (X t ω) (Z t ω) ∂P",
+      "sha256": "3a5e047c9ea533b6abf488af40cba7ba5ac78e168391a106519016e9f429ec3b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineIndependentQuery.lean": "799b06ba3bde598ee1a74a8fd49cff4419933cbbac41434afa38fa4063d01785"
+  },
+  "blind_packet_sha256": "5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4",
+  "packet_digests": [
+    "5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4"
+  ],
+  "reviewed_statement": "theorem independent_query {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace E]\n    {P : Measure Ω} [IsProbabilityMeasure P] {ρ : Measure D} [IsProbabilityMeasure ρ]\n    (f : E → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (X : Ω → E) (Z : Ω → D) (hx : Measurable X) (hz : Measurable Z)\n    (hlaw : P.map Z = ρ) (hind : IndepFun X Z P)\n    (hi : Integrable (fun ω => f (X ω) (Z ω)) P) :\n    Integrable (fun ω => ∫ z, f (X ω) z ∂ρ) P ∧\n    (∫ ω, ∫ z, f (X ω) z ∂ρ ∂P) = ∫ ω, f (X ω) (Z ω) ∂P\n\ntheorem equation_3_1 {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace E]\n    {P : Measure Ω} [IsProbabilityMeasure P] {ρ : Measure D} [IsProbabilityMeasure ρ]\n    (f : E → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (Z : ℕ → Ω → D) (X : ℕ → Ω → E) (α : ℕ → ℝ) (T : ℕ)\n    (hz : ∀ t < T, Measurable (Z t)) (hlaw : ∀ t < T, P.map (Z t) = ρ)\n    (hx : ∀ t < T, Measurable (X t)) (hind : ∀ t < T, IndepFun (X t) (Z t) P)\n    (hi : ∀ t < T, Integrable (fun ω => f (X t ω) (Z t ω)) P) :\n    Integrable (fun ω => ∑ t ∈ range T, α t * ∫ z, f (X t ω) z ∂ρ) P ∧\n    Integrable (fun ω => ∑ t ∈ range T, α t * f (X t ω) (Z t ω)) P ∧\n    (∫ ω, ∑ t ∈ range T, α t * ∫ z, f (X t ω) z ∂ρ ∂P) =\n      ∫ ω, ∑ t ∈ range T, α t * f (X t ω) (Z t ω) ∂P",
+  "correspondence": "This is an equality of ordinary finite expectations. The two realized quantities can differ."
+}

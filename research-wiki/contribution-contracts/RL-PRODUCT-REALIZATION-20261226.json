@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-PRODUCT-REALIZATION-20261226",
+  "route": "reinforcement-learning/chapter-8/product-realization",
+  "frontier_cell": "rl-product-realization",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.8, Joint realization in the product, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "target": "A single candidate realizes all active optimal tables. Every candidate has legal active weights and scores, and its terminal weight is zero.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ProductRealization.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.product_realization"
+  ],
+  "source_assumptions": [
+    "Use the bounded linear backup model. Each coordinate must satisfy the weight bound and the score bound on every state and action.",
+    "Nonempty actions, measurable attained envelopes, all-weight backup identity and radius invariance."
+  ],
+  "representation": [
+    "An arbitrary subclass could omit this witness. The conclusion uses the entire product.",
+    "A nonnegative radius and the full H-fold product. Zero coordinates are used outside the horizon."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the existing legal weight subtype and the theorem on bounded optimal stage values."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.bounded_optimum",
+      "BanditRLProof.RL.BellmanRank.productWeight",
+      "BanditRLProof.RL.BellmanRank.productScore",
+      "BanditRLProof.RL.BellmanRank.realizes",
+      "BanditRLProof.RL.UniformLoss.weights"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.product_realization",
+      "BanditRLProof.RL.BellmanRank.productWeight",
+      "BanditRLProof.RL.BellmanRank.productScore"
+    ],
+    "known_consumers": [
+      "Tests.ProductRealizationCanary.empty_product",
+      "Tests.ProductRealizationCanary.past_end"
+    ],
+    "planned_consumers": [
+      "Supply realization and the score hypotheses to product_inputs."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Choose the realizing sequence from the stage witnesses, then use membership in the product to bound every other candidate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-product-realization",
+    "blind_decoder": "The independent blind decoder reconstructed the following claim. The full product contains a single realizing candidate and all candidates satisfy the required stage bounds. Packet SHA256 values 3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34",
+    "source_reviewer": "Independent source and numerical reviewers accepted the explicit changes to the application after checking the chapter and appendix. The added zero extension is representation data. It introduces no freely chosen terminal vector.",
+    "remaining_semantic_delta": "An arbitrary subclass could omit this witness. The conclusion uses the entire product. A nonnegative radius and the full H-fold product. Zero coordinates are used outside the horizon."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The linear application uses the same control model throughout. The product is a candidate class within this model.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.product_realization"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can one candidate represent every date?",
+    "banditrlwiki": "no-change-with-reason: the same control model and history laws specialize to a product of constrained weights.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "An arbitrary subclass could omit this witness. The conclusion uses the entire product.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ProductRealization",
+      "python -B -m unittest tools.test_book_registry",
+      "Test an empty product and evaluate a score strictly beyond the horizon."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ProductRealization.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-product-realization:3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34"
+      ],
+      "expected_information_gain": "A single candidate realizes all active optimal tables. Every candidate has legal active weights and scores, and its terminal weight is zero.",
+      "shared_verified_context_digest": "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The witness gives the table at each indexed date.",
+      "selection_reason": "Choose the realizing sequence from the stage witnesses, then use membership in the product to bound every other candidate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 8.8, Joint realization in the product",
+        "Realizability across stages",
+        "Linear completeness",
+        "Legal weight pairs"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.product_realization"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, the two finite-class estimation radii, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite nonempty class of consistent candidates with all active scores bounded by H in magnitude, finite nonempty actions with measurable singletons, and a probability law on triples.",
+    "Nonempty finite classes and finite actions with measurable singletons. Consistent selectors, preterminal score cap H and valid failure tolerance."
+  ],
+  "representation": [
+    "The result supplies two one-batch estimates. Combining adaptive rounds to prove a policy guarantee is a separate step.",
+    "Use a finite nonempty index for all candidate hypotheses, a positive horizon and sample count and a triple law chosen before the event."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.finite_bellman_bounds": {
+      "header": "theorem finite_bellman_bounds :\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] [Fintype G] [Nonempty G] (M : Model S A)\n    (H T m : ℕ) (δ : ℝ) (q : G → ℕ → S × A → ℝ) (ρ : G → ℕ → S → A),\n    0 < H → 0 < T → 0 < m → 0 < δ → δ < 1 →\n    (∀ g, consistent H (q g) (ρ g)) → (∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ)) →\n    ∀ h < H, ∀ (ν : Measure ((S × A) × S)) [IsProbabilityMeasure ν],\n    let p := δ / (T * (H:ℝ))\n    let b := Real.sqrt (2 * Real.log (2 * Fintype.card G * T * (H:ℝ) / δ) / m)\n    uniformEvent ν (scoreFamily M H q h) m p (3*H*b) ∧\n    uniformEvent ν (weightedFamily M H q ρ h) m p (3*Fintype.card A*H*b)",
+      "sha256": "42cb330e9d06ccae4692b3f4e83210da07006b5fb36280a1aeb5be8c41c4501e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FiniteBellmanBounds.lean": "41931db76b15616272d7d7fd4c9c12c9a97c819f23fabcaf22d9e290f6d1a84d"
+  },
+  "blind_packet_sha256": "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448",
+  "packet_digests": [
+    "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+  ],
+  "reviewed_statement": "def finiteBellmanTarget : Prop :=\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] [Fintype G] [Nonempty G] (M : Model S A)\n    (H T m : ℕ) (δ : ℝ) (q : G → ℕ → S × A → ℝ) (ρ : G → ℕ → S → A),\n    0 < H → 0 < T → 0 < m → 0 < δ → δ < 1 →\n    (∀ g, consistent H (q g) (ρ g)) → (∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ)) →\n    ∀ h < H, ∀ (ν : Measure ((S × A) × S)) [IsProbabilityMeasure ν],\n    let p := δ / (T * (H:ℝ))\n    let b := Real.sqrt (2 * Real.log (2 * Fintype.card G * T * (H:ℝ) / δ) / m)\n    uniformEvent ν (scoreFamily M H q h) m p (3*H*b) ∧\n    uniformEvent ν (weightedFamily M H q ρ h) m p (3*Fintype.card A*H*b)",
+  "correspondence": "The two explicit formulas of Corollary 8.7, with downstream policy substitution still open."
+}

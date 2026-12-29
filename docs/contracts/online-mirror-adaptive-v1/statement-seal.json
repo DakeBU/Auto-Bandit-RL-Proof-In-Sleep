@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Unnumbered adaptive step size and regret bound after Theorem 6.11, printed p. 68 / PDF p. 80",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=80"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the mirror model with strong convexity modulus μ and an admissible start. For a fixed comparator u, assume the divergence with u first and each played point second is at most D squared. The source assumes a uniform bound on V.",
+    "Positive modulus and nonnegative D.",
+    "Nonnegative increments, positive D and modulus, bounded played potentials and a nonnegative last potential.",
+    "A realized adaptive run with a supporting vector at this prediction.",
+    "The mirror model with an admissible initial point, supported losses and played divergences at most D squared."
+  ],
+  "representation": [
+    "Step one on a zero denominator or at zero diameter is an additional convention. The theorem uses only the comparator bound along the played prefix. A finite global bound implies this condition.",
+    "The weight is zero before any nonzero gradient, even though the chosen step there is one. A finite uniform divergence bound from the source implies the played comparator bound."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.mirror_rate_pos": {
+      "header": "theorem mirror_rate_pos {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (p : E → ℝ) (g : ℕ → E) {μ D : ℝ} (hm : 0 < μ) (hD : 0 ≤ D) (t : ℕ) :\n    0 < mirrorRate p g μ D t",
+      "sha256": "27f1d2a20e931a0703d9ee9af59bbb873e28f79ed9617f6e2c84c06467303dbd"
+    },
+    "BanditRL.OnlineConvex.mirror_root_sum": {
+      "header": "theorem mirror_root_sum (a q c : ℕ → ℝ) {T : ℕ} (hT : 0 < T) {μ D : ℝ}\n    (hm : 0 < μ) (hd : 0 < D) (hn : ∀ t, 0 ≤ q t)\n    (hb : ∀ t < T, a t ≤ D^2) (hend : 0 ≤ a T)\n    (h : ∀ t < T, c t ≤\n      (a t - a (t+1)) * (Real.sqrt (∑ i ∈ range (t+1), q i) / (D * Real.sqrt μ)) +\n        D / (2 * Real.sqrt μ) * (q t / Real.sqrt (∑ i ∈ range (t+1), q i))) :\n    ∑ t ∈ range T, c t ≤ 2 * D / Real.sqrt μ * Real.sqrt (∑ t ∈ range T, q t)",
+      "sha256": "5711cdac55378c7a32460a2b894bc05b7c2fb507e460d3fff43c27a942c34f15"
+    },
+    "BanditRL.OnlineConvex.mirror_adaptive_step": {
+      "header": "theorem mirror_adaptive_step {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ D : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} {g x : ℕ → E} {T : ℕ} (hd : 0 < D)\n    (h : mirrorPlays ψ X V x₀ (mirrorRate p g μ D) g x T)\n    {t : ℕ} (ht : t < T) {ℓ : E → ℝ}\n    (hg : g t ∈ SourceSubdifferential (restrictedPenalty V ℓ) (x t)) {u : E} (hu : u ∈ V) :\n    let S := ∑ i ∈ range (t+1), (dualSize p (g i))^2\n    ℓ (x t) - ℓ u ≤\n      (divergence ψ u (x t) - divergence ψ u (x (t+1))) *\n        (Real.sqrt S / (D * Real.sqrt μ)) +\n      D / (2 * Real.sqrt μ) * ((dualSize p (g t))^2 / Real.sqrt S)",
+      "sha256": "3441efdcbc6dac4daef97abcb87554086e300e067bfd7e988b60c5bf1e52f5a0"
+    },
+    "BanditRL.OnlineConvex.adaptive_trace": {
+      "header": "theorem adaptive_trace :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ x₀ ∈ V ∩ interior X, ∀ (D : ℝ), 0 ≤ D → ∀ (g : ℕ → E) (T : ℕ), 0 < T →\n    let η := mirrorRate p g μ D\n    (∀ t < T, 0 < η t) ∧ (∃ x, mirrorPlays ψ X V x₀ η g x T) ∧\n    ∀ x, mirrorPlays ψ X V x₀ η g x T →\n    ∀ ℓ : ℕ → E → ℝ, (∀ t < T,\n      g t ∈ SourceSubdifferential (restrictedPenalty V (ℓ t)) (x t)) →\n    ∀ u ∈ V, (∀ t < T, divergence ψ u (x t) ≤ D^2) →\n      (∑ t ∈ range T, (ℓ t (x t) - ℓ t u)) ≤\n        2 * D / Real.sqrt μ * Real.sqrt (∑ t ∈ range T, (dualSize p (g t))^2)",
+      "sha256": "9ea60b6fbe592a6a25412498b08e11d1ec772b0b97d3c8feb60ece291c4f0cf2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorAdaptive.lean": "48d1f975085ec587916ac863dbfb6f8d044ce216b972c80127706110c78a607b"
+  },
+  "blind_packet_sha256": "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627",
+  "packet_digests": [
+    "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627"
+  ],
+  "reviewed_statement": "def mirrorRate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (p : E → ℝ) (g : ℕ → E) (μ D : ℝ) (t : ℕ) : ℝ :=\n  let S := ∑ i ∈ range (t+1), (dualSize p (g i))^2\n  if D = 0 ∨ S = 0 then 1 else D * Real.sqrt μ / Real.sqrt S\n\ndef adaptiveTraceTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ x₀ ∈ V ∩ interior X, ∀ (D : ℝ), 0 ≤ D → ∀ (g : ℕ → E) (T : ℕ), 0 < T →\n    let η := mirrorRate p g μ D\n    (∀ t < T, 0 < η t) ∧ (∃ x, mirrorPlays ψ X V x₀ η g x T) ∧\n    ∀ x, mirrorPlays ψ X V x₀ η g x T →\n    ∀ ℓ : ℕ → E → ℝ, (∀ t < T,\n      g t ∈ SourceSubdifferential (restrictedPenalty V (ℓ t)) (x t)) →\n    ∀ u ∈ V, (∀ t < T, divergence ψ u (x t) ≤ D^2) →\n      (∑ t ∈ range T, (ℓ t (x t) - ℓ t u)) ≤\n        2 * D / Real.sqrt μ * Real.sqrt (∑ t ∈ range T, (dualSize p (g t))^2)",
+  "correspondence": "Unnumbered estimate on p. 68 with exact constant. The printed ratio is used on its positive domain, with step one explicitly supplied on either zero case."
+}

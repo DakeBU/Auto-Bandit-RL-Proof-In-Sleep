@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Bernoulli divergence immediately after Remark A.16, printed p. 297 / PDF p. 309",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For the interior identity let k and j be positive counts summing to n. Put p equal to k divided by n. Compare this Bernoulli parameter with one half. At the upper endpoint put p equal to one.",
+    "Integers one through n minus one for k.",
+    "Natural number of trials."
+  ],
+  "representation": [
+    "The shared Bernoulli expression is defined on the reals. Its interpretation here uses the source domain and the fixed reference parameter one half.",
+    "Use the shared real-valued Bernoulli KL expression at reference parameter one half. The interior proportions and the endpoint one are in the intended domain."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBinomial.entropy_power": {
+      "header": "theorem entropy_power :\n  ∀ n k : ℕ, 1 ≤ k → k < n →\n    let j := n - k\n    let p := (k:ℝ)/n\n    ((n:ℝ)/k)^k * ((n:ℝ)/j)^j =\n      2^n * Real.exp (-(n:ℝ) * bernoulliKLCore p (1/2))",
+      "sha256": "02aa92a7af4369565b45e7e08a3b4a8e553317185b3cd9e713ffa88734382d95"
+    },
+    "BanditRL.OnlineBinomial.entropy_top": {
+      "header": "theorem entropy_top :\n  ∀ n : ℕ, Real.exp (-(n:ℝ) * bernoulliKLCore 1 (1/2)) = (1/2:ℝ)^n",
+      "sha256": "1102897cbb894f1fea547a838ac7d8e3ca30d28e631a61080308196a8adac127"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBinomialEntropy.lean": "e49f35b136ba81226ee6bcf96f7644b014fd8653ddd33f73dbb272453c356380"
+  },
+  "blind_packet_sha256": "d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc",
+  "packet_digests": [
+    "d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc"
+  ],
+  "reviewed_statement": "def entropyTarget : Prop :=\n  ∀ n k : ℕ, 1 ≤ k → k < n →\n    let j := n - k\n    let p := (k:ℝ)/n\n    ((n:ℝ)/k)^k * ((n:ℝ)/j)^j =\n      2^n * Real.exp (-(n:ℝ) * bernoulliKLCore p (1/2))\n\ndef edgeEntropyTarget : Prop :=\n  ∀ n : ℕ, Real.exp (-(n:ℝ) * bernoulliKLCore 1 (1/2)) = (1/2:ℝ)^n",
+  "correspondence": "The interior power identity requires both positive counts. The endpoint result concerns the exponential alone."
+}

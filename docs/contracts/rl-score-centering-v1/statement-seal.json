@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the finite action sum on page 113, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finitely many actions with measurable singletons. All action probabilities are differentiable at the reference point.",
+    "The action singleton partition is measurable and finite. State finiteness is unnecessary."
+  ],
+  "representation": [
+    "The equality is at a fixed state, including states with zero visitation. No state-space sum is needed.",
+    "Conditional centering here is the algebraic average under a specified row of the kernel."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.derivative_row": {
+      "header": "theorem derivative_row {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype A] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) (s : S) :\n    ∑ a, D (s,a) = 0",
+      "sha256": "556a139bfad51c34a38a3eafaeb82f1cb1922cae7f2f9a6bef091c3e43eb861a"
+    },
+    "BanditRLProof.PolicyGradient.supported_center": {
+      "header": "theorem supported_center {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype A] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) (s : S) :\n    ∑ a, (π θ s).real {a} • supportedScore π θ (s,a) = 0",
+      "sha256": "6af5ff8c34a0dc6796e9ba84589ec418fff4b13e9553b76048967c67962ccee9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScoreCentering.lean": "c0cd4da73978b56a6abff24a227cd8998199b9b08e940a86b4a63b3e293eb625"
+  },
+  "blind_packet_sha256": "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985",
+  "packet_digests": [
+    "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+  ],
+  "reviewed_statement": "theorem derivative_row {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype A] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) (s : S) :\n    ∑ a, D (s,a) = 0\n\ntheorem supported_center {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype A] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) (s : S) :\n    ∑ a, (π θ s).real {a} • supportedScore π θ (s,a) = 0",
+  "correspondence": "The row calculation alone does not determine a pre-action conditional expectation under a path law."
+}

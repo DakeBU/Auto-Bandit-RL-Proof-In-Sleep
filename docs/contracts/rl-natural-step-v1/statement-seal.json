@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (10.7), printed p. 125 / PDF p. 137",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At the current logits take the Moore–Penrose inverse of the true Fisher operator and apply it to the Euclidean return gradient. The additive rate is a real scalar.",
+    "Only the probabilistic specialization supplies the return interpretation."
+  ],
+  "representation": [
+    "The induced policy formula requires a separate argument about rows with positive visitation.",
+    "The inverse acts on the full Euclidean parameter table."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.natural_direction_fit": {
+      "header": "theorem natural_direction_fit {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) :\n    logitFisher θ (policyVisits P ρ γ θ) (naturalDirection P ρ γ r θ) =\n      gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ)",
+      "sha256": "0d344e520b542ed8a64eecb2ce16e088989815307b3b04d13e9b5e4e6d8c5bab"
+    },
+    "BanditRLProof.PolicyGradient.natural_direction_minimum": {
+      "header": "theorem natural_direction_minimum {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (θ : S → A → ℝ)\n    (w : EuclideanSpace ℝ (S × A))\n    (hw : logitFisher θ (policyVisits P ρ γ θ) w = gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ)) :\n    ‖naturalDirection P ρ γ r θ‖ ≤ ‖w‖ ∧\n      (‖naturalDirection P ρ γ r θ‖ = ‖w‖ ↔ w = naturalDirection P ρ γ r θ)",
+      "sha256": "e57574d0694b8b8c467c1d4a1d7bd08567521d55c0e65d2806c0a251c2df53fa"
+    },
+    "BanditRLProof.PolicyGradient.equation_10_7": {
+      "header": "theorem equation_10_7 {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) (θ : S → A → ℝ)\n    (L : EuclideanSpace ℝ (S × A) →ₗ[ℝ] EuclideanSpace ℝ (S × A))\n    (hL : PenrosePair (logitFisher θ (policyVisits P ρ γ θ)) L) :\n    tableVector (naturalStep P ρ γ r η θ) =\n      tableVector θ + η • L (gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ))",
+      "sha256": "1456f253797fb0f590e4f30935080563d1ad8cb0a4fbe110a9602878243abfe1"
+    },
+    "BanditRLProof.PolicyGradient.natural_step_coordinate": {
+      "header": "theorem natural_step_coordinate {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) (θ : S → A → ℝ) (s : S) (a : A) :\n    naturalStep P ρ γ r η θ s a = θ s a + η * naturalDirection P ρ γ r θ (s,a)",
+      "sha256": "08ed5b888cdbfc6e2f5faea0b3d3b67863907e95edaabeee7e41c7c19a0c1062"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalStep.lean": "cac877d2600070106708526eef340838932e44e38d99887f3f7c7d3a28ab3107"
+  },
+  "blind_packet_sha256": "a7c525ded2011abc86e5a1604a79a1e51d6021afe78b8a07317c42a58f0ffd1b",
+  "packet_digests": [
+    "a7c525ded2011abc86e5a1604a79a1e51d6021afe78b8a07317c42a58f0ffd1b"
+  ],
+  "reviewed_statement": "theorem natural_direction_fit {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) :\n    logitFisher θ (policyVisits P ρ γ θ) (naturalDirection P ρ γ r θ) =\n      gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ)\n\ntheorem natural_direction_minimum {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (θ : S → A → ℝ)\n    (w : EuclideanSpace ℝ (S × A))\n    (hw : logitFisher θ (policyVisits P ρ γ θ) w = gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ)) :\n    ‖naturalDirection P ρ γ r θ‖ ≤ ‖w‖ ∧\n      (‖naturalDirection P ρ γ r θ‖ = ‖w‖ ↔ w = naturalDirection P ρ γ r θ)\n\ntheorem equation_10_7 {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) (θ : S → A → ℝ)\n    (L : EuclideanSpace ℝ (S × A) →ₗ[ℝ] EuclideanSpace ℝ (S × A))\n    (hL : PenrosePair (logitFisher θ (policyVisits P ρ γ θ)) L) :\n    tableVector (naturalStep P ρ γ r η θ) =\n      tableVector θ + η • L (gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ))\n\ntheorem natural_step_coordinate {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) (θ : S → A → ℝ) (s : S) (a : A) :\n    naturalStep P ρ γ r η θ s a = θ s a + η * naturalDirection P ρ γ r θ (s,a)",
+  "correspondence": "No improvement or convergence statement is inferred from the parameter identity."
+}

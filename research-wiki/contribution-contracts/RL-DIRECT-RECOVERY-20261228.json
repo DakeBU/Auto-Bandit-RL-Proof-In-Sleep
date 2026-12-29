@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-DIRECT-RECOVERY-20261228",
+  "route": "reinforcement-learning/chapter-10/direct-recovery",
+  "frontier_cell": "rl-direct-recovery",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 10.1, existence and uniqueness of policy coordinates, printed p. 119 / PDF p. 131",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131"
+  },
+  "target": "Prove the criterion for a kernel to exist and both directions of recovery.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/DirectRecovery.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.direct_kernel_criterion",
+    "BanditRLProof.PolicyGradient.direct_kernel_recover",
+    "BanditRLProof.PolicyGradient.direct_kernel_injective"
+  ],
+  "source_assumptions": [
+    "A table of free coordinates assigns three real numbers to each state. A four-action policy is a Markov kernel on the same countable measurable state space with measurable singletons.",
+    "Countable states and measurable singletons are explicit."
+  ],
+  "representation": [
+    "The result is for a fixed labeling of four actions. It does not identify policies by agreement along a particular trajectory.",
+    "The four-action measure is determined by singletons."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the standard probability simplex, the existing allocationOfWeights probability mass function and its mass identity, and finite-measure extensionality at singleton events."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.direct_recover",
+      "BanditRLProof.PolicyGradient.direct_kernel_mass"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.direct_kernel_criterion",
+      "BanditRLProof.PolicyGradient.direct_kernel_recover",
+      "BanditRLProof.PolicyGradient.direct_kernel_injective"
+    ],
+    "known_consumers": [
+      "Tests.DirectRecoveryCanary.realizable",
+      "Tests.DirectRecoveryCanary.box_not_realizable",
+      "Tests.DirectRecoveryCanary.negative_not_realizable",
+      "Tests.DirectRecoveryCanary.reconstruct_point",
+      "Tests.DirectRecoveryCanary.recover_countable",
+      "Tests.DirectRecoveryCanary.distinguish_tables"
+    ],
+    "planned_consumers": [
+      "Apply the row criterion to the candidate policy in the chain."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Do not infer a statement about value derivatives from representation alone."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-direct-recovery",
+    "blind_decoder": "Blind reader neutral_o reconstructed the signed row algebra, the boundary-inclusive probability criterion, an infeasible box example, all singleton probabilities and the inverse between legal tables and kernels on countable states. Packet SHA256 values 57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba",
+    "source_reviewer": "Independent reviewer repair_source confirmed the row and kernel statements. The box example concerns isolated inequalities. It is outside the set of legal policies and cannot refute a statement on that set.",
+    "remaining_semantic_delta": "The result is for a fixed labeling of four actions. It does not identify policies by agreement along a particular trajectory. The four-action measure is determined by singletons."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A residual ensures that a row sums to one. It does not guarantee nonnegativity. The exact feasible domain and the inverse from a policy measure identify the parameters actually used by the chain.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.direct_kernel_criterion",
+      "BanditRLProof.PolicyGradient.direct_kernel_recover",
+      "BanditRLProof.PolicyGradient.direct_kernel_injective"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can two different tables encode the same policy?",
+    "banditrlwiki": "no-change-with-reason: Use the exact row criterion, including zero probability on the residual action. The counterexample concerns coordinate inequalities considered in isolation.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Every policy in this setting corresponds to exactly one feasible input table.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.DirectRecovery",
+      "python -B -m unittest tools.test_book_registry",
+      "Do the three free probabilities still determine a row when the fourth action is chosen with certainty?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/DirectRecovery.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-direct-recovery:57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba"
+      ],
+      "expected_information_gain": "Prove the criterion for a kernel to exist and both directions of recovery.",
+      "shared_verified_context_digest": "57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Reconstruction gives equality on every singleton.",
+      "selection_reason": "Do not infer a statement about value derivatives from representation alone."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 10.1, existence and uniqueness of policy coordinates",
+        "Stationary policies"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.direct_kernel_criterion",
+        "BanditRLProof.PolicyGradient.direct_kernel_recover",
+        "BanditRLProof.PolicyGradient.direct_kernel_injective"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

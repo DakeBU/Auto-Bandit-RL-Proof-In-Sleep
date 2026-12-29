@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The harmonic estimate behind Corollary 4.8, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite-dimensional Euclidean geometry with positive common curvature. For the regret estimate, an upper bound on the norms actually selected suffices.",
+    "Use finite values on an open superset for the support estimate. The scalar bound only needs squared numerators."
+  ],
+  "representation": [
+    "The direct finite-sum result includes the empty prefix using Lean's total logarithm. The printed logarithmic corollary uses a positive horizon.",
+    "Use a local ball and real casts of the harmonic number in Mathlib."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.support_open": {
+      "header": "theorem support_open {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → EReal) (L : ℝ≥0)\n    (ho : ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn f U L)\n    (x : E) (hx : x ∈ V.carrier) (g : E) (hg : g ∈ SourceSubdifferential f x) :\n    ‖g‖ ≤ (L : ℝ)",
+      "sha256": "e11b8a7f17ff37eb4c50b6b3473ff45582f25f8af464de97965916e66a09471c"
+    },
+    "BanditRL.OnlineSubgradientPolicy.harmonic_cost": {
+      "header": "theorem harmonic_cost (μ G : ℝ) (hm : 0 < μ) (T : ℕ) (c : ℕ → ℝ)\n    (hb : ∀ t < T, c t ^ 2 ≤ G ^ 2) :\n    (∑ t ∈ range T, c t ^ 2 / (∑ _i ∈ range (t+1), μ)) / 2 ≤\n      G^2 / (2*μ) * (1 + Real.log T)",
+      "sha256": "136bd9bcd957db2b5020a24dd48d1d400902ccd4f182eef6fadd88bb1e5c9b82"
+    },
+    "BanditRL.OnlineSubgradientPolicy.bounded_regret": {
+      "header": "theorem bounded_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ : ℝ) (hm : 0 < μ)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hg : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (G : ℝ) (hb : ∀ t < T, ‖selected V (curvedStep (fun _ => μ)) loss x₁ p t‖ ≤ G)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      G^2 / (2*μ) * (1 + Real.log T)",
+      "sha256": "c71105487cb98db69671c3c939334825c02e0c80406f8e31c36aefc737251c0c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHarmonicRegret.lean": "38feff3f4c0fa3c42f13ff6736a29c8e4d57ebacfe0ed56755948aa39820adcd"
+  },
+  "blind_packet_sha256": "3227595b19145e7c84c146158891bfdb71e8e873a8bd735dfc6a35f040190ec7",
+  "packet_digests": [
+    "3227595b19145e7c84c146158891bfdb71e8e873a8bd735dfc6a35f040190ec7"
+  ],
+  "reviewed_statement": "theorem support_open {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → EReal) (L : ℝ≥0)\n    (ho : ∃ U, IsOpen U ∧ V.carrier ⊆ U ∧ SourceLipschitzOn f U L)\n    (x : E) (hx : x ∈ V.carrier) (g : E) (hg : g ∈ SourceSubdifferential f x) :\n    ‖g‖ ≤ (L : ℝ)\n\ntheorem harmonic_cost (μ G : ℝ) (hm : 0 < μ) (T : ℕ) (c : ℕ → ℝ)\n    (hb : ∀ t < T, c t ^ 2 ≤ G ^ 2) :\n    (∑ t ∈ range T, c t ^ 2 / (∑ _i ∈ range (t+1), μ)) / 2 ≤\n      G^2 / (2*μ) * (1 + Real.log T)\n\ntheorem bounded_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (μ : ℝ) (hm : 0 < μ)\n    (loss : ℕ → E → EReal) (x₁ : E) (p : SupportPolicy (E := E))\n    (T : ℕ) (hx : x₁ ∈ V.carrier)\n    (hl : ∀ t < T, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (loss t))\n    (hc : ∀ t < T, curvature (loss t) V.carrier μ)\n    (hg : LegalFeedback V (curvedStep (fun _ => μ)) loss x₁ p T)\n    (G : ℝ) (hb : ∀ t < T, ‖selected V (curvedStep (fun _ => μ)) loss x₁ p t‖ ≤ G)\n    (u : E) (hu : u ∈ V.carrier) :\n    regret V (curvedStep (fun _ => μ)) loss x₁ p u T ≤\n      G^2 / (2*μ) * (1 + Real.log T)",
+  "correspondence": "The example of a flat restriction concerns the support implication alone."
+}

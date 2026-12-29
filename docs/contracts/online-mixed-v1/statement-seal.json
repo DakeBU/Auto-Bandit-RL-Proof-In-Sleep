@@ -1,0 +1,44 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.5, Example 13.12 and the following OCO observation, printed p. 217 / PDF p. 229",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=229"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite Euclidean dimension.",
+    "Positive radial and per-coordinate endowments.",
+    "Positive Euclidean and coordinate feedback bounds.",
+    "Both norm bounds on every round before T.",
+    "Shared feedback revealed after the sum is played.",
+    "Global support at that sum for the OCO conclusion."
+  ],
+  "representation": [
+    "The source example is qualitative. Instantiate it with the unit-ball direction and scalar KT alongside coordinate KT.",
+    "Both components use strict prefixes. The Euclidean rate uses the proved correction 5/2 to (13.2). The coordinate rate includes one initial fee per coordinate.",
+    "The same sequence drives both components. No extra convexity or counterfactual supports are required. Empty horizon and dimension zero are included.",
+    "The local notation Xv avoids shadowing a named argument E."
+  ],
+  "signatures": {
+    "BanditRL.OnlineMixed.mixed_play": {
+      "header": "theorem mixed_play (a b L M : ℝ) (g : ℕ → Xv) (t : ℕ) :\n    linearRun (pair (radial a L) (axes b M)) g t =\n      play (osd L) (kt a L) (feedback g) t + ktVectorPredict b M g t",
+      "sha256": "ced9d7b3cdbd6742d7cb363194d68f1f584f08a2df5d3aa3ffcc2ff00d593efc"
+    },
+    "BanditRL.OnlineMixed.component_rates": {
+      "header": "theorem component_rates (a b L M : ℝ) (g : ℕ → Xv) (T : ℕ)\n    (ha : 0 < a) (hb : 0 < b) (hL : 0 < L) (hM : 0 < M)\n    (hl : ∀ t < T, ‖g t‖ ≤ L) (hm : ∀ t < T, ‖(g t).ofLp‖ ≤ M) (u : Xv) :\n    linearCost (radial a L) g u T ≤ guarantee a L T ‖u‖ ∧\n    linearCost (axes b M) g u T ≤ axisBound b M T u",
+      "sha256": "eaa9542753cd9cfd9e0c9571ca5112079b6845dde97a11cca9f03007eee2ad8d"
+    },
+    "BanditRL.OnlineMixed.mixed_regret": {
+      "header": "theorem mixed_regret (a b L M : ℝ) (g : ℕ → Xv) (T : ℕ)\n    (ha : 0 < a) (hb : 0 < b) (hL : 0 < L) (hM : 0 < M)\n    (hl : ∀ t < T, ‖g t‖ ≤ L) (hm : ∀ t < T, ‖(g t).ofLp‖ ≤ M)\n    (loss : ℕ → Xv → ℝ)\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential (fun y => (loss t y : EReal))\n      (linearRun (pair (radial a L) (axes b M)) g t)) (u : Xv) :\n    comparatorRegret loss (linearRun (pair (radial a L) (axes b M)) g) u T ≤\n      max (L*a) ((d:ℝ)*b*M) + min (guarantee a L T ‖u‖) (axisBound b M T u)",
+      "sha256": "d278212d80b4577773d46bfd14c577387bba6d03a3a4db70aa75605fa4d0d7ca"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMixed.lean": "136d977ea3cb0070042ab1097013e62585eef8c82fa069608097c720df442e7f"
+  },
+  "blind_packet_sha256": "2777fe43e1417c40434862938ff76d1fe3577afcd4cef91e11d0c2f44675dd64",
+  "reviewed_statement": "def mixTarget (a b L M : ℝ) (g : ℕ → Xv) (T : ℕ) : Prop :=\n  0 < a → 0 < b → 0 < L → 0 < M →\n  (∀ t < T, ‖g t‖ ≤ L) → (∀ t < T, ‖(g t).ofLp‖ ≤ M) →\n  let A := radial (d := d) a L\n  let B := axes (d := d) b M\n  let x := linearRun (pair A B) g\n  (∀ t, x t = play (osd L) (kt a L) (feedback g) t + ktVectorPredict b M g t) ∧\n  (∀ u, linearCost A g u T ≤ guarantee a L T ‖u‖ ∧\n    linearCost B g u T ≤ axisBound b M T u) ∧\n  (∀ loss : ℕ → Xv → ℝ,\n    (∀ t < T, g t ∈ SourceSubdifferential (fun y => (loss t y : EReal)) (x t)) →\n    ∀ u, comparatorRegret loss x u T ≤\n      max (L*a) ((d:ℝ)*b*M) + min (guarantee a L T ‖u‖) (axisBound b M T u))",
+  "correspondence": "The integration audit rebuilds the complete reviewed proposition from the exported declarations."
+}

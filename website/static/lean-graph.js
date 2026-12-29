@@ -654,8 +654,54 @@
     search.setAttribute("aria-expanded", "true");
   };
 
+  const expandGraphSlice = (payload) => {
+    if (payload.schema_version === 1 || payload.schema_version === undefined) return payload;
+    if (payload.schema_version !== 2) throw new Error("Unknown graph slice version");
+    const ids = payload.nodes.map((node) => node.id);
+    if (new Set(ids).size !== ids.length) throw new Error("Duplicate graph slice node");
+    const valid = (i) => Number.isInteger(i) && i >= 0 && i < ids.length;
+    const edges = payload.edges.map((row) => {
+      if (!Array.isArray(row) || row.length !== 3 || !valid(row[0]) || !valid(row[1])
+          || typeof row[2] !== "string" || !row[2]) {
+        throw new Error("Invalid indexed graph edge");
+      }
+      return { source: ids[row[0]], target: ids[row[1]], relation: row[2] };
+    });
+    const nodes = payload.nodes.map((node) => {
+      if (node.module_route === true) {
+        const match = /^module:([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)$/.exec(node.id);
+        if (node.kind !== "Lean module" || !match || match[0] !== node.id ||
+            match[1].length > 96 || "url" in node) {
+          throw new Error("Invalid module route");
+        }
+        const { module_route, ...fields } = node;
+        const slug = match[1].toLowerCase().replace(/\./g, "-");
+        node = { ...fields, url: "../modules/" + slug + "/index.html" };
+      }
+      if (node.kind === "book chapter" && node.chapter_route === true) {
+        const match = /^chapter:([a-z0-9][a-z0-9_-]*)$/.exec(node.id);
+        if (!match || ["url", "parent", "shard", "statement"].some((key) => key in node)) {
+          throw new Error("Invalid chapter route");
+        }
+        const { chapter_route, ...chapter } = node;
+        return {
+          ...chapter,
+          url: `../chapters/${match[1]}/index.html`,
+          parent: "group:book-map",
+          shard: "views/book.json",
+          statement: "",
+        };
+      }
+      if (node.kind !== "Lean module" || !node.id.startsWith("module:") ||
+          node.label !== undefined || node.subtitle !== undefined) return node;
+      const subtitle = node.id.slice("module:".length);
+      return { ...node, label: subtitle.replace(/^BanditRLProof\./, ""), subtitle };
+    });
+    return { ...payload, schema_version: 1, nodes, edges };
+  };
+
   const initialize = (payload, view = "overview") => {
-    data = payload;
+    data = expandGraphSlice(payload);
     nodes = new Map(data.nodes.map((node) => [node.id, node]));
     children = new Map();
     incoming = new Map();
@@ -722,16 +768,28 @@
     return promise;
   };
 
-  const searchNodeFromEntry = (entry, payload) => {
-    const [id, kind, storedStatus, shardIndex, storedLabel, storedSubtitle] = entry;
-    if (payload.schema_version === 3 &&
-        (!Array.isArray(payload.statuses) || !Number.isInteger(storedStatus) ||
-         storedStatus < 0 || storedStatus >= payload.statuses.length ||
-         typeof payload.statuses[storedStatus] !== "string" || !payload.statuses[storedStatus])) {
-      throw new Error("Invalid graph search status index or dictionary value");
+  const lookupSearchField = (values, index, name) => {
+    if (!Array.isArray(values) || !Number.isInteger(index) ||
+        index < 0 || index >= values.length || typeof values[index] !== "string" || !values[index]) {
+      throw new Error('Invalid graph search ' + name + ' index or dictionary value');
     }
-    const status = payload.schema_version === 3 ? payload.statuses[storedStatus] : storedStatus;
-    const shards = payload.shards;
+    return values[index];
+  };
+
+  const searchNodeFromEntry = (entry, payload) => {
+    const schema = payload.schema_version ?? 1;
+    if (![1, 2, 3, 4, 5].includes(schema)) throw new Error("Unknown graph search schema");
+    if (!Array.isArray(entry) || (schema === 5 && ![5, 6].includes(entry.length)) ||
+        typeof entry[0] !== "string" || !entry[0]) throw new Error("Invalid graph search entry");
+    const [name, storedKind, storedStatus, shardIndex, labelOrPrefix, storedSubtitle] = entry;
+    const compact = schema === 5 && entry.length === 5;
+    const prefix = compact ? lookupSearchField(payload.prefixes, labelOrPrefix, "prefix") : "";
+    if (compact && !/^(declaration|module):/.test(prefix)) throw new Error("Invalid graph search prefix");
+    const id = prefix + name;
+    const storedLabel = compact ? undefined : labelOrPrefix;
+    const kind = schema >= 4 ? lookupSearchField(payload.kinds, storedKind, "kind") : storedKind;
+    const status = schema >= 3 ? lookupSearchField(payload.statuses, storedStatus, "status") : storedStatus;
+    const shard = lookupSearchField(payload.shards, shardIndex, "shard");
     const identity = id.slice(id.indexOf(":") + 1);
     const isDeclaration = id.startsWith("declaration:");
     const isModule = id.startsWith("module:");
@@ -747,7 +805,7 @@
       id,
       kind,
       status,
-      shard: shards[shardIndex] || "",
+      shard,
       label,
       subtitle,
       search: `${id} ${label} ${subtitle} ${kind} ${status}`.toLowerCase(),

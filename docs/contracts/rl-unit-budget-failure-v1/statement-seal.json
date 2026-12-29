@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.12, checking the stated constants, printed p. 103 / PDF p. 115",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=115"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use one state, one action, horizon one, unit reward and a transition back to that state. Include scores of plus one and minus one.",
+    "Singleton state and action, deterministic return, reward one and scores plus and minus one with the only policy."
+  ],
+  "representation": [
+    "If the normalization constant is allowed to be enlarged, the same example also admits B equal to two. The failure concerns the guarantee for the original supplied constant.",
+    "Change the reward of the singleton model to one, keeping the deterministic transition. Use the two distinct scores plus and minus one and hold the given normalization fixed."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.unit_budget_failure": {
+      "header": "theorem unit_budget_failure :\n  let M : Model Unit Unit :=\n    { zeroStage with\n      r := fun _ _ => 1\n      meas := fun _ => measurable_const\n      bounds := fun _ _ => ⟨zero_le_one,le_rfl⟩ }\n  let u : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ => 1)\n  let q := fun (g : Bool) (_ : ℕ) (_ : Unit × Unit) => if g then (1:ℝ) else -1\n  let π := fun (_ : Bool) (_ : ℕ) (_ : Unit) => ()\n  let μ := Measure.dirac ()\n  normalizedTransitions M 1 (fun _ _ => u) (fun _ _ => u) 1 ∧\n    (∀ g, consistent 1 (q g) (π g)) ∧ realizes M 1 (q true) ∧\n    (∀ g h, h < 1 → ∀ x, |q g h x| ≤ 1) ∧\n    vError M μ 1 0 (π true) (π false) (q false) = -2 ∧\n    valueBudgets M μ 1 1 q π 2 ∧\n    ∀ d, ¬ ∃ X W : Bool → EuclideanSpace ℝ (Fin d),\n      factors (fun f g => vError M μ 1 0 (π f) (π g) (q g)) X W 1 1",
+      "sha256": "47fb85dfea3480f60d99e55561bef1d5a8c629d5ce5615b3ed32da61965156ef"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UnitBudgetFailure.lean": "d3613d9abb2c4c43818807201a9618b555877fd5c6d15ea03d49ff9beb775d33"
+  },
+  "blind_packet_sha256": "fc07e48ee476a6b91783de1d94551ccb953a51c8fc5202903e59e0940661a6a6",
+  "packet_digests": [
+    "fc07e48ee476a6b91783de1d94551ccb953a51c8fc5202903e59e0940661a6a6"
+  ],
+  "reviewed_statement": "def unitBudgetTarget : Prop :=\n  let M : Model Unit Unit :=\n    { zeroStage with\n      r := fun _ _ => 1\n      meas := fun _ => measurable_const\n      bounds := fun _ _ => ⟨zero_le_one,le_rfl⟩ }\n  let u : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ => 1)\n  let q := fun (g : Bool) (_ : ℕ) (_ : Unit × Unit) => if g then (1:ℝ) else -1\n  let π := fun (_ : Bool) (_ : ℕ) (_ : Unit) => ()\n  let μ := Measure.dirac ()\n  normalizedTransitions M 1 (fun _ _ => u) (fun _ _ => u) 1 ∧\n    (∀ g, consistent 1 (q g) (π g)) ∧ realizes M 1 (q true) ∧\n    (∀ g h, h < 1 → ∀ x, |q g h x| ≤ 1) ∧\n    vError M μ 1 0 (π true) (π false) (q false) = -2 ∧\n    valueBudgets M μ 1 1 q π 2 ∧\n    ∀ d, ¬ ∃ X W : Bool → EuclideanSpace ℝ (Fin d),\n      factors (fun f g => vError M μ 1 0 (π f) (π g) (q g)) X W 1 1",
+  "correspondence": "Allowing a larger normalization constant gives a different claim. The example does not contradict the dimension bound."
+}

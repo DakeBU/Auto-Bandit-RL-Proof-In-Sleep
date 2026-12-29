@@ -1,0 +1,96 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Section 12.3, Algorithm 12.3 and Theorem 12.16, printed pp. 203–204, PDF pp. 215–216.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=215"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The source space is real coordinate space equipped with a norm.",
+    "The direction learner returns a point of the closed unit ball.",
+    "The magnitude learner returns any real number.",
+    "Both learners act before current feedback.",
+    "Each loss is subdifferentiable at every point during the stated horizon.",
+    "The selected subgradient supports the loss at the play."
+  ],
+  "representation": [
+    "A real normed space with continuous dual replaces finite-dimensional coordinates.",
+    "Fin t represents exactly the past of a fixed deterministic learner.",
+    "Linear losses are represented by functionals and slopes.",
+    "The bound takes valid supports at the played points. The finite constructor derives this premise from global subdifferentiability on the first T rounds.",
+    "Infinite support selection is a separate extension with a stronger time quantifier."
+  ],
+  "formal_scopes": {
+    "BanditRLProof/OnlineMagnitudeDirection.lean": [
+      "variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]",
+      "variable (D : Direction E) (Z : Magnitude) (g : ℕ → E →L[ℝ] ℝ)"
+    ],
+    "BanditRLProof/OnlineMagnitudeFeedback.lean": [
+      "variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n  (D : Direction E) (Z : Magnitude)"
+    ],
+    "BanditRLProof/OnlineMagnitudeCausal.lean": [
+      "variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]",
+      "variable (D : Direction E) (Z : Magnitude) (loss : ℕ → E → ℝ)"
+    ]
+  },
+  "definitions": [
+    "abbrev Direction (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=\n  (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → {v : E // ‖v‖ ≤ 1}",
+    "abbrev Magnitude := (t : ℕ) → (Fin t → ℝ) → ℝ",
+    "def direction (t : ℕ) : E := (D t (fun i => g i.val)).val",
+    "def slope (t : ℕ) : ℝ := g t (direction D g t)",
+    "def scale (t : ℕ) : ℝ := Z t (fun i => slope D g i.val)",
+    "def play (t : ℕ) : E := scale D Z g t • direction D g t",
+    "def scalarLoss (t : ℕ) (z : ℝ) := slope D g t * z",
+    "def directionLoss (t : ℕ) (v : E) := g t v",
+    "def feedback (select : ℕ → E → (E →L[ℝ] ℝ)) : ℕ → (E →L[ℝ] ℝ) :=\n  Nat.lt_wfRel.wf.fix (C := fun _ => E →L[ℝ] ℝ) fun t prev =>\n    select t (play D Z (fun i => if h : i < t then prev i h else 0) t)",
+    "def currentSupport (l : E → ℝ) (x : E) : E →L[ℝ] ℝ :=\n  if h : ∃ f : E →L[ℝ] ℝ, ∀ v, l x + f (v - x) ≤ l v then Classical.choose h else 0",
+    "def runFeedback : ℕ → (E →L[ℝ] ℝ) :=\n  feedback D Z (fun t => currentSupport (loss t))"
+  ],
+  "signatures": {
+    "BanditRL.OnlineMagnitudeDirection.play_prefix": {
+      "header": "theorem play_prefix (g' : ℕ → E →L[ℝ] ℝ) (t : ℕ) (h : ∀ i < t, g i = g' i) :\n    play D Z g t = play D Z g' t",
+      "sha256": "316efece9399d338a8caf94a6582fa2e987efaad563f26796c2fea16ef5276d8"
+    },
+    "BanditRL.OnlineMagnitudeDirection.feedback_eq": {
+      "header": "theorem feedback_eq (select : ℕ → E → (E →L[ℝ] ℝ)) (t : ℕ) :\n    feedback D Z select t = select t (play D Z (feedback D Z select) t)",
+      "sha256": "46ff203cb0f8dcf6e75c6adffd6140b84f507641634ce005f5f2167bdebe94b7"
+    },
+    "BanditRL.OnlineMagnitudeDirection.feedback_exists": {
+      "header": "theorem feedback_exists (loss : ℕ → E → ℝ)\n    (hs : ∀ t x, ∃ f : E →L[ℝ] ℝ, ∀ v, loss t x + f (v - x) ≤ loss t v) :\n    ∃ g : ℕ → (E →L[ℝ] ℝ), ∀ t v,\n      loss t (play D Z g t) + g t (v - play D Z g t) ≤ loss t v",
+      "sha256": "da760a6266bd63e5d1fa353f06cefb0a4785ad5ee296717f3d97ad60eeb5c0c3"
+    },
+    "BanditRL.OnlineMagnitudeDirection.run_step": {
+      "header": "theorem run_step (t : ℕ) :\n    runFeedback D Z loss t = currentSupport (loss t) (play D Z (runFeedback D Z loss) t)",
+      "sha256": "0dd0db710664731b1d62c7be624bab5ec2f691c718d3a84a55412cf1b190d7ac"
+    },
+    "BanditRL.OnlineMagnitudeDirection.play_past_losses": {
+      "header": "theorem play_past_losses (other : ℕ → E → ℝ) (t : ℕ) (h : ∀ i < t, loss i = other i) :\n    play D Z (runFeedback D Z loss) t = play D Z (runFeedback D Z other) t",
+      "sha256": "907d7b68b06bd86b49a93c9524ae7cbb8fd0b80520d4f2bc3649af5aead262c3"
+    },
+    "BanditRL.OnlineMagnitudeDirection.finite_supports": {
+      "header": "theorem finite_supports (T : ℕ)\n    (hs : ∀ t < T, ∀ x, ∃ f : E →L[ℝ] ℝ, ∀ v, loss t x + f (v - x) ≤ loss t v) :\n    ∀ t < T, ∀ v, loss t (play D Z (runFeedback D Z loss) t) +\n      runFeedback D Z loss t (v - play D Z (runFeedback D Z loss) t) ≤ loss t v",
+      "sha256": "cd22cec0e4fdbf748f90a71fadb4e97620f938edebfca60791ef00780f64b438"
+    },
+    "BanditRL.OnlineMagnitudeDirection.slope_bound": {
+      "header": "theorem slope_bound (t : ℕ) : |slope D g t| ≤ ‖g t‖",
+      "sha256": "0be3c011002fbd5ec58f60288abdfdefb0f9828c399bd6db50d0bdcf8b48ac2b"
+    },
+    "BanditRL.OnlineMagnitudeDirection.split_regret": {
+      "header": "theorem split_regret (loss : ℕ → E → ℝ) (T : ℕ)\n    (h : ∀ t < T, ∀ v, loss t (play D Z g t) + g t (v - play D Z g t) ≤ loss t v) :\n    (∀ u, comparatorRegret loss (play D Z g) u T ≤\n        ∑ t ∈ range T, g t (play D Z g t - u)) ∧\n    (∀ u : E, u ≠ 0 → ‖‖u‖⁻¹ • u‖ = 1 ∧\n        (∑ t ∈ range T, g t (play D Z g t - u)) =\n          comparatorRegret (scalarLoss D g) (scale D Z g) ‖u‖ T +\n          ‖u‖ * comparatorRegret (directionLoss g) (direction D g) (‖u‖⁻¹ • u) T) ∧\n    comparatorRegret loss (play D Z g) 0 T ≤\n      comparatorRegret (scalarLoss D g) (scale D Z g) 0 T",
+      "sha256": "9f731f132c137379eecb5813e30d286e48463d77b5c6d2878e607d37393ccb18"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMagnitudeDirection.lean": "9f414a51696be008f67030555d5c1c5e15355f5d504acecd877e69cea7d62309",
+    "BanditRLProof/OnlineMagnitudeFeedback.lean": "cf7f26c6624454551a68d3b1bb7eca3c0cb6266875f836baa3dd4402ecf1a36c",
+    "BanditRLProof/OnlineMagnitudeCausal.lean": "1b75d46795186ad7fc2aba69f289b44abd162adec65a45bf322fe84101350cba"
+  },
+  "blind_packets_sha256": {
+    "causal.txt": "1305be8cd1effc6c64d6166a7fcd99f248484957174a396455f169a6c51fe9f0",
+    "extension.txt": "21e40fec73e8ffd610c20ead9343bad9f4fca018767d264231eb841f88e02a2c",
+    "packet.txt": "60b6a124112bd66df40006da4be9ec326b6c9d51113a5bc84a66385ee95421cf"
+  },
+  "review": "After the port, every theorem header, definition and variable scope matches the cumulative neutral packet. The proofs match the reviewed candidates modulo imports, whitespace and module introductions. The semantic verdict concerns the interfaces."
+}

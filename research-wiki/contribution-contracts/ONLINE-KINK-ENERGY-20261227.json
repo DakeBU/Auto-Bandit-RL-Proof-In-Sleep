@@ -1,0 +1,172 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-KINK-ENERGY-20261227",
+  "route": "online-learning/chapter-4/kink-energy",
+  "frontier_cell": "online-kink-energy",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 4.28, comparing squared slopes and gaps, printed p. 44 / PDF p. 56",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=56"
+  },
+  "target": "Bound every squared supporting slope by eighteen times the exact gap.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineKinkEnergy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineSmallLoss.shifted_floor",
+    "BanditRL.OnlineSmallLoss.shifted_energy"
+  ],
+  "source_assumptions": [
+    "Use the usual norm on the real line and f(x) = x²/2 + |x − 2|. Test every global supporting slope.",
+    "Use the exact global lower bound and all supporting slopes."
+  ],
+  "representation": [
+    "The infimum is taken over the whole real line.",
+    "The infimum is computed in the extended reals before conversion."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse example_2_24, penalty_image, self_euclidean and the mathlib obstruction to differentiability at zero. The earlier example at zero has another quadratic coefficient and kink."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineSmallLoss.shifted_support",
+      "BanditRL.OnlineSmallLoss.shifted_floor"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineSmallLoss.shifted_floor",
+      "BanditRL.OnlineSmallLoss.shifted_energy"
+    ],
+    "known_consumers": [
+      "Tests.OnlineKinkEnergyCanary.floor_attained",
+      "Tests.OnlineKinkEnergyCanary.zero_gap",
+      "Tests.OnlineKinkEnergyCanary.endpoint_tight",
+      "Tests.OnlineKinkEnergyCanary.right_slack",
+      "Tests.OnlineKinkEnergyCanary.left_bound"
+    ],
+    "planned_consumers": [
+      "Apply the Euclidean characterization of a self-bound."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Do not divide by a gap which can vanish."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-kink-energy",
+    "blind_decoder": "Independent neutral_o reconstructed the translated support, the entire interval, the global floor, both gap inequalities, nondifferentiability and the sharpness test. No sign premise on a competing coefficient was required. Packet SHA256 values 9e156ff63e6051692d7c5bba1978b0ed2408a548945459278ac3a47f2b2ed433",
+    "source_reviewer": "Independent repair_source matched the pinned example and definition to the real norm, extended infimum and all slopes. The lower bound on possible constants is a derived improvement.",
+    "remaining_semantic_delta": "The infimum is taken over the whole real line. The infimum is computed in the extended reals before conversion."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A point with many valid slopes can still obey the same energy bound for every one of them. Checking only the middle slope would miss the necessary coefficient.",
+    "focus_targets": [
+      "BanditRL.OnlineSmallLoss.shifted_floor",
+      "BanditRL.OnlineSmallLoss.shifted_energy"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How can a gap control every slope?",
+    "banditrlwiki": "no-change-with-reason: Use the global infimum and every support of the translated kink. The endpoint slope forces the sharp constant even though differentiability fails.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The upper slope at the corner attains equality in the numerical bound.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineKinkEnergy",
+      "python -B -m unittest tools.test_book_registry",
+      "Check the minimum at one, strict slack on the right and equality at the upper endpoint of the corner."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineKinkEnergy.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-kink-energy:9e156ff63e6051692d7c5bba1978b0ed2408a548945459278ac3a47f2b2ed433"
+      ],
+      "expected_information_gain": "Bound every squared supporting slope by eighteen times the exact gap.",
+      "shared_verified_context_digest": "9e156ff63e6051692d7c5bba1978b0ed2408a548945459278ac3a47f2b2ed433"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Absolute distance to two dominates two minus x at every x.",
+      "selection_reason": "Do not divide by a gap which can vanish."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Example 4.28, comparing squared slopes and gaps",
+        "Self-bounded losses",
+        "The support convention"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineSmallLoss.shifted_floor",
+        "BanditRL.OnlineSmallLoss.shifted_energy"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

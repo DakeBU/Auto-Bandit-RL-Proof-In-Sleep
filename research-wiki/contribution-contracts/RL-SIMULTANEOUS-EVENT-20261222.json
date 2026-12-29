@@ -1,0 +1,167 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SIMULTANEOUS-EVENT-20261222",
+  "route": "reinforcement-learning/appendix-a/simultaneous-event",
+  "frontier_cell": "rl-simultaneous-event",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, the finite union step in the proof of Lemma A.20, printed p. 199 / PDF p. 211",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=211"
+  },
+  "target": "Prove the union step from per-index measurable witnesses without assuming independence between indices.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/SimultaneousEvent.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.UniformLoss.simultaneous"
+  ],
+  "source_assumptions": [
+    "Take a finite nonempty index set I and a probability space. Each index has a measurable event on which its guarantee holds.",
+    "Nonempty finite index family with measurable witnesses at failure level p divided by its size."
+  ],
+  "representation": [
+    "A measurable witness for each index suffices even if the predicate is expressed through a supremum over an uncountable parameter space.",
+    "Use an arbitrary probability space and an arbitrary family of predicates with measurable witnesses of success. Nonempty finite indices ensure a positive per-index failure budget."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked QFailure, QUniform, VFailure, the UniformNoise intersection lemma and Mathlib logarithmic growth and measure inequalities. Use the finite intersection result with the predicate True for the common almost-sure condition. Convert individual success probabilities to bounds on their complements."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.UniformNoise.finite_intersection",
+      "MeasureTheory.prob_compl_eq_one_sub",
+      "ENNReal.ofReal_sub",
+      "tsub_le_iff_right"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.UniformLoss.simultaneous"
+    ],
+    "known_consumers": [
+      "Tests.SimultaneousEventCanary.two_events",
+      "Tests.SimultaneousEventCanary.one_event"
+    ],
+    "planned_consumers": [
+      "Apply the same statement to any collection of valid per-feature concentration estimates."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain the witness formulation so the guaranteed predicates do not need to be measurable themselves."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-simultaneous-event",
+    "blind_decoder": "Independent neutral_o read AI26 without the source identity or the proof. Each index gets the same divided budget. One measurable event supports every indexed predicate under the original total budget. Packet SHA256 values f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244",
+    "source_reviewer": "Independent dual_source reconstructed pp. 96 and 197–199 before reviewing the frozen packet and its independent reconstruction. Accepted as the abstract probability step on p. 199. No independence between events is necessary.",
+    "remaining_semantic_delta": "A measurable witness for each index suffices even if the predicate is expressed through a supremum over an uncountable parameter space. Use an arbitrary probability space and an arbitrary family of predicates with measurable witnesses of success. Nonempty finite indices ensure a positive per-index failure budget."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "All estimates refer to losses at one stage and a fixed sampling law. No transformation between learning models is asserted.",
+    "focus_targets": [
+      "BanditRLProof.RL.UniformLoss.simultaneous"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: One event for every index",
+    "banditrlwiki": "no-change-with-reason: these bounds concern a finite family of feature maps at one fixed stage in RL Appendix A.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A general form of the finite union argument used in A.20.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.SimultaneousEvent",
+      "python -B -m unittest tools.test_book_registry",
+      "Two witnesses of mass three quarters give a joint event of mass at least one half. The singleton case recovers the original budget."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/SimultaneousEvent.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-simultaneous-event:f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244"
+      ],
+      "expected_information_gain": "Prove the union step from per-index measurable witnesses without assuming independence between indices.",
+      "shared_verified_context_digest": "f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "A measurable witness has a measurable complement.",
+      "selection_reason": "Retain the witness formulation so the guaranteed predicates do not need to be measurable themselves."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.2, the finite union step in the proof of Lemma A.20",
+        "Feature union statement",
+        "Finite class deviation bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.UniformLoss.simultaneous"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

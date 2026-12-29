@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.3, Figure 9.1, printed p. 115 / PDF p. 127",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+    "All actions in each terminal state implement the same zero-reward loop. The actual value uses discount strictly below one."
+  ],
+  "representation": [
+    "All values here use a stationary Markov policy, the source's unit reward range and a discount in the half-open unit interval.",
+    "States are indexed from zero. True means up and false means right."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.fork_rewards": {
+      "header": "theorem fork_rewards (r : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (x : Fin 5 × Bool) :\n    forkPay r x ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "b5ee2b6baaab9d4c06d0df970486afc6907dcc5fd5c451da7966040ce3e0b627"
+    },
+    "BanditRLProof.PolicyGradient.fork_absorbs": {
+      "header": "theorem fork_absorbs (π : Kernel (Fin 5) Bool) [IsMarkovKernel π]\n    (r γ : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (s : Fin 5) (hs : 2 ≤ s) :\n    stateValue (Kernel.deterministic forkStep (measurable_of_countable _)) π (forkPay r) γ s = 0",
+      "sha256": "2a6fe2979522b077c436838638009fbb14fb3f3c25edc184f75f67600b6088b5"
+    },
+    "BanditRLProof.PolicyGradient.fork_value": {
+      "header": "theorem fork_value (π : Kernel (Fin 5) Bool) [IsMarkovKernel π]\n    (r γ : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (hg : 0 ≤ γ) (hl : γ < 1) :\n    stateValue (Kernel.deterministic forkStep (measurable_of_countable _)) π (forkPay r) γ 0 =\n      γ * (π 0).real {false} * (π 1).real {true} * r",
+      "sha256": "d781cd83470ac9b450303f6074142f374bf8f86ecc222ae00a105756be561360"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TwoMoveValue.lean": "c6b8b581850044a88ea752513ca8b1beda6117d09d970de681b60f5b3f4fb3fa"
+  },
+  "blind_packet_sha256": "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0",
+  "packet_digests": [
+    "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+  ],
+  "reviewed_statement": "theorem fork_rewards (r : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (x : Fin 5 × Bool) :\n    forkPay r x ∈ Set.Icc (0:ℝ) 1\n\ntheorem fork_absorbs (π : Kernel (Fin 5) Bool) [IsMarkovKernel π]\n    (r γ : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (s : Fin 5) (hs : 2 ≤ s) :\n    stateValue (Kernel.deterministic forkStep (measurable_of_countable _)) π (forkPay r) γ s = 0\n\ntheorem fork_value (π : Kernel (Fin 5) Bool) [IsMarkovKernel π]\n    (r γ : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (hg : 0 ≤ γ) (hl : γ < 1) :\n    stateValue (Kernel.deterministic forkStep (measurable_of_countable _)) π (forkPay r) γ 0 =\n      γ * (π 0).real {false} * (π 1).real {true} * r",
+  "correspondence": "The diagram witnesses a strict midpoint violation only at positive discount and positive reward."
+}

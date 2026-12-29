@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1 and a stationary value for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The first entry pᵢ lies between zero and one at every state. A matching stationary policy chooses the first action with this probability. The other three actions have the same effect at each state. Only the first action earns a unit at the absorbing end.",
+    "The kernel realizes the completed deterministic chain. A stationary policy matches all first action probabilities."
+  ],
+  "representation": [
+    "Agreement uses a matching first probability at every state. It does not turn an arbitrary table in the strip into a policy with those three displayed entries.",
+    "The equality concerns the shared discounted state value with the action-specific terminal payoff."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_scaled_basis": {
+      "header": "theorem chain_scaled_basis (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (V : ℕ → ℝ)\n    (hl : V 0 = chainDiscount H * V 1)\n    (hi : ∀ j < H, V (j+1) = chainDiscount H *\n      (chainRight H x (j+1) * V (j+2) + (1-chainRight H x (j+1)) * V j))\n    (i : ℕ) (hu : i ≤ H+1) :\n    V i = V 0 * chainBasis H x i",
+      "sha256": "1b010d8fa36fba021962da9510c201b9f03c477102953d3f3a9a763ef47e4cf7"
+    },
+    "BanditRLProof.PolicyGradient.chain_extension_agrees": {
+      "header": "theorem chain_extension_agrees (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H)\n    (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hm : ∀ i ≤ H+1, (π (chainIndex H i)).real {0} = chainRight H x i)\n    (i : ℕ) (hi : i ≤ H+1) :\n    chainExtension H x i =\n      stateValue P π (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0))\n        (chainDiscount H) (chainIndex H i)",
+      "sha256": "24bda1f707d8917a198a464ff0e311dd8af97cf5b1882da2f50a0bcca357e52a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainExtension.lean": "f33eb789ea865ecf584abe82568947bbe32c3af2f7568e9c6b691061c46a3123"
+  },
+  "blind_packet_sha256": "f7a6f5064799b770ef12264e1066ecf4a32bef96ade1faa8e4d5af595d8295c9",
+  "packet_digests": [
+    "f7a6f5064799b770ef12264e1066ecf4a32bef96ade1faa8e4d5af595d8295c9"
+  ],
+  "reviewed_statement": "theorem chain_scaled_basis (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (V : ℕ → ℝ)\n    (hl : V 0 = chainDiscount H * V 1)\n    (hi : ∀ j < H, V (j+1) = chainDiscount H *\n      (chainRight H x (j+1) * V (j+2) + (1-chainRight H x (j+1)) * V j))\n    (i : ℕ) (hu : i ≤ H+1) :\n    V i = V 0 * chainBasis H x i\n\ntheorem chain_extension_agrees (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H)\n    (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hm : ∀ i ≤ H+1, (π (chainIndex H i)).real {0} = chainRight H x i)\n    (i : ℕ) (hi : i ≤ H+1) :\n    chainExtension H x i =\n      stateValue P π (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0))\n        (chainDiscount H) (chainIndex H i)",
+  "correspondence": "The extension agrees on its stated domain with every matching stationary policy."
+}

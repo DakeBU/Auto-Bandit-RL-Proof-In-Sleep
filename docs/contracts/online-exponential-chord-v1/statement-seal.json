@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.1, Theorem 3.9, printed p. 27 / PDF p. 39",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A bounded real increment with mean zero conditional on an earlier sigma algebra. The weighting variable is observable at that earlier date.",
+    "B is positive for the scalar chord. The weighted cancellation assumes integrability of the new increment and its product with an earlier measurable weight."
+  ],
+  "representation": [
+    "In the centering identity it suffices to assume that X and WX are integrable. A separate bound on W is unnecessary.",
+    "The multiplier result works with an arbitrary measure. Centering uses a probability measure."
+  ],
+  "signatures": {
+    "BanditRL.OnlineDeviation.exp_chord": {
+      "header": "theorem exp_chord (B x t : ℝ) (hB : 0 < B) (hx : |x| ≤ B) :\n    Real.exp (t * x) ≤ Real.cosh (t * B) + Real.sinh (t * B) / B * x",
+      "sha256": "0c8107f8a403dc88687f675d9a08cdc004837555491e51aef7e1a81b0c9e73a0"
+    },
+    "BanditRL.OnlineDeviation.bounded_multiplier": {
+      "header": "theorem bounded_multiplier (μ : Measure Ω) (W X : Ω → ℝ)\n    (hw : Integrable W μ) (hx : AEStronglyMeasurable X μ)\n    (C : ℝ) (hC : ∀ᵐ ω ∂μ, |X ω| ≤ C) :\n    Integrable (W * X) μ",
+      "sha256": "3b9d3fab1c0a4aa52eb326f3a192cbfe7be7c4588815564cc61bfae2fb159c21"
+    },
+    "BanditRL.OnlineDeviation.centered_weight": {
+      "header": "theorem centered_weight (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (W X : Ω → ℝ)\n    (hw : Measurable[m] W) (hx : Integrable X μ)\n    (hi : Integrable (W * X) μ) (hc : μ[X | m] =ᵐ[μ] (fun _ => 0)) :\n    (∫ ω, W ω * X ω ∂μ) = 0",
+      "sha256": "1ce9a002675935aadbec8f4bafdf7af8264e460d312d1483d2ee7a927df82bea"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExponentialChord.lean": "f2a1ef9c7e7117622ec97e91e6bc19d08e7298d365e7848b84660f2277bd456e"
+  },
+  "blind_packet_sha256": "6ee944cbe6ea7eebe2b1a9617dd3b1862ccbd9ab1c22a202b2204912382b3e1a",
+  "packet_digests": [
+    "6ee944cbe6ea7eebe2b1a9617dd3b1862ccbd9ab1c22a202b2204912382b3e1a"
+  ],
+  "reviewed_statement": "theorem exp_chord (B x t : ℝ) (hB : 0 < B) (hx : |x| ≤ B) :\n    Real.exp (t * x) ≤ Real.cosh (t * B) + Real.sinh (t * B) / B * x\n\ntheorem bounded_multiplier (μ : Measure Ω) (W X : Ω → ℝ)\n    (hw : Integrable W μ) (hx : AEStronglyMeasurable X μ)\n    (C : ℝ) (hC : ∀ᵐ ω ∂μ, |X ω| ≤ C) :\n    Integrable (W * X) μ\n\ntheorem centered_weight (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (m : MeasurableSpace Ω) (hm : m ≤ mΩ) (W X : Ω → ℝ)\n    (hw : Measurable[m] W) (hx : Integrable X μ)\n    (hi : Integrable (W * X) μ) (hc : μ[X | m] =ᵐ[μ] (fun _ => 0)) :\n    (∫ ω, W ω * X ω ∂μ) = 0",
+  "correspondence": "Supporting proof steps for the finite tail statement. The source states the bound without providing this derivation."
+}

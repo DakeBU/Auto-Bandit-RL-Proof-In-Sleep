@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SCORE-APPROXIMATION-20261222",
+  "route": "reinforcement-learning/chapter-8/score-approximation",
+  "frontier_cell": "rl-score-approximation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, the Q estimator, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "target": "Obtain the Q rate with prefactor three times the horizon and no action count.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ScoreApproximation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.score_bound",
+    "BanditRLProof.RL.BellmanRank.score_approximation"
+  ],
+  "source_assumptions": [
+    "Scores have absolute value at most H at every active date, the chosen measurable actions attain their maxima, and rewards belong to the unit interval.",
+    "All active scores bounded in magnitude by H with consistent measurable selectors.",
+    "Finite nonempty class of consistent score functions with magnitude at most H on active dates."
+  ],
+  "representation": [
+    "This branch accepts any nonempty measurable action space with the supplied maximizers.",
+    "The score cap bounds both the current value and the attained continuation. Use the last stage with the terminal prediction fixed to zero."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the finite loss, feature union and linear cover estimates, distribution of a sample batch, conditional residual bound, and the weighted loss identity. Use the existing bound of twice the score cap plus one, the common residual measurability proof and the finite-class estimate."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.loss_integrable",
+      "BanditRLProof.RL.BellmanRank.residual_measurable",
+      "BanditRLProof.RL.BellmanRank.bounded_class"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.score_bound",
+      "BanditRLProof.RL.BellmanRank.score_approximation",
+      "BanditRLProof.RL.BellmanRank.scoreFamily"
+    ],
+    "known_consumers": [
+      "Tests.ScoreApproximationCanary.terminal_zero",
+      "Tests.ScoreApproximationCanary.infinite_action_rate",
+      "BanditRLProof.RL.BellmanRank.weighted_bound",
+      "BanditRLProof.RL.BellmanRank.finite_bellman_bounds"
+    ],
+    "planned_consumers": [
+      "Control the on-policy estimate without reliance on the size of the action set."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The action set can be infinite in the Q result because uniform sampling is unused."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-score-approximation",
+    "blind_decoder": "Independent neutral_o decoded the six signatures and all common-event quantifiers from the expanded AY42 packet. A consistent finite nonempty class with score cap H gives a uniform radius using three times H as loss envelope. Packet SHA256 values 8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448",
+    "source_reviewer": "Independent dual_source read printed pp. 99, 100 and 197 before comparing the packet to the reconstruction. Accepted on arbitrary nonempty measurable actions with the required measurable maximizing selectors.",
+    "remaining_semantic_delta": "This branch accepts any nonempty measurable action space with the supplied maximizers. The score cap bounds both the current value and the attained continuation. Use the last stage with the terminal prediction fixed to zero."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the same family of signed Bellman residuals for both estimates. The loss envelope and allocation change while the underlying finite-class probability bound stays fixed.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.score_bound",
+      "BanditRLProof.RL.BellmanRank.score_approximation"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why a Q loss fits inside three times the horizon",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The Q estimate at any valid tolerance before the round and stage allocation.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ScoreApproximation",
+      "python -B -m unittest tools.test_book_registry",
+      "Evaluate the last-stage zero score loss and prove the rate for a singleton class on the natural-number actions."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ScoreApproximation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-score-approximation:8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+      ],
+      "expected_information_gain": "Obtain the Q rate with prefactor three times the horizon and no action count.",
+      "shared_verified_context_digest": "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The date provides the lower bound used on the horizon.",
+      "selection_reason": "The action set can be infinite in the Q result because uniform sampling is unused."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 8.7, the Q estimator",
+        "The signed residual",
+        "Lemma A.18"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.score_bound",
+        "BanditRLProof.RL.BellmanRank.score_approximation"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

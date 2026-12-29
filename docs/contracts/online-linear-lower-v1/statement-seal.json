@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.1, bounded online linear optimization, printed p. 50 / PDF p. 62",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=62"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty bounded closed convex domain in a finite-dimensional real inner product space has positive diameter D. The learner is a deterministic rule that chooses a feasible point for every strict history. The loss budget L is nonnegative.",
+    "The main conclusion assumes feasibility for every strict history."
+  ],
+  "representation": [
+    "For each fixed rule and horizon the proof selects a witness. The same sequence need not work for every rule.",
+    "The proof uses a finite-dimensional real inner product space and the existing domain and regret definitions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.bounded_diameter_pair": {
+      "header": "theorem bounded_diameter_pair {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier) :\n    ∃ v ∈ V.carrier, ∃ u ∈ V.carrier, ‖v-u‖ = Metric.diam V.carrier ∧ v ≠ u",
+      "sha256": "cae47e404dd2c42518dfddd515e12f0f02e3f0fb41782939f9b61a91c584627b"
+    },
+    "BanditRL.OnlineLower.diameter_unit_direction": {
+      "header": "theorem diameter_unit_direction {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (v u : E) (hne : v ≠ u) :\n    ∃ z : E, ‖z‖ = 1 ∧ inner ℝ z (v-u) = ‖v-u‖",
+      "sha256": "7618c23a57c79dc9226804ea084f3f01132a51510ec5cce923642e0419508582"
+    },
+    "BanditRL.OnlineLower.signed_olo_lower": {
+      "header": "theorem signed_olo_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier)\n    (A : LinearPolicy (E := E)) (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E, (∀ t < n, ‖g t‖ = L) ∧ ∃ y ∈ V.carrier,\n      Real.sqrt 2 * L * Metric.diam V.carrier * Real.sqrt (n:ℝ) / 4 ≤ linearCost A g y n",
+      "sha256": "36e5049a2823d18a04b50737d5616d146ceaad2f781f9e063e9f027328260b34"
+    },
+    "BanditRL.OnlineLower.theorem_5_1": {
+      "header": "theorem theorem_5_1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier)\n    (A : LinearPolicy (E := E)) (hA : Feasible V A) (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E, (∀ t < n, ‖g t‖ ≤ L ∧ linearRun A g t ∈ V.carrier) ∧\n      ∃ y ∈ V.carrier, Real.sqrt 2 * L * Metric.diam V.carrier * Real.sqrt (n:ℝ) / 4 ≤\n        (∑ t ∈ range n, inner ℝ (g t) (linearRun A g t)) -\n        ∑ t ∈ range n, inner ℝ (g t) y",
+      "sha256": "7deaa40ef38c35e11c51e7c084a8e86070342a2d9fa71fefb630238c0edb0edd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLinearLower.lean": "ab12e4a3c05e820766c610de7d9988ecd47d088e944af4481fb15ccb6d3d497e"
+  },
+  "blind_packet_sha256": "86959804c559459aa188f045e9fed7c54a4a6a948a3a078e987561c9cc2b3c66",
+  "packet_digests": [
+    "86959804c559459aa188f045e9fed7c54a4a6a948a3a078e987561c9cc2b3c66"
+  ],
+  "reviewed_statement": "theorem bounded_diameter_pair {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier) :\n    ∃ v ∈ V.carrier, ∃ u ∈ V.carrier, ‖v-u‖ = Metric.diam V.carrier ∧ v ≠ u\n\ntheorem diameter_unit_direction {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (v u : E) (hne : v ≠ u) :\n    ∃ z : E, ‖z‖ = 1 ∧ inner ℝ z (v-u) = ‖v-u‖\n\ntheorem signed_olo_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier)\n    (A : LinearPolicy (E := E)) (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E, (∀ t < n, ‖g t‖ = L) ∧ ∃ y ∈ V.carrier,\n      Real.sqrt 2 * L * Metric.diam V.carrier * Real.sqrt (n:ℝ) / 4 ≤ linearCost A g y n\n\ntheorem theorem_5_1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier)\n    (A : LinearPolicy (E := E)) (hA : Feasible V A) (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E, (∀ t < n, ‖g t‖ ≤ L ∧ linearRun A g t ∈ V.carrier) ∧\n      ∃ y ∈ V.carrier, Real.sqrt 2 * L * Metric.diam V.carrier * Real.sqrt (n:ℝ) / 4 ≤\n        (∑ t ∈ range n, inner ℝ (g t) (linearRun A g t)) -\n        ∑ t ∈ range n, inner ℝ (g t) y",
+  "correspondence": "The same bounded linear lower bound holds without an origin-symmetry assumption."
+}

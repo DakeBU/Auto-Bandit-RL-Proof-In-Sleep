@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.1.1, Algorithm 3 and Proposition 5.1, printed p. 64 / PDF p. 76",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=76"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "One optimal arm, equal exploration counts, enough rounds, and the optimal arm on the suffix.",
+    "The ceiling witness uses two deterministic rewards zero and one, failure budget one half and horizon 35."
+  ],
+  "representation": [
+    "Use mean regret and sum all gaps including the zero optimal term.",
+    "Separate a logical witness on scores from a deterministic run on valid bounded rewards."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Exploration.optimal_gap": {
+      "header": "theorem optimal_gap {K : ℕ} (μ : Fin K → ℝ) (b : Fin K) (h : ∀ a, μ a ≤ μ b) :\n    realMeanGap μ b = 0",
+      "sha256": "659359f32980f9a3bbc2dd10aff349387330037b76eefae6abd9c8ea43335c5b"
+    },
+    "BanditRLProof.RL.Exploration.exact_cost": {
+      "header": "theorem exact_cost :\n  ∀ {K m T : ℕ} (μ : Fin K → ℝ) (b : Fin K) (x : ActionTrace (Fin K)),\n    (∀ a, μ a ≤ μ b) → m*K ≤ T → (∀ a, pullCount x a (m*K) = m) →\n    (∀ t, m*K ≤ t → t < T → x t = b) →\n    realMeanRegret μ x T = (m:ℝ) * ∑ a, realMeanGap μ a",
+      "sha256": "2344c3f18c52cfc4108555af4e3fba1433b9375013ac01a03d44f37ee2d6a64a"
+    },
+    "BanditRLProof.RL.Exploration.rounded_cost": {
+      "header": "theorem rounded_cost {K : ℕ} (μ : Fin K → ℝ) (z : ℝ) (hz : 0 ≤ z)\n    (hg : 0 < ∑ a, realMeanGap μ a) :\n    z * (∑ a, realMeanGap μ a) ≤ (⌈z⌉₊ : ℝ) * (∑ a, realMeanGap μ a) ∧\n    (⌈z⌉₊ : ℝ) * (∑ a, realMeanGap μ a) < (z+1) * (∑ a, realMeanGap μ a)",
+      "sha256": "a1d12c40046da21a48af33bbca4c0b7347b75b6480e518847102ba9d24940635"
+    },
+    "BanditRLProof.RL.Exploration.two_gaps": {
+      "header": "theorem two_gaps :\n    realMeanGap ![(0:ℝ), 1] 0 = 1 ∧ realMeanGap ![(0:ℝ), 1] 1 = 0",
+      "sha256": "29bddb05730f5ab89052d1374a1cc6601bc86c54cb32753e742bb5226c2b3a3a"
+    },
+    "BanditRLProof.RL.Exploration.tie_selection": {
+      "header": "theorem tie_selection :\n  let μ : Fin 2 → ℝ := ![0, 1]\n  let s : Fin 2 → ℝ := fun _ => 1/2\n  (∀ a, |s a - μ a| ≤ realMeanGap μ 0 / 2) ∧ s 0 = s 1 ∧\n    μ (ETC.realArgmaxCommit (by decide) s) < μ 1",
+      "sha256": "d10817d56e122321de5acc883ca5854f398ce67d6e2a8f5bc7f2178a08baff8f"
+    },
+    "BanditRLProof.RL.Exploration.threshold_interval": {
+      "header": "theorem threshold_interval :\n    16 < sampleThreshold 2 (1/2) 1 ∧ sampleThreshold 2 (1/2) 1 < 17",
+      "sha256": "5b5cdd57f1a2c281919a59b567e6edd20483b065b1b11cdb3a859edd51fa474e"
+    },
+    "BanditRLProof.RL.Exploration.ceiling_failure": {
+      "header": "theorem ceiling_failure :\n  let μ : Fin 2 → ℝ := ![0, 1]\n  let z := sampleThreshold 2 (1/2) (realMeanGap μ 0)\n  let m := ⌈z⌉₊\n  let s := fun a => armPrefixEmpiricalMean a m (fun _ => μ)\n  let b := ETC.realArgmaxCommit (by decide) s\n  let x := ETC.actionWithCommit ⟨by decide, m⟩ b\n  m = 17 ∧ m*2 < 35 ∧ b = 1 ∧ realMeanRegret μ x 35 = 17 ∧\n    z * (∑ a, realMeanGap μ a) < realMeanRegret μ x 35",
+      "sha256": "a7b079ac8f988d10b789fa603f7918ca444272b08eb06d989ce39e547b7f1cc6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RLExplorationCost.lean": "c71bca2cf13dd0c69b2ac2b872b8586149e3093283d7bb3c62cfc22c508d8691"
+  },
+  "blind_packet_sha256": "c4fdcc28378f48c5c07eaa5a2624425b28532a9b50873305446041114ab3f445",
+  "packet_digests": [
+    "c4fdcc28378f48c5c07eaa5a2624425b28532a9b50873305446041114ab3f445"
+  ],
+  "reviewed_statement": "def sampleThreshold (K : ℕ) (δ d : ℝ) :=\n  8 * Real.log (2 * (K:ℝ) / δ) / d^2\n\ndef costTarget : Prop :=\n  ∀ {K m T : ℕ} (μ : Fin K → ℝ) (b : Fin K) (x : ActionTrace (Fin K)),\n    (∀ a, μ a ≤ μ b) → m*K ≤ T → (∀ a, pullCount x a (m*K) = m) →\n    (∀ t, m*K ≤ t → t < T → x t = b) →\n    realMeanRegret μ x T = (m:ℝ) * ∑ a, realMeanGap μ a\n\ndef tieTarget : Prop :=\n  let μ : Fin 2 → ℝ := ![0, 1]\n  let s : Fin 2 → ℝ := fun _ => 1/2\n  (∀ a, |s a - μ a| ≤ realMeanGap μ 0 / 2) ∧ s 0 = s 1 ∧\n    μ (ETC.realArgmaxCommit (by decide) s) < μ 1\n\ndef ceilingTarget : Prop :=\n  let μ : Fin 2 → ℝ := ![0, 1]\n  let z := sampleThreshold 2 (1/2) (realMeanGap μ 0)\n  let m := ⌈z⌉₊\n  let s := fun a => armPrefixEmpiricalMean a m (fun _ => μ)\n  let b := ETC.realArgmaxCommit (by decide) s\n  let x := ETC.actionWithCommit ⟨by decide, m⟩ b\n  m = 17 ∧ m*2 < 35 ∧ b = 1 ∧ realMeanRegret μ x 35 = 17 ∧\n    z * (∑ a, realMeanGap μ a) < realMeanRegret μ x 35",
+  "correspondence": "Refutes the printed final equality and the unrounded upper bound. The half-gap witness alone does not refute high-probability identification. The exact cost uses actual integer pulls."
+}

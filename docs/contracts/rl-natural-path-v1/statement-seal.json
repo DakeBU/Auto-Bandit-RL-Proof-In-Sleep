@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "From the update in (10.7) to the final iterate in Theorem 10.8, printed p. 128 / PDF p. 140",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=140"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Start with the all-zero score table. Apply the same natural update at every round using the training law ρ. For monotonicity assume unit-interval rewards, a valid discount and a positive step size.",
+    "Keep the gradient objective and Fisher visitation synchronized."
+  ],
+  "representation": [
+    "The recursion alone imposes no sign on the step. Monotonicity here uses a positive step size and the stochastic model assumptions.",
+    "The pseudoinverse specifies a linear map even in singular directions."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.natural_iterate_zero": {
+      "header": "theorem natural_iterate_zero {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) :\n    naturalIterate P ρ γ r η 0 = 0",
+      "sha256": "d8b34942ebcda13fb1111668705a4b4482b19af5f07310908559a5c5ff1c516b"
+    },
+    "BanditRLProof.PolicyGradient.natural_iterate_succ": {
+      "header": "theorem natural_iterate_succ {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) (t : ℕ) :\n    naturalIterate P ρ γ r η (t+1) = naturalStep P ρ γ r η (naturalIterate P ρ γ r η t)",
+      "sha256": "da75d84f02573fe3df61d0b5ff48804e6eb3ffe44bead619f303a5d5401ad21b"
+    },
+    "BanditRLProof.PolicyGradient.natural_return_mono": {
+      "header": "theorem natural_return_mono {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) :\n    Monotone (fun t => logitReturn P ρ γ r (naturalIterate P ρ γ r η t))",
+      "sha256": "b8ee2dbe4c0ef544164211e3d1336d2f021cf5e2679ff7abf4de97e0f35f92b3"
+    },
+    "BanditRLProof.PolicyGradient.last_gap_budget": {
+      "header": "theorem last_gap_budget (g f : ℕ → ℝ) (hg : Antitone g)\n    (hd : ∀ t, g t ≤ f t - f (t+1)) (T : ℕ) :\n    (T : ℝ) * g T ≤ f 0 - f T",
+      "sha256": "5a0c66c02a09f1422beb8b24fb6204c73d4c31fd2bd136210c48bfb8005bdfea"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalPath.lean": "50f70d1027d884e57f364d96177dfc6aa8bf4929401ffe9dcd860a699a14e166"
+  },
+  "blind_packet_sha256": "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8",
+  "packet_digests": [
+    "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8"
+  ],
+  "reviewed_statement": "theorem natural_iterate_zero {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) :\n    naturalIterate P ρ γ r η 0 = 0\n\ntheorem natural_iterate_succ {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) (t : ℕ) :\n    naturalIterate P ρ γ r η (t+1) = naturalStep P ρ γ r η (naturalIterate P ρ γ r η t)\n\ntheorem natural_return_mono {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) :\n    Monotone (fun t => logitReturn P ρ γ r (naturalIterate P ρ γ r η t))\n\ntheorem last_gap_budget (g f : ℕ → ℝ) (hg : Antitone g)\n    (hd : ∀ t, g t ≤ f t - f (t+1)) (T : ℕ) :\n    (T : ℝ) * g T ≤ f 0 - f T",
+  "correspondence": "No convergence of the parameter sequence is needed."
+}

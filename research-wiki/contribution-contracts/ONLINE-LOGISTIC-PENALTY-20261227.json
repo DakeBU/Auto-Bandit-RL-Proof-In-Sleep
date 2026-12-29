@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOGISTIC-PENALTY-20261227",
+  "route": "online-learning/chapter-4/logistic-penalty",
+  "frontier_cell": "online-logistic-penalty",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Regularized logistic training, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "target": "State the two rates and identify precisely what objective is minimized.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLogisticPenalty.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.logistic_at_zero_parameter",
+    "BanditRL.OnlineTraining.logistic_zero_cap",
+    "BanditRL.OnlineTraining.logistic_penalty_rates"
+  ],
+  "source_assumptions": [
+    "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+    "Compared with the hinge, the origin value is smaller and the same upper bound suffices."
+  ],
+  "representation": [
+    "The bounds control expected regularized training loss. They provide no guarantee on an unseen sample or a matching minimax lower bound.",
+    "Use the earlier unregularized logistic data facts before constructing the new empirical objective."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Connect the existing labeled hinge and logistic data results to the projected estimates through the common quadratic translation and localization lemmas."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.logistic_data",
+      "BanditRL.OnlineTraining.logistic_zero_cap",
+      "BanditRL.OnlineTraining.penalty_rates"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.logistic_at_zero_parameter",
+      "BanditRL.OnlineTraining.logistic_zero_cap",
+      "BanditRL.OnlineTraining.logistic_penalty_rates"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLogisticPenaltyCanary.logistic_initial",
+      "Tests.OnlineLogisticPenaltyCanary.logistic_cap",
+      "Tests.OnlineLogisticPenaltyCanary.two_signs_logistic",
+      "Tests.OnlineLogisticPenaltyCanary.zero_feature_logistic",
+      "Tests.OnlineLogisticPenaltyCanary.zero_feature_cost",
+      "Tests.OnlineLogisticPenaltyCanary.old_feature_zero",
+      "Tests.OnlineLogisticPenaltyCanary.different_quantifiers"
+    ],
+    "planned_consumers": [
+      "Compare the attained penalized objective with the infimum formulation in Problem 3.1."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the coefficient positive and fixed across the two schedules."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-logistic-penalty",
+    "blind_decoder": "Independent neutral_o identified one horizon-independent minimizing comparator, the whole regularized objective and both weighted trajectories. Zero feature bounds are allowed. Packet SHA256 values f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128",
+    "source_reviewer": "Independent repair_source checked the displayed components, zero-parameter lemma and compatibility with the existing zero-feature theorem. The fixed-parameter estimates do not include minimax optimality or population performance.",
+    "remaining_semantic_delta": "The bounds control expected regularized training loss. They provide no guarantee on an unseen sample or a matching minimax lower bound. Use the earlier unregularized logistic data facts before constructing the new empirical objective."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A pathwise budget is only part of Example 4.12. Both actual sampled objectives need a feasible global comparator, individual support bounds, the correct steps and the two matching averages.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.logistic_at_zero_parameter",
+      "BanditRL.OnlineTraining.logistic_zero_cap",
+      "BanditRL.OnlineTraining.logistic_penalty_rates"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why can logistic regression use the same projection ball?",
+    "banditrlwiki": "no-change-with-reason: For the SVM and regularized logistic objectives in Example 4.12, both expected empirical rates use a single global optimizer and zero initialization. The projection radius and support bounds follow from the data assumptions.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The proof does not assert a constant independent of all regularization parameters.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLogisticPenalty",
+      "python -B -m unittest tools.test_book_registry",
+      "Calculate the zero-feature objective, verify the origin cost and check two opposite labels with nonzero features."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLogisticPenalty.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-logistic-penalty:f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128"
+      ],
+      "expected_information_gain": "State the two rates and identify precisely what objective is minimized.",
+      "shared_verified_context_digest": "f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the origin cap and continuous nonnegative loss.",
+      "selection_reason": "Keep the coefficient positive and fixed across the two schedules."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Regularized logistic training",
+        "The general online-to-batch theorem",
+        "Uniform training indices"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.logistic_at_zero_parameter",
+        "BanditRL.OnlineTraining.logistic_zero_cap",
+        "BanditRL.OnlineTraining.logistic_penalty_rates"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

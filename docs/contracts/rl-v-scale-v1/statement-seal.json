@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, V rate in Lemma A.20 for a rule using the common score, printed p. 198 / PDF p. 210",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use one feature map, one coordinate, two actions, unit weight budget, H equal to two and failure probability one half. A preselected measurable rule can read the score shared by the two actions.",
+    "Two actions, H two, dimension and budget one, failure probability one half.",
+    "Repeated-state transitions with fair actions and a preselected measurable choice based on the tied score."
+  ],
+  "representation": [
+    "The conclusion excludes a constant uniform across all such finite stage-local examples. The assertion of failure for one fixed instance at all sample sizes would be stronger.",
+    "For each sufficiently large sample count take four times its square as the number of states. A rule depending on the common action score is fixed before the sample."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.union_scale_limit": {
+      "header": "theorem union_scale_limit : Tendsto unionVScale atTop (nhds 0)",
+      "sha256": "c02a8d542ec65329f009c0c825f8c21bd1870546c22d7a17dcb145e6c2e9e37d"
+    },
+    "BanditRLProof.RL.UniformLoss.scale_v": {
+      "header": "theorem scale_v :\n  ∀ K : ℝ, 0 < K → ∀ᶠ m : ℕ in atTop,\n    ∀ (n : ℕ) [NeZero n], n = 4*m^2 →\n      let φ := tieFeature n\n      let r := fun (_ : Fin n) (_ : Bool) => (1:ℝ)\n      let C := weights φ 1 2\n      let ν := repeatedLaw n\n      IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧\n      (∀ s a, r s a ∈ Icc 0 1) ∧ K * unionVScale m < 1 ∧\n      ∃ τ : ℝ → Bool, Measurable τ ∧\n        (∀ (u : EuclideanSpace ℝ (Fin 1)) s a,\n          u.ofLp ⬝ᵥ (φ s a).ofLp ≤ u.ofLp ⬝ᵥ (φ s (tiePolicy n τ u s)).ofLp) ∧\n        Measure.pi (fun _ : Fin m => ν)\n          {D | ∀ u ∈ C, ∀ v ∈ C, deviation ν (vLoss φ r (tiePolicy n τ) u v) D ≤ K * unionVScale m}\n          ≤ (1:ℝ≥0∞)/4",
+      "sha256": "13ec9548c36bfbe604671d10f1673d264803591227faa32cf8d15b25928cb438"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VScale.lean": "952a87f19dad3ab4a9c3a97e9cff37690374ea493687e171409c362237cce6ab"
+  },
+  "blind_packet_sha256": "f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244",
+  "packet_digests": [
+    "f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244"
+  ],
+  "reviewed_statement": "def unionVScale (m : ℕ) : ℝ :=\n  4 * Real.sqrt ((Real.log (1 + 2 * (m:ℝ)) + Real.log (Real.exp 1 * m * 2) +\n    Real.log 2) / m)\n\ndef scaleVTarget : Prop :=\n  ∀ K : ℝ, 0 < K → ∀ᶠ m : ℕ in atTop,\n    ∀ (n : ℕ) [NeZero n], n = 4*m^2 →\n      let φ := tieFeature n\n      let r := fun (_ : Fin n) (_ : Bool) => (1:ℝ)\n      let C := weights φ 1 2\n      let ν := repeatedLaw n\n      IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧\n      (∀ s a, r s a ∈ Icc 0 1) ∧ K * unionVScale m < 1 ∧\n      ∃ τ : ℝ → Bool, Measurable τ ∧\n        (∀ (u : EuclideanSpace ℝ (Fin 1)) s a,\n          u.ofLp ⬝ᵥ (φ s a).ofLp ≤ u.ofLp ⬝ᵥ (φ s (tiePolicy n τ u s)).ofLp) ∧\n        Measure.pi (fun _ : Fin m => ν)\n          {D | ∀ u ∈ C, ∀ v ∈ C, deviation ν (vLoss φ r (tiePolicy n τ) u v) D ≤ K * unionVScale m}\n          ≤ (1:ℝ≥0∞)/4",
+  "correspondence": "Counterexample to a constant uniform over the family of instances allowing score-dependent tie rules. No conclusion for fixed action priority."
+}

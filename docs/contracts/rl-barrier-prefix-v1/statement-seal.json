@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "From training to evaluation, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite tabular softmax policy starts uniformly. The training objective consists of discounted return from μ and a normalized log barrier. The performance test measures ordinary return from ρ.",
+    "Use positive accuracy and a positive denominator in the weight."
+  ],
+  "representation": [
+    "The witness need not be the final table of the run.",
+    "The Euclidean norm uses every entry of the table."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.barrier_prefix_witness": {
+      "header": "theorem barrier_prefix_witness {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (hu : ∀ s a, softmaxProbability (θ s) a = 1 / (Fintype.card A : ℝ))\n    (κ β : ℝ) (hk : 0 < κ) (hb : 0 < β) (T : ℕ) (ht : 0 < T)\n    (hs : gradientSmooth (tableObjective (barrierObjective (logitReturn P μ γ r) κ)) β)\n    (hn : 2 * β * (1 / (1-γ)) / (κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))^2 ≤ (T : ℝ)) :\n    let J := barrierObjective (logitReturn P μ γ r) κ\n    ∃ t < T, tableMagnitude (tableGradient J (gradientTrajectory J (1 / β) θ t)) ≤\n      κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ))",
+      "sha256": "e193ddfa19a9a77c3ceeec4f84607edbca0e1d8019a8fdc86011572110e9124a"
+    },
+    "BanditRLProof.PolicyGradient.tuned_stationary_value": {
+      "header": "theorem tuned_stationary_value {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (ρ : Measure S) [IsProbabilityMeasure ρ]\n    (σ : Kernel S A) [IsMarkovKernel σ]\n    (hopt : stateValue P σ r γ = topV P r γ)\n    (hc : ∀ u, μ.real {u} = 0 → visits (planMass P γ ρ σ) u = 0)\n    (ε : ℝ) (he : 0 < ε) (z : S → A → ℝ) :\n    let κ := barrierWeight γ ε (stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ)))\n    tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) z) ≤\n      κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)) →\n      primalCost ρ (topV P r γ) - logitReturn P ρ γ r z ≤ ε",
+      "sha256": "c7179bf95bd21f9d0a5f0b383ab0aa3fd29e9a8cc31a647ce4b9bcd244c45e4f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BarrierPrefix.lean": "c8a0be00940699e07217a25844bee9d5cb15105ccbc9202b3872d19548e7b003"
+  },
+  "blind_packet_sha256": "4564392dc7cf241a0fa8348970b0541f3be28cc4e26d28f801e53cdd84109c9e",
+  "packet_digests": [
+    "4564392dc7cf241a0fa8348970b0541f3be28cc4e26d28f801e53cdd84109c9e"
+  ],
+  "reviewed_statement": "theorem barrier_prefix_witness {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (hu : ∀ s a, softmaxProbability (θ s) a = 1 / (Fintype.card A : ℝ))\n    (κ β : ℝ) (hk : 0 < κ) (hb : 0 < β) (T : ℕ) (ht : 0 < T)\n    (hs : gradientSmooth (tableObjective (barrierObjective (logitReturn P μ γ r) κ)) β)\n    (hn : 2 * β * (1 / (1-γ)) / (κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))^2 ≤ (T : ℝ)) :\n    let J := barrierObjective (logitReturn P μ γ r) κ\n    ∃ t < T, tableMagnitude (tableGradient J (gradientTrajectory J (1 / β) θ t)) ≤\n      κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ))\n\ntheorem tuned_stationary_value {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (ρ : Measure S) [IsProbabilityMeasure ρ]\n    (σ : Kernel S A) [IsMarkovKernel σ]\n    (hopt : stateValue P σ r γ = topV P r γ)\n    (hc : ∀ u, μ.real {u} = 0 → visits (planMass P γ ρ σ) u = 0)\n    (ε : ℝ) (he : 0 < ε) (z : S → A → ℝ) :\n    let κ := barrierWeight γ ε (stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ)))\n    tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) z) ≤\n      κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)) →\n      primalCost ρ (topV P r γ) - logitReturn P ρ γ r z ≤ ε",
+  "correspondence": "The two laws can differ when coverage holds."
+}

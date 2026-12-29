@@ -1,0 +1,85 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Definition 6.12 and proper-input recovery in Theorem 6.13, PDF pp. 80–81. Theorem 13.5, printed pp. 211–212 / PDF pp. 223–224.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=223"
+  },
+  "pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "base": "03c9dbfceab1a126efa5f267bbe5457a2940dc68",
+  "statement_probe_base": "ec9ef3f9443ca138afd4b642806b26c79c517d44",
+  "base_delta": "Only the preceding KT notation and route JSON changed after the type probe.",
+  "sha256_lf_no_terminal_newline": {
+    "context_and_definition": "8d85663462811dfbeaa89e795771400e32ad6422c08f5a3f7ac074056008719c",
+    "fenchel_biconjugate": "427a14c5ca23b3df33bbb48294088ecdd42804d54f7511cbb79a10df07804590",
+    "regret_reward_iff": "579f8f137cff7a3aa541fa61aca8ec9a34002ffb76b4c165c799e85a410e5936"
+  },
+  "context_and_definition": "import BanditRLProof.OnlineClosedProper\nimport BanditRLProof.OnlineConvexMinorant\nimport Mathlib.Analysis.InnerProductSpace.Dual\nimport Mathlib.Analysis.LocallyConvex.Separation\n\nopen Finset\nnamespace BanditRL.OnlineConvex\nnoncomputable section\nvariable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n\ndef fenchelConjugate (f : E → EReal) (u : E) : EReal :=\n  ⨆ x : E, (inner ℝ u x : EReal) - f x",
+  "headers": [
+    "theorem fenchel_biconjugate [FiniteDimensional ℝ E] (f : E → EReal)\n    (hp : SourceProper f) (hc : SourceClosed f) (hv : IsConvexExtended f) (x : E) :\n    fenchelConjugate (fenchelConjugate f) x = f x",
+    "theorem regret_reward_iff [FiniteDimensional ℝ E] (f : E → EReal)\n    (hp : SourceProper f) (hc : SourceClosed f) (hv : IsConvexExtended f)\n    (x g : ℕ → E) (T : ℕ) :\n    f (-(∑ t ∈ range T, g t)) ≤ ((-(∑ t ∈ range T, inner ℝ (g t) (x t)) : ℝ) : EReal) ↔\n    ∀ u : E, ((∑ t ∈ range T, inner ℝ (g t) (x t - u) : ℝ) : EReal) ≤ fenchelConjugate f u"
+  ],
+  "definition": "Supremum in EReal of real pairings minus extended-real values over every point.",
+  "assumptions": [
+    {
+      "binder": "E",
+      "classification": "TYPING",
+      "meaning": "Real inner product space with its induced norm topology."
+    },
+    {
+      "binder": "FiniteDimensional ℝ E",
+      "classification": "TYPING",
+      "meaning": "Euclidean dimension for both theorems."
+    },
+    {
+      "binder": "f",
+      "classification": "TYPING",
+      "meaning": "Extended-real potential."
+    },
+    {
+      "binder": "hp.1",
+      "classification": "SOURCE",
+      "meaning": "SourceProper forbids negative infinity everywhere."
+    },
+    {
+      "binder": "hp.2",
+      "classification": "SOURCE",
+      "meaning": "There exists a point at which f is finite."
+    },
+    {
+      "binder": "hc",
+      "classification": "SOURCE",
+      "meaning": "SourceClosed requires a closed sublevel at each real threshold."
+    },
+    {
+      "binder": "hv",
+      "classification": "SOURCE",
+      "meaning": "IsConvexExtended is convexity of {(x,r) ∈ E × ℝ | f(x) ≤ r}."
+    },
+    {
+      "binder": "x (recovery)",
+      "classification": "TYPING",
+      "meaning": "Any point, even with infinite cost."
+    },
+    {
+      "binder": "x g",
+      "classification": "TYPING",
+      "meaning": "Arbitrary sequences of vectors."
+    },
+    {
+      "binder": "T",
+      "classification": "TYPING",
+      "meaning": "Length of the common finite prefix."
+    },
+    {
+      "binder": "u",
+      "classification": "TYPING",
+      "meaning": "All comparison vectors on the right side of the equivalence."
+    }
+  ],
+  "comparator": "Linear regret is the real sum of pairings of g_t with x_t−u. Only after summation is it embedded in EReal.",
+  "source_delta": "The definition alone permits arbitrary real inner product spaces. Both results are finite-dimensional, including dimension zero. Only proper-input recovery from Theorem 6.13 is used. Theorem 13.5 includes the empty sequence and every point outside the effective domain.",
+  "neutral_sha256": "e63c623a94977dde59859bb95b9485863e88f85575f0f1eaab5988a30df04e6b",
+  "proof_boundary": "No subgradient, affine lower bound, continuity of f, optimizer, domain interior, finite conjugate or biconjugacy premise."
+}

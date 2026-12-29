@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.3.2, counterexample to Theorem 2.8, printed p. 28 / PDF p. 40",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=40"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite state and action sets, undiscounted finite horizon, deterministic stage rewards in [0,1], and zero terminal value.",
+    "N independent generative calls for every state-action-stage triple. Build the empirical kernel separately at each date."
+  ],
+  "representation": [
+    "Two states and N plus one actions. The horizon is 8N+1. Fix failure risk one quarter. Use the product of all finite row laws.",
+    "Stage index k means k+1 remaining rewards. The empirical rule is deterministic, Markov and optimal for all remaining times, states and forced pairs."
+  ],
+  "signatures": {
+    "BanditRLProof.StageControl.Hazard.block_prob": {
+      "header": "theorem block_prob (k : Fin (8*N+1)) (a : Fin N) :\n    (1:ℝ)/2 ≤ (block (k,true,a.succ)).real {fun _ => true}",
+      "sha256": "0475026d8db6d51108f7282c3493ac66c0c753402a4a8d1371de38396562fd1d"
+    },
+    "BanditRLProof.StageControl.Hazard.stage_prob": {
+      "header": "theorem stage_prob (k : Fin (8*N+1)) :\n    (law N).real (miss k) ≤ (1/2)^N",
+      "sha256": "f94f24550a1040850c8793dce12e2d875b0cbcf5f2e724adf94f9907f99fb595"
+    },
+    "BanditRLProof.StageControl.Hazard.success": {
+      "header": "theorem success (hp : ((8*N+1:ℕ):ℝ) * (1/2)^N ≤ 1/4) :\n    ∃ E : Set (Sample N), MeasurableSet E ∧ 3/4 ≤ (law N).real E ∧ ∀ ω ∈ E,\n      accurate ω ∧ ∃ f : ℕ → Move N, (∀ k, f k ≠ 0) ∧ lucky ω f",
+      "sha256": "05b7e2101b5c8c9b66ff123991269e4ae301ab3087333874ee1451245eb6d5bb"
+    },
+    "BanditRLProof.StageControl.Hazard.greedy": {
+      "header": "theorem greedy (ω : Sample N) (f : ℕ → Move N) (hf : ∀ k, f k ≠ 0)\n    (hs : accurate ω) (hl : lucky ω f) :\n    let K := plugin (game N) ω\n    ∀ n ≤ 8*N+1, ∀ h,\n      (∀ s, runV K (route f) n h s = envelope (bell K n) s) ∧\n      (∀ x, runQ K (route f) n h x = bell K n x)",
+      "sha256": "adb0d8a6cc8160b2fc33a3f25da93c0d09626d3cd78ded2384db7ad8aceab485"
+    },
+    "BanditRLProof.StageControl.Hazard.route_loss": {
+      "header": "theorem route_loss (f : ℕ → Move N) (hf : ∀ k, f k ≠ 0) (h : Past Bool (Move N)) :\n    2*(N:ℝ) ≤ bell (game N) (8*N+1) (true,0) -\n      runQ (game N) (route f) (8*N+1) h (true,0)",
+      "sha256": "acc8aa4bccc8cbb8faf6eb8866ad8f4a134dae38d30440363f4a032fdb577c5f"
+    },
+    "BanditRLProof.StageControl.horizon_results": {
+      "header": "theorem horizon_results :\n  ∀ c : ℝ, 0 < c → ∃ N : ℕ, ∃ _ : NeZero N, horizonWitness c N",
+      "sha256": "3c786e35be2bba006db8ca636966862d576325dae3fa727075186d7227cca05c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HorizonCounterexample.lean": "0f5c6d2fd463d52a7b872c399c17946b791b5157930f4d944a9c3920ea0b2440"
+  },
+  "blind_packet_sha256": "cc9476fa575eda98129b1e653dce3a9c1461f97e09a2374d3e9f432a60010259",
+  "packet_digests": [
+    "cc9476fa575eda98129b1e653dce3a9c1461f97e09a2374d3e9f432a60010259"
+  ],
+  "reviewed_statement": "abbrev Move (N : ℕ) := Fin (N+1)\nabbrev Cell (N : ℕ) := Fin (8*N+1) × (Bool × Move N)\nabbrev Sample (N : ℕ) := Cell N → Fin N → Bool\n\ndef plugin {N : ℕ} [NeZero N] (M : Model Bool (Move N)) (ω : Sample N) :\n    Model Bool (Move N) where\n  P k := if h : k < 8*N+1 then\n    sampledKernel (fun x i (_ : Unit) => ω (⟨k,h⟩,x) i) () else M.P k\n  prob k := by split <;> infer_instance\n  r := M.r\n  meas := M.meas\n  bounds := M.bounds\n\ndef horizonWitness (c : ℝ) (N : ℕ) [NeZero N] : Prop :=\n  let H := 8*N+1\n  let L := Real.log (c * Fintype.card Bool * Fintype.card (Move N) / (1/4))\n  let R := c*H*Real.sqrt (L/N) + c*H*L/N\n  0 < L ∧ ∃ M : Model Bool (Move N),\n    let μ := Measure.pi (fun j : Cell N => Measure.pi (fun _ : Fin N => M.P j.1.val j.2))\n    ∃ E : Set (Sample N), MeasurableSet E ∧ 3/4 ≤ μ.real E ∧ ∀ ω ∈ E,\n      let K := plugin M ω\n      let x : Bool × Move N := (true,0)\n      R < bell K H x - bell M H x ∧\n      ∃ f : ℕ → Bool → Move N,\n        let π := byState f (fun k => measurable_of_countable (f k))\n        (∀ n ≤ H, ∀ h s, runV K π n h s = envelope (bell K n) s) ∧\n        (∀ n ≤ H, ∀ h y, runQ K π n h y = bell K n y) ∧\n        ∀ h, R < bell M H x - runQ M π H h x\n\ndef horizonTarget : Prop :=\n  ∀ c : ℝ, 0 < c → ∃ N : ℕ, ∃ _ : NeZero N, horizonWitness c N",
+  "correspondence": "Preserve the two printed radii in the negating witness. Strict failure of the value bound already contradicts the proposed universal constant."
+}

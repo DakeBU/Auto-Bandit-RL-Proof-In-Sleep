@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Examples 6.17 and 6.18, linear functions and hinge losses, printed p. 71 / PDF p. 83",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=83"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Pair real vectors in a common inner product space. The linear function has slope z. The hinge is the positive part of one minus the margin, with z nonzero.",
+    "The ray inequality for every nonnegative t.",
+    "Linear function given by pairing with z.",
+    "Nonzero z and the hinge loss with unit threshold."
+  ],
+  "representation": [
+    "The pairing uses vectors of a single real inner product space. It need not exhaust the continuous dual in a general space. The properness equivalence, recovery and subgradient reciprocity retain finite dimension.",
+    "The linear calculation includes z equal to zero as an extension. The hinge calculation retains the nonzero hypothesis in the book."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.bounded_slope": {
+      "header": "theorem bounded_slope {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (u v : E) (k r : ℝ)\n    (h : ∀ t : ℝ, 0 ≤ t → inner ℝ u (t • v) ≤ t * k + r) : inner ℝ u v ≤ k",
+      "sha256": "73acc08b1e81493b100f18f2233657a7cbcf64c8197a35e49a55cb08e436436a"
+    },
+    "BanditRL.OnlineConvex.linear_conjugate": {
+      "header": "theorem linear_conjugate :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : E) (u : E),\n    let f : E → EReal := fun x => inner ℝ z x\n    (u = z → fenchelConjugate f u = 0) ∧ (u ≠ z → fenchelConjugate f u = ⊤)",
+      "sha256": "e87a123c0743987f95641899481ade1cfaf2e0d09676c32db373b1f194ab35fd"
+    },
+    "BanditRL.OnlineConvex.hinge_conjugate": {
+      "header": "theorem hinge_conjugate :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : E), z ≠ 0 →\n    ∀ u : E,\n    let f : E → EReal := fun x => (max (1 - inner ℝ z x) 0 : ℝ)\n    (∀ a : ℝ, u = a • z → -1 ≤ a → a ≤ 0 →\n      fenchelConjugate f u = (a : EReal) ∧\n      ∃ x : E, inner ℝ z x = 1 ∧ (inner ℝ u x : EReal) - f x = fenchelConjugate f u) ∧\n    ((¬ ∃ a : ℝ, u = a • z ∧ -1 ≤ a ∧ a ≤ 0) → fenchelConjugate f u = ⊤)",
+      "sha256": "3bc097f44b50fdf486773ddee2c7fbafc67823240193ed71018455114a5a673d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelLosses.lean": "c4f77a558ad6e43aea6ae06afffb097d9472517332f022477fd1d79c30dde93a"
+  },
+  "blind_packet_sha256": "972289221432be456dca6b1e45200953a595ba9fcc09d791661e45fc70f1ab95",
+  "packet_digests": [
+    "972289221432be456dca6b1e45200953a595ba9fcc09d791661e45fc70f1ab95"
+  ],
+  "reviewed_statement": "def linearTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : E) (u : E),\n    let f : E → EReal := fun x => inner ℝ z x\n    (u = z → fenchelConjugate f u = 0) ∧ (u ≠ z → fenchelConjugate f u = ⊤)\n\ndef hingeTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : E), z ≠ 0 →\n    ∀ u : E,\n    let f : E → EReal := fun x => (max (1 - inner ℝ z x) 0 : ℝ)\n    (∀ a : ℝ, u = a • z → -1 ≤ a → a ≤ 0 →\n      fenchelConjugate f u = (a : EReal) ∧\n      ∃ x : E, inner ℝ z x = 1 ∧ (inner ℝ u x : EReal) - f x = fenchelConjugate f u) ∧\n    ((¬ ∃ a : ℝ, u = a • z ∧ -1 ≤ a ∧ a ≤ 0) → fenchelConjugate f u = ⊤)",
+  "correspondence": "Example 6.17 extends to the zero linear coefficient. Example 6.18 keeps the nonzero hinge direction and makes no uniqueness claim."
+}

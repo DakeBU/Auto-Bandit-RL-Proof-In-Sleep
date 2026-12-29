@@ -1,0 +1,52 @@
+{
+  "source": [
+    [
+      "S0",
+      "PDF 220,222–223",
+      "Algorithm 13.1 and Theorem 13.4 give the two-stage wealth estimate on every bounded prefix for ε>0 and T≥1."
+    ],
+    [
+      "S1",
+      "PDF 224–225",
+      "Algorithm 13.2. The coin is the negative of h=g/L. Payoffs telescope to W=ε−sum h_t x_t. Select a bounded supporting slope after prediction."
+    ],
+    [
+      "S2",
+      "PDF 225",
+      "S0 + S1. The normalized coins have magnitude at most one. With z=−sum h_t, W≥f(z) for f(z)=β exp(z²/(2T)), β=ε/(e√T)."
+    ],
+    [
+      "S3",
+      "PDF 223–224",
+      "Theorem 13.5 forward direction. Use the potential f−ε for reward, giving the conjugate f*+ε. General equivalence remains separate."
+    ],
+    [
+      "S4",
+      "PDF 225",
+      "Lemma 13.6 with α=T uses Appendix A.6 for the Lambert W estimate. The stated chain ends with the logarithmic upper bound minus β."
+    ],
+    [
+      "S5",
+      "PDF 224,226",
+      "Sum the support inequalities on p.212. Combine S2 with S3 and S4, restore L, and discard the negative Lβ correction. The guarantee follows after Figure 13.1."
+    ],
+    [
+      "X",
+      "PDF 226 onward",
+      "EXCLUDED. Figure 13.1 illustrates a trajectory. Later coordinate statements require different comparator and scale handling."
+    ]
+  ],
+  "source_review": "Independent topology review accepted with explicit deltas. Incorporated the normalized reward shift, the p.212 support argument, the p.213 ending of the lemma and the Appendix A.6 dependency.",
+  "implementation": [
+    "ktPredict_past proves the wealth recursion and sum have equal values on a common strict prefix.",
+    "ktWealth_linear telescopes individual payoffs. ktPredict_update substitutes this equality in the fraction-times-wealth rule.",
+    "ktWealth_two_step supplies the lower envelope. scalar_envelope bounds uS by a cutoff plus that envelope using excess_le_exp. Summing the support inequalities and using ktWealth_linear yields ktPredict_regret."
+  ],
+  "alternative": "The direct estimate and the source conjugate argument are alternative routes. Only the direct scalar route is implemented here. General duality and Lambert W remain separate.",
+  "failures": [
+    "IMPLEMENTATION_FAILED in inverse-product normalization and real inner product rewriting. Kept the original interface, recurrence, envelope and reduction. Used inverse multiplication and the real inner product definition."
+  ],
+  "evidence": [
+    "Tests.OnlineKTOCOCanary checks two-round regret 10 at L=2, causality, a non-Lipschitz quadratic at horizon one and the zero comparator."
+  ]
+}

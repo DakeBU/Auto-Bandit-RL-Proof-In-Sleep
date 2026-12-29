@@ -1,0 +1,112 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 3.2, least squares value iteration with a generative model, printed p. 39 / PDF p. 51",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty actions, positive dimension and horizon, measurable features, deterministic measurable rewards between zero and one, Markov transitions and a linear representative of every optimal backup.",
+    "A supplied full rank design with positive weights, support at most d(d+1)/2 and leverage at most d. Round all multiplicities up. Each query uses a fresh independent successor.",
+    "Accuracy and failure probability are strictly between zero and one. For the source schedule take any constant at least 32."
+  ],
+  "representation": [
+    "Use the same fixed row enumeration at each date. Draw the batches in reverse order by product measures. Unused array entries have deterministic padding.",
+    "Compute the inverse fit and then identify all minimizing runs by uniqueness. One event per allocation suffices for all measurable greedy choices, initial distributions and histories.",
+    "The source uses a sixth power of the horizon per date. A separately sealed fourth-power sufficient budget follows from the linear residual comparison. Both total counts include the rounding overhead."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.fresh_product": {
+      "header": "theorem fresh_product {T Y : Type*} [MeasurableSpace T] [MeasurableSpace Y]\n    (μ : Measure T) (ν : Measure Y) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]\n    (A : Set T) (B : Set (T × Y)) (hA : MeasurableSet A) (hB : MeasurableSet B)\n    (e : ℝ) (hn : 0 ≤ e)\n    (hs : ∀ t ∈ A, 1 - e ≤ ν.real {y | (t,y) ∈ B}) :\n    μ.real A - e ≤ (μ.prod ν).real B",
+      "sha256": "be5e46c713dfc93e363293a33cb40f70f2a05ef31de83cc1ffa1c10dfedd2af1"
+    },
+    "BanditRLProof.FixedRegression.write_measurable": {
+      "header": "theorem write_measurable (h : ℕ) :\n    Measurable fun w : (ℕ → Fin n → S) × (Fin n → S) => Function.update w.1 h w.2",
+      "sha256": "d151def61845f41f298162ddb2dcec6d2a9530da4ecd61c1d9da92defd58ed89"
+    },
+    "BanditRLProof.FixedRegression.fitted_terminal": {
+      "header": "theorem fitted_terminal (ω : ℕ → Fin n → S) : fittedAt M H φ a ω H = 0",
+      "sha256": "7ec8542a7011ef6ef4448988ee5778881ffcadde69e55eeb757edc58178d8020"
+    },
+    "BanditRLProof.FixedRegression.fitted_at_step": {
+      "header": "theorem fitted_at_step (ω : ℕ → Fin n → S) {h : ℕ} (hh : h < H) :\n    fittedAt M H φ a ω h =\n      regStep φ (M.r h) a (envelope (table φ (fittedAt M H φ a ω (h+1)))) (ω h)",
+      "sha256": "4052f2b6e5449c48e6ef5563924b682a064f8f70beaf4dc666276d4c3034bb7d"
+    },
+    "BanditRLProof.FixedRegression.update_future": {
+      "header": "theorem update_future (ω : ℕ → Fin n → S) (h : ℕ) (y : Fin n → S)\n    (i : ℕ) (hi : i ≤ H) (hlt : h < i) :\n    fittedAt M H φ a (Function.update ω h y) i = fittedAt M H φ a ω i",
+      "sha256": "e624d47512c6359bb6a44611e8fa8277d09304b9b8f8b6c07ede4598a3687ef4"
+    },
+    "BanditRLProof.FixedRegression.stage_insert": {
+      "header": "theorem stage_insert (η : ℝ) (ω : ℕ → Fin n → S) (y : Fin n → S)\n    (k h : ℕ) (he : h+k+1 = H) (hw : ω ∈ stageSuccess M H φ a η k)\n    (hy : accurate φ (M.P h) (M.r h) a\n      (envelope (table φ (fittedAt M H φ a ω (h+1)))) y (η^2)) :\n    Function.update ω h y ∈ stageSuccess M H φ a η (k+1)",
+      "sha256": "452522248e8d106d35bf22dad17f41c3ad464cc5e70f805ca5c66f8da24a6438"
+    },
+    "BanditRLProof.FixedRegression.joint_envelope": {
+      "header": "theorem joint_envelope (hm : Measurable φ) :\n    Measurable (Function.uncurry fun w : Fin d → ℝ => envelope (table φ w))",
+      "sha256": "06fdb6df81fdbbbff5286636320ded1978c753ac1a06f5be696adeb4c6592def"
+    },
+    "BanditRLProof.FixedRegression.measurable_fit": {
+      "header": "theorem measurable_fit (hm : Measurable φ) (h : ℕ) (hh : h ≤ H) :\n    Measurable fun ω => fittedAt M H φ a ω h",
+      "sha256": "08bdad1d10f91031f1857908c2f0c47c15d1df5e529cc141b85ca046507af47d"
+    },
+    "BanditRLProof.FixedRegression.stage_measurable": {
+      "header": "theorem stage_measurable (hm : Measurable φ) (hc : closedBackups M H φ)\n    (hn : 0 < n) (hg : IsUnit (moment (φ ∘ a))) (η : ℝ) (k : ℕ) :\n    MeasurableSet (stageSuccess M H φ a η k)",
+      "sha256": "c535826a1035e0537c38b70aa65d4b3fde5c086f01d54106381540f956588fa5"
+    },
+    "BanditRLProof.FixedRegression.suffix_residual": {
+      "header": "theorem suffix_residual {ω : ℕ → Fin n → S} {η : ℝ} (he : 0 ≤ η)\n    {k : ℕ} (hw : ω ∈ stageSuccess M H φ a η k)\n    (h : ℕ) (hh : h < H) (hk : H ≤ h+k) (z : S × A) :\n    |table φ (fittedAt M H φ a ω h) z -\n      backup (M.P h) (M.r h) (envelope (table φ (fittedAt M H φ a ω (h+1)))) z| ≤ η",
+      "sha256": "603684386fb132b3f9bc1c35dcc1f532cd9dd7ef8094b47b4f470751eb7e920f"
+    },
+    "BanditRLProof.FixedRegression.suffix_range": {
+      "header": "theorem suffix_range (hm : Measurable φ) {ω : ℕ → Fin n → S} {η : ℝ} (he : 0 ≤ η)\n    {k : ℕ} (hw : ω ∈ stageSuccess M H φ a η k)\n    (h : ℕ) (hh : h ≤ H) (hk : H ≤ h+k) (y : S) :\n    envelope (table φ (fittedAt M H φ a ω h)) y ∈\n      Set.Icc (-((H-h:ℕ):ℝ)*η) (((H-h:ℕ):ℝ)*(1+η))",
+      "sha256": "2ca5c58f6f96f83922f3f58e453edf2e92d41857a2f13c7cd159fbaaabfabe0f"
+    },
+    "BanditRLProof.FixedRegression.interval_suffix": {
+      "header": "theorem interval_suffix (hm : Measurable φ) {ω : ℕ → Fin n → S} {η : ℝ} (he : 0 ≤ η)\n    (he' : η ≤ 1/2) {k : ℕ} (hw : ω ∈ stageSuccess M H φ a η k)\n    (h : ℕ) (hk : h+k+1 = H) :\n    ∀ y, envelope (table φ (fittedAt M H φ a ω (h+1))) y ∈\n      Set.Icc (-(k:ℝ)*η) (-(k:ℝ)*η+2*(if H=1 then 0 else (H:ℝ)))",
+      "sha256": "1c5a5851a2dafc081e2c1b76278b816eeea15e21e0776013a69bd3359e6514ce"
+    },
+    "BanditRLProof.FixedRegression.budget_positive": {
+      "header": "theorem budget_positive {H d N : ℕ} [NeZero d] {ε δ : ℝ}\n    (hH : 0 < H) (he : 0 < ε) (hd : 0 < δ) (hd' : δ < 1)\n    (hN : 32 * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ N) :\n    0 < N",
+      "sha256": "e3104947a9721cc2f21a57266e4a9866adb9d12d9aa675b7c7c7440193073306"
+    },
+    "BanditRLProof.FixedRegression.budget_radius": {
+      "header": "theorem budget_radius {H d N : ℕ} [NeZero d] {ε δ : ℝ}\n    (hH : 0 < H) (he : 0 < ε) (hd : 0 < δ) (hd' : δ < 1)\n    (hN : 32 * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ N) :\n    (d:ℝ) * (if H = 1 then 0 else (H:ℝ))^2 *\n        (Real.sqrt d + Real.sqrt (2 * Real.log (1/(δ/H))))^2 / N ≤ (ε / (2*H))^2",
+      "sha256": "24977d84aa20a0afdad7efffc18ad227753c3a6f8962d7e27b1a326a66d4dee6"
+    },
+    "BanditRLProof.FixedRegression.conditional_stage": {
+      "header": "theorem conditional_stage {ε δ : ℝ} (hH : 0 < H) (hm : Measurable φ)\n    (hc : closedBackups M H φ) (hp : validPlan φ s p) (ha : allocations s p N a)\n    (he : 0 < ε) (he' : ε < 1) (hd : 0 < δ) (hd' : δ < 1)\n    (hN : 32 * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ N)\n    (k h : ℕ) (hk : h+k+1 = H) (ω : ℕ → Fin (quota s p N) → S)\n    (hw : ω ∈ stageSuccess M H φ a (ε/(2*H)) k) :\n    1 - δ / H ≤ (rowLaw (M.P h) a).real\n      {y | Function.update ω h y ∈ stageSuccess M H φ a (ε/(2*H)) (k+1)}",
+      "sha256": "210154d530fd427ffc7c9dee24e8c629ef9dff376542a7a95b3643ed24f40da5"
+    },
+    "BanditRLProof.FixedRegression.all_stages": {
+      "header": "theorem all_stages :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (s : Finset (S × A)) (p : S × A → ℝ) (N : ℕ)\n    (a : Fin (quota s p N) → S × A) (seed : S) (ε δ : ℝ),\n    0 < H → Measurable φ → closedBackups M H φ → validPlan φ s p →\n    allocations s p N a → 0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ N →\n    let E := stageSuccess M H φ a (ε / (2*H)) H\n    MeasurableSet E ∧ 1 - δ ≤ (batchLaw M H a seed H).real E",
+      "sha256": "3a5cd421b96c0c44b1b7372c13f983f5c98a907b1de097e29eb54b53f55cac36"
+    },
+    "BanditRLProof.FixedRegression.trajectory_eq": {
+      "header": "theorem trajectory_eq (hn : 0 < n) (hg : IsUnit (moment (φ ∘ a))) (ω : ℕ → Fin n → S)\n    (w : ℕ → Fin d → ℝ)\n    (hw : follows (m := fun _ => n) H φ (observations M a ω) w)\n    (h : ℕ) (hh : h ≤ H) : w h = fittedAt M H φ a ω h",
+      "sha256": "6e1888a99ca9cabc365e2d2ac11e98b9f07b00923a40f46b10cc59fa6e7d92a2"
+    },
+    "BanditRLProof.FixedRegression.policy_average": {
+      "header": "theorem policy_average [Finite A] [Nonempty A] (hm : Measurable φ) {η : ℝ} (he : 0 ≤ η)\n    (ω : ℕ → Fin n → S) (hw : ω ∈ stageSuccess M H φ a η H)\n    (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (hgreedy : ∀ h < H, ∀ y b, table φ (fittedAt M H φ a ω h) (y,b) ≤\n      table φ (fittedAt M H φ a ω h) (y,f h y))\n    (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A) :\n    (∫ y, envelope (atStage M H 0) y -\n      runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ 2 * H * η",
+      "sha256": "81a8897b995f01b94c1aa3d135fb1cfa53a02c280177cf636e9d43b680de19c1"
+    },
+    "BanditRLProof.FixedRegression.efficient_lsvi": {
+      "header": "theorem efficient_lsvi :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (s : Finset (S × A)) (p : S × A → ℝ) (seed : S) (ε δ : ℝ) (N : ℕ),\n    0 < H → Measurable φ → closedBackups M H φ → validPlan φ s p →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ N →\n    (∃ a, allocations s p N a) ∧\n    H * quota s p N ≤ H * (N + d*(d+1)/2) ∧\n    ∀ a : Fin (quota s p N) → S × A, allocations s p N a →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (batchLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        (∃ w, follows (m := fun _ => quota s p N) H φ (observations M a ω) w) ∧\n        ∀ w, follows (m := fun _ => quota s p N) H φ (observations M a ω) w →\n          (∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n            ∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) ∧\n          ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n            (∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) →\n            ∀ (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A),\n              (∫ y, envelope (atStage M H 0) y -\n                runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ ε",
+      "sha256": "c37bca14c4c92ca86b41bdc012ff07ff2c58f10b375b31eb213c19257105c775"
+    },
+    "BanditRLProof.FixedRegression.generative_lsvi": {
+      "header": "theorem generative_lsvi :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (s : Finset (S × A)) (p : S × A → ℝ) (seed : S) (ε δ c : ℝ),\n    0 < H → Measurable φ → closedBackups M H φ → validPlan φ s p →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 → 32 ≤ c →\n    let N := ⌈c * (H:ℝ)^6 * (d:ℝ)^2 * Real.log (H / δ) / ε^2⌉₊\n    ∀ a : Fin (quota s p N) → S × A, allocations s p N a →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (batchLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        (∃ w, follows (m := fun _ => quota s p N) H φ (observations M a ω) w) ∧\n        ∀ w, follows (m := fun _ => quota s p N) H φ (observations M a ω) w →\n          (∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n            ∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) ∧\n          ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n            (∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) →\n            ∀ (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A),\n              (∫ y, envelope (atStage M H 0) y -\n                runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ ε",
+      "sha256": "4df9146a677eca561be75359e32a5cad8d537ab8a4aaf4786aa163d04cef026d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GenerativeLSVI.lean": "0156ab8580fae6839e1d1fcc8da86587ba45953a5e74d6be619d0bab86d6939a"
+  },
+  "blind_packet_sha256": "9ecf151b7aa5e839f35b710557181ab6fda02c59d3fea3957daab49eb15d7933",
+  "packet_digests": [
+    "9ecf151b7aa5e839f35b710557181ab6fda02c59d3fea3957daab49eb15d7933",
+    "6ac4050d83d8dad1e31cef1206b1cdd6db7f041dde36435f72867626cf89e3f4"
+  ],
+  "reviewed_statement": "def closedBackups (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ) : Prop :=\n  ∀ h < H, ∀ w : Fin d → ℝ, ∃ u : Fin d → ℝ, ∀ z,\n    u ⬝ᵥ φ z = backup (M.P h) (M.r h) (envelope (table φ w)) z\n\nnoncomputable def batchLaw (M : Model S A) (H : ℕ) (a : Fin n → S × A) (seed : S) :\n    ℕ → Measure (ℕ → Fin n → S)\n  | 0 => Measure.dirac (fun _ _ => seed)\n  | k+1 => ((batchLaw M H a seed k).prod (rowLaw (M.P (H-1-k)) a)).map\n      (fun w => Function.update w.1 (H-1-k) w.2)\n\nnoncomputable def observations (M : Model S A) (a : Fin n → S × A)\n    (ω : ℕ → Fin n → S) (h : ℕ) : Batch S A n :=\n  ⟨a, M.r h ∘ a, ω h⟩\n\nnoncomputable def fittedAt (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (a : Fin n → S × A) (ω : ℕ → Fin n → S) :=\n  datedFit H (fun h u => regStep φ (M.r h) a (envelope (table φ u)) (ω h))\n\ndef stageSuccess (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (a : Fin n → S × A) (η : ℝ) (k : ℕ) : Set (ℕ → Fin n → S) :=\n  {ω | ∀ h < H, H ≤ h+k →\n    accurate φ (M.P h) (M.r h) a\n      (envelope (table φ (fittedAt M H φ a ω (h+1)))) (ω h) (η^2)}\n\ndef multiTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (s : Finset (S × A)) (p : S × A → ℝ) (N : ℕ)\n    (a : Fin (quota s p N) → S × A) (seed : S) (ε δ : ℝ),\n    0 < H → Measurable φ → closedBackups M H φ → validPlan φ s p →\n    allocations s p N a → 0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ N →\n    let E := stageSuccess M H φ a (ε / (2*H)) H\n    MeasurableSet E ∧ 1 - δ ≤ (batchLaw M H a seed H).real E\n\ndef planningTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (s : Finset (S × A)) (p : S × A → ℝ) (seed : S) (ε δ c : ℝ),\n    0 < H → Measurable φ → closedBackups M H φ → validPlan φ s p →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 → 32 ≤ c →\n    let N := ⌈c * (H:ℝ)^6 * (d:ℝ)^2 * Real.log (H / δ) / ε^2⌉₊\n    ∀ a : Fin (quota s p N) → S × A, allocations s p N a →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (batchLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        (∃ w, follows (m := fun _ => quota s p N) H φ (observations M a ω) w) ∧\n        ∀ w, follows (m := fun _ => quota s p N) H φ (observations M a ω) w →\n          (∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n            ∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) ∧\n          ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n            (∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) →\n            ∀ (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A),\n              (∫ y, envelope (atStage M H 0) y -\n                runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ ε\n\ndef efficientTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (s : Finset (S × A)) (p : S × A → ℝ) (seed : S) (ε δ : ℝ) (N : ℕ),\n    0 < H → Measurable φ → closedBackups M H φ → validPlan φ s p →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ N →\n    (∃ a, allocations s p N a) ∧\n    H * quota s p N ≤ H * (N + d*(d+1)/2) ∧\n    ∀ a : Fin (quota s p N) → S × A, allocations s p N a →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (batchLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        (∃ w, follows (m := fun _ => quota s p N) H φ (observations M a ω) w) ∧\n        ∀ w, follows (m := fun _ => quota s p N) H φ (observations M a ω) w →\n          (∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n            ∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) ∧\n          ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n            (∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) →\n            ∀ (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A),\n              (∫ y, envelope (atStage M H 0) y -\n                runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ ε",
+  "correspondence": "Theorem 3.2 for finite nonempty actions, positive dimension, measurable features and a supplied design. Independent batches, source ceiling schedule and expected loss at most epsilon on an event of probability at least one minus delta. Separately a fourth-power per-date budget suffices. No claim of design existence from boundedness, or of joint measurability of arbitrary policy selections in the data."
+}

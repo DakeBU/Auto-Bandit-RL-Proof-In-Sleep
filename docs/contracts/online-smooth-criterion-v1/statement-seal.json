@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Auxiliary criterion for Theorem 7.21 using the smoothness standard in Definition 4.22, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Real norm and nonnegative modulus. At every point a continuous linear functional bounds the squared norm from above with quadratic error for all increments.",
+    "The main result uses finite dimension to compare with the ambient norm."
+  ],
+  "representation": [
+    "The candidate depends on the point without an initial continuity assumption in the point.",
+    "The upper model is required on the whole space. This is an auxiliary result about squared norms."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.vanishing_step": {
+      "header": "theorem vanishing_step {b c : ℝ} (hc : 0 ≤ c) (h : ∀ t : ℝ, 0 < t → b ≤ c*t) :\n    b ≤ 0",
+      "sha256": "5ef7d8207c519ae85235ede20a873e90f6b6c188306f87e2c7b82f22db31bf61"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.model_lower": {
+      "header": "theorem model_lower {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {p : E → ℝ} {s : ℝ} {G : E → E →L[ℝ] ℝ}\n    (hp : normLaw p) (hs : 0 ≤ s) (hm : upperModel p s G) (x h : E) :\n    (p x)^2 + G x h ≤ (p (x+h))^2",
+      "sha256": "3d6f7ae874f0e28782375ceaf6b65747c23c8719ca16263b696e3fd0c3b0d0f2"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.norm_comparison": {
+      "header": "theorem norm_comparison {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] [AddCommGroup F] [Module ℝ F]\n    {p : F → ℝ} (hp : normLaw p) (L : E →ₗ[ℝ] F) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ h, p (L h) ≤ C * ‖h‖",
+      "sha256": "130d4e5de2dbbe4eb4fb1b9d503e67a0a28b820f066c8d90f3868f55a831cbe9"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.model_derivative": {
+      "header": "theorem model_derivative {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} {s : ℝ} {G : E → E →L[ℝ] ℝ}\n    (hp : normLaw p) (hs : 0 ≤ s) (hm : upperModel p s G) (x : E) :\n    HasFDerivAt (fun z => (p z)^2) (G x) x",
+      "sha256": "3463e40b66fbed6ad0854526439c30e8953ca929ffa983477a4047f585c1ac1f"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.model_lipschitz": {
+      "header": "theorem model_lipschitz {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {p : E → ℝ} {s : ℝ} {G : E → E →L[ℝ] ℝ}\n    (hp : normLaw p) (hs : 0 ≤ s) (hm : upperModel p s G) (x y u : E) (hu : p u ≤ 1) :\n    G x u - G y u ≤ s * p (x-y)",
+      "sha256": "e36f7a34cafe34bbd62af5405cf9c26dd8c1a95cea384130656521bb77402b8b"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.model_smooth": {
+      "header": "theorem model_smooth :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ} {s : ℝ} {G : E → E →L[ℝ] ℝ}, normLaw p → 0 ≤ s → upperModel p s G →\n    (∀ x, HasFDerivAt (fun z => (p z)^2) (G x) x) ∧\n      smoothRelative p (fun z => (p z)^2) Set.univ s",
+      "sha256": "983b95781cbe8b3fb254e6d941bfc7b68da0d706adee4019a7df3aac7e0277cb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSmoothCriterion.lean": "df42c98862833dc1410ccf705ca57f091b656db4514052c16f62330f17f46d20"
+  },
+  "blind_packet_sha256": "33f727eeccdccb08355c4bb566bf8ceb5de0c465b3cc9213b0f73b477808df59",
+  "packet_digests": [
+    "33f727eeccdccb08355c4bb566bf8ceb5de0c465b3cc9213b0f73b477808df59"
+  ],
+  "reviewed_statement": "def upperModel {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (p : E → ℝ) (s : ℝ) (G : E → E →L[ℝ] ℝ) : Prop :=\n  ∀ x h, (p (x+h))^2 ≤ (p x)^2 + G x h + s/2 * (p h)^2\n\ndef criterionTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ} {s : ℝ} {G : E → E →L[ℝ] ℝ}, normLaw p → 0 ≤ s → upperModel p s G →\n    (∀ x, HasFDerivAt (fun z => (p z)^2) (G x) x) ∧\n      smoothRelative p (fun z => (p z)^2) Set.univ s",
+  "correspondence": "An independently derived sufficient condition. The group application still needs its own upper estimate."
+}

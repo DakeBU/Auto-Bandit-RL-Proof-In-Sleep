@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, equal training and validation halves, printed p. 32 / PDF p. 44",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let the sample size be 2n with n positive. Training uses n i.i.d. observations and measurable strict-prefix predictors. A fresh block of n i.i.d. observations with the same law is independent of training. The loss is jointly measurable in the unit interval. Assume a pathwise regret bound for each comparator and an attained minimum of risk plus the comparator penalty.",
+    "The probability theorem uses a pathwise regret upper bound and validation on new independent observations."
+  ],
+  "representation": [
+    "The result is an unnumbered consequence following Theorem 3.17. It uses the training theorem in addition to finite-list validation.",
+    "The total sample size is represented directly as twice the training length, and the list is indexed by its positions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.half_sample_radii": {
+      "header": "theorem half_sample_radii (n : ℕ) [NeZero n] (δ : ℝ) (hd : 0 < δ) :\n    2 * Real.sqrt (2 * Real.log (2/δ) / n) +\n      2 * Real.sqrt (2 * Real.log (2*n/δ) / n) ≤\n      8 * Real.sqrt (Real.log (2*n/δ) / (2*n))",
+      "sha256": "74a93f3e1d2d098491589b5c47401a8e60f7351ff070ab30853bcad172f4ca87"
+    },
+    "BanditRL.OnlineRisk.equal_split_bound": {
+      "header": "theorem equal_split_bound (n : ℕ) [NeZero n] (δ : ℝ) (hd : 0 < δ)\n    (a : ℕ → ℝ) (y F R : ℝ)\n    (hu : (∑ i ∈ range n, a i) / (n:ℝ) ≤ F + R/n + 2 * Real.sqrt (2 * Real.log (2/δ) / n))\n    (hv : ∀ i : Fin n, y ≤ a i.val + 2 * Real.sqrt (2 * Real.log (2*n/δ) / n)) :\n    y ≤ F + 2 * R / (2*n) + 8 * Real.sqrt (Real.log (2*n/δ) / (2*n))",
+      "sha256": "85a9a35ae342ef5a74d7bc92f72b5085276a78463582434d37af95eec0961466"
+    },
+    "BanditRL.OnlineRisk.split_all_winners": {
+      "header": "theorem split_all_winners {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace V]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0:ℝ) 1) (n : ℕ) [NeZero n]\n    (Z : ℕ → Ω → D) (hz : ∀ t < n, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin n => Z i.val) P) (hl : ∀ t < n, P.map (Z t) = ρ)\n    (X : ℕ → Ω → V)\n    (hx : ∀ t < n, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω))\n    (R : V → ℕ → ℝ)\n    (hr : ∀ (ω : Ω) (u : V),\n      comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u n ≤ R u n)\n    (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1)\n    (hmin : ∃ v : V, ∀ u : V, population ρ f v + R v n / n ≤ population ρ f u + R u n / n) :\n    ∃ v : V, (∀ u : V, population ρ f v + R v n / n ≤ population ρ f u + R u n / n) ∧\n      ∃ E : Set (Ω × (Fin n → D)), MeasurableSet E ∧ 1 - 2 * δ ≤ (P.prod (Measure.pi (fun _ : Fin n => ρ))).real E ∧\n        ∀ p ∈ E, ∀ i : Fin n, (∀ j : Fin n, sampleRisk f p.2 (X i.val p.1) ≤ sampleRisk f p.2 (X j.val p.1)) →\n          population ρ f (X i.val p.1) ≤ population ρ f v + 2 * R v n / (2*n) +\n          8 * Real.sqrt (Real.log (2*n/δ) / (2*n))",
+      "sha256": "31ed5439ececb92a6aae032364a0dcd37a1a378cad5d75843f5ac5f6d17b956a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEqualSplit.lean": "80463b6727bab547824cfccca2159b25f7439d98b5900ddc6d89465011c1ad33"
+  },
+  "blind_packet_sha256": "75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a",
+  "packet_digests": [
+    "75b76ba4815ba4f53c97adc37f6822adc6b111fe118a0199b9a06cf6a562686a"
+  ],
+  "reviewed_statement": "theorem half_sample_radii (n : ℕ) [NeZero n] (δ : ℝ) (hd : 0 < δ) :\n    2 * Real.sqrt (2 * Real.log (2/δ) / n) +\n      2 * Real.sqrt (2 * Real.log (2*n/δ) / n) ≤\n      8 * Real.sqrt (Real.log (2*n/δ) / (2*n))\n\ntheorem equal_split_bound (n : ℕ) [NeZero n] (δ : ℝ) (hd : 0 < δ)\n    (a : ℕ → ℝ) (y F R : ℝ)\n    (hu : (∑ i ∈ range n, a i) / (n:ℝ) ≤ F + R/n + 2 * Real.sqrt (2 * Real.log (2/δ) / n))\n    (hv : ∀ i : Fin n, y ≤ a i.val + 2 * Real.sqrt (2 * Real.log (2*n/δ) / n)) :\n    y ≤ F + 2 * R / (2*n) + 8 * Real.sqrt (Real.log (2*n/δ) / (2*n))\n\ntheorem split_all_winners {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace V]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (hb : ∀ v z, f v z ∈ Set.Icc (0:ℝ) 1) (n : ℕ) [NeZero n]\n    (Z : ℕ → Ω → D) (hz : ∀ t < n, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin n => Z i.val) P) (hl : ∀ t < n, P.map (Z t) = ρ)\n    (X : ℕ → Ω → V)\n    (hx : ∀ t < n, ∃ a : (Fin t → D) → V, Measurable a ∧ ∀ ω, X t ω = a (observationPast Z t ω))\n    (R : V → ℕ → ℝ)\n    (hr : ∀ (ω : Ω) (u : V),\n      comparatorRegret (fun t v => f v (Z t ω)) (fun t => X t ω) u n ≤ R u n)\n    (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1)\n    (hmin : ∃ v : V, ∀ u : V, population ρ f v + R v n / n ≤ population ρ f u + R u n / n) :\n    ∃ v : V, (∀ u : V, population ρ f v + R v n / n ≤ population ρ f u + R u n / n) ∧\n      ∃ E : Set (Ω × (Fin n → D)), MeasurableSet E ∧ 1 - 2 * δ ≤ (P.prod (Measure.pi (fun _ : Fin n => ρ))).real E ∧\n        ∀ p ∈ E, ∀ i : Fin n, (∀ j : Fin n, sampleRisk f p.2 (X i.val p.1) ≤ sampleRisk f p.2 (X j.val p.1)) →\n          population ρ f (X i.val p.1) ≤ population ρ f v + 2 * R v n / (2*n) +\n          8 * Real.sqrt (Real.log (2*n/δ) / (2*n))",
+  "correspondence": "The result does not require convexity or assign a probability to a rule that reuses the training sample for selection."
+}

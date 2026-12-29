@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, Q rate in Lemma A.20, printed p. 198 / PDF p. 210",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The feature vanishes at both states. The single action receives the binary state as reward. The successor is fixed. The dimension, horizon, sample size and number of feature maps are all one.",
+    "Positive multiplier K.",
+    "One zero feature, unit dimension, one action and a fair binary reward."
+  ],
+  "representation": [
+    "This tests the finite-sample order statement with one uniform multiplier for the full parameter range. It leaves open constants that depend on additional restrictions.",
+    "Use exactly one feature at sample size one. Set the feature to zero and keep a fair binary reward. The norm budget and failure probability may vary with the candidate multiplier."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.shrinking_radius": {
+      "header": "theorem shrinking_radius (K : ℝ) (hK : 0 < K) :\n    ∃ W p : ℝ, 0 < W ∧ 0 < p ∧ p < 1 ∧\n      K * Real.sqrt (Real.log (1+W) + Real.log (1/p)) < 1/2",
+      "sha256": "f9edce5a0400faf946f8492dd7a89adb6171d726026365705afd9591ce9e39d0"
+    },
+    "BanditRLProof.RL.UniformLoss.scale_q": {
+      "header": "theorem scale_q :\n  ∀ K : ℝ, 0 < K →\n    ∃ W p : ℝ, 0 < W ∧ 0 < p ∧ p < 1 ∧\n      let ν : Measure (Bool × Unit × Bool) :=\n        (2 : ℝ≥0∞)⁻¹ • (Measure.dirac (false,(),false) + Measure.dirac (true,(),false))\n      let φ := fun (_ : Bool) (_ : Unit) => (0 : EuclideanSpace ℝ (Fin 1))\n      let r := fun (s : Bool) (_ : Unit) => if s then (1:ℝ) else 0\n      let C := weights φ W 1\n      let b := K * Real.sqrt (Real.log (1 + W) + Real.log (1/p))\n      IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧ (∀ s a, r s a ∈ Icc 0 1) ∧\n      b < 1/2 ∧ Measure.pi (fun _ : Fin 1 => ν)\n        {D | ∀ u ∈ C, ∀ v ∈ C, deviation ν (qLoss φ r u v) D ≤ b} = 0",
+      "sha256": "251195497c638ab82bfc4bc9aae663ce0d0e8c7071f61a43ec844bb89455a342"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/QScale.lean": "b9f12fbeb342479f3cea917f358031708e32136e120c2759d7289cd910567f94"
+  },
+  "blind_packet_sha256": "f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244",
+  "packet_digests": [
+    "f7841502b88db0a1a753ade0445a12d1f269df74c2e63139a92a24c097294244"
+  ],
+  "reviewed_statement": "def scaleQTarget : Prop :=\n  ∀ K : ℝ, 0 < K →\n    ∃ W p : ℝ, 0 < W ∧ 0 < p ∧ p < 1 ∧\n      let ν : Measure (Bool × Unit × Bool) :=\n        (2 : ℝ≥0∞)⁻¹ • (Measure.dirac (false,(),false) + Measure.dirac (true,(),false))\n      let φ := fun (_ : Bool) (_ : Unit) => (0 : EuclideanSpace ℝ (Fin 1))\n      let r := fun (s : Bool) (_ : Unit) => if s then (1:ℝ) else 0\n      let C := weights φ W 1\n      let b := K * Real.sqrt (Real.log (1 + W) + Real.log (1/p))\n      IsProbabilityMeasure ν ∧ (∀ s a, ‖φ s a‖ ≤ 1) ∧ (∀ s a, r s a ∈ Icc 0 1) ∧\n      b < 1/2 ∧ Measure.pi (fun _ : Fin 1 => ν)\n        {D | ∀ u ∈ C, ∀ v ∈ C, deviation ν (qLoss φ r u v) D ≤ b} = 0",
+  "correspondence": "Obstruction to the singleton Q rate with an unrestricted multiplier uniform over the full finite-sample parameter range."
+}

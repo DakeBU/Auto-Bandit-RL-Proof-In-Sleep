@@ -1,0 +1,238 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-HISTORY-COVERAGE-20261221",
+  "route": "reinforcement-learning/chapter-4/history-coverage",
+  "frontier_cell": "rl-history-coverage",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumption 4.1, coverage for all policies, printed p. 54 / PDF p. 66",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=66"
+  },
+  "target": "Express the coverage assumption using a common constant for every history policy. Prove the squared-error comparison, its converse for all errors and a concrete failure.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/HistoryCoverage.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.HistoryCoverage.start_probability",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.date_probability",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.ratio_iff",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.singleton_domination",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.visits_le",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.point_occupancy",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.point_start",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.point_date",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.first_mass",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.fork_uncovered",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.covers_of_floor",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.tests_force",
+    "BanditRLProof.DiscountedRL.HistoryCoverage.square_iff"
+  ],
+  "source_assumptions": [
+    "Countable measurable states and finite actions, with measurable singletons. A Markov kernel, an initial probability distribution and a discount strictly between zero and one.",
+    "A population probability measure on pairs. One real constant at least one for all history policies, including randomized and nonstationary policies.",
+    "The squared error is integrable under the sampling law. The converse tests every such error."
+  ],
+  "representation": [
+    "The pair at each date is read from an augmented record with the past stored newest first. For fixed deterministic rewards the pairs determine all past rewards.",
+    "Assumption 4.1 asks for existence of a common C. The predicate tests a given C. Zero sampling mass requires zero visit mass. No numerical value for zero divided by zero is needed.",
+    "Occupancy is computed from infinite trajectories, including the initial action. The converse compares all square-integrable errors. The failure example uses an alternative three-state construction."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse record draws, marginal recursion, point occupancy and the three-state construction for Proposition 4.6."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.draw",
+      "BanditRLProof.DiscountedRL.evolve",
+      "BanditRLProof.DiscountedRL.occupancy",
+      "BanditRLProof.DiscountedRL.marginal",
+      "BanditRLProof.DiscountedRL.marginal_zero",
+      "BanditRLProof.DiscountedRL.OfflineFork.identical_data"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.HistoryCoverage.start_probability",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.date_probability",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.ratio_iff",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.singleton_domination",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.visits_le",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.point_occupancy",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.point_start",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.point_date",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.first_mass",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.fork_uncovered",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.covers_of_floor",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.tests_force",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.square_iff",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.start",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.atDate",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.visits",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.covers"
+    ],
+    "known_consumers": [
+      "BanditRLProof.DiscountedRL.HistoryCoverage.fork_uncovered",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.square_iff",
+      "Tests.HistCoverageCanary.no_finite",
+      "Tests.HistCoverageCanary.uniform_square"
+    ],
+    "planned_consumers": [
+      "Apply the comparison to fitted value functions after verifying which visitation distributions occur in the performance proof."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Represent the condition by domination and give its exact positive-ratio and zero-mass characterization."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-history-coverage",
+    "blind_decoder": "Independent neutral_b reconstructed all four statements including the common bound for all policies, the initial action, the missing-pair test and the square-integrability condition. Packet SHA256 values 22bb373e7cde42c503883e5069a20a9706d73f886b0b4867e2847422b69fabe4",
+    "source_reviewer": "Independent rl_source checked printed pages 4, 54 and 57 and accepted all four targets. The pair-history interpretation concerns a fixed deterministic reward model. The existence quantifier on C wraps the predicate.",
+    "remaining_semantic_delta": "The pair at each date is read from an augmented record with the past stored newest first. For fixed deterministic rewards the pairs determine all past rewards. Assumption 4.1 asks for existence of a common C. The predicate tests a given C. Zero sampling mass requires zero visit mass. No numerical value for zero divided by zero is needed. Occupancy is computed from infinite trajectories, including the initial action. The converse compares all square-integrable errors. The failure example uses an alternative three-state construction."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The history kernel and point-start occupancy already exist. Their current-pair projection connects the infinite trajectory to countable domination.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.HistoryCoverage.start_probability",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.date_probability",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.ratio_iff",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.singleton_domination",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.visits_le",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.point_occupancy",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.point_start",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.point_date",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.first_mass",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.fork_uncovered",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.covers_of_floor",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.tests_force",
+      "BanditRLProof.DiscountedRL.HistoryCoverage.square_iff"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can the logged error control the error a policy sees?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Assumption 4.1 for countable states and finite actions, expressed as a condition on the logging law. The squared-error converse uses all square-integrable errors. The missing-pair test concerns the replacement construction for Proposition 4.6.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.HistoryCoverage",
+      "python -B -m unittest tools.test_book_registry",
+      "At discount three quarters the missing pair receives at least one quarter. The uniform distribution over six pairs gives coverage and squared error transfer with constant six."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/HistoryCoverage.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-history-coverage:22bb373e7cde42c503883e5069a20a9706d73f886b0b4867e2847422b69fabe4"
+      ],
+      "expected_information_gain": "Express the coverage assumption using a common constant for every history policy. Prove the squared-error comparison, its converse for all errors and a concrete failure.",
+      "shared_verified_context_digest": "22bb373e7cde42c503883e5069a20a9706d73f886b0b4867e2847422b69fabe4"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Compose the initial state and action kernels and project each date of the record process.",
+      "selection_reason": "Represent the condition by domination and give its exact positive-ratio and zero-mass characterization."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 16,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Assumption 4.1",
+        "Geometric occupancy",
+        "Transfer of squared errors",
+        "Failure in the replacement example for Proposition 4.6"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.HistoryCoverage.start_probability",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.date_probability",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_probability",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_formula",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.ratio_iff",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.singleton_domination",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.visits_le",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.square_transfer",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.point_occupancy",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.point_start",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.point_date",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.first_mass",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.fork_uncovered",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.covers_of_floor",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.tests_force",
+        "BanditRLProof.DiscountedRL.HistoryCoverage.square_iff"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

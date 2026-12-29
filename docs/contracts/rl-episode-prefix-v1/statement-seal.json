@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.2, terminating the episode, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+    "Only the infinite-return split uses the bounded reward and discount assumptions."
+  ],
+  "representation": [
+    "These are deterministic identities. Prefix dependence holds for arbitrary real discounts and rewards because only finite sums are involved.",
+    "The stopped vector is a triangular sum whose observations have time indices below T."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.future_episode_split": {
+      "header": "theorem future_episode_split {X : Type*} (r : X → ℝ) (γ : ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (T t : ℕ) (ht : t ≤ T) (ω : ℕ → X) :\n    futurePay r γ t ω =\n      episodePay r γ T t ω + γ ^ (T-t) * futurePay r γ T ω",
+      "sha256": "a5877a243e925dbcb8f48dd3f19e24f8791cf68f6b1c9a9a3fa6c73d83b30bee"
+    },
+    "BanditRLProof.PolicyGradient.episode_difference": {
+      "header": "theorem episode_difference {X : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (w : X → E) (T : ℕ) (ω : ℕ → X) :\n    (∑ t ∈ range T, γ ^ t • (futurePay r γ t ω • w (ω t))) - episodeVector r γ w T ω =\n      (γ ^ T * futurePay r γ T ω) • ∑ t ∈ range T, w (ω t)",
+      "sha256": "612b236d9b629272ffe0414b0cadcba40149b1e5cc6e70419240aa404aa715d7"
+    },
+    "BanditRLProof.PolicyGradient.episode_only_prefix": {
+      "header": "theorem episode_only_prefix {X : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (r : X → ℝ) (γ : ℝ) (w : X → E) (T : ℕ)\n    (ω χ : ℕ → X) (h : ∀ i < T, ω i = χ i) :\n    episodeVector r γ w T ω = episodeVector r γ w T χ",
+      "sha256": "ae8d637de0a0de535e5cc77bc397a71ff67337eff81eb9486999d671f37bbc35"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodePrefix.lean": "d6ddaf5152d6dd303ea51682a35b814092ed7a825ffaf48177f7970d7f22a1ce"
+  },
+  "blind_packet_sha256": "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e",
+  "packet_digests": [
+    "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e"
+  ],
+  "reviewed_statement": "theorem future_episode_split {X : Type*} (r : X → ℝ) (γ : ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (T t : ℕ) (ht : t ≤ T) (ω : ℕ → X) :\n    futurePay r γ t ω =\n      episodePay r γ T t ω + γ ^ (T-t) * futurePay r γ T ω\n\ntheorem episode_difference {X : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (w : X → E) (T : ℕ) (ω : ℕ → X) :\n    (∑ t ∈ range T, γ ^ t • (futurePay r γ t ω • w (ω t))) - episodeVector r γ w T ω =\n      (γ ^ T * futurePay r γ T ω) • ∑ t ∈ range T, w (ω t)\n\ntheorem episode_only_prefix {X : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (r : X → ℝ) (γ : ℝ) (w : X → E) (T : ℕ)\n    (ω χ : ℕ → X) (h : ∀ i < T, ω i = χ i) :\n    episodeVector r γ w T ω = episodeVector r γ w T χ",
+  "correspondence": "No independence between vector weights is assumed."
+}

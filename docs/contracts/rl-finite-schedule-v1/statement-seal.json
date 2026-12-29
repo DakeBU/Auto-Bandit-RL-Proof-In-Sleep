@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, compatible numerical inputs, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use positive horizon, rank dimension and class size, norm budgets at least one, nonnegative loss bound and a positive accuracy goal.",
+    "Positive horizon, dimension, class size and policy goal, admissible budgets and interior failure probability."
+  ],
+  "representation": [
+    "These choices are sufficient. They do not assert exact equality between the tolerance and the statistical rate.",
+    "Choose the tolerance before computing T. Combine the positive count and batch inequalities at the same budget and tolerance."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.finite_schedule": {
+      "header": "theorem finite_schedule :\n  ∀ (H d n m : ℕ) (B C K δ α : ℝ),\n    0 < H → 0 < d → 0 < n → 1 ≤ B → 1 ≤ C → 0 ≤ K → 0 < δ → δ < 1 → 0 < α →\n    let ε := targetTolerance H d B C α\n    let T := rankRounds H d B C ε\n    sufficientBatch K n H T δ ε ≤ m →\n      0 < ε ∧ 0 < T ∧ 0 < m ∧ finiteRadius K n m (δ / (T * (H:ℝ))) ≤ ε ∧\n      9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)) ≤ α",
+      "sha256": "2908eee56afba8bf3a15aa3be74eaf1d409bce83daaf6caec4ba15a4c60c60a5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FiniteSchedule.lean": "1be610e706aeea18b509acb3e36a3e0d0ebe4edb806091ec2a45237aabc8e10b"
+  },
+  "blind_packet_sha256": "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03",
+  "packet_digests": [
+    "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03"
+  ],
+  "reviewed_statement": "def finiteScheduleTarget : Prop :=\n  ∀ (H d n m : ℕ) (B C K δ α : ℝ),\n    0 < H → 0 < d → 0 < n → 1 ≤ B → 1 ≤ C → 0 ≤ K → 0 < δ → δ < 1 → 0 < α →\n    let ε := targetTolerance H d B C α\n    let T := rankRounds H d B C ε\n    sufficientBatch K n H T δ ε ≤ m →\n      0 < ε ∧ 0 < T ∧ 0 < m ∧ finiteRadius K n m (δ / (T * (H:ℝ))) ≤ ε ∧\n      9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)) ≤ α",
+  "correspondence": "Uses the same tolerance in the count, the historical radius and the performance expression."
+}

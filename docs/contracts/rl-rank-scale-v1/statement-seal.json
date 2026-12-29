@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proof of Theorem 8.6, regularizer and logarithmic factor, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Positive horizon, dimension and supplied error tolerance. Each factor has a norm budget at least one.",
+    "Positive horizon, dimension and tolerance, with both budgets at least one."
+  ],
+  "representation": [
+    "The formula for a positive tolerance supplies no convention for a zero denominator in the source.",
+    "Separate the dimensionless ratio, log factor and positive scalar ridge. Keep positivity of the tolerance explicit."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.rank_scale": {
+      "header": "theorem rank_scale :\n  ∀ (H d : ℕ) (B C ε : ℝ), 0 < H → 0 < d → 1 ≤ B → 1 ≤ C → 0 < ε →\n    let l := rankRidge B C ε\n    1 ≤ rankRatio B C ε ∧ 1 ≤ rankLog H d B C ε ∧ 0 < l ∧ l*C^2 ≤ ε^2",
+      "sha256": "7ce92c0838ec8925f04f2565400a2c7ab84d941570ef0f3e88cf6d89db8eaa18"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RankScale.lean": "a2f4b3055743e7449d084abbd2598058c777e7219abc55ff137a98ac4e64314f"
+  },
+  "blind_packet_sha256": "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703",
+  "packet_digests": [
+    "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+  ],
+  "reviewed_statement": "def rankRatio (B C ε : ℝ) : ℝ := B^2*C^2/ε^2 + 1\n\ndef rankLog (H d : ℕ) (B C ε : ℝ) : ℝ :=\n  Real.log (Real.exp 1 * H * d * rankRatio B C ε)\n\ndef rankRidge (B C ε : ℝ) : ℝ := B^2 / rankRatio B C ε\n\ndef scaleTarget : Prop :=\n  ∀ (H d : ℕ) (B C ε : ℝ), 0 < H → 0 < d → 1 ≤ B → 1 ≤ C → 0 < ε →\n    let l := rankRidge B C ε\n    1 ≤ rankRatio B C ε ∧ 1 ≤ rankLog H d B C ε ∧ 0 < l ∧ l*C^2 ≤ ε^2",
+  "correspondence": "No existence of a compatible tolerance and integer count is asserted."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Hold a real angle a fixed. Let p have continuous derivative q on the real line and equal endpoint values at zero and one full turn. The accompanying square and prefix bounds are separate scalar inequalities.",
+    "The weight has a continuous derivative and agrees at the two endpoints."
+  ],
+  "representation": [
+    "The moving derivative identity and the two scalar inequalities do not yet verify a stochastic score recursion.",
+    "Interval integrals and scalar sequences stand separately in these supporting claims."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.angular_transfer": {
+      "header": "theorem angular_transfer (p q : ℝ → ℝ) (a : ℝ)\n    (hd : ∀ z, HasDerivAt p (q z) z) (hq : Continuous q)\n    (he : p (2*Real.pi) = p 0) :\n    (∫ z in (0:ℝ)..(2*Real.pi), Real.cos (a-z) * p z) =\n    ∫ z in (0:ℝ)..(2*Real.pi), Real.sin (a-z) * q z",
+      "sha256": "52689598d7bd2a0075f7e3a1154cbaa53a470d7b553a97677ca57e6b49422c94"
+    },
+    "BanditRLProof.RL.AngularLower.weighted_mixed_term": {
+      "header": "theorem weighted_mixed_term (b m y s : ℝ) :\n    2*b*m*(y*s) ≤ b^2*y^2 + m^2*s^2",
+      "sha256": "e764f8bb3fd6491c6d2ac9dccca159783943103f302e6c9ba9b37ffe7e9bf434"
+    },
+    "BanditRLProof.RL.AngularLower.energy_prefix": {
+      "header": "theorem energy_prefix (m : ℝ) (n : ℕ) (r J : ℕ → ℝ)\n    (hj : J 0 = 0) (hs : ∀ i < n, 3*m*(J (i+1)-J i) ≤ 4*r i) :\n    3*m*J n ≤ 4*∑ i ∈ range n, r i",
+      "sha256": "ee665882b62c725fea8c6c6577e6f7399107c18b8fe352eef16f619e66446a87"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AngularMoments.lean": "16cff59d068bc5552acf4315fe5183ea694eff00bc7b862b9936b622de11bfbb"
+  },
+  "blind_packet_sha256": "c93758e0d7ffec45b33604851b9860c19f3afa2583f469d1a56fe050cca25cc4",
+  "packet_digests": [
+    "c93758e0d7ffec45b33604851b9860c19f3afa2583f469d1a56fe050cca25cc4"
+  ],
+  "reviewed_statement": "theorem angular_transfer (p q : ℝ → ℝ) (a : ℝ)\n    (hd : ∀ z, HasDerivAt p (q z) z) (hq : Continuous q)\n    (he : p (2*Real.pi) = p 0) :\n    (∫ z in (0:ℝ)..(2*Real.pi), Real.cos (a-z) * p z) =\n    ∫ z in (0:ℝ)..(2*Real.pi), Real.sin (a-z) * q z\n\ntheorem weighted_mixed_term (b m y s : ℝ) :\n    2*b*m*(y*s) ≤ b^2*y^2 + m^2*s^2\n\ntheorem energy_prefix (m : ℝ) (n : ℕ) (r J : ℕ → ℝ)\n    (hj : J 0 = 0) (hs : ∀ i < n, 3*m*(J (i+1)-J i) ≤ 4*r i) :\n    3*m*J n ≤ 4*∑ i ∈ range n, r i",
+  "correspondence": "The integration and finite summation identities do not supply the missing trajectory law."
+}

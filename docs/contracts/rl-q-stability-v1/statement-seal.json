@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, Q-loss in Lemma A.19(1), printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For a transition from s through a to t, subtract the reward and the best next score from the current linear score. Each weight has norm at most W and every admissible score lies between −H and H.",
+    "Feature norm at most one.",
+    "Nonempty action type. Both functions have absolute bound H and differ by at most b pointwise.",
+    "Nonempty actions, unit feature bound, rewards in the unit interval and H at least one."
+  ],
+  "representation": [
+    "For a general action type the proof uses a real supremum. Whenever the maximum exists this gives exactly the action value in A.19.",
+    "Use a real supremum over a nonempty type. Score constraints ensure boundedness. An attained maximum gives the printed residual."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.prediction_gap": {
+      "header": "theorem prediction_gap {d : ℕ} (u v x : EuclideanSpace ℝ (Fin d)) (hx : ‖x‖ ≤ 1) :\n    |u.ofLp ⬝ᵥ x.ofLp - v.ofLp ⬝ᵥ x.ofLp| ≤ dist u v",
+      "sha256": "93c3e1743bfda1a5ef17eac9c91f593381a581c0089fdc400d8b37c6f00f7b77"
+    },
+    "BanditRLProof.RL.UniformLoss.sup_gap": {
+      "header": "theorem sup_gap {A : Type*} [Nonempty A] (f g : A → ℝ) (H r : ℝ)\n    (hf : ∀ a, |f a| ≤ H) (hg : ∀ a, |g a| ≤ H) (he : ∀ a, |f a - g a| ≤ r) :\n    |⨆ a, f a| ≤ H ∧ |(⨆ a, f a) - ⨆ a, g a| ≤ r",
+      "sha256": "0dc0853f594884b2e7bd8de65accf7c3ee9ff8726528bb11bf8c5ef1c5c72cb3"
+    },
+    "BanditRLProof.RL.UniformLoss.loss_stability": {
+      "header": "theorem loss_stability :\n  ∀ {S A : Type*} [Nonempty A] {d : ℕ} (φ : S → A → EuclideanSpace ℝ (Fin d))\n    (r : S → A → ℝ) (W H : ℝ),\n    1 ≤ H → (∀ s a, ‖φ s a‖ ≤ 1) → (∀ s a, r s a ∈ Icc 0 1) →\n    let C := weights φ W H\n    ∀ u ∈ C, ∀ v ∈ C, ∀ z,\n      |qLoss φ r u v z| ≤ 3 * H ∧\n      ∀ u' ∈ C, ∀ v' ∈ C,\n        |qLoss φ r u v z - qLoss φ r u' v' z| ≤ dist u u' + dist v v'",
+      "sha256": "ed5d444b700531dc69f661c5dd7a30d54a1b33793701e526ef1d16d251b7bfb7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/QStability.lean": "e2adc258c84e400b6dbe937318de9e96786bdc770d69b0c5bb4045d0018f988c"
+  },
+  "blind_packet_sha256": "7f896bd78f787c1f4c0c377cf75b27f17e879c3bbf408c02a4f61e1732a5f1cc",
+  "packet_digests": [
+    "7f896bd78f787c1f4c0c377cf75b27f17e879c3bbf408c02a4f61e1732a5f1cc"
+  ],
+  "reviewed_statement": "def weights {S A : Type*} {d : ℕ} (φ : S → A → EuclideanSpace ℝ (Fin d))\n    (W H : ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=\n  {w | ‖w‖ ≤ W ∧ ∀ s a, |w.ofLp ⬝ᵥ (φ s a).ofLp| ≤ H}\n\ndef stabilityTarget : Prop :=\n  ∀ {S A : Type*} [Nonempty A] {d : ℕ} (φ : S → A → EuclideanSpace ℝ (Fin d))\n    (r : S → A → ℝ) (W H : ℝ),\n    1 ≤ H → (∀ s a, ‖φ s a‖ ≤ 1) → (∀ s a, r s a ∈ Icc 0 1) →\n    let C := weights φ W H\n    ∀ u ∈ C, ∀ v ∈ C, ∀ z,\n      |qLoss φ r u v z| ≤ 3 * H ∧\n      ∀ u' ∈ C, ∀ v' ∈ C,\n        |qLoss φ r u v z - qLoss φ r u' v' z| ≤ dist u u' + dist v v'",
+  "correspondence": "A derived comparison needed for the Q residual. The inequality controls the difference of the optimal scores, including when their maximizing actions differ."
+}

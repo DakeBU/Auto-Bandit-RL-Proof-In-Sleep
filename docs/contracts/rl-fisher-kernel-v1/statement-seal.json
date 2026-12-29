@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Which directions disappear?, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For real state weights d the softmax score operator is symmetric. For nonnegative d its quadratic form is a sum of weighted row variances.",
+    "Nonnegative weights are required only for the sign conclusion."
+  ],
+  "representation": [
+    "A positive action law gives no guarantee of state coverage or invertibility.",
+    "The kernel is defined by vanishing of the full action."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.fisher_product": {
+      "header": "theorem fisher_product {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (u w : EuclideanSpace ℝ (S × A)) :\n    inner ℝ u (logitFisher θ d w) =\n      ∑ s, d s * ∑ a, softmaxProbability (θ s) a *\n        ((u (s,a) - logitRowMean θ u s) * (w (s,a) - logitRowMean θ w s))",
+      "sha256": "60087d0ffd11d82baee53926438fc127c05742c1f8f2f3c519c42db2bc9a464d"
+    },
+    "BanditRLProof.PolicyGradient.fisher_symmetric": {
+      "header": "theorem fisher_symmetric {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (u w : EuclideanSpace ℝ (S × A)) :\n    inner ℝ (logitFisher θ d u) w = inner ℝ u (logitFisher θ d w)",
+      "sha256": "b12ced39c1dce0232dd0243321269269662f4342d059505876149a7480ddaeac"
+    },
+    "BanditRLProof.PolicyGradient.fisher_nonnegative": {
+      "header": "theorem fisher_nonnegative {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (hd : ∀ s, 0 ≤ d s) (w : EuclideanSpace ℝ (S × A)) :\n    0 ≤ inner ℝ w (logitFisher θ d w)",
+      "sha256": "e849177c3cf1688a583ad259d7eebcdf5260cc2b8a2545bc743aa942a47a2716"
+    },
+    "BanditRLProof.PolicyGradient.fisher_kernel_iff": {
+      "header": "theorem fisher_kernel_iff {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (w : EuclideanSpace ℝ (S × A)) :\n    logitFisher θ d w = 0 ↔ ∀ s, d s ≠ 0 → ∀ a b : A, w (s,a) = w (s,b)",
+      "sha256": "423220b3cf488f65a09a94b9daa09e88787d72883e931b3188f23f9a28900d2e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FisherKernel.lean": "21f228d787fe999c4566159e48b84e5a75bb9d540a9316a151abdec86ae38f81"
+  },
+  "blind_packet_sha256": "573a2674d6237a65a8c1109e8aee0ef6e4d366acb74fcdcbbf307ad9ce23a87d",
+  "packet_digests": [
+    "573a2674d6237a65a8c1109e8aee0ef6e4d366acb74fcdcbbf307ad9ce23a87d"
+  ],
+  "reviewed_statement": "theorem fisher_product {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (u w : EuclideanSpace ℝ (S × A)) :\n    inner ℝ u (logitFisher θ d w) =\n      ∑ s, d s * ∑ a, softmaxProbability (θ s) a *\n        ((u (s,a) - logitRowMean θ u s) * (w (s,a) - logitRowMean θ w s))\n\ntheorem fisher_symmetric {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (u w : EuclideanSpace ℝ (S × A)) :\n    inner ℝ (logitFisher θ d u) w = inner ℝ u (logitFisher θ d w)\n\ntheorem fisher_nonnegative {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (hd : ∀ s, 0 ≤ d s) (w : EuclideanSpace ℝ (S × A)) :\n    0 ≤ inner ℝ w (logitFisher θ d w)\n\ntheorem fisher_kernel_iff {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (d : S → ℝ) (w : EuclideanSpace ℝ (S × A)) :\n    logitFisher θ d w = 0 ↔ ∀ s, d s ≠ 0 → ∀ a b : A, w (s,a) = w (s,b)",
+  "correspondence": "The kernel calculation is valid even when the weights are signed."
+}

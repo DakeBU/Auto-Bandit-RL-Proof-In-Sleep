@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The row terms in Lemma 10.7, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite softmax policy has old logits θ. Use a discount below one, rewards in the unit interval and the old action advantages. Let ρ train the step and let μ evaluate it.",
+    "The discount is in the half-open unit interval. The action set is nonempty."
+  ],
+  "representation": [
+    "The ordinary log term can be positive even if training never reaches the state.",
+    "The evaluation distribution may differ from the training distribution."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.natural_log_nonneg": {
+      "header": "theorem natural_log_nonneg {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) :\n    0 ≤ naturalLogZ P γ r η θ s",
+      "sha256": "bfecbc63afedc88dfcca80e1c0ae316b7cbbac73cd597e75541b4c117190b140"
+    },
+    "BanditRLProof.PolicyGradient.visited_log_nonneg": {
+      "header": "theorem visited_log_nonneg {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) :\n    0 ≤ visitedLogZ P ρ γ r η θ s",
+      "sha256": "b85003fca52237ebcc8e6fed108ec07de6788da5143dce9e37d07e94e5dda8db"
+    },
+    "BanditRLProof.PolicyGradient.return_difference_rows": {
+      "header": "theorem return_difference_rows {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (θ w : S → A → ℝ) :\n    logitReturn P μ γ r w - logitReturn P μ γ r θ =\n      (∑ s, policyVisits P μ γ w s * rowAdvantage P γ r θ w s) / (1-γ)",
+      "sha256": "a3d364865e9c73f6680be055ef4f932c4bef868fbca47ac67cf8da58b61c4d88"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalLogPartition.lean": "c98208ee080918063f123698d6d179e3f7159b6aef30d41148d871b89269531c"
+  },
+  "blind_packet_sha256": "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b",
+  "packet_digests": [
+    "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b"
+  ],
+  "reviewed_statement": "theorem natural_log_nonneg {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) :\n    0 ≤ naturalLogZ P γ r η θ s\n\ntheorem visited_log_nonneg {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) :\n    0 ≤ visitedLogZ P ρ γ r η θ s\n\ntheorem return_difference_rows {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (θ w : S → A → ℝ) :\n    logitReturn P μ γ r w - logitReturn P μ γ r θ =\n      (∑ s, policyVisits P μ γ w s * rowAdvantage P γ r θ w s) / (1-γ)",
+  "correspondence": "The unrestricted log bound has not been assumed."
+}

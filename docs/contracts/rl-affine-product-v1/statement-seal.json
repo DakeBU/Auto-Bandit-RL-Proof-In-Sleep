@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix x in an open subset U of a real normed space. Let f be smooth on U and let g be the affine map b+a. Use Fⱼ for the norm of the jth derivative of f at x, with F₀ equal to the absolute function value.",
+    "Use an open set, a point of it and smoothness of the second factor there."
+  ],
+  "representation": [
+    "This is a norm inequality. Terms in the derivative of a particular product can cancel.",
+    "The operator norm estimate remains valid if only local smoothness is known on the stated open set."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.affine_iter_product": {
+      "header": "theorem affine_iter_product {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {U : Set E} (hU : IsOpen U) (x : E) (hx : x ∈ U)\n    (a : E →L[ℝ] ℝ) (b : ℝ) (f : E → ℝ) (hf : ContDiffOn ℝ ∞ f U) (n : ℕ) :\n    ‖iteratedFDeriv ℝ (n+1) (fun y => (b+a y) * f y) x‖ ≤\n      |b+a x| * ‖iteratedFDeriv ℝ (n+1) f x‖ +\n        ((n:ℝ)+1) * ‖a‖ * ‖iteratedFDeriv ℝ n f x‖",
+      "sha256": "54cb2b77f4cda2e21e67c669039598170cb46f392c8edac51b35525cc8270d7b"
+    },
+    "BanditRLProof.PolicyGradient.affine_iter_unit": {
+      "header": "theorem affine_iter_unit {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {U : Set E} (hU : IsOpen U) (x : E) (hx : x ∈ U)\n    (a : E →L[ℝ] ℝ) (b : ℝ) (ha : ‖a‖ ≤ 1)\n    (f : E → ℝ) (hf : ContDiffOn ℝ ∞ f U) (n : ℕ) :\n    ‖iteratedFDeriv ℝ (n+1) (fun y => (b+a y) * f y) x‖ ≤\n      |b+a x| * ‖iteratedFDeriv ℝ (n+1) f x‖ +\n        ((n:ℝ)+1) * ‖iteratedFDeriv ℝ n f x‖",
+      "sha256": "922d1aa52f3f80856b4cb36ee6f91272d8abb9e906c347fe8858a10610d508e3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AffineProduct.lean": "6f15948c5f019dc06178a0839a44f345ff6c7491b251a4debd8faa36c61934d6"
+  },
+  "blind_packet_sha256": "4a5683ba42d3b5b71516725da359036768cd1d66c1dd410cfb3c5a7858cfe3d6",
+  "packet_digests": [
+    "4a5683ba42d3b5b71516725da359036768cd1d66c1dd410cfb3c5a7858cfe3d6"
+  ],
+  "reviewed_statement": "theorem affine_iter_product {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {U : Set E} (hU : IsOpen U) (x : E) (hx : x ∈ U)\n    (a : E →L[ℝ] ℝ) (b : ℝ) (f : E → ℝ) (hf : ContDiffOn ℝ ∞ f U) (n : ℕ) :\n    ‖iteratedFDeriv ℝ (n+1) (fun y => (b+a y) * f y) x‖ ≤\n      |b+a x| * ‖iteratedFDeriv ℝ (n+1) f x‖ +\n        ((n:ℝ)+1) * ‖a‖ * ‖iteratedFDeriv ℝ n f x‖\n\ntheorem affine_iter_unit {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {U : Set E} (hU : IsOpen U) (x : E) (hx : x ∈ U)\n    (a : E →L[ℝ] ℝ) (b : ℝ) (ha : ‖a‖ ≤ 1)\n    (f : E → ℝ) (hf : ContDiffOn ℝ ∞ f U) (n : ℕ) :\n    ‖iteratedFDeriv ℝ (n+1) (fun y => (b+a y) * f y) x‖ ≤\n      |b+a x| * ‖iteratedFDeriv ℝ (n+1) f x‖ +\n        ((n:ℝ)+1) * ‖iteratedFDeriv ℝ n f x‖",
+  "correspondence": "The two-term estimate has no extra dimension factor but retains the norm of the given functional."
+}

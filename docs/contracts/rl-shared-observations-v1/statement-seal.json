@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "After Corollary 8.8, One batch for all active dates, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Given a recorded history, each of m episodes follows the selected policy from the initial distribution. Their conditional joint law is the specified product.",
+    "An initial probability, a positive horizon, policies measurable in the state at every history and date, and a supplied fresh batch of complete episodes."
+  ],
+  "representation": [
+    "The statement gives a distributional identity. It assumes the recorded histories and the joint law on complete episodes. It does not give independence between columns.",
+    "Any natural batch size. The reader defaults to date zero outside the active range, where no sampling guarantee is required."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.shared_observations": {
+      "header": "theorem shared_observations :\n  ∀ {S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [MeasurableSpace Ω] [MeasurableSpace Y] {H m : ℕ}\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (hh : 0 < H)\n    (P : Measure Ω) [IsProbabilityMeasure P] (past : Ω → Y)\n    (D : Ω → Fin m → Fin H → (S × A) × S)\n    (π : Y → ℕ → S → A) (hp : ∀ y h, Measurable (π y h)),\n    freshBatch P past D (fun y => episodeLaw M μ H (π y) (hp y)) →\n    ∀ h < H, freshBatch P past (readBatch hh D h)\n      (fun y => observationLaw M μ h (π y) (π y))",
+      "sha256": "469a878b52fbb74b4a030ec954b5fd4f6c2a68bd40cfb7f23fd9da12635a973c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SharedObservations.lean": "b2e0b7b9da86c83431878903e70b8032ad886eba6417d46d393efe7e8ac9d0f6"
+  },
+  "blind_packet_sha256": "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150",
+  "packet_digests": [
+    "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150"
+  ],
+  "reviewed_statement": "def readBatch {Ω Z : Type*} {H m : ℕ} (hh : 0 < H)\n    (D : Ω → Fin m → Fin H → Z) (h : ℕ) : Ω → Fin m → Z :=\n  fun ω i => D ω i (if j : h < H then ⟨h,j⟩ else ⟨0,hh⟩)\n\ndef sharedObservationsTarget : Prop :=\n  ∀ {S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [MeasurableSpace Ω] [MeasurableSpace Y] {H m : ℕ}\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (hh : 0 < H)\n    (P : Measure Ω) [IsProbabilityMeasure P] (past : Ω → Y)\n    (D : Ω → Fin m → Fin H → (S × A) × S)\n    (π : Y → ℕ → S → A) (hp : ∀ y h, Measurable (π y h)),\n    freshBatch P past D (fun y => episodeLaw M μ H (π y) (hp y)) →\n    ∀ h < H, freshBatch P past (readBatch hh D h)\n      (fun y => observationLaw M μ h (π y) (π y))",
+  "correspondence": "The statement gives a distributional identity. It assumes the recorded histories and the joint law on complete episodes. It does not give independence between columns."
+}

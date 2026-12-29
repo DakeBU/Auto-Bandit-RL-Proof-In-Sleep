@@ -1,0 +1,34 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.1, Definitions 3.6 and 3.7 and Example 3.8, printed p. 27 / PDF p. 39",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=39"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A filtered probability space in discrete time starting at zero. Variables are real. Conditional relations hold almost surely at each time.",
+    "The current sign is independent of the sigma algebra of all strictly earlier signs. Each Boolean has probability one half of true."
+  ],
+  "representation": [
+    "No time-independent bound on all stakes is assumed. The deterministic rule has a finite input set at each fixed date.",
+    "Each deterministic stake is an arbitrary function on the finite domain of prefixes. Its range has a bound at each time.",
+    "The stake is measurable before observing the toss and its gain one step later."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBetting.predictable_net_step": {
+      "header": "theorem predictable_net_step (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ)\n    (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ)\n    (x : (i : ℕ) → (Fin i → Bool) → ℝ) (t : ℕ) :\n    Measurable[F t] (fun ω => x t (past c t ω)) ∧\n    Measurable[F (t + 1)] (netStep c x t) ∧ Integrable (netStep c x t) μ ∧\n    μ[netStep c x t | F t] =ᵐ[μ] (fun _ => 0)",
+      "sha256": "2eeebb6c5e21c2907c2964f22246775c43c227602958377109dc11e55627e611"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSignedStakes.lean": "c13c3dc20fa827719fd5cc0395fbe6f1ec66d06162bf609075ee3ae25c7ecc5e"
+  },
+  "blind_packet_sha256": "4cfcee4fee33c69861cb1974d4f91c962c8f6e3f879ebd6e5fb6c7575ee8ab39",
+  "packet_digests": [
+    "4cfcee4fee33c69861cb1974d4f91c962c8f6e3f879ebd6e5fb6c7575ee8ab39"
+  ],
+  "reviewed_statement": "theorem predictable_net_step (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ)\n    (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ)\n    (x : (i : ℕ) → (Fin i → Bool) → ℝ) (t : ℕ) :\n    Measurable[F t] (fun ω => x t (past c t ω)) ∧\n    Measurable[F (t + 1)] (netStep c x t) ∧ Integrable (netStep c x t) μ ∧\n    μ[netStep c x t | F t] =ᵐ[μ] (fun _ => 0)",
+  "correspondence": "The adapted stake and conditional centering argument of Example 3.8. Marginal fairness cannot replace independence of the entire past."
+}

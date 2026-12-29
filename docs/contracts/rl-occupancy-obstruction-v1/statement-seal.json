@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.10 and 8.11, the obstruction to uniform factors, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the singleton model with constant natural scores, scalar occupancies and a zero candidate realizing the truth.",
+    "A real matrix on the natural numbers with entries given by the column index.",
+    "The one-stage singleton model with zero rewards, unit initial mass and constant natural scores."
+  ],
+  "representation": [
+    "This counterexample leaves room for sufficient assumptions such as a uniform score cap on finite occupied spaces.",
+    "Take the singleton family above, prove integrability for each fixed pair and exclude any two finite budgets by choosing a larger natural number."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.unbounded_entries": {
+      "header": "theorem unbounded_entries (d : ℕ) (E : ℕ → ℕ → ℝ) (h : ∀ f g, E f g = g) :\n    ¬ ∃ (X W : ℕ → EuclideanSpace ℝ (Fin d)) (B C : ℝ), factors E X W B C",
+      "sha256": "181b46a5e515aaaa6232b8ac876a5938ba94975d7e8601911a9407cab6643a9e"
+    },
+    "BanditRLProof.RL.BellmanRank.occupancy_obstruction": {
+      "header": "theorem occupancy_obstruction :\n  let q := fun (g : ℕ) (_ : ℕ) (_ : Unit × Unit) => (g:ℝ)\n  let π := fun (_ : ℕ) (_ : ℕ) (_ : Unit) => ()\n  let μ := Measure.dirac ()\n  (∀ g, consistent 1 (q g) (π g)) ∧ realizes zeroStage 1 (q 0) ∧\n    (∀ h < 1, ∃ β : ℕ → EuclideanSpace ℝ (Fin 1),\n      ∃ (ψ : Unit × Unit → EuclideanSpace ℝ (Fin 1)) (χ : Unit → EuclideanSpace ℝ (Fin 1)),\n        representsLaw (fun f => pairLaw zeroStage μ (π f) h) β ψ ∧\n        representsLaw (fun f => stateLaw zeroStage μ (π f) h) β χ) ∧\n    (∀ f g, Integrable (Function.uncurry (residual zeroStage 1 0 (q g)))\n      (observationLaw zeroStage μ 0 (π f) (π f)) ∧\n      Integrable (Function.uncurry (residual zeroStage 1 0 (q g)))\n      (observationLaw zeroStage μ 0 (π f) (π g))) ∧\n    ∀ d, ¬ qRank zeroStage μ 1 d q π ∧ ¬ vRank zeroStage μ 1 d q π",
+      "sha256": "e9ccd532f2bf57bbc46c93a1d74ed7886856563de2444846a894d7fcaae781ee"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OccupancyObstruction.lean": "4aef5089bf9ad86d6b621f7d11f16ab8134e9fc06344a7be0d5cdb2f9b4869f4"
+  },
+  "blind_packet_sha256": "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5",
+  "packet_digests": [
+    "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+  ],
+  "reviewed_statement": "def occupancyObstructionTarget : Prop :=\n  let q := fun (g : ℕ) (_ : ℕ) (_ : Unit × Unit) => (g:ℝ)\n  let π := fun (_ : ℕ) (_ : ℕ) (_ : Unit) => ()\n  let μ := Measure.dirac ()\n  (∀ g, consistent 1 (q g) (π g)) ∧ realizes zeroStage 1 (q 0) ∧\n    (∀ h < 1, ∃ β : ℕ → EuclideanSpace ℝ (Fin 1),\n      ∃ (ψ : Unit × Unit → EuclideanSpace ℝ (Fin 1)) (χ : Unit → EuclideanSpace ℝ (Fin 1)),\n        representsLaw (fun f => pairLaw zeroStage μ (π f) h) β ψ ∧\n        representsLaw (fun f => stateLaw zeroStage μ (π f) h) β χ) ∧\n    (∀ f g, Integrable (Function.uncurry (residual zeroStage 1 0 (q g)))\n      (observationLaw zeroStage μ 0 (π f) (π f)) ∧\n      Integrable (Function.uncurry (residual zeroStage 1 0 (q g)))\n      (observationLaw zeroStage μ 0 (π f) (π g))) ∧\n    ∀ d, ¬ qRank zeroStage μ 1 d q π ∧ ¬ vRank zeroStage μ 1 d q π",
+  "correspondence": "The family does not satisfy the extra score bound used in the sufficient results."
+}

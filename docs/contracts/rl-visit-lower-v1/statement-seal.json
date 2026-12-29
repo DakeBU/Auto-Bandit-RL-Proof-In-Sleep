@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "State coverage in equation (10.1), printed p. 119 / PDF p. 131",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite discounted Markov decision process with a stationary policy and a probability law for the initial state. The discount lies in [0,1).",
+    "Visit bounds concern the initial law. Centering uses bounded rewards at every state."
+  ],
+  "representation": [
+    "Positive start mass suffices for coverage. A transition may also bring mass to a state with zero start probability.",
+    "Use the existing normalized occupation and unnormalized value functions."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.visit_lower": {
+      "header": "theorem visit_lower {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) :\n    (1-γ) * μ.real {s} ≤ visits (planMass P γ μ π) s",
+      "sha256": "a6ce8b5df716cbe8495c726333f9c13862901695b3298d701504bc548b9effd2"
+    },
+    "BanditRLProof.PolicyGradient.visit_positive": {
+      "header": "theorem visit_positive {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) (hs : 0 < μ.real {s}) :\n    0 < visits (planMass P γ μ π) s",
+      "sha256": "2ced64e6a5b4d0e8cddaaea0197a03be49c97bf33d037bd615f02891bc7cbd9c"
+    },
+    "BanditRLProof.PolicyGradient.advantage_center": {
+      "header": "theorem advantage_center {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (s : S) :\n    (∑ a, (π s).real {a} * advantage P r γ π (s,a)) = 0",
+      "sha256": "c5d50f237ef8160cb96cfdb3e0534c89c3a84fd2d2520e182be45d600d8637fc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VisitLower.lean": "5f04ec894c040ecb280647a97886d675768cff3d088c3d05af6179d30ed18c9c"
+  },
+  "blind_packet_sha256": "e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f",
+  "packet_digests": [
+    "e776923f7731b928201a77ebf734a00d13ef4c84cb12a000bd42080e8698094f"
+  ],
+  "reviewed_statement": "theorem visit_lower {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) :\n    (1-γ) * μ.real {s} ≤ visits (planMass P γ μ π) s\n\ntheorem visit_positive {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) (hs : 0 < μ.real {s}) :\n    0 < visits (planMass P γ μ π) s\n\ntheorem advantage_center {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (s : S) :\n    (∑ a, (π s).real {a} * advantage P r γ π (s,a)) = 0",
+  "correspondence": "Coverage is sufficient for the later converse. It is unnecessary for centering."
+}

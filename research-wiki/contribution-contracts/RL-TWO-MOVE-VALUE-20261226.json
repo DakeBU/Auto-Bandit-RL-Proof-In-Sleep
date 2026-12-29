@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TWO-MOVE-VALUE-20261226",
+  "route": "reinforcement-learning/chapter-9/two-move-value",
+  "frontier_cell": "rl-two-move-value",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.3, Figure 9.1, printed p. 115 / PDF p. 127",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+  },
+  "target": "Compute the start value for arbitrary probabilities of moving right and then up.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TwoMoveValue.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.fork_rewards",
+    "BanditRLProof.PolicyGradient.fork_absorbs",
+    "BanditRLProof.PolicyGradient.fork_value"
+  ],
+  "source_assumptions": [
+    "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+    "All actions in each terminal state implement the same zero-reward loop. The actual value uses discount strictly below one."
+  ],
+  "representation": [
+    "All values here use a stationary Markov policy, the source's unit reward range and a discount in the half-open unit interval.",
+    "States are indexed from zero. True means up and false means right."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reused the shared softmax probabilities, stationary paths and the Bellman consistency theorem. The new action kernel exposes the finite masses for the existing tabular parametrization."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.stationary_consistency",
+      "BanditRLProof.DiscountedRL.stateValue",
+      "BanditRLProof.PolicyGradient.forkStep",
+      "BanditRLProof.PolicyGradient.forkPay"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.fork_rewards",
+      "BanditRLProof.PolicyGradient.fork_absorbs",
+      "BanditRLProof.PolicyGradient.fork_value",
+      "BanditRLProof.PolicyGradient.forkStep",
+      "BanditRLProof.PolicyGradient.forkPay"
+    ],
+    "known_consumers": [
+      "Tests.TwoMoveValueCanary.first_arrows",
+      "Tests.TwoMoveValueCanary.next_arrows",
+      "Tests.TwoMoveValueCanary.final_loops",
+      "Tests.TwoMoveValueCanary.payment_site",
+      "Tests.TwoMoveValueCanary.terminal_values",
+      "Tests.TwoMoveValueCanary.flat_discount",
+      "Tests.TwoMoveValueCanary.flat_reward"
+    ],
+    "planned_consumers": [
+      "Use the value formula to compare the two softmax tables and their midpoint."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the reward on the second action and explicitly show the timing factor."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-two-move-value",
+    "blind_decoder": "Independent neutral_o reconstructed all transitions, the reward, both objective scales, the position of the logits and the midpoint gap before receiving the source context. Packet SHA256 values 021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0",
+    "source_reviewer": "Independent repair_source verified the six rendered pages, five definitions and fourteen statements. The source fractions describe the unweighted sum, and the discounted path witness requires a positive discount and reward.",
+    "remaining_semantic_delta": "All values here use a stationary Markov policy, the source's unit reward range and a discount in the half-open unit interval. States are indexed from zero. True means up and false means right."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The source example computes the expected two-move reward. Under the discounted value convention the only nonzero reward occurs one time step after the start.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.fork_rewards",
+      "BanditRLProof.PolicyGradient.fork_absorbs",
+      "BanditRLProof.PolicyGradient.fork_value"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When is the reward in the five-state example paid?",
+    "banditrlwiki": "no-change-with-reason: The witness uses the actual start value with the discount factor for the second reward. The printed fractions are retained for the unweighted two-move expectation.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The diagram witnesses a strict midpoint violation only at positive discount and positive reward.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TwoMoveValue",
+      "python -B -m unittest tools.test_book_registry",
+      "Check all four arrows, three absorbing loops, the paying state and action, zero reward and zero discount."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TwoMoveValue.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-two-move-value:021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+      ],
+      "expected_information_gain": "Compute the start value for arbitrary probabilities of moving right and then up.",
+      "shared_verified_context_digest": "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Both actions at every terminal state pay zero and stay there.",
+      "selection_reason": "Keep the reward on the second action and explicitly show the timing factor."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 9.3, Figure 9.1",
+        "Definition of state value",
+        "The midpoint calculation"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.fork_rewards",
+        "BanditRLProof.PolicyGradient.fork_absorbs",
+        "BanditRLProof.PolicyGradient.fork_value"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

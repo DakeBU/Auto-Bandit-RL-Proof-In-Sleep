@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 3.5, the training protocol, printed p. 26 / PDF p. 38",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=38"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite logistic training set in a finite-dimensional real inner product space. A deterministic rule processes each history and chooses a subgradient of the current loss. The T training indices are independent and uniform with replacement.",
+    "The canonical feedback law holds for an arbitrary schedule. The displayed learning rate for the example uses R and T positive."
+  ],
+  "representation": [
+    "The lower bound applies to arbitrary feedback and even the totalized zero-horizon expression. Rates use legal feedback and a positive horizon.",
+    "The expectation uses the product law of independent uniform training indices, with the shared full-space projection and feedback history."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.logistic_feedback": {
+      "header": "theorem logistic_feedback {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (η : ℕ → ℝ) (T : ℕ) :\n    ∀ ω : Fin T → Fin N, LegalFeedback fullSpace η\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 canonicalPolicy T",
+      "sha256": "29d31a42e364659de8fe880893187735743d4b04cc0e907ec3151a12f4f83e0c"
+    },
+    "BanditRL.OnlineTraining.risk_infimum": {
+      "header": "theorem risk_infimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) (R : ℝ)\n    (p : SupportPolicy (E := E)) (T : ℕ) :\n    sInf (Set.range (empirical (logisticLoss z y))) ≤ trainedLogisticRisk z y R p T",
+      "sha256": "b3e77294af4b706ca1e4045ebe249fb35c3d2f7a9f7724588c95cfb5c2688954"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticProtocol.lean": "124d0d0fa93ad2b9ec4ab0209c3b2829ae41dcb82ff4798c6173b5af2d19c352"
+  },
+  "blind_packet_sha256": "f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4",
+  "packet_digests": [
+    "f79988f3970ce99ec6f72d0ff1973c7dd3175dd69a57ddaca2bb630380b728a4"
+  ],
+  "reviewed_statement": "theorem logistic_feedback {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ)\n    (η : ℕ → ℝ) (T : ℕ) :\n    ∀ ω : Fin T → Fin N, LegalFeedback fullSpace η\n      (tapeLoss (logisticLoss z y) (fun _ => 1) ω) 0 canonicalPolicy T\n\ntheorem risk_infimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {N : ℕ} [NeZero N] (z : Fin N → E) (y : Fin N → ℝ) (R : ℝ)\n    (p : SupportPolicy (E := E)) (T : ℕ) :\n    sInf (Set.range (empirical (logisticLoss z y))) ≤ trainedLogisticRisk z y R p T",
+  "correspondence": "This expectation concerns the average of the played parameters."
+}

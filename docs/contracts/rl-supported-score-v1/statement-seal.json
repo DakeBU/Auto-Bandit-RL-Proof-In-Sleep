@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the action score in Theorem 9.4 and the row calculation on page 113, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter.",
+    "The derivative is taken in the ambient domain at a single point. Nonnegative real singleton mass is sufficient."
+  ],
+  "representation": [
+    "In these general auxiliary statements the value of a singleton is its outer mass. The later probability calculations assume measurable action singletons.",
+    "The log derivative is a continuous linear functional. The definition branches explicitly at zero."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.score_on_support": {
+      "header": "theorem score_on_support {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A) (L : Θ →L[ℝ] ℝ)\n    (hd : HasFDerivAt (fun u => (π u x.1).real {x.2}) L θ) (hp : 0 < (π θ x.1).real {x.2}) :\n    HasFDerivAt (fun u => Real.log ((π u x.1).real {x.2})) (supportedScore π θ x) θ ∧\n      supportedScore π θ x = ((π θ x.1).real {x.2})⁻¹ • L",
+      "sha256": "f298e715c1afd443a13d22dbb7a1efe8f353203fd1db3fd67e876cd879730144"
+    },
+    "BanditRLProof.PolicyGradient.zero_entry_derivative": {
+      "header": "theorem zero_entry_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A) (L : Θ →L[ℝ] ℝ)\n    (hd : HasFDerivAt (fun u => (π u x.1).real {x.2}) L θ) (hz : (π θ x.1).real {x.2} = 0) :\n    L = 0",
+      "sha256": "2af7f4942cc0e87061706891e6254cc6ebabf36cd076e7b12afd0c42cdf7035b"
+    },
+    "BanditRLProof.PolicyGradient.score_recovers_entry": {
+      "header": "theorem score_recovers_entry {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A) (L : Θ →L[ℝ] ℝ)\n    (hd : HasFDerivAt (fun u => (π u x.1).real {x.2}) L θ) :\n    (π θ x.1).real {x.2} • supportedScore π θ x = L",
+      "sha256": "782b54483b77c95881c821ac79f5aed044830dbfb1655cc2689cfb42eb38e506"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SupportedScore.lean": "27dc5544d3a3d83e717d14642a66fb86e21a50a64ad555aec2a124547744cc81"
+  },
+  "blind_packet_sha256": "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985",
+  "packet_digests": [
+    "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+  ],
+  "reviewed_statement": "theorem score_on_support {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A) (L : Θ →L[ℝ] ℝ)\n    (hd : HasFDerivAt (fun u => (π u x.1).real {x.2}) L θ) (hp : 0 < (π θ x.1).real {x.2}) :\n    HasFDerivAt (fun u => Real.log ((π u x.1).real {x.2})) (supportedScore π θ x) θ ∧\n      supportedScore π θ x = ((π θ x.1).real {x.2})⁻¹ • L\n\ntheorem zero_entry_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A) (L : Θ →L[ℝ] ℝ)\n    (hd : HasFDerivAt (fun u => (π u x.1).real {x.2}) L θ) (hz : (π θ x.1).real {x.2} = 0) :\n    L = 0\n\ntheorem score_recovers_entry {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ) (x : S × A) (L : Θ →L[ℝ] ℝ)\n    (hd : HasFDerivAt (fun u => (π u x.1).real {x.2}) L θ) :\n    (π θ x.1).real {x.2} • supportedScore π θ x = L",
+  "correspondence": "The support extension says nothing about differentiability of a logarithm at zero."
+}

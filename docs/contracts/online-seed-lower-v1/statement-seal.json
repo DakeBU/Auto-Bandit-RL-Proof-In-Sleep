@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.3, a common witness under internal randomization, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a seed law and a family of deterministic rules on strict histories. Their actions are measurable and feasible almost surely at each fixed history in a nonempty bounded closed convex domain of positive diameter D in finite dimensions.",
+    "For the final statement every fixed-history section is almost everywhere strongly measurable and almost surely feasible."
+  ],
+  "representation": [
+    "This gives neither a lower bound for each seed nor a probability tail estimate.",
+    "The seed distribution is fixed and no independence across rounds is needed."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.seeded_lower_integrable": {
+      "header": "theorem seeded_lower_integrable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (V : Domain (E := E))\n    (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier)\n    (A : Ω → LinearPolicy (E := E)) (hi : ∀ t u, Integrable (fun ω => A ω t u) μ)\n    (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E, (∀ t < n, ‖g t‖ = L) ∧\n      ∃ y ∈ V.carrier, Integrable (fun ω => linearCost (A ω) g y n) μ ∧\n        Real.sqrt 2 * L * Metric.diam V.carrier * Real.sqrt (n:ℝ) / 4 ≤\n          (∫ ω, linearCost (A ω) g y n ∂μ)",
+      "sha256": "7bb29198670a50894dbc1d7219429350e46a295af12dfe9ee4a7c4bd8534025f"
+    },
+    "BanditRL.OnlineLower.remark_5_3": {
+      "header": "theorem remark_5_3 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (V : Domain (E := E))\n    (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier)\n    (A : Ω → LinearPolicy (E := E)) (hm : ∀ t u, AEStronglyMeasurable (fun ω => A ω t u) μ)\n    (ha : ∀ t u, ∀ᵐ ω ∂μ, A ω t u ∈ V.carrier)\n    (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E, (∀ t < n, ‖g t‖ = L) ∧\n      (∀ᵐ ω ∂μ, ∀ t < n, linearRun (A ω) g t ∈ V.carrier) ∧\n      ∃ y ∈ V.carrier, Integrable (fun ω => linearCost (A ω) g y n) μ ∧\n        Real.sqrt 2 * L * Metric.diam V.carrier * Real.sqrt (n:ℝ) / 4 ≤\n          (∫ ω, linearCost (A ω) g y n ∂μ)",
+      "sha256": "482f162cccef60929661c7dc5c32e436fe561b4d7b1706277d27b2574910d967"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSeedLower.lean": "dca61c668a39fc872a990588bbccd689a387121a32b5eeb341ab2eea04df8847"
+  },
+  "blind_packet_sha256": "d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522",
+  "packet_digests": [
+    "d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522"
+  ],
+  "reviewed_statement": "theorem seeded_lower_integrable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (V : Domain (E := E))\n    (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier)\n    (A : Ω → LinearPolicy (E := E)) (hi : ∀ t u, Integrable (fun ω => A ω t u) μ)\n    (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E, (∀ t < n, ‖g t‖ = L) ∧\n      ∃ y ∈ V.carrier, Integrable (fun ω => linearCost (A ω) g y n) μ ∧\n        Real.sqrt 2 * L * Metric.diam V.carrier * Real.sqrt (n:ℝ) / 4 ≤\n          (∫ ω, linearCost (A ω) g y n ∂μ)\n\ntheorem remark_5_3 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (V : Domain (E := E))\n    (hV : Bornology.IsBounded V.carrier) (hD : 0 < Metric.diam V.carrier)\n    (A : Ω → LinearPolicy (E := E)) (hm : ∀ t u, AEStronglyMeasurable (fun ω => A ω t u) μ)\n    (ha : ∀ t u, ∀ᵐ ω ∂μ, A ω t u ∈ V.carrier)\n    (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E, (∀ t < n, ‖g t‖ = L) ∧\n      (∀ᵐ ω ∂μ, ∀ t < n, linearRun (A ω) g t ∈ V.carrier) ∧\n      ∃ y ∈ V.carrier, Integrable (fun ω => linearCost (A ω) g y n) μ ∧\n        Real.sqrt 2 * L * Metric.diam V.carrier * Real.sqrt (n:ℝ) / 4 ≤\n          (∫ ω, linearCost (A ω) g y n ∂μ)",
+  "correspondence": "Remark 5.3 obtains the same coefficient in expectation with one comparator and one sequence."
+}

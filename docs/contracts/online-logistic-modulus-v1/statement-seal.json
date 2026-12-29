@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.4, smoothness of the signed logistic loss, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For one feature z and one label y equal to −1 or 1, the loss is L(w) = log(1+exp(−y⟨z,w⟩)). The exercise restricts the feature to the closed unit ball.",
+    "Use exactly the two signs and the closed unit radius."
+  ],
+  "representation": [
+    "The indexed result controls a single loss. It supplies no estimate here for a regularization term or an entire training objective.",
+    "The indexed form unfolds the existing logistic loss."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.logistic_signed_modulus": {
+      "header": "theorem logistic_signed_modulus {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (z : E) (y : ℝ) (hy : y = -1 ∨ y = 1) (s : ℝ) :\n    smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (-(y * inner ℝ z w)))) univ s ↔\n      ‖z‖^2 / 4 ≤ s",
+      "sha256": "f8377e97b97601abf806d33c6ec5f638c2cc45e3d775219c046849d22e0f9f99"
+    },
+    "BanditRL.OnlineTraining.problem_4_4": {
+      "header": "theorem problem_4_4 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (z : E) (hz : ‖z‖ ≤ 1) (y : ℝ) (hy : y = -1 ∨ y = 1) :\n    smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (-(y * inner ℝ z w)))) univ (1/4)",
+      "sha256": "7e4e6d86f76912b91b66692df531cf98586c79fd4be1e2ccca7b6c43c856b623"
+    },
+    "BanditRL.OnlineTraining.logistic_sample_smooth": {
+      "header": "theorem logistic_sample_smooth {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {N : ℕ} (z : Fin N → E) (y : Fin N → ℝ) (i : Fin N)\n    (hz : ‖z i‖ ≤ 1) (hy : y i = -1 ∨ y i = 1) :\n    smoothRelative (fun w : E => ‖w‖) (fun x => logisticLoss z y x i) univ (1/4)",
+      "sha256": "5d4991f00a7f659704754238986cb16d37a53f20b009e0308bdc31e411293f1a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticModulus.lean": "75f21496aef8500fc5291d76c90fa4b4a80025bfd47bc911a9ddf9646dc2cdf9"
+  },
+  "blind_packet_sha256": "b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33",
+  "packet_digests": [
+    "b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33"
+  ],
+  "reviewed_statement": "theorem logistic_signed_modulus {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (z : E) (y : ℝ) (hy : y = -1 ∨ y = 1) (s : ℝ) :\n    smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (-(y * inner ℝ z w)))) univ s ↔\n      ‖z‖^2 / 4 ≤ s\n\ntheorem problem_4_4 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (z : E) (hz : ‖z‖ ≤ 1) (y : ℝ) (hy : y = -1 ∨ y = 1) :\n    smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (-(y * inner ℝ z w)))) univ (1/4)\n\ntheorem logistic_sample_smooth {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {N : ℕ} (z : Fin N → E) (y : Fin N → ℝ) (i : Fin N)\n    (hz : ‖z i‖ ≤ 1) (hy : y i = -1 ∨ y i = 1) :\n    smoothRelative (fun w : E => ‖w‖) (fun x => logisticLoss z y x i) univ (1/4)",
+  "correspondence": "The assigned inequality holds for each allowed sample individually."
+}

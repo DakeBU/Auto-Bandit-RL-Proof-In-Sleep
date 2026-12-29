@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Correction to Lemma A.7, moment of the adjusted sum, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a finite horizon. Each increment is measurable at the next time, integrable, conditionally centered given the current information and bounded in magnitude by the same nonnegative b almost surely.",
+    "Bounded martingale differences for a fixed finite horizon.",
+    "Integrable adjusted exponential with expectation at most one."
+  ],
+  "representation": [
+    "Both statements are components of the deterministic-cap correction. The Markov step works for any pair of real functions satisfying the stated moment condition.",
+    "The full predictable variation is a sum of conditional moments on the original space. Keep it inside the exponential during iteration."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.compensated_moment": {
+      "header": "theorem compensated_moment :\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ) (b : ℝ),\n    0 ≤ b → (∀ i < n, Measurable[F (i+1)] (X i)) →\n    (∀ i < n, Integrable (X i) P ∧ P[X i | F i] =ᵐ[P] (fun _ => 0)) →\n    (∀ i < n, ∀ᵐ w ∂P, |X i w| ≤ b) →\n    let S := fun w => ∑ i ∈ Finset.range n, X i w\n    let V := fun w => ∑ i ∈ Finset.range n, P[fun a => X i a ^ 2 | F i] w\n    ∀ t : ℝ, 0 ≤ t → t*b < 3 →\n    let c := t^2/(2*(1-t*b/3))\n    Integrable (fun w => Real.exp (t*S w-c*V w)) P ∧\n      (∫ w, Real.exp (t*S w-c*V w) ∂P) ≤ 1",
+      "sha256": "552608acba86e687c90ed36e3b7156257ed13f6e825ed0e7c2691f3ec686ac96"
+    },
+    "BanditRLProof.RL.ScalarConcentration.joint_exponential": {
+      "header": "theorem joint_exponential {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (S V : Ω → ℝ) (e v t c : ℝ)\n    (ht : 0 ≤ t) (hc : 0 ≤ c)\n    (hi : Integrable (fun w => Real.exp (t*S w-c*V w)) P)\n    (hm : (∫ w, Real.exp (t*S w-c*V w) ∂P) ≤ 1) :\n    P.real {w | e ≤ S w ∧ V w ≤ v} ≤ Real.exp (-t*e+c*v)",
+      "sha256": "4e6861d197efc1b37b34d59f8c0ab8f311c019dc30b6c1c0fd70076a4e59517c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CompensatedSum.lean": "b31d5c9dff32102c3440df23c260911b12af7c03a43166f181dcf5a27fc6c334"
+  },
+  "blind_packet_sha256": "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8",
+  "packet_digests": [
+    "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8"
+  ],
+  "reviewed_statement": "def integratedTarget : Prop :=\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ) (b : ℝ),\n    0 ≤ b → (∀ i < n, Measurable[F (i+1)] (X i)) →\n    (∀ i < n, Integrable (X i) P ∧ P[X i | F i] =ᵐ[P] (fun _ => 0)) →\n    (∀ i < n, ∀ᵐ w ∂P, |X i w| ≤ b) →\n    let S := fun w => ∑ i ∈ Finset.range n, X i w\n    let V := fun w => ∑ i ∈ Finset.range n, P[fun a => X i a ^ 2 | F i] w\n    ∀ t : ℝ, 0 ≤ t → t*b < 3 →\n    let c := t^2/(2*(1-t*b/3))\n    Integrable (fun w => Real.exp (t*S w-c*V w)) P ∧\n      (∫ w, Real.exp (t*S w-c*V w) ∂P) ≤ 1",
+  "correspondence": "Two auxiliary results for the deterministic-cap correction. Neither is an unconditional tail statement with a random upper bound."
+}

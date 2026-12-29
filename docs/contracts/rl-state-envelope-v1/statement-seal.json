@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Value bounds used in the proof of Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+    "An arbitrary deterministic point start suffices for evaluation."
+  ],
+  "representation": [
+    "The range uses rewards between zero and one. Other reward scales need their own endpoints.",
+    "Use the existing normalized kernel and unnormalized return."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.start_at_point": {
+      "header": "theorem start_at_point {S : Type*} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S]\n    (s : S) (v : S → ℝ) :\n    primalCost (Measure.dirac s) v = v s",
+      "sha256": "8c9b13b4c5c03aec37acaa4909f0c46d69a54ab9a786e09a58b27e799284fae2"
+    },
+    "BanditRLProof.PolicyGradient.state_interval": {
+      "header": "theorem state_interval {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (s : S) :\n    stateValue P π r γ s ∈ Set.Icc 0 ((1-γ)⁻¹)",
+      "sha256": "f87decc4b78968dad59e7cf39f99196ffd4ceee489338cf69c9e827342d21006"
+    },
+    "BanditRLProof.PolicyGradient.advantage_bound": {
+      "header": "theorem advantage_bound {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (x : S × A) :\n    |advantage P r γ π x| ≤ (1-γ)⁻¹",
+      "sha256": "0e6bf7d1a6abd3cba8483a44d37202ea2c410f87331ac278dff1d026dfa66cb7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StateEnvelope.lean": "19b4b7bfa771bb2707254acf3fde2c0cb95ad1ffdad745a0f74f85fd6b29a455"
+  },
+  "blind_packet_sha256": "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047",
+  "packet_digests": [
+    "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047"
+  ],
+  "reviewed_statement": "theorem start_at_point {S : Type*} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S]\n    (s : S) (v : S → ℝ) :\n    primalCost (Measure.dirac s) v = v s\n\ntheorem state_interval {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (s : S) :\n    stateValue P π r γ s ∈ Set.Icc 0 ((1-γ)⁻¹)\n\ntheorem advantage_bound {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (x : S × A) :\n    |advantage P r γ π x| ≤ (1-γ)⁻¹",
+  "correspondence": "The bounds hold for all stationary policies."
+}

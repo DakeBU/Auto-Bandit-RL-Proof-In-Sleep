@@ -1,0 +1,172 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FILTERED-TILTS-20261222",
+  "route": "reinforcement-learning/appendix-a/filtered-tilts",
+  "frontier_cell": "rl-filtered-tilts",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem A.5, iteration over finitely many increments, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "target": "Prove the fixed-parameter sum inequality for any finite horizon and retain all exponential moments.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FilteredTilts.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.ScalarConcentration.prefix_measurable",
+    "BanditRLProof.RL.ScalarConcentration.filtered_tilts"
+  ],
+  "source_assumptions": [
+    "Fix a natural-number filtration and a deterministic horizon n. For i below n, the real increment Xᵢ is measurable at i+1 and has all exponential moments. At one common real parameter t, its conditional exponential moment given time i is at most exp(aᵢ) almost surely.",
+    "Every increment i below n is measurable at i+1.",
+    "Measurable increments with all exponential moments and conditional bounds at the same tilt."
+  ],
+  "representation": [
+    "This argument uses a deterministic horizon. It does not assert a uniform bound over time.",
+    "Use indices i below n with observation at time i+1 and conditioning at time i. At this stage the tilt is fixed and the log bounds are deterministic real numbers."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked ConcentrationFixedMGF, ConcentrationConditionalMGF, the scalar proxy interface, conditional expectation pull-out rules and the Mathlib kernel approach. The existing fixed-tilt kernel iteration assumes a separate unconditional starting increment and a globally adapted family. The direct tower argument requires neither."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.conditional_tilt",
+      "Finset.measurable_fun_sum",
+      "Finset.sum_range_succ",
+      "BanditRLProof.Concentration.HasMGFUpperBoundAt"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.prefix_measurable",
+      "BanditRLProof.RL.ScalarConcentration.filtered_tilts"
+    ],
+    "known_consumers": [
+      "Tests.FilteredTiltsCanary.two_increments",
+      "Tests.FilteredTiltsCanary.previous_two",
+      "BanditRLProof.RL.ScalarConcentration.filtered_proxy"
+    ],
+    "planned_consumers": [
+      "Collect a variance proxy, or apply the fixed-parameter estimate to increments with compensating terms."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Start with the empty sum and use monotonicity of the filtration before each conditional step."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-filtered-tilts",
+    "blind_decoder": "Independent neutral_o read the neutral packet and then AR35b with both imported structures expanded. The sum retains exponential integrability for all parameters. Its numerical log bound at one common parameter is the sum of deterministic real log bounds. Packet SHA256 values 71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24",
+    "source_reviewer": "Independent dual_source read the June 27, 2026 RL draft p. 190 before comparing the reconstruction with the statements. Accepted for the stated finite horizon and conditioning convention.",
+    "remaining_semantic_delta": "This argument uses a deterministic horizon. It does not assert a uniform bound over time. Use indices i below n with observation at time i+1 and conditioning at time i. At this stage the tilt is fixed and the log bounds are deterministic real numbers."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The argument conditions and integrates on the original probability space, without a reduction to another learning model.",
+    "focus_targets": [
+      "BanditRLProof.RL.ScalarConcentration.prefix_measurable",
+      "BanditRLProof.RL.ScalarConcentration.filtered_tilts"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Add conditional bounds one step at a time",
+    "banditrlwiki": "no-change-with-reason: the scalar estimates reuse concentration bounds on the original probability space without a change of learning model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The result is a fixed-horizon estimate with deterministic budgets.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FilteredTilts",
+      "python -B -m unittest tools.test_book_registry",
+      "Test the first two increments with two unit budgets, and the measurability of the prefix at time two."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FilteredTilts.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-filtered-tilts:71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24"
+      ],
+      "expected_information_gain": "Prove the fixed-parameter sum inequality for any finite horizon and retain all exponential moments.",
+      "shared_verified_context_digest": "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "All past observation times precede the new increment.",
+      "selection_reason": "Start with the empty sum and use monotonicity of the filtration before each conditional step."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem A.5, iteration over finitely many increments",
+        "Independent sums in Lemma A.4"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.ScalarConcentration.prefix_measurable",
+        "BanditRLProof.RL.ScalarConcentration.filtered_tilts"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

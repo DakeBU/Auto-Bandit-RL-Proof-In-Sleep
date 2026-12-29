@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Coverage needed for the comparison in Theorem 10.8, printed p. 127 / PDF p. 139",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a finite discounted process and a probability start. A stationary comparator can assign zero probability to individual actions. The reference policy is softmax with finite logits.",
+    "A common probability start is sufficient. A more general start needs its own coverage premise."
+  ],
+  "representation": [
+    "This is a statement about positive mass. It supplies neither a uniform probability lower bound nor a return estimate.",
+    "This applies to stationary Markov action kernels."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.softmax_flow_support": {
+      "header": "theorem softmax_flow_support {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) (μ : Measure S)\n    (hi : ∀ s, 0 < μ.real {s} → 0 < policyVisits P ρ γ θ s)\n    (d : S × A → ℝ) (hd : inPoly P γ μ d) (s : S) (hs : 0 < visits d s) :\n    0 < policyVisits P ρ γ θ s",
+      "sha256": "7f52be227ec9667d6965ea204c24e4955b71576289776cd22130c74a249fd0c3"
+    },
+    "BanditRLProof.PolicyGradient.comparator_visits_supported": {
+      "header": "theorem comparator_visits_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ)\n    (π : Kernel S A) [IsMarkovKernel π]\n    (s : S) (hs : 0 < visits (planMass P γ ρ π) s) :\n    0 < policyVisits P ρ γ θ s",
+      "sha256": "aaa12e7bc4adb25c724f3acf24c8082ea0bd9da3271fb48176bbc604bee35d6e"
+    },
+    "BanditRLProof.PolicyGradient.softmax_visit_iff": {
+      "header": "theorem softmax_visit_iff {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) (w : S → A → ℝ) (s : S) :\n    0 < policyVisits P ρ γ θ s ↔ 0 < policyVisits P ρ γ w s",
+      "sha256": "39acccaf1c0aaeb24ef5b516ed9eefe582a01842cbb46a56bc6fc5449a33d3b6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ComparatorVisits.lean": "fd0dfd5f148a0061d638a8308048402269fb9a69797fc00e3ce9de76f8b1c67b"
+  },
+  "blind_packet_sha256": "6a417c95225832fbee7797c05718bd0266a1fb6f28d67e33f8e83fe3d0915bb0",
+  "packet_digests": [
+    "6a417c95225832fbee7797c05718bd0266a1fb6f28d67e33f8e83fe3d0915bb0"
+  ],
+  "reviewed_statement": "theorem softmax_flow_support {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) (μ : Measure S)\n    (hi : ∀ s, 0 < μ.real {s} → 0 < policyVisits P ρ γ θ s)\n    (d : S × A → ℝ) (hd : inPoly P γ μ d) (s : S) (hs : 0 < visits d s) :\n    0 < policyVisits P ρ γ θ s\n\ntheorem comparator_visits_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ)\n    (π : Kernel S A) [IsMarkovKernel π]\n    (s : S) (hs : 0 < visits (planMass P γ ρ π) s) :\n    0 < policyVisits P ρ γ θ s\n\ntheorem softmax_visit_iff {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (θ : S → A → ℝ) (w : S → A → ℝ) (s : S) :\n    0 < policyVisits P ρ γ θ s ↔ 0 < policyVisits P ρ γ w s",
+  "correspondence": "This supplies a premise for convergence."
+}

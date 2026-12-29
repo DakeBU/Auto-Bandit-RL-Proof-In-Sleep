@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The radius exercise in Example 4.12, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite family of real data losses on a real inner product space. The same quadratic penalty is added to each component. The coefficient is positive for the localization and existence results.",
+    "Use nonnegativity everywhere and the cap only at zero."
+  ],
+  "representation": [
+    "A ball containing a sublevel need not consist entirely of points in that sublevel.",
+    "The comparison set is an actual domain usable by the projection algorithm."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.penalty_membership": {
+      "header": "theorem penalty_membership {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (x : E) :\n    x ∈ (penaltyBall (E := E) μ).carrier ↔ ‖x‖ ≤ Real.sqrt (2 / μ)",
+      "sha256": "1ab574099fb1d25a8fd39d7df7a44a951232215ecba2e852528032d00f294370"
+    },
+    "BanditRL.OnlineTraining.penalty_start": {
+      "header": "theorem penalty_start {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (μ : ℝ) :\n    (0 : E) ∈ (penaltyBall (E := E) μ).carrier",
+      "sha256": "9de9c02de6097f833af1ad0c30532268e0b3c0171a0ba8fa41f31953e8c1dc06"
+    },
+    "BanditRL.OnlineTraining.penalty_sublevel": {
+      "header": "theorem penalty_sublevel {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hn : ∀ x, 0 ≤ empirical f x) (hz : empirical f 0 ≤ 1) (x : E)\n    (hx : empirical (penaltySample μ f) x ≤ empirical (penaltySample μ f) 0) :\n    x ∈ (penaltyBall (E := E) μ).carrier",
+      "sha256": "199ee7e4e833972a64090c4860bdcc06ced86fdbdccf12b32b96fda509ce5e5c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePenaltyBall.lean": "4b9d0d558d129a91834c8a3d8443b9323960b5156a4a728c68316e730182b3b2"
+  },
+  "blind_packet_sha256": "31a42d90a7dddbdb4243bd24cd3badbac8349c0e35312f81cb94dc8a32eab084",
+  "packet_digests": [
+    "31a42d90a7dddbdb4243bd24cd3badbac8349c0e35312f81cb94dc8a32eab084"
+  ],
+  "reviewed_statement": "theorem penalty_membership {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (x : E) :\n    x ∈ (penaltyBall (E := E) μ).carrier ↔ ‖x‖ ≤ Real.sqrt (2 / μ)\n\ntheorem penalty_start {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (μ : ℝ) :\n    (0 : E) ∈ (penaltyBall (E := E) μ).carrier\n\ntheorem penalty_sublevel {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hn : ∀ x, 0 ≤ empirical f x) (hz : empirical f 0 ≤ 1) (x : E)\n    (hx : empirical (penaltySample μ f) x ≤ empirical (penaltySample μ f) 0) :\n    x ∈ (penaltyBall (E := E) μ).carrier",
+  "correspondence": "The data cap and positivity of the penalty are genuine conditions."
+}

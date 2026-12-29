@@ -1,0 +1,213 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-STATIONARY-EVALUATION-20261220",
+  "route": "reinforcement-learning/chapter-1/stationary-policy-evaluation",
+  "frontier_cell": "rl-stationary",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft of June 27, 2026, SHA-256 0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+    "anchor": "Section 1.1.2, Lemma 1.4, Corollary 1.5 and Lemma 1.6, printed pp. 5–6. Model and values on pp. 3–4.",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
+  },
+  "target": "Construct infinite stationary Markov trajectories and derive Bellman consistency, the inverse formula and the law of a discounted visit from a forced pair.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/DiscountedPath.lean",
+    "BanditRLProof/RL/DiscountedReturn.lean",
+    "BanditRLProof/RL/DiscountedResolvent.lean",
+    "BanditRLProof/RL/StationaryValues.lean",
+    "BanditRLProof/RL/FiniteStationary.lean",
+    "BanditRLProof/RL/BoundedChain.lean",
+    "BanditRLProof/RL/DiscountedOccupancy.lean",
+    "BanditRLProof/RL/StationaryOccupancy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/readings.json",
+    "website/content/highlights.json",
+    "website/scripts/build_site.py"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.stationary_consistency",
+    "BanditRLProof.DiscountedRL.deterministic_consistency",
+    "BanditRLProof.DiscountedRL.stationary_resolvent",
+    "BanditRLProof.DiscountedRL.countable_stationary_resolvent",
+    "BanditRLProof.DiscountedRL.finite_stationary_occupation",
+    "BanditRLProof.DiscountedRL.countable_stationary_occupation"
+  ],
+  "source_assumptions": [
+    "S is countable.",
+    "A is finite.",
+    "State and action singletons are measurable.",
+    "P is a Markov kernel from pairs to states.",
+    "The policy is a stationary Markov kernel from states to actions.",
+    "The deterministic pair reward is nonnegative.",
+    "The reward is at most one.",
+    "The discount is nonnegative.",
+    "The discount is strictly below one."
+  ],
+  "representation": [
+    "Finite matrices require finite S and decidable equality on the factors.",
+    "On countable pair spaces use discrete topology to present all bounded real functions."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "new_shared",
+    "searched_existing": [
+      "trajMeasure and discounted memory and declaration searches, FiniteHorizonPolicy, CUCBTrajectory, mathlib stochastic matrices and operator norms."
+    ],
+    "reused_declarations": [
+      "ProbabilityTheory.Kernel.trajMeasure",
+      "ProbabilityTheory.Kernel.map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure",
+      "Matrix.mulVec_injective_iff_isUnit",
+      "MeasureTheory.hasSum_integral_of_summable_integral_norm",
+      "isUnit_one_sub_of_norm_lt_one"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.marginal_shift",
+      "BanditRLProof.DiscountedRL.expected_hasSum",
+      "BanditRLProof.DiscountedRL.expected_step",
+      "BanditRLProof.DiscountedRL.expected_resolvent",
+      "BanditRLProof.DiscountedRL.occupancy_real"
+    ],
+    "known_consumers": [
+      "BanditRLProof.DiscountedRL.stationary_consistency",
+      "BanditRLProof.DiscountedRL.deterministic_consistency",
+      "BanditRLProof.DiscountedRL.stationary_resolvent",
+      "BanditRLProof.DiscountedRL.countable_stationary_resolvent",
+      "BanditRLProof.DiscountedRL.finite_stationary_occupation",
+      "BanditRLProof.DiscountedRL.countable_stationary_occupation"
+    ],
+    "planned_consumers": [
+      "Discounted performance differences and policy improvement."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Finite backward induction cannot supply an infinite-horizon trajectory law. Reuse the prefix projection and integrate the geometric series once for value and occupancy."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex stationary evaluation formalizer",
+    "blind_decoder": "Independent blind_path reconstruction of the two neutral packets 3f00819c7fb484e78703899cfd4d7f5bbedd1e046d0b853b299aef780acbe584 and 2c55faa52b4d83f3db031c08c88e76e62e7fe0014c8f502c4024307659b5c0e5",
+    "source_reviewer": "Independent rl_source review against printed pp. 3–6, including a separate review of the bounded operator interpretation.",
+    "remaining_semantic_delta": "The finite specialization uses the printed rank argument. On countably infinite states the proof instead inverts a bounded operator by the convergent geometric series. Pointwise forced starts define even zero-probability pairs."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The pair kernel, matrix and bounded operator represent one fixed-policy model. No transport across settings is established.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.stationary_consistency",
+      "BanditRLProof.DiscountedRL.deterministic_consistency",
+      "BanditRLProof.DiscountedRL.stationary_resolvent",
+      "BanditRLProof.DiscountedRL.countable_stationary_resolvent",
+      "BanditRLProof.DiscountedRL.finite_stationary_occupation",
+      "BanditRLProof.DiscountedRL.countable_stationary_occupation"
+    ],
+    "visual_review": "Local chapter and formula disclosures inspected at phone and desktop widths. Formal graph identity is distinct from teaching links.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: RL Section 1.1.2 has an owned reading route and the finite-horizon route remains shared.",
+    "banditrlwiki": "no-change-with-reason: no bandit comparison setting changed.",
+    "results_ledger": "no-change-with-reason: the new stationary reading does not close an existing Bandit milestone.",
+    "roadmap": "no-change-with-reason: the fixed-policy equations do not certify a control or regret frontier.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/readings.json",
+      "website/content/highlights.json",
+      "website/scripts/build_site.py"
+    ]
+  },
+  "truth_boundary": "Stationary randomized and deterministic policies with bounded deterministic rewards. Optimizing over all adaptive policies is separate.",
+  "verification": {
+    "focused_checks": [
+      "lake build BanditRLProof.RL.StationaryOccupancy Tests.DiscountedRL",
+      "Zero discount, forced action of zero policy mass, countably many states, arbitrary Bernoulli start and nonsymmetric finite matrix."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI statement and source review. No human study or proof-body review.",
+    "test_paths": [
+      "Tests/DiscountedRL.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local proof development and independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": true,
+      "status": "completed",
+      "reason": "Retained the finite proof and added a bounded-operator proof after the source review. The zero-discount test uses the direct time-zero series.",
+      "promoted_fragments": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.deterministic_consistency",
+        "BanditRLProof.DiscountedRL.stationary_resolvent",
+        "BanditRLProof.DiscountedRL.countable_stationary_resolvent",
+        "BanditRLProof.DiscountedRL.finite_stationary_occupation",
+        "BanditRLProof.DiscountedRL.countable_stationary_occupation"
+      ],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "stationary:2c55faa52b4d83f3db031c08c88e76e62e7fe0014c8f502c4024307659b5c0e5"
+      ],
+      "expected_information_gain": "One path-law construction powers every specialization.",
+      "shared_verified_context_digest": "3f00819c7fb484e78703899cfd4d7f5bbedd1e046d0b853b299aef780acbe584"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "The countable extension followed review of the finite theorem.",
+      "canonical_route": "Projection, dominated integration, residual inversion, singleton testing.",
+      "selection_reason": "Fixed-pair initialization includes zero-mass events."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 6,
+      "exposition_evidence": "Six source and proof disclosures plus an executable off-policy example. Independent reader validation remains open.",
+      "source_expansion_nodes": [
+        "Lemma 1.4",
+        "Corollary 1.5",
+        "Lemma 1.6"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.stationary_consistency",
+        "BanditRLProof.DiscountedRL.deterministic_consistency",
+        "BanditRLProof.DiscountedRL.stationary_resolvent",
+        "BanditRLProof.DiscountedRL.countable_stationary_resolvent",
+        "BanditRLProof.DiscountedRL.finite_stationary_occupation",
+        "BanditRLProof.DiscountedRL.countable_stationary_occupation"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

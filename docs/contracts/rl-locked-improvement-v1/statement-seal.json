@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "An evaluation law on an unvisited state, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Start at the uniform table in the two absorbing states. Use the first state for the gradient, the second for evaluation, discount one half and step log two. The update applies any linear map to that gradient.",
+    "The proposed normalizer is evaluated on the same initial advantages."
+  ],
+  "representation": [
+    "These are derived counterexamples to the unrestricted row and evaluation claims. They leave the original-law rate open.",
+    "The two laws are distinct point masses."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.locked_partition": {
+      "header": "theorem locked_partition (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) :\n    rowPartition (0 : Bool → ℝ) (lockedAdv P true) (Real.log 2 / (1-1/2)) = 5/4",
+      "sha256": "f26ba5304adfbe7deb42b240d89f6849738b6e103f73e4cec1b979d2d53ad575"
+    },
+    "BanditRLProof.PolicyGradient.locked_policy_obstruction": {
+      "header": "theorem locked_policy_obstruction (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1)\n    (L : EuclideanSpace ℝ (Bool × Bool) →ₗ[ℝ] EuclideanSpace ℝ (Bool × Bool)) :\n    let c : ℝ := Real.log 2 / (1-1/2)\n    let z := preconditionedTableStep (logitReturn P (Measure.dirac false) (1/2) lockedPay) L (Real.log 2) 0\n    let Z := rowPartition (0 : Bool → ℝ) (lockedAdv P true) c\n    softmaxProbability (z true) true = 1/2 ∧\n      softmaxProbability (0 : Bool → ℝ) true * Real.exp (c * lockedAdv P true true) / Z = 4/5",
+      "sha256": "7ef58f2b7621748edb5f32c1b916f55fa79813d260708190dbd0e77f785dfca5"
+    },
+    "BanditRLProof.PolicyGradient.locked_improvement_obstruction": {
+      "header": "theorem locked_improvement_obstruction (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1)\n    (L : EuclideanSpace ℝ (Bool × Bool) →ₗ[ℝ] EuclideanSpace ℝ (Bool × Bool)) :\n    let η := Real.log 2\n    let μ := Measure.dirac true\n    let Z := fun s => rowPartition (0 : Bool → ℝ) (lockedAdv P s) (η / (1-1/2))\n    let z := preconditionedTableStep (logitReturn P (Measure.dirac false) (1/2) lockedPay) L (Real.log 2) 0\n    logitReturn P μ (1/2) lockedPay z - logitReturn P μ (1/2) lockedPay 0 <\n      (1-1/2) / η * (∑ s, μ.real {s} * Real.log (Z s))",
+      "sha256": "dc8efc43a1d730a6c5a4e765eaea840d31fe3dd4ac3a0d2d4b9fefa5fcd36853"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LockedImprovement.lean": "65e4ba80e619758870857c3ce4b137c6161179b6d1a5d92e62e0bbce320b5cea"
+  },
+  "blind_packet_sha256": "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169",
+  "packet_digests": [
+    "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169"
+  ],
+  "reviewed_statement": "theorem locked_partition (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1) :\n    rowPartition (0 : Bool → ℝ) (lockedAdv P true) (Real.log 2 / (1-1/2)) = 5/4\n\ntheorem locked_policy_obstruction (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1)\n    (L : EuclideanSpace ℝ (Bool × Bool) →ₗ[ℝ] EuclideanSpace ℝ (Bool × Bool)) :\n    let c : ℝ := Real.log 2 / (1-1/2)\n    let z := preconditionedTableStep (logitReturn P (Measure.dirac false) (1/2) lockedPay) L (Real.log 2) 0\n    let Z := rowPartition (0 : Bool → ℝ) (lockedAdv P true) c\n    softmaxProbability (z true) true = 1/2 ∧\n      softmaxProbability (0 : Bool → ℝ) true * Real.exp (c * lockedAdv P true true) / Z = 4/5\n\ntheorem locked_improvement_obstruction (P : Kernel (Bool × Bool) Bool) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac x.1)\n    (L : EuclideanSpace ℝ (Bool × Bool) →ₗ[ℝ] EuclideanSpace ℝ (Bool × Bool)) :\n    let η := Real.log 2\n    let μ := Measure.dirac true\n    let Z := fun s => rowPartition (0 : Bool → ℝ) (lockedAdv P s) (η / (1-1/2))\n    let z := preconditionedTableStep (logitReturn P (Measure.dirac false) (1/2) lockedPay) L (Real.log 2) 0\n    logitReturn P μ (1/2) lockedPay z - logitReturn P μ (1/2) lockedPay 0 <\n      (1-1/2) / η * (∑ s, μ.real {s} * Real.log (Z s))",
+  "correspondence": "The sign of the log normalizer is not in dispute."
+}

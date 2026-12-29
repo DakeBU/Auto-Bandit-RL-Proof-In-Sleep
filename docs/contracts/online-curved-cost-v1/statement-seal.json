@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.3, the explicit logarithmic estimate, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take μ positive, s and M nonnegative and write G for a bound on the support norms. The scalar regret is the played sum Z minus M. Suppose it is no greater than the weighted sum of squared support sizes.",
+    "All constants are explicit."
+  ],
+  "representation": [
+    "The bound controls signed regret from above. It gives an additive constant at zero loss.",
+    "The loss argument can be smaller than one only in the finite estimate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.curved_log_cost": {
+      "header": "theorem curved_log_cost (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s) (G M : ℝ) (hM : 0 ≤ M)\n    (T : ℕ) (c z : ℕ → ℝ) (hz : ∀ t < T, 0 ≤ z t)\n    (hg : ∀ t < T, c t ^ 2 ≤ G^2) (he : ∀ t < T, c t ^ 2 ≤ 2*s*z t)\n    (hr : (∑ t ∈ range T, z t) - M ≤ (∑ t ∈ range T, c t ^ 2 / (2*μ*((t:ℝ)+1)))) :\n    (∑ t ∈ range T, z t) - M ≤ curvedLogBound μ s G M",
+      "sha256": "ac4b50e00e41019945e8448edbf4f57623715eebc9df53637c400d5ee4158b5e"
+    },
+    "BanditRL.OnlineSubgradientPolicy.curved_log_order": {
+      "header": "theorem curved_log_order (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s) (G M : ℝ) (hM : 1 ≤ M) :\n    curvedLogBound μ s G M ≤\n      ((curvedLogBound μ s G 0 / Real.log 2 + G^2/μ) * Real.log (1+M))",
+      "sha256": "8ed7b0c79fc9a4292b4394392ab7bd757d6842d6a80a5f1bdfbb7e59057e0759"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineCurvedCost.lean": "a6a3c7f0cd63e53d84239376da73d3d34b372155d22a4144cbe84426e46e6b3e"
+  },
+  "blind_packet_sha256": "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5",
+  "packet_digests": [
+    "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5"
+  ],
+  "reviewed_statement": "theorem curved_log_cost (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s) (G M : ℝ) (hM : 0 ≤ M)\n    (T : ℕ) (c z : ℕ → ℝ) (hz : ∀ t < T, 0 ≤ z t)\n    (hg : ∀ t < T, c t ^ 2 ≤ G^2) (he : ∀ t < T, c t ^ 2 ≤ 2*s*z t)\n    (hr : (∑ t ∈ range T, z t) - M ≤ (∑ t ∈ range T, c t ^ 2 / (2*μ*((t:ℝ)+1)))) :\n    (∑ t ∈ range T, z t) - M ≤ curvedLogBound μ s G M\n\ntheorem curved_log_order (μ s : ℝ) (hm : 0 < μ) (hs : 0 ≤ s) (G M : ℝ) (hM : 1 ≤ M) :\n    curvedLogBound μ s G M ≤\n      ((curvedLogBound μ s G 0 / Real.log 2 + G^2/μ) * Real.log (1+M))",
+  "correspondence": "The finite and asymptotic estimates have different domains."
+}

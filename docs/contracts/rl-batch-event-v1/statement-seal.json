@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.14, measurability of the common accuracy test, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A history space, an observation space and candidate-indexed losses and target means. A single tolerance is used at the chosen stage.",
+    "Countable candidate type, measurable individual losses and measurable target means as functions of history."
+  ],
+  "representation": [
+    "This result supplies a measurability criterion. The mass of the event comes from the rate assumption.",
+    "Use the actual set of history and batch pairs passing every candidate constraint. Treat joint measurability as explicit for arbitrary hypothesis classes."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.batch_event": {
+      "header": "theorem batch_event :\n  ∀ {G Y Z : Type*} [MeasurableSpace Y] [MeasurableSpace Z] [Countable G]\n    (m : ℕ) (L : G → Z → ℝ) (a : Y → G → ℝ) (b : ℝ),\n    (∀ g, Measurable (L g)) → (∀ g, Measurable (fun y => a y g)) →\n    MeasurableSet (batchEvent m L a b)",
+      "sha256": "bc6bea83ff986ba948bf0f5a16b819bbfebdc8ea5158e4c47b83f1e1ec89aaa6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BatchEvent.lean": "1751c8f491ca08d7875297acb72f4ff42b01dd2ebdf8fb71eede2d77cf7c97d5"
+  },
+  "blind_packet_sha256": "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863",
+  "packet_digests": [
+    "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863"
+  ],
+  "reviewed_statement": "def batchEvent {G Y Z : Type*} (m : ℕ) (L : G → Z → ℝ)\n    (a : Y → G → ℝ) (b : ℝ) : Set (Y × (Fin m → Z)) :=\n  {p | ∀ g, |batchMean (L g) p.2 - a p.1 g| ≤ b}\n\ndef batchEventTarget : Prop :=\n  ∀ {G Y Z : Type*} [MeasurableSpace Y] [MeasurableSpace Z] [Countable G]\n    (m : ℕ) (L : G → Z → ℝ) (a : Y → G → ℝ) (b : ℝ),\n    (∀ g, Measurable (L g)) → (∀ g, Measurable (fun y => a y g)) →\n    MeasurableSet (batchEvent m L a b)",
+  "correspondence": "A sufficient measurability check. Arbitrary uncountable intersections are outside this argument."
+}

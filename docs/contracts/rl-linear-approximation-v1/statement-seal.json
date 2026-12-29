@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.8, the rate in the algorithm data space, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take any family of weight sequences with a common weight and score cap before the horizon. Set each terminal weight to zero.",
+    "Nonempty actions, measurable unit-bounded features, the completeness contract, bounded stage weights and scores and zero terminal weights."
+  ],
+  "representation": [
+    "This statistical statement needs no choice of policy, initial law or realizing candidate.",
+    "Choose the weights at the active date and its successor. At the horizon impose the zero vector. Reassociate the algorithmic triples by a measurable map."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.linear_approximation": {
+      "header": "theorem linear_approximation :\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (H d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n    (w : F → ℕ → EuclideanSpace ℝ (Fin d)),\n    0 ≤ R → Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → boundedBackups M H φ R T →\n    (∀ g, w g H = 0) → (∀ g h, h < H → ‖w g h‖ ≤ R) →\n    let Q := fun g h => table (fun y => (φ y).ofLp) (w g h).ofLp\n    (∀ g h, h < H → ∀ x, |Q g h x| ≤ (H:ℝ)) →\n    uniformRate H (scoreFamily M H Q) (fun m p => qRadius d m R H p)",
+      "sha256": "4e8791f22ce78bcc1092f7fe05006a02efc64d829bf0c72204dd2c984de56c1b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearApproximation.lean": "dc2eff0969320d9cf21310526504f93b9e12fd360202037aa888a895d30dd930"
+  },
+  "blind_packet_sha256": "fefd6fe89b8c278832d198a565dcbcc5fb11e0801f53c77fee23774cb7f602ae",
+  "packet_digests": [
+    "fefd6fe89b8c278832d198a565dcbcc5fb11e0801f53c77fee23774cb7f602ae"
+  ],
+  "reviewed_statement": "def linearApproxTarget : Prop :=\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (H d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n    (w : F → ℕ → EuclideanSpace ℝ (Fin d)),\n    0 ≤ R → Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → boundedBackups M H φ R T →\n    (∀ g, w g H = 0) → (∀ g h, h < H → ‖w g h‖ ≤ R) →\n    let Q := fun g h => table (fun y => (φ y).ofLp) (w g h).ofLp\n    (∀ g h, h < H → ∀ x, |Q g h x| ≤ (H:ℝ)) →\n    uniformRate H (scoreFamily M H Q) (fun m p => qRadius d m R H p)",
+  "correspondence": "No simultaneous event across dates has yet been claimed."
+}

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 10.3 with the positive-step convention made explicit, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite tabular softmax policies, exact gradients of discounted returns, rewards in the unit interval, arbitrary initial logits and a fixed full-support training law. The step is positive and at most one eighth of the cubed discount gap.",
+    "Strict positivity is explicit. The displayed ceiling remains included."
+  ],
+  "representation": [
+    "The book prints an upper bound. This result states the positive-step convention explicitly and retains that ceiling. It gives no rate or convergence statement for the logits or policies.",
+    "The return derivative drives the actual trajectory. Values are compared with the full-history supremum."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.covered_limit_nonpos": {
+      "header": "theorem covered_limit_nonpos {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (he : 0 < η) (θ : S → A → ℝ) (s : S) (hs : 0 < μ.real {s}) (a : A) (v : ℝ) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    Tendsto (fun t => advantage P r γ (softmaxTable (z t)) (s,a)) atTop (𝓝 v) → v ≤ 0",
+      "sha256": "6eab4f12186541bcac08bca0428cd159781675968c0d72fabdad8c2f7cfcc912"
+    },
+    "BanditRLProof.PolicyGradient.theorem_10_3": {
+      "header": "theorem theorem_10_3 {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (he : η ∈ Set.Ioc 0 ((1-γ)^3/8)) (θ : S → A → ℝ) (hμ : ∀ s, 0 < μ.real {s}) (s : S) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    Tendsto (fun t => stateValue P (softmaxTable (z t)) r γ s) atTop (𝓝 (topV P r γ s))",
+      "sha256": "376ae02c16634fc13e4586204e07969d3b2e2dd3094bcb25b68a563913046cc5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SoftmaxConvergence.lean": "b55071c5eede9384d890c1b93fb03b48a48ee14ad8f35e8b27fd07a6566baaf9"
+  },
+  "blind_packet_sha256": "859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e",
+  "packet_digests": [
+    "859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e"
+  ],
+  "reviewed_statement": "theorem covered_limit_nonpos {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (he : 0 < η) (θ : S → A → ℝ) (s : S) (hs : 0 < μ.real {s}) (a : A) (v : ℝ) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    Tendsto (fun t => advantage P r γ (softmaxTable (z t)) (s,a)) atTop (𝓝 v) → v ≤ 0\n\ntheorem theorem_10_3 {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (he : η ∈ Set.Ioc 0 ((1-γ)^3/8)) (θ : S → A → ℝ) (hμ : ∀ s, 0 < μ.real {s}) (s : S) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    Tendsto (fun t => stateValue P (softmaxTable (z t)) r γ s) atTop (𝓝 (topV P r γ s))",
+  "correspondence": "The source omits this proof. The zero-step reading has its own counterexample."
+}

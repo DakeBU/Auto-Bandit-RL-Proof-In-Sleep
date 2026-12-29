@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.1, recurrence for the absolute walk, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let Aₙ denote the mean absolute position after n independent fair signs. At the full position S of a word of length n plus one, the central difference D(S) converts S into its magnitude when multiplied by S.",
+    "The one-sign calculation has the same expectation at every coordinate."
+  ],
+  "representation": [
+    "Monotonicity is weak. Consecutive means can be equal.",
+    "Finite means allow an exchange of summation without integrability conditions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.walk_absolute_contribution": {
+      "header": "theorem walk_absolute_contribution (n : ℕ) (i : Fin (n+1)) :\n    cubeMean (n+1) (fun w => signedOutcome (w i) * walkSlope (walkSum w)) =\n      walkAbs (n+2) - walkAbs n",
+      "sha256": "0cc6108fd29fc867966a1eb23d56c1522b275fce37b96035415631db7be4e098"
+    },
+    "BanditRL.OnlineLower.walk_absolute_recurrence": {
+      "header": "theorem walk_absolute_recurrence (n : ℕ) :\n    walkAbs (n+1) = ((n:ℝ)+1) * (walkAbs (n+2) - walkAbs n)",
+      "sha256": "76f6c9578dc393b0d8f7c0fe77f7f44a9c33023ea3a6538a747b29ee82dae89c"
+    },
+    "BanditRL.OnlineLower.walk_absolute_nonneg": {
+      "header": "theorem walk_absolute_nonneg (n : ℕ) :\n    0 ≤ walkAbs n",
+      "sha256": "d99deedc0771ea9a2e83941c2463d5d4278225796ac74d26710bc40b43264e13"
+    },
+    "BanditRL.OnlineLower.walk_absolute_monotone": {
+      "header": "theorem walk_absolute_monotone (n : ℕ) :\n    walkAbs n ≤ walkAbs (n+1)",
+      "sha256": "9595e58c7dc0021a5b4e9b39f85977a2054d7a38deb4bc92b9c7f20dd2dc5be1"
+    },
+    "BanditRL.OnlineLower.walk_absolute_initial": {
+      "header": "theorem walk_absolute_initial :\n    walkAbs 0 = 0 ∧ walkAbs 1 = 1",
+      "sha256": "815b8a3d7da36a5a28028786f225ed662b6a4e2adc876aaf344154adc5ccca8a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWalkRecurrence.lean": "4c6bb87625bcab4eb4f538245eaac3ca153a16c9de3d9a44ec663d265a363a81"
+  },
+  "blind_packet_sha256": "2fbd425ad8e722a0ae6e4d3afd64a8977fc1b8fc1d1b25a070c3b6539a3e9f6c",
+  "packet_digests": [
+    "2fbd425ad8e722a0ae6e4d3afd64a8977fc1b8fc1d1b25a070c3b6539a3e9f6c"
+  ],
+  "reviewed_statement": "theorem walk_absolute_contribution (n : ℕ) (i : Fin (n+1)) :\n    cubeMean (n+1) (fun w => signedOutcome (w i) * walkSlope (walkSum w)) =\n      walkAbs (n+2) - walkAbs n\n\ntheorem walk_absolute_recurrence (n : ℕ) :\n    walkAbs (n+1) = ((n:ℝ)+1) * (walkAbs (n+2) - walkAbs n)\n\ntheorem walk_absolute_nonneg (n : ℕ) :\n    0 ≤ walkAbs n\n\ntheorem walk_absolute_monotone (n : ℕ) :\n    walkAbs n ≤ walkAbs (n+1)\n\ntheorem walk_absolute_initial :\n    walkAbs 0 = 0 ∧ walkAbs 1 = 1",
+  "correspondence": "The two-step identity uses the length of the current word as its coefficient."
+}

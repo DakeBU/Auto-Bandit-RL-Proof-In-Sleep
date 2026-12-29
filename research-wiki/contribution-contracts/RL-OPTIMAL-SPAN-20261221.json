@@ -1,0 +1,188 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-OPTIMAL-SPAN-20261221",
+  "route": "reinforcement-learning/chapter-3/optimal-span",
+  "frontier_cell": "rl-optimal-span",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 3.4.1, Assumption 3.9 and the distinction from Bellman completeness, printed p. 45 / PDF p. 57",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57"
+  },
+  "target": "Connect the recursive table to attained returns, prove that closure implies representation, and separate these conditions in a finite model.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/OptimalSpan.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.FixedRegression.optimal_meaning",
+    "BanditRLProof.FixedRegression.closure_span",
+    "BanditRLProof.FixedRegression.pair_tables",
+    "BanditRLProof.FixedRegression.pair_shift",
+    "BanditRLProof.FixedRegression.span_gap"
+  ],
+  "source_assumptions": [
+    "Stage-indexed Markov kernels and measurable rewards in the unit interval. Each decision date uses a single coefficient covering all inputs.",
+    "Finite nonempty actions for the attained optimum interpretation. The backward implication from closure is for the recursive tables on nonempty action spaces.",
+    "The separation uses two states, one action, two decision dates and a positive scalar feature."
+  ],
+  "representation": [
+    "Represent the recursive optimal table by a dot product at every date. The finite-action characterization quantifies over every forced history and input pair.",
+    "A one-action reset model separates this assumption from both optimal and fixed-policy closure at the first decision."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the shared calendar recursion, finite-action attainment, policy continuation and optimal closure definitions."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.FixedRegression.closedBackups",
+      "BanditRLProof.FixedRegression.completeFor",
+      "BanditRLProof.FixedRegression.table",
+      "BanditRLProof.StageControl.finite_dates",
+      "BanditRLProof.StageControl.switch_seed"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.FixedRegression.optimal_meaning",
+      "BanditRLProof.FixedRegression.closure_span",
+      "BanditRLProof.FixedRegression.pair_tables",
+      "BanditRLProof.FixedRegression.pair_shift",
+      "BanditRLProof.FixedRegression.span_gap",
+      "BanditRLProof.FixedRegression.optimalSpan",
+      "BanditRLProof.FixedRegression.scalarPair",
+      "BanditRLProof.FixedRegression.resetPair"
+    ],
+    "known_consumers": [
+      "BanditRLProof.FixedRegression.span_gap",
+      "Tests.SpanCanary.shift_floor",
+      "Tests.SpanCanary.shift_exact"
+    ],
+    "planned_consumers": [
+      "Use the difference between realizability and closure when checking sample complexity hypotheses."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate an algebraic implication about recursive tables from the attained maximum in the finite-action model."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-optimal-span",
+    "blind_decoder": "Independent neutral_b recovered the per-date representation, all forced histories, finite-action maximum, implication for the recursion on nonempty actions and the two-state separation. Packet SHA256 values 16137ca1fb0ff6a04a036ae2c8778f034243942042ae9e41ce6cf08fa8553159",
+    "source_reviewer": "Independent rl_source checked the closed backup condition, Definition 3.6 and Assumption 3.9. Accepted all three statements with the finite-action qualification on the attained optimum and no sample lower bound.",
+    "remaining_semantic_delta": "Represent the recursive optimal table by a dot product at every date. The finite-action characterization quantifies over every forced history and input pair. A one-action reset model separates this assumption from both optimal and fixed-policy closure at the first decision."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The separation is witnessed by a scalar regression contradiction. It requires no additional graph construction.",
+    "focus_targets": [
+      "BanditRLProof.FixedRegression.optimal_meaning",
+      "BanditRLProof.FixedRegression.closure_span",
+      "BanditRLProof.FixedRegression.pair_tables",
+      "BanditRLProof.FixedRegression.pair_shift",
+      "BanditRLProof.FixedRegression.span_gap"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which tables must the features represent?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Assumption 3.9 as a recursive-table property. Its interpretation via actual greatest forced returns is established for finite nonempty actions. The example separates hypotheses. It makes no claim for the query lower bound of Theorem 3.10.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OptimalSpan",
+      "python -B -m unittest tools.test_book_registry",
+      "For candidate coefficient one the backed-up targets are one and three halves. The best uniform error is one sixth and coefficient five thirds attains it."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OptimalSpan.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-optimal-span:16137ca1fb0ff6a04a036ae2c8778f034243942042ae9e41ce6cf08fa8553159"
+      ],
+      "expected_information_gain": "Connect the recursive table to attained returns, prove that closure implies representation, and separate these conditions in a finite model.",
+      "shared_verified_context_digest": "16137ca1fb0ff6a04a036ae2c8778f034243942042ae9e41ce6cf08fa8553159"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use finite-action attainment to identify the optimal table with greatest forced-start returns.",
+      "selection_reason": "Separate an algebraic implication about recursive tables from the attained maximum in the finite-action model."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Assumption 3.9, linear realizability of optimal action values",
+        "Separation from closure and Definition 3.6"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.FixedRegression.optimal_meaning",
+        "BanditRLProof.FixedRegression.closure_span",
+        "BanditRLProof.FixedRegression.pair_tables",
+        "BanditRLProof.FixedRegression.pair_shift",
+        "BanditRLProof.FixedRegression.span_gap"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

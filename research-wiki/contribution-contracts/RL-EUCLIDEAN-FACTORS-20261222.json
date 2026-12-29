@@ -1,0 +1,188 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-EUCLIDEAN-FACTORS-20261222",
+  "route": "reinforcement-learning/chapter-8/euclidean-factors",
+  "frontier_cell": "rl-euclidean-factors",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Definitions 8.1 and 8.2, shared Euclidean factor conditions, printed p. 96 / PDF p. 108",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=108"
+  },
+  "target": "Use equivalent norm conditions and preserve the factorization when replacing a mean by an integrable sample expectation.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/EuclideanFactors.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.sup_norm_budget",
+    "BanditRLProof.RL.BellmanRank.factor_budgets",
+    "BanditRLProof.RL.BellmanRank.error_size",
+    "BanditRLProof.RL.BellmanRank.sample_factors"
+  ],
+  "source_assumptions": [
+    "A nonempty hypothesis index set and real Euclidean vectors of fixed dimension d. Both norm budgets are real numbers at least one.",
+    "Nonempty indices and a map into Euclidean space.",
+    "Nonempty class and two maps into the same Euclidean space.",
+    "One valid factorization with budgets B and C.",
+    "Nonempty class and the mean identity whenever the loss is integrable."
+  ],
+  "representation": [
+    "The abstract lemmas apply to any matrices of real means. Their sample interpretation retains integrability and the expectation identity at every pair.",
+    "Use a general index type, finite-dimensional real Euclidean space and an explicit boundedness guard on real suprema. Pointwise factor conditions work even when used without a supremum."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the AU38 stage and average residual modules, finite and discounted occupancy, the stage confidence residual bound, kernel integral identities and Euclidean inner products. Separate the supremum argument from the generic sampled mean equivalence for both definitions."
+    ],
+    "reused_declarations": [
+      "le_ciSup",
+      "ciSup_le",
+      "abs_real_inner_le_norm"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.sup_norm_budget",
+      "BanditRLProof.RL.BellmanRank.factor_budgets",
+      "BanditRLProof.RL.BellmanRank.error_size",
+      "BanditRLProof.RL.BellmanRank.sample_factors",
+      "BanditRLProof.RL.BellmanRank.normBudget",
+      "BanditRLProof.RL.BellmanRank.factors",
+      "BanditRLProof.RL.BellmanRank.rankBound"
+    ],
+    "known_consumers": [
+      "Tests.EuclideanFactorsCanary.floor",
+      "Tests.EuclideanFactorsCanary.zero_dimension",
+      "BanditRLProof.RL.BellmanRank.value_rank",
+      "BanditRLProof.RL.BellmanRank.action_rank",
+      "BanditRLProof.RL.BellmanRank.factors_relax",
+      "BanditRLProof.RL.BellmanRank.uniform_factors",
+      "BanditRLProof.RL.BellmanRank.shift_factors"
+    ],
+    "planned_consumers": [
+      "Reuse the pointwise budget interface to instantiate the two linear examples."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Fix both maps before quantifying over individual row and column indices. Integrability remains in both directions of the sample test."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-euclidean-factors",
+    "blind_decoder": "Independent neutral_o interpreted AV39 with the imported definitions expanded. For nonempty indices the two norm inequalities are equivalent to bounded norm ranges with the corresponding finite suprema. The same inner products and lower floors on both budgets are required. Packet SHA256 values 057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738",
+    "source_reviewer": "Independent dual_source read pp. 95 to 97 of the June 27, 2026 draft before comparing the reconstruction and the statements. Accepted with the explicit guard for bounded supremum ranges and common dimension. No minimum rank is claimed.",
+    "remaining_semantic_delta": "The abstract lemmas apply to any matrices of real means. Their sample interpretation retains integrability and the expectation identity at every pair. Use a general index type, finite-dimensional real Euclidean space and an explicit boundedness guard on real suprema. Pointwise factor conditions work even when used without a supremum."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The same measurable finite-horizon model supports both occupancy laws and both factor conditions. The factor calculation is Euclidean linear algebra within this model.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.sup_norm_budget",
+      "BanditRLProof.RL.BellmanRank.factor_budgets",
+      "BanditRLProof.RL.BellmanRank.error_size",
+      "BanditRLProof.RL.BellmanRank.sample_factors"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: One pair of maps for a whole error matrix",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Shared algebraic characterization. The budget guards prevent a totalized supremum from accepting an unbounded family.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.EuclideanFactors",
+      "python -B -m unittest tools.test_book_registry",
+      "Test that a zero budget is impossible and dimension zero forces every entry to vanish."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/EuclideanFactors.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-euclidean-factors:057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738"
+      ],
+      "expected_information_gain": "Use equivalent norm conditions and preserve the factorization when replacing a mean by an integrable sample expectation.",
+      "shared_verified_context_digest": "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "A common upper bound also bounds the supremum.",
+      "selection_reason": "Fix both maps before quantifying over individual row and column indices. Integrability remains in both directions of the sample test."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Definitions 8.1 and 8.2, shared Euclidean factor conditions",
+        "The same norm bounds in Definition 8.2"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.sup_norm_budget",
+        "BanditRLProof.RL.BellmanRank.factor_budgets",
+        "BanditRLProof.RL.BellmanRank.error_size",
+        "BanditRLProof.RL.BellmanRank.sample_factors"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

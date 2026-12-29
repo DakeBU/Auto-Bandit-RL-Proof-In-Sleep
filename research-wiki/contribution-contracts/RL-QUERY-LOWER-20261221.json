@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-QUERY-LOWER-20261221",
+  "route": "reinforcement-learning/chapter-2/query-lower",
+  "frontier_cell": "rl-query-lower",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.3.1, Theorem 2.7 for a fixed query budget, printed p. 27 / PDF p. 39",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=39"
+  },
+  "target": "Prove the discounted minimax query lower bound on this model class for adaptive randomized algorithms with a fixed positive budget.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/QueryLowerBound.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.Query.gap",
+    "BanditRLProof.DiscountedRL.Query.bit_cost",
+    "BanditRLProof.DiscountedRL.Query.compare_laws",
+    "BanditRLProof.DiscountedRL.Query.local_history",
+    "BanditRLProof.DiscountedRL.Query.account",
+    "BanditRLProof.DiscountedRL.Query.query_lower"
+  ],
+  "source_assumptions": [
+    "Finite state and action sets with a generative simulator, deterministic rewards in [0,1] and discount below one.",
+    "Every model in a fixed class must have maximum entry error at most epsilon with probability at least one minus delta."
+  ],
+  "representation": [
+    "At least two states, a nonempty finite action set and discount at least one half. Use every kernel with the same known reward, zero at state zero and one elsewhere.",
+    "Fixed budget t+1. Markov kernels for adaptive choices given the full transcript and a randomized final report. Positive tolerance below 1/64, risk below 1/8192 and c equal to 1/8192."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the optimal Bellman witnesses from ComponentBounds, the adaptive history identity in BanditHistoryKL, total counts from InstanceDependent and the finite atom lemma in FiniteDiscreteKL."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.candidate_exists",
+      "BanditRLProof.LowerBounds.banditHistoryRelativeEntropy_eq_expectedPulls_sum",
+      "BanditRLProof.LowerBounds.sum_canonicalRealizedExpectedPullCountThrough_general",
+      "BanditRLProof.LowerBounds.relativeEntropy_finite_sum_log",
+      "BanditRLProof.LowerBounds.bretagnolleHuber"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.Query.gap",
+      "BanditRLProof.DiscountedRL.Query.bit_cost",
+      "BanditRLProof.DiscountedRL.Query.compare_laws",
+      "BanditRLProof.DiscountedRL.Query.local_history",
+      "BanditRLProof.DiscountedRL.Query.account",
+      "BanditRLProof.DiscountedRL.Query.query_lower"
+    ],
+    "known_consumers": [
+      "Tests.QueryCanary.too_short",
+      "BanditRLProof.DiscountedRL.Query.query_lower"
+    ],
+    "planned_consumers": [
+      "Analyze the expected number of queries under a random stopping rule."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use a class fixed before the accuracy, risk and algorithm. Alternatives inside this class may depend on the accuracy. The report is a kernel, so randomization after sampling is permitted."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-query-lower",
+    "blind_decoder": "Independent neutral_b recovered the common reward, universal kernel quantification, randomized reporting, query count t+1 and the lower bound with the same constant inside and outside the logarithm. Packet SHA256 values 38f4b7d856bd81f2ad6e667f4cd154b3b8362eec4d94bd3de992adba7cc44e48",
+    "source_reviewer": "Independent rl_source checked the printed lower bound on page 27. The class is fixed independently of the estimator, accuracy and risk. The fixed positive budget and discount restriction must be explicit.",
+    "remaining_semantic_delta": "At least two states, a nonempty finite action set and discount at least one half. Use every kernel with the same known reward, zero at state zero and one elsewhere. Fixed budget t+1. Markov kernels for adaptive choices given the full transcript and a randomized final report. Positive tolerance below 1/64, risk below 1/8192 and c equal to 1/8192."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The proof directly applies the existing bandit history chain rule after reindexing state-action pairs. No separate transport theorem is asserted.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.Query.gap",
+      "BanditRLProof.DiscountedRL.Query.bit_cost",
+      "BanditRLProof.DiscountedRL.Query.compare_laws",
+      "BanditRLProof.DiscountedRL.Query.local_history",
+      "BanditRLProof.DiscountedRL.Query.account",
+      "BanditRLProof.DiscountedRL.Query.query_lower"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can an adaptive planner skip a row?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Theorem 2.7 for adaptive fixed positive budgets, discounts at least one half, at least two states and at least one action. No expected stopping time or policy output guarantee.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.QueryLowerBound",
+      "python -B -m unittest tools.test_book_registry",
+      "The Lean test rules out 23 calls for two states, a single action, discount one half, accuracy 1/128 and failure probability 1/32768."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/QueryLowerBound.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-query-lower:38f4b7d856bd81f2ad6e667f4cd154b3b8362eec4d94bd3de992adba7cc44e48"
+      ],
+      "expected_information_gain": "Prove the discounted minimax query lower bound on this model class for adaptive randomized algorithms with a fixed positive budget.",
+      "shared_verified_context_digest": "38f4b7d856bd81f2ad6e667f4cd154b3b8362eec4d94bd3de992adba7cc44e48"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The baseline keeps a live state with probability equal to the discount. Change just one live row by 32 times epsilon times the squared discount gap.",
+      "selection_reason": "Use a class fixed before the accuracy, risk and algorithm. Alternatives inside this class may depend on the accuracy. The report is a kernel, so randomization after sampling is permitted."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 6,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 2.7, fixed budget"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.Query.gap",
+        "BanditRLProof.DiscountedRL.Query.bit_cost",
+        "BanditRLProof.DiscountedRL.Query.compare_laws",
+        "BanditRLProof.DiscountedRL.Query.local_history",
+        "BanditRLProof.DiscountedRL.Query.account",
+        "BanditRLProof.DiscountedRL.Query.query_lower"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

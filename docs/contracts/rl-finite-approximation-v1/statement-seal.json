@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.18 applied to Assumption 8.5, printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A nonempty finite index set, measurable losses of absolute value at most B at every active stage and a positive iid batch from any probability law.",
+    "A nonempty finite class with a common nonnegative envelope and measurable losses."
+  ],
+  "representation": [
+    "Independence concerns observations within the batch. The losses for different candidates are evaluated on that same batch.",
+    "Use an arbitrary measurable observation type and a finite nonempty candidate index, with a common nonnegative envelope across all dates."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.bounded_class": {
+      "header": "theorem bounded_class :\n  ∀ {G Z : Type*} [MeasurableSpace Z] [Fintype G] [Nonempty G] (H : ℕ)\n    (L : ℕ → G → Z → ℝ) (B : ℝ),\n    0 ≤ B → (∀ h < H, ∀ g, Measurable (L h g) ∧ ∀ z, |L h g z| ≤ B) →\n    uniformRate H L (finiteRadius B (Fintype.card G))",
+      "sha256": "38d26f0cfbf7c8b18bf59ca1f406fe3cb8ad5b537e12662be6b08a0fa8df88ee"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FiniteApproximation.lean": "664ad30922b3dea0890a4e5a7e82b0e4f39605d038bcfe5f9bd16556c424db2a"
+  },
+  "blind_packet_sha256": "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448",
+  "packet_digests": [
+    "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+  ],
+  "reviewed_statement": "def finiteRadius (B : ℝ) (n m : ℕ) (p : ℝ) : ℝ :=\n  B * Real.sqrt (2 * Real.log (2 * (n:ℝ) / p) / m)\n\ndef boundedClassTarget : Prop :=\n  ∀ {G Z : Type*} [MeasurableSpace Z] [Fintype G] [Nonempty G] (H : ℕ)\n    (L : ℕ → G → Z → ℝ) (B : ℝ),\n    0 ≤ B → (∀ h < H, ∀ g, Measurable (L h g) ∧ ∀ z, |L h g z| ≤ B) →\n    uniformRate H L (finiteRadius B (Fintype.card G))",
+  "correspondence": "Application of Lemma A.18 in the language of Assumption 8.5."
+}

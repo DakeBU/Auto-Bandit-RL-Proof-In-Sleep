@@ -1,0 +1,67 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 6.6 and Equations (6.10) and (6.11), printed p. 79 / PDF p. 91",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=91"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite coordinate set and arbitrary real scores. Optimization is over the closed probability simplex.",
+    "The convention at zero is zero times log zero equal to zero. All softmax coordinates are strictly positive.",
+    "The mirror base is a positive probability vector. The rate is positive and the feedback can be any real vector."
+  ],
+  "representation": [
+    "The constrained conjugate is expressed as an attained greatest value with an explicit maximizing set.",
+    "The derivative is a Fréchet derivative acting on a coordinate vector. Taking coordinate directions gives the source formula.",
+    "Any coordinate can serve as the denominator in the ratio. Taking the last one yields Equation (6.10)."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.KLBoundary.softmax_mass": {
+      "header": "theorem softmax_mass {d : ℕ} [NeZero d] (θ : Fin d → ℝ) :\n    softmaxProbability θ ∈ nonnegativeMassSimplex d 1",
+      "sha256": "6deb5e3fc11c03afa335ff438ebd8f5170b23a9a26a33d6d5ed6d1a65c9a5458"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.log_probability": {
+      "header": "theorem log_probability {d : ℕ} [NeZero d] (θ : Fin d → ℝ) (i : Fin d) :\n    Real.log (softmaxProbability θ i) = θ i - Real.log (softmaxDenominator θ)",
+      "sha256": "ed45af0143c6a8656372abf3d4b71eedafeedc8993995f472571e8ddba7324bf"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.log_gap": {
+      "header": "theorem log_gap {d : ℕ} [NeZero d] (θ x : Fin d → ℝ) (hx : x ∈ nonnegativeMassSimplex d 1) :\n    Real.log (softmaxDenominator θ) - ((∑ i, θ i * x i) - entropy x) =\n      finiteKL x (softmaxProbability θ)",
+      "sha256": "9a3613793688776af00576bd217050e57a39a79a963efb248164e83220367d6e"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.gibbs_maximum": {
+      "header": "theorem gibbs_maximum :\n  ∀ {d : ℕ} [NeZero d] (θ : Fin d → ℝ),\n    let V := nonnegativeMassSimplex d 1\n    let F := fun x => (∑ i, θ i * x i) - entropy x\n    IsGreatest (F '' V) (Real.log (softmaxDenominator θ)) ∧\n      {x | x ∈ V ∧ IsMaxOn F V x} = {softmaxProbability θ} ∧\n      ∀ x ∈ V, Real.log (softmaxDenominator θ) - F x = finiteKL x (softmaxProbability θ)",
+      "sha256": "cda3a07fb539eee9d2139840c04b2f2bedd1234b44727e59465539bd07059caf"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.log_derivative": {
+      "header": "theorem log_derivative :\n  ∀ {d : ℕ} [NeZero d] (θ : Fin d → ℝ),\n    let L := fun z : Fin d → ℝ => Real.log (softmaxDenominator z)\n    DifferentiableAt ℝ L θ ∧\n      ∀ v : Fin d → ℝ, fderiv ℝ L θ v = ∑ i, softmaxProbability θ i * v i",
+      "sha256": "3a09626ecba98dcb0c48716b59c56b84d662856d5cf28cbba826d2040d9ae757"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.softmax_odds": {
+      "header": "theorem softmax_odds :\n  ∀ {d : ℕ} [NeZero d] (θ : Fin d → ℝ) (j k : Fin d),\n    softmaxProbability θ j / softmaxProbability θ k = Real.exp (θ j - θ k)",
+      "sha256": "5821df0a7385b90ae5b152e6de8b1a221d694c8cbf2fd2ccdd46b685fe4c3825"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.mirror_entropy": {
+      "header": "theorem mirror_entropy {d : ℕ} (x g z : Fin d → ℝ) (η : ℝ) (hx : ∀ i, 0 < x i)\n    (sx : (∑ i, x i) = 1) (hz : z ∈ nonnegativeMassSimplex d 1) :\n    η * (∑ i, g i * z i) + divergence z x =\n      1 - ((∑ i, (Real.log (x i) + 1 - η * g i) * z i) - entropy z)",
+      "sha256": "a1bb4a5761b9cf2fca6cdb15fff4e9f96520a36ab5b430f38612b9d4cd6e5800"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.normalized_weight": {
+      "header": "theorem normalized_weight {d : ℕ} (x g : Fin d → ℝ) (η : ℝ)\n    (hx : ∀ i, 0 < x i) (j : Fin d) :\n    softmaxProbability (fun i => Real.log (x i) + 1 - η * g i) j =\n      x j * Real.exp (-η * g j) / ∑ i, x i * Real.exp (-η * g i)",
+      "sha256": "ae68b1630bcc62b6355a481f631719e6c75ff9eeabed4ccca4d729c2a448441f"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.entropy_update": {
+      "header": "theorem entropy_update :\n  ∀ {d : ℕ} [NeZero d] (x g : Fin d → ℝ) (η : ℝ),\n    (∀ i, 0 < x i) → (∑ i, x i) = 1 → 0 < η →\n    let V := nonnegativeMassSimplex d 1\n    let θ := fun i => Real.log (x i) + 1 - η * g i\n    let F := fun z => η * (∑ i, g i * z i) + divergence z x\n    {z | z ∈ V ∧ IsMinOn F V z} = {softmaxProbability θ} ∧\n      ∀ j, softmaxProbability θ j =\n        x j * Real.exp (-η * g j) / ∑ i, x i * Real.exp (-η * g i)",
+      "sha256": "cde22e31c822c7ebb3bd62df1d542f211803f4c4017d848a073d93b9ff00d991"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGibbs.lean": "915ccb9a83aff58419ff87204a25acd7b6556db499308c695d6127c5a2a76f9b"
+  },
+  "blind_packet_sha256": "09180e699be1ecf57f24b60464e969627880a72944ff5a0a6e47c1fc0c3d4a6e",
+  "packet_digests": [
+    "09180e699be1ecf57f24b60464e969627880a72944ff5a0a6e47c1fc0c3d4a6e"
+  ],
+  "reviewed_statement": "def maximumTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (θ : Fin d → ℝ),\n    let V := nonnegativeMassSimplex d 1\n    let F := fun x => (∑ i, θ i * x i) - entropy x\n    IsGreatest (F '' V) (Real.log (softmaxDenominator θ)) ∧\n      {x | x ∈ V ∧ IsMaxOn F V x} = {softmaxProbability θ} ∧\n      ∀ x ∈ V, Real.log (softmaxDenominator θ) - F x = finiteKL x (softmaxProbability θ)\n\ndef derivativeTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (θ : Fin d → ℝ),\n    let L := fun z : Fin d → ℝ => Real.log (softmaxDenominator z)\n    DifferentiableAt ℝ L θ ∧\n      ∀ v : Fin d → ℝ, fderiv ℝ L θ v = ∑ i, softmaxProbability θ i * v i\n\ndef oddsTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (θ : Fin d → ℝ) (j k : Fin d),\n    softmaxProbability θ j / softmaxProbability θ k = Real.exp (θ j - θ k)\n\ndef updateTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (x g : Fin d → ℝ) (η : ℝ),\n    (∀ i, 0 < x i) → (∑ i, x i) = 1 → 0 < η →\n    let V := nonnegativeMassSimplex d 1\n    let θ := fun i => Real.log (x i) + 1 - η * g i\n    let F := fun z => η * (∑ i, g i * z i) + divergence z x\n    {z | z ∈ V ∧ IsMinOn F V z} = {softmaxProbability θ} ∧\n      ∀ j, softmaxProbability θ j =\n        x j * Real.exp (-η * g j) / ∑ i, x i * Real.exp (-η * g i)",
+  "correspondence": "Section 6.6 on a nonempty finite coordinate set with a strictly positive mirror base. The maximum is attained and unique, and all boundary candidates are admitted. No multi-round regret guarantee is part of this module."
+}

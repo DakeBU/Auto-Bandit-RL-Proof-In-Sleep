@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem A.5, combining the squared scales, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a finite sequence of real increments observed at i+1. Their exponentials are integrable at every real t. The conditional moment at t given time i is bounded almost surely by the exponential of half the product of t squared and the deterministic scale squared.",
+    "Deterministic nonnegative scales.",
+    "Measurable increments, all exponential moments and the conditional quadratic bounds."
+  ],
+  "representation": [
+    "The conditional moment hypotheses suffice for this intermediate result. The final source statement also records zero conditional means.",
+    "The nonnegative scale represents either sign in the source squared expression. Almost sure comparisons are for each tilt individually."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.square_budget": {
+      "header": "theorem square_budget (n : ℕ) (s : ℕ → ℝ≥0) (t : ℝ) :\n    (∑ i ∈ Finset.range n, t^2 * (s i:ℝ)^2 / 2) =\n      ((∑ i ∈ Finset.range n, (s i)^2 : ℝ≥0):ℝ) * t^2 / 2",
+      "sha256": "2629b1f866f1424cf6883655b5a7bfb8e5a55f5318d69974346d3dd613a6a74b"
+    },
+    "BanditRLProof.RL.ScalarConcentration.filtered_proxy": {
+      "header": "theorem filtered_proxy :\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ) (s : ℕ → ℝ≥0),\n    (∀ i < n, Measurable[F (i+1)] (X i)) →\n    (∀ i < n, ∀ t : ℝ, Integrable (fun w => Real.exp (t * X i w)) P) →\n    (∀ i < n, ∀ t : ℝ, P[fun w => Real.exp (t * X i w) | F i] ≤ᵐ[P]\n      (fun _ => Real.exp (t^2 * (s i:ℝ)^2 / 2))) →\n    HasSubgaussianMGF (fun w => ∑ i ∈ Finset.range n, X i w)\n      (∑ i ∈ Finset.range n, (s i)^2) P",
+      "sha256": "b58d377a8136ce7726a7da528cf458ccedeea0037f17fa461054f9d93cf2c7e1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FilteredProxy.lean": "317426ae7798acca916d0d4d1a1187e211ea5d55c6db72f1db7204958e30d64c"
+  },
+  "blind_packet_sha256": "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24",
+  "packet_digests": [
+    "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24"
+  ],
+  "reviewed_statement": "def squareTarget : Prop :=\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℕ mΩ) (n : ℕ) (X : ℕ → Ω → ℝ) (s : ℕ → ℝ≥0),\n    (∀ i < n, Measurable[F (i+1)] (X i)) →\n    (∀ i < n, ∀ t : ℝ, Integrable (fun w => Real.exp (t * X i w)) P) →\n    (∀ i < n, ∀ t : ℝ, P[fun w => Real.exp (t * X i w) | F i] ≤ᵐ[P]\n      (fun _ => Real.exp (t^2 * (s i:ℝ)^2 / 2))) →\n    HasSubgaussianMGF (fun w => ∑ i ∈ Finset.range n, X i w)\n      (∑ i ∈ Finset.range n, (s i)^2) P",
+  "correspondence": "The sum is used directly. No simultaneous exceptional-set claim over all real parameters is needed."
+}

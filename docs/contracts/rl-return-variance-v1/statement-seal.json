@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.4.1, Lemma 2.11 and Equation (2.1), deterministic case and randomized correction, printed p. 29 / PDF p. 41",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=41"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite state and action sets with deterministic rewards in [0,1] and discount in [0,1).",
+    "A stationary Markov policy. The return starts at a forced pair and uses the infinite trajectory law."
+  ],
+  "representation": [
+    "Measurable singletons give finite tables. The printed equation holds for deterministic stationary rules.",
+    "The randomized extension is a separate correction. Variance of the next action value conditional on the successor state contributes a nonnegative term."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.paths_shift": {
+      "header": "theorem paths_shift :\n    (paths K μ).map (fun ω i => ω (i+1)) = paths K (K ∘ₘ μ)",
+      "sha256": "cf53e8bea3adc8f9bfd959d2226d45e9a0ec3eab63e187bddf24d3c752a7c61d"
+    },
+    "BanditRLProof.DiscountedRL.pair_spread": {
+      "header": "theorem pair_spread (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) (x : S × A) :\n    let m := ∫ s, stateValue P π r γ s ∂P x\n    (∫ y, (actionValue P π r γ y - m)^2 ∂transition P π x) =\n      rowVariance P (stateValue P π r γ) x + ∫ s, selectionVariance P π r γ s ∂P x",
+      "sha256": "024dfcc24b46c2b484b24cb13fa4080503a766f09cf29a8c2f2e1d6cafc5ea96"
+    },
+    "BanditRLProof.DiscountedRL.tail_factor": {
+      "header": "theorem tail_factor (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) (x : S × A) :\n    returnVariance P π r γ x = γ^2 * tailSpread P π r γ x",
+      "sha256": "1e913a9fb006efcf2cf22b90e13c0a5e9fb13df2d338c7475e467de956c30e37"
+    },
+    "BanditRLProof.DiscountedRL.total_spread": {
+      "header": "theorem total_spread (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (x : S × A) :\n    returnVariance P π r γ x = varianceRhs P π r γ x +\n      γ^2 * ∫ s, selectionVariance P π r γ s ∂P x",
+      "sha256": "ac2917410a89c2cbf2b195ef7de651dd41b2081dd92ed3dd52bf4a1fa8b17cbb"
+    },
+    "BanditRLProof.DiscountedRL.variance_results": {
+      "header": "theorem variance_results (r : S × A → ℝ) (γ : ℝ) :\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  (∀ x, returnVariance P π r γ x = varianceRhs P π r γ x +\n    γ^2 * ∫ s, selectionVariance P π r γ s ∂P x) ∧\n  (∀ x, varianceRhs P π r γ x ≤ returnVariance P π r γ x) ∧\n  (∀ f : S → A, let ρ := Kernel.deterministic f (measurable_of_countable f)\n    ∀ x, returnVariance P ρ r γ x = varianceRhs P ρ r γ x)",
+      "sha256": "bcfbfe795145337315ac38469cd3a95602377865505d1d4ab54e29eddf9e4047"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ReturnVariance.lean": "514a399e368d820865662517e5d97eacb1bccd028f3cc7c182261d97bc93ce67"
+  },
+  "blind_packet_sha256": "ee6750f30e9fb1bc9ea9fa1aadd2f490c6261636462d3d8183b838c6fe887d74",
+  "packet_digests": [
+    "ee6750f30e9fb1bc9ea9fa1aadd2f490c6261636462d3d8183b838c6fe887d74"
+  ],
+  "reviewed_statement": "def varianceTarget : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  (∀ x, returnVariance P π r γ x = varianceRhs P π r γ x +\n    γ^2 * ∫ s, selectionVariance P π r γ s ∂P x) ∧\n  (∀ x, varianceRhs P π r γ x ≤ returnVariance P π r γ x) ∧\n  (∀ f : S → A, let ρ := Kernel.deterministic f (measurable_of_countable f)\n    ∀ x, returnVariance P ρ r γ x = varianceRhs P ρ r γ x)",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The corrected identity, its finite counterexample and the weighted deviation estimate have separate frozen statements and reviews."
+}

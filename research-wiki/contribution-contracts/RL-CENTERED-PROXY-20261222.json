@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CENTERED-PROXY-20261222",
+  "route": "reinforcement-learning/appendix-a/centered-proxy",
+  "frontier_cell": "rl-centered-proxy",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Definition A.2 and the centered Gaussian example, printed p. 189 / PDF p. 201",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201"
+  },
+  "target": "Relate Definition A.2 to the existing moment condition and verify the Gaussian example on the same page.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CenteredProxy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.ScalarConcentration.centered_expression",
+    "BanditRLProof.RL.ScalarConcentration.gaussian_centered"
+  ],
+  "source_assumptions": [
+    "Let X be a real random variable on a probability space and let s be nonnegative. Use the usual finite expectation of X and finite expectations of its centered exponentials at every real tilt.",
+    "A real function on a probability space and nonnegative scale.",
+    "Centered Gaussian law of variance s squared."
+  ],
+  "representation": [
+    "The integrability clauses express finiteness of the expectations in the definition. A variance proxy need not be the smallest possible proxy.",
+    "The parameter s is nonnegative and the library variance proxy is s squared. Explicit integrability prevents undefined expectations from being interpreted using the totalized real integral."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the shared concentration, Gaussian testing and bounded-sample modules, the mathlib sub-Gaussian moment interface, independent composition and real probability inequalities. Transfer the existing estimate for the identity under a centered normal distribution to a variable of that law."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.LowerBounds.hasSubgaussianMGF_id_gaussianReal_zero",
+      "ProbabilityTheory.HasLaw.integral_eq",
+      "ProbabilityTheory.integral_id_gaussianReal",
+      "HasSubgaussianMGF.id_map_iff",
+      "HasSubgaussianMGF.integrable"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.centered_expression",
+      "BanditRLProof.RL.ScalarConcentration.gaussian_centered"
+    ],
+    "known_consumers": [
+      "Tests.CenteredProxyCanary.degenerate_law",
+      "Tests.CenteredProxyCanary.tilt_integrable",
+      "BanditRLProof.RL.ScalarConcentration.centered_pair"
+    ],
+    "planned_consumers": [
+      "Use integrability when centering a sum by its actual expectation."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "State a two-way correspondence with finite expectations and reuse the Gaussian estimate via the distribution of X."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-centered-proxy",
+    "blind_decoder": "Independent neutral_o reconstructed all seven targets from AQ34 without source or implementation. The centered library condition is equivalent to integrability of X plus exponential integrability and the bound for every tilt. A centered normal with variance s squared has zero mean and that property. Packet SHA256 values 031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e",
+    "source_reviewer": "Independent dual_source read p. 189 of the June 27, 2026 RL draft before comparing the reconstruction with the statements. The integrability conditions make the expectations meaningful. The variance parameter and degenerate Gaussian case are correct.",
+    "remaining_semantic_delta": "The integrability clauses express finiteness of the expectations in the definition. A variance proxy need not be the smallest possible proxy. The parameter s is nonnegative and the library variance proxy is s squared. Explicit integrability prevents undefined expectations from being interpreted using the totalized real integral."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The existing moment and Gaussian results are applied to scalar variables on the given probability space. No learning-model reduction is involved.",
+    "focus_targets": [
+      "BanditRLProof.RL.ScalarConcentration.centered_expression",
+      "BanditRLProof.RL.ScalarConcentration.gaussian_centered"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does the sub-Gaussian scale measure?",
+    "banditrlwiki": "no-change-with-reason: the scalar estimates reuse concentration bounds on the original probability space without a change of learning model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The example includes zero variance. The scale need not be the minimal valid one.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CenteredProxy",
+      "python -B -m unittest tools.test_book_registry",
+      "Test the degenerate Gaussian law and integrability at a negative tilt."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CenteredProxy.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-centered-proxy:031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e"
+      ],
+      "expected_information_gain": "Relate Definition A.2 to the existing moment condition and verify the Gaussian example on the same page.",
+      "shared_verified_context_digest": "031a690d12ea69cb9a21f3a1b778480ea8a2a802bae4fbb8ca22cb7f94a4594e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The centered variable is integrable under the library condition.",
+      "selection_reason": "State a two-way correspondence with finite expectations and reuse the Gaussian estimate via the distribution of X."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Definition A.2 and the centered Gaussian example",
+        "Sub-Gaussian tails in Theorem A.3",
+        "The conditional version in Theorem A.5"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.ScalarConcentration.centered_expression",
+        "BanditRLProof.RL.ScalarConcentration.gaussian_centered"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

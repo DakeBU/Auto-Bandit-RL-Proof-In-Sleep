@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, quantitative form of the order estimate at the end of A.17, printed p. 196 / PDF p. 208",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the stage radius with the three-term entropy inequality of A.17. Choose R at least two and at least as large as d, K and the reciprocal failure budget. Both parameter caps L and B are at most R raised to a natural power q.",
+    "R at least one and nonnegative c and x with the indicated power bounds.",
+    "Positive dimension and caps, regularizer at least one and R at least two dominating d and K.",
+    "The three-term entropy estimate, N at least one and the common scale R dominating d, K and 1/δ. Positive caps bounded by R to power q."
+  ],
+  "representation": [
+    "This is a deterministic consequence of the stated entropy inequality. It bounds the published radius. No assertion about the smallest possible radius is needed.",
+    "Bound both positive caps by a common power R^q. Require R at least two, d, K and 1/p. The numerical implication assumes the entropy estimate proved for the actual covering number in A.17."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.envelope_log": {
+      "header": "theorem envelope_log (R c x : ℝ) (a k : ℕ) (hr : 1 ≤ R) (hc : 0 ≤ c)\n    (hk : 1 + c ≤ R^k) (hx : 0 ≤ x) (hb : x ≤ R^a) :\n    Real.log (1 + c * x) ≤ ((a:ℝ) + k) * Real.log R",
+      "sha256": "670fbdddb52f9438f9bce954c74a447961e309c672407141ea75af76711ed4cf"
+    },
+    "BanditRLProof.RL.UniformLoss.entropy_growth": {
+      "header": "theorem entropy_growth (d K q : ℕ) (l L B R : ℝ)\n    (hd : 0 < d) (hl : 1 ≤ l) (hL : 0 < L) (hB : 0 < B) (hR : 2 ≤ R)\n    (hdR : (d:ℝ) ≤ R) (hKR : (K:ℝ) ≤ R) (hLR : L ≤ R^q) (hBR : B ≤ R^q) :\n    d * Real.log (1 + 6 * L * Real.sqrt K) +\n      Real.log (1 + 6 * B * Real.sqrt K / Real.sqrt l) +\n      ((d : ℝ) * (d + 1) / 2) * Real.log (1 + 18 * B^2 * Real.sqrt d * K / l) ≤\n    (d:ℝ)^2 * ((4*q+15) * Real.log R)",
+      "sha256": "1137960d7ca6fbb63f6a7e70191c2d446d015533ff3ca8b79a9290c91e989fe2"
+    },
+    "BanditRLProof.RL.UniformLoss.radius_growth": {
+      "header": "theorem radius_growth :\n  ∀ (d K q : ℕ) (l H p N L B R : ℝ),\n    0 < d → 2 ≤ K → 1 ≤ l → 1 ≤ H → 0 < p → p < 1 → 1 ≤ N → 0 < L → 0 < B →\n    2 ≤ R → (d : ℝ) ≤ R → (K : ℝ) ≤ R → 1/p ≤ R → L ≤ R ^ q → B ≤ R ^ q →\n    Real.log N ≤ d * Real.log (1 + 6 * L * Real.sqrt K) +\n      Real.log (1 + 6 * B * Real.sqrt K / Real.sqrt l) +\n      ((d : ℝ) * (d + 1) / 2) * Real.log (1 + 18 * B^2 * Real.sqrt d * K / l) →\n    radius d K l H p N ≤ H * d *\n      (Real.sqrt ((8 * (q : ℝ) + 34) * Real.log R) + 2 + Real.sqrt l)",
+      "sha256": "96608612cfb050f03ad844834cf5c61437755db55aa857ec17117fc3e27c5de2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RadiusGrowth.lean": "a8578adb541f251098e1fabfe4ccf90f702e917f74965980488413a23dd041fc"
+  },
+  "blind_packet_sha256": "45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b",
+  "packet_digests": [
+    "45bead040f92435397ed9f3be58dffeff23a0e6c1a3ea19fa7b98bde8f5c6b7b"
+  ],
+  "reviewed_statement": "def growthTarget : Prop :=\n  ∀ (d K q : ℕ) (l H p N L B R : ℝ),\n    0 < d → 2 ≤ K → 1 ≤ l → 1 ≤ H → 0 < p → p < 1 → 1 ≤ N → 0 < L → 0 < B →\n    2 ≤ R → (d : ℝ) ≤ R → (K : ℝ) ≤ R → 1/p ≤ R → L ≤ R ^ q → B ≤ R ^ q →\n    Real.log N ≤ d * Real.log (1 + 6 * L * Real.sqrt K) +\n      Real.log (1 + 6 * B * Real.sqrt K / Real.sqrt l) +\n      ((d : ℝ) * (d + 1) / 2) * Real.log (1 + 18 * B^2 * Real.sqrt d * K / l) →\n    radius d K l H p N ≤ H * d *\n      (Real.sqrt ((8 * (q : ℝ) + 34) * Real.log R) + 2 + Real.sqrt l)",
+  "correspondence": "Qualified explicit rate for the radius in A.17, under the given entropy and polynomial cap assumptions."
+}

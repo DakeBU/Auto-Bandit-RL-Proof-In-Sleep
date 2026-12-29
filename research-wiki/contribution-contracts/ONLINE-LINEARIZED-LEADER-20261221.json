@@ -1,0 +1,212 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LINEARIZED-LEADER-20261221",
+  "route": "online-learning/chapter-7/linearized-leader",
+  "frontier_cell": "online-linearized-leader",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.2 and the regret comparison before Lemma 7.10, printed p. 105 / PDF p. 117",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+  },
+  "target": "Specify the legal runs of Algorithm 7.2 and construct a run for scaled strongly convex penalties. Transfer regret to the selected linear losses and retain the rate correction when needed.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLinearizedLeader.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.linear_past",
+    "BanditRL.OnlineLearning.Leader.selected_vec",
+    "BanditRL.OnlineLearning.Leader.linear_extend",
+    "BanditRL.OnlineLearning.Leader.linear_run",
+    "BanditRL.OnlineLearning.Leader.relative_transfer",
+    "BanditRL.OnlineLearning.Leader.corrections_nonpos",
+    "BanditRL.OnlineLearning.Leader.dual_chain",
+    "BanditRL.OnlineLearning.Leader.linear_support",
+    "BanditRL.OnlineLearning.Leader.linear_transfer",
+    "BanditRL.OnlineLearning.Leader.linear_cost"
+  ],
+  "source_assumptions": [
+    "Legal source play in a nonempty closed convex set. Each loss is proper and globally supported at every feasible point. One selected support is used per round.",
+    "The scaled run uses a real closed strongly convex penalty on the carrier. Rates are positive at actual dates.",
+    "The regret chain for a given play uses any finite-dimensional real normed space, a supplied minimum and real losses with relative supports at the played points."
+  ],
+  "representation": [
+    "Current minimizing sets use only earlier feedback and the current penalty. The penalty itself must be available before play.",
+    "The source run identifies global subgradients with functionals by Riesz duality. Finite losses on the carrier allow an arbitrary real extension outside it in the general normed chain.",
+    "Only the actual selected functionals enter the bounds. Both the rate index and the date are zero based. The terminal rate repeats the last one."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Shared leader plays and variable-rate bounds, linear loss embedding and current subgradient selector."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.choices",
+      "BanditRL.OnlineLearning.Leader.play",
+      "BanditRL.OnlineLearning.Leader.choices_available",
+      "BanditRL.OnlineLearning.Leader.linear_supported",
+      "BanditRL.OnlineLearning.Leader.variable_regret",
+      "BanditRL.OnlineSubgradientDescent.currentSubgradient_mem",
+      "BanditRL.OnlineKTRate.linear"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.linear_past",
+      "BanditRL.OnlineLearning.Leader.selected_vec",
+      "BanditRL.OnlineLearning.Leader.linear_extend",
+      "BanditRL.OnlineLearning.Leader.linear_run",
+      "BanditRL.OnlineLearning.Leader.relative_transfer",
+      "BanditRL.OnlineLearning.Leader.corrections_nonpos",
+      "BanditRL.OnlineLearning.Leader.dual_chain",
+      "BanditRL.OnlineLearning.Leader.linear_support",
+      "BanditRL.OnlineLearning.Leader.linear_transfer",
+      "BanditRL.OnlineLearning.Leader.linear_cost",
+      "BanditRL.OnlineLearning.Leader.linearized"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineLearning.Leader.linear_run",
+      "BanditRL.OnlineLearning.Leader.linear_cost",
+      "Tests.LinLeaderCanary.increasing_fails",
+      "Tests.LinLeaderCanary.first_short"
+    ],
+    "planned_consumers": [
+      "Use the same strict feedback history to express the dual FTRL state in Lemma 7.10."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the actual feedback in the objective and both inequalities. A real regularizer need not have a minimizer, even at the first round."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-linearized-leader",
+    "blind_decoder": "Independent neutral_b reconstructed all four source-run targets, including empty or tied choices and the positive-horizon bound. A second blind packet recovered the normed chain for a given trajectory with only relative supports at played points. Packet SHA256 values c8cb43fe277adaffd1bdf06e5000e4760b10fd6c83acfcec0c196a943a618cd1, 0d18ddaa8547509ad3afce280079b8c059bfafb5a82b4c716d658e85db656bac",
+    "source_reviewer": "Independent source_review checked the pinned printed pages 102 and 105. The first review identified the inner product specialization. A separate repair review accepted the full chain for general norms, its rate correction and the restriction of the shorter bound.",
+    "remaining_semantic_delta": "Current minimizing sets use only earlier feedback and the current penalty. The penalty itself must be available before play. The source run identifies global subgradients with functionals by Riesz duality. Finite losses on the carrier allow an arbitrary real extension outside it in the general normed chain. Only the actual selected functionals enter the bounds. Both the rate index and the date are zero based. The terminal rate repeats the last one."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The existing leader interfaces and a shared choice of ambient support give a finite trajectory. The supporting-plane proof also works in a normed space without identifying vectors and functionals.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.linear_past",
+      "BanditRL.OnlineLearning.Leader.selected_vec",
+      "BanditRL.OnlineLearning.Leader.linear_extend",
+      "BanditRL.OnlineLearning.Leader.linear_run",
+      "BanditRL.OnlineLearning.Leader.relative_transfer",
+      "BanditRL.OnlineLearning.Leader.corrections_nonpos",
+      "BanditRL.OnlineLearning.Leader.dual_chain",
+      "BanditRL.OnlineLearning.Leader.linear_support",
+      "BanditRL.OnlineLearning.Leader.linear_transfer",
+      "BanditRL.OnlineLearning.Leader.linear_cost"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which subgradient belongs in the regret bound?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Algorithm 7.2 uses global supports after play. Existence is derived for scaled strongly convex penalties. The general normed chain assumes a legal trajectory. The second inequality on page 105 can fail for positive increasing rates. Keep the signed sum from Corollary 7.6 or impose nonincreasing rates. No claim about empirical superiority.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLinearizedLeader",
+      "python -B -m unittest tools.test_book_registry",
+      "No first minimizer for the identity regularizer on the whole line. Two affine losses form a legal run with regret four, short estimate three and signed bound five. At one round the short estimate holds."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLinearizedLeader.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-linearized-leader:c8cb43fe277adaffd1bdf06e5000e4760b10fd6c83acfcec0c196a943a618cd1",
+        "online-linearized-leader:0d18ddaa8547509ad3afce280079b8c059bfafb5a82b4c716d658e85db656bac"
+      ],
+      "expected_information_gain": "Specify the legal runs of Algorithm 7.2 and construct a run for scaled strongly convex penalties. Transfer regret to the selected linear losses and retain the rate correction when needed.",
+      "shared_verified_context_digest": "c8cb43fe277adaffd1bdf06e5000e4760b10fd6c83acfcec0c196a943a618cd1"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Match the current objectives on the strict history.",
+      "selection_reason": "Keep the actual feedback in the objective and both inequalities. A real regularizer need not have a minimizer, even at the first round."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 10,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 7.2",
+        "Unnumbered display before Lemma 7.10",
+        "Corollary 7.6"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.linear_past",
+        "BanditRL.OnlineLearning.Leader.selected_vec",
+        "BanditRL.OnlineLearning.Leader.linear_extend",
+        "BanditRL.OnlineLearning.Leader.linear_run",
+        "BanditRL.OnlineLearning.Leader.relative_transfer",
+        "BanditRL.OnlineLearning.Leader.corrections_nonpos",
+        "BanditRL.OnlineLearning.Leader.dual_chain",
+        "BanditRL.OnlineLearning.Leader.linear_support",
+        "BanditRL.OnlineLearning.Leader.linear_transfer",
+        "BanditRL.OnlineLearning.Leader.linear_cost"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

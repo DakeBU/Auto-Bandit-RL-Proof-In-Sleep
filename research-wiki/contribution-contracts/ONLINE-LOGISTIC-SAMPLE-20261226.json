@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOGISTIC-SAMPLE-20261226",
+  "route": "online-learning/chapter-3/logistic-sample",
+  "frontier_cell": "online-logistic-sample",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, Example 3.14, logistic loss of a network score, printed p. 30 / PDF p. 42",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+  },
+  "target": "Recover the logistic sample formula, its linear specialization and the exact log-two threshold.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLogisticSample.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineRisk.example_3_14",
+    "BanditRL.OnlineRisk.logistic_training_sample",
+    "BanditRL.OnlineRisk.logistic_threshold"
+  ],
+  "source_assumptions": [
+    "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The score can be any measurable function of the feature at the chosen weight.",
+    "Only the fixed score section is assumed measurable in the first result. The threshold is purely algebraic."
+  ],
+  "representation": [
+    "The logistic loss is a measurable section for every weight whose score is measurable. A concrete network supplies such a score on the next page of this route.",
+    "The score maps features to reals. The label type has the two signed outcomes."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reused the sign convention from OnlineFairSign, the extended hinge, the training hinge and the indexed linear logistic loss. These examples add the labeled sample space and a measurable neural score witness."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.logisticLoss",
+      "BanditRL.OnlineBetting.signedOutcome",
+      "Real.log_le_log_iff"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineRisk.example_3_14",
+      "BanditRL.OnlineRisk.logistic_training_sample",
+      "BanditRL.OnlineRisk.logistic_threshold",
+      "BanditRL.OnlineRisk.logisticSample"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLogisticSampleCanary.at_log_two",
+      "Tests.OnlineLogisticSampleCanary.positive_margin",
+      "Tests.OnlineLogisticSampleCanary.logistic_unbounded",
+      "Tests.OnlineLogisticSampleCanary.indexed_logistic",
+      "Tests.OnlineLogisticSampleCanary.discrete_feature"
+    ],
+    "planned_consumers": [
+      "Supply the required measurable score using a finite network."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the network score as a general input to the loss and check one explicit architecture separately."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-logistic-sample",
+    "blind_decoder": "Independent neutral_o reconstructed all four new definitions and twelve propositions, including the sign map, unscaled square, inclusive thresholds, negative signed exponent and biases. Packet SHA256 values 47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407",
+    "source_reviewer": "Independent dual_source verified the printed pages, aliases and checked interfaces. The general score requires measurability at the chosen weight. The ReLU layer and linear realization are derived illustrations.",
+    "remaining_semantic_delta": "The logistic loss is a measurable section for every weight whose score is measurable. A concrete network supplies such a score on the next page of this route. The score maps features to reals. The label type has the two signed outcomes."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The learning problem works with a loss as a function of the observation. Each predictor must give a measurable section, and the class examples use different labels and margin conventions.",
+    "focus_targets": [
+      "BanditRL.OnlineRisk.example_3_14",
+      "BanditRL.OnlineRisk.logistic_training_sample",
+      "BanditRL.OnlineRisk.logistic_threshold"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does a zero score cost under logistic loss?",
+    "banditrlwiki": "no-change-with-reason: The three labeled losses use the same formulas as the training examples where the models coincide.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "No global boundedness, integrability or success guarantee is implicit in this example.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLogisticSample",
+      "python -B -m unittest tools.test_book_registry",
+      "Use a constant score, either sign at a tie, a positive margin and arbitrarily large adverse margins. Check the earlier indexed logistic formula for a linear predictor."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLogisticSample.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-logistic-sample:47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407"
+      ],
+      "expected_information_gain": "Recover the logistic sample formula, its linear specialization and the exact log-two threshold.",
+      "shared_verified_context_digest": "47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Real multiplication, exponential and the logarithm on positive inputs preserve measurability.",
+      "selection_reason": "Keep the network score as a general input to the loss and check one explicit architecture separately."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 3.2, Example 3.14, logistic loss of a network score",
+        "Learning from labeled pairs",
+        "Validation with losses in the unit interval"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineRisk.example_3_14",
+        "BanditRL.OnlineRisk.logistic_training_sample",
+        "BanditRL.OnlineRisk.logistic_threshold"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

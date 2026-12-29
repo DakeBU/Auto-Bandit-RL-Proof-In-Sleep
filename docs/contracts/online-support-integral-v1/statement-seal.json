@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The countable exceptional set in the observation after Theorem A.1, printed p. 291 / PDF p. 303",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let u and v be functions on the reals. At any two points s and t of the closed unit interval assume that the line through u(s) of slope v(s) lies below u(t).",
+    "Support on the closed interval and relative continuity of v at x.",
+    "Scalar support at all points of the closed unit interval.",
+    "Scalar support on the closed unit interval."
+  ],
+  "representation": [
+    "The proof establishes countability for each chosen slope function. It makes no claim that a vector selection is measurable.",
+    "Use ordinary two-sided derivatives. Both endpoints can be in the exceptional set. IntervalIntegrable uses Lebesgue measure. Functions outside the interval are unrestricted."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.support_derivative": {
+      "header": "theorem support_derivative (u v : ℝ → ℝ)\n    (h : ∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, u s + v s * (t-s) ≤ u t)\n    (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) (hc : ContinuousWithinAt v (Icc 0 1) x) :\n    HasDerivAt u (v x) x",
+      "sha256": "dce4b67b4ef0e88cd19fe05fdacf07d6d29f8276914f7009051751e8088a7fa9"
+    },
+    "BanditRL.OnlineConvex.support_exceptions": {
+      "header": "theorem support_exceptions :\n  ∀ u v : ℝ → ℝ,\n    (∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, u s + v s * (t-s) ≤ u t) →\n    {t ∈ Icc (0:ℝ) 1 | ¬ HasDerivAt u (v t) t}.Countable",
+      "sha256": "c272d8942bac411c13ac69a50d52e3c203605a10e5cb19acfbaa761fe0362e10"
+    },
+    "BanditRL.OnlineConvex.support_integral": {
+      "header": "theorem support_integral :\n  ∀ u v : ℝ → ℝ,\n    (∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, u s + v s * (t-s) ≤ u t) →\n    IntervalIntegrable v volume 0 1 ∧ u 1 - u 0 = ∫ t in (0:ℝ)..1, v t",
+      "sha256": "e4cbfa5eace58e97827ff962f60261c4d0e1130d2cf25e175b2fa4d32c9e477a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSupportIntegral.lean": "9b4893bb2f06d2f873fabdd885b3ad58b63ce7a41464b162055852d0ba54b8d0"
+  },
+  "blind_packet_sha256": "d981ffc07d7168bff0ac2e4152e953f74e9980e2f893bbac261e8ecb74934c48",
+  "packet_digests": [
+    "d981ffc07d7168bff0ac2e4152e953f74e9980e2f893bbac261e8ecb74934c48"
+  ],
+  "reviewed_statement": "def exceptionTarget : Prop :=\n  ∀ u v : ℝ → ℝ,\n    (∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, u s + v s * (t-s) ≤ u t) →\n    {t ∈ Icc (0:ℝ) 1 | ¬ HasDerivAt u (v t) t}.Countable\n\ndef integralTarget : Prop :=\n  ∀ u v : ℝ → ℝ,\n    (∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, u s + v s * (t-s) ≤ u t) →\n    IntervalIntegrable v volume 0 1 ∧ u 1 - u 0 = ∫ t in (0:ℝ)..1, v t",
+  "correspondence": "The derivative comparison holds outside a countable set. The equality of integrals is global on the interval."
+}

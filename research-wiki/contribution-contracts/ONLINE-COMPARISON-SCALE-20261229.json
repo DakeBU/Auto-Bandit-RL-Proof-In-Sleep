@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-COMPARISON-SCALE-20261229",
+  "route": "online-learning/chapter-5/comparison-scale",
+  "frontier_cell": "online-comparison-scale",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of a change of normalization, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "target": "Transfer a scalar limit between two explicit positive scales on a tail.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineComparisonScale.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLower.comparison_quotient",
+    "BanditRL.OnlineLower.comparison_limit",
+    "BanditRL.OnlineLower.rescale_comparison"
+  ],
+  "source_assumptions": [
+    "For U, L positive and 0 < K₁ ≤ εₙ ≤ K₂ write Dₙ = UL√(n ln n), Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ). Use ordinary ratios on the tail where n > 1 and Xₙ > 1.",
+    "Use uniform positive lower and finite upper bounds on the budget, and assume convergence after dividing Hₙ by Dₙ."
+  ],
+  "representation": [
+    "The finite identity in Lean uses total real operations. For ordinary normalization the domain check matters.",
+    "The sequence Hₙ and the limit c can have either sign or be zero."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the lower and upper limits. Check eventual positivity before dividing or cancelling factors."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLower.comparison_log_limit",
+      "BanditRL.OnlineLower.comparison_quotient",
+      "BanditRL.OnlineLower.comparison_limit"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLower.comparison_quotient",
+      "BanditRL.OnlineLower.comparison_limit",
+      "BanditRL.OnlineLower.rescale_comparison"
+    ],
+    "known_consumers": [
+      "Tests.OnlineComparisonScaleCanary.fee_zero",
+      "Tests.OnlineComparisonScaleCanary.no_positive_budget_needed",
+      "Tests.OnlineComparisonScaleCanary.constant_scale",
+      "Tests.OnlineComparisonScaleCanary.signed_limit"
+    ],
+    "planned_consumers": [
+      "Apply the transfer to both explicit scalar bounds."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Make the denominator comparison reusable for any real sequence."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-comparison-scale",
+    "blind_decoder": "The independent reconstruction identifies two scales, eventual positivity and limits of expressions along all natural horizons. Packet SHA256 values 73180ecd3303d87c8499882555aa9dc7e745c9ab4948362067b50a3da0dfab4d",
+    "source_reviewer": "The review distinguished the chosen denominator from the printed text and separated formula limits from actual losses and minimax claims.",
+    "remaining_semantic_delta": "The finite identity in Lean uses total real operations. For ordinary normalization the domain check matters. The sequence Hₙ and the limit c can have either sign or be zero."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Remark 5.9 names a constant without restating a denominator. Compare two explicit denominators using the same budgets and scalar expressions.",
+    "focus_targets": [
+      "BanditRL.OnlineLower.comparison_quotient",
+      "BanditRL.OnlineLower.comparison_limit",
+      "BanditRL.OnlineLower.rescale_comparison"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Does the coefficient grow or shrink when the scale changes?",
+    "banditrlwiki": "no-change-with-reason: The upper and lower expressions both have leading constant one on the scale with log n. On the explicit scale with log of the Lambert argument they both have leading constant square root of two. This denominator is an interpretation of Remark 5.9.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The scale changes the coefficient while the numerator stays fixed.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineComparisonScale",
+      "python -B -m unittest tools.test_book_registry",
+      "Where does the reciprocal appear?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineComparisonScale.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-comparison-scale:73180ecd3303d87c8499882555aa9dc7e745c9ab4948362067b50a3da0dfab4d"
+      ],
+      "expected_information_gain": "Transfer a scalar limit between two explicit positive scales on a tail.",
+      "shared_verified_context_digest": "73180ecd3303d87c8499882555aa9dc7e745c9ab4948362067b50a3da0dfab4d"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Let rₙ = 2 ln Xₙ / ln n, which tends to one.",
+      "selection_reason": "Make the denominator comparison reusable for any real sequence."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Remark 5.9, independent scalar analysis of a change of normalization",
+        "The finite lower bound and its normalization",
+        "Historical discussion of matching upper bounds"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLower.comparison_quotient",
+        "BanditRL.OnlineLower.comparison_limit",
+        "BanditRL.OnlineLower.rescale_comparison"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-RATE-JUMP-20261222",
+  "route": "reinforcement-learning/chapter-8/rate-jump",
+  "frontier_cell": "rl-rate-jump",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A confidence discontinuity in the round prescription, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "target": "All four properties hold for the same function.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/RateJump.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.rate_jump"
+  ],
+  "source_assumptions": [
+    "Fix a positive real multiplier and let N be the ceiling of twice that multiplier.",
+    "Positive real multiplier."
+  ],
+  "representation": [
+    "The rate depends on the proposed multiplier. This construction allows the rate to change when the multiplier changes.",
+    "Define the jump numerator relative to the ceiling of twice the chosen coefficient and use a denominator bounded below by one."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the mode errors, approximation predicate, count definition, monotone ceiling and certified logarithm estimates. Use the order on nonnegative quotients and the limit of a constant divided by a natural variable."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.jumpRate",
+      "Real.one_le_exp_iff",
+      "tendsto_const_div_atTop_nhds_zero_nat"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.rate_jump",
+      "BanditRLProof.RL.BellmanRank.jumpRate"
+    ],
+    "known_consumers": [
+      "Tests.RateJumpCanary.at_cutoff",
+      "Tests.RateJumpCanary.smaller_failure",
+      "BanditRLProof.RL.BellmanRank.jump_branches",
+      "BanditRLProof.RL.BellmanRank.round_obstruction"
+    ],
+    "planned_consumers": [
+      "Test how much regularity a prescribed rate can have while retaining the jump."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Check positivity and both separate monotonicities plus decay in the first coordinate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-rate-jump",
+    "blind_decoder": "Independent neutral_o verified the BF49 digest and reconstructed the frozen statements from the packet alone. The function is strictly positive and separately nonincreasing, with pointwise convergence to zero as the first coordinate grows. Packet SHA256 values 6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465",
+    "source_reviewer": "Independent dual_source read pp. 97, 99, 100 and 107 before comparing with the reconstruction. Independent repair_source checked the counterexample and proposed sufficient condition. Accepted as a constructed rate. These extra properties strengthen the example.",
+    "remaining_semantic_delta": "The rate depends on the proposed multiplier. This construction allows the rate to change when the multiplier changes. Define the jump numerator relative to the ceiling of twice the chosen coefficient and use a denominator bounded below by one."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Separate validity of an upper rate, solvability of the printed equation and numerical compatibility for the conditional policy guarantee.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.rate_jump"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can a decreasing rate have a jump?",
+    "banditrlwiki": "no-change-with-reason: the obstruction and alternative test parameter existence in the same model without a change of feedback.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The coefficient is fixed before defining the rate. No continuity is asserted.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.RateJump",
+      "python -B -m unittest tools.test_book_registry",
+      "At coefficient one the budget one quarter takes the exponential branch. With batch size two and budget one fifth the rate equals one half."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/RateJump.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-rate-jump:6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465"
+      ],
+      "expected_information_gain": "All four properties hold for the same function.",
+      "shared_verified_context_digest": "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The exponential of a nonpositive number is at most one.",
+      "selection_reason": "Check positivity and both separate monotonicities plus decay in the first coordinate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "A confidence discontinuity in the round prescription",
+        "Scope of Assumption 8.5"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.rate_jump"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

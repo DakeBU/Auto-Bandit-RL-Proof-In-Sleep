@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The range condition, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the Euclidean gradient of the unnormalized discounted return. The information operator averages score outer products under the same initial law and policy.",
+    "The model has finite states, a finite nonempty action set and rewards in [0,1]."
+  ],
+  "representation": [
+    "Existence of one solution does not identify the shortest one.",
+    "The return and visitation share a start distribution."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.vector_return_differentiable": {
+      "header": "theorem vector_return_differentiable {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) :\n    DifferentiableAt ℝ (tableObjective (logitReturn P ρ γ r)) (tableVector θ)",
+      "sha256": "61b883ade2fe818516820a8472d3ee2cce345d7fdda71716aaab23c71e65a03c"
+    },
+    "BanditRLProof.PolicyGradient.vector_return_coordinate": {
+      "header": "theorem vector_return_coordinate {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) (a : A) :\n    gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ) (s,a) =\n      policyVisits P ρ γ θ s * softmaxProbability (θ s) a * discountedAdvantage P γ r θ (s,a)",
+      "sha256": "3b738fba5220c46f7b75074ef2d056d958603cc29c6831ec5cd75144b223ba2c"
+    },
+    "BanditRLProof.PolicyGradient.fisher_consistency": {
+      "header": "theorem fisher_consistency {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) :\n    logitFisher θ (policyVisits P ρ γ θ) (discountedAdvantage P γ r θ) =\n      gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ)",
+      "sha256": "ef8ed3854efe59010484816a08fef6b7adae6ec44934782835b93d830ca394e2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalConsistency.lean": "5b858cf8739f2bf12db16eda4e661f67f5ce2cc058d84e342218a06d652adbb7"
+  },
+  "blind_packet_sha256": "a7c525ded2011abc86e5a1604a79a1e51d6021afe78b8a07317c42a58f0ffd1b",
+  "packet_digests": [
+    "a7c525ded2011abc86e5a1604a79a1e51d6021afe78b8a07317c42a58f0ffd1b"
+  ],
+  "reviewed_statement": "theorem vector_return_differentiable {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) :\n    DifferentiableAt ℝ (tableObjective (logitReturn P ρ γ r)) (tableVector θ)\n\ntheorem vector_return_coordinate {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) (a : A) :\n    gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ) (s,a) =\n      policyVisits P ρ γ θ s * softmaxProbability (θ s) a * discountedAdvantage P γ r θ (s,a)\n\ntheorem fisher_consistency {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) :\n    logitFisher θ (policyVisits P ρ γ θ) (discountedAdvantage P γ r θ) =\n      gradient (tableObjective (logitReturn P ρ γ r)) (tableVector θ)",
+  "correspondence": "No state coverage or invertibility assumption enters the range proof."
+}

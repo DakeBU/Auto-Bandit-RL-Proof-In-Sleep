@@ -1,0 +1,195 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-DUAL-CARRIER-20261221",
+  "route": "online-learning/chapter-6/dual-carrier",
+  "frontier_cell": "online-dual-carrier",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.26 with the convex carrier required by Definition 4.1, printed p. 73 / PDF p. 85",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+  },
+  "target": "Prove that strong convexity on V, including convexity of V, is equivalent to convexity of V together with smoothness of the finite conjugate.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineDualCarrier.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.nearby_support",
+    "BanditRL.OnlineConvex.carrier_growth",
+    "BanditRL.OnlineConvex.extend_supports",
+    "BanditRL.OnlineConvex.curvature_from_supports",
+    "BanditRL.OnlineConvex.curvature_duality"
+  ],
+  "source_assumptions": [
+    "Let f be proper, closed and convex on a finite-dimensional real inner product space. Let V be the nonempty set of points with a global subgradient. Use an arbitrary norm p and positive μ.",
+    "Proper closed convex input and finite value at y.",
+    "Proper function, convex set of finite points, strong Jensen inequality and a linear support there.",
+    "Proper closed convex input and strong convexity on the convex support domain.",
+    "Proper objective, global quadratic supports and convex support domain.",
+    "Proper closed convex input with a nonempty subgradient domain and positive curvature parameter."
+  ],
+  "representation": [
+    "Theorem 6.26 is recovered when V is convex. Without this premise the equivalence between global quadratic support and smoothness still holds under the other standing assumptions.",
+    "The carrier is exactly the set where the global subdifferential is nonempty. Its convexity is part of the left predicate and explicitly retained alongside smoothness on the right. All norm and positivity conditions are preserved."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Searched the shared dual norm, strong convexity, subgradient, conjugate and smoothness modules, including OnlineDualSize, OnlineDualDirection, OnlineFenchelContact, OnlineSubgradientDifferentiability, OnlineStrongConvexSupport and OnlineSmoothRelative. Use the original support growth theorem with the supplied norm. Projection onto a closed convex epigraph supplies the missing comparison with finite points outside the support domain."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.sourceClosed_iff_lowerSemicontinuous",
+      "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+      "BanditRL.OnlineConvex.quadraticSupports",
+      "BanditRL.OnlineConvex.dual_regularity",
+      "BanditRL.OnlineConvex.recover_quadratic",
+      "BanditRL.OnlineConvex.normLaw_convex",
+      "exists_norm_eq_iInf_of_complete_convex",
+      "norm_eq_iInf_iff_real_inner_le_zero"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.nearby_support",
+      "BanditRL.OnlineConvex.carrier_growth",
+      "BanditRL.OnlineConvex.extend_supports",
+      "BanditRL.OnlineConvex.curvature_from_supports",
+      "BanditRL.OnlineConvex.curvature_duality",
+      "BanditRL.OnlineConvex.supportCurvature"
+    ],
+    "known_consumers": [
+      "Tests.OnlineDualCarrierCanary.singleton_domain",
+      "Tests.OnlineDualCarrierCanary.approximation",
+      "BanditRL.OnlineConvex.edge_geometry",
+      "BanditRL.OnlineConvex.edge_counterexample"
+    ],
+    "planned_consumers": [
+      "Distinguish a convex carrier assumption from nonemptiness in downstream regularization theorems."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Project below the graph, normalize the nonvertical support, and use continuity of the lower quadratic model to pass from supported points to all finite points. Retain convexity for the converse."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-dual-carrier",
+    "blind_decoder": "Independent neutral_o reconstructed the six targets of Q14 from definitions and signatures alone. The exact equivalence has convexity on both sides. It does not infer convexity of the carrier from smoothness alone. Packet SHA256 values 5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c",
+    "source_reviewer": "Independent dual_source reconstructed printed pages 34, 41–43 and 65–74 before comparing the blind reconstruction and packet Q14. Accepted with explicit delta. With a convex carrier the printed equivalence is recovered. The global support equivalence itself does not require carrier convexity.",
+    "remaining_semantic_delta": "Theorem 6.26 is recovered when V is convex. Without this premise the equivalence between global quadratic support and smoothness still holds under the other standing assumptions. The carrier is exactly the set where the global subdifferential is nonempty. Its convexity is part of the left predicate and explicitly retained alongside smoothness on the right. All norm and positivity conditions are preserved."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The vector pairing and the optimization domain belong to a single convex analysis model. No transfer to a distinct learning or observation model is claimed.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.nearby_support",
+      "BanditRL.OnlineConvex.carrier_growth",
+      "BanditRL.OnlineConvex.extend_supports",
+      "BanditRL.OnlineConvex.curvature_from_supports",
+      "BanditRL.OnlineConvex.curvature_duality"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which set must be convex in the duality theorem?",
+    "banditrlwiki": "no-change-with-reason: subgradient support and smoothness stay within the same convex optimization model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Theorem 6.26 with the carrier condition of Definition 4.1 made explicit. The separate planar example resolves why the condition matters.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineDualCarrier",
+      "python -B -m unittest tools.test_book_registry",
+      "The criterion on a singleton domain and the approximation by supported points at any positive tolerance."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineDualCarrier.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-dual-carrier:5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c"
+      ],
+      "expected_information_gain": "Prove that strong convexity on V, including convexity of V, is equivalent to convexity of V together with smoothness of the finite conjugate.",
+      "shared_verified_context_digest": "5657ed4225071bf26d90a0e5b6ff2243e442cc83b8acf824e3104dc72d47c48c"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The nearest point inequality gives a normal. Its negative vertical component allows division to obtain a finite supporting vector.",
+      "selection_reason": "Project below the graph, normalize the nonvertical support, and use continuity of the lower quadratic model to pass from supported points to all finite points. Retain convexity for the converse."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 6.26 with the convex carrier required by Definition 4.1",
+        "Definition 4.1 and Lemma 4.2",
+        "Theorem 6.9 on the effective domain",
+        "The reverse comparison"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.nearby_support",
+        "BanditRL.OnlineConvex.carrier_growth",
+        "BanditRL.OnlineConvex.extend_supports",
+        "BanditRL.OnlineConvex.curvature_from_supports",
+        "BanditRL.OnlineConvex.curvature_duality"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
