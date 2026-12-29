@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SIGNED-STEP-20261230",
+  "route": "online-learning/chapter-6/signed-step",
+  "frontier_cell": "online-signed-step",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.39 and equation (6.17), testing the optimality inequality at the previous iterate, printed p. 93 / PDF p. 105",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=105"
+  },
+  "target": "Control displacement for an arbitrary real step.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineSignedStep.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.signed_update_variation",
+    "BanditRL.OnlineConvex.symmetric_gap_lower",
+    "BanditRL.OnlineConvex.signed_update_control"
+  ],
+  "source_assumptions": [
+    "On a convex feasible set V in a finite dimensional real inner product space, let z minimize the divergence from u plus η times the pairing with g. The potential is differentiable at u and z. Write d for z minus u and A for the gradient at z minus the gradient at u.",
+    "The first-order inequality needs no positive-step assumption."
+  ],
+  "representation": [
+    "The signed estimate assumes the minimizer and the required differentiability at both points. It does not construct a trajectory.",
+    "The orientation of d is always z minus u."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Test the first-order inequality at the old point and compare it to the two directed divergences. Check both sign conventions on a scalar quadratic."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.signed_update_variation",
+      "BanditRL.OnlineConvex.symmetric_gap_lower",
+      "BanditRL.OnlineConvex.signed_update_control"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.signed_update_variation",
+      "BanditRL.OnlineConvex.symmetric_gap_lower",
+      "BanditRL.OnlineConvex.signed_update_control"
+    ],
+    "known_consumers": [
+      "Tests.OnlineSignedStepCanary.line_law",
+      "Tests.OnlineSignedStepCanary.square_smooth",
+      "Tests.OnlineSignedStepCanary.square_divergence",
+      "Tests.OnlineSignedStepCanary.square_chord",
+      "Tests.OnlineSignedStepCanary.square_minimum",
+      "Tests.OnlineSignedStepCanary.negative_variation",
+      "Tests.OnlineSignedStepCanary.opposite_gap",
+      "Tests.OnlineSignedStepCanary.signed_minimum_distance",
+      "Tests.OnlineSignedStepCanary.zero_step",
+      "Tests.OnlineSignedStepCanary.doubled_control"
+    ],
+    "planned_consumers": [
+      "Specialize to a positive step and the adjusted vector."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use an absolute value for a signed step."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-signed-step",
+    "blind_decoder": "The reconstruction recovered a signed step bound using an absolute value, a positive step conclusion and a counterexample. Packet SHA256 values e88d752328e4b21cbc59c35366c21d3fd428fa29a4dd5009f87ebe4795f78d5f",
+    "source_reviewer": "The review preserved equation (6.17), isolated the following sign issue and verified the positive step hypothesis for the distance claim.",
+    "remaining_semantic_delta": "The signed estimate assumes the minimizer and the required differentiability at both points. It does not construct a trajectory. The orientation of d is always z minus u."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The penalty estimate requires a displacement bound for the adjusted update. The sign in the line following the printed first-order inequality affects the argument.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.signed_update_variation",
+      "BanditRL.OnlineConvex.symmetric_gap_lower",
+      "BanditRL.OnlineConvex.signed_update_control"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which sign follows from the mirror optimality condition?",
+    "banditrlwiki": "no-change-with-reason: For the positive learning rate of Algorithm 6.6 and a supplied interior minimizer, the displacement is at most the rate times the dual norm divided by the strong convexity parameter. The proof following (6.17) requires the negative pairing with z minus u. A separate absolute-rate bound and scalar check expose the sign issue.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The optimality condition yields the negative coefficient on the forward displacement.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineSignedStep",
+      "python -B -m unittest tools.test_book_registry",
+      "Why is the pairing multiplied by minus η when the displacement is z minus u?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineSignedStep.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-signed-step:e88d752328e4b21cbc59c35366c21d3fd428fa29a4dd5009f87ebe4795f78d5f"
+      ],
+      "expected_information_gain": "Control displacement for an arbitrary real step.",
+      "shared_verified_context_digest": "e88d752328e4b21cbc59c35366c21d3fd428fa29a4dd5009f87ebe4795f78d5f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Each divergence is at least half the strong convexity coefficient times the squared norm.",
+      "selection_reason": "Use an absolute value for a signed step."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 6.39 and equation (6.17), testing the optimality inequality at the previous iterate",
+        "Theorem 6.38 and the adjusted error",
+        "Application to the local penalty"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.signed_update_variation",
+        "BanditRL.OnlineConvex.symmetric_gap_lower",
+        "BanditRL.OnlineConvex.signed_update_control"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

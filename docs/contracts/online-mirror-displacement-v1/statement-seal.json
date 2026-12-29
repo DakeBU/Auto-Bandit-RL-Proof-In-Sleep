@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.39 and equation (6.17), the displacement bound with a positive step, printed p. 93 / PDF p. 105",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=105"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let z be a supplied mirror minimizer starting from u with positive step η. Write D for the Bregman divergence and p for the norm of strong convexity with positive coefficient μ. In the adjusted update the linear vector is e plus h.",
+    "The printed distance claim is used with positive steps and a supplied minimizer."
+  ],
+  "representation": [
+    "The comparison after (6.17) needs the negative sign. The positive-step displacement conclusion is preserved.",
+    "In Q the displacement is u minus z and the divergence is D of z from u."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.positive_update_distance": {
+      "header": "theorem positive_update_distance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {X V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hX : Convex ℝ X ∧ DifferentiableOn ℝ ψ (interior X))\n    (hs : ∀ x ∈ X, ∀ y ∈ X, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2)\n    (hV : V.Nonempty ∧ Convex ℝ V ∧ IsClosed V ∧ V ⊆ X)\n    {u z : E} (hu : u ∈ V ∩ interior X) (hz : z ∈ V ∩ interior X)\n    {η : ℝ} (hη : 0 < η) {g : E}\n    (hmin : IsMinOn (fun x => divergence ψ x u + η * inner ℝ g x) V z) :\n    p (z-u) ≤ η / μ * dualSize p g",
+      "sha256": "675d1a51cfe0c67a2b4b521a25a745040312033c86fa93390f3b5f83b601cced"
+    },
+    "BanditRL.OnlineConvex.adjusted_update_charge": {
+      "header": "theorem adjusted_update_charge {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hc : Convex ℝ V)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2)\n    {u z : E} (hu : u ∈ V) (hz : z ∈ V)\n    (du : DifferentiableAt ℝ ψ u) (dz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} (hη : 0 < η) (e h : E)\n    (hmin : IsMinOn (fun x => divergence ψ x u + η * inner ℝ (e+h) x) V z) :\n    inner ℝ e (u-z) - 1 / η * divergence ψ z u ≤\n      η * (dualSize p e ^ 2 - max (dualSize p e - dualSize p (e+h)) 0 ^ 2) / (2 * μ) ∧\n    η * (dualSize p e ^ 2 - max (dualSize p e - dualSize p (e+h)) 0 ^ 2) / (2 * μ) ≤\n      η * dualSize p e * min (dualSize p e) (2 * dualSize p (e+h)) / (2 * μ)",
+      "sha256": "01a8000aa052e65dc9e88d0672444cec29c37bf6ae4ad4fc4104c67b44200d39"
+    },
+    "BanditRL.OnlineConvex.signed_scalar_obstruction": {
+      "header": "theorem signed_scalar_obstruction (η : ℝ) (hne : η ≠ 0) :\n    IsMinOn (fun x : ℝ => x^2 / 2 + η * x) Set.univ (-η) ∧\n    (∀ v : ℝ, 0 ≤ (η + (-η) - 0) * (v-(-η))) ∧\n    ¬ ((-η)^2 ≤ η * (-η)) ∧\n    (η < 0 → ¬ (|-η| ≤ η))",
+      "sha256": "df263ec747c31f6f5d18791290290ed8e29eae9c68c1f12f03185c9d8135a15b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorDisplacement.lean": "2617995a94199ef2c06e6dc889a28aa359fe40c685cf83102c309218446a05fd"
+  },
+  "blind_packet_sha256": "e88d752328e4b21cbc59c35366c21d3fd428fa29a4dd5009f87ebe4795f78d5f",
+  "packet_digests": [
+    "e88d752328e4b21cbc59c35366c21d3fd428fa29a4dd5009f87ebe4795f78d5f"
+  ],
+  "reviewed_statement": "theorem positive_update_distance {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {X V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hX : Convex ℝ X ∧ DifferentiableOn ℝ ψ (interior X))\n    (hs : ∀ x ∈ X, ∀ y ∈ X, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2)\n    (hV : V.Nonempty ∧ Convex ℝ V ∧ IsClosed V ∧ V ⊆ X)\n    {u z : E} (hu : u ∈ V ∩ interior X) (hz : z ∈ V ∩ interior X)\n    {η : ℝ} (hη : 0 < η) {g : E}\n    (hmin : IsMinOn (fun x => divergence ψ x u + η * inner ℝ g x) V z) :\n    p (z-u) ≤ η / μ * dualSize p g\n\ntheorem adjusted_update_charge {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hc : Convex ℝ V)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2)\n    {u z : E} (hu : u ∈ V) (hz : z ∈ V)\n    (du : DifferentiableAt ℝ ψ u) (dz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} (hη : 0 < η) (e h : E)\n    (hmin : IsMinOn (fun x => divergence ψ x u + η * inner ℝ (e+h) x) V z) :\n    inner ℝ e (u-z) - 1 / η * divergence ψ z u ≤\n      η * (dualSize p e ^ 2 - max (dualSize p e - dualSize p (e+h)) 0 ^ 2) / (2 * μ) ∧\n    η * (dualSize p e ^ 2 - max (dualSize p e - dualSize p (e+h)) 0 ^ 2) / (2 * μ) ≤\n      η * dualSize p e * min (dualSize p e) (2 * dualSize p (e+h)) / (2 * μ)\n\ntheorem signed_scalar_obstruction (η : ℝ) (hne : η ≠ 0) :\n    IsMinOn (fun x : ℝ => x^2 / 2 + η * x) Set.univ (-η) ∧\n    (∀ v : ℝ, 0 ≤ (η + (-η) - 0) * (v-(-η))) ∧\n    ¬ ((-η)^2 ≤ η * (-η)) ∧\n    (η < 0 → ¬ (|-η| ≤ η))",
+  "correspondence": "The signed-step estimate supplies both inputs needed for the truncated cost."
+}

@@ -1666,3 +1666,5 @@ import BanditRLProof.RL.KernelPolicyLower
 import BanditRLProof.OnlineScalarCharge
 import BanditRLProof.OnlineChargeBall
 import BanditRLProof.OnlineTruncatedPenalty
+import BanditRLProof.OnlineSignedStep
+import BanditRLProof.OnlineMirrorDisplacement

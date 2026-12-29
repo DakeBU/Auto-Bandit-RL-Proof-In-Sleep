@@ -176189,6 +176189,404 @@
           "sections": "Application to the local penalty"
         }
       ]
+    },
+    {
+      "slug": "online-signed-step",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 93 / PDF p. 105",
+        "pdf_page": 105,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.39 and equation (6.17), testing the optimality inequality at the previous iterate"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Bregman divergence, with the reference point second."
+        },
+        {
+          "term": "p",
+          "meaning": "Norm used to measure strong convexity."
+        },
+        {
+          "term": "μ",
+          "meaning": "Positive strong convexity coefficient."
+        },
+        {
+          "term": "B",
+          "meaning": "Dual norm of the feedback vector g."
+        }
+      ],
+      "algorithm": {
+        "title": "Test the variational inequality",
+        "kind": "testing the optimality inequality at the previous iterate",
+        "steps": [
+          {
+            "title": "Select a comparison point",
+            "detail": "Pair the gradient of the objective at z with the direction from z to v in V.",
+            "math": "\\langle\\eta g+A,v-z\\rangle\\ge0",
+            "fallback": "This is the first-order condition for the given minimizer."
+          },
+          {
+            "title": "Take v equal to u",
+            "detail": "Assume u feasible. The comparison direction reverses d.",
+            "math": "u-z=-d",
+            "fallback": "The negative sign changes the direction of the displacement."
+          },
+          {
+            "title": "Rearrange",
+            "detail": "Move the feedback term to the other side.",
+            "math": "\\langle A,d\\rangle\\le-\\eta\\langle g,d\\rangle",
+            "fallback": "The sign depends on the chosen order of subtraction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.signed_update_variation",
+        "BanditRL.OnlineConvex.symmetric_gap_lower",
+        "BanditRL.OnlineConvex.signed_update_control"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equation (6.17) with a signed step",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "\\langle\\eta g+A,v-z\\rangle\\ge0",
+          "fallback": "At the given feasible minimizer the gradient of the objective has nonnegative pairing with v minus z for every feasible v.",
+          "plain": "At the given feasible minimizer the gradient of the objective has nonnegative pairing with v minus z for every feasible v.",
+          "relationship": "Place the factor η in the feedback vector and apply first-order optimality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On a convex feasible set V in a finite dimensional real inner product space, let z minimize the divergence from u plus η times the pairing with g. The potential is differentiable at u and z. Write d for z minus u and A for the gradient at z minus the gradient at u.",
+            "assumptions": "Use a convex feasible set in a finite dimensional real inner product space, differentiability at u and z and a feasible minimizer z.",
+            "parameters": "Take any real step, feedback g and feasible v.",
+            "guarantee": "At the given feasible minimizer the gradient of the objective has nonnegative pairing with v minus z for every feasible v.",
+            "evaluation": "Why is the pairing multiplied by minus η when the displacement is z minus u?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Feasibility of u is unnecessary for this first statement."
+          }
+        },
+        {
+          "label": "Two directed divergences",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "\\mu p(d)^2\\le\\langle A,d\\rangle",
+          "fallback": "The sum of the two divergences equals the gradient difference paired with d and is at least μ times the squared norm of d.",
+          "plain": "The sum of the two divergences equals the gradient difference paired with d and is at least μ times the squared norm of d.",
+          "relationship": "Add the directed bounds and expand the two definitions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a convex feasible set V in a finite dimensional real inner product space, let z minimize the divergence from u plus η times the pairing with g. The potential is differentiable at u and z. Write d for z minus u and A for the gradient at z minus the gradient at u.",
+            "assumptions": "Assume convex V, a norm p, μ positive, strong convexity on V and differentiability at both feasible points in finite dimension.",
+            "parameters": "Choose u and z in V.",
+            "guarantee": "The sum of the two divergences equals the gradient difference paired with d and is at least μ times the squared norm of d.",
+            "evaluation": "Why is the pairing multiplied by minus η when the displacement is z minus u?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both points must be feasible here."
+          }
+        },
+        {
+          "label": "Signed displacement estimate",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "p(d)\\le\\lvert\\eta\\rvert B/\\mu",
+          "fallback": "The squared norm times μ is at most minus η times the pairing of g with d. The displacement is at most the absolute step times B divided by μ. The divergence of z from u is at least μ times the squared norm of u minus z over two.",
+          "plain": "The squared norm times μ is at most minus η times the pairing of g with d. The displacement is at most the absolute step times B divided by μ. The divergence of z from u is at least μ times the squared norm of u minus z over two.",
+          "relationship": "Test the variational inequality at u, use both divergences and apply duality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a convex feasible set V in a finite dimensional real inner product space, let z minimize the divergence from u plus η times the pairing with g. The potential is differentiable at u and z. Write d for z minus u and A for the gradient at z minus the gradient at u.",
+            "assumptions": "Use the finite dimensional convex setting with feasible u and z, norm p, positive μ, strong convexity on V, differentiability at u and z, and z minimizing the update objective.",
+            "parameters": "Allow any real η and feedback g.",
+            "guarantee": "The squared norm times μ is at most minus η times the pairing of g with d. The displacement is at most the absolute step times B divided by μ. The divergence of z from u is at least μ times the squared norm of u minus z over two.",
+            "evaluation": "Why is the pairing multiplied by minus η when the displacement is z minus u?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This argument corrects the comparison after the printed first-order condition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One positive step on the line",
+        "intro": "Take the quadratic potential x squared over two, all reals feasible, u zero, g one and η two.",
+        "steps": [
+          {
+            "title": "Find the minimum",
+            "detail": "The objective is x squared over two plus twice x.",
+            "math": "z=-2",
+            "fallback": "The displacement equals minus two."
+          },
+          {
+            "title": "Evaluate the gradient difference",
+            "detail": "The gradient is the identity.",
+            "math": "\\langle A,d\\rangle=4",
+            "fallback": "Strong convexity holds with coefficient one for the absolute value norm."
+          },
+          {
+            "title": "Evaluate the feedback term",
+            "detail": "The term with the negative sign is positive.",
+            "math": "-\\eta\\langle g,d\\rangle=4",
+            "fallback": "Changing the sign would give minus four."
+          }
+        ],
+        "takeaway": "The variational inequality holds with equality in this example.",
+        "boundary": "The sign problem concerns the comparison after equation (6.17)."
+      },
+      "proof_bridge": {
+        "title": "Combine curvature and optimality",
+        "summary": "Use both directions of the divergence at the two feasible points.",
+        "steps": [
+          {
+            "title": "Add two lower bounds",
+            "detail": "Each divergence is at least half the strong convexity coefficient times the squared norm.",
+            "math": "D(u,z)+D(z,u)\\ge\\mu p(d)^2",
+            "fallback": "The two halves give the full coefficient."
+          },
+          {
+            "title": "Cancel potential values",
+            "detail": "Only the gradient difference paired with the displacement remains.",
+            "math": "D(u,z)+D(z,u)=\\langle A,d\\rangle",
+            "fallback": "Now apply the tested first-order condition."
+          },
+          {
+            "title": "Use duality",
+            "detail": "Bound the signed feedback by absolute step times dual norm times displacement.",
+            "math": "\\mu p(d)\\le\\lvert\\eta\\rvert B",
+            "fallback": "The zero displacement case needs no division."
+          }
+        ],
+        "boundary": "The signed estimate assumes the minimizer and the required differentiability at both points. It does not construct a trajectory."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 92 / PDF p. 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "sections": "Theorem 6.38 and the adjusted error"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 94 / PDF p. 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "sections": "Application to the local penalty"
+        }
+      ]
+    },
+    {
+      "slug": "online-mirror-displacement",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 93 / PDF p. 105",
+        "pdf_page": 105,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.39 and equation (6.17), the displacement bound with a positive step"
+      },
+      "notation": [
+        {
+          "term": "B",
+          "meaning": "Dual norm of e."
+        },
+        {
+          "term": "C",
+          "meaning": "Dual norm of e plus h."
+        },
+        {
+          "term": "Q",
+          "meaning": "Pairing of e with u minus z, less D of z from u divided by η."
+        },
+        {
+          "term": "M",
+          "meaning": "M = η[B² − (B − C)₊²] / (2μ), where the subscript plus denotes the positive part."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound a single adjusted update",
+        "kind": "the displacement bound with a positive step",
+        "steps": [
+          {
+            "title": "Read the vector in the minimization",
+            "detail": "The objective pairs e plus h with the candidate point.",
+            "math": "C=p^*(e+h)",
+            "fallback": "A small C can constrain the entire displacement."
+          },
+          {
+            "title": "Reverse the displacement",
+            "detail": "The norm of u minus z equals that of z minus u.",
+            "math": "p(u-z)\\le\\eta C/\\mu",
+            "fallback": "The local pairing uses u minus z."
+          },
+          {
+            "title": "Deduct the divergence cost",
+            "detail": "Apply the quadratic penalty estimate with the adjusted norm as the cap.",
+            "math": "Q\\le M",
+            "fallback": "The formula also handles a zero cap."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.positive_update_distance",
+        "BanditRL.OnlineConvex.adjusted_update_charge",
+        "BanditRL.OnlineConvex.signed_scalar_obstruction"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lemma 6.39 under the positive-step convention",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "p(z-u)\\le\\eta p^*(g)/\\mu",
+          "fallback": "For the given feasible minimizer the norm of the displacement is bounded by η times the dual norm of g divided by μ.",
+          "plain": "For the given feasible minimizer the norm of the displacement is bounded by η times the dual norm of g divided by μ.",
+          "relationship": "Restrict strong convexity to V and apply the signed estimate with positive step.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let z be a supplied mirror minimizer starting from u with positive step η. Write D for the Bregman divergence and p for the norm of strong convexity with positive coefficient μ. In the adjusted update the linear vector is e plus h.",
+            "assumptions": "Assume a finite dimensional real inner product space, norm p, convex X, interior differentiability, positive μ and strong convexity on X. Require nonempty closed convex V contained in X, both points feasible and interior to X, and z minimizing the objective.",
+            "parameters": "Take positive η and feedback g.",
+            "guarantee": "For the given feasible minimizer the norm of the displacement is bounded by η times the dual norm of g divided by μ.",
+            "evaluation": "Which dual norm controls movement when the next hint cancels the error?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The existence of the minimizer is a premise here."
+          }
+        },
+        {
+          "label": "Adjusted local cost",
+          "pages": "printed 94 / PDF 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "math": "Q\\le M\\le\\eta B\\min(B,2C)/(2\\mu)",
+          "fallback": "The signed local cost is at most η times the difference of B squared and the squared positive part of B minus C divided by twice μ. This is at most η times B times the smaller of B and twice C divided by twice μ.",
+          "plain": "The signed local cost is at most η times the difference of B squared and the squared positive part of B minus C divided by twice μ. This is at most η times B times the smaller of B and twice C divided by twice μ.",
+          "relationship": "Apply signed displacement control at e plus h, then the penalty for a single displacement.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let z be a supplied mirror minimizer starting from u with positive step η. Write D for the Bregman divergence and p for the norm of strong convexity with positive coefficient μ. In the adjusted update the linear vector is e plus h.",
+            "assumptions": "In finite dimension assume convex V, norm p, positive μ, strong convexity on V and differentiability at the feasible points u and z. Require z to minimize the objective with vector e plus h.",
+            "parameters": "Use positive η and any e and h.",
+            "guarantee": "The signed local cost is at most η times the difference of B squared and the squared positive part of B minus C divided by twice μ. This is at most η times B times the smaller of B and twice C divided by twice μ.",
+            "evaluation": "Which dual norm controls movement when the next hint cancels the error?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The adjusted vector may vanish."
+          }
+        },
+        {
+          "label": "Scalar sign obstruction",
+          "pages": "printed 93 / PDF 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "math": "\\eta^2\\not\\le-\\eta^2",
+          "fallback": "For nonzero η the minimizer of x squared over two plus η times x is minus η. It satisfies the variational inequality but refutes the positive sign in the next comparison. For negative η the distance cannot be bounded by η either.",
+          "plain": "For nonzero η the minimizer of x squared over two plus η times x is minus η. It satisfies the variational inequality but refutes the positive sign in the next comparison. For negative η the distance cannot be bounded by η either.",
+          "relationship": "Evaluate the quadratic and its derivative at minus η.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let z be a supplied mirror minimizer starting from u with positive step η. Write D for the Bregman divergence and p for the norm of strong convexity with positive coefficient μ. In the adjusted update the linear vector is e plus h.",
+            "assumptions": "Take the full real line with the quadratic potential, initial point zero and feedback one.",
+            "parameters": "Use any nonzero η for the sign test and a negative η for the distance test.",
+            "guarantee": "For nonzero η the minimizer of x squared over two plus η times x is minus η. It satisfies the variational inequality but refutes the positive sign in the next comparison. For negative η the distance cannot be bounded by η either.",
+            "evaluation": "Which dual norm controls movement when the next hint cancels the error?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This diagnostic concerns the proof line and a signed-step extension."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Cancellation by the next hint",
+        "intro": "Take V = X = ℝ with p(x) = |x| and ψ(x) = x²/2. Set η and μ to one, u to zero and the error e to three.",
+        "steps": [
+          {
+            "title": "Cancel the adjusted vector",
+            "detail": "Choose h equal to minus three.",
+            "math": "e+h=0",
+            "fallback": "The linear part of the objective vanishes."
+          },
+          {
+            "title": "Check the choice",
+            "detail": "The minimum of the divergence occurs at u.",
+            "math": "z=u=0",
+            "fallback": "The pairing and divergence costs vanish."
+          },
+          {
+            "title": "Evaluate the exact expression",
+            "detail": "Here B is three and C is zero.",
+            "math": "M=(9-9)/2=0",
+            "fallback": "The uncapped expression would be nine halves."
+          }
+        ],
+        "takeaway": "A large error can coexist with zero movement.",
+        "boundary": "This example treats one local cost. Other rounds may contribute to regret."
+      },
+      "proof_bridge": {
+        "title": "Apply the correct sign convention",
+        "summary": "The distance lemma uses the positive-step convention of the algorithm.",
+        "steps": [
+          {
+            "title": "Use the interior points",
+            "detail": "Differentiability on the interior supplies differentiation at u and z.",
+            "math": "u,z\\in V\\cap X^\\circ",
+            "fallback": "Restrict strong convexity on X to V."
+          },
+          {
+            "title": "Specialize the step",
+            "detail": "With positive η its absolute value equals η.",
+            "math": "p(z-u)\\le\\eta p^*(g)/\\mu",
+            "fallback": "This gives the printed distance bound under the stated assumptions."
+          },
+          {
+            "title": "Check the contrary sign",
+            "detail": "On the line with feedback one and initial point zero, the quadratic update is minus η.",
+            "math": "\\eta(-\\eta)=-\\eta^2",
+            "fallback": "For nonzero η this cannot dominate the squared displacement."
+          }
+        ],
+        "boundary": "The comparison after (6.17) needs the negative sign. The positive-step displacement conclusion is preserved."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 92 / PDF p. 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "sections": "Theorem 6.38 and the adjusted error"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 94 / PDF p. 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "sections": "Application to the local penalty"
+        }
+      ]
     }
   ]
 }

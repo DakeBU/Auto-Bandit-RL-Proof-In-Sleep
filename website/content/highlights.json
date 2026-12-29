@@ -60745,6 +60745,112 @@
         "BanditRL.OnlineConvex.charge_ball_le",
         "BanditRL.OnlineConvex.charge_peak_bound"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.signed_update_variation",
+      "title": "Equation (6.17) with a signed step",
+      "chapter": "online-signed-step",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "At the given feasible minimizer the gradient of the objective has nonnegative pairing with v minus z for every feasible v.",
+      "math": "\\langle\\eta g+A,v-z\\rangle\\ge0",
+      "intuition": "Place the factor η in the feedback vector and apply first-order optimality.",
+      "why": "The first-order condition gives an upper bound with a negative sign when tested at u. Strong convexity then controls the displacement with the absolute value of the step.",
+      "position": "Equation (6.17) with a signed step",
+      "proof_idea": "Place the factor η in the feedback vector and apply first-order optimality.",
+      "lean_notes": "Feasibility of u is unnecessary for this first statement.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.symmetric_gap_lower",
+      "title": "Two directed divergences",
+      "chapter": "online-signed-step",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum of the two divergences equals the gradient difference paired with d and is at least μ times the squared norm of d.",
+      "math": "\\mu p(d)^2\\le\\langle A,d\\rangle",
+      "intuition": "Add the directed bounds and expand the two definitions.",
+      "why": "The first-order condition gives an upper bound with a negative sign when tested at u. Strong convexity then controls the displacement with the absolute value of the step.",
+      "position": "Two directed divergences",
+      "proof_idea": "Add the directed bounds and expand the two definitions.",
+      "lean_notes": "Both points must be feasible here.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.signed_update_control",
+      "title": "Signed displacement estimate",
+      "chapter": "online-signed-step",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The squared norm times μ is at most minus η times the pairing of g with d. The displacement is at most the absolute step times B divided by μ. The divergence of z from u is at least μ times the squared norm of u minus z over two.",
+      "math": "p(d)\\le\\lvert\\eta\\rvert B/\\mu",
+      "intuition": "Test the variational inequality at u, use both divergences and apply duality.",
+      "why": "The first-order condition gives an upper bound with a negative sign when tested at u. Strong convexity then controls the displacement with the absolute value of the step.",
+      "position": "Signed displacement estimate",
+      "proof_idea": "Test the variational inequality at u, use both divergences and apply duality.",
+      "lean_notes": "This argument corrects the comparison after the printed first-order condition.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.signed_update_variation",
+        "BanditRL.OnlineConvex.symmetric_gap_lower"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.positive_update_distance",
+      "title": "Lemma 6.39 under the positive-step convention",
+      "chapter": "online-mirror-displacement",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "For the given feasible minimizer the norm of the displacement is bounded by η times the dual norm of g divided by μ.",
+      "math": "p(z-u)\\le\\eta p^*(g)/\\mu",
+      "intuition": "Restrict strong convexity to V and apply the signed estimate with positive step.",
+      "why": "For a positive step the displacement is bounded by the step times the dual norm of the update vector divided by μ. Applying this and the divergence estimate to the adjusted update controls the signed local cost.",
+      "position": "Lemma 6.39 under the positive-step convention",
+      "proof_idea": "Restrict strong convexity to V and apply the signed estimate with positive step.",
+      "lean_notes": "The existence of the minimizer is a premise here.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.signed_update_control"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.adjusted_update_charge",
+      "title": "Adjusted local cost",
+      "chapter": "online-mirror-displacement",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The signed local cost is at most η times the difference of B squared and the squared positive part of B minus C divided by twice μ. This is at most η times B times the smaller of B and twice C divided by twice μ.",
+      "math": "Q\\le M\\le\\eta B\\min(B,2C)/(2\\mu)",
+      "intuition": "Apply signed displacement control at e plus h, then the penalty for a single displacement.",
+      "why": "For a positive step the displacement is bounded by the step times the dual norm of the update vector divided by μ. Applying this and the divergence estimate to the adjusted update controls the signed local cost.",
+      "position": "Adjusted local cost",
+      "proof_idea": "Apply signed displacement control at e plus h, then the penalty for a single displacement.",
+      "lean_notes": "The adjusted vector may vanish.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.signed_update_control",
+        "BanditRL.OnlineConvex.prediction_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.signed_scalar_obstruction",
+      "title": "Scalar sign obstruction",
+      "chapter": "online-mirror-displacement",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For nonzero η the minimizer of x squared over two plus η times x is minus η. It satisfies the variational inequality but refutes the positive sign in the next comparison. For negative η the distance cannot be bounded by η either.",
+      "math": "\\eta^2\\not\\le-\\eta^2",
+      "intuition": "Evaluate the quadratic and its derivative at minus η.",
+      "why": "For a positive step the displacement is bounded by the step times the dual norm of the update vector divided by μ. Applying this and the divergence estimate to the adjusted update controls the signed local cost.",
+      "position": "Scalar sign obstruction",
+      "proof_idea": "Evaluate the quadratic and its derivative at minus η.",
+      "lean_notes": "This diagnostic concerns the proof line and a signed-step extension.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.signed_update_variation"
+      ]
     }
   ]
 }

@@ -32,6 +32,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-mirror-protocol", "online-mirror-interior", "online-mirror-attainment", "online-mirror-bound", "online-mirror-play", "online-mirror-regret", "online-mirror-adaptive",
     "online-taylor-segment", "online-taylor-endpoint", "online-hessian-metric", "online-mirror-boundary", "online-mirror-local",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
+    "online-signed-step", "online-mirror-displacement",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
@@ -6173,6 +6174,25 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-truncated-penalty", (
                 "truncated_dual_penalty", "prediction_charge",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_signedstep_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-signed-step", (
+                "signed_update_variation", "symmetric_gap_lower", "signed_update_control",
+            )),
+            ("online-mirror-displacement", (
+                "positive_update_distance", "adjusted_update_charge", "signed_scalar_obstruction",
             )),
         ):
             chapter = "teaching:" + slug

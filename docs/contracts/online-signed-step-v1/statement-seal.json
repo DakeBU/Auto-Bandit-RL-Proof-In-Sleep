@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.39 and equation (6.17), testing the optimality inequality at the previous iterate, printed p. 93 / PDF p. 105",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=105"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On a convex feasible set V in a finite dimensional real inner product space, let z minimize the divergence from u plus η times the pairing with g. The potential is differentiable at u and z. Write d for z minus u and A for the gradient at z minus the gradient at u.",
+    "The first-order inequality needs no positive-step assumption."
+  ],
+  "representation": [
+    "The signed estimate assumes the minimizer and the required differentiability at both points. It does not construct a trajectory.",
+    "The orientation of d is always z minus u."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.signed_update_variation": {
+      "header": "theorem signed_update_variation {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {V : Set E} (hc : Convex ℝ V)\n    {u z : E} (hz : z ∈ V) (du : DifferentiableAt ℝ ψ u) (dz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} {g : E}\n    (hmin : IsMinOn (fun x => divergence ψ x u + η * inner ℝ g x) V z) :\n    ∀ v ∈ V, 0 ≤ inner ℝ (η • g + gradient ψ z - gradient ψ u) (v-z)",
+      "sha256": "aab96efe718e3fa15b19a0d209a89db3bddc60975a2f37d2d7cb38f61e1bb35a"
+    },
+    "BanditRL.OnlineConvex.symmetric_gap_lower": {
+      "header": "theorem symmetric_gap_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hc : Convex ℝ V)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2)\n    {u z : E} (hu : u ∈ V) (hz : z ∈ V)\n    (du : DifferentiableAt ℝ ψ u) (dz : DifferentiableAt ℝ ψ z) :\n    μ * p (z-u)^2 ≤ divergence ψ u z + divergence ψ z u ∧\n    divergence ψ u z + divergence ψ z u = inner ℝ (gradient ψ z - gradient ψ u) (z-u)",
+      "sha256": "e30c700308ac35fa08e995dbd8f43b64bbdbea6b143cb43b8ff68ff9a3d21679"
+    },
+    "BanditRL.OnlineConvex.signed_update_control": {
+      "header": "theorem signed_update_control {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hc : Convex ℝ V)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2)\n    {u z : E} (hu : u ∈ V) (hz : z ∈ V)\n    (du : DifferentiableAt ℝ ψ u) (dz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} {g : E}\n    (hmin : IsMinOn (fun x => divergence ψ x u + η * inner ℝ g x) V z) :\n    μ * p (z-u)^2 ≤ -η * inner ℝ g (z-u) ∧\n    p (z-u) ≤ |η| / μ * dualSize p g ∧\n    μ/2 * p (u-z)^2 ≤ divergence ψ z u",
+      "sha256": "a2d7bcbd8a5061ec3fa678ab9942b6aa2f577b63398fe45c996e383a58ca75b1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSignedStep.lean": "8908f8297010413892da925a63c610c33a6359398121276697fca1a6b6601e3f"
+  },
+  "blind_packet_sha256": "e88d752328e4b21cbc59c35366c21d3fd428fa29a4dd5009f87ebe4795f78d5f",
+  "packet_digests": [
+    "e88d752328e4b21cbc59c35366c21d3fd428fa29a4dd5009f87ebe4795f78d5f"
+  ],
+  "reviewed_statement": "theorem signed_update_variation {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {V : Set E} (hc : Convex ℝ V)\n    {u z : E} (hz : z ∈ V) (du : DifferentiableAt ℝ ψ u) (dz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} {g : E}\n    (hmin : IsMinOn (fun x => divergence ψ x u + η * inner ℝ g x) V z) :\n    ∀ v ∈ V, 0 ≤ inner ℝ (η • g + gradient ψ z - gradient ψ u) (v-z)\n\ntheorem symmetric_gap_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hc : Convex ℝ V)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2)\n    {u z : E} (hu : u ∈ V) (hz : z ∈ V)\n    (du : DifferentiableAt ℝ ψ u) (dz : DifferentiableAt ℝ ψ z) :\n    μ * p (z-u)^2 ≤ divergence ψ u z + divergence ψ z u ∧\n    divergence ψ u z + divergence ψ z u = inner ℝ (gradient ψ z - gradient ψ u) (z-u)\n\ntheorem signed_update_control {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hc : Convex ℝ V)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2)\n    {u z : E} (hu : u ∈ V) (hz : z ∈ V)\n    (du : DifferentiableAt ℝ ψ u) (dz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} {g : E}\n    (hmin : IsMinOn (fun x => divergence ψ x u + η * inner ℝ g x) V z) :\n    μ * p (z-u)^2 ≤ -η * inner ℝ g (z-u) ∧\n    p (z-u) ≤ |η| / μ * dualSize p g ∧\n    μ/2 * p (u-z)^2 ≤ divergence ψ z u",
+  "correspondence": "The optimality condition yields the negative coefficient on the forward displacement."
+}

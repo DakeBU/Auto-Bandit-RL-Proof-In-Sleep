@@ -1053,3 +1053,5 @@ import Tests.KernelPolicyLower
 import Tests.OnlineScalarCharge
 import Tests.OnlineChargeBall
 import Tests.OnlineTruncatedPenalty
+import Tests.OnlineSignedStep
+import Tests.OnlineMirrorDisplacement
