@@ -169101,6 +169101,627 @@
           "sections": "Locate the conditional mean after the history and the current action are fixed."
         }
       ]
+    },
+    {
+      "slug": "rl-angle-embedding",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using two blocks of coordinates"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Number of angle pairs."
+        },
+        {
+          "term": "r",
+          "meaning": "Zero or one spare slot."
+        },
+        {
+          "term": "aⱼ",
+          "meaning": "Angle with index j starting at zero."
+        },
+        {
+          "term": "v(a)",
+          "meaning": "Real vector of length d."
+        }
+      ],
+      "algorithm": {
+        "title": "Place the two blocks",
+        "kind": "two blocks of coordinates",
+        "steps": [
+          {
+            "title": "Count the available slots",
+            "detail": "Use quotient and remainder by two.",
+            "math": "d=2m+r",
+            "fallback": "There is room for two full blocks."
+          },
+          {
+            "title": "Place both entries for each angle",
+            "detail": "Use matching offsets in the two blocks.",
+            "math": "v_j=\\cos a_j,\\quad v_{m+j}=\\sin a_j",
+            "fallback": "The entries of a pair are m slots apart."
+          },
+          {
+            "title": "Fill any spare coordinate",
+            "detail": "When r is one, the last slot is unused.",
+            "math": "v_{2m}=0\\quad(r=1)",
+            "fallback": "Even dimensions have no such slot."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.pair_first",
+        "BanditRLProof.RL.AngularLower.pair_second",
+        "BanditRLProof.RL.AngularLower.pair_unused",
+        "BanditRLProof.RL.AngularLower.pair_vector_continuous"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cosine block",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v_j(a)=\\cos a_j",
+          "fallback": "The first slot for index j contains its cosine.",
+          "plain": "The first slot for index j contains its cosine.",
+          "relationship": "Use the first injection into the slot equivalence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given a natural dimension d, use m equal to the integer part of d/2 and r = d mod 2. Each of the m angles supplies two entries of a real vector.",
+            "assumptions": "Use the block layout in dimension d.",
+            "parameters": "Choose j below m.",
+            "guarantee": "The first slot for index j contains its cosine.",
+            "evaluation": "For an odd dimension, which coordinates are paired and which one is unused?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Coordinates start at zero."
+          }
+        },
+        {
+          "label": "Sine block",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v_{m+j}(a)=\\sin a_j",
+          "fallback": "The second slot for j contains its sine.",
+          "plain": "The second slot for j contains its sine.",
+          "relationship": "Use the second injection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given a natural dimension d, use m equal to the integer part of d/2 and r = d mod 2. Each of the m angles supplies two entries of a real vector.",
+            "assumptions": "Use the same block layout.",
+            "parameters": "Choose j below m.",
+            "guarantee": "The second slot for j contains its sine.",
+            "evaluation": "For an odd dimension, which coordinates are paired and which one is unused?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The offset is m."
+          }
+        },
+        {
+          "label": "Spare slot",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v_{2m}(a)=0\\quad(r=1)",
+          "fallback": "Every spare slot has value zero.",
+          "plain": "Every spare slot has value zero.",
+          "relationship": "Inspect the remainder block.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given a natural dimension d, use m equal to the integer part of d/2 and r = d mod 2. Each of the m angles supplies two entries of a real vector.",
+            "assumptions": "Choose an index in the remainder block.",
+            "parameters": "The action angles are arbitrary.",
+            "guarantee": "Every spare slot has value zero.",
+            "evaluation": "For an odd dimension, which coordinates are paired and which one is unused?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "In even dimension there is no spare index."
+          }
+        },
+        {
+          "label": "Continuous action map",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v\\in C(\\mathbb R^m,\\mathbb R^d)",
+          "fallback": "The vector of paired coordinates is continuous in the angles.",
+          "plain": "The vector of paired coordinates is continuous in the angles.",
+          "relationship": "Check the component selected by each index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given a natural dimension d, use m equal to the integer part of d/2 and r = d mod 2. Each of the m angles supplies two entries of a real vector.",
+            "assumptions": "Use any natural dimension.",
+            "parameters": "The domain contains m real angles.",
+            "guarantee": "The vector of paired coordinates is continuous in the angles.",
+            "evaluation": "For an odd dimension, which coordinates are paired and which one is unused?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A spare coordinate is constant."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two pairs in dimension five",
+        "intro": "Take angles zero and π/2, indexed by 0 and 1.",
+        "steps": [
+          {
+            "title": "Identify the block boundary",
+            "detail": "Five divided by two gives two with remainder one.",
+            "math": "m=2,\\quad r=1",
+            "fallback": "The sine block begins at index two."
+          },
+          {
+            "title": "Write the two blocks",
+            "detail": "Evaluate the two cosines and then the two sines.",
+            "math": "(\\cos a_0,\\cos a_1)=(1,0)",
+            "fallback": "The corresponding sine block is (0,1)."
+          },
+          {
+            "title": "Append the spare zero",
+            "detail": "The spare index is four.",
+            "math": "v(a)=(1,0,0,1,0)",
+            "fallback": "The second angle contributes entries at indices one and three."
+          }
+        ],
+        "takeaway": "Matching entries are found by offset within a block.",
+        "boundary": "For dimensions zero and one there are no angle pairs. The vector map is still defined."
+      },
+      "proof_bridge": {
+        "title": "Use an index equivalence",
+        "summary": "The three sets of slots form a disjoint sum.",
+        "steps": [
+          {
+            "title": "Identify each slot",
+            "detail": "A bijection accounts for all coordinates.",
+            "math": "m+m+r=d",
+            "fallback": "The spare set is empty or a singleton."
+          },
+          {
+            "title": "Read each component",
+            "detail": "For example, a slot in the second block takes the sine with the matching offset.",
+            "math": "v_{m+j}(a)=\\sin(a_j)",
+            "fallback": "The slot selects the formula."
+          },
+          {
+            "title": "Check continuity",
+            "detail": "Each fixed coordinate is continuous in the input tuple.",
+            "math": "v:\\mathbb R^m\\to\\mathbb R^d",
+            "fallback": "Coordinatewise continuity gives continuity of the vector map."
+          }
+        ],
+        "boundary": "The vector represents an action. The parameter vector also needs a scale factor for the linear mean."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Identify the dimension of the vector action in the linear model."
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-linear",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a dot product of paired vectors"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Integer part of d/2."
+        },
+        {
+          "term": "v(a)",
+          "meaning": "Action vector before scaling."
+        },
+        {
+          "term": "w(θ)",
+          "meaning": "Scaled parameter vector."
+        },
+        {
+          "term": "u",
+          "meaning": "Mean of the angular sign reward."
+        }
+      ],
+      "algorithm": {
+        "title": "Calculate the linear mean",
+        "kind": "a dot product of paired vectors",
+        "steps": [
+          {
+            "title": "Take one pair",
+            "detail": "Match the cosine entry with the cosine and the sine with the sine.",
+            "math": "c_j=\\cos(a_j-\\theta_j)",
+            "fallback": "The sum of those two products is cⱼ."
+          },
+          {
+            "title": "Add the pairs",
+            "detail": "The spare zero adds nothing.",
+            "math": "v(\\theta)\\cdot v(a)=\\sum_j c_j",
+            "fallback": "At alignment the sum is m."
+          },
+          {
+            "title": "Scale the parameter",
+            "detail": "Keep the action unchanged.",
+            "math": "w(\\theta)=v(\\theta)/(2m)",
+            "fallback": "Its dot product with v(a) now equals u."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.pair_inner",
+        "BanditRLProof.RL.AngularLower.pair_length",
+        "BanditRLProof.RL.AngularLower.pair_weight_continuous",
+        "BanditRLProof.RL.AngularLower.pair_linear"
+      ],
+      "source_theorems": [
+        {
+          "label": "Paired inner product",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v(\\theta)\\cdot v(a)=\\sum_j\\cos(a_j-\\theta_j)",
+          "fallback": "The dot product of the unscaled vectors is a sum of cosines.",
+          "plain": "The dot product of the unscaled vectors is a sum of cosines.",
+          "relationship": "Reindex the sum and match the two blocks.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write v(a) for the cosine and sine blocks of m angles in dimension d, with a zero in any spare slot. For m positive scale v(θ) by 1/(2m) to form the parameter w(θ).",
+            "assumptions": "Use two tuples with the same pair count.",
+            "parameters": "The dimension is any natural number.",
+            "guarantee": "The dot product of the unscaled vectors is a sum of cosines.",
+            "evaluation": "Is the normalization applied to the action or to the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The last zero creates no extra term."
+          }
+        },
+        {
+          "label": "Squared length",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v(a)\\cdot v(a)=m",
+          "fallback": "Every action vector has squared length m.",
+          "plain": "Every action vector has squared length m.",
+          "relationship": "Apply the dot product formula to identical angles.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write v(a) for the cosine and sine blocks of m angles in dimension d, with a zero in any spare slot. For m positive scale v(θ) by 1/(2m) to form the parameter w(θ).",
+            "assumptions": "Use the vector with cosine and sine blocks.",
+            "parameters": "The tuple and dimension are arbitrary.",
+            "guarantee": "Every action vector has squared length m.",
+            "evaluation": "Is the normalization applied to the action or to the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The ordinary length is √m."
+          }
+        },
+        {
+          "label": "Continuous parameter map",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "w\\in C(\\mathbb R^m,\\mathbb R^d)",
+          "fallback": "The weight vector depends continuously on the parameter angles.",
+          "plain": "The weight vector depends continuously on the parameter angles.",
+          "relationship": "Multiply the continuous vector map by a fixed scalar.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write v(a) for the cosine and sine blocks of m angles in dimension d, with a zero in any spare slot. For m positive scale v(θ) by 1/(2m) to form the parameter w(θ).",
+            "assumptions": "Hold d fixed.",
+            "parameters": "The angles range over the full tuple space.",
+            "guarantee": "The weight vector depends continuously on the parameter angles.",
+            "evaluation": "Is the normalization applied to the action or to the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal inverse convention includes an empty tuple."
+          }
+        },
+        {
+          "label": "Exact linear mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "w(\\theta)\\cdot v(a)=u",
+          "fallback": "The scaled dot product agrees with the angular mean.",
+          "plain": "The scaled dot product agrees with the angular mean.",
+          "relationship": "Bring the scalar through the dot product and use the cosine sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write v(a) for the cosine and sine blocks of m angles in dimension d, with a zero in any spare slot. For m positive scale v(θ) by 1/(2m) to form the parameter w(θ).",
+            "assumptions": "Use the stated block representation and scale.",
+            "parameters": "The parameter and action have m angles.",
+            "guarantee": "The scaled dot product agrees with the angular mean.",
+            "evaluation": "Is the normalization applied to the action or to the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal expression gives zero for m equal to zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite directions in dimension two",
+        "intro": "Let θ be zero and the action angle be π.",
+        "steps": [
+          {
+            "title": "Compute the parameter",
+            "detail": "There is one pair.",
+            "math": "w(0)=(1/2,0)",
+            "fallback": "Only the cosine entry survives."
+          },
+          {
+            "title": "Compute the action",
+            "detail": "The action points in the opposite direction.",
+            "math": "v(\\pi)=(-1,0)",
+            "fallback": "Its length is one."
+          },
+          {
+            "title": "Take the dot product",
+            "detail": "The two first entries have opposite signs.",
+            "math": "w(0)\\cdot v(\\pi)=-1/2",
+            "fallback": "The angular formula gives the same mean."
+          }
+        ],
+        "takeaway": "Negative expected rewards are possible even though each sign probability is nonnegative.",
+        "boundary": "When d is one the vector has no pairs and the formal dot product is zero."
+      },
+      "proof_bridge": {
+        "title": "Expand by coordinate blocks",
+        "summary": "The dot product can be reindexed using the slot bijection.",
+        "steps": [
+          {
+            "title": "Join corresponding entries",
+            "detail": "Apply the cosine difference formula.",
+            "math": "\\cos a\\cos b+\\sin a\\sin b=\\cos(a-b)",
+            "fallback": "Each pair contributes one cosine."
+          },
+          {
+            "title": "Check the length",
+            "detail": "Putting the same tuple on both sides gives one per pair.",
+            "math": "v(a)\\cdot v(a)=m",
+            "fallback": "This is the squared length."
+          },
+          {
+            "title": "Use linearity in the parameter",
+            "detail": "Move the common scalar outside the sum.",
+            "math": "w(\\theta)\\cdot v(a)=u",
+            "fallback": "The weight map is continuous because the scalar is fixed."
+          }
+        ],
+        "boundary": "For zero pairs Lean assigns zero to the inverse of zero. The lower bound construction will use d at least two."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Locate the inner-product formula for the conditional mean."
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-optimum",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the optimum over paired vectors"
+      },
+      "notation": [
+        {
+          "term": "X",
+          "meaning": "Image of all action tuples."
+        },
+        {
+          "term": "x",
+          "meaning": "Any feasible vector."
+        },
+        {
+          "term": "w",
+          "meaning": "Scaled vector of the parameter angles."
+        },
+        {
+          "term": "u(a,θ)",
+          "meaning": "Angular mean at tuple a."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare every feasible action",
+        "kind": "the optimum over paired vectors",
+        "steps": [
+          {
+            "title": "Use the image definition",
+            "detail": "Every feasible x comes from some angle tuple.",
+            "math": "x=v(a)",
+            "fallback": "No unique choice of a is required."
+          },
+          {
+            "title": "Apply the mean bound",
+            "detail": "Use the angular calculation for that tuple.",
+            "math": "\\lvert w\\cdot x\\rvert\\le1/2",
+            "fallback": "In particular the maximum cannot exceed one half."
+          },
+          {
+            "title": "Exhibit the comparator",
+            "detail": "Use the same angles that define w.",
+            "math": "x^*=v(\\theta)\\in X",
+            "fallback": "The mean is exactly one half."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.pair_mean_range",
+        "BanditRLProof.RL.AngularLower.pair_top",
+        "BanditRLProof.RL.AngularLower.pair_separation"
+      ],
+      "source_theorems": [
+        {
+          "label": "Range of feasible means",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\lvert w\\cdot x\\rvert\\le1/2",
+          "fallback": "Every feasible linear reward mean has absolute value at most one half.",
+          "plain": "Every feasible linear reward mean has absolute value at most one half.",
+          "relationship": "Use a witness to membership in the image and apply the angular bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension d at least two, let X be the image of the action map v on all angle tuples. Fix the parameter w(θ) obtained by scaling its vector by 1/(2m), with m the number of pairs.",
+            "assumptions": "Require d ≥ 2 and x in the image of v.",
+            "parameters": "Fix any parameter tuple θ.",
+            "guarantee": "Every feasible linear reward mean has absolute value at most one half.",
+            "evaluation": "Why does the comparator give a maximum instead of just an upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This bound need not hold on the whole vector space."
+          }
+        },
+        {
+          "label": "Attainment by alignment",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "w\\cdot v(\\theta)=\\max_{x\\in X}w\\cdot x=1/2",
+          "fallback": "The vector of the parameter angles is feasible and maximizes the mean at one half.",
+          "plain": "The vector of the parameter angles is feasible and maximizes the mean at one half.",
+          "relationship": "Show feasibility and compare the attained value with the common upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension d at least two, let X be the image of the action map v on all angle tuples. Fix the parameter w(θ) obtained by scaling its vector by 1/(2m), with m the number of pairs.",
+            "assumptions": "Use d ≥ 2.",
+            "parameters": "The vector v(θ) uses the given parameter angles.",
+            "guarantee": "The vector of the parameter angles is feasible and maximizes the mean at one half.",
+            "evaluation": "Why does the comparator give a maximum instead of just an upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result provides an optimizer without a uniqueness requirement."
+          }
+        },
+        {
+          "label": "Exact gap",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "w\\cdot v(\\theta)-w\\cdot v(a)=1/2-u(a,\\theta)",
+          "fallback": "The linear reward gap at any represented action equals its angular gap.",
+          "plain": "The linear reward gap at any represented action equals its angular gap.",
+          "relationship": "Subtract the mean from the optimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In dimension d at least two, let X be the image of the action map v on all angle tuples. Fix the parameter w(θ) obtained by scaling its vector by 1/(2m), with m the number of pairs.",
+            "assumptions": "Require d ≥ 2 and a represented action.",
+            "parameters": "The two tuples a and θ are arbitrary.",
+            "guarantee": "The linear reward gap at any represented action equals its angular gap.",
+            "evaluation": "Why does the comparator give a maximum instead of just an upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This concerns mean rewards before observing the next sign."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An opposite action in dimension three",
+        "intro": "Use θ equal to zero for the single angle. The third coordinate is unused.",
+        "steps": [
+          {
+            "title": "Write the comparator",
+            "detail": "Alignment puts the action on the positive first axis.",
+            "math": "x^*=(1,0,0)",
+            "fallback": "The scaled parameter is (1/2,0,0)."
+          },
+          {
+            "title": "Choose a half turn",
+            "detail": "The opposite vector is also feasible.",
+            "math": "v(\\pi)=(-1,0,0)",
+            "fallback": "Its linear reward mean equals −1/2."
+          },
+          {
+            "title": "Compute the loss",
+            "detail": "Subtract the chosen mean from the attainable maximum.",
+            "math": "\\tfrac12-(-\\tfrac12)=1",
+            "fallback": "This is the largest possible gap."
+          }
+        ],
+        "takeaway": "The odd extra dimension affects neither mean.",
+        "boundary": "The comparator can depend on θ. A learner observing only signs need not know it."
+      },
+      "proof_bridge": {
+        "title": "Preserve the one-round gap",
+        "summary": "The linear optimization problem can be compared to the angular problem one action at a time.",
+        "steps": [
+          {
+            "title": "Evaluate the chosen mean",
+            "detail": "The linear representation gives an equality for any tuple.",
+            "math": "w\\cdot v(a)=u(a,\\theta)",
+            "fallback": "All representatives of the same vector give the same mean."
+          },
+          {
+            "title": "Evaluate the best mean",
+            "detail": "Every aligned pair contributes cosine one.",
+            "math": "w\\cdot v(\\theta)=1/2",
+            "fallback": "At least one pair is required."
+          },
+          {
+            "title": "Subtract the two identities",
+            "detail": "The linear gap equals the angular expression.",
+            "math": "w\\cdot x^*-w\\cdot v(a)=1/2-u(a,\\theta)",
+            "fallback": "A sum over rounds will preserve this agreement."
+          }
+        ],
+        "boundary": "These calculations concern feasible vectors. The construction of a measurable representative for a policy is a separate step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Check the optimal linear reward used as the comparator."
+        }
+      ]
     }
   ]
 }

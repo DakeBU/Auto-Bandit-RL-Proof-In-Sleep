@@ -1017,3 +1017,6 @@ import Tests.OnlineAllHorizons
 import Tests.AngleSignLaw
 import Tests.AngleSignNoise
 import Tests.AngleObservation
+import Tests.AngleEmbedding
+import Tests.AngleLinear
+import Tests.AngleOptimum

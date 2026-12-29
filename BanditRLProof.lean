@@ -1630,3 +1630,6 @@ import BanditRLProof.OnlineAllHorizons
 import BanditRLProof.RL.AngleSignLaw
 import BanditRLProof.RL.AngleSignNoise
 import BanditRLProof.RL.AngleObservation
+import BanditRLProof.RL.AngleEmbedding
+import BanditRLProof.RL.AngleLinear
+import BanditRLProof.RL.AngleOptimum

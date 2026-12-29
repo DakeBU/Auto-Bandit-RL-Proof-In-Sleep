@@ -58505,6 +58505,218 @@
         "BanditRLProof.RL.AngularLower.circle_mean_abs",
         "BanditRLProof.RL.AngularLower.sign_law_distribution"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_first",
+      "title": "Cosine block",
+      "chapter": "rl-angle-embedding",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first slot for index j contains its cosine.",
+      "math": "v_j(a)=\\cos a_j",
+      "intuition": "Use the first injection into the slot equivalence.",
+      "why": "The first block contains cosines, the second contains sines and any last slot contains zero. This layout gives a continuous map in exactly d coordinates.",
+      "position": "Cosine block",
+      "proof_idea": "Use the first injection into the slot equivalence.",
+      "lean_notes": "Coordinates start at zero.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairSlots",
+        "BanditRLProof.RL.AngularLower.pairVector"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_second",
+      "title": "Sine block",
+      "chapter": "rl-angle-embedding",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The second slot for j contains its sine.",
+      "math": "v_{m+j}(a)=\\sin a_j",
+      "intuition": "Use the second injection.",
+      "why": "The first block contains cosines, the second contains sines and any last slot contains zero. This layout gives a continuous map in exactly d coordinates.",
+      "position": "Sine block",
+      "proof_idea": "Use the second injection.",
+      "lean_notes": "The offset is m.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairSlots",
+        "BanditRLProof.RL.AngularLower.pairVector"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_unused",
+      "title": "Spare slot",
+      "chapter": "rl-angle-embedding",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every spare slot has value zero.",
+      "math": "v_{2m}(a)=0\\quad(r=1)",
+      "intuition": "Inspect the remainder block.",
+      "why": "The first block contains cosines, the second contains sines and any last slot contains zero. This layout gives a continuous map in exactly d coordinates.",
+      "position": "Spare slot",
+      "proof_idea": "Inspect the remainder block.",
+      "lean_notes": "In even dimension there is no spare index.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairSlots",
+        "BanditRLProof.RL.AngularLower.pairVector"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_vector_continuous",
+      "title": "Continuous action map",
+      "chapter": "rl-angle-embedding",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The vector of paired coordinates is continuous in the angles.",
+      "math": "v\\in C(\\mathbb R^m,\\mathbb R^d)",
+      "intuition": "Check the component selected by each index.",
+      "why": "The first block contains cosines, the second contains sines and any last slot contains zero. This layout gives a continuous map in exactly d coordinates.",
+      "position": "Continuous action map",
+      "proof_idea": "Check the component selected by each index.",
+      "lean_notes": "A spare coordinate is constant.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pair_first",
+        "BanditRLProof.RL.AngularLower.pair_second",
+        "BanditRLProof.RL.AngularLower.pair_unused"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_inner",
+      "title": "Paired inner product",
+      "chapter": "rl-angle-linear",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The dot product of the unscaled vectors is a sum of cosines.",
+      "math": "v(\\theta)\\cdot v(a)=\\sum_j\\cos(a_j-\\theta_j)",
+      "intuition": "Reindex the sum and match the two blocks.",
+      "why": "A paired dot product is a sum of cosines of differences. The factor 1/(2m) converts that sum to the mean of the sign experiment.",
+      "position": "Paired inner product",
+      "proof_idea": "Reindex the sum and match the two blocks.",
+      "lean_notes": "The last zero creates no extra term.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pair_first",
+        "BanditRLProof.RL.AngularLower.pair_second",
+        "BanditRLProof.RL.AngularLower.pair_unused"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_length",
+      "title": "Squared length",
+      "chapter": "rl-angle-linear",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every action vector has squared length m.",
+      "math": "v(a)\\cdot v(a)=m",
+      "intuition": "Apply the dot product formula to identical angles.",
+      "why": "A paired dot product is a sum of cosines of differences. The factor 1/(2m) converts that sum to the mean of the sign experiment.",
+      "position": "Squared length",
+      "proof_idea": "Apply the dot product formula to identical angles.",
+      "lean_notes": "The ordinary length is √m.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pair_inner"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_weight_continuous",
+      "title": "Continuous parameter map",
+      "chapter": "rl-angle-linear",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The weight vector depends continuously on the parameter angles.",
+      "math": "w\\in C(\\mathbb R^m,\\mathbb R^d)",
+      "intuition": "Multiply the continuous vector map by a fixed scalar.",
+      "why": "A paired dot product is a sum of cosines of differences. The factor 1/(2m) converts that sum to the mean of the sign experiment.",
+      "position": "Continuous parameter map",
+      "proof_idea": "Multiply the continuous vector map by a fixed scalar.",
+      "lean_notes": "The formal inverse convention includes an empty tuple.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairWeight",
+        "BanditRLProof.RL.AngularLower.pair_vector_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_linear",
+      "title": "Exact linear mean",
+      "chapter": "rl-angle-linear",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The scaled dot product agrees with the angular mean.",
+      "math": "w(\\theta)\\cdot v(a)=u",
+      "intuition": "Bring the scalar through the dot product and use the cosine sum.",
+      "why": "A paired dot product is a sum of cosines of differences. The factor 1/(2m) converts that sum to the mean of the sign experiment.",
+      "position": "Exact linear mean",
+      "proof_idea": "Bring the scalar through the dot product and use the cosine sum.",
+      "lean_notes": "The formal expression gives zero for m equal to zero.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairWeight",
+        "BanditRLProof.RL.AngularLower.pair_inner",
+        "BanditRLProof.RL.AngularLower.circleMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_mean_range",
+      "title": "Range of feasible means",
+      "chapter": "rl-angle-optimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every feasible linear reward mean has absolute value at most one half.",
+      "math": "\\lvert w\\cdot x\\rvert\\le1/2",
+      "intuition": "Use a witness to membership in the image and apply the angular bound.",
+      "why": "Every feasible mean lies between −1/2 and 1/2. Choosing the vector of the hidden angles attains the upper endpoint and identifies the gap at every other action.",
+      "position": "Range of feasible means",
+      "proof_idea": "Use a witness to membership in the image and apply the angular bound.",
+      "lean_notes": "This bound need not hold on the whole vector space.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairChoices",
+        "BanditRLProof.RL.AngularLower.pair_linear"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_top",
+      "title": "Attainment by alignment",
+      "chapter": "rl-angle-optimum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The vector of the parameter angles is feasible and maximizes the mean at one half.",
+      "math": "w\\cdot v(\\theta)=\\max_{x\\in X}w\\cdot x=1/2",
+      "intuition": "Show feasibility and compare the attained value with the common upper bound.",
+      "why": "Every feasible mean lies between −1/2 and 1/2. Choosing the vector of the hidden angles attains the upper endpoint and identifies the gap at every other action.",
+      "position": "Attainment by alignment",
+      "proof_idea": "Show feasibility and compare the attained value with the common upper bound.",
+      "lean_notes": "The result provides an optimizer without a uniqueness requirement.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pair_mean_range",
+        "BanditRLProof.RL.AngularLower.pair_linear",
+        "BanditRLProof.RL.AngularLower.circle_aligned"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_separation",
+      "title": "Exact gap",
+      "chapter": "rl-angle-optimum",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The linear reward gap at any represented action equals its angular gap.",
+      "math": "w\\cdot v(\\theta)-w\\cdot v(a)=1/2-u(a,\\theta)",
+      "intuition": "Subtract the mean from the optimum.",
+      "why": "Every feasible mean lies between −1/2 and 1/2. Choosing the vector of the hidden angles attains the upper endpoint and identifies the gap at every other action.",
+      "position": "Exact gap",
+      "proof_idea": "Subtract the mean from the optimum.",
+      "lean_notes": "This concerns mean rewards before observing the next sign.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pair_top",
+        "BanditRLProof.RL.AngularLower.pair_linear"
+      ]
     }
   ]
 }
