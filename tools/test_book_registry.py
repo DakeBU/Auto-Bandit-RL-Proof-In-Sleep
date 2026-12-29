@@ -2264,8 +2264,13 @@ class BookRegistryTests(unittest.TestCase):
                     path = site.ROOT / "docs/contracts" / (slug + "-v1") / "statement-seal.json"
                     seal = json.loads(path.read_text(encoding="utf-8"))
                     header = seal["signatures"][key.removeprefix("declaration:")]["header"]
-                    signature = " ".join(header.split()).encode()
-                    self.assertEqual(hashlib.sha256(signature).hexdigest(), nodes[key]["statement_sha256"])
+                    # Check the complete sealed multiline result, including both
+                    # local bindings. Flattening the header loses Lean layout.
+                    declaration = next(d for d in self.declarations
+                                       if d["full_name"] == key.removeprefix("declaration:"))
+                    self.assertEqual(header, declaration["statement"])
+                    self.assertEqual(hashlib.sha256(header.encode()).hexdigest(),
+                                     nodes[key]["statement_sha256"])
 
     def test_linear_columns_and_contextual_and_complete_rank_ownership(self):
         registry = self.registry(verified=True)

@@ -163,7 +163,9 @@ class SourceDeclarationBoundaryTests(unittest.TestCase):
         self.assertEqual(next(n for n in shard["nodes"] if n["id"] == node["id"])["statement"], header)
 
     def test_oversized_graph_branch_defers_and_checks_exact_statements(self):
-        header = "theorem large :\n    /- " + "context " * 850 + "-/\n    let x := 2\n    x = 2"
+        # Indexed edges and removal of redundant search text shrink the shard.
+        # Keep the exact statements alone below the cap, with the full branch above it.
+        header = "theorem large :\n    /- " + "context " * 965 + "-/\n    let x := 2\n    x = 2"
         self.file.write_text(header + " := by rfl\n", encoding="utf-8")
         module = site.scan_module(self.file, [])
         original = module["declarations"][0]
@@ -193,7 +195,8 @@ class SourceDeclarationBoundaryTests(unittest.TestCase):
         self.assertEqual(len(sidecars), 1)
         self.assertTrue(all(p.stat().st_size <= 1_200_000 for p in shards + sidecars))
         payload = json.loads(sidecars[0].read_text(encoding="utf-8"))
-        self.assertEqual(payload["statements"]["declaration:Example.large0"], header)
+        self.assertEqual(payload["statements"],
+                         {f"declaration:Example.large{i}": header for i in range(150)})
         self.assertEqual(site_check.check_graph_exact_statement_payloads(output, shards), [])
         original_text = sidecars[0].read_text(encoding="utf-8")
         for replacement in ({"schema_version": 1, "statements": {}},
