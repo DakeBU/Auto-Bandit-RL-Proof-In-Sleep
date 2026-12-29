@@ -59299,6 +59299,201 @@
         "BanditRLProof.RL.AngularLower.vector_risk_angle",
         "BanditRLProof.RL.AngularLower.angle_risk_bounds"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_dot",
+      "title": "Measurable mean",
+      "chapter": "rl-linear-seed-risk",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The current mean is jointly measurable in the seed and parameter.",
+      "math": "u_h=w\\cdot X(\\omega,h)",
+      "intuition": "Combine the two coordinate projections in a finite sum.",
+      "why": "A finite number of coordinate operations gives a measurable dot product. Along each path, products and sums preserve measurability. Adding the weighted terms over paths gives a jointly measurable risk.",
+      "position": "Measurable mean",
+      "proof_idea": "Combine the two coordinate projections in a finite sum.",
+      "lean_notes": "The rule need only be measurable at each fixed history.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_vector_mass",
+      "title": "Measurable weight",
+      "chapter": "rl-linear-seed-risk",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At every fixed history its weight is jointly measurable.",
+      "math": "(\\omega,w)\\mapsto P(h)",
+      "intuition": "Induct over the list and multiply by the sign factor.",
+      "why": "A finite number of coordinate operations gives a measurable dot product. Along each path, products and sums preserve measurability. Adding the weighted terms over paths gives a jointly measurable risk.",
+      "position": "Measurable weight",
+      "proof_idea": "Induct over the list and multiply by the sign factor.",
+      "lean_notes": "The calculation uses no positivity assumption.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seed_dot",
+        "BanditRLProof.RL.AngularLower.vectorMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_vector_pay",
+      "title": "Measurable cumulative mean",
+      "chapter": "rl-linear-seed-risk",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The cumulative mean is jointly measurable at each history.",
+      "math": "(\\omega,w)\\mapsto M(h)",
+      "intuition": "Add the next measurable dot product to the previous sum.",
+      "why": "A finite number of coordinate operations gives a measurable dot product. Along each path, products and sums preserve measurability. Adding the weighted terms over paths gives a jointly measurable risk.",
+      "position": "Measurable cumulative mean",
+      "proof_idea": "Add the next measurable dot product to the previous sum.",
+      "lean_notes": "The mean uses the older observations.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seed_dot",
+        "BanditRLProof.RL.AngularLower.vectorPay"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_vector_risk",
+      "title": "Measurable risk",
+      "chapter": "rl-linear-seed-risk",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For any fixed real comparator the risk is jointly measurable.",
+      "math": "(\\omega,w)\\mapsto G_n(c)",
+      "intuition": "Take a finite sum of products of measurable functions.",
+      "why": "A finite number of coordinate operations gives a measurable dot product. Along each path, products and sums preserve measurability. Adding the weighted terms over paths gives a jointly measurable risk.",
+      "position": "Measurable risk",
+      "proof_idea": "Take a finite sum of products of measurable functions.",
+      "lean_notes": "This argument can use a negative comparator.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seed_vector_mass",
+        "BanditRLProof.RL.AngularLower.seed_vector_pay",
+        "BanditRLProof.RL.AngularLower.vectorRisk"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_mean_measurable",
+      "title": "Measurable seed integral",
+      "chapter": "rl-linear-seed-risk",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The integral in the seed at comparator one half is a measurable function of the parameter.",
+      "math": "w\\mapsto\\int G_n(1/2)\\,d\\nu",
+      "intuition": "Use measurability of a parametric integral on a product.",
+      "why": "A finite number of coordinate operations gives a measurable dot product. Along each path, products and sums preserve measurability. Adding the weighted terms over paths gives a jointly measurable risk.",
+      "position": "Measurable seed integral",
+      "proof_idea": "Use measurability of a parametric integral on a product.",
+      "lean_notes": "The next step exhibits an integrability bound.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seed_vector_risk"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_seed_integrable",
+      "title": "Integrable seed risk",
+      "chapter": "rl-linear-risk-integrable",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The risk at the true comparator is integrable in the seed for each generated parameter.",
+      "math": "G_n(\\cdot,w,s(w))\\in L^1(\\nu)",
+      "intuition": "Restrict the joint measurable function to fixed w and bound its absolute value by n.",
+      "why": "For each generated parameter the seed risk is integrable. Its average is integrable under the parameter prior. To prove the second statement first fix the comparator at one half and use the angular representation.",
+      "position": "Integrable seed risk",
+      "proof_idea": "Restrict the joint measurable function to fixed w and bound its absolute value by n.",
+      "lean_notes": "The seed law has total mass one.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.seed_vector_risk",
+        "BanditRLProof.RL.AngularLower.vector_risk_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_average_integrable",
+      "title": "Integrable seed average at one half",
+      "chapter": "rl-linear-risk-integrable",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The seed integral using comparator one half is integrable under the parameter prior.",
+      "math": "F\\in L^1(\\rho)",
+      "intuition": "Read back a measurable angular policy, identify its risk and use the image integrability criterion.",
+      "why": "For each generated parameter the seed risk is integrable. Its average is integrable under the parameter prior. To prove the second statement first fix the comparator at one half and use the angular representation.",
+      "position": "Integrable seed average at one half",
+      "proof_idea": "Read back a measurable angular policy, identify its risk and use the image integrability criterion.",
+      "lean_notes": "This step works with the fixed comparison value.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.read_pair_policy",
+        "BanditRLProof.RL.AngularLower.pair_prior_integrable",
+        "BanditRLProof.RL.AngularLower.vector_mean_measurable",
+        "BanditRLProof.RL.AngularLower.vector_risk_angle",
+        "BanditRLProof.RL.AngularLower.seed_average_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_true_integrable",
+      "title": "Integrable seed average at the optimum",
+      "chapter": "rl-linear-risk-integrable",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The seed integral at the true best mean is integrable under the prior.",
+      "math": "H\\in L^1(\\rho)",
+      "intuition": "Replace one half by the supremum on the full-measure parameter range.",
+      "why": "For each generated parameter the seed risk is integrable. Its average is integrable under the parameter prior. To prove the second statement first fix the comparator at one half and use the angular representation.",
+      "position": "Integrable seed average at the optimum",
+      "proof_idea": "Replace one half by the supremum on the full-measure parameter range.",
+      "lean_notes": "Only almost-everywhere equality is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.vector_average_integrable",
+        "BanditRLProof.RL.AngularLower.pair_prior_range",
+        "BanditRLProof.RL.AngularLower.pair_best_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_risk_change",
+      "title": "Transport of the risk",
+      "chapter": "rl-linear-risk-bound",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The vector prior average with its true comparator equals the angular prior average of a representing rule.",
+      "math": "B=C",
+      "intuition": "Fix the comparator almost everywhere, use the image integral and replace the integrands pointwise.",
+      "why": "Transport the seed average through the parameter map and compare paths pointwise. A measurable reconstruction of angles then lets the angular lower bound apply to the vector policy.",
+      "position": "Transport of the risk",
+      "proof_idea": "Fix the comparator almost everywhere, use the image integral and replace the integrands pointwise.",
+      "lean_notes": "The identity needs no additional measurability hypothesis on the representative A.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pair_prior_range",
+        "BanditRLProof.RL.AngularLower.pair_best_value",
+        "BanditRLProof.RL.AngularLower.pair_prior_integral",
+        "BanditRLProof.RL.AngularLower.vector_mean_measurable",
+        "BanditRLProof.RL.AngularLower.vector_risk_angle"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_model_rate",
+      "title": "Prior average lower bound",
+      "chapter": "rl-linear-risk-bound",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every everywhere feasible measurable seeded vector rule has average risk at least d times the square root of n divided by twenty.",
+      "math": "B\\ge d\\sqrt n/20",
+      "intuition": "Choose measurable angle representatives and invoke the angular rate after transport.",
+      "why": "Transport the seed average through the parameter map and compare paths pointwise. A measurable reconstruction of angles then lets the angular lower bound apply to the vector policy.",
+      "position": "Prior average lower bound",
+      "proof_idea": "Choose measurable angle representatives and invoke the angular rate after transport.",
+      "lean_notes": "The bound averages over the prior, the rule randomness and the sign paths.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.read_pair_policy",
+        "BanditRLProof.RL.AngularLower.vector_risk_change",
+        "BanditRLProof.RL.AngularLower.random_angle_rate"
+      ]
     }
   ]
 }

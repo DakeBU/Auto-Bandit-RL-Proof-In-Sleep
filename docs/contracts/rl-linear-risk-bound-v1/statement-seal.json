@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using the seeded vector risk under a fixed prior, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let d be at least two. Use the paired prior ρ, an independent seed of law ν and a feasible vector policy X measurable in the seed at each history. Denote its average pseudo-regret by B and that of an angular policy A by C.",
+    "Measurability of the angular rule is needed to use the angular lower bound."
+  ],
+  "representation": [
+    "The proof takes the seed representation as input. A conversion from arbitrary policy kernels would need further work.",
+    "The measurable selection recovers the action at each seed and history."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.vector_risk_change": {
+      "header": "theorem vector_risk_change {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (A : Ω → List Bool → Fin (d/2) → ℝ)\n    (ha : ∀ ω h, pairVector d (A ω h) = X ω h) (n : ℕ) :\n    (∫ w, ∫ ω, vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∂ν ∂pairPrior d) =\n      ∫ θ, ∫ ω, angleRisk (A ω) θ n ∂ν ∂angularPrior (d/2)",
+      "sha256": "347ecff5b9f8cfd999120a11a6a9c55940823cd9c0649ad9c2ef0a8f8954853d"
+    },
+    "BanditRLProof.RL.AngularLower.vector_model_rate": {
+      "header": "theorem vector_model_rate {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d)\n    (n : ℕ) (hn : 1 ≤ n) (ht : (d:ℝ)^2 ≤ 16*n) :\n    (d:ℝ)*Real.sqrt n/20 ≤\n      ∫ w, ∫ ω, vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∂ν ∂pairPrior d",
+      "sha256": "370c85d9fd62892367249d3aff20bffc60b616a7b2c9b2f2d0c429ff66d030a3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearRiskBound.lean": "ceae1a59f9ff9d777bd4162adc827a5f49258d550b0fbe8e760dbcd353dbbeca"
+  },
+  "blind_packet_sha256": "1af4d7f023f31c8a20dfc7efdada9033b3c0d50b074236695dc560a5037caa56",
+  "packet_digests": [
+    "1af4d7f023f31c8a20dfc7efdada9033b3c0d50b074236695dc560a5037caa56"
+  ],
+  "reviewed_statement": "theorem vector_risk_change {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (A : Ω → List Bool → Fin (d/2) → ℝ)\n    (ha : ∀ ω h, pairVector d (A ω h) = X ω h) (n : ℕ) :\n    (∫ w, ∫ ω, vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∂ν ∂pairPrior d) =\n      ∫ θ, ∫ ω, angleRisk (A ω) θ n ∂ν ∂angularPrior (d/2)\n\ntheorem vector_model_rate {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d)\n    (n : ℕ) (hn : 1 ≤ n) (ht : (d:ℝ)^2 ≤ 16*n) :\n    (d:ℝ)*Real.sqrt n/20 ≤\n      ∫ w, ∫ ω, vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∂ν ∂pairPrior d",
+  "correspondence": "The vector lower bound holds for the specified seeded policies."
+}

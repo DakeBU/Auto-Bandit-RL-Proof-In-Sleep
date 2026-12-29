@@ -171394,6 +171394,603 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-linear-seed-risk",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using joint measurability of finite path sums"
+      },
+      "notation": [
+        {
+          "term": "ω",
+          "meaning": "Input seed from a measurable space."
+        },
+        {
+          "term": "w",
+          "meaning": "Vector of parameters."
+        },
+        {
+          "term": "h",
+          "meaning": "Fixed finite sign history."
+        },
+        {
+          "term": "G",
+          "meaning": "Path risk for a prescribed comparator."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the joint function",
+        "kind": "joint measurability of finite path sums",
+        "steps": [
+          {
+            "title": "Evaluate coordinates",
+            "detail": "Multiply a parameter coordinate by the corresponding action coordinate and sum.",
+            "math": "u_h=\\sum_i w_i X_i(\\omega,h)",
+            "fallback": "Both factors are measurable functions on the product."
+          },
+          {
+            "title": "Extend the history",
+            "detail": "Multiply the existing weight by the next factor for the sign b.",
+            "math": "P(b::h)=P(h)(1+b u_h)/2",
+            "fallback": "The accumulated mean M increases by u at the old history."
+          },
+          {
+            "title": "Sum the terms",
+            "detail": "Use the finite set of histories of length n.",
+            "math": "G_n(c)=\\sum_h P(h)(nc-M(h))",
+            "fallback": "All these functions depend on both ω and w."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.seed_dot",
+        "BanditRLProof.RL.AngularLower.seed_vector_mass",
+        "BanditRLProof.RL.AngularLower.seed_vector_pay",
+        "BanditRLProof.RL.AngularLower.seed_vector_risk",
+        "BanditRLProof.RL.AngularLower.vector_mean_measurable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "u_h=w\\cdot X(\\omega,h)",
+          "fallback": "The current mean is jointly measurable in the seed and parameter.",
+          "plain": "The current mean is jointly measurable in the seed and parameter.",
+          "relationship": "Combine the two coordinate projections in a finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let ω be a random seed and w a vector of parameters. At each fixed history h the vector X(ω,h) is measurable in ω. Use a constant comparator c for the path risk G.",
+            "assumptions": "Use a measurable seed space and a rule measurable in the seed at each history.",
+            "parameters": "The dimension is any natural number.",
+            "guarantee": "The current mean is jointly measurable in the seed and parameter.",
+            "evaluation": "Do we need a distribution on the space of policies to form this integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rule need only be measurable at each fixed history."
+          }
+        },
+        {
+          "label": "Measurable weight",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(\\omega,w)\\mapsto P(h)",
+          "fallback": "At every fixed history its weight is jointly measurable.",
+          "plain": "At every fixed history its weight is jointly measurable.",
+          "relationship": "Induct over the list and multiply by the sign factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let ω be a random seed and w a vector of parameters. At each fixed history h the vector X(ω,h) is measurable in ω. Use a constant comparator c for the path risk G.",
+            "assumptions": "Require seed measurability at every history.",
+            "parameters": "Take any dimension and finite list of signs.",
+            "guarantee": "At every fixed history its weight is jointly measurable.",
+            "evaluation": "Do we need a distribution on the space of policies to form this integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The calculation uses no positivity assumption."
+          }
+        },
+        {
+          "label": "Measurable cumulative mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(\\omega,w)\\mapsto M(h)",
+          "fallback": "The cumulative mean is jointly measurable at each history.",
+          "plain": "The cumulative mean is jointly measurable at each history.",
+          "relationship": "Add the next measurable dot product to the previous sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let ω be a random seed and w a vector of parameters. At each fixed history h the vector X(ω,h) is measurable in ω. Use a constant comparator c for the path risk G.",
+            "assumptions": "Require seed measurability at every history.",
+            "parameters": "Take any dimension and finite list of signs.",
+            "guarantee": "The cumulative mean is jointly measurable at each history.",
+            "evaluation": "Do we need a distribution on the space of policies to form this integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mean uses the older observations."
+          }
+        },
+        {
+          "label": "Measurable risk",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(\\omega,w)\\mapsto G_n(c)",
+          "fallback": "For any fixed real comparator the risk is jointly measurable.",
+          "plain": "For any fixed real comparator the risk is jointly measurable.",
+          "relationship": "Take a finite sum of products of measurable functions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let ω be a random seed and w a vector of parameters. At each fixed history h the vector X(ω,h) is measurable in ω. Use a constant comparator c for the path risk G.",
+            "assumptions": "Require seed measurability at every history.",
+            "parameters": "Use any fixed c and any natural n.",
+            "guarantee": "For any fixed real comparator the risk is jointly measurable.",
+            "evaluation": "Do we need a distribution on the space of policies to form this integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This argument can use a negative comparator."
+          }
+        },
+        {
+          "label": "Measurable seed integral",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "w\\mapsto\\int G_n(1/2)\\,d\\nu",
+          "fallback": "The integral in the seed at comparator one half is a measurable function of the parameter.",
+          "plain": "The integral in the seed at comparator one half is a measurable function of the parameter.",
+          "relationship": "Use measurability of a parametric integral on a product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let ω be a random seed and w a vector of parameters. At each fixed history h the vector X(ω,h) is measurable in ω. Use a constant comparator c for the path risk G.",
+            "assumptions": "Use a seed probability measure and a rule measurable at each history.",
+            "parameters": "The horizon is any natural number.",
+            "guarantee": "The integral in the seed at comparator one half is a measurable function of the parameter.",
+            "evaluation": "Do we need a distribution on the space of policies to form this integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The next step exhibits an integrability bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A seed that selects one of two vectors",
+        "intro": "Use a fair two-point seed in dimension two. At the empty history choose the first unit vector for heads and the second for tails.",
+        "steps": [
+          {
+            "title": "Evaluate both means",
+            "detail": "Each is a projection of w onto a coordinate.",
+            "math": "u_H=w_0,\\quad u_T=w_1",
+            "fallback": "The seed picks a measurable branch."
+          },
+          {
+            "title": "Compute the one-step risk",
+            "detail": "With c equal to one half, the two signs give the same one-step mean gap for a fixed seed.",
+            "math": "G_1(1/2)=1/2-u",
+            "fallback": "Here u denotes the selected coordinate."
+          },
+          {
+            "title": "Integrate in the seed",
+            "detail": "Average the two possible gaps.",
+            "math": "F(w)=1/2-(w_0+w_1)/2",
+            "fallback": "The remaining variable is the parameter."
+          }
+        ],
+        "takeaway": "Joint measurability permits a measurable parametric integral.",
+        "boundary": "For arbitrary w the recursion is algebraic. A probability interpretation requires valid means."
+      },
+      "proof_bridge": {
+        "title": "Pass measurability through a finite recursion",
+        "summary": "Keep the history fixed when checking the seed input.",
+        "steps": [
+          {
+            "title": "Start from constants",
+            "detail": "The empty path has deterministic initial values.",
+            "math": "P([])=1,\\quad M([])=0",
+            "fallback": "Both are measurable."
+          },
+          {
+            "title": "Apply induction",
+            "detail": "On extending the list, use the same measurable current mean in both recursions.",
+            "math": "M(b::h)=M(h)+u_h",
+            "fallback": "Each risk term is measurable for every fixed c."
+          },
+          {
+            "title": "Take a section integral",
+            "detail": "For a seed probability law ν, integrate with c fixed to one half.",
+            "math": "F(w)=\\int G_n(1/2)\\,d\\nu",
+            "fallback": "The theorem establishes measurability of F as a function of w."
+          }
+        ],
+        "boundary": "Measurability of an integral alone does not show that the integrand is integrable."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-risk-integrable",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using integrability of nested risk averages"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "Range of the parameter map W."
+        },
+        {
+          "term": "G",
+          "meaning": "Risk averaged over sign paths for fixed ω and w."
+        },
+        {
+          "term": "F",
+          "meaning": "Seed integral with comparator one half."
+        },
+        {
+          "term": "H",
+          "meaning": "Seed integral with the best feasible comparator."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the inner integral",
+        "kind": "integrability of nested risk averages",
+        "steps": [
+          {
+            "title": "Fix the parameter",
+            "detail": "Choose any w in K and evaluate its optimal mean.",
+            "math": "s(w)=1/2",
+            "fallback": "This conclusion holds throughout K."
+          },
+          {
+            "title": "Take a section",
+            "detail": "Fix w in the jointly measurable risk with c equal to s(w).",
+            "math": "\\omega\\mapsto G_n(\\omega,w,s(w))",
+            "fallback": "Here the comparator is constant as ω varies."
+          },
+          {
+            "title": "Use a uniform bound",
+            "detail": "For every seed the fixed-parameter risk lies between zero and the horizon.",
+            "math": "0\\le G_n(\\omega,w,s(w))\\le n",
+            "fallback": "The constant n is integrable under a probability measure."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.vector_seed_integrable",
+        "BanditRLProof.RL.AngularLower.vector_average_integrable",
+        "BanditRLProof.RL.AngularLower.vector_true_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Integrable seed risk",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "G_n(\\cdot,w,s(w))\\in L^1(\\nu)",
+          "fallback": "The risk at the true comparator is integrable in the seed for each generated parameter.",
+          "plain": "The risk at the true comparator is integrable in the seed for each generated parameter.",
+          "relationship": "Restrict the joint measurable function to fixed w and bound its absolute value by n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume d is at least two. The seed law ν and the paired parameter law ρ are independent. The rule is measurable in the seed at each history and chooses feasible vectors at every seed and history. Write s(w) for the best feasible linear mean.",
+            "assumptions": "Take w in K and a measurable seeded rule feasible everywhere.",
+            "parameters": "Use d at least two and a natural horizon n.",
+            "guarantee": "The risk at the true comparator is integrable in the seed for each generated parameter.",
+            "evaluation": "Where does the restriction to generated parameters enter each integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The seed law has total mass one."
+          }
+        },
+        {
+          "label": "Integrable seed average at one half",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "F\\in L^1(\\rho)",
+          "fallback": "The seed integral using comparator one half is integrable under the parameter prior.",
+          "plain": "The seed integral using comparator one half is integrable under the parameter prior.",
+          "relationship": "Read back a measurable angular policy, identify its risk and use the image integrability criterion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume d is at least two. The seed law ν and the paired parameter law ρ are independent. The rule is measurable in the seed at each history and chooses feasible vectors at every seed and history. Write s(w) for the best feasible linear mean.",
+            "assumptions": "Use the independent seed and parameter laws and a measurable rule feasible everywhere.",
+            "parameters": "Require d at least two and any natural n.",
+            "guarantee": "The seed integral using comparator one half is integrable under the parameter prior.",
+            "evaluation": "Where does the restriction to generated parameters enter each integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step works with the fixed comparison value."
+          }
+        },
+        {
+          "label": "Integrable seed average at the optimum",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "H\\in L^1(\\rho)",
+          "fallback": "The seed integral at the true best mean is integrable under the prior.",
+          "plain": "The seed integral at the true best mean is integrable under the prior.",
+          "relationship": "Replace one half by the supremum on the full-measure parameter range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume d is at least two. The seed law ν and the paired parameter law ρ are independent. The rule is measurable in the seed at each history and chooses feasible vectors at every seed and history. Write s(w) for the best feasible linear mean.",
+            "assumptions": "Use the paired prior and a measurable seeded rule feasible everywhere.",
+            "parameters": "Require d at least two and any natural n.",
+            "guarantee": "The seed integral at the true best mean is integrable under the prior.",
+            "evaluation": "Where does the restriction to generated parameters enter each integral?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only almost-everywhere equality is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fair seed and two different gaps",
+        "intro": "For one round in dimension two use w equal to (1/2,0) and choose either the aligned or the opposite action with equal probability.",
+        "steps": [
+          {
+            "title": "Compute the two gaps",
+            "detail": "The means are one half and minus one half.",
+            "math": "G_H=0,\\quad G_T=1",
+            "fallback": "Both values lie in the required interval."
+          },
+          {
+            "title": "Check absolute integrability",
+            "detail": "Average the absolute gaps.",
+            "math": "(\\lvert G_H\\rvert+\\lvert G_T\\rvert)/2=1/2",
+            "fallback": "For any number of rounds the common upper bound is n."
+          },
+          {
+            "title": "Compare the two seed averages",
+            "detail": "At this parameter both use the same comparator.",
+            "math": "F(w)=H(w)=1/2",
+            "fallback": "The value of the average can vary with w."
+          }
+        ],
+        "takeaway": "An estimate uniform over seeds controls the inner integral for each generated w.",
+        "boundary": "The formula s(w) equal to one half is needed only on K. The prior assigns K full measure."
+      },
+      "proof_bridge": {
+        "title": "Return to the true comparator",
+        "summary": "Use a separate argument for the integral over parameters.",
+        "steps": [
+          {
+            "title": "Move to angles",
+            "detail": "Pull F back along W using the measurable angular rule A.",
+            "math": "F(W(\\theta))=\\int R_n(A_\\omega,\\theta)\\,d\\nu",
+            "fallback": "The angular seed average is integrable under the angle law π."
+          },
+          {
+            "title": "Apply integrability transfer",
+            "detail": "The image measure criterion transfers the finite integral to ρ.",
+            "math": "F\\circ W\\in L^1(\\pi)\\Rightarrow F\\in L^1(\\rho)",
+            "fallback": "Here F is measurable on the entire vector space."
+          },
+          {
+            "title": "Restore the supremum",
+            "detail": "H agrees with F almost everywhere because they agree throughout K.",
+            "math": "H=F\\quad\\rho\\text{-a.e.}",
+            "fallback": "Integrability is preserved by this replacement."
+          }
+        ],
+        "boundary": "A measurable extension using the fixed comparator supplies the outer integrability proof without any global identity for the supremum."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-linear-risk-bound",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the seeded vector risk under a fixed prior"
+      },
+      "notation": [
+        {
+          "term": "W",
+          "meaning": "Map taking angles to vector parameters."
+        },
+        {
+          "term": "A",
+          "meaning": "Angular rule representing X."
+        },
+        {
+          "term": "B",
+          "meaning": "Risk averaged over paths, seeds and vector parameters."
+        },
+        {
+          "term": "C",
+          "meaning": "Corresponding average for angles."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the order of integration",
+        "kind": "the seeded vector risk under a fixed prior",
+        "steps": [
+          {
+            "title": "Average the paths",
+            "detail": "For each seed and generated parameter sum the mean gaps using the sign path probabilities.",
+            "math": "G_n=\\mathbb E_{\\rm path}[ns(w)-M]",
+            "fallback": "M sums the conditional means and s is the best feasible mean."
+          },
+          {
+            "title": "Average the seed",
+            "detail": "Use the same seed law at every parameter.",
+            "math": "H(w)=\\int G_n\\,d\\nu",
+            "fallback": "The inner average is finite on the generated range."
+          },
+          {
+            "title": "Average the parameter",
+            "detail": "Take the outer integral under the prior.",
+            "math": "B=\\int H\\,d\\rho",
+            "fallback": "The prior is fixed before choosing the rule."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.vector_risk_change",
+        "BanditRLProof.RL.AngularLower.vector_model_rate"
+      ],
+      "source_theorems": [
+        {
+          "label": "Transport of the risk",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "B=C",
+          "fallback": "The vector prior average with its true comparator equals the angular prior average of a representing rule.",
+          "plain": "The vector prior average with its true comparator equals the angular prior average of a representing rule.",
+          "relationship": "Fix the comparator almost everywhere, use the image integral and replace the integrands pointwise.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let d be at least two. Use the paired prior ρ, an independent seed of law ν and a feasible vector policy X measurable in the seed at each history. Denote its average pseudo-regret by B and that of an angular policy A by C.",
+            "assumptions": "Assume X is measurable at each history and V of A recovers X at every seed and history.",
+            "parameters": "Use d at least two, any natural n and an independent seed probability law.",
+            "guarantee": "The vector prior average with its true comparator equals the angular prior average of a representing rule.",
+            "evaluation": "Which step needs a measurable angular representative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity needs no additional measurability hypothesis on the representative A."
+          }
+        },
+        {
+          "label": "Prior average lower bound",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "B\\ge d\\sqrt n/20",
+          "fallback": "Every everywhere feasible measurable seeded vector rule has average risk at least d times the square root of n divided by twenty.",
+          "plain": "Every everywhere feasible measurable seeded vector rule has average risk at least d times the square root of n divided by twenty.",
+          "relationship": "Choose measurable angle representatives and invoke the angular rate after transport.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let d be at least two. Use the paired prior ρ, an independent seed of law ν and a feasible vector policy X measurable in the seed at each history. Denote its average pseudo-regret by B and that of an angular policy A by C.",
+            "assumptions": "Assume a probability law for the independent seed and measurability in the seed at each history.",
+            "parameters": "Require d at least two, n at least one and d squared at most 16n.",
+            "guarantee": "Every everywhere feasible measurable seeded vector rule has average risk at least d times the square root of n divided by twenty.",
+            "evaluation": "Which step needs a measurable angular representative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound averages over the prior, the rule randomness and the sign paths."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One round in dimension three",
+        "intro": "Consider the lower bound for d equal to three and n equal to one.",
+        "steps": [
+          {
+            "title": "Count the pairs",
+            "detail": "One pair is active and the last coordinate is unused.",
+            "math": "\\lfloor 3/2\\rfloor=1",
+            "fallback": "At least one pair is available."
+          },
+          {
+            "title": "Check the time condition",
+            "detail": "Compare the squared dimension and sixteen times the horizon.",
+            "math": "3^2=9\\le16\\cdot1",
+            "fallback": "This is the condition for the derived rate in this lesson."
+          },
+          {
+            "title": "Read the bound",
+            "detail": "Substitute into the vector inequality.",
+            "math": "B\\ge 3\\sqrt{1}/20=3/20",
+            "fallback": "This is an average over the prior."
+          }
+        ],
+        "takeaway": "The derived inequality can be used at a horizon smaller than the printed threshold.",
+        "boundary": "The calculation gives no positive guarantee for an individual parameter. A point mass for the seed law still gives a bound averaged over the prior."
+      },
+      "proof_bridge": {
+        "title": "What the transfer requires",
+        "summary": "A rule A representing the vector choices satisfies V(A(ω,h)) equal to X(ω,h) everywhere.",
+        "steps": [
+          {
+            "title": "Change the comparator on the range",
+            "detail": "For almost every w the optimum is one half.",
+            "math": "s(w)=1/2\\quad\\rho\\text{-a.e.}",
+            "fallback": "The seed integral using this constant is measurable in w."
+          },
+          {
+            "title": "Substitute vector parameters",
+            "detail": "Transport the fixed-comparator expectation along W and use equality of path risks.",
+            "math": "B=C",
+            "fallback": "For this identity any pointwise representation suffices."
+          },
+          {
+            "title": "Choose a measurable representative",
+            "detail": "The angular inequality applies to the measurable rule obtained by reading each feasible action.",
+            "math": "C\\ge d\\sqrt n/20",
+            "fallback": "Require n positive and the square of d at most 16n."
+          }
+        ],
+        "boundary": "The proof takes the seed representation as input. A conversion from arbitrary policy kernels would need further work."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

@@ -1028,3 +1028,6 @@ import Tests.AngleLegalParameter
 import Tests.LinearSignRisk
 import Tests.LinearSignTransition
 import Tests.LinearSignComparator
+import Tests.LinearSeedRisk
+import Tests.LinearRiskIntegrable
+import Tests.LinearRiskBound

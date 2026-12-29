@@ -1641,3 +1641,6 @@ import BanditRLProof.RL.AngleLegalParameter
 import BanditRLProof.RL.LinearSignRisk
 import BanditRLProof.RL.LinearSignTransition
 import BanditRLProof.RL.LinearSignComparator
+import BanditRLProof.RL.LinearSeedRisk
+import BanditRLProof.RL.LinearRiskIntegrable
+import BanditRLProof.RL.LinearRiskBound
