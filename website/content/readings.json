@@ -172325,6 +172325,603 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-history-actions",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a padded sequence of earlier actions"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "Signs with the most recent first."
+        },
+        {
+          "term": "s",
+          "meaning": "Sequence of actions, padded by a."
+        },
+        {
+          "term": "t",
+          "meaning": "Length of the sign history."
+        },
+        {
+          "term": "f",
+          "meaning": "Rule taking signs, actions and one input from the unit interval."
+        }
+      ],
+      "algorithm": {
+        "title": "Reconstruct one more decision",
+        "kind": "a padded sequence of earlier actions",
+        "steps": [
+          {
+            "title": "Recover the history length",
+            "detail": "Count observed signs to find the number of occupied action entries.",
+            "math": "t=\\operatorname{length}(h)",
+            "fallback": "Padding values alone cannot reveal this number."
+          },
+          {
+            "title": "Choose an input",
+            "detail": "Use the slot at the history length up to the last available slot.",
+            "math": "j=\\min(t,n)",
+            "fallback": "Longer lists reuse slot n."
+          },
+          {
+            "title": "Extend the two histories",
+            "detail": "Use f on the old state to obtain x. On receiving b, prepend x to s and b to h.",
+            "math": "(b::h,x::s)",
+            "fallback": "The rule that chooses x has no access to b."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.action_cons_measurable",
+        "BanditRLProof.RL.AngularLower.tape_slot_before",
+        "BanditRLProof.RL.AngularLower.past_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable prepend",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(x,s)\\mapsto x::s",
+          "fallback": "Prepending an action defines a measurable map from an action and a sequence to a sequence.",
+          "plain": "Prepending an action defines a measurable map from an action and a sequence to a sequence.",
+          "relationship": "Check the head and each shifted coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let h list observed signs with the latest first. Store actions in the same order and fill unused entries with a fixed action a. A tape ω has slots zero through n.",
+            "assumptions": "Use a measurable action space.",
+            "parameters": "The sequence is indexed by natural numbers.",
+            "guarantee": "Prepending an action defines a measurable map from an action and a sequence to a sequence.",
+            "evaluation": "Which action belongs beside the newly observed sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The product has the coordinate measurable structure."
+          }
+        },
+        {
+          "label": "Slot at the history length",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "j=t\\quad(t\\le n)",
+          "fallback": "When the sign history has length at most n, the slot index equals that length.",
+          "plain": "When the sign history has length at most n, the slot index equals that length.",
+          "relationship": "Reduce the minimum using the length bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let h list observed signs with the latest first. Store actions in the same order and fill unused entries with a fixed action a. A tape ω has slots zero through n.",
+            "assumptions": "Require at most n signs.",
+            "parameters": "The tape has n plus one slots.",
+            "guarantee": "When the sign history has length at most n, the slot index equals that length.",
+            "evaluation": "Which action belongs beside the newly observed sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At length n the last slot is still available."
+          }
+        },
+        {
+          "label": "Extend a recorded history",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "s_{b::h}=x_h::s_h",
+          "fallback": "Extending h by any sign b prepends the action computed at h to the previous action sequence.",
+          "plain": "Extending h by any sign b prepends the action computed at h to the previous action sequence.",
+          "relationship": "Unfold the recursion for the nonempty list.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let h list observed signs with the latest first. Store actions in the same order and fill unused entries with a fixed action a. A tape ω has slots zero through n.",
+            "assumptions": "Fix the padding action, rule and tape.",
+            "parameters": "Allow any sign and any finite history.",
+            "guarantee": "Extending h by any sign b prepends the action computed at h to the previous action sequence.",
+            "evaluation": "Which action belongs beside the newly observed sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The new sign cannot affect the action chosen just before it."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two decisions with the same sign",
+        "intro": "Take a tape with n equal to two. Call the chosen actions u and v.",
+        "steps": [
+          {
+            "title": "Begin with padding",
+            "detail": "There are no signs before the first decision.",
+            "math": "s=(a,a,\\ldots)",
+            "fallback": "The rule reads slot zero."
+          },
+          {
+            "title": "Receive the first plus",
+            "detail": "The first recorded action is u even when it happens to equal a.",
+            "math": "s=(u,a,\\ldots)",
+            "fallback": "One sign certifies one occupied entry."
+          },
+          {
+            "title": "Receive the next plus",
+            "detail": "Prepend v to the earlier actions.",
+            "math": "s=(v,u,a,\\ldots)",
+            "fallback": "The two signs correspond to different positions."
+          }
+        ],
+        "takeaway": "The signs determine the occupied part of the sequence.",
+        "boundary": "One sign alone need not identify the chosen action."
+      },
+      "proof_bridge": {
+        "title": "Check the history recursion",
+        "summary": "First inspect each coordinate and then unfold the recursion for one sign.",
+        "steps": [
+          {
+            "title": "Check coordinate zero",
+            "detail": "Prepending returns the newly chosen action in the first coordinate.",
+            "math": "(x::s)_0=x",
+            "fallback": "Projection onto the first input is measurable."
+          },
+          {
+            "title": "Shift the tail",
+            "detail": "Every remaining coordinate reads a coordinate of the old sequence.",
+            "math": "(x::s)_{i+1}=s_i",
+            "fallback": "Coordinatewise measurability gives measurability into the product."
+          },
+          {
+            "title": "Use the old slot",
+            "detail": "Inside the range, the minimum returns the history length.",
+            "math": "j=t\\quad(t\\le n)",
+            "fallback": "Unfolding the next history now displays the old action at its head."
+          }
+        ],
+        "boundary": "The history recursion alone gives no probability law for the tape."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-history-randomness",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using updates of individual tape entries"
+      },
+      "notation": [
+        {
+          "term": "ω",
+          "meaning": "Tape with n plus one entries."
+        },
+        {
+          "term": "s",
+          "meaning": "Padded sequence before the next choice."
+        },
+        {
+          "term": "x",
+          "meaning": "Current decision."
+        },
+        {
+          "term": "ω′",
+          "meaning": "Tape with entry i replaced by z."
+        }
+      ],
+      "algorithm": {
+        "title": "Locate the influence of a single entry",
+        "kind": "updates of individual tape entries",
+        "steps": [
+          {
+            "title": "List earlier slots",
+            "detail": "With t at most n, earlier decisions read indices strictly below t.",
+            "math": "0\\le j<t",
+            "fallback": "No previous input is changed when i is at least t."
+          },
+          {
+            "title": "Update the current entry",
+            "detail": "At i equal to t, substitute z for the current input.",
+            "math": "x'=f(h,s,z)",
+            "fallback": "The sequence s is unchanged."
+          },
+          {
+            "title": "Update a future entry",
+            "detail": "An entry strictly beyond t leaves the current input unchanged as well.",
+            "math": "i>t\\implies x'=x",
+            "fallback": "This is a pointwise calculation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.past_measurable",
+        "BanditRLProof.RL.AngularLower.taped_measurable",
+        "BanditRLProof.RL.AngularLower.past_update",
+        "BanditRLProof.RL.AngularLower.taped_update_later",
+        "BanditRLProof.RL.AngularLower.taped_update_now"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurability of earlier actions",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\omega\\mapsto s",
+          "fallback": "For each fixed sign list the past action sequence is measurable in the tape.",
+          "plain": "For each fixed sign list the past action sequence is measurable in the tape.",
+          "relationship": "Use the constant empty history and measurable prepend.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a fixed sign list h of length t, write s and x for the earlier actions and current action reconstructed from ω. Slot i can be replaced by a unit interval value z.",
+            "assumptions": "Assume a measurable action space and joint measurability of the rule in sequence and input at every sign history.",
+            "parameters": "Fix the padding action, n and h.",
+            "guarantee": "For each fixed sign list the past action sequence is measurable in the tape.",
+            "evaluation": "What happens at equality in the slot bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement allows lists longer than n."
+          }
+        },
+        {
+          "label": "Measurability of the current action",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\omega\\mapsto x",
+          "fallback": "For a fixed sign list the current action is measurable in the tape.",
+          "plain": "For a fixed sign list the current action is measurable in the tape.",
+          "relationship": "Pair the past map with the relevant coordinate and compose with the rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a fixed sign list h of length t, write s and x for the earlier actions and current action reconstructed from ω. Slot i can be replaced by a unit interval value z.",
+            "assumptions": "Assume joint measurability in sequence and input at every sign list on a measurable action space.",
+            "parameters": "Fix the padding action, n and h.",
+            "guarantee": "For a fixed sign list the current action is measurable in the tape.",
+            "evaluation": "What happens at equality in the slot bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No distribution on histories is required."
+          }
+        },
+        {
+          "label": "Past unchanged",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "t\\le i\\implies s'=s",
+          "fallback": "Replacing entry i at or after the history length leaves all earlier actions unchanged.",
+          "plain": "Replacing entry i at or after the history length leaves all earlier actions unchanged.",
+          "relationship": "Induct on the list and compare the slot used at each previous decision.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a fixed sign list h of length t, write s and x for the earlier actions and current action reconstructed from ω. Slot i can be replaced by a unit interval value z.",
+            "assumptions": "Use an existing index at least t.",
+            "parameters": "Fix any tape and replacement z.",
+            "guarantee": "Replacing entry i at or after the history length leaves all earlier actions unchanged.",
+            "evaluation": "What happens at equality in the slot bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This holds for any rule."
+          }
+        },
+        {
+          "label": "Current action unchanged",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "t<i\\implies x'=x",
+          "fallback": "Updating a strictly later entry leaves the current choice unchanged.",
+          "plain": "Updating a strictly later entry leaves the current choice unchanged.",
+          "relationship": "Preserve the past and read the same current coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a fixed sign list h of length t, write s and x for the earlier actions and current action reconstructed from ω. Slot i can be replaced by a unit interval value z.",
+            "assumptions": "Use an existing index strictly above t.",
+            "parameters": "Allow any replacement z.",
+            "guarantee": "Updating a strictly later entry leaves the current choice unchanged.",
+            "evaluation": "What happens at equality in the slot bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality of the indices is excluded."
+          }
+        },
+        {
+          "label": "Current action resampled",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "x'=f(h,s,z)",
+          "fallback": "Replacing slot t yields the rule evaluated on the original past and the new input.",
+          "plain": "Replacing slot t yields the rule evaluated on the original past and the new input.",
+          "relationship": "Use the exact slot index and preservation of the past.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a fixed sign list h of length t, write s and x for the earlier actions and current action reconstructed from ω. Slot i can be replaced by a unit interval value z.",
+            "assumptions": "Assume t at most n and update the current slot.",
+            "parameters": "Fix any z in the unit interval.",
+            "guarantee": "Replacing slot t yields the rule evaluated on the original past and the new input.",
+            "evaluation": "What happens at equality in the slot bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The output may change."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A rule that returns its input",
+        "intro": "Take actions in the unit interval, t equal to one and n equal to two.",
+        "steps": [
+          {
+            "title": "Read the first input",
+            "detail": "Start with a tape of three values.",
+            "math": " \\omega=(0,1/4,1)",
+            "fallback": "The only earlier action is zero."
+          },
+          {
+            "title": "Change slot one",
+            "detail": "Replace the middle entry by one half.",
+            "math": "x'=1/2",
+            "fallback": "The previous action is still zero, while the current action has changed."
+          },
+          {
+            "title": "Change only slot two instead",
+            "detail": "Keep the original first two entries.",
+            "math": "x'=1/4",
+            "fallback": "Both the past and the current choice are fixed."
+          }
+        ],
+        "takeaway": "Preservation of the current choice needs the strict inequality in general.",
+        "boundary": "The example concerns a fixed list of signs."
+      },
+      "proof_bridge": {
+        "title": "Induct over the old decisions",
+        "summary": "The empty history has constant past. Each extension prepends an action computed from the shorter history.",
+        "steps": [
+          {
+            "title": "Establish measurability",
+            "detail": "At a fixed history combine the past map with a coordinate projection.",
+            "math": " \\omega\\mapsto(s,\\omega_j)",
+            "fallback": "Measurability of the rule and prepend passes to the next list."
+          },
+          {
+            "title": "Preserve earlier decisions",
+            "detail": "Every shorter history uses a slot strictly before the changed entry when i is at least t.",
+            "math": "j<t\\le i",
+            "fallback": "Induction therefore leaves the old sequence intact."
+          },
+          {
+            "title": "Evaluate the next choice",
+            "detail": "Substitute the updated coordinate into the rule at the same past.",
+            "math": "x'=f(h,s,\\omega'_t)",
+            "fallback": "Here t is at most n."
+          }
+        ],
+        "boundary": "No fresh input is guaranteed beyond the final slot. These update identities do not require independent random variables."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-history-sampling",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using measurable sampling on the action set"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Feasible vectors."
+        },
+        {
+          "term": "κ",
+          "meaning": "Probability kernel at a given sign history."
+        },
+        {
+          "term": "U",
+          "meaning": "Uniform draw on the unit interval."
+        },
+        {
+          "term": "f",
+          "meaning": "Sampler with values in D."
+        }
+      ],
+      "algorithm": {
+        "title": "Sample and retain the action vector",
+        "kind": "measurable sampling on the action set",
+        "steps": [
+          {
+            "title": "Fix the past",
+            "detail": "Select the sign list and earlier action sequence before drawing the current input.",
+            "math": "(h,s)",
+            "fallback": "The kernel gives a probability on D."
+          },
+          {
+            "title": "Draw one uniform value",
+            "detail": "Apply the measurable sampler at this state.",
+            "math": "X=f(h,s,U)",
+            "fallback": "The output already belongs to D."
+          },
+          {
+            "title": "Read the ambient vector",
+            "detail": "Use the inclusion of D into its ambient real space.",
+            "math": "X\\in D\\subseteq\\mathbb R^d",
+            "fallback": "All d coordinates are retained."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.action_sampler",
+        "BanditRLProof.RL.AngularLower.vector_tape_measurable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Realize the kernel",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "f(h,s,\\cdot)_{\\#}du=\\kappa_h(s)",
+          "fallback": "There exists a family of samplers jointly measurable in sequence and input at each fixed sign list, whose uniform images equal the prescribed kernel for every sequence.",
+          "plain": "There exists a family of samplers jointly measurable in sequence and input at each fixed sign list, whose uniform images equal the prescribed kernel for every sequence.",
+          "relationship": "Apply measurable kernel representation for each sign history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a nonempty compact decision set D in a finite dimensional real space. At each sign list h a Markov kernel κ takes a padded sequence s of earlier actions to a probability law on D.",
+            "assumptions": "Assume D nonempty and compact and every history kernel Markov.",
+            "parameters": "Use a unit interval input and an arbitrary padded sequence.",
+            "guarantee": "There exists a family of samplers jointly measurable in sequence and input at each fixed sign list, whose uniform images equal the prescribed kernel for every sequence.",
+            "evaluation": "Which law must the sampler realize for a fixed state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The output takes values in the feasible subtype."
+          }
+        },
+        {
+          "label": "Measurable vector output",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\omega\\mapsto X_h(\\omega)",
+          "fallback": "The entire ambient vector of the taped action is measurable in the tape for every fixed history.",
+          "plain": "The entire ambient vector of the taped action is measurable in the tape for every fixed history.",
+          "relationship": "Compose the measurable taped action with subtype inclusion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a nonempty compact decision set D in a finite dimensional real space. At each sign list h a Markov kernel κ takes a padded sequence s of earlier actions to a probability law on D.",
+            "assumptions": "Use a sampler jointly measurable at each sign history and a feasible padding point.",
+            "parameters": "Fix n and the sign list.",
+            "guarantee": "The entire ambient vector of the taped action is measurable in the tape for every fixed history.",
+            "evaluation": "Which law must the sampler realize for a fixed state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step works for any feasible set with a chosen padding point."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two different actions with the same first coordinate",
+        "intro": "Take the feasible set consisting of the vectors (0,1) and (0,−1).",
+        "steps": [
+          {
+            "title": "Prescribe the law",
+            "detail": "Give the upper vector probability one quarter.",
+            "math": "P(X=(0,1))=1/4",
+            "fallback": "Give the lower vector the remaining probability."
+          },
+          {
+            "title": "Split the interval",
+            "detail": "Choose the upper vector on the first quarter of the unit interval.",
+            "math": "U<1/4",
+            "fallback": "Endpoints have zero probability."
+          },
+          {
+            "title": "Compare the coordinates",
+            "detail": "The first coordinate is always zero, while the second has mean minus one half.",
+            "math": "\\mathbb E X_2=-1/2",
+            "fallback": "Keeping only the first coordinate would lose this information."
+          }
+        ],
+        "takeaway": "One uniform variable can select a vector with several coordinates.",
+        "boundary": "A finite partition illustrates the sampler on two actions only."
+      },
+      "proof_bridge": {
+        "title": "From a kernel to a measurable vector",
+        "summary": "Use kernel representation and then compose two measurable maps.",
+        "steps": [
+          {
+            "title": "Use the action space",
+            "detail": "Compactness gives a closed Borel subset of a finite dimensional real space.",
+            "math": "D\\subseteq\\mathbb R^d",
+            "fallback": "The feasible subtype is a nonempty standard Borel space."
+          },
+          {
+            "title": "Represent each kernel",
+            "detail": "For every fixed sign history choose a jointly measurable realization.",
+            "math": "f(h,s,\\cdot)_{\\#}du=\\kappa_h(s)",
+            "fallback": "The identity holds for every sequence s."
+          },
+          {
+            "title": "Pass to the ambient space",
+            "detail": "Compose the taped action with the measurable inclusion.",
+            "math": "D\\hookrightarrow\\mathbb R^d",
+            "fallback": "The result is vector valued for each fixed sign list."
+          }
+        ],
+        "boundary": "An equality of single decision laws still needs a path argument to compare risks."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

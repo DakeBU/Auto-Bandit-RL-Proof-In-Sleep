@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a padded sequence of earlier actions, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let h list observed signs with the latest first. Store actions in the same order and fill unused entries with a fixed action a. A tape ω has slots zero through n.",
+    "The rule has inputs for signs, past actions and a unit interval value."
+  ],
+  "representation": [
+    "The history recursion alone gives no probability law for the tape.",
+    "The padded sequence places the latest action first."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.action_cons_measurable": {
+      "header": "theorem action_cons_measurable {α : Type*} [MeasurableSpace α] :\n    Measurable (fun z : α × (ℕ → α) => actionCons z.1 z.2)",
+      "sha256": "18e0eabb30d8f778da3cc8cebca32d95db6b6b17a747637f1002fe986e6e3fc4"
+    },
+    "BanditRLProof.RL.AngularLower.tape_slot_before": {
+      "header": "theorem tape_slot_before (n : ℕ) (h : List Bool) (hl : h.length ≤ n) :\n    (tapeSlot n h).val = h.length",
+      "sha256": "b772fdbabc30553a34b496ab762f794a41ee9df6642f5e85585b665bae81bc0c"
+    },
+    "BanditRLProof.RL.AngularLower.past_step": {
+      "header": "theorem past_step {α : Type*} (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) {n : ℕ} (ω : Fin (n+1) → I) (b : Bool) (h : List Bool) :\n    pastActions x₀ f ω (b::h) = actionCons (tapedAction x₀ f ω h) (pastActions x₀ f ω h)",
+      "sha256": "bb96d37443f5213edf578c822d21795e405a64d854d4fa2af8bc818bbed2edcd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HistoryActions.lean": "0f6e870bd2d498a681dfe34377b2f22f292bfefa0ae31d52bec77e0464621b79"
+  },
+  "blind_packet_sha256": "4bd2935ee25e99fd32a3b937f691d99023cfb7c37d57c8c4dc22df3c5049cf62",
+  "packet_digests": [
+    "4bd2935ee25e99fd32a3b937f691d99023cfb7c37d57c8c4dc22df3c5049cf62"
+  ],
+  "reviewed_statement": "theorem action_cons_measurable {α : Type*} [MeasurableSpace α] :\n    Measurable (fun z : α × (ℕ → α) => actionCons z.1 z.2)\n\ntheorem tape_slot_before (n : ℕ) (h : List Bool) (hl : h.length ≤ n) :\n    (tapeSlot n h).val = h.length\n\ntheorem past_step {α : Type*} (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) {n : ℕ} (ω : Fin (n+1) → I) (b : Bool) (h : List Bool) :\n    pastActions x₀ f ω (b::h) = actionCons (tapedAction x₀ f ω h) (pastActions x₀ f ω h)",
+  "correspondence": "At each step both lists gain one corresponding entry."
+}

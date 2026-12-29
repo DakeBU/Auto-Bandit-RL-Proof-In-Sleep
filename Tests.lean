@@ -1033,3 +1033,6 @@ import Tests.LinearRiskIntegrable
 import Tests.LinearRiskBound
 import Tests.LinearSignInstance
 import Tests.LinearSignLower
+import Tests.HistoryActions
+import Tests.HistoryRandomness
+import Tests.HistorySampling

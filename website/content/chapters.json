@@ -18960,6 +18960,69 @@
         "The statement assumes the specified seed representation and d at least two. General policy kernels and the scalar case require separate arguments."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-history-actions",
+      "title": "How does a sign history locate the earlier actions?",
+      "short_title": "a padded sequence of earlier actions",
+      "summary": "At each extension the rule reads the old history, chooses an action and places it at the front of the action sequence. The sign becomes available for the following choice.",
+      "audience": "Readers tracking which observations a decision can use.",
+      "completion_definition": "Record earlier actions alongside the observed signs.",
+      "learning_goals": [
+        "Recover the history length.",
+        "Choose an input.",
+        "Extend the two histories."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/HistoryActions.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The history recursion alone gives no probability law for the tape."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-history-randomness",
+      "title": "Which tape entries can affect the next decision?",
+      "short_title": "updates of individual tape entries",
+      "summary": "Changing entry t leaves earlier actions fixed whenever that entry exists. Changing a strictly later entry also preserves the current decision. Measurability follows separately by recursion.",
+      "audience": "Readers separating the order of choices from their probability laws.",
+      "completion_definition": "A tape of independent draws fixes past decisions under later updates.",
+      "learning_goals": [
+        "List earlier slots.",
+        "Update the current entry.",
+        "Update a future entry."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/HistoryRandomness.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "No fresh input is guaranteed beyond the final slot. These update identities do not require independent random variables."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-history-sampling",
+      "title": "How can one uniform draw sample an action vector?",
+      "short_title": "measurable sampling on the action set",
+      "summary": "There is a sampler for every history that is jointly measurable in the sequence and the uniform draw. Forgetting membership in D preserves measurability of the entire action vector.",
+      "audience": "Readers converting a randomized decision rule to a function of random inputs.",
+      "completion_definition": "Sample a measurable action kernel from the current draw.",
+      "learning_goals": [
+        "Fix the past.",
+        "Draw one uniform value.",
+        "Read the ambient vector."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/HistorySampling.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "An equality of single decision laws still needs a path argument to compare risks."
+      ],
+      "status": "compiled"
     }
   ]
 }

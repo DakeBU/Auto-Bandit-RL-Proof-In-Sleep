@@ -59580,6 +59580,193 @@
         "BanditRLProof.RL.AngularLower.pair_sign_instance",
         "BanditRLProof.RL.AngularLower.pair_sign_policy"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.action_cons_measurable",
+      "title": "Measurable prepend",
+      "chapter": "rl-history-actions",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Prepending an action defines a measurable map from an action and a sequence to a sequence.",
+      "math": "(x,s)\\mapsto x::s",
+      "intuition": "Check the head and each shifted coordinate.",
+      "why": "At each extension the rule reads the old history, chooses an action and places it at the front of the action sequence. The sign becomes available for the following choice.",
+      "position": "Measurable prepend",
+      "proof_idea": "Check the head and each shifted coordinate.",
+      "lean_notes": "The product has the coordinate measurable structure.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.actionCons"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.tape_slot_before",
+      "title": "Slot at the history length",
+      "chapter": "rl-history-actions",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "When the sign history has length at most n, the slot index equals that length.",
+      "math": "j=t\\quad(t\\le n)",
+      "intuition": "Reduce the minimum using the length bound.",
+      "why": "At each extension the rule reads the old history, chooses an action and places it at the front of the action sequence. The sign becomes available for the following choice.",
+      "position": "Slot at the history length",
+      "proof_idea": "Reduce the minimum using the length bound.",
+      "lean_notes": "At length n the last slot is still available.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.tapeSlot"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.past_step",
+      "title": "Extend a recorded history",
+      "chapter": "rl-history-actions",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Extending h by any sign b prepends the action computed at h to the previous action sequence.",
+      "math": "s_{b::h}=x_h::s_h",
+      "intuition": "Unfold the recursion for the nonempty list.",
+      "why": "At each extension the rule reads the old history, chooses an action and places it at the front of the action sequence. The sign becomes available for the following choice.",
+      "position": "Extend a recorded history",
+      "proof_idea": "Unfold the recursion for the nonempty list.",
+      "lean_notes": "The new sign cannot affect the action chosen just before it.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pastActions",
+        "BanditRLProof.RL.AngularLower.tapedAction",
+        "BanditRLProof.RL.AngularLower.actionCons"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.past_measurable",
+      "title": "Measurability of earlier actions",
+      "chapter": "rl-history-randomness",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For each fixed sign list the past action sequence is measurable in the tape.",
+      "math": "\\omega\\mapsto s",
+      "intuition": "Use the constant empty history and measurable prepend.",
+      "why": "Changing entry t leaves earlier actions fixed whenever that entry exists. Changing a strictly later entry also preserves the current decision. Measurability follows separately by recursion.",
+      "position": "Measurability of earlier actions",
+      "proof_idea": "Use the constant empty history and measurable prepend.",
+      "lean_notes": "The statement allows lists longer than n.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.past_step",
+        "BanditRLProof.RL.AngularLower.action_cons_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.taped_measurable",
+      "title": "Measurability of the current action",
+      "chapter": "rl-history-randomness",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a fixed sign list the current action is measurable in the tape.",
+      "math": "\\omega\\mapsto x",
+      "intuition": "Pair the past map with the relevant coordinate and compose with the rule.",
+      "why": "Changing entry t leaves earlier actions fixed whenever that entry exists. Changing a strictly later entry also preserves the current decision. Measurability follows separately by recursion.",
+      "position": "Measurability of the current action",
+      "proof_idea": "Pair the past map with the relevant coordinate and compose with the rule.",
+      "lean_notes": "No distribution on histories is required.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.tapedAction",
+        "BanditRLProof.RL.AngularLower.past_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.past_update",
+      "title": "Past unchanged",
+      "chapter": "rl-history-randomness",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Replacing entry i at or after the history length leaves all earlier actions unchanged.",
+      "math": "t\\le i\\implies s'=s",
+      "intuition": "Induct on the list and compare the slot used at each previous decision.",
+      "why": "Changing entry t leaves earlier actions fixed whenever that entry exists. Changing a strictly later entry also preserves the current decision. Measurability follows separately by recursion.",
+      "position": "Past unchanged",
+      "proof_idea": "Induct on the list and compare the slot used at each previous decision.",
+      "lean_notes": "This holds for any rule.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.past_step",
+        "BanditRLProof.RL.AngularLower.tape_slot_before"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.taped_update_later",
+      "title": "Current action unchanged",
+      "chapter": "rl-history-randomness",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Updating a strictly later entry leaves the current choice unchanged.",
+      "math": "t<i\\implies x'=x",
+      "intuition": "Preserve the past and read the same current coordinate.",
+      "why": "Changing entry t leaves earlier actions fixed whenever that entry exists. Changing a strictly later entry also preserves the current decision. Measurability follows separately by recursion.",
+      "position": "Current action unchanged",
+      "proof_idea": "Preserve the past and read the same current coordinate.",
+      "lean_notes": "Equality of the indices is excluded.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.past_update",
+        "BanditRLProof.RL.AngularLower.tapedAction",
+        "BanditRLProof.RL.AngularLower.tape_slot_before"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.taped_update_now",
+      "title": "Current action resampled",
+      "chapter": "rl-history-randomness",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Replacing slot t yields the rule evaluated on the original past and the new input.",
+      "math": "x'=f(h,s,z)",
+      "intuition": "Use the exact slot index and preservation of the past.",
+      "why": "Changing entry t leaves earlier actions fixed whenever that entry exists. Changing a strictly later entry also preserves the current decision. Measurability follows separately by recursion.",
+      "position": "Current action resampled",
+      "proof_idea": "Use the exact slot index and preservation of the past.",
+      "lean_notes": "The output may change.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.past_update",
+        "BanditRLProof.RL.AngularLower.tape_slot_before",
+        "BanditRLProof.RL.AngularLower.tapedAction"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.action_sampler",
+      "title": "Realize the kernel",
+      "chapter": "rl-history-sampling",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There exists a family of samplers jointly measurable in sequence and input at each fixed sign list, whose uniform images equal the prescribed kernel for every sequence.",
+      "math": "f(h,s,\\cdot)_{\\#}du=\\kappa_h(s)",
+      "intuition": "Apply measurable kernel representation for each sign history.",
+      "why": "There is a sampler for every history that is jointly measurable in the sequence and the uniform draw. Forgetting membership in D preserves measurability of the entire action vector.",
+      "position": "Realize the kernel",
+      "proof_idea": "Apply measurable kernel representation for each sign history.",
+      "lean_notes": "The output takes values in the feasible subtype.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.vector_tape_measurable",
+      "title": "Measurable vector output",
+      "chapter": "rl-history-sampling",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The entire ambient vector of the taped action is measurable in the tape for every fixed history.",
+      "math": "\\omega\\mapsto X_h(\\omega)",
+      "intuition": "Compose the measurable taped action with subtype inclusion.",
+      "why": "There is a sampler for every history that is jointly measurable in the sequence and the uniform draw. Forgetting membership in D preserves measurability of the entire action vector.",
+      "position": "Measurable vector output",
+      "proof_idea": "Compose the measurable taped action with subtype inclusion.",
+      "lean_notes": "This step works for any feasible set with a chosen padding point.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.taped_measurable"
+      ]
     }
   ]
 }

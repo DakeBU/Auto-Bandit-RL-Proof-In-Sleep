@@ -1646,3 +1646,6 @@ import BanditRLProof.RL.LinearRiskIntegrable
 import BanditRLProof.RL.LinearRiskBound
 import BanditRLProof.RL.LinearSignInstance
 import BanditRLProof.RL.LinearSignLower
+import BanditRLProof.RL.HistoryActions
+import BanditRLProof.RL.HistoryRandomness
+import BanditRLProof.RL.HistorySampling

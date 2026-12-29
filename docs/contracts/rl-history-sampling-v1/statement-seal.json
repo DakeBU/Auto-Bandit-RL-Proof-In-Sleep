@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using measurable sampling on the action set, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a nonempty compact decision set D in a finite dimensional real space. At each sign list h a Markov kernel κ takes a padded sequence s of earlier actions to a probability law on D.",
+    "The kernel is a probability kernel on a nonempty compact action set for the representation result."
+  ],
+  "representation": [
+    "An equality of single decision laws still needs a path argument to compare risks.",
+    "Forgetting the membership proof retains the full vector."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.action_sampler": {
+      "header": "theorem action_sampler {d : ℕ} {D : Set (Fin d → ℝ)} (hD : D.Nonempty) (hc : IsCompact D)\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)] :\n    ∃ f : List Bool → (ℕ → ↥D) → I → ↥D,\n      (∀ h, Measurable (Function.uncurry (f h))) ∧\n      ∀ h s, (volume : Measure I).map (f h s) = κ h s",
+      "sha256": "ee73f41750a4a0ddc99cc011bf6e7b1040c6207dbaba2a198e6a3025116c03ba"
+    },
+    "BanditRLProof.RL.AngularLower.vector_tape_measurable": {
+      "header": "theorem vector_tape_measurable {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (n : ℕ) (h : List Bool) :\n    Measurable (fun ω : Fin (n+1) → I => (tapedAction x₀ f ω h).val)",
+      "sha256": "46af987c0c36429b52ca7a459a5cd8c861edbaa25980a0ed2caad2a5ef3beb28"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HistorySampling.lean": "4c24cee6320f1209a2f4f5e97890dc6b56c5789431735bcfcc0e3e2f8b972bae"
+  },
+  "blind_packet_sha256": "4bd2935ee25e99fd32a3b937f691d99023cfb7c37d57c8c4dc22df3c5049cf62",
+  "packet_digests": [
+    "4bd2935ee25e99fd32a3b937f691d99023cfb7c37d57c8c4dc22df3c5049cf62"
+  ],
+  "reviewed_statement": "theorem action_sampler {d : ℕ} {D : Set (Fin d → ℝ)} (hD : D.Nonempty) (hc : IsCompact D)\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)] :\n    ∃ f : List Bool → (ℕ → ↥D) → I → ↥D,\n      (∀ h, Measurable (Function.uncurry (f h))) ∧\n      ∀ h s, (volume : Measure I).map (f h s) = κ h s\n\ntheorem vector_tape_measurable {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (n : ℕ) (h : List Bool) :\n    Measurable (fun ω : Fin (n+1) → I => (tapedAction x₀ f ω h).val)",
+  "correspondence": "Each conditional action law has a measurable realization."
+}
