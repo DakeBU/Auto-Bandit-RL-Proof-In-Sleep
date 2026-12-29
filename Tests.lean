@@ -1042,3 +1042,5 @@ import Tests.ActionPrefixBounds
 import Tests.KernelAverage
 import Tests.WeightedTape
 import Tests.WeightedActionKernel
+import Tests.KernelContinuation
+import Tests.KernelBranch

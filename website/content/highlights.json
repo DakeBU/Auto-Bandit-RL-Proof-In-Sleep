@@ -60070,6 +60070,145 @@
         "BanditRLProof.RL.AngularLower.weighted_kernel_integrable",
         "BanditRLProof.RL.AngularLower.seed_cube_replace"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.next_measurable",
+      "title": "Measurable weighted continuation",
+      "chapter": "rl-kernel-continuation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For measurable F the sign factor times F of the new sequence is jointly measurable in the previous sequence and the chosen action.",
+      "math": "(s,x)\\mapsto H(s,x)",
+      "intuition": "Combine measurable prepend with the linear mean and the sign factor.",
+      "why": "Multiplication by q and averaging over a Markov action kernel preserve measurability. If every feasible mean has magnitude at most one half, both operations also preserve a uniform absolute bound.",
+      "position": "Measurable weighted continuation",
+      "proof_idea": "Combine measurable prepend with the linear mean and the sign factor.",
+      "lean_notes": "This part has no bound on the means.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.nextValue",
+        "BanditRLProof.RL.AngularLower.action_cons_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.next_bound",
+      "title": "Pointwise bound",
+      "chapter": "rl-kernel-continuation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The absolute bound on F also bounds the weighted continuation at each sequence and action.",
+      "math": "\\lvert H(s,x)\\rvert\\le C",
+      "intuition": "The sign factor has magnitude at most one.",
+      "why": "Multiplication by q and averaging over a Markov action kernel preserve measurability. If every feasible mean has magnitude at most one half, both operations also preserve a uniform absolute bound.",
+      "position": "Pointwise bound",
+      "proof_idea": "The sign factor has magnitude at most one.",
+      "lean_notes": "Measurability is unnecessary for the pointwise estimate.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.nextValue",
+        "BanditRLProof.RL.AngularLower.sign_weight_interval"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.next_average_measurable",
+      "title": "Measurable continuation average",
+      "chapter": "rl-kernel-continuation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The kernel average of the weighted continuation is measurable in the old sequence.",
+      "math": "s\\mapsto TF(s)",
+      "intuition": "Use joint measurability before kernel integration.",
+      "why": "Multiplication by q and averaging over a Markov action kernel preserve measurability. If every feasible mean has magnitude at most one half, both operations also preserve a uniform absolute bound.",
+      "position": "Measurable continuation average",
+      "proof_idea": "Use joint measurability before kernel integration.",
+      "lean_notes": "The parameter and sign are fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.next_measurable",
+        "BanditRLProof.RL.AngularLower.history_kernel_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.next_average_bound",
+      "title": "Bound on the continuation average",
+      "chapter": "rl-kernel-continuation",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The same absolute bound C applies to the action integral at every sequence.",
+      "math": "\\lvert TF(s)\\rvert\\le C",
+      "intuition": "Apply the bound on a probability integral to the pointwise estimate.",
+      "why": "Multiplication by q and averaging over a Markov action kernel preserve measurability. If every feasible mean has magnitude at most one half, both operations also preserve a uniform absolute bound.",
+      "position": "Bound on the continuation average",
+      "proof_idea": "Apply the bound on a probability integral to the pointwise estimate.",
+      "lean_notes": "This bound on the defined integral needs no measurability assumption on F.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.next_bound",
+        "BanditRLProof.RL.AngularLower.bounded_kernel_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_branch_step",
+      "title": "Branch recursion",
+      "chapter": "rl-kernel-branch",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The integral for an extended path is the earlier branch applied to the one-step average.",
+      "math": "L_{b::h}(F)=L_h(T_b^hF)",
+      "intuition": "Unfold the recursion at a nonempty list.",
+      "why": "With bounded measurable F, legal means and a measurable realization of every action kernel, L and R agree through n plus one observations on n plus one independent inputs.",
+      "position": "Branch recursion",
+      "proof_idea": "Unfold the recursion at a nonempty list.",
+      "lean_notes": "This identity is definitional and allows arbitrary kernels and terminal functions.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.signBranch",
+        "BanditRLProof.RL.AngularLower.nextValue"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.tape_branch_step",
+      "title": "Tape recursion",
+      "chapter": "rl-kernel-branch",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted integral for one longer path equals the earlier weighted integral with the continuation averaged over the action kernel.",
+      "math": "R_{b::h}(F)=R_h(T_b^hF)",
+      "intuition": "Factor out the old likelihood and apply the one-step action comparison.",
+      "why": "With bounded measurable F, legal means and a measurable realization of every action kernel, L and R agree through n plus one observations on n plus one independent inputs.",
+      "position": "Tape recursion",
+      "proof_idea": "Factor out the old likelihood and apply the one-step action comparison.",
+      "lean_notes": "The old path length may equal n.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.weighted_action_kernel",
+        "BanditRLProof.RL.AngularLower.prefix_weight_step",
+        "BanditRLProof.RL.AngularLower.past_step",
+        "BanditRLProof.RL.AngularLower.next_measurable",
+        "BanditRLProof.RL.AngularLower.next_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.branch_tape",
+      "title": "Equality for a completed path",
+      "chapter": "rl-kernel-branch",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The recursive branch integral equals the tape expectation of the product of the path weight and the terminal score on the reconstructed state.",
+      "math": "L_h(F)=R_h(F)",
+      "intuition": "Induct using both recursions and stability of the averaged score.",
+      "why": "With bounded measurable F, legal means and a measurable realization of every action kernel, L and R agree through n plus one observations on n plus one independent inputs.",
+      "position": "Equality for a completed path",
+      "proof_idea": "Induct using both recursions and stability of the averaged score.",
+      "lean_notes": "The completed path may have length n plus one.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_branch_step",
+        "BanditRLProof.RL.AngularLower.tape_branch_step",
+        "BanditRLProof.RL.AngularLower.next_average_measurable",
+        "BanditRLProof.RL.AngularLower.next_average_bound",
+        "BanditRLProof.RL.AngularLower.seed_cube_probability"
+      ]
     }
   ]
 }

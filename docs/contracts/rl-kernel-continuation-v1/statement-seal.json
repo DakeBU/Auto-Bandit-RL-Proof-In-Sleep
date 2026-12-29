@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using one step of continuation averaging, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For a sign b and parameter w, let q be the sign factor at a feasible action x. A continuation F scores the new sequence after x is prepended to the previous actions s.",
+    "The mean restriction is used for the bounds."
+  ],
+  "representation": [
+    "The one-step transformation fixes a sign. It has not yet summed over possible signs.",
+    "A continuation after the latest action becomes a function of the earlier state."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.next_measurable": {
+      "header": "theorem next_measurable {d : ℕ} {D : Set (Fin d → ℝ)} (w : Fin d → ℝ) (b : Bool)\n    (F : (ℕ → ↥D) → ℝ) (hF : Measurable F) :\n    Measurable (Function.uncurry (nextValue w b F))",
+      "sha256": "2f14aba1cde05eaee5fc21314ccfab6c1691918455ba417dfdcbbb6917746548"
+    },
+    "BanditRLProof.RL.AngularLower.next_bound": {
+      "header": "theorem next_bound {d : ℕ} {D : Set (Fin d → ℝ)} (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2) (b : Bool)\n    (F : (ℕ → ↥D) → ℝ) (C : ℝ) (hC : ∀ s, |F s| ≤ C)\n    (s : ℕ → ↥D) (x : ↥D) : |nextValue w b F s x| ≤ C",
+      "sha256": "790609f218b5719dae2fbbc457ef6b34aad13735d975d6490d1c16747575b136"
+    },
+    "BanditRLProof.RL.AngularLower.next_average_measurable": {
+      "header": "theorem next_average_measurable {d : ℕ} {D : Set (Fin d → ℝ)}\n    (κ : Kernel (ℕ → ↥D) ↥D) [IsMarkovKernel κ]\n    (w : Fin d → ℝ) (b : Bool) (F : (ℕ → ↥D) → ℝ) (hF : Measurable F) :\n    Measurable (fun s => ∫ x, nextValue w b F s x ∂κ s)",
+      "sha256": "eb6270789d5d9705d54001f419b84a1737e10579ae607580936da84e017ef721"
+    },
+    "BanditRLProof.RL.AngularLower.next_average_bound": {
+      "header": "theorem next_average_bound {d : ℕ} {D : Set (Fin d → ℝ)}\n    (κ : Kernel (ℕ → ↥D) ↥D) [IsMarkovKernel κ]\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2) (b : Bool)\n    (F : (ℕ → ↥D) → ℝ) (C : ℝ) (hC : ∀ s, |F s| ≤ C) (s : ℕ → ↥D) :\n    |∫ x, nextValue w b F s x ∂κ s| ≤ C",
+      "sha256": "e6b04d6aa91abdf255a5b097876c3585047834463bc1f69b480da200974222dd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/KernelContinuation.lean": "20f47806a0ed60c4e8a3c3a2c818da6cdfdceb77d52949dc77e32045614df381"
+  },
+  "blind_packet_sha256": "e734414d673f478793291d941f50b46201841ed5e61eb6c6f2086cbe59cfd7ed",
+  "packet_digests": [
+    "e734414d673f478793291d941f50b46201841ed5e61eb6c6f2086cbe59cfd7ed"
+  ],
+  "reviewed_statement": "theorem next_measurable {d : ℕ} {D : Set (Fin d → ℝ)} (w : Fin d → ℝ) (b : Bool)\n    (F : (ℕ → ↥D) → ℝ) (hF : Measurable F) :\n    Measurable (Function.uncurry (nextValue w b F))\n\ntheorem next_bound {d : ℕ} {D : Set (Fin d → ℝ)} (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2) (b : Bool)\n    (F : (ℕ → ↥D) → ℝ) (C : ℝ) (hC : ∀ s, |F s| ≤ C)\n    (s : ℕ → ↥D) (x : ↥D) : |nextValue w b F s x| ≤ C\n\ntheorem next_average_measurable {d : ℕ} {D : Set (Fin d → ℝ)}\n    (κ : Kernel (ℕ → ↥D) ↥D) [IsMarkovKernel κ]\n    (w : Fin d → ℝ) (b : Bool) (F : (ℕ → ↥D) → ℝ) (hF : Measurable F) :\n    Measurable (fun s => ∫ x, nextValue w b F s x ∂κ s)\n\ntheorem next_average_bound {d : ℕ} {D : Set (Fin d → ℝ)}\n    (κ : Kernel (ℕ → ↥D) ↥D) [IsMarkovKernel κ]\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2) (b : Bool)\n    (F : (ℕ → ↥D) → ℝ) (C : ℝ) (hC : ∀ s, |F s| ≤ C) (s : ℕ → ↥D) :\n    |∫ x, nextValue w b F s x ∂κ s| ≤ C",
+  "correspondence": "The operation sends bounded measurable continuations to bounded measurable continuations under legal means."
+}
