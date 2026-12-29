@@ -179763,6 +179763,627 @@
           "sections": "A choice of learning rate in the next example"
         }
       ]
+    },
+    {
+      "slug": "online-scaled-prior",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 88 / PDF p. 100",
+        "pdf_page": 100,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The unnumbered prior construction on printed page 88"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "The sum of the positive scales."
+        },
+        {
+          "term": "m",
+          "meaning": "An index with the smallest scale."
+        },
+        {
+          "term": "b",
+          "meaning": "Minimum scale divided by C."
+        },
+        {
+          "term": "p",
+          "meaning": "The actual starting distribution."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct the starting point",
+        "kind": "The multiscale prior",
+        "steps": [
+          {
+            "title": "Normalize the scales",
+            "detail": "Assign prior probability in proportion to scale.",
+            "math": "\\pi_i=c_i/C",
+            "fallback": "These prior probabilities sum to one."
+          },
+          {
+            "title": "Rescale the other coordinates",
+            "detail": "Multiply by the ratio of the minimum to the individual scale.",
+            "math": "p_i=(c_m/c_i)\\pi_i=b",
+            "fallback": "Use this rule for every index other than m."
+          },
+          {
+            "title": "Complete the distribution",
+            "detail": "Put the remaining probability at m.",
+            "math": "p_m=1-\\sum_{i\\ne m}p_i",
+            "fallback": "The minimum coordinate receives at least the common baseline."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.scale_seed_valid",
+        "BanditRL.OnlineEntropy.scale_seed_prior",
+        "BanditRL.OnlineEntropy.scale_seed_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive unit mass",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "p\\in\\Delta,\\quad p_i\\ge b>0",
+          "fallback": "The constructed vector has mass one, every entry is at least the positive baseline, and total scale divided by minimum scale is at least one.",
+          "plain": "The constructed vector has mass one, every entry is at least the positive baseline, and total scale divided by minimum scale is at least one.",
+          "relationship": "Sum the constant baseline and add the residual exactly once.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each expert has a positive scale. Select any index m with minimum scale. The algorithm needs a probability vector with a strictly positive entry for every expert.",
+            "assumptions": "Every scale is positive and m minimizes the scales.",
+            "parameters": "Choose a finite scale vector and a minimizing index.",
+            "guarantee": "The constructed vector has mass one, every entry is at least the positive baseline, and total scale divided by minimum scale is at least one.",
+            "evaluation": "Why does putting the residual at m keep the expected scale small?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Ties for the minimum are allowed."
+          }
+        },
+        {
+          "label": "The prior on page 88",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "p_i=\\frac{c_m}{c_i}\\pi_i\\quad(i\\ne m)",
+          "fallback": "Away from m the starting mass is the minimum scale divided by that expert’s scale times its prior. At m it is one minus the sum of the other masses.",
+          "plain": "Away from m the starting mass is the minimum scale divided by that expert’s scale times its prior. At m it is one minus the sum of the other masses.",
+          "relationship": "Cancel the positive individual scale and isolate m in the unit sum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Each expert has a positive scale. Select any index m with minimum scale. The algorithm needs a probability vector with a strictly positive entry for every expert.",
+            "assumptions": "All scales are positive and m is a minimum index.",
+            "parameters": "Set the prior to the scales divided by their sum.",
+            "guarantee": "Away from m the starting mass is the minimum scale divided by that expert’s scale times its prior. At m it is one minus the sum of the other masses.",
+            "evaluation": "Why does putting the residual at m keep the expected scale small?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The prior is proportional to scale. Its rescaling gives the distribution used for play."
+          }
+        },
+        {
+          "label": "Weighted mass at initialization",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "\\sum_i c_i p_i\\le 2c_m",
+          "fallback": "The average scale at the initial point is at most twice the minimum.",
+          "plain": "The average scale at the initial point is at most twice the minimum.",
+          "relationship": "Separate the baseline from the residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each expert has a positive scale. Select any index m with minimum scale. The algorithm needs a probability vector with a strictly positive entry for every expert.",
+            "assumptions": "The scales are positive and m minimizes them.",
+            "parameters": "Use the constructed starting distribution p.",
+            "guarantee": "The average scale at the initial point is at most twice the minimum.",
+            "evaluation": "Why does putting the residual at m keep the expected scale small?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This estimates the weighted mass appearing in the vertex divergence."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Scales one and three",
+        "intro": "The first expert has the smaller scale. Begin with prior probabilities one quarter and three quarters.",
+        "steps": [
+          {
+            "title": "Find the baseline",
+            "detail": "Divide the first scale by the total.",
+            "math": "b=1/(1+3)=1/4",
+            "fallback": "The second expert receives one quarter."
+          },
+          {
+            "title": "Assign the residual",
+            "detail": "The first expert receives what is left.",
+            "math": "p=(3/4,1/4)",
+            "fallback": "Both entries are strictly positive."
+          },
+          {
+            "title": "Average the scales",
+            "detail": "Weight the two scales by these probabilities.",
+            "math": "1(3/4)+3(1/4)=3/2",
+            "fallback": "This lies below twice the smaller scale."
+          }
+        ],
+        "takeaway": "The initial distribution reduces the probability on the larger scale.",
+        "boundary": "When all scales agree, the baseline already uses the entire mass. Any minimizing index gives the uniform distribution."
+      },
+      "proof_bridge": {
+        "title": "Account for the mass in two pieces",
+        "summary": "With d experts, split the scale average into a baseline payment and the cost of placing the residual.",
+        "steps": [
+          {
+            "title": "Count the baseline",
+            "detail": "Every scale is at least the minimum.",
+            "math": "d c_m\\le C",
+            "fallback": "Dividing by C shows that the residual is nonnegative."
+          },
+          {
+            "title": "Pay for the baseline",
+            "detail": "Both parts use the same scale vector.",
+            "math": "\\sum_i c_i b=c_m",
+            "fallback": "The baseline costs exactly the minimum scale."
+          },
+          {
+            "title": "Pay for the residual",
+            "detail": "The leftover probability is at most one.",
+            "math": "c_m(1-db)\\le c_m",
+            "fallback": "Adding gives the required bound."
+          }
+        ],
+        "boundary": "Strict positivity of all scales is used in both normalization and cancellation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 86 / PDF p. 98",
+          "pdf_page": 98,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+          "sections": "The multiscale regret estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 87 / PDF p. 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "sections": "The minimization update"
+        }
+      ]
+    },
+    {
+      "slug": "online-scaled-vertex",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 88 / PDF p. 100",
+        "pdf_page": 100,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The initial divergence and the quadratic fee at a vertex on page 88"
+      },
+      "notation": [
+        {
+          "term": "C",
+          "meaning": "The sum of scales."
+        },
+        {
+          "term": "A",
+          "meaning": "One plus the natural logarithm of total scale over minimum scale."
+        },
+        {
+          "term": "D",
+          "meaning": "Weighted entropy divergence."
+        },
+        {
+          "term": "eⱼ",
+          "meaning": "The comparator with all its mass at j."
+        }
+      ],
+      "algorithm": {
+        "title": "Substitute a vertex",
+        "kind": "Costs at a vertex",
+        "steps": [
+          {
+            "title": "Choose an expert",
+            "detail": "Use j for the comparison throughout the run.",
+            "math": "u=e_j",
+            "fallback": "Every other comparator coordinate vanishes."
+          },
+          {
+            "title": "Bound the log",
+            "detail": "The initial mass is at least the minimum scale divided by the total.",
+            "math": "\\ln(1/p_j)\\le\\ln(C/c_m)",
+            "fallback": "This estimate includes the minimum index."
+          },
+          {
+            "title": "Read the fee term",
+            "detail": "The comparator selects just one square.",
+            "math": "V=g_j^2/c_j",
+            "fallback": "The learner’s own distribution does not weight this penalty."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.scale_vertex_formula",
+        "BanditRL.OnlineEntropy.scale_seed_divergence",
+        "BanditRL.OnlineEntropy.scale_vertex_square"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact divergence at one vertex",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "D(e_j,x)=c_j\\ln(1/x_j)+H(x)-c_j",
+          "fallback": "The divergence equals the selected scale times the log of the reciprocal base mass plus the scale-weighted mass H of the base minus the selected scale.",
+          "plain": "The divergence equals the selected scale times the log of the reciprocal base mass plus the scale-weighted mass H of the base minus the selected scale.",
+          "relationship": "Separate coordinate j from the sum and collect all terms linear in x.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed comparison expert is a unit mass at one coordinate. The initial point is strictly positive. Each signed fee has magnitude at most the corresponding positive scale.",
+            "assumptions": "All base coordinates are strictly positive.",
+            "parameters": "Fix real coefficients c, a base x and an index j.",
+            "guarantee": "The divergence equals the selected scale times the log of the reciprocal base mass plus the scale-weighted mass H of the base minus the selected scale.",
+            "evaluation": "What information about the other scales remains in the bound for expert j?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This algebraic identity allows arbitrary real coefficients and an unnormalized positive base."
+          }
+        },
+        {
+          "label": "Divergence at the constructed starting distribution",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "D(e_j,p)\\le c_j A",
+          "fallback": "At the initial point the vertex divergence is at most the selected scale times one plus the natural log of the total scale over the minimum.",
+          "plain": "At the initial point the vertex divergence is at most the selected scale times one plus the natural log of the total scale over the minimum.",
+          "relationship": "Bound the logarithm by monotonicity and the linear remainder by the average scale estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A fixed comparison expert is a unit mass at one coordinate. The initial point is strictly positive. Each signed fee has magnitude at most the corresponding positive scale.",
+            "assumptions": "The scales are positive and m minimizes them.",
+            "parameters": "Use the constructed distribution p and any comparison index j.",
+            "guarantee": "At the initial point the vertex divergence is at most the selected scale times one plus the natural log of the total scale over the minimum.",
+            "evaluation": "What information about the other scales remains in the bound for expert j?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same calculation covers the index that receives the residual mass."
+          }
+        },
+        {
+          "label": "One squared fee",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "\\sum_i (e_j)_i g_i^2/c_i\\le c_j",
+          "fallback": "The comparator-weighted sum of squared fees divided by their scales is at most the scale of expert j.",
+          "plain": "The comparator-weighted sum of squared fees divided by their scales is at most the scale of expert j.",
+          "relationship": "Evaluate the sum at j and square the absolute fee bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed comparison expert is a unit mass at one coordinate. The initial point is strictly positive. Each signed fee has magnitude at most the corresponding positive scale.",
+            "assumptions": "Scales are positive and each fee has magnitude at most its scale.",
+            "parameters": "Choose one fee vector and any comparison expert.",
+            "guarantee": "The comparator-weighted sum of squared fees divided by their scales is at most the scale of expert j.",
+            "evaluation": "What information about the other scales remains in the bound for expert j?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both signs are allowed at the cap."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The more expensive expert",
+        "intro": "Take scales 1 and 3 with initial probabilities three quarters and one quarter. Choose the second expert as comparator.",
+        "steps": [
+          {
+            "title": "Evaluate the logarithmic term",
+            "detail": "The reciprocal of its initial mass is four.",
+            "math": "3\\ln(1/p_1)=3\\ln4",
+            "fallback": "Indices start at zero."
+          },
+          {
+            "title": "Compute the divergence",
+            "detail": "Add the average scale of three halves and subtract three.",
+            "math": "D(e_1,p)=3\\ln4-3/2",
+            "fallback": "This is below 3(1 + ln 4)."
+          },
+          {
+            "title": "Use a negative fee at the cap",
+            "detail": "The square removes the sign.",
+            "math": "(-3)^2/3=3",
+            "fallback": "The quadratic estimate is attained."
+          }
+        ],
+        "takeaway": "The comparison scale is three in both estimates. A negative fee can attain the same quadratic cost as a positive fee.",
+        "boundary": "At an expert with scale one the quadratic cost is at most one, even if another expert has an arbitrarily large scale."
+      },
+      "proof_bridge": {
+        "title": "Separate the logarithmic and linear contributions",
+        "summary": "Write H(x) for the scale-weighted sum of the coordinates of x. Only one term of the vertex-weighted logarithm remains.",
+        "steps": [
+          {
+            "title": "Expand the divergence",
+            "detail": "Evaluate the coordinate formula at a vertex.",
+            "math": "D(e_j,x)=c_j\\ln(1/x_j)+H(x)-c_j",
+            "fallback": "The other coordinates contribute through H."
+          },
+          {
+            "title": "Control the linear remainder",
+            "detail": "Use the initial average bound and minimality of m.",
+            "math": "H(p)-c_j\\le 2c_m-c_j\\le c_j",
+            "fallback": "The minimum expert also satisfies the estimate."
+          },
+          {
+            "title": "Combine the terms",
+            "detail": "Use the lower bound on the starting mass.",
+            "math": "D(e_j,p)\\le c_j A",
+            "fallback": "The factor A is common to every comparator."
+          }
+        ],
+        "boundary": "The divergence identity needs a positive base. The comparison point may have zero coordinates."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 86 / PDF p. 98",
+          "pdf_page": 98,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+          "sections": "The general comparator bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 87 / PDF p. 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "sections": "The corrected update"
+        }
+      ]
+    },
+    {
+      "slug": "online-scaled-tuning",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 88 / PDF p. 100",
+        "pdf_page": 100,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Choice of rate and the simultaneous expert bound on printed page 88"
+      },
+      "notation": [
+        {
+          "term": "A",
+          "meaning": "One plus the natural log of the total scale over the smallest scale."
+        },
+        {
+          "term": "η",
+          "meaning": "The fixed rate used by every update."
+        },
+        {
+          "term": "T",
+          "meaning": "The number of rounds."
+        },
+        {
+          "term": "Rⱼ",
+          "meaning": "Cumulative linear loss of the played distributions minus expert j’s total fee."
+        }
+      ],
+      "algorithm": {
+        "title": "Select the common rate",
+        "kind": "Tuning the multiscale bound",
+        "steps": [
+          {
+            "title": "Compute the scale ratio",
+            "detail": "Use the sum C and a smallest scale.",
+            "math": "A=1+\\ln(C/c_m)",
+            "fallback": "This value is at least one."
+          },
+          {
+            "title": "Set the rate",
+            "detail": "Add five in the denominator to enforce the cap.",
+            "math": "\\eta=\\frac1{5+\\sqrt T/\\sqrt A}",
+            "fallback": "Only T and the scales enter this choice."
+          },
+          {
+            "title": "Run the update",
+            "detail": "Pay the signed costs and adjust them for the minimizing update.",
+            "math": "q_i=g_i+\\eta g_i^2/c_i",
+            "fallback": "The bound uses the actual linear payments."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.scale_rate",
+        "BanditRL.OnlineEntropy.scale_tradeoff",
+        "BanditRL.OnlineEntropy.scale_tuned_exists",
+        "BanditRL.OnlineEntropy.scale_tuned_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Admissible learning rate",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "0<\\eta\\le1/5",
+          "fallback": "For a positive tuning parameter and any natural horizon the rate is positive and at most one fifth.",
+          "plain": "For a positive tuning parameter and any natural horizon the rate is positive and at most one fifth.",
+          "relationship": "The denominator is at least five.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use positive coordinate scales, the starting distribution built at a minimum scale and signed costs within those scales. The horizon T is known when selecting the learning rate.",
+            "assumptions": "The scalar a is positive.",
+            "parameters": "Choose a natural horizon T and parameter a in the rate formula.",
+            "guarantee": "For a positive tuning parameter and any natural horizon the rate is positive and at most one fifth.",
+            "evaluation": "How can the same step size give a different leading factor for each expert?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The assertion holds even at zero rounds."
+          }
+        },
+        {
+          "label": "Balance the two terms",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "a/\\eta+\\eta T\\le2\\sqrt{Ta}+5a",
+          "fallback": "The tuning expression is at most twice the square root of the product of T and a plus five times a.",
+          "plain": "The tuning expression is at most twice the square root of the product of T and a plus five times a.",
+          "relationship": "Expand the first term exactly and bound the second after multiplying by the positive denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive coordinate scales, the starting distribution built at a minimum scale and signed costs within those scales. The horizon T is known when selecting the learning rate.",
+            "assumptions": "The tuning parameter a is positive.",
+            "parameters": "Choose any natural horizon T and apply the common rate formula at a.",
+            "guarantee": "The tuning expression is at most twice the square root of the product of T and a plus five times a.",
+            "evaluation": "How can the same step size give a different leading factor for each expert?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof never divides by the square root of the horizon."
+          }
+        },
+        {
+          "label": "A trajectory exists",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "\\exists x,\\ x_0=p\\land\\mathrm{Run}(x)",
+          "fallback": "For every bounded fee sequence there is a run using the constructed initial point and the chosen learning rate.",
+          "plain": "For every bounded fee sequence there is a run using the constructed initial point and the chosen learning rate.",
+          "relationship": "Use positivity of the prior and rate to apply the existing existence theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive coordinate scales, the starting distribution built at a minimum scale and signed costs within those scales. The horizon T is known when selecting the learning rate.",
+            "assumptions": "The scales are positive, m is a minimum index and all fees before T are within their individual scales.",
+            "parameters": "Fix the scales, minimum index, horizon and sequence of fees.",
+            "guarantee": "For every bounded fee sequence there is a run using the constructed initial point and the chosen learning rate.",
+            "evaluation": "How can the same step size give a different leading factor for each expert?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The result includes all admissible signed sequences for the specified horizon."
+          }
+        },
+        {
+          "label": "Bound for every comparison expert",
+          "pages": "printed 88 / PDF 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "math": "R_j\\le 2c_j\\sqrt{TA}+5c_j A",
+          "fallback": "For every expert j the cumulative linear regret is at most twice its scale times the square root of the product of T and A plus five times its scale times A.",
+          "plain": "For every expert j the cumulative linear regret is at most twice its scale times the square root of the product of T and A plus five times its scale times A.",
+          "relationship": "Insert the vertex estimates in the general multiscale regret bound and apply the scalar tradeoff.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use positive coordinate scales, the starting distribution built at a minimum scale and signed costs within those scales. The horizon T is known when selecting the learning rate.",
+            "assumptions": "The run uses the constructed starting distribution at a minimum index and the common rate. A valid run has positive scales and signed costs within their coordinate bounds.",
+            "parameters": "Use a known horizon T, the multiscale run and any expert j.",
+            "guarantee": "For every expert j the cumulative linear regret is at most twice its scale times the square root of the product of T and A plus five times its scale times A.",
+            "evaluation": "How can the same step size give a different leading factor for each expert?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the unnumbered conclusion on page 88. It does not include the following ensemble theorem."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A scalar check at one round",
+        "intro": "With a single expert the scale ratio is one. For one round both A and T equal one.",
+        "steps": [
+          {
+            "title": "Find the rate",
+            "detail": "The denominator is five plus one.",
+            "math": "\\eta=1/6",
+            "fallback": "This lies below the cap."
+          },
+          {
+            "title": "Evaluate the two terms",
+            "detail": "The initial estimate contributes six and the second term contributes one sixth, after factoring out the scale.",
+            "math": "A/\\eta+\\eta T=6+1/6",
+            "fallback": "These are upper estimates on the two contributions."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "The expression on the right is seven.",
+            "math": "2\\sqrt{TA}+5A=7",
+            "fallback": "The actual one-expert regret is zero."
+          }
+        ],
+        "takeaway": "The uniform estimate can have slack even in the simplest case.",
+        "boundary": "At zero rounds the formula gives one fifth. The regret sum is empty and the bound is still valid."
+      },
+      "proof_bridge": {
+        "title": "Keep the factor for the chosen expert outside",
+        "summary": "Apply the general multiscale bound at the selected vertex. Use the divergence estimate at the constructed starting distribution and add at most one selected scale per round in the quadratic sum.",
+        "steps": [
+          {
+            "title": "Factor out the scale",
+            "detail": "All dependence on j outside the common logarithm is now in the prefactor.",
+            "math": "R_j\\le c_j(A/\\eta+\\eta T)",
+            "fallback": "The same run can be compared with every expert."
+          },
+          {
+            "title": "Expand the first term",
+            "detail": "Substitute the chosen rate.",
+            "math": "A/\\eta=5A+\\sqrt{TA}",
+            "fallback": "The extra cost of the step cap appears as five times A."
+          },
+          {
+            "title": "Bound the second term",
+            "detail": "Multiply the inequality by the positive denominator of the rate.",
+            "math": "\\eta T\\le\\sqrt{TA}",
+            "fallback": "The two square-root contributions give the coefficient two."
+          }
+        ],
+        "boundary": "This is a deterministic linear regret statement at a known horizon. A controller that generates fees from another learning problem needs a separate argument verifying the fee bounds."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 86 / PDF p. 98",
+          "pdf_page": 98,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+          "sections": "The general regret bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 87 / PDF p. 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "sections": "The multiscale algorithm"
+        }
+      ]
     }
   ]
 }

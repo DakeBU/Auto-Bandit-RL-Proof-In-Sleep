@@ -1684,3 +1684,6 @@ import BanditRLProof.OnlineScaledRegret
 import BanditRLProof.OnlineExpertVertex
 import BanditRLProof.OnlineExpertLaw
 import BanditRLProof.OnlineExpertTransfer
+import BanditRLProof.OnlineScaledPrior
+import BanditRLProof.OnlineScaledVertex
+import BanditRLProof.OnlineScaledTuning

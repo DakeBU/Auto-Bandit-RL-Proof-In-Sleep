@@ -1071,3 +1071,6 @@ import Tests.OnlineScaledRegret
 import Tests.OnlineExpertVertex
 import Tests.OnlineExpertLaw
 import Tests.OnlineExpertTransfer
+import Tests.OnlineScaledPrior
+import Tests.OnlineScaledVertex
+import Tests.OnlineScaledTuning
