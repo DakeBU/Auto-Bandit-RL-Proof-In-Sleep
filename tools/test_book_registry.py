@@ -5719,6 +5719,31 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_circlemixed_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-circle-gap", (
+                "angular_gap_range", "angular_spread_le", "angular_cosine_sum",
+                "gap_continuous", "spread_continuous", "angularGap",
+                "angularSpread",
+            )),
+            ("rl-circle-score-energy", (
+                "angular_info_start", "angular_info_step", "info_continuous",
+                "angular_info_prefix", "angularInfo",
+            )),
+            ("rl-circle-mixed", (
+                "mixed_continuous", "angular_mixed_le", "angularMixed",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

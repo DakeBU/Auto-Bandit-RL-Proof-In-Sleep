@@ -1612,3 +1612,6 @@ import BanditRLProof.RL.CircleEnergy
 import BanditRLProof.RL.CircleHistory
 import BanditRLProof.RL.CircleContinuity
 import BanditRLProof.RL.CircleTransport
+import BanditRLProof.RL.CircleGap
+import BanditRLProof.RL.CircleScoreEnergy
+import BanditRLProof.RL.CircleMixed

@@ -57268,6 +57268,230 @@
         "BanditRLProof.RL.AngularLower.angular_score_continuous",
         "BanditRLProof.RL.AngularLower.angular_transfer"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_gap_range",
+      "title": "Range of the gap",
+      "chapter": "rl-circle-gap",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The expected gap lies between zero and one.",
+      "math": "0\\le G_t\\le1",
+      "intuition": "Average the bounds for the possible reward means.",
+      "why": "Two quantities measure misalignment. The expected gap controls the expected sum of squared sines and determines the expected sum of cosines exactly.",
+      "position": "Range of the gap",
+      "proof_idea": "Average the bounds for the possible reward means.",
+      "lean_notes": "The time t is the number of signs already seen.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularGap",
+        "BanditRLProof.RL.AngularLower.angular_mass_one",
+        "BanditRLProof.RL.AngularLower.angular_mass_pos",
+        "BanditRLProof.RL.AngularLower.circle_mean_abs"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_spread_le",
+      "title": "Expected tangent size",
+      "chapter": "rl-circle-gap",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected sum of squared sines is bounded by the expected gap times 4m.",
+      "math": "V_t\\le 4mG_t",
+      "intuition": "Weight the pointwise tangent estimate by the corresponding path mass.",
+      "why": "Two quantities measure misalignment. The expected gap controls the expected sum of squared sines and determines the expected sum of cosines exactly.",
+      "position": "Expected tangent size",
+      "proof_idea": "Weight the pointwise tangent estimate by the corresponding path mass.",
+      "lean_notes": "The next action can change with the entire history.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularSpread",
+        "BanditRLProof.RL.AngularLower.angularGap",
+        "BanditRLProof.RL.AngularLower.circle_tangent_budget",
+        "BanditRLProof.RL.AngularLower.angular_mass_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_cosine_sum",
+      "title": "Expected alignment",
+      "chapter": "rl-circle-gap",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The expected cosine sum is m minus twice m times the expected gap.",
+      "math": "\\mathbb E\\sum_j\\cos\\delta_j=m-2mG_t",
+      "intuition": "Expand the conditional mean and use normalization.",
+      "why": "Two quantities measure misalignment. The expected gap controls the expected sum of squared sines and determines the expected sum of cosines exactly.",
+      "position": "Expected alignment",
+      "proof_idea": "Expand the conditional mean and use normalization.",
+      "lean_notes": "The inner sum is over all angle pairs.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularGap",
+        "BanditRLProof.RL.AngularLower.angular_mass_one",
+        "BanditRLProof.RL.AngularLower.circleMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.gap_continuous",
+      "title": "Continuous gap",
+      "chapter": "rl-circle-gap",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The expected gap is continuous in the parameter vector.",
+      "math": "\\theta\\mapsto G_t(\\theta)",
+      "intuition": "Each term is a continuous likelihood times a continuous gap.",
+      "why": "Two quantities measure misalignment. The expected gap controls the expected sum of squared sines and determines the expected sum of cosines exactly.",
+      "position": "Continuous gap",
+      "proof_idea": "Each term is a continuous likelihood times a continuous gap.",
+      "lean_notes": "All histories at this length form a finite set.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularGap",
+        "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+        "BanditRLProof.RL.AngularLower.continuous_circle"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.spread_continuous",
+      "title": "Continuous spread",
+      "chapter": "rl-circle-gap",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "The expected squared sine sum is continuous in the parameter vector.",
+      "math": "\\theta\\mapsto V_t(\\theta)",
+      "intuition": "Multiply each continuous sine sum by its continuous history probability.",
+      "why": "Two quantities measure misalignment. The expected gap controls the expected sum of squared sines and determines the expected sum of cosines exactly.",
+      "position": "Continuous spread",
+      "proof_idea": "Multiply each continuous sine sum by its continuous history probability.",
+      "lean_notes": "The parameter enters both factors.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularSpread",
+        "BanditRLProof.RL.AngularLower.angular_mass_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_info_start",
+      "title": "No information initially",
+      "chapter": "rl-circle-score-energy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The empty history has zero squared score.",
+      "math": "I_0=0",
+      "intuition": "Use the zero initial score in every coordinate.",
+      "why": "The increase from t signs to t + 1 is paid for by the gap of the action chosen after the first t signs. Summing gives a bound for every prefix.",
+      "position": "No information initially",
+      "proof_idea": "Use the zero initial score in every coordinate.",
+      "lean_notes": "This identity holds at zero pairs as well.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularInfo",
+        "BanditRLProof.RL.AngularLower.angularScore"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_info_step",
+      "title": "One round",
+      "chapter": "rl-circle-score-energy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected gap before the new observation controls the increase in the expected squared score.",
+      "math": "3m(I_{t+1}-I_t)\\le4G_t",
+      "intuition": "Regroup histories by their parent and apply the common-sign estimate.",
+      "why": "The increase from t signs to t + 1 is paid for by the gap of the action chosen after the first t signs. Summing gives a bound for every prefix.",
+      "position": "One round",
+      "proof_idea": "Regroup histories by their parent and apply the common-sign estimate.",
+      "lean_notes": "Both children are weighted conditionally at the parent.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularInfo",
+        "BanditRLProof.RL.AngularLower.angularGap",
+        "BanditRLProof.RL.AngularLower.circle_jump_budget",
+        "BanditRLProof.RL.AngularLower.angular_mass_pos",
+        "BanditRL.OnlineLearning.GuessingLower.sum_vectors_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.info_continuous",
+      "title": "Continuous information",
+      "chapter": "rl-circle-score-energy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The expected squared score is continuous as the hidden parameter varies.",
+      "math": "\\theta\\mapsto I_t(\\theta)",
+      "intuition": "Combine continuity of the likelihood with continuity of the finitely many score coordinates.",
+      "why": "The increase from t signs to t + 1 is paid for by the gap of the action chosen after the first t signs. Summing gives a bound for every prefix.",
+      "position": "Continuous information",
+      "proof_idea": "Combine continuity of the likelihood with continuity of the finitely many score coordinates.",
+      "lean_notes": "This facilitates later integration.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularInfo",
+        "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+        "BanditRLProof.RL.AngularLower.angular_score_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_info_prefix",
+      "title": "All previous rounds",
+      "chapter": "rl-circle-score-energy",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The squared-score expectation after t signs is controlled by the preceding t gaps.",
+      "math": "3mI_t\\le 4\\sum_{i<t}G_i",
+      "intuition": "Sum the one-round bounds and use the zero initial term.",
+      "why": "The increase from t signs to t + 1 is paid for by the gap of the action chosen after the first t signs. Summing gives a bound for every prefix.",
+      "position": "All previous rounds",
+      "proof_idea": "Sum the one-round bounds and use the zero initial term.",
+      "lean_notes": "No cost at index t appears on the right.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_info_start",
+        "BanditRLProof.RL.AngularLower.angular_info_step",
+        "BanditRLProof.RL.AngularLower.energy_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.mixed_continuous",
+      "title": "Continuity of the product sum",
+      "chapter": "rl-circle-mixed",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The expected sine and score product sum is continuous in θ.",
+      "math": "\\theta\\mapsto M_t(\\theta)",
+      "intuition": "Use finite sums of continuous sines, likelihoods and scores.",
+      "why": "Expanding a nonnegative square bounds the mixed moment by the two second moments. An arbitrary real multiplier b leaves room to balance the terms later.",
+      "position": "Continuity of the product sum",
+      "proof_idea": "Use finite sums of continuous sines, likelihoods and scores.",
+      "lean_notes": "The actions are fixed at each individual history.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularMixed",
+        "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+        "BanditRLProof.RL.AngularLower.angular_score_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_mixed_le",
+      "title": "Weighted square estimate",
+      "chapter": "rl-circle-mixed",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted mixed term is bounded by the sum of the two scaled second moments.",
+      "math": "2bmM_t\\le b^2V_t+m^2I_t",
+      "intuition": "Expand the square in every coordinate and weight by the history mass.",
+      "why": "Expanding a nonnegative square bounds the mixed moment by the two second moments. An arbitrary real multiplier b leaves room to balance the terms later.",
+      "position": "Weighted square estimate",
+      "proof_idea": "Expand the square in every coordinate and weight by the history mass.",
+      "lean_notes": "The inequality places no sign condition on b or Mₜ.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularMixed",
+        "BanditRLProof.RL.AngularLower.angularSpread",
+        "BanditRLProof.RL.AngularLower.angularInfo",
+        "BanditRLProof.RL.AngularLower.weighted_mixed_term",
+        "BanditRLProof.RL.AngularLower.angular_mass_pos"
+      ]
     }
   ]
 }

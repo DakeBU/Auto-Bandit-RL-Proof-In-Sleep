@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CIRCLE-SCORE-ENERGY-20261229",
+  "route": "reinforcement-learning/chapter-5/circle-score-energy",
+  "frontier_cell": "rl-circle-score-energy",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument on the information in the observed signs, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Sum the conditional score contributions one round at a time.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CircleScoreEnergy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.angular_info_start",
+    "BanditRLProof.RL.AngularLower.angular_info_step",
+    "BanditRLProof.RL.AngularLower.info_continuous",
+    "BanditRLProof.RL.AngularLower.angular_info_prefix"
+  ],
+  "source_assumptions": [
+    "Fix the parameter and the action rule. At time t the distribution is over histories of length t. Write Iₜ for the expected sum of squared coordinate scores of these histories, and Gₜ for the expected gap of the next action.",
+    "The one-round and prefix bounds require m > 0."
+  ],
+  "representation": [
+    "The expected squared score is bounded by a constant times the sum of earlier expected gaps at fixed θ. The player generally cannot observe these gaps.",
+    "Iₜ describes a length-t path while Gₜ describes the action that follows it."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the finite history distribution, the one-sign increment estimate and a weighted square inequality."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.angularInfo",
+      "BanditRLProof.RL.AngularLower.circle_jump_budget",
+      "BanditRLProof.RL.AngularLower.angular_info_start",
+      "BanditRLProof.RL.AngularLower.angular_info_step"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.angular_info_start",
+      "BanditRLProof.RL.AngularLower.angular_info_step",
+      "BanditRLProof.RL.AngularLower.info_continuous",
+      "BanditRLProof.RL.AngularLower.angular_info_prefix",
+      "BanditRLProof.RL.AngularLower.angularInfo"
+    ],
+    "known_consumers": [
+      "Tests.CircleScoreEnergyCanary.initial_info_zero",
+      "Tests.CircleScoreEnergyCanary.perpendicular_info",
+      "Tests.CircleScoreEnergyCanary.first_step",
+      "Tests.CircleScoreEnergyCanary.step_continuity",
+      "Tests.CircleScoreEnergyCanary.prefix_energy_three"
+    ],
+    "planned_consumers": [
+      "Control a sine times score using this prefix bound."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Track the observation index before summing the changes."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-circle-score-energy",
+    "blind_decoder": "The blind reading kept the parameter fixed, summed over paths of one length and retained the factors of m. Packet SHA256 values 9cd75771a253eba8c040eee54371f4ab6d0e5ca735ac1b4cd687ceb4d7941f5f",
+    "source_reviewer": "The review checked the prefix endpoint, an arbitrary real multiplier and the exact sine and cosine factors.",
+    "remaining_semantic_delta": "The expected squared score is bounded by a constant times the sum of earlier expected gaps at fixed θ. The player generally cannot observe these gaps. Iₜ describes a length-t path while Gₜ describes the action that follows it."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The cost of information at one history must be summed over all possible observations before moving to a prior average.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.angular_info_start",
+      "BanditRLProof.RL.AngularLower.angular_info_step",
+      "BanditRLProof.RL.AngularLower.info_continuous",
+      "BanditRLProof.RL.AngularLower.angular_info_prefix"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How much squared score can a prefix accumulate?",
+    "banditrlwiki": "no-change-with-reason: At a fixed hidden parameter the expected squared score of the prefix is bounded by accumulated expected gaps. A separate inequality controls the mixed term.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This step bounds the second moment for each fixed parameter.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CircleScoreEnergy",
+      "python -B -m unittest tools.test_book_registry",
+      "Why does the last term in the cumulative cost have index t − 1?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CircleScoreEnergy.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-circle-score-energy:9cd75771a253eba8c040eee54371f4ab6d0e5ca735ac1b4cd687ceb4d7941f5f"
+      ],
+      "expected_information_gain": "Sum the conditional score contributions one round at a time.",
+      "shared_verified_context_digest": "9cd75771a253eba8c040eee54371f4ab6d0e5ca735ac1b4cd687ceb4d7941f5f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Take updates from time 0 through t − 1.",
+      "selection_reason": "Track the observation index before summing the changes."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument on the information in the observed signs",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.angular_info_start",
+        "BanditRLProof.RL.AngularLower.angular_info_step",
+        "BanditRLProof.RL.AngularLower.info_continuous",
+        "BanditRLProof.RL.AngularLower.angular_info_prefix"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

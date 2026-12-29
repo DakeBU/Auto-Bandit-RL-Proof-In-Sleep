@@ -165379,6 +165379,623 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-circle-gap",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on the reward gap and the squared sines"
+      },
+      "notation": [
+        {
+          "term": "Gₜ",
+          "meaning": "Expected gap of the next action after t signs."
+        },
+        {
+          "term": "Vₜ",
+          "meaning": "Expected sum of squared sines for that action."
+        },
+        {
+          "term": "δⱼ",
+          "meaning": "The angle A(h)ⱼ − θⱼ at history h."
+        },
+        {
+          "term": "pₕ",
+          "meaning": "Weight of h at the fixed parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Average over the next actions",
+        "kind": "the reward gap and the squared sines",
+        "steps": [
+          {
+            "title": "Choose the length",
+            "detail": "List every history h of exactly t signs.",
+            "math": "\\sum_{|h|=t} p_h=1",
+            "fallback": "Earlier action choices affect the weights."
+          },
+          {
+            "title": "Measure the gap",
+            "detail": "Compute the mean at each resulting next action.",
+            "math": "G_t=\\sum_h p_h(1/2-u_h)",
+            "fallback": "This is a one-round quantity."
+          },
+          {
+            "title": "Measure the squared sines",
+            "detail": "Use the same weights for each history.",
+            "math": "V_t=\\sum_h p_h\\sum_j\\sin^2\\delta_j",
+            "fallback": "The angle differences depend on h."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angular_gap_range",
+        "BanditRLProof.RL.AngularLower.angular_spread_le",
+        "BanditRLProof.RL.AngularLower.angular_cosine_sum",
+        "BanditRLProof.RL.AngularLower.gap_continuous",
+        "BanditRLProof.RL.AngularLower.spread_continuous"
+      ],
+      "source_theorems": [
+        {
+          "label": "Range of the gap",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "0\\le G_t\\le1",
+          "fallback": "The expected gap lies between zero and one.",
+          "plain": "The expected gap lies between zero and one.",
+          "relationship": "Average the bounds for the possible reward means.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take m > 0, a fixed hidden parameter θ and a deterministic rule A. Average over histories of length t with their probabilities at θ. At each history compare the next action with the best mean, one half.",
+            "assumptions": "Assume m > 0.",
+            "parameters": "Fix a rule, a hidden vector and t ≥ 0.",
+            "guarantee": "The expected gap lies between zero and one.",
+            "evaluation": "Which quantities are averaged and which are held fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The time t is the number of signs already seen."
+          }
+        },
+        {
+          "label": "Expected tangent size",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "V_t\\le 4mG_t",
+          "fallback": "The expected sum of squared sines is bounded by the expected gap times 4m.",
+          "plain": "The expected sum of squared sines is bounded by the expected gap times 4m.",
+          "relationship": "Weight the pointwise tangent estimate by the corresponding path mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take m > 0, a fixed hidden parameter θ and a deterministic rule A. Average over histories of length t with their probabilities at θ. At each history compare the next action with the best mean, one half.",
+            "assumptions": "Assume m > 0.",
+            "parameters": "Use the same θ and t in both averages.",
+            "guarantee": "The expected sum of squared sines is bounded by the expected gap times 4m.",
+            "evaluation": "Which quantities are averaged and which are held fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The next action can change with the entire history."
+          }
+        },
+        {
+          "label": "Expected alignment",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E\\sum_j\\cos\\delta_j=m-2mG_t",
+          "fallback": "The expected cosine sum is m minus twice m times the expected gap.",
+          "plain": "The expected cosine sum is m minus twice m times the expected gap.",
+          "relationship": "Expand the conditional mean and use normalization.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take m > 0, a fixed hidden parameter θ and a deterministic rule A. Average over histories of length t with their probabilities at θ. At each history compare the next action with the best mean, one half.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Use histories of length t at the fixed parameter.",
+            "guarantee": "The expected cosine sum is m minus twice m times the expected gap.",
+            "evaluation": "Which quantities are averaged and which are held fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inner sum is over all angle pairs."
+          }
+        },
+        {
+          "label": "Continuous gap",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\theta\\mapsto G_t(\\theta)",
+          "fallback": "The expected gap is continuous in the parameter vector.",
+          "plain": "The expected gap is continuous in the parameter vector.",
+          "relationship": "Each term is a continuous likelihood times a continuous gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take m > 0, a fixed hidden parameter θ and a deterministic rule A. Average over histories of length t with their probabilities at θ. At each history compare the next action with the best mean, one half.",
+            "assumptions": "Fix the action rule.",
+            "parameters": "The number of pairs and length are natural numbers.",
+            "guarantee": "The expected gap is continuous in the parameter vector.",
+            "evaluation": "Which quantities are averaged and which are held fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All histories at this length form a finite set."
+          }
+        },
+        {
+          "label": "Continuous spread",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\theta\\mapsto V_t(\\theta)",
+          "fallback": "The expected squared sine sum is continuous in the parameter vector.",
+          "plain": "The expected squared sine sum is continuous in the parameter vector.",
+          "relationship": "Multiply each continuous sine sum by its continuous history probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take m > 0, a fixed hidden parameter θ and a deterministic rule A. Average over histories of length t with their probabilities at θ. At each history compare the next action with the best mean, one half.",
+            "assumptions": "Fix the action rule.",
+            "parameters": "The number of pairs and length are natural numbers.",
+            "guarantee": "The expected squared sine sum is continuous in the parameter vector.",
+            "evaluation": "Which quantities are averaged and which are held fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The parameter enters both factors."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An action that reacts to the first sign",
+        "intro": "Use one angle with hidden value zero. Start at zero, then play zero after a positive sign and π after a negative sign.",
+        "steps": [
+          {
+            "title": "Find the weights",
+            "detail": "The initial action has mean one half.",
+            "math": "p_+=3/4,\\qquad p_-=1/4",
+            "fallback": "These are the two histories of length one."
+          },
+          {
+            "title": "Average the gaps",
+            "detail": "The new gaps are zero and one.",
+            "math": "G_1=(3/4)0+(1/4)1=1/4",
+            "fallback": "The worse action occurs only a quarter of the time."
+          },
+          {
+            "title": "Compare the trigonometric sums",
+            "detail": "Both sines vanish and the cosines have opposite signs.",
+            "math": "V_1=0,\\quad \\mathbb E\\cos\\delta=1/2",
+            "fallback": "The expected cosine equals one minus twice the gap."
+          }
+        ],
+        "takeaway": "A positive expected gap can coexist with zero squared sines.",
+        "boundary": "The sine bound is one-sided. The cosine identity is exact."
+      },
+      "proof_bridge": {
+        "title": "Pass the pointwise estimate through a finite sum",
+        "summary": "For positive m each history has nonnegative probability and the weights sum to one.",
+        "steps": [
+          {
+            "title": "Bound each gap",
+            "detail": "The mean lies between minus and plus one half.",
+            "math": "0\\le 1/2-u_h\\le 1",
+            "fallback": "Taking the expectation preserves the interval."
+          },
+          {
+            "title": "Use the pointwise sine bound",
+            "detail": "Multiply by pₕ and sum.",
+            "math": "V_t\\le 4mG_t",
+            "fallback": "No independence of the actions is used."
+          },
+          {
+            "title": "Recover the cosines",
+            "detail": "Insert the definition of the mean and total mass.",
+            "math": "\\mathbb E\\sum_j\\cos\\delta_j=m-2mG_t",
+            "fallback": "All expectations use the parameter θ."
+          }
+        ],
+        "boundary": "This average is over histories at one hidden parameter. A prior over parameters will be introduced separately."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-circle-score-energy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on the information in the observed signs"
+      },
+      "notation": [
+        {
+          "term": "Sⱼ(h)",
+          "meaning": "Coordinate score of the observed history h."
+        },
+        {
+          "term": "Iₜ",
+          "meaning": "Expectation of the sum of the squared scores after t signs."
+        },
+        {
+          "term": "Gₜ",
+          "meaning": "Expected gap before sign t + 1."
+        }
+      ],
+      "algorithm": {
+        "title": "Move from parents to children",
+        "kind": "the information in the observed signs",
+        "steps": [
+          {
+            "title": "Read the current history",
+            "detail": "Before the new sign, the score is fixed by h and θ.",
+            "math": "I_t=\\sum_{|h|=t}p_h\\sum_jS_j(h)^2",
+            "fallback": "This is a second moment."
+          },
+          {
+            "title": "Apply the conditional bound",
+            "detail": "Denote the gap at the current history by rₕ and the expected change in squared score by Δₕ.",
+            "math": "3m\\Delta_h\\le4r_h",
+            "fallback": "Both possible children use the same parent action."
+          },
+          {
+            "title": "Average the increase",
+            "detail": "Multiply the two sides by pₕ and sum over parents.",
+            "math": "3m(I_{t+1}-I_t)\\le4G_t",
+            "fallback": "The new history lengths are all t + 1."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angular_info_start",
+        "BanditRLProof.RL.AngularLower.angular_info_step",
+        "BanditRLProof.RL.AngularLower.info_continuous",
+        "BanditRLProof.RL.AngularLower.angular_info_prefix"
+      ],
+      "source_theorems": [
+        {
+          "label": "No information initially",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "I_0=0",
+          "fallback": "The empty history has zero squared score.",
+          "plain": "The empty history has zero squared score.",
+          "relationship": "Use the zero initial score in every coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the parameter and the action rule. At time t the distribution is over histories of length t. Write Iₜ for the expected sum of squared coordinate scores of these histories, and Gₜ for the expected gap of the next action.",
+            "assumptions": "Fix the rule and parameter.",
+            "parameters": "Use a history of length zero.",
+            "guarantee": "The empty history has zero squared score.",
+            "evaluation": "Why does the last term in the cumulative cost have index t − 1?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity holds at zero pairs as well."
+          }
+        },
+        {
+          "label": "One round",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "3m(I_{t+1}-I_t)\\le4G_t",
+          "fallback": "The expected gap before the new observation controls the increase in the expected squared score.",
+          "plain": "The expected gap before the new observation controls the increase in the expected squared score.",
+          "relationship": "Regroup histories by their parent and apply the common-sign estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the parameter and the action rule. At time t the distribution is over histories of length t. Write Iₜ for the expected sum of squared coordinate scores of these histories, and Gₜ for the expected gap of the next action.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Use t earlier signs for the gap.",
+            "guarantee": "The expected gap before the new observation controls the increase in the expected squared score.",
+            "evaluation": "Why does the last term in the cumulative cost have index t − 1?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both children are weighted conditionally at the parent."
+          }
+        },
+        {
+          "label": "Continuous information",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\theta\\mapsto I_t(\\theta)",
+          "fallback": "The expected squared score is continuous as the hidden parameter varies.",
+          "plain": "The expected squared score is continuous as the hidden parameter varies.",
+          "relationship": "Combine continuity of the likelihood with continuity of the finitely many score coordinates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the parameter and the action rule. At time t the distribution is over histories of length t. Write Iₜ for the expected sum of squared coordinate scores of these histories, and Gₜ for the expected gap of the next action.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Fix the rule and t.",
+            "guarantee": "The expected squared score is continuous as the hidden parameter varies.",
+            "evaluation": "Why does the last term in the cumulative cost have index t − 1?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This facilitates later integration."
+          }
+        },
+        {
+          "label": "All previous rounds",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "3mI_t\\le 4\\sum_{i<t}G_i",
+          "fallback": "The squared-score expectation after t signs is controlled by the preceding t gaps.",
+          "plain": "The squared-score expectation after t signs is controlled by the preceding t gaps.",
+          "relationship": "Sum the one-round bounds and use the zero initial term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the parameter and the action rule. At time t the distribution is over histories of length t. Write Iₜ for the expected sum of squared coordinate scores of these histories, and Gₜ for the expected gap of the next action.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Use a fixed parameter and any natural length t.",
+            "guarantee": "The squared-score expectation after t signs is controlled by the preceding t gaps.",
+            "evaluation": "Why does the last term in the cumulative cost have index t − 1?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No cost at index t appears on the right."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "First move at a quarter turn",
+        "intro": "Choose m = 1 and an initial difference of π/2. The conditional mean is zero.",
+        "steps": [
+          {
+            "title": "Read the empty state",
+            "detail": "The score starts at zero and the reward gap is one half.",
+            "math": "I_0=0,\\qquad G_0=1/2",
+            "fallback": "The empty path has probability one."
+          },
+          {
+            "title": "Take one observation",
+            "detail": "The two signs give scores +1/2 and −1/2.",
+            "math": "I_1=\\tfrac12(\\tfrac14+\\tfrac14)=1/4",
+            "fallback": "The second moment is positive."
+          },
+          {
+            "title": "Check the time indices",
+            "detail": "The first action pays for the first update.",
+            "math": "3(I_1-I_0)=3/4\\le 4G_0=2",
+            "fallback": "No second action is needed."
+          }
+        ],
+        "takeaway": "The change in information is measured after seeing the new sign. Its cost is evaluated before that sign.",
+        "boundary": "A bound on an expectation does not control every realized path."
+      },
+      "proof_bridge": {
+        "title": "Telescope the one-round estimates",
+        "summary": "Every intermediate squared-score expectation appears twice, once added and once subtracted.",
+        "steps": [
+          {
+            "title": "Add the left sides",
+            "detail": "Take updates from time 0 through t − 1.",
+            "math": "\\sum_{i<t}(I_{i+1}-I_i)=I_t-I_0",
+            "fallback": "The terminal state has t signs."
+          },
+          {
+            "title": "Use the empty history",
+            "detail": "The starting term vanishes.",
+            "math": "I_0=0",
+            "fallback": "The coefficient 3m is unchanged."
+          },
+          {
+            "title": "Collect the expected gaps",
+            "detail": "Every gap is taken at the same fixed θ.",
+            "math": "3mI_t\\le4\\sum_{i<t}G_i",
+            "fallback": "For t = 0 both sides vanish."
+          }
+        ],
+        "boundary": "The expected squared score is bounded by a constant times the sum of earlier expected gaps at fixed θ. The player generally cannot observe these gaps."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-circle-mixed",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on a mixed moment at a fixed parameter"
+      },
+      "notation": [
+        {
+          "term": "Mₜ",
+          "meaning": "Expected sum of yⱼ Sⱼ."
+        },
+        {
+          "term": "Vₜ",
+          "meaning": "Expected sum of yⱼ²."
+        },
+        {
+          "term": "Iₜ",
+          "meaning": "Expected sum of Sⱼ²."
+        },
+        {
+          "term": "b",
+          "meaning": "An arbitrary real number."
+        }
+      ],
+      "algorithm": {
+        "title": "Form three quantities from the same histories",
+        "kind": "a mixed moment at a fixed parameter",
+        "steps": [
+          {
+            "title": "Pair the coordinates",
+            "detail": "Keep each sine paired with the score in the same coordinate.",
+            "math": "M_t=\\mathbb E\\sum_j y_j S_j",
+            "fallback": "The product can have either sign."
+          },
+          {
+            "title": "Use the same weights",
+            "detail": "Square the two vectors separately.",
+            "math": "V_t=\\mathbb E\\sum_j y_j^2,\\quad I_t=\\mathbb E\\sum_j S_j^2",
+            "fallback": "The two quantities are nonnegative."
+          },
+          {
+            "title": "Balance the terms",
+            "detail": "Apply a real multiplier to the sine and m to the score.",
+            "math": "2bmM_t\\le b^2V_t+m^2I_t",
+            "fallback": "There is no division by b."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.mixed_continuous",
+        "BanditRLProof.RL.AngularLower.angular_mixed_le"
+      ],
+      "source_theorems": [
+        {
+          "label": "Continuity of the product sum",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\theta\\mapsto M_t(\\theta)",
+          "fallback": "The expected sine and score product sum is continuous in θ.",
+          "plain": "The expected sine and score product sum is continuous in θ.",
+          "relationship": "Use finite sums of continuous sines, likelihoods and scores.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For histories h of length t at a fixed parameter θ, write yⱼ for sin(A(h)ⱼ − θⱼ) and Sⱼ for the corresponding score of h. Use the same history mass in each second moment and in the sum of products.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Choose a fixed action rule and time t.",
+            "guarantee": "The expected sine and score product sum is continuous in θ.",
+            "evaluation": "Does this inequality require a positive mixed moment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The actions are fixed at each individual history."
+          }
+        },
+        {
+          "label": "Weighted square estimate",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "2bmM_t\\le b^2V_t+m^2I_t",
+          "fallback": "The weighted mixed term is bounded by the sum of the two scaled second moments.",
+          "plain": "The weighted mixed term is bounded by the sum of the two scaled second moments.",
+          "relationship": "Expand the square in every coordinate and weight by the history mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For histories h of length t at a fixed parameter θ, write yⱼ for sin(A(h)ⱼ − θⱼ) and Sⱼ for the corresponding score of h. Use the same history mass in each second moment and in the sum of products.",
+            "assumptions": "Assume m > 0.",
+            "parameters": "Use any real b, fixed θ and a natural t.",
+            "guarantee": "The weighted mixed term is bounded by the sum of the two scaled second moments.",
+            "evaluation": "Does this inequality require a positive mixed moment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inequality places no sign condition on b or Mₜ."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Test a negative product",
+        "intro": "For one coordinate of the square inequality take y = 1, S = −1/2 and m = 1. These values illustrate the algebra before averaging.",
+        "steps": [
+          {
+            "title": "Use a positive multiplier",
+            "detail": "Set b = 1.",
+            "math": "2byS=-1\\le 1+1/4",
+            "fallback": "The left side is negative."
+          },
+          {
+            "title": "Reverse the sign",
+            "detail": "Set b = −1.",
+            "math": "2byS=1\\le 1+1/4",
+            "fallback": "The right side is unchanged."
+          },
+          {
+            "title": "Make the square vanish",
+            "detail": "Set b = −1/2, so by equals S.",
+            "math": "2byS=1/2=b^2y^2+S^2",
+            "fallback": "Equality is possible."
+          }
+        ],
+        "takeaway": "The coefficient may have either sign because the proof is an expansion of a square.",
+        "boundary": "This numerical example checks the algebra for one coordinate. It does not specify the law of a path."
+      },
+      "proof_bridge": {
+        "title": "Weight the elementary inequality",
+        "summary": "The history mass is nonnegative. This is enough to keep the direction of the inequality during averaging.",
+        "steps": [
+          {
+            "title": "Start with a square",
+            "detail": "Use any real b and the same m in each coordinate.",
+            "math": "0\\le (b y_j-m S_j)^2",
+            "fallback": "The cross term has a minus sign."
+          },
+          {
+            "title": "Move the product",
+            "detail": "Bring the term involving both factors to the left.",
+            "math": "2bm y_j S_j\\le b^2y_j^2+m^2S_j^2",
+            "fallback": "The two right-hand terms are squares."
+          },
+          {
+            "title": "Average and sum",
+            "detail": "Use finitely many coordinates and histories.",
+            "math": "2bm M_t\\le b^2 V_t+m^2 I_t",
+            "fallback": "This is an inequality for each fixed θ."
+          }
+        ],
+        "boundary": "This estimate does not identify the mixed moment with expected cosine alignment at a single parameter. That relation involves integration over the parameter."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

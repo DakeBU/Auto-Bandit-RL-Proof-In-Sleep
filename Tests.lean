@@ -999,3 +999,6 @@ import Tests.CircleEnergy
 import Tests.CircleHistory
 import Tests.CircleContinuity
 import Tests.CircleTransport
+import Tests.CircleGap
+import Tests.CircleScoreEnergy
+import Tests.CircleMixed
