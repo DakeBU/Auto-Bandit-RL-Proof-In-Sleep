@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of the prefix budget, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At round t a policy sees the t earlier gradients. Write Sₜ for their sum, Vₜ(s) = b exp(as − t(aL)²/2) and Rₜ(0) for the sum of the incurred linear costs through that prefix.",
+    "The prefix bound uses b ≥ 0, L > 0 and legal gradients up to time T. The sign comparison needs only a nonnegative total amount."
+  ],
+  "representation": [
+    "The sign is selected only in the analysis. The learner cannot wait for the terminal sum to decide which side to run.",
+    "The policy receives the strict prefix indexed by the first t natural numbers. The analysis uses the equivalent finite sum."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.tilt_play": {
+      "header": "theorem tilt_play (L ε a : ℝ) (g : ℕ → ℝ) (t : ℕ) :\n    linearRun (tiltSide L ε a) g t = tiltAction L ε a t (∑ i ∈ range t, g i)",
+      "sha256": "cbd0f12b23f9118a470eadd2263670623907bc5baa89eac3456e97373eef51a3"
+    },
+    "BanditRL.OnlineLower.tilt_origin": {
+      "header": "theorem tilt_origin (L ε a : ℝ) (hL : 0 < L) (he : 0 ≤ ε)\n    (g : ℕ → ℝ) (T : ℕ) (hg : ∀ t < T, ‖g t‖ ≤ L) :\n    linearCost (tiltSide L ε a) g 0 T + tiltLevel L ε a T (∑ i ∈ range T, g i) ≤ ε",
+      "sha256": "4becc6e2bfe9f2794be24c56caa2c8df3fb120f66c40b2162f4f5efe9758b661"
+    },
+    "BanditRL.OnlineLower.tilt_dominates": {
+      "header": "theorem tilt_dominates (L ε a : ℝ) (he : 0 ≤ ε) (T : ℕ) (s : ℝ) :\n    tiltLevel L (ε/2) a T |s| ≤ tiltLevel L (ε/2) a T s + tiltLevel L (ε/2) (-a) T s",
+      "sha256": "f0bd36a52a4a63e115f4e45b5d4e4deff95d79046d975b8f49bb29da1726604f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTiltPath.lean": "fda8f66b5d00b93cad5394d55260c3cac135e5e8472f97a830501389c16e94c6"
+  },
+  "blind_packet_sha256": "23fc318d21913160dee3047eadd57f600eefac9bf9bc21ba723e48a7c196922d",
+  "packet_digests": [
+    "23fc318d21913160dee3047eadd57f600eefac9bf9bc21ba723e48a7c196922d"
+  ],
+  "reviewed_statement": "theorem tilt_play (L ε a : ℝ) (g : ℕ → ℝ) (t : ℕ) :\n    linearRun (tiltSide L ε a) g t = tiltAction L ε a t (∑ i ∈ range t, g i)\n\ntheorem tilt_origin (L ε a : ℝ) (hL : 0 < L) (he : 0 ≤ ε)\n    (g : ℕ → ℝ) (T : ℕ) (hg : ∀ t < T, ‖g t‖ ≤ L) :\n    linearCost (tiltSide L ε a) g 0 T + tiltLevel L ε a T (∑ i ∈ range T, g i) ≤ ε\n\ntheorem tilt_dominates (L ε a : ℝ) (he : 0 ≤ ε) (T : ℕ) (s : ℝ) :\n    tiltLevel L (ε/2) a T |s| ≤ tiltLevel L (ε/2) a T s + tiltLevel L (ε/2) (-a) T s",
+  "correspondence": "The result accounts for one policy on a finite scalar path and compares two terminal potentials."
+}

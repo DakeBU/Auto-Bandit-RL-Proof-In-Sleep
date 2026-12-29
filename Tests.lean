@@ -975,3 +975,6 @@ import Tests.OnlineRateLimit
 import Tests.ScalarRootIndex
 import Tests.ScalarScaledEnvelope
 import Tests.ScalarAllHorizons
+import Tests.OnlineTiltChord
+import Tests.OnlineTiltPath
+import Tests.OnlineTiltRegret

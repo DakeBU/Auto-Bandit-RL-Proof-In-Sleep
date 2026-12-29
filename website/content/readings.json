@@ -160655,6 +160655,627 @@
           "sections": "Decision set and conditional rewards"
         }
       ]
+    },
+    {
+      "slug": "online-tilt-chord",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of the exponential chord"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Positive bound on the magnitude of a gradient."
+        },
+        {
+          "term": "b",
+          "meaning": "Nonnegative initial amount for one side."
+        },
+        {
+          "term": "a",
+          "meaning": "Any real slope, including zero."
+        },
+        {
+          "term": "d",
+          "meaning": "Discount paid at each step."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the action before seeing g",
+        "kind": "the exponential chord",
+        "steps": [
+          {
+            "title": "Hold the sum fixed",
+            "detail": "Apply one discount before using the new gradient.",
+            "math": "B=V_{t+1}(s)=V_t(s)e^{-d}",
+            "fallback": "B is known when the action is chosen."
+          },
+          {
+            "title": "Use the chord slope",
+            "detail": "Play the negative of the slope of the chord bounding B exp(ag).",
+            "math": "x_t=-B\\,\\frac{\\sinh(aL)}{L}",
+            "fallback": "The decision can have either sign."
+          },
+          {
+            "title": "Update the sum",
+            "detail": "When the gradient arrives, multiply the discounted value by its growth factor.",
+            "math": "V_{t+1}(s+g)=B e^{ag}",
+            "fallback": "Only this update uses the new gradient."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.tilt_shift",
+        "BanditRL.OnlineLower.tilt_time",
+        "BanditRL.OnlineLower.tilt_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Gradient shift",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "V_{t+1}(s+g)=V_{t+1}(s)e^{ag}",
+          "fallback": "At a fixed time the added gradient multiplies the exponential by exp(ag).",
+          "plain": "At a fixed time the added gradient multiplies the exponential by exp(ag).",
+          "relationship": "Expand the exponent and split the exponential of a sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t the sum s contains the t earlier scalar gradients. With slope a, initial amount b and discount d = (aL)²/2, write Vₜ(s) = b exp(as − td). The next gradient g is unknown when xₜ is chosen.",
+            "assumptions": "Take real L, b, a, s and g and a natural time t.",
+            "parameters": "Use the same time t + 1 on both sides.",
+            "guarantee": "At a fixed time the added gradient multiplies the exponential by exp(ag).",
+            "evaluation": "Why must the action use the next discount with the old sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity also holds for a negative initial amount."
+          }
+        },
+        {
+          "label": "One discount",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "V_{t+1}(s)e^d=V_t(s)",
+          "fallback": "Multiplying by exp(d) reverses exactly one discount.",
+          "plain": "Multiplying by exp(d) reverses exactly one discount.",
+          "relationship": "Separate the last copy of d from the time term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t the sum s contains the t earlier scalar gradients. With slope a, initial amount b and discount d = (aL)²/2, write Vₜ(s) = b exp(as − td). The next gradient g is unknown when xₜ is chosen.",
+            "assumptions": "All real parameters are unrestricted and t is a natural number.",
+            "parameters": "Set d = (aL)²/2.",
+            "guarantee": "Multiplying by exp(d) reverses exactly one discount.",
+            "evaluation": "Why must the action use the next discount with the old sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an equality at an unchanged sum."
+          }
+        },
+        {
+          "label": "One-step budget",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "V_{t+1}(s+g)+gx_t\\le V_t(s)",
+          "fallback": "The new potential plus the linear cost is at most the old potential.",
+          "plain": "The new potential plus the linear cost is at most the old potential.",
+          "relationship": "Use the exponential chord and the hyperbolic cosine bound, then cancel the term proportional to the gradient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t the sum s contains the t earlier scalar gradients. With slope a, initial amount b and discount d = (aL)²/2, write Vₜ(s) = b exp(as − td). The next gradient g is unknown when xₜ is chosen.",
+            "assumptions": "Assume L > 0, b ≥ 0 and |g| ≤ L.",
+            "parameters": "The slope a and previous sum s are arbitrary.",
+            "guarantee": "The new potential plus the linear cost is at most the old potential.",
+            "evaluation": "Why must the action use the next discount with the old sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action depends on t and s and can be formed before observing g."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two endpoints, one decision",
+        "intro": "Take L = a = b = 1 with t = 0 and s = 0. The first gradient can have either sign.",
+        "steps": [
+          {
+            "title": "Compute the decision",
+            "detail": "The first discount is one half in the exponent.",
+            "math": "x_0=-e^{-1/2}\\sinh(1)",
+            "fallback": "The decision is negative."
+          },
+          {
+            "title": "Take the right endpoint",
+            "detail": "The cost is negative and offsets growth.",
+            "math": "V_1(1)+x_0=e^{-1/2}\\cosh(1)",
+            "fallback": "Subtracting the hyperbolic sine leaves the hyperbolic cosine."
+          },
+          {
+            "title": "Take the left endpoint",
+            "detail": "The cost is positive and the potential shrinks.",
+            "math": "V_1(-1)-x_0=e^{-1/2}\\cosh(1)",
+            "fallback": "The combined total is again at most one."
+          }
+        ],
+        "takeaway": "The same first decision makes both endpoint totals equal.",
+        "boundary": "Inside the interval convexity gives an inequality. The time discount can leave slack even at an endpoint."
+      },
+      "proof_bridge": {
+        "title": "Pay for the exponential growth",
+        "summary": "The chord has a part independent of g and a part proportional to g. Only the latter needs an action.",
+        "steps": [
+          {
+            "title": "Draw the chord",
+            "detail": "Interpolate between the values at the two endpoints.",
+            "math": "e^{ag}\\le\\cosh(aL)+\\frac{g}{L}\\sinh(aL)",
+            "fallback": "This holds throughout the interval."
+          },
+          {
+            "title": "Cancel the linear term",
+            "detail": "Multiply by the nonnegative discounted value and add the incurred cost.",
+            "math": "B e^{ag}+g x_t\\le B\\cosh(aL)",
+            "fallback": "The term in g disappears."
+          },
+          {
+            "title": "Recover the old value",
+            "detail": "The hyperbolic cosine is at most the inverse discount factor.",
+            "math": "B\\cosh(aL)\\le Be^d=V_t(s)",
+            "fallback": "The total fits within the old potential."
+          }
+        ],
+        "boundary": "The estimate controls one round for one side. A bound against a nonzero comparator requires further steps."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-tilt-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of the prefix budget"
+      },
+      "notation": [
+        {
+          "term": "Sₜ",
+          "meaning": "Sum of gradients strictly before t."
+        },
+        {
+          "term": "Vₜ",
+          "meaning": "Potential for one slope and one initial amount."
+        },
+        {
+          "term": "Rₜ(0)",
+          "meaning": "Regret relative to the zero decision."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of gradients in the prefix being evaluated."
+        }
+      ],
+      "algorithm": {
+        "title": "Run a single side on prefixes",
+        "kind": "the prefix budget",
+        "steps": [
+          {
+            "title": "Start from zero",
+            "detail": "At the empty prefix the sum and the incurred cost vanish.",
+            "math": "S_0=0,\\qquad V_0(0)=b",
+            "fallback": "All the initial amount is in the potential."
+          },
+          {
+            "title": "Play from the prefix",
+            "detail": "Sum exactly the t entries available to the policy.",
+            "math": "S_t=\\sum_{i<t}g_i",
+            "fallback": "Two identical prefixes produce the same decision."
+          },
+          {
+            "title": "Record the cost",
+            "detail": "Use the new gradient to advance the state once.",
+            "math": "S_{t+1}=S_t+g_t",
+            "fallback": "The cost for this round is gₜ times the action."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.tilt_play",
+        "BanditRL.OnlineLower.tilt_origin",
+        "BanditRL.OnlineLower.tilt_dominates"
+      ],
+      "source_theorems": [
+        {
+          "label": "Strict prefix decision",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "x_t=x(t,S_t)",
+          "fallback": "Running one side evaluates its action on the sum of the strictly earlier gradients.",
+          "plain": "Running one side evaluates its action on the sum of the strictly earlier gradients.",
+          "relationship": "Rewrite the sum over the finite history as a sum over indices below t.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At round t a policy sees the t earlier gradients. Write Sₜ for their sum, Vₜ(s) = b exp(as − t(aL)²/2) and Rₜ(0) for the sum of the incurred linear costs through that prefix.",
+            "assumptions": "No bounds on the real parameters or the path are needed for the identity.",
+            "parameters": "Run the policy for any natural time t.",
+            "guarantee": "Running one side evaluates its action on the sum of the strictly earlier gradients.",
+            "evaluation": "Which side of an opposite pair controls the potential at the absolute gradient sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action is determined by the prefix. The identity includes L = 0 under total division in Lean. The budget bound uses L > 0."
+          }
+        },
+        {
+          "label": "Origin cost and final potential",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "R_T(0)+V_T(S_T)\\le b",
+          "fallback": "A legal prefix costs at most the initial amount minus the remaining potential.",
+          "plain": "A legal prefix costs at most the initial amount minus the remaining potential.",
+          "relationship": "Induct on the length and add the one-step estimate at the final gradient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At round t a policy sees the t earlier gradients. Write Sₜ for their sum, Vₜ(s) = b exp(as − t(aL)²/2) and Rₜ(0) for the sum of the incurred linear costs through that prefix.",
+            "assumptions": "Assume L > 0, b ≥ 0 and |gᵢ| ≤ L for i below T.",
+            "parameters": "Fix a real slope and any natural prefix length T.",
+            "guarantee": "A legal prefix costs at most the initial amount minus the remaining potential.",
+            "evaluation": "Which side of an opposite pair controls the potential at the absolute gradient sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At the empty prefix equality holds."
+          }
+        },
+        {
+          "label": "Absolute sum from two sides",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}V_T^a(|s|)\\le V_T^a(s)\\\\{}+V_T^{-a}(s)\\end{gathered}",
+          "fallback": "With equal nonnegative amounts, the sum of the two potentials covers the first potential at the absolute sum.",
+          "plain": "With equal nonnegative amounts, the sum of the two potentials covers the first potential at the absolute sum.",
+          "relationship": "Split on the sign of s and retain the appropriate term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At round t a policy sees the t earlier gradients. Write Sₜ for their sum, Vₜ(s) = b exp(as − t(aL)²/2) and Rₜ(0) for the sum of the incurred linear costs through that prefix.",
+            "assumptions": "Take ε ≥ 0 and give each side ε/2.",
+            "parameters": "Use the same L, T and real sum s on both sides.",
+            "guarantee": "With equal nonnegative amounts, the sum of the two potentials covers the first potential at the absolute sum.",
+            "evaluation": "Which side of an opposite pair controls the potential at the absolute gradient sum?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The slope a itself can be zero or negative."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two paths with a shared prefix",
+        "intro": "Set L = 2, b = 3 and a = 1. Compare two paths that both start with gradients 2 and −1.",
+        "steps": [
+          {
+            "title": "After two observations",
+            "detail": "The common prefix fixes the sum before the third action.",
+            "math": "S_2=2-1=1",
+            "fallback": "Only two observations enter the decision."
+          },
+          {
+            "title": "Apply the discount",
+            "detail": "The next time index is three and the discount is two per round.",
+            "math": "V_3(1)=3e^{-5}",
+            "fallback": "The next gradient has not entered the exponent."
+          },
+          {
+            "title": "Compare actions",
+            "detail": "Both paths use this same factor.",
+            "math": "x_2=-3e^{-5}\\sinh(2)/2",
+            "fallback": "The action does not anticipate the third gradient."
+          }
+        ],
+        "takeaway": "At time two the paths give exactly the same action, even if the next gradients differ.",
+        "boundary": "A different third gradient changes the state for the following decision."
+      },
+      "proof_bridge": {
+        "title": "From cancellation to the two signs",
+        "summary": "Apply the prefix estimate twice, with equal initial amounts and opposite slopes.",
+        "steps": [
+          {
+            "title": "Sum the step bounds",
+            "detail": "Each potential after a step is the next starting potential.",
+            "math": "R_T(0)+V_T(S_T)\\le b",
+            "fallback": "The remaining initial term is b."
+          },
+          {
+            "title": "Split the initial amount",
+            "detail": "Give both sides the same initial amount and reverse the slope on the second side.",
+            "math": "b=\\epsilon/2,\\quad a_1=a,\\quad a_2=-a",
+            "fallback": "The squared discounts agree."
+          },
+          {
+            "title": "Choose the term in the proof",
+            "detail": "For S below zero the second potential gives the first one evaluated at the absolute value.",
+            "math": "V_T^{a}(|S|)=V_T^{-a}(S)\\quad(S<0)",
+            "fallback": "For S at least zero keep the first term. The other is nonnegative."
+          }
+        ],
+        "boundary": "The sign is selected only in the analysis. The learner cannot wait for the terminal sum to decide which side to run."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-tilt-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of regret from two slopes"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "Absolute value of a nonzero comparator u."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of gradients before T."
+        },
+        {
+          "term": "d",
+          "meaning": "Discount (aL)²/2."
+        },
+        {
+          "term": "q",
+          "meaning": "Logarithmic fee ln(2U/(εa)) for positive ε and a."
+        }
+      ],
+      "algorithm": {
+        "title": "Share the budget and combine the actions",
+        "kind": "regret from two slopes",
+        "steps": [
+          {
+            "title": "Divide the budget",
+            "detail": "Give each policy half the initial amount.",
+            "math": "b_1=b_2=\\epsilon/2",
+            "fallback": "The exponentials have opposite slopes."
+          },
+          {
+            "title": "Add the actions",
+            "detail": "Evaluate both policies on the same strict prefix.",
+            "math": "x_t=x_t^{a}+x_t^{-a}",
+            "fallback": "Neither decision needs the comparator."
+          },
+          {
+            "title": "Keep one potential",
+            "detail": "The sign comparison reserves a potential at the absolute sum.",
+            "math": "R_T(0)+V(|S|)\\le\\epsilon",
+            "fallback": "Dropping the nonnegative term gives the origin guarantee."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.tilt_paid",
+        "BanditRL.OnlineLower.tilt_safe",
+        "BanditRL.OnlineLower.tilt_tangent",
+        "BanditRL.OnlineLower.tilt_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Paid terminal potential",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "R_T(0)+V(|S|)\\le\\epsilon",
+          "fallback": "The total cost at zero plus the selected terminal potential stays within the budget.",
+          "plain": "The total cost at zero plus the selected terminal potential stays within the budget.",
+          "relationship": "Split the cost exactly and add the two one-sided prefix bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For |gᵢ| ≤ L write S = ∑ᵢ gᵢ over the T observed gradients. Add the actions of the sides with slopes a and −a and initial amounts ε/2. The regret Rₜ(u) is the sum of gᵢ(xᵢ − u) before t. Set V(s) = (ε/2) exp(as − T(aL)²/2).",
+            "assumptions": "Take L > 0 and ε ≥ 0. Bound the first T gradients by L in magnitude.",
+            "parameters": "The two slopes are a and −a for any real a.",
+            "guarantee": "The total cost at zero plus the selected terminal potential stays within the budget.",
+            "evaluation": "Where does the factor two inside the logarithm enter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy adds the actions before the gradient appears."
+          }
+        },
+        {
+          "label": "Zero comparator",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "R_T(0)\\le\\epsilon",
+          "fallback": "The origin regret is at most the total initial amount.",
+          "plain": "The origin regret is at most the total initial amount.",
+          "relationship": "Discard a nonnegative terminal potential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For |gᵢ| ≤ L write S = ∑ᵢ gᵢ over the T observed gradients. Add the actions of the sides with slopes a and −a and initial amounts ε/2. The regret Rₜ(u) is the sum of gᵢ(xᵢ − u) before t. Set V(s) = (ε/2) exp(as − T(aL)²/2).",
+            "assumptions": "Use L > 0, ε ≥ 0 and a legal prefix of length T.",
+            "parameters": "The comparator is zero.",
+            "guarantee": "The origin regret is at most the total initial amount.",
+            "evaluation": "Where does the factor two inside the logarithm enter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Zero initial amount and zero slope are allowed."
+          }
+        },
+        {
+          "label": "Exponential tangent",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "Us-V(s)\\le\\frac Ua(Td+q-1)",
+          "fallback": "The difference between a linear function and the terminal potential has a uniform upper bound.",
+          "plain": "The difference between a linear function and the terminal potential has a uniform upper bound.",
+          "relationship": "Factor out U/a and apply the tangent inequality to the shifted exponent.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For |gᵢ| ≤ L write S = ∑ᵢ gᵢ over the T observed gradients. Add the actions of the sides with slopes a and −a and initial amounts ε/2. The regret Rₜ(u) is the sum of gᵢ(xᵢ − u) before t. Set V(s) = (ε/2) exp(as − T(aL)²/2).",
+            "assumptions": "Require ε, U and a strictly positive.",
+            "parameters": "Take q = ln(2U/(εa)) and d = (aL)²/2.",
+            "guarantee": "The difference between a linear function and the terminal potential has a uniform upper bound.",
+            "evaluation": "Where does the factor two inside the logarithm enter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This algebraic step allows any real s and L."
+          }
+        },
+        {
+          "label": "Finite regret bound",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "R_T(u)\\le\\epsilon+\\frac Ua(Td+q-1)",
+          "fallback": "The same policy gives a bound for every nonzero scalar comparator on every legal path.",
+          "plain": "The same policy gives a bound for every nonzero scalar comparator on every legal path.",
+          "relationship": "Use the signed regret identity, the paid potential and the tangent at the absolute sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For |gᵢ| ≤ L write S = ∑ᵢ gᵢ over the T observed gradients. Add the actions of the sides with slopes a and −a and initial amounts ε/2. The regret Rₜ(u) is the sum of gᵢ(xᵢ − u) before t. Set V(s) = (ε/2) exp(as − T(aL)²/2).",
+            "assumptions": "Require L, ε and a positive, u nonzero and |gᵢ| ≤ L for i below T.",
+            "parameters": "Use U = |u|, d = (aL)²/2 and q = ln(2U/(εa)).",
+            "guarantee": "The same policy gives a bound for every nonzero scalar comparator on every legal path.",
+            "evaluation": "Where does the factor two inside the logarithm enter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator appears in the guarantee only. No horizon rule for a is needed here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two unit comparators",
+        "intro": "Take L = a = U = 1 and ε = 2. Let each scalar gradient belong to [−1, 1].",
+        "steps": [
+          {
+            "title": "Compute the fee",
+            "detail": "The two equal sides start with one unit each.",
+            "math": "q=\\ln(2/(2\\cdot1))=0",
+            "fallback": "The logarithmic fee vanishes."
+          },
+          {
+            "title": "Account for the time",
+            "detail": "Each step contributes one half to the discount.",
+            "math": "Td=T/2",
+            "fallback": "At four steps the discount is two."
+          },
+          {
+            "title": "Use either sign",
+            "detail": "Both comparators have the same magnitude.",
+            "math": "R_T(\\pm1)\\le2+T/2-1",
+            "fallback": "At four steps the right side equals three."
+          }
+        ],
+        "takeaway": "At T = 4 the regret bound is three for u = 1 and for u = −1. The origin bound is two.",
+        "boundary": "The bound at zero comes directly from the remaining potential. Substituting U = 0 into the logarithm is unnecessary."
+      },
+      "proof_bridge": {
+        "title": "A tangent removes the gradient sum",
+        "summary": "For U, ε and a positive, choose q so the potential can be written as U/a times a shifted exponential.",
+        "steps": [
+          {
+            "title": "Shift the exponent",
+            "detail": "Write v = a|S| − Td − q. The logarithmic shift absorbs the half budget.",
+            "math": "V(|S|)=(U/a)e^v",
+            "fallback": "The equality uses positive ε, U and a."
+          },
+          {
+            "title": "Use the tangent at zero",
+            "detail": "The exponential lies above its affine tangent.",
+            "math": "e^v\\ge 1+v",
+            "fallback": "Multiplication by the positive scale preserves the inequality."
+          },
+          {
+            "title": "Cancel the linear term",
+            "detail": "The comparator contributes at most U times the absolute sum.",
+            "math": "R_T(u)\\le\\epsilon+\\frac Ua(Td+q-1)",
+            "fallback": "The right side no longer depends on the observed gradients."
+          }
+        ],
+        "boundary": "A freely chosen positive slope gives a family of finite guarantees. Selecting the slope from the horizon and taking a normalized limit are separate arguments."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
     }
   ]
 }

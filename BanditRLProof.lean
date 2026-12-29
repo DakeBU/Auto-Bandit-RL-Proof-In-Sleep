@@ -1588,3 +1588,6 @@ import BanditRLProof.OnlineRateLimit
 import BanditRLProof.RL.ScalarRootIndex
 import BanditRLProof.RL.ScalarScaledEnvelope
 import BanditRLProof.RL.ScalarAllHorizons
+import BanditRLProof.OnlineTiltChord
+import BanditRLProof.OnlineTiltPath
+import BanditRLProof.OnlineTiltRegret

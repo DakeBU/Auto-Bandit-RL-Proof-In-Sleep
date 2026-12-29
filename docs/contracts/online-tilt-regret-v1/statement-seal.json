@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of regret from two slopes, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For |gᵢ| ≤ L write S = ∑ᵢ gᵢ over the T observed gradients. Add the actions of the sides with slopes a and −a and initial amounts ε/2. The regret Rₜ(u) is the sum of gᵢ(xᵢ − u) before t. Set V(s) = (ε/2) exp(as − T(aL)²/2).",
+    "For the origin guarantee a can have either sign and ε may vanish. For the comparison with u ≠ 0 take a, L and ε positive."
+  ],
+  "representation": [
+    "A freely chosen positive slope gives a family of finite guarantees. Selecting the slope from the horizon and taking a normalized limit are separate arguments.",
+    "The decision is the sum of the two actions. Each side uses its own half of the budget on the same prefix."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.tilt_paid": {
+      "header": "theorem tilt_paid (L ε a : ℝ) (hL : 0 < L) (he : 0 ≤ ε)\n    (g : ℕ → ℝ) (T : ℕ) (hg : ∀ t < T, ‖g t‖ ≤ L) :\n    linearCost (tiltPair L ε a) g 0 T + tiltLevel L (ε/2) a T |∑ i ∈ range T, g i| ≤ ε",
+      "sha256": "1ae14161543fdaf8b93937b01d5d21ed4e35b916e90f9518091301b0843d75ce"
+    },
+    "BanditRL.OnlineLower.tilt_safe": {
+      "header": "theorem tilt_safe (L ε a : ℝ) (hL : 0 < L) (he : 0 ≤ ε)\n    (g : ℕ → ℝ) (T : ℕ) (hg : ∀ t < T, ‖g t‖ ≤ L) :\n    linearCost (tiltPair L ε a) g 0 T ≤ ε",
+      "sha256": "9fb4c5d45bbcb419b49fac3550e8f7a6bcfe25cc5ad556058877c83f3bc87acb"
+    },
+    "BanditRL.OnlineLower.tilt_tangent": {
+      "header": "theorem tilt_tangent (L ε a U : ℝ) (he : 0 < ε) (ha : 0 < a) (hU : 0 < U)\n    (T : ℕ) (s : ℝ) :\n    U*s - tiltLevel L (ε/2) a T s ≤\n      U/a * (T*((a*L)^2/2) + Real.log (2*U/(ε*a)) - 1)",
+      "sha256": "7710f3833f14f33aa78358538b005b8223b43c6854d00c5df3bf96a6f337e798"
+    },
+    "BanditRL.OnlineLower.tilt_regret": {
+      "header": "theorem tilt_regret (L ε a : ℝ) (hL : 0 < L) (he : 0 < ε) (ha : 0 < a)\n    (g : ℕ → ℝ) (T : ℕ) (hg : ∀ t < T, ‖g t‖ ≤ L) (u : ℝ) (hu : u ≠ 0) :\n    linearCost (tiltPair L ε a) g u T ≤\n      ε + |u|/a * (T*((a*L)^2/2) + Real.log (2*|u|/(ε*a)) - 1)",
+      "sha256": "cd323f45209007a52b68c59acdb148a88cad318bdf0467d682bafadf4f971054"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTiltRegret.lean": "670ac1a571298dbe98b53bf155dff8ad6ce9489f1b9dc1ad74dd60f04d6a9a1d"
+  },
+  "blind_packet_sha256": "23fc318d21913160dee3047eadd57f600eefac9bf9bc21ba723e48a7c196922d",
+  "packet_digests": [
+    "23fc318d21913160dee3047eadd57f600eefac9bf9bc21ba723e48a7c196922d"
+  ],
+  "reviewed_statement": "theorem tilt_paid (L ε a : ℝ) (hL : 0 < L) (he : 0 ≤ ε)\n    (g : ℕ → ℝ) (T : ℕ) (hg : ∀ t < T, ‖g t‖ ≤ L) :\n    linearCost (tiltPair L ε a) g 0 T + tiltLevel L (ε/2) a T |∑ i ∈ range T, g i| ≤ ε\n\ntheorem tilt_safe (L ε a : ℝ) (hL : 0 < L) (he : 0 ≤ ε)\n    (g : ℕ → ℝ) (T : ℕ) (hg : ∀ t < T, ‖g t‖ ≤ L) :\n    linearCost (tiltPair L ε a) g 0 T ≤ ε\n\ntheorem tilt_tangent (L ε a U : ℝ) (he : 0 < ε) (ha : 0 < a) (hU : 0 < U)\n    (T : ℕ) (s : ℝ) :\n    U*s - tiltLevel L (ε/2) a T s ≤\n      U/a * (T*((a*L)^2/2) + Real.log (2*U/(ε*a)) - 1)\n\ntheorem tilt_regret (L ε a : ℝ) (hL : 0 < L) (he : 0 < ε) (ha : 0 < a)\n    (g : ℕ → ℝ) (T : ℕ) (hg : ∀ t < T, ‖g t‖ ≤ L) (u : ℝ) (hu : u ≠ 0) :\n    linearCost (tiltPair L ε a) g u T ≤\n      ε + |u|/a * (T*((a*L)^2/2) + Real.log (2*|u|/(ε*a)) - 1)",
+  "correspondence": "This is a derived one-dimensional guarantee. It does not identify the algorithm in the historical discussion."
+}

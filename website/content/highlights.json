@@ -55903,6 +55903,199 @@
         "BanditRLProof.RL.FixedPrior.scaled_integrable",
         "BanditRLProof.RL.FixedPrior.all_horizon_risk"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_shift",
+      "title": "Gradient shift",
+      "chapter": "online-tilt-chord",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At a fixed time the added gradient multiplies the exponential by exp(ag).",
+      "math": "V_{t+1}(s+g)=V_{t+1}(s)e^{ag}",
+      "intuition": "Expand the exponent and split the exponential of a sum.",
+      "why": "Convexity gives an upper line for the next potential as a function of g. Play the negative of its slope to cancel the linear term.",
+      "position": "Gradient shift",
+      "proof_idea": "Expand the exponent and split the exponential of a sum.",
+      "lean_notes": "The identity also holds for a negative initial amount.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tiltLevel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_time",
+      "title": "One discount",
+      "chapter": "online-tilt-chord",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Multiplying by exp(d) reverses exactly one discount.",
+      "math": "V_{t+1}(s)e^d=V_t(s)",
+      "intuition": "Separate the last copy of d from the time term.",
+      "why": "Convexity gives an upper line for the next potential as a function of g. Play the negative of its slope to cancel the linear term.",
+      "position": "One discount",
+      "proof_idea": "Separate the last copy of d from the time term.",
+      "lean_notes": "This is an equality at an unchanged sum.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tiltLevel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_step",
+      "title": "One-step budget",
+      "chapter": "online-tilt-chord",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The new potential plus the linear cost is at most the old potential.",
+      "math": "V_{t+1}(s+g)+gx_t\\le V_t(s)",
+      "intuition": "Use the exponential chord and the hyperbolic cosine bound, then cancel the term proportional to the gradient.",
+      "why": "Convexity gives an upper line for the next potential as a function of g. Play the negative of its slope to cancel the linear term.",
+      "position": "One-step budget",
+      "proof_idea": "Use the exponential chord and the hyperbolic cosine bound, then cancel the term proportional to the gradient.",
+      "lean_notes": "The action depends on t and s and can be formed before observing g.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tilt_shift",
+        "BanditRL.OnlineLower.tilt_time",
+        "BanditRL.OnlineLower.tiltAction",
+        "BanditRL.OnlineDeviation.exp_chord"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_play",
+      "title": "Strict prefix decision",
+      "chapter": "online-tilt-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Running one side evaluates its action on the sum of the strictly earlier gradients.",
+      "math": "x_t=x(t,S_t)",
+      "intuition": "Rewrite the sum over the finite history as a sum over indices below t.",
+      "why": "The intermediate potentials cancel. One side can pay for its final potential at every legal prefix, starting with amount b.",
+      "position": "Strict prefix decision",
+      "proof_idea": "Rewrite the sum over the finite history as a sum over indices below t.",
+      "lean_notes": "The action is determined by the prefix. The identity includes L = 0 under total division in Lean. The budget bound uses L > 0.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tiltSide",
+        "BanditRL.OnlineLower.tiltAction",
+        "BanditRL.OnlineLinearization.linearRun"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_origin",
+      "title": "Origin cost and final potential",
+      "chapter": "online-tilt-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A legal prefix costs at most the initial amount minus the remaining potential.",
+      "math": "R_T(0)+V_T(S_T)\\le b",
+      "intuition": "Induct on the length and add the one-step estimate at the final gradient.",
+      "why": "The intermediate potentials cancel. One side can pay for its final potential at every legal prefix, starting with amount b.",
+      "position": "Origin cost and final potential",
+      "proof_idea": "Induct on the length and add the one-step estimate at the final gradient.",
+      "lean_notes": "At the empty prefix equality holds.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tilt_play",
+        "BanditRL.OnlineLower.tilt_step",
+        "BanditRL.OnlineOrigin.null_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_dominates",
+      "title": "Absolute sum from two sides",
+      "chapter": "online-tilt-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With equal nonnegative amounts, the sum of the two potentials covers the first potential at the absolute sum.",
+      "math": "\\begin{gathered}V_T^a(|s|)\\le V_T^a(s)\\\\{}+V_T^{-a}(s)\\end{gathered}",
+      "intuition": "Split on the sign of s and retain the appropriate term.",
+      "why": "The intermediate potentials cancel. One side can pay for its final potential at every legal prefix, starting with amount b.",
+      "position": "Absolute sum from two sides",
+      "proof_idea": "Split on the sign of s and retain the appropriate term.",
+      "lean_notes": "The slope a itself can be zero or negative.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tiltLevel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_paid",
+      "title": "Paid terminal potential",
+      "chapter": "online-tilt-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The total cost at zero plus the selected terminal potential stays within the budget.",
+      "math": "R_T(0)+V(|S|)\\le\\epsilon",
+      "intuition": "Split the cost exactly and add the two one-sided prefix bounds.",
+      "why": "The paired strategy pays for a potential at |S|. An exponential tangent then removes the unknown sum from the bound for any nonzero comparator.",
+      "position": "Paid terminal potential",
+      "proof_idea": "Split the cost exactly and add the two one-sided prefix bounds.",
+      "lean_notes": "The policy adds the actions before the gradient appears.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tiltPair",
+        "BanditRL.OnlineLower.tilt_origin",
+        "BanditRL.OnlineLower.tilt_dominates",
+        "BanditRL.OnlineCombine.exact_split"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_safe",
+      "title": "Zero comparator",
+      "chapter": "online-tilt-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The origin regret is at most the total initial amount.",
+      "math": "R_T(0)\\le\\epsilon",
+      "intuition": "Discard a nonnegative terminal potential.",
+      "why": "The paired strategy pays for a potential at |S|. An exponential tangent then removes the unknown sum from the bound for any nonzero comparator.",
+      "position": "Zero comparator",
+      "proof_idea": "Discard a nonnegative terminal potential.",
+      "lean_notes": "Zero initial amount and zero slope are allowed.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tilt_paid",
+        "BanditRL.OnlineLower.tiltLevel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_tangent",
+      "title": "Exponential tangent",
+      "chapter": "online-tilt-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The difference between a linear function and the terminal potential has a uniform upper bound.",
+      "math": "Us-V(s)\\le\\frac Ua(Td+q-1)",
+      "intuition": "Factor out U/a and apply the tangent inequality to the shifted exponent.",
+      "why": "The paired strategy pays for a potential at |S|. An exponential tangent then removes the unknown sum from the bound for any nonzero comparator.",
+      "position": "Exponential tangent",
+      "proof_idea": "Factor out U/a and apply the tangent inequality to the shifted exponent.",
+      "lean_notes": "This algebraic step allows any real s and L.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tiltLevel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.tilt_regret",
+      "title": "Finite regret bound",
+      "chapter": "online-tilt-regret",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The same policy gives a bound for every nonzero scalar comparator on every legal path.",
+      "math": "R_T(u)\\le\\epsilon+\\frac Ua(Td+q-1)",
+      "intuition": "Use the signed regret identity, the paid potential and the tangent at the absolute sum.",
+      "why": "The paired strategy pays for a potential at |S|. An exponential tangent then removes the unknown sum from the bound for any nonzero comparator.",
+      "position": "Finite regret bound",
+      "proof_idea": "Use the signed regret identity, the paid potential and the tangent at the absolute sum.",
+      "lean_notes": "The comparator appears in the guarantee only. No horizon rule for a is needed here.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tilt_paid",
+        "BanditRL.OnlineLower.tilt_tangent",
+        "BanditRL.OnlineOrigin.signed_regret"
+      ]
     }
   ]
 }
