@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-ANGLE-PARAMETER-20261229",
+  "route": "reinforcement-learning/chapter-5/angle-parameter",
+  "frontier_cell": "rl-angle-parameter",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using the distribution of the paired parameter, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Push the angle distribution forward to a parameter law.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/AngleParameter.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.pair_prior_probability",
+    "BanditRLProof.RL.AngularLower.pair_parameter_compact",
+    "BanditRLProof.RL.AngularLower.pair_prior_range",
+    "BanditRLProof.RL.AngularLower.pair_prior_integral",
+    "BanditRLProof.RL.AngularLower.pair_prior_integrable"
+  ],
+  "source_assumptions": [
+    "Draw m independent uniform angles using the law π. With m equal to the integer part of d/2 and m positive, the parameter map W scales the paired action vector by 1/(2m). Write ρ for its image law.",
+    "The integral formula assumes measurability. Finite expectations also require integrability."
+  ],
+  "representation": [
+    "Full probability of the range suffices here. There is no claim that every point in the range has positive mass.",
+    "The pushforward fixes a distribution of vector parameters independently of the policy."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use compactness for measurability of the image, transfer integrability separately and apply the sign law on the whole image."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.pair_prior_range",
+      "BanditRLProof.RL.AngularLower.pair_prior_integral",
+      "BanditRLProof.RL.AngularLower.pair_prior_integrable"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.pair_prior_probability",
+      "BanditRLProof.RL.AngularLower.pair_parameter_compact",
+      "BanditRLProof.RL.AngularLower.pair_prior_range",
+      "BanditRLProof.RL.AngularLower.pair_prior_integral",
+      "BanditRLProof.RL.AngularLower.pair_prior_integrable",
+      "BanditRLProof.RL.AngularLower.pairPrior"
+    ],
+    "known_consumers": [
+      "Tests.AngleParameterCanary.empty_prior",
+      "Tests.AngleParameterCanary.prior_one",
+      "Tests.AngleParameterCanary.compact_parameters",
+      "Tests.AngleParameterCanary.parameter_zero_last",
+      "Tests.AngleParameterCanary.average_first",
+      "Tests.AngleParameterCanary.integrable_first"
+    ],
+    "planned_consumers": [
+      "Check the reward law simultaneously for all feasible actions."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use a compact image to express the full-measure event."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-angle-parameter",
+    "blind_decoder": "The independent reconstruction distinguished a pointwise image claim from a simultaneous statement for almost every parameter. Packet SHA256 values f10406bb1d34ef870c66adf837a99812f3b0d6bf7a948d262632ee74ad72a4fb",
+    "source_reviewer": "The reviewer checked the probability law, the two integral statements, the order of the quantifiers and the restriction on the dimension.",
+    "remaining_semantic_delta": "Full probability of the range suffices here. There is no claim that every point in the range has positive mass. The pushforward fixes a distribution of vector parameters independently of the policy."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Selecting the prior before the policy requires one parameter set of full measure that works for all feasible actions.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.pair_prior_probability",
+      "BanditRLProof.RL.AngularLower.pair_parameter_compact",
+      "BanditRLProof.RL.AngularLower.pair_prior_range",
+      "BanditRLProof.RL.AngularLower.pair_prior_integral",
+      "BanditRLProof.RL.AngularLower.pair_prior_integrable"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How a prior on angles becomes a prior on vectors",
+    "banditrlwiki": "no-change-with-reason: The parameter law is the image of the angular prior. In dimension at least two, almost every parameter attains best mean one half and gives a valid centered sign noise model for every feasible action.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The law is available even when the dimension gives no complete pairs.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.AngleParameter",
+      "python -B -m unittest tools.test_book_registry",
+      "How does an average under the vector law become an average over angles?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/AngleParameter.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-angle-parameter:f10406bb1d34ef870c66adf837a99812f3b0d6bf7a948d262632ee74ad72a4fb"
+      ],
+      "expected_information_gain": "Push the angle distribution forward to a parameter law.",
+      "shared_verified_context_digest": "f10406bb1d34ef870c66adf837a99812f3b0d6bf7a948d262632ee74ad72a4fb"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Scale the entire compact action set S by a fixed constant.",
+      "selection_reason": "Use a compact image to express the full-measure event."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument using the distribution of the paired parameter",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.pair_prior_probability",
+        "BanditRLProof.RL.AngularLower.pair_parameter_compact",
+        "BanditRLProof.RL.AngularLower.pair_prior_range",
+        "BanditRLProof.RL.AngularLower.pair_prior_integral",
+        "BanditRLProof.RL.AngularLower.pair_prior_integrable"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

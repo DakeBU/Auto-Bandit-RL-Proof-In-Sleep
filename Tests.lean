@@ -1023,3 +1023,5 @@ import Tests.AngleOptimum
 import Tests.AnglePhase
 import Tests.AngleSection
 import Tests.AngleCompactChoices
+import Tests.AngleParameter
+import Tests.AngleLegalParameter

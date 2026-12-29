@@ -170343,6 +170343,460 @@
           "sections": "Locate the compact decision set in the vector model."
         }
       ]
+    },
+    {
+      "slug": "rl-angle-parameter",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the distribution of the paired parameter"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "Law of the angle tuple."
+        },
+        {
+          "term": "V",
+          "meaning": "Paired action vector with one cosine block and one sine block."
+        },
+        {
+          "term": "W",
+          "meaning": "Map from angles to parameters."
+        },
+        {
+          "term": "ρ",
+          "meaning": "Probability law of W under π."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct a parameter law",
+        "kind": "the distribution of the paired parameter",
+        "steps": [
+          {
+            "title": "Fix the dimension",
+            "detail": "Count complete coordinate pairs.",
+            "math": "m=\\lfloor d/2\\rfloor",
+            "fallback": "An odd dimension has one unused coordinate."
+          },
+          {
+            "title": "Scale the paired vector",
+            "detail": "For positive m divide every active coordinate by twice the number of pairs.",
+            "math": "W(\\theta)=V(\\theta)/(2m)",
+            "fallback": "When m is zero the formal definition gives the zero vector."
+          },
+          {
+            "title": "Take the image measure",
+            "detail": "For a measurable set B, count angles whose image lies in B.",
+            "math": "\\rho(B)=\\pi(W^{-1}(B))",
+            "fallback": "No choice of policy enters this law."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.pair_prior_probability",
+        "BanditRLProof.RL.AngularLower.pair_parameter_compact",
+        "BanditRLProof.RL.AngularLower.pair_prior_range",
+        "BanditRLProof.RL.AngularLower.pair_prior_integral",
+        "BanditRLProof.RL.AngularLower.pair_prior_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Probability of the image law",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\rho(\\mathbb R^d)=1",
+          "fallback": "The distribution of the paired parameter is a probability measure.",
+          "plain": "The distribution of the paired parameter is a probability measure.",
+          "relationship": "Map the angle probability measure through the continuous weight function.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw m independent uniform angles using the law π. With m equal to the integer part of d/2 and m positive, the parameter map W scales the paired action vector by 1/(2m). Write ρ for its image law.",
+            "assumptions": "Use the prescribed angular probability law.",
+            "parameters": "Take any natural dimension d.",
+            "guarantee": "The distribution of the paired parameter is a probability measure.",
+            "evaluation": "How does an average under the vector law become an average over angles?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The zero-dimensional case is included."
+          }
+        },
+        {
+          "label": "Compact parameter range",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "K=W(\\mathbb R^m)\\text{ is compact}",
+          "fallback": "The set of possible parameters is compact.",
+          "plain": "The set of possible parameters is compact.",
+          "relationship": "Express it as a fixed scalar multiple of the compact action set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw m independent uniform angles using the law π. With m equal to the integer part of d/2 and m positive, the parameter map W scales the paired action vector by 1/(2m). Write ρ for its image law.",
+            "assumptions": "Use the paired action construction.",
+            "parameters": "The scale is fixed by d.",
+            "guarantee": "The set of possible parameters is compact.",
+            "evaluation": "How does an average under the vector law become an average over angles?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The angle space itself can be unbounded."
+          }
+        },
+        {
+          "label": "Concentration on the range",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\rho(K)=1",
+          "fallback": "Almost every vector drawn from ρ belongs to the parameter range.",
+          "plain": "Almost every vector drawn from ρ belongs to the parameter range.",
+          "relationship": "Pull the measurable event back to the entire angle space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw m independent uniform angles using the law π. With m equal to the integer part of d/2 and m positive, the parameter map W scales the paired action vector by 1/(2m). Write ρ for its image law.",
+            "assumptions": "Use the image probability measure.",
+            "parameters": "No lower bound on d is needed.",
+            "guarantee": "Almost every vector drawn from ρ belongs to the parameter range.",
+            "evaluation": "How does an average under the vector law become an average over angles?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Compactness makes the event measurable."
+          }
+        },
+        {
+          "label": "Image integral",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int f\\,d\\rho=\\int f\\circ W\\,d\\pi",
+          "fallback": "A measurable real function has the same formal integral as its pullback.",
+          "plain": "A measurable real function has the same formal integral as its pullback.",
+          "relationship": "Apply the integral formula for the image measure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw m independent uniform angles using the law π. With m equal to the integer part of d/2 and m positive, the parameter map W scales the paired action vector by 1/(2m). Write ρ for its image law.",
+            "assumptions": "Assume f is measurable.",
+            "parameters": "The domain of f is the full real vector space of dimension d.",
+            "guarantee": "A measurable real function has the same formal integral as its pullback.",
+            "evaluation": "How does an average under the vector law become an average over angles?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A finite expectation needs an integrability check."
+          }
+        },
+        {
+          "label": "Integrability on the two spaces",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "f\\in L^1(\\rho)\\iff f\\circ W\\in L^1(\\pi)",
+          "fallback": "Integrability under the vector law is equivalent to integrability after composition with W.",
+          "plain": "Integrability under the vector law is equivalent to integrability after composition with W.",
+          "relationship": "Use the integrability criterion for an image measure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw m independent uniform angles using the law π. With m equal to the integer part of d/2 and m positive, the parameter map W scales the paired action vector by 1/(2m). Write ρ for its image law.",
+            "assumptions": "Assume a measurable real function f.",
+            "parameters": "Use the same dimension and map in both integrals.",
+            "guarantee": "Integrability under the vector law is equivalent to integrability after composition with W.",
+            "evaluation": "How does an average under the vector law become an average over angles?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Either side can supply the bound for the other."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An unused coordinate in dimension three",
+        "intro": "Use a single angle a and order the coordinates from zero.",
+        "steps": [
+          {
+            "title": "Write the action vector",
+            "detail": "Put cosine first, sine second and leave the third coordinate at zero.",
+            "math": "V(a)=(\\cos a,\\sin a,0)",
+            "fallback": "Here m equals one."
+          },
+          {
+            "title": "Scale by one half",
+            "detail": "All parameters lie in the plane of the first two coordinates.",
+            "math": "W(a)=\\tfrac12 V(a)",
+            "fallback": "The last coordinate always vanishes."
+          },
+          {
+            "title": "Average the last coordinate",
+            "detail": "Its value is zero for every draw of the angle.",
+            "math": "\\int w_2\\,d\\rho(w)=0",
+            "fallback": "The coordinate is zero almost everywhere under ρ."
+          }
+        ],
+        "takeaway": "The image measure automatically respects the unused coordinate.",
+        "boundary": "For d equal to zero or one the image law is concentrated at zero. An attainable mean of one half requires at least one complete pair."
+      },
+      "proof_bridge": {
+        "title": "Why the range has full probability",
+        "summary": "Let K be the range of W. The compactness argument supplies a measurable event.",
+        "steps": [
+          {
+            "title": "Describe the range",
+            "detail": "Scale the entire compact action set S by a fixed constant.",
+            "math": "K=cS,\\quad c=(2m)^{-1}",
+            "fallback": "Lean takes the inverse of zero to be zero."
+          },
+          {
+            "title": "Take its preimage",
+            "detail": "Every angle maps into K and K is measurable by compactness.",
+            "math": "\\rho(K)=\\pi(W^{-1}(K))=1",
+            "fallback": "This uses continuity of scaling and of W."
+          },
+          {
+            "title": "Transfer a finite average",
+            "detail": "For measurable f use the image integral formula and check integrability separately.",
+            "math": "\\int f\\,d\\rho=\\int f\\circ W\\,d\\pi",
+            "fallback": "The identity is defined even when f fails the integrability check."
+          }
+        ],
+        "boundary": "Full probability of the range suffices here. There is no claim that every point in the range has positive mass."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-legal-parameter",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a common event for all feasible actions"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "Parameter drawn from the image law."
+        },
+        {
+          "term": "x",
+          "meaning": "Feasible action in S."
+        },
+        {
+          "term": "u",
+          "meaning": "Linear mean of a chosen action."
+        },
+        {
+          "term": "Y",
+          "meaning": "Sign reward with the specified mean."
+        }
+      ],
+      "algorithm": {
+        "title": "Locate a common event",
+        "kind": "a common event for all feasible actions",
+        "steps": [
+          {
+            "title": "Fix a parameter in the range",
+            "detail": "The preceding construction assigns full probability to K.",
+            "math": "\\rho(K)=1",
+            "fallback": "The event makes no reference to the action."
+          },
+          {
+            "title": "Check every mean",
+            "detail": "The pairing of angles bounds the dot product for all feasible x.",
+            "math": "\\lvert u\\rvert=\\lvert w\\cdot x\\rvert\\le\\tfrac12",
+            "fallback": "The aligned action attains the upper endpoint."
+          },
+          {
+            "title": "Assign sign probabilities",
+            "detail": "The probability of a positive sign depends on the chosen mean.",
+            "math": "P(Y=1)=(1+u)/2",
+            "fallback": "The negative sign gets the remaining probability."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.pair_legal",
+        "BanditRLProof.RL.AngularLower.pair_prior_legal",
+        "BanditRLProof.RL.AngularLower.pair_best_value",
+        "BanditRLProof.RL.AngularLower.pair_reward_law"
+      ],
+      "source_theorems": [
+        {
+          "label": "Legal means on the range",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\max_{x\\in S}w\\cdot x=\\tfrac12",
+          "fallback": "The maximum is one half and every feasible mean has absolute value at most one half.",
+          "plain": "The maximum is one half and every feasible mean has absolute value at most one half.",
+          "relationship": "Write w as a scaled paired vector and use alignment and the uniform range bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in dimension at least two. Let S be the paired action set, K the range of the weight map and ρ the vector prior. Given a vector w and an action x, the reward takes values +1 and −1.",
+            "assumptions": "Assume w lies in K.",
+            "parameters": "Require d at least two.",
+            "guarantee": "The maximum is one half and every feasible mean has absolute value at most one half.",
+            "evaluation": "Why can we select an action after fixing a parameter in K?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The maximum includes an attaining action."
+          }
+        },
+        {
+          "label": "A common event for legal means",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\forall x\\in S,\\quad \\lvert w\\cdot x\\rvert\\le\\tfrac12",
+          "fallback": "For almost every parameter the maximum is one half and the absolute bound holds for every feasible action.",
+          "plain": "For almost every parameter the maximum is one half and the absolute bound holds for every feasible action.",
+          "relationship": "Use the preceding pointwise result on the full-measure range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in dimension at least two. Let S be the paired action set, K the range of the weight map and ρ the vector prior. Given a vector w and an action x, the reward takes values +1 and −1.",
+            "assumptions": "Use the paired parameter law.",
+            "parameters": "Require d at least two.",
+            "guarantee": "For almost every parameter the maximum is one half and the absolute bound holds for every feasible action.",
+            "evaluation": "Why can we select an action after fixing a parameter in K?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The event is chosen before x."
+          }
+        },
+        {
+          "label": "Best linear value",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sup_{x\\in S}w\\cdot x=1/2",
+          "fallback": "The supremum of feasible means for a parameter in K equals one half.",
+          "plain": "The supremum of feasible means for a parameter in K equals one half.",
+          "relationship": "Use the greatest element of the image of S.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in dimension at least two. Let S be the paired action set, K the range of the weight map and ρ the vector prior. Given a vector w and an action x, the reward takes values +1 and −1.",
+            "assumptions": "Take any w in the range of W.",
+            "parameters": "Require d at least two.",
+            "guarantee": "The supremum of feasible means for a parameter in K equals one half.",
+            "evaluation": "Why can we select an action after fixing a parameter in K?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the comparator in the path risk."
+          }
+        },
+        {
+          "label": "All feasible reward laws",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E e^{t(Y-u)}\\le e^{t^2/2}",
+          "fallback": "For almost every w and every feasible x the sign law has mass one and mean u. Its residual has mean zero and is subgaussian with proxy one.",
+          "plain": "For almost every w and every feasible x the sign law has mass one and mean u. Its residual has mean zero and is subgaussian with proxy one.",
+          "relationship": "Use the simultaneous range bound and the four sign distribution results.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in dimension at least two. Let S be the paired action set, K the range of the weight map and ρ the vector prior. Given a vector w and an action x, the reward takes values +1 and −1.",
+            "assumptions": "Use the prescribed prior and set u equal to the linear mean.",
+            "parameters": "Require d at least two and let t be any real number.",
+            "guarantee": "For almost every w and every feasible x the sign law has mass one and mean u. Its residual has mean zero and is subgaussian with proxy one.",
+            "evaluation": "Why can we select an action after fixing a parameter in K?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sign law varies with u while the parameter event is fixed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite actions on a circle",
+        "intro": "In dimension two choose w equal to the vector (1/2,0).",
+        "steps": [
+          {
+            "title": "Align the action",
+            "detail": "Use the feasible action (1,0).",
+            "math": "u=1/2,\\quad P(Y=1)=3/4",
+            "fallback": "This action attains the best mean."
+          },
+          {
+            "title": "Reverse the action",
+            "detail": "Now use the feasible action (−1,0).",
+            "math": "u=-1/2,\\quad P(Y=1)=1/4",
+            "fallback": "The parameter stays fixed."
+          },
+          {
+            "title": "Center the reward",
+            "detail": "Subtract the corresponding mean in each case.",
+            "math": "\\mathbb E(Y-u)=0",
+            "fallback": "The positive reward has residual 3/2 in the second case."
+          }
+        ],
+        "takeaway": "The two actions have different sign probabilities but the same subgaussian variance proxy.",
+        "boundary": "Allowing a different exceptional set of parameters for every x would leave an uncountable union of exceptional sets to control."
+      },
+      "proof_bridge": {
+        "title": "From a dot product to a noise bound",
+        "summary": "First prove the assertion for a parameter in the range. Then use the full-measure event.",
+        "steps": [
+          {
+            "title": "Choose an angle witness",
+            "detail": "An input angle tuple generates w.",
+            "math": "w=W(\\theta)",
+            "fallback": "The paired action V of the same tuple reaches mean one half."
+          },
+          {
+            "title": "Identify the best value",
+            "detail": "An attained upper bound is the supremum.",
+            "math": "\\sup_{x\\in S} w\\cdot x=1/2",
+            "fallback": "This step also supplies a maximizing action."
+          },
+          {
+            "title": "Reuse the sign law",
+            "detail": "Apply the sign estimates at u for each feasible x.",
+            "math": "\\mathbb E e^{t(Y-u)}\\le e^{t^2/2}",
+            "fallback": "The variance proxy is one for every real t."
+          }
+        ],
+        "boundary": "This one-step observation law still needs to be related to a full history distribution for an adaptive strategy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }
