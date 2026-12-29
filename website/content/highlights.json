@@ -61948,6 +61948,190 @@
         "BanditRL.OnlineEntropy.scale_vertex_square",
         "BanditRL.OnlineEntropy.scale_tradeoff"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_gap",
+      "title": "A single loss gap",
+      "chapter": "online-ensemble-support",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The loss at the played point minus the comparator loss is bounded by the linear gap.",
+      "math": "f(x)-f(u)\\le\\langle g,x-u\\rangle",
+      "intuition": "Evaluate the support inequality at the comparator and change the sign of both differences.",
+      "why": "A support at the mixture controls the true loss gap. A norm bound on that vector then limits the signed fee of each action, including actions far from the mixture.",
+      "position": "A single loss gap",
+      "proof_idea": "Evaluate the support inequality at the comparator and change the sign of both differences.",
+      "lean_notes": "All loss values are finite.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_norm",
+      "title": "The size of a support",
+      "chapter": "online-ensemble-support",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The norm of any supporting vector at x is at most the global Lipschitz constant.",
+      "math": "\\|g\\|\\le L",
+      "intuition": "Restrict to the open unit ball around the played point.",
+      "why": "A support at the mixture controls the true loss gap. A norm bound on that vector then limits the signed fee of each action, including actions far from the mixture.",
+      "position": "The size of a support",
+      "proof_idea": "Restrict to the open unit ball around the played point.",
+      "lean_notes": "This proof uses finite dimension.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceSubdifferential",
+        "BanditRL.OnlineConvex.SourceLipschitzOn",
+        "BanditRL.OnlineConvex.subgradient_norm_le_lipschitz_ball"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_price",
+      "title": "The fee of a bounded action",
+      "chapter": "online-ensemble-support",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Every action of norm at most D has absolute linear fee at most L times D.",
+      "math": "|\\langle g,y\\rangle|\\le LD",
+      "intuition": "Use Cauchy–Schwarz and the bound on the supporting vector.",
+      "why": "A support at the mixture controls the true loss gap. A norm bound on that vector then limits the signed fee of each action, including actions far from the mixture.",
+      "position": "The fee of a bounded action",
+      "proof_idea": "Use Cauchy–Schwarz and the bound on the supporting vector.",
+      "lean_notes": "The radius stands for an individual expert radius on page 90.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_linear",
+      "title": "Cumulative linearization",
+      "chapter": "online-ensemble-support",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The cumulative loss gap is at most the sum of the linear gaps for the same comparator.",
+      "math": "\\sum_t (f_t(x_t)-f_t(u))\\le\\sum_t\\langle g_t,x_t-u\\rangle",
+      "intuition": "Apply the one-round inequality at every time and add.",
+      "why": "A support at the mixture controls the true loss gap. A norm bound on that vector then limits the signed fee of each action, including actions far from the mixture.",
+      "position": "Cumulative linearization",
+      "proof_idea": "Apply the one-round inequality at every time and add.",
+      "lean_notes": "No step size is needed for this inequality.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_pair",
+      "title": "The bill for the mixture",
+      "chapter": "online-ensemble-feedback",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Pairing the common vector with the mixture gives the weighted sum of all fees.",
+      "math": "\\langle g,X\\rangle=\\sum_i a_i p_i",
+      "intuition": "Distribute the inner product over the finite sum and use linearity.",
+      "why": "Pair the mixture with g to recover the controller’s weighted bill. Subtract one expert’s fee once per round to obtain a cumulative comparison.",
+      "position": "The bill for the mixture",
+      "proof_idea": "Distribute the inner product over the finite sum and use linearity.",
+      "lean_notes": "The empty sum gives zero when there are no actions.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensembleMix",
+        "BanditRL.OnlineEnsemble.ensembleCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_delta",
+      "title": "A single comparison",
+      "chapter": "online-ensemble-feedback",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The displacement from expert j to the mixture costs the controller’s bill minus the fee of that expert.",
+      "math": "\\langle g,X-y_j\\rangle=\\sum_i a_i p_i-a_j",
+      "intuition": "Expand the difference in the second inner product argument.",
+      "why": "Pair the mixture with g to recover the controller’s weighted bill. Subtract one expert’s fee once per round to obtain a cumulative comparison.",
+      "position": "A single comparison",
+      "proof_idea": "Expand the difference in the second inner product argument.",
+      "lean_notes": "Choosing j requires at least one expert.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_pair",
+        "BanditRL.OnlineEnsemble.ensembleCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_controller",
+      "title": "The cumulative controller term",
+      "chapter": "online-ensemble-feedback",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The first sum in the split equals the controller’s cumulative excess fee over the fixed expert.",
+      "math": "\\sum_t\\langle g_t,X_t-y_{t,j}\\rangle=C_j",
+      "intuition": "Use the single comparison in every round and sum with the time index outside.",
+      "why": "Pair the mixture with g to recover the controller’s weighted bill. Subtract one expert’s fee once per round to obtain a cumulative comparison.",
+      "position": "The cumulative controller term",
+      "proof_idea": "Use the single comparison in every round and sum with the time index outside.",
+      "lean_notes": "The same expert is used in every summand.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_delta"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_split",
+      "title": "Equation (6.16)",
+      "chapter": "online-ensemble-split",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The cumulative linear gap splits into two sums at any fixed expert’s actions.",
+      "math": "S=\\sum_t\\langle g_t,X_t-y_{t,j}\\rangle+B_j",
+      "intuition": "Add and subtract the expert action in each displacement and sum the inner products.",
+      "why": "Add and subtract one expert’s action in each round. The first part compares the controller with that expert. The second compares the expert with u on the same linear costs.",
+      "position": "Equation (6.16)",
+      "proof_idea": "Add and subtract the expert action in each displacement and sum the inner products.",
+      "lean_notes": "The played sequence may be arbitrary for this identity.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_identity",
+      "title": "The two linear gaps",
+      "chapter": "online-ensemble-split",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At the mixture the two terms are precisely the controller’s and the expert’s cumulative linear gaps.",
+      "math": "\\sum_t\\langle g_t,X_t-u\\rangle=C_j+B_j",
+      "intuition": "Apply the controller identity to the first part of the split.",
+      "why": "Add and subtract one expert’s action in each round. The first part compares the controller with that expert. The second compares the expert with u on the same linear costs.",
+      "position": "The two linear gaps",
+      "proof_idea": "Apply the controller identity to the first part of the split.",
+      "lean_notes": "The coefficients need no sign restriction for the algebra.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_split",
+        "BanditRL.OnlineEnsemble.ensemble_controller"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_transfer",
+      "title": "Transfer to the true loss",
+      "chapter": "online-ensemble-split",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The two signed linear gaps together upper-bound the true cumulative loss gap.",
+      "math": "\\sum_t (f_t(X_t)-f_t(u))\\le C_j+B_j",
+      "intuition": "Apply cumulative linearization and replace the linear sum with the two-gap identity.",
+      "why": "Add and subtract one expert’s action in each round. The first part compares the controller with that expert. The second compares the expert with u on the same linear costs.",
+      "position": "Transfer to the true loss",
+      "proof_idea": "Apply cumulative linearization and replace the linear sum with the two-gap identity.",
+      "lean_notes": "The inequality may be strict even for one round.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_linear",
+        "BanditRL.OnlineEnsemble.ensemble_identity"
+      ]
     }
   ]
 }

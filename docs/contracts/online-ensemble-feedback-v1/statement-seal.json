@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The proof of Theorem 6.37 on printed page 90, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A real coefficient multiplies each expert action. A common vector g assigns a fee to each action. One expert index j stays fixed across rounds.",
+    "The coefficient and action arrays have the same finite index set. The last two identities fix a benchmark index."
+  ],
+  "representation": [
+    "The equality holds for supplied vectors and weights. It places no timing restriction on how they were chosen.",
+    "The algebra permits any real coefficients. Charges are linear in the expert actions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.ensemble_pair": {
+      "header": "theorem ensemble_pair {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d : ℕ}\n    (p : Fin d → ℝ) (y : Fin d → E) (g : E) :\n    inner ℝ g (ensembleMix p y) = ∑ i, ensembleCharge g y i * p i",
+      "sha256": "7fda92f4a59385e810b046a7e95dd6a674599aaa323c6bf8b9130433c8fcb5e3"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_delta": {
+      "header": "theorem ensemble_delta {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d : ℕ}\n    (p : Fin d → ℝ) (y : Fin d → E) (g : E) (j : Fin d) :\n    inner ℝ g (ensembleMix p y - y j) =\n      (∑ i, ensembleCharge g y i * p i) - ensembleCharge g y j",
+      "sha256": "ef09088fccb0720bfb9ce1f8e90aa2dea6467dd27e7b13e27289dd9cb23df769"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_controller": {
+      "header": "theorem ensemble_controller {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d T : ℕ}\n    (p : ℕ → Fin d → ℝ) (y : ℕ → Fin d → E) (g : ℕ → E) (j : Fin d) :\n    (∑ t ∈ range T, inner ℝ (g t) (ensembleMix (p t) (y t) - y t j)) =\n      (∑ t ∈ range T, ((∑ i, ensembleCharge (g t) (y t) i * p t i) - ensembleCharge (g t) (y t) j))",
+      "sha256": "0ede32bbfb657232e86ca728525e53ea7c3c62921935e1e5707636ff8bbe133a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEnsembleFeedback.lean": "b39ba43ffd2c934c1b8d54917f6edd8a9a152103b4efa242ffc90f8270e3ac2a"
+  },
+  "blind_packet_sha256": "7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240",
+  "packet_digests": [
+    "7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240"
+  ],
+  "reviewed_statement": "theorem ensemble_pair {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d : ℕ}\n    (p : Fin d → ℝ) (y : Fin d → E) (g : E) :\n    inner ℝ g (ensembleMix p y) = ∑ i, ensembleCharge g y i * p i\n\ntheorem ensemble_delta {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d : ℕ}\n    (p : Fin d → ℝ) (y : Fin d → E) (g : E) (j : Fin d) :\n    inner ℝ g (ensembleMix p y - y j) =\n      (∑ i, ensembleCharge g y i * p i) - ensembleCharge g y j\n\ntheorem ensemble_controller {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d T : ℕ}\n    (p : ℕ → Fin d → ℝ) (y : ℕ → Fin d → E) (g : ℕ → E) (j : Fin d) :\n    (∑ t ∈ range T, inner ℝ (g t) (ensembleMix (p t) (y t) - y t j)) =\n      (∑ t ∈ range T, ((∑ i, ensembleCharge (g t) (y t) i * p t i) - ensembleCharge (g t) (y t) j))",
+  "correspondence": "The cumulative comparison restates the calculation on page 90. The two single-round formulas derive it."
+}

@@ -36,6 +36,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-scaled-fee", "online-scaled-comparison", "online-scaled-minimum", "online-scaled-regret",
     "online-expert-vertex", "online-expert-law", "online-expert-transfer",
     "online-scaled-prior", "online-scaled-vertex", "online-scaled-tuning",
+    "online-ensemble-support", "online-ensemble-feedback", "online-ensemble-split",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6348,6 +6349,30 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineEntropy." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_ensemble_split_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-ensemble-support", (
+                "ensemble_gap", "ensemble_norm", "ensemble_price",
+                "ensemble_linear",
+            )),
+            ("online-ensemble-feedback", (
+                "ensemble_pair", "ensemble_delta", "ensemble_controller",
+                "ensembleMix", "ensembleCharge",
+            )),
+            ("online-ensemble-split", (
+                "ensemble_split", "ensemble_identity", "ensemble_transfer",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEnsemble." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

@@ -1074,3 +1074,6 @@ import Tests.OnlineExpertTransfer
 import Tests.OnlineScaledPrior
 import Tests.OnlineScaledVertex
 import Tests.OnlineScaledTuning
+import Tests.OnlineEnsembleSupport
+import Tests.OnlineEnsembleFeedback
+import Tests.OnlineEnsembleSplit

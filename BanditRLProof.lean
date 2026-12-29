@@ -1687,3 +1687,6 @@ import BanditRLProof.OnlineExpertTransfer
 import BanditRLProof.OnlineScaledPrior
 import BanditRLProof.OnlineScaledVertex
 import BanditRLProof.OnlineScaledTuning
+import BanditRLProof.OnlineEnsembleSupport
+import BanditRLProof.OnlineEnsembleFeedback
+import BanditRLProof.OnlineEnsembleSplit

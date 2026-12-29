@@ -180384,6 +180384,627 @@
           "sections": "The multiscale algorithm"
         }
       ]
+    },
+    {
+      "slug": "online-ensemble-support",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The proof of Theorem 6.37 on printed page 90"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "The point played this round."
+        },
+        {
+          "term": "g",
+          "meaning": "A vector supporting the loss at x against every point."
+        },
+        {
+          "term": "u",
+          "meaning": "A fixed comparison point."
+        },
+        {
+          "term": "D",
+          "meaning": "A radius containing the action y."
+        }
+      ],
+      "algorithm": {
+        "title": "Convert one observed support to linear fees",
+        "kind": "One supporting vector",
+        "steps": [
+          {
+            "title": "Fix the played point",
+            "detail": "Choose a support at x and keep it for every comparison.",
+            "math": "g\\in\\partial f(x)",
+            "fallback": "The vector must support the function on the whole space."
+          },
+          {
+            "title": "Price each action",
+            "detail": "Pair g with each action y.",
+            "math": "a=\\langle g,y\\rangle",
+            "fallback": "This charge may have either sign."
+          },
+          {
+            "title": "Set the scale",
+            "detail": "Use a radius D for each action.",
+            "math": "|a|\\le LD",
+            "fallback": "The same L works for all the actions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.ensemble_gap",
+        "BanditRL.OnlineEnsemble.ensemble_norm",
+        "BanditRL.OnlineEnsemble.ensemble_price",
+        "BanditRL.OnlineEnsemble.ensemble_linear"
+      ],
+      "source_theorems": [
+        {
+          "label": "A single loss gap",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "f(x)-f(u)\\le\\langle g,x-u\\rangle",
+          "fallback": "The loss at the played point minus the comparator loss is bounded by the linear gap.",
+          "plain": "The loss at the played point minus the comparator loss is bounded by the linear gap.",
+          "relationship": "Evaluate the support inequality at the comparator and change the sign of both differences.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite loss on a real inner product space has a global supporting vector g at the played point x. For the size estimates, the space is finite dimensional and the loss is globally L-Lipschitz.",
+            "assumptions": "The loss is finite everywhere and g supports it at x.",
+            "parameters": "Choose a fixed comparison point u.",
+            "guarantee": "The loss at the played point minus the comparator loss is bounded by the linear gap.",
+            "evaluation": "Why can the linearized comparison be strict even when the fee bound is tight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All loss values are finite."
+          }
+        },
+        {
+          "label": "The size of a support",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\|g\\|\\le L",
+          "fallback": "The norm of any supporting vector at x is at most the global Lipschitz constant.",
+          "plain": "The norm of any supporting vector at x is at most the global Lipschitz constant.",
+          "relationship": "Restrict to the open unit ball around the played point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A finite loss on a real inner product space has a global supporting vector g at the played point x. For the size estimates, the space is finite dimensional and the loss is globally L-Lipschitz.",
+            "assumptions": "The finite loss is globally L-Lipschitz in a finite-dimensional real inner product space.",
+            "parameters": "Choose any support g at x.",
+            "guarantee": "The norm of any supporting vector at x is at most the global Lipschitz constant.",
+            "evaluation": "Why can the linearized comparison be strict even when the fee bound is tight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This proof uses finite dimension."
+          }
+        },
+        {
+          "label": "The fee of a bounded action",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "|\\langle g,y\\rangle|\\le LD",
+          "fallback": "Every action of norm at most D has absolute linear fee at most L times D.",
+          "plain": "Every action of norm at most D has absolute linear fee at most L times D.",
+          "relationship": "Use Cauchy–Schwarz and the bound on the supporting vector.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite loss on a real inner product space has a global supporting vector g at the played point x. For the size estimates, the space is finite dimensional and the loss is globally L-Lipschitz.",
+            "assumptions": "The finite loss is globally L-Lipschitz in finite dimension and g supports it at x.",
+            "parameters": "Choose an action y with norm at most D.",
+            "guarantee": "Every action of norm at most D has absolute linear fee at most L times D.",
+            "evaluation": "Why can the linearized comparison be strict even when the fee bound is tight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The radius stands for an individual expert radius on page 90."
+          }
+        },
+        {
+          "label": "Cumulative linearization",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\sum_t (f_t(x_t)-f_t(u))\\le\\sum_t\\langle g_t,x_t-u\\rangle",
+          "fallback": "The cumulative loss gap is at most the sum of the linear gaps for the same comparator.",
+          "plain": "The cumulative loss gap is at most the sum of the linear gaps for the same comparator.",
+          "relationship": "Apply the one-round inequality at every time and add.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A finite loss on a real inner product space has a global supporting vector g at the played point x. For the size estimates, the space is finite dimensional and the loss is globally L-Lipschitz.",
+            "assumptions": "Every round has a finite loss and a global support at the point actually played.",
+            "parameters": "Fix the comparator, horizon and played sequence.",
+            "guarantee": "The cumulative loss gap is at most the sum of the linear gaps for the same comparator.",
+            "evaluation": "Why can the linearized comparison be strict even when the fee bound is tight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No step size is needed for this inequality."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A corner of the absolute value function",
+        "intro": "Play zero and choose the left slope of the absolute value function at the origin.",
+        "steps": [
+          {
+            "title": "Check the support",
+            "detail": "The line of slope minus one touches the loss at zero.",
+            "math": "-z\\le |z|",
+            "fallback": "The line is below the loss on both sides."
+          },
+          {
+            "title": "Compare with positive one",
+            "detail": "The actual gap is minus one. The linear gap is one.",
+            "math": "-1<(-1)(0-1)=1",
+            "fallback": "The support inequality can be strict."
+          },
+          {
+            "title": "Price the action two",
+            "detail": "The charge reaches the negative end of the allowed interval.",
+            "math": "|-1\\cdot 2|=1\\cdot 2",
+            "fallback": "A tight fee estimate can coexist with a loose loss comparison."
+          }
+        ],
+        "takeaway": "Use the supporting line to bound a difference of true losses. Use its slope to charge the experts.",
+        "boundary": "The charges are signed. For the constant loss, the global Lipschitz constant may be zero and the support then vanishes."
+      },
+      "proof_bridge": {
+        "title": "Two consequences of the same support",
+        "summary": "One comparison uses the point u. A second argument uses all directions in a ball around x.",
+        "steps": [
+          {
+            "title": "Evaluate at u",
+            "detail": "Insert the comparator in the support inequality.",
+            "math": "f(u)\\ge f(x)+\\langle g,u-x\\rangle",
+            "fallback": "Moving terms reverses the vector difference."
+          },
+          {
+            "title": "Control the norm",
+            "detail": "Apply the shared Lipschitz estimate on the unit ball.",
+            "math": "\\|g\\|\\le L",
+            "fallback": "Global finiteness and the global Lipschitz bound give both local hypotheses."
+          },
+          {
+            "title": "Control a charge",
+            "detail": "Cauchy–Schwarz bounds the absolute inner product.",
+            "math": "|\\langle g,y\\rangle|\\le \\|g\\|\\|y\\|",
+            "fallback": "Substitute the bounds L and D."
+          }
+        ],
+        "boundary": "The true gap only uses finiteness and a support. Finite dimension and the Lipschitz hypothesis enter the norm and fee estimates."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "The ensemble procedure"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "The last step of the rate bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-ensemble-feedback",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The proof of Theorem 6.37 on printed page 90"
+      },
+      "notation": [
+        {
+          "term": "pᵢ, yᵢ",
+          "meaning": "The coefficient and the action of expert i."
+        },
+        {
+          "term": "X",
+          "meaning": "The weighted sum of all actions."
+        },
+        {
+          "term": "aᵢ",
+          "meaning": "The signed fee assigned to action i."
+        },
+        {
+          "term": "Cⱼ",
+          "meaning": "The sum over rounds of weighted fees minus the fee of the fixed expert j."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the controller’s comparison",
+        "kind": "The controller’s bill",
+        "steps": [
+          {
+            "title": "Form the mixture",
+            "detail": "Add the scaled actions in the inner product space.",
+            "math": "X=\\sum_i p_i y_i",
+            "fallback": "Algorithm 6.5 obtains probability weights before forming the mixture."
+          },
+          {
+            "title": "Share one vector",
+            "detail": "Use the support at X to price every action.",
+            "math": "a_i=\\langle g,y_i\\rangle",
+            "fallback": "There is a common g for the whole round."
+          },
+          {
+            "title": "Subtract once",
+            "detail": "Compare the weighted cost with expert j.",
+            "math": "\\sum_i a_i p_i-a_j",
+            "fallback": "The benchmark pays a single fee."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.ensemble_pair",
+        "BanditRL.OnlineEnsemble.ensemble_delta",
+        "BanditRL.OnlineEnsemble.ensemble_controller"
+      ],
+      "source_theorems": [
+        {
+          "label": "The bill for the mixture",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\langle g,X\\rangle=\\sum_i a_i p_i",
+          "fallback": "Pairing the common vector with the mixture gives the weighted sum of all fees.",
+          "plain": "Pairing the common vector with the mixture gives the weighted sum of all fees.",
+          "relationship": "Distribute the inner product over the finite sum and use linearity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real coefficient multiplies each expert action. A common vector g assigns a fee to each action. One expert index j stays fixed across rounds.",
+            "assumptions": "The actions lie in a real inner product space and all coefficients are real.",
+            "parameters": "Fix the action family, coefficients and common vector.",
+            "guarantee": "Pairing the common vector with the mixture gives the weighted sum of all fees.",
+            "evaluation": "Why is the reference expert’s charge subtracted outside the sum over experts?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The empty sum gives zero when there are no actions."
+          }
+        },
+        {
+          "label": "A single comparison",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\langle g,X-y_j\\rangle=\\sum_i a_i p_i-a_j",
+          "fallback": "The displacement from expert j to the mixture costs the controller’s bill minus the fee of that expert.",
+          "plain": "The displacement from expert j to the mixture costs the controller’s bill minus the fee of that expert.",
+          "relationship": "Expand the difference in the second inner product argument.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A real coefficient multiplies each expert action. A common vector g assigns a fee to each action. One expert index j stays fixed across rounds.",
+            "assumptions": "The mixture and the fees use the same actions and a common g.",
+            "parameters": "Choose the benchmark expert j.",
+            "guarantee": "The displacement from expert j to the mixture costs the controller’s bill minus the fee of that expert.",
+            "evaluation": "Why is the reference expert’s charge subtracted outside the sum over experts?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Choosing j requires at least one expert."
+          }
+        },
+        {
+          "label": "The cumulative controller term",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\sum_t\\langle g_t,X_t-y_{t,j}\\rangle=C_j",
+          "fallback": "The first sum in the split equals the controller’s cumulative excess fee over the fixed expert.",
+          "plain": "The first sum in the split equals the controller’s cumulative excess fee over the fixed expert.",
+          "relationship": "Use the single comparison in every round and sum with the time index outside.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A real coefficient multiplies each expert action. A common vector g assigns a fee to each action. One expert index j stays fixed across rounds.",
+            "assumptions": "Each mixture uses the displayed coefficients. Within a round every fee uses the same vector.",
+            "parameters": "Fix a horizon and an expert index j.",
+            "guarantee": "The first sum in the split equals the controller’s cumulative excess fee over the fixed expert.",
+            "evaluation": "Why is the reference expert’s charge subtracted outside the sum over experts?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same expert is used in every summand."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two opposite actions",
+        "intro": "Two experts play minus two and two with equal weights. Use g equal to minus one.",
+        "steps": [
+          {
+            "title": "Take the midpoint",
+            "detail": "The mixture lands at the origin.",
+            "math": "X=(-2)/2+2/2=0",
+            "fallback": "The played point can differ from both suggested actions."
+          },
+          {
+            "title": "Read the signed fees",
+            "detail": "The two charges have opposite signs.",
+            "math": "(a_1,a_2)=(2,-2)",
+            "fallback": "The weighted cost is zero."
+          },
+          {
+            "title": "Use the second expert",
+            "detail": "Subtract that expert’s fee from the controller’s cost.",
+            "math": "0-(-2)=2",
+            "fallback": "The same number is the product of minus one and the displacement from two to zero."
+          }
+        ],
+        "takeaway": "A common linear functional lets the controller see exactly the linear cost of the mixture.",
+        "boundary": "Signed coefficients also satisfy the identity by linearity. A valid probability vector is needed to interpret the coefficients as an expert distribution."
+      },
+      "proof_bridge": {
+        "title": "Move one linear functional across a finite sum",
+        "summary": "Keep g and the comparison index j fixed within the round. The order of the two real factors in each cost is immaterial.",
+        "steps": [
+          {
+            "title": "Distribute over actions",
+            "detail": "Expand the inner product of g with the mixture.",
+            "math": "\\langle g,X\\rangle=\\sum_i\\langle g,p_i y_i\\rangle",
+            "fallback": "One summand remains per action."
+          },
+          {
+            "title": "Extract the coefficient",
+            "detail": "Linearity in the second argument gives the fee times the coefficient.",
+            "math": "\\langle g,p_i y_i\\rangle=a_i p_i",
+            "fallback": "This step needs no sign restriction on p."
+          },
+          {
+            "title": "Compare across rounds",
+            "detail": "Keep the benchmark index the same at every time.",
+            "math": "C_j=\\sum_t\\left(\\sum_i a_{t,i}p_{t,i}-a_{t,j}\\right)",
+            "fallback": "This is the first sum in the regret decomposition."
+          }
+        ],
+        "boundary": "The equality holds for supplied vectors and weights. It places no timing restriction on how they were chosen."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "The ensemble procedure"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "The last step of the rate bound"
+        }
+      ]
+    },
+    {
+      "slug": "online-ensemble-split",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The proof of Theorem 6.37 on printed page 90"
+      },
+      "notation": [
+        {
+          "term": "Xₜ",
+          "meaning": "Any played point in the split. The last two formulas take it to be the mixture."
+        },
+        {
+          "term": "yₜ,ⱼ",
+          "meaning": "The action at time t of a fixed expert j."
+        },
+        {
+          "term": "Cⱼ, Bⱼ",
+          "meaning": "The controller’s cumulative excess fee over j and expert j’s linear gap against u."
+        },
+        {
+          "term": "S",
+          "meaning": "The total linear gap ∑ₜ ⟨gₜ, Xₜ − u⟩."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the intermediate action",
+        "kind": "The two regret terms",
+        "steps": [
+          {
+            "title": "Fix one index",
+            "detail": "Keep the same j even if a different expert wins a round.",
+            "math": "y_t=y_{t,j}",
+            "fallback": "The covering argument later supplies a suitable expert."
+          },
+          {
+            "title": "Split the displacement",
+            "detail": "Insert the intermediate action before taking the inner product.",
+            "math": "X_t-u=(X_t-y_t)+(y_t-u)",
+            "fallback": "The inserted terms cancel exactly."
+          },
+          {
+            "title": "Sum both parts",
+            "detail": "Use the same vector in the two terms each round.",
+            "math": "\\sum_t\\langle g_t,X_t-u\\rangle=C_j+B_j",
+            "fallback": "Each part may have either sign."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.ensemble_split",
+        "BanditRL.OnlineEnsemble.ensemble_identity",
+        "BanditRL.OnlineEnsemble.ensemble_transfer"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equation (6.16)",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "S=\\sum_t\\langle g_t,X_t-y_{t,j}\\rangle+B_j",
+          "fallback": "The cumulative linear gap splits into two sums at any fixed expert’s actions.",
+          "plain": "The cumulative linear gap splits into two sums at any fixed expert’s actions.",
+          "relationship": "Add and subtract the expert action in each displacement and sum the inner products.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At time t the controller mixes the actions. A vector at that mixture is used in both linear comparisons. Fix an expert j and a comparator u.",
+            "assumptions": "Both terms use the same sequence of vectors in a real inner product space.",
+            "parameters": "Fix an expert index, any played sequence and a comparator u.",
+            "guarantee": "The cumulative linear gap splits into two sums at any fixed expert’s actions.",
+            "evaluation": "How can the controller lose to expert j while the mixture beats the comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The played sequence may be arbitrary for this identity."
+          }
+        },
+        {
+          "label": "The two linear gaps",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\sum_t\\langle g_t,X_t-u\\rangle=C_j+B_j",
+          "fallback": "At the mixture the two terms are precisely the controller’s and the expert’s cumulative linear gaps.",
+          "plain": "At the mixture the two terms are precisely the controller’s and the expert’s cumulative linear gaps.",
+          "relationship": "Apply the controller identity to the first part of the split.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t the controller mixes the actions. A vector at that mixture is used in both linear comparisons. Fix an expert j and a comparator u.",
+            "assumptions": "The played points are the mixtures, and the same vectors price the expert actions.",
+            "parameters": "Use any real coefficients and fixed j and u.",
+            "guarantee": "At the mixture the two terms are precisely the controller’s and the expert’s cumulative linear gaps.",
+            "evaluation": "How can the controller lose to expert j while the mixture beats the comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficients need no sign restriction for the algebra."
+          }
+        },
+        {
+          "label": "Transfer to the true loss",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\sum_t (f_t(X_t)-f_t(u))\\le C_j+B_j",
+          "fallback": "The two signed linear gaps together upper-bound the true cumulative loss gap.",
+          "plain": "The two signed linear gaps together upper-bound the true cumulative loss gap.",
+          "relationship": "Apply cumulative linearization and replace the linear sum with the two-gap identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time t the controller mixes the actions. A vector at that mixture is used in both linear comparisons. Fix an expert j and a comparator u.",
+            "assumptions": "Every loss is finite everywhere and each vector supports its loss at the mixture.",
+            "parameters": "Choose the played mixtures, expert j, horizon and comparator u.",
+            "guarantee": "The two signed linear gaps together upper-bound the true cumulative loss gap.",
+            "evaluation": "How can the controller lose to expert j while the mixture beats the comparator?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inequality may be strict even for one round."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Cancellation at the absolute value corner",
+        "intro": "Play the midpoint of minus two and two, choose slope minus one at zero, compare with u equal to minus one and select the expert playing two.",
+        "steps": [
+          {
+            "title": "Find the controller term",
+            "detail": "On the linear surrogate, the midpoint costs zero and the selected expert pays minus two.",
+            "math": "C_j=0-(-2)=2",
+            "fallback": "The controller pays more than the benchmark expert."
+          },
+          {
+            "title": "Find the expert term",
+            "detail": "The expert’s action exceeds u by three.",
+            "math": "B_j=(-1)(2-(-1))=-3",
+            "fallback": "On this linear loss the expert beats u."
+          },
+          {
+            "title": "Add the terms",
+            "detail": "The signed contributions cancel in part.",
+            "math": "C_j+B_j=-1=|0|-|-1|",
+            "fallback": "The actual loss gap attains the upper bound in this case."
+          }
+        ],
+        "takeaway": "The split is exact for linear costs. The support inequality is the step that can introduce slack for the original loss.",
+        "boundary": "If u is positive one instead, the linearized gap is one and the actual gap is minus one. A zero horizon gives empty sums."
+      },
+      "proof_bridge": {
+        "title": "A fixed index is enough",
+        "summary": "Let S denote the sum of inner products of the common vectors with the displacements from u to the played points.",
+        "steps": [
+          {
+            "title": "Insert an expert",
+            "detail": "Linearity gives the two sums in Equation (6.16).",
+            "math": "S=\\sum_t\\langle g_t,X_t-y_{t,j}\\rangle+B_j",
+            "fallback": "This identity holds for any played sequence."
+          },
+          {
+            "title": "Identify the controller",
+            "detail": "When X is the mixture, its first term is the weighted excess fee.",
+            "math": "S=C_j+B_j",
+            "fallback": "No minimization over experts occurs here."
+          },
+          {
+            "title": "Return to the true loss",
+            "detail": "Apply the support inequality at the mixture in each round.",
+            "math": "\\sum_t(f_t(X_t)-f_t(u))\\le C_j+B_j",
+            "fallback": "The expert term still uses the vector at the mixture."
+          }
+        ],
+        "boundary": "The comparison for the actual losses requires finite values everywhere in each round and a global supporting vector at each mixture. Constructing the trajectories and bounding their rates are separate steps."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "The ensemble procedure"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "The last step of the rate bound"
+        }
+      ]
     }
   ]
 }
