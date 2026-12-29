@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of the logarithm of the Lambert argument, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix U, L > 0. With positive budgets εₙ let Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ) wherever the real square root exists. Xₙ appears inside the Lambert function in the simplified lower expression. For the limits assume 0 < K₁ ≤ εₙ ≤ K₂ uniformly in n.",
+    "The identity uses n > 1 and positive U, L and ε. The limits keep 0 < K₁ ≤ εₙ ≤ K₂ uniformly."
+  ],
+  "representation": [
+    "The factor five comes from the simplified lower expression. Remark 5.9 names a leading constant without restating a denominator.",
+    "Using the comparison scale as a denominator requires eventual positivity in the ordinary real interpretation."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.comparison_log": {
+      "header": "theorem comparison_log (n : ℕ) (hn : 1 < n) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε) :\n    2*Real.log (Real.sqrt n*U*L/(5*ε))/Real.log n =\n      1 + 2*((Real.log (2*U*L/ε)-1)/Real.log n) + (2*(1-Real.log 10))/Real.log n",
+      "sha256": "523dc0fdc05926d6afca5516211c9d595851cfb57eb2c5f1dbc03055a8983dbd"
+    },
+    "BanditRL.OnlineLower.comparison_log_limit": {
+      "header": "theorem comparison_log_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => 2*Real.log (Real.sqrt n*U*L/(5*ε n))/Real.log n)\n      atTop (𝓝 1)",
+      "sha256": "c06756261bae5eced5741c98a90ca2a462741d4ce78fe2a116f2b0b02e30cd91"
+    },
+    "BanditRL.OnlineLower.comparison_positive": {
+      "header": "theorem comparison_positive (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    ∀ᶠ n : ℕ in atTop, 1 < Real.sqrt n*U*L/(5*ε n) ∧ 0 < comparisonScale n U L (ε n)",
+      "sha256": "4a75be57277b60e9ce3162b842d0113fbfaf193cb121dcc8c394c4ee1d817547"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineComparisonLog.lean": "8bd21b6de630bbdb0becb03b0fc1e090f795e7657e5c1e9f337d8b08cb5190f9"
+  },
+  "blind_packet_sha256": "73180ecd3303d87c8499882555aa9dc7e745c9ab4948362067b50a3da0dfab4d",
+  "packet_digests": [
+    "73180ecd3303d87c8499882555aa9dc7e745c9ab4948362067b50a3da0dfab4d"
+  ],
+  "reviewed_statement": "theorem comparison_log (n : ℕ) (hn : 1 < n) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε) :\n    2*Real.log (Real.sqrt n*U*L/(5*ε))/Real.log n =\n      1 + 2*((Real.log (2*U*L/ε)-1)/Real.log n) + (2*(1-Real.log 10))/Real.log n\n\ntheorem comparison_log_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => 2*Real.log (Real.sqrt n*U*L/(5*ε n))/Real.log n)\n      atTop (𝓝 1)\n\ntheorem comparison_positive (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    ∀ᶠ n : ℕ in atTop, 1 < Real.sqrt n*U*L/(5*ε n) ∧ 0 < comparisonScale n U L (ε n)",
+  "correspondence": "This is a chosen normalization for interpreting the remark."
+}

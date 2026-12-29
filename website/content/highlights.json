@@ -56264,6 +56264,172 @@
         "BanditRL.OnlineLower.horizon_refund",
         "BanditRL.OnlineLower.horizon_log_fee"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.comparison_log",
+      "title": "Exact logarithmic identity",
+      "chapter": "online-comparison-log",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The doubled logarithm divided by ln n is one plus two explicit corrections.",
+      "math": "\\begin{gathered}\\frac{2\\ln X_n}{z}=1+\\frac{2(c_n-1)}z\\\\{}+\\frac{2(1-\\ln10)}z\\end{gathered}",
+      "intuition": "Factor the argument and expand the logarithm of the quotient.",
+      "why": "The logarithm of a square root contributes half a logarithm of time. Controlling the other factors also shows when the new scale can be a denominator.",
+      "position": "Exact logarithmic identity",
+      "proof_idea": "Factor the argument and expand the logarithm of the quotient.",
+      "lean_notes": "The sign of ln Xₙ is unrestricted here.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.comparison_log_limit",
+      "title": "Logarithm ratio",
+      "chapter": "online-comparison-log",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The logarithm of Xₙ grows like half the logarithm of time.",
+      "math": "2\\ln X_n/\\ln n\\longrightarrow1",
+      "intuition": "Use the normalized fee limit and divide the other constant by ln n.",
+      "why": "The logarithm of a square root contributes half a logarithm of time. Controlling the other factors also shows when the new scale can be a denominator.",
+      "position": "Logarithm ratio",
+      "proof_idea": "Use the normalized fee limit and divide the other constant by ln n.",
+      "lean_notes": "The budgets can oscillate.",
+      "dependencies": [
+        "BanditRL.OnlineLower.comparison_log",
+        "BanditRL.OnlineLower.horizon_log_fee"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.comparison_positive",
+      "title": "Positive scale eventually",
+      "chapter": "online-comparison-log",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Both the logarithm and the comparison scale are positive for all sufficiently large horizons.",
+      "math": "\\exists N\\ \\forall n\\ge N,\\ X_n>1,\\ E_n>0",
+      "intuition": "Use the ratio limit and the positive sign of ln n for n > 1.",
+      "why": "The logarithm of a square root contributes half a logarithm of time. Controlling the other factors also shows when the new scale can be a denominator.",
+      "position": "Positive scale eventually",
+      "proof_idea": "Use the ratio limit and the positive sign of ln n for n > 1.",
+      "lean_notes": "The onset may depend on the parameters.",
+      "dependencies": [
+        "BanditRL.OnlineLower.comparison_log_limit",
+        "BanditRL.OnlineLower.comparisonScale"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.comparison_quotient",
+      "title": "Exact scale quotient",
+      "chapter": "online-comparison-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The ratio of scales is a square root of a ratio of logarithms.",
+      "math": "\\frac{E_n}{D_n}=\\sqrt{\\frac{2\\ln X_n}{2\\ln n}}",
+      "intuition": "Expand the roots of the products and cancel common positive factors.",
+      "why": "The new denominator is asymptotically smaller by a factor of √2. Dividing a fixed numerator by it multiplies a finite limiting coefficient by √2.",
+      "position": "Exact scale quotient",
+      "proof_idea": "Expand the roots of the products and cancel common positive factors.",
+      "lean_notes": "Lean allows arbitrary real ε in this identity. For the intended normalization use ε positive and Xₙ > 1.",
+      "dependencies": [
+        "BanditRL.OnlineLower.comparisonScale"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.comparison_limit",
+      "title": "Limit of the quotient",
+      "chapter": "online-comparison-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The ratio of the two denominators tends to the reciprocal of √2.",
+      "math": "E_n/D_n\\longrightarrow\\sqrt{1/2}",
+      "intuition": "Combine the logarithm limit with continuity of the square root.",
+      "why": "The new denominator is asymptotically smaller by a factor of √2. Dividing a fixed numerator by it multiplies a finite limiting coefficient by √2.",
+      "position": "Limit of the quotient",
+      "proof_idea": "Combine the logarithm limit with continuity of the square root.",
+      "lean_notes": "Using the identity for n > 1 suffices.",
+      "dependencies": [
+        "BanditRL.OnlineLower.comparison_quotient",
+        "BanditRL.OnlineLower.comparison_log_limit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.rescale_comparison",
+      "title": "Transfer a finite limit",
+      "chapter": "online-comparison-scale",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any real sequence with a finite limit on the first scale has this limit on the second.",
+      "math": "\\frac{H_n}{D_n}\\to c\\ \\Longrightarrow\\ \\frac{H_n}{E_n}\\to c\\sqrt2",
+      "intuition": "Divide by the convergent scale ratio and cancel Dₙ eventually.",
+      "why": "The new denominator is asymptotically smaller by a factor of √2. Dividing a fixed numerator by it multiplies a finite limiting coefficient by √2.",
+      "position": "Transfer a finite limit",
+      "proof_idea": "Divide by the convergent scale ratio and cancel Dₙ eventually.",
+      "lean_notes": "Neither Hₙ nor the coefficient c needs a sign condition.",
+      "dependencies": [
+        "BanditRL.OnlineLower.comparison_limit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.lower_rescaled",
+      "title": "Lower expression on the new scale",
+      "chapter": "online-rescaled-bounds",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The explicit lower formula has coefficient √2 after division by Eₙ.",
+      "math": "F_n/E_n\\longrightarrow\\sqrt2",
+      "intuition": "Apply the scale transfer to the normalized lower limit of one.",
+      "why": "Both expressions have limit one after division by Dₙ. The same two numerators give √2 on the second scale, and their ratio tends to one.",
+      "position": "Lower expression on the new scale",
+      "proof_idea": "Apply the scale transfer to the normalized lower limit of one.",
+      "lean_notes": "The formula has a limit even though the finite witness has additional conditions.",
+      "dependencies": [
+        "BanditRL.OnlineLower.theorem_5_8_limit",
+        "BanditRL.OnlineLower.rescale_comparison"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.upper_rescaled",
+      "title": "Upper expression on the new scale",
+      "chapter": "online-rescaled-bounds",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The upper expression for the tuned policy has coefficient √2 on the same scale.",
+      "math": "B_n/E_n\\longrightarrow\\sqrt2",
+      "intuition": "Transfer the established upper limit of one.",
+      "why": "Both expressions have limit one after division by Dₙ. The same two numerators give √2 on the second scale, and their ratio tends to one.",
+      "position": "Upper expression on the new scale",
+      "proof_idea": "Transfer the established upper limit of one.",
+      "lean_notes": "The upper expression bounds regret and need not equal it.",
+      "dependencies": [
+        "BanditRL.OnlineLower.tuned_limit",
+        "BanditRL.OnlineLower.rescale_comparison"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.bound_ratio",
+      "title": "Ratio of the formulas",
+      "chapter": "online-rescaled-bounds",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The lower formula divided by the upper formula tends to one.",
+      "math": "F_n/B_n\\longrightarrow1",
+      "intuition": "Divide the two original limits and cancel their common scale on a tail.",
+      "why": "Both expressions have limit one after division by Dₙ. The same two numerators give √2 on the second scale, and their ratio tends to one.",
+      "position": "Ratio of the formulas",
+      "proof_idea": "Divide the two original limits and cancel their common scale on a tail.",
+      "lean_notes": "This ratio concerns formulas on all natural horizons. It gives no pointwise equality for a particular loss sequence.",
+      "dependencies": [
+        "BanditRL.OnlineLower.theorem_5_8_limit",
+        "BanditRL.OnlineLower.tuned_limit"
+      ]
     }
   ]
 }

@@ -981,3 +981,6 @@ import Tests.OnlineTiltRegret
 import Tests.OnlineHorizonTilt
 import Tests.OnlineTunedRate
 import Tests.OnlineTunedLimit
+import Tests.OnlineComparisonLog
+import Tests.OnlineComparisonScale
+import Tests.OnlineRescaledBounds

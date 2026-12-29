@@ -1594,3 +1594,6 @@ import BanditRLProof.OnlineTiltRegret
 import BanditRLProof.OnlineHorizonTilt
 import BanditRLProof.OnlineTunedRate
 import BanditRLProof.OnlineTunedLimit
+import BanditRLProof.OnlineComparisonLog
+import BanditRLProof.OnlineComparisonScale
+import BanditRLProof.OnlineRescaledBounds

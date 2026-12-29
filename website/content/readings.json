@@ -161873,6 +161873,603 @@
           "sections": "Historical discussion of matching upper bounds"
         }
       ]
+    },
+    {
+      "slug": "online-comparison-log",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of the logarithm of the Lambert argument"
+      },
+      "notation": [
+        {
+          "term": "Xₙ",
+          "meaning": "Argument of the Lambert function in the bound."
+        },
+        {
+          "term": "Eₙ",
+          "meaning": "Alternative scale for the comparison."
+        },
+        {
+          "term": "z",
+          "meaning": "Logarithm of n."
+        },
+        {
+          "term": "cₙ",
+          "meaning": "Logarithmic fee ln(2UL/εₙ)."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the sign before dividing",
+        "kind": "the logarithm of the Lambert argument",
+        "steps": [
+          {
+            "title": "Factor the argument",
+            "detail": "Separate the square root from the factor involving the budget.",
+            "math": "X_n=\\sqrt n\\,\\frac{2UL}{10\\epsilon_n}",
+            "fallback": "The factor two in the numerator accounts for the ten below it."
+          },
+          {
+            "title": "Take a logarithm",
+            "detail": "Use the positive factors for n above one.",
+            "math": "\\ln X_n=z/2+c_n-\\ln10",
+            "fallback": "Only the first term has to grow."
+          },
+          {
+            "title": "Inspect the sign",
+            "detail": "A positive ratio gives a positive logarithm when z is positive.",
+            "math": "2\\ln X_n/z>0\\ \\Longrightarrow\\ X_n>1",
+            "fallback": "The denominator Eₙ can then be used."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.comparison_log",
+        "BanditRL.OnlineLower.comparison_log_limit",
+        "BanditRL.OnlineLower.comparison_positive"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact logarithmic identity",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\begin{gathered}\\frac{2\\ln X_n}{z}=1+\\frac{2(c_n-1)}z\\\\{}+\\frac{2(1-\\ln10)}z\\end{gathered}",
+          "fallback": "The doubled logarithm divided by ln n is one plus two explicit corrections.",
+          "plain": "The doubled logarithm divided by ln n is one plus two explicit corrections.",
+          "relationship": "Factor the argument and expand the logarithm of the quotient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0. With positive budgets εₙ let Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ) wherever the real square root exists. Xₙ appears inside the Lambert function in the simplified lower expression. For the limits assume 0 < K₁ ≤ εₙ ≤ K₂ uniformly in n.",
+            "assumptions": "Require n > 1 and positive U, L and εₙ.",
+            "parameters": "Use cₙ = ln(2UL/εₙ) and z = ln n.",
+            "guarantee": "The doubled logarithm divided by ln n is one plus two explicit corrections.",
+            "evaluation": "Does a positive budget guarantee that the scale is positive at every time?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sign of ln Xₙ is unrestricted here."
+          }
+        },
+        {
+          "label": "Logarithm ratio",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "2\\ln X_n/\\ln n\\longrightarrow1",
+          "fallback": "The logarithm of Xₙ grows like half the logarithm of time.",
+          "plain": "The logarithm of Xₙ grows like half the logarithm of time.",
+          "relationship": "Use the normalized fee limit and divide the other constant by ln n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0. With positive budgets εₙ let Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ) wherever the real square root exists. Xₙ appears inside the Lambert function in the simplified lower expression. For the limits assume 0 < K₁ ≤ εₙ ≤ K₂ uniformly in n.",
+            "assumptions": "Fix U, L > 0 and assume 0 < K₁ ≤ εₙ ≤ K₂ for every n.",
+            "parameters": "Take the limit over all natural horizons.",
+            "guarantee": "The logarithm of Xₙ grows like half the logarithm of time.",
+            "evaluation": "Does a positive budget guarantee that the scale is positive at every time?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The budgets can oscillate."
+          }
+        },
+        {
+          "label": "Positive scale eventually",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\exists N\\ \\forall n\\ge N,\\ X_n>1,\\ E_n>0",
+          "fallback": "Both the logarithm and the comparison scale are positive for all sufficiently large horizons.",
+          "plain": "Both the logarithm and the comparison scale are positive for all sufficiently large horizons.",
+          "relationship": "Use the ratio limit and the positive sign of ln n for n > 1.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0. With positive budgets εₙ let Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ) wherever the real square root exists. Xₙ appears inside the Lambert function in the simplified lower expression. For the limits assume 0 < K₁ ≤ εₙ ≤ K₂ uniformly in n.",
+            "assumptions": "Fix U, L positive and all budgets in a common positive interval.",
+            "parameters": "Use Eₙ = UL√(n ln Xₙ).",
+            "guarantee": "Both the logarithm and the comparison scale are positive for all sufficiently large horizons.",
+            "evaluation": "Does a positive budget guarantee that the scale is positive at every time?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The onset may depend on the parameters."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three horizons near the crossing",
+        "intro": "Use U = L = εₙ = 1. The logarithm changes sign at horizon 25.",
+        "steps": [
+          {
+            "title": "Below the crossing",
+            "detail": "At sixteen the logarithm is negative.",
+            "math": "X_{16}=4/5<1",
+            "fallback": "The real square root would have a negative argument."
+          },
+          {
+            "title": "At the crossing",
+            "detail": "At twenty-five the logarithm vanishes.",
+            "math": "X_{25}=1,\\quad E_{25}=0",
+            "fallback": "This value cannot serve as a denominator."
+          },
+          {
+            "title": "Above the crossing",
+            "detail": "At thirty-six the logarithm is positive.",
+            "math": "X_{36}=6/5,\\quad E_{36}>0",
+            "fallback": "The scale now gives a positive denominator."
+          }
+        ],
+        "takeaway": "In this example the ordinary denominator is positive exactly when n exceeds 25.",
+        "boundary": "Lean assigns values to square roots, logarithms and division on all real inputs. Ordinary division by Eₙ is used only when it is positive."
+      },
+      "proof_bridge": {
+        "title": "Reuse the logarithmic fee limit",
+        "summary": "For n > 1 the number z = ln n is positive. Divide the exact identity by z before taking any limits.",
+        "steps": [
+          {
+            "title": "Match a known correction",
+            "detail": "Add and subtract one inside the fee contribution.",
+            "math": "c_n-\\ln10=(c_n-1)+(1-\\ln10)",
+            "fallback": "The first term occurs in the upper limit."
+          },
+          {
+            "title": "Control both terms",
+            "detail": "The budget interval bounds the first numerator while z grows.",
+            "math": "\\frac{c_n-1}{z}\\to0,\\quad\\frac{1-\\ln10}{z}\\to0",
+            "fallback": "Both corrections vanish."
+          },
+          {
+            "title": "Use the limit",
+            "detail": "The doubled logarithm divided by z eventually lies above zero.",
+            "math": "2\\ln X_n/z\\to1",
+            "fallback": "This proves positivity for every sufficiently large horizon."
+          }
+        ],
+        "boundary": "The factor five comes from the simplified lower expression. Remark 5.9 names a leading constant without restating a denominator."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-comparison-scale",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of a change of normalization"
+      },
+      "notation": [
+        {
+          "term": "Dₙ",
+          "meaning": "Denominator in the limit of Theorem 5.8."
+        },
+        {
+          "term": "Eₙ",
+          "meaning": "Denominator using the logarithm of Xₙ."
+        },
+        {
+          "term": "Hₙ",
+          "meaning": "An arbitrary real sequence."
+        },
+        {
+          "term": "c",
+          "meaning": "Finite limit of Hₙ divided by Dₙ."
+        }
+      ],
+      "algorithm": {
+        "title": "Transfer a finite limit",
+        "kind": "a change of normalization",
+        "steps": [
+          {
+            "title": "Cancel the common factors",
+            "detail": "Divide the two scales by UL times the square root of n.",
+            "math": "E_n/D_n=\\sqrt{\\frac{\\ln X_n}{\\ln n}}",
+            "fallback": "Only the ratio of logarithms remains."
+          },
+          {
+            "title": "Take the square root",
+            "detail": "The fraction under the root tends to one half.",
+            "math": "E_n/D_n\\to\\sqrt{1/2}",
+            "fallback": "Continuity gives the limit."
+          },
+          {
+            "title": "Use the reciprocal",
+            "detail": "Divide the original normalized sequence by the scale quotient.",
+            "math": "H_n/E_n=\\frac{H_n/D_n}{E_n/D_n}",
+            "fallback": "The denominator of this fraction has a nonzero limit."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.comparison_quotient",
+        "BanditRL.OnlineLower.comparison_limit",
+        "BanditRL.OnlineLower.rescale_comparison"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact scale quotient",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\frac{E_n}{D_n}=\\sqrt{\\frac{2\\ln X_n}{2\\ln n}}",
+          "fallback": "The ratio of scales is a square root of a ratio of logarithms.",
+          "plain": "The ratio of scales is a square root of a ratio of logarithms.",
+          "relationship": "Expand the roots of the products and cancel common positive factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For U, L positive and 0 < K₁ ≤ εₙ ≤ K₂ write Dₙ = UL√(n ln n), Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ). Use ordinary ratios on the tail where n > 1 and Xₙ > 1.",
+            "assumptions": "Assume n > 1 and U, L > 0. The total Lean identity has no budget restriction.",
+            "parameters": "Set Xₙ = UL√n/(5ε).",
+            "guarantee": "The ratio of scales is a square root of a ratio of logarithms.",
+            "evaluation": "Where does the reciprocal appear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean allows arbitrary real ε in this identity. For the intended normalization use ε positive and Xₙ > 1."
+          }
+        },
+        {
+          "label": "Limit of the quotient",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "E_n/D_n\\longrightarrow\\sqrt{1/2}",
+          "fallback": "The ratio of the two denominators tends to the reciprocal of √2.",
+          "plain": "The ratio of the two denominators tends to the reciprocal of √2.",
+          "relationship": "Combine the logarithm limit with continuity of the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For U, L positive and 0 < K₁ ≤ εₙ ≤ K₂ write Dₙ = UL√(n ln n), Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ). Use ordinary ratios on the tail where n > 1 and Xₙ > 1.",
+            "assumptions": "Fix positive U, L and keep 0 < K₁ ≤ εₙ ≤ K₂ for every n.",
+            "parameters": "Use the same budgets in Xₙ and Eₙ.",
+            "guarantee": "The ratio of the two denominators tends to the reciprocal of √2.",
+            "evaluation": "Where does the reciprocal appear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Using the identity for n > 1 suffices."
+          }
+        },
+        {
+          "label": "Transfer a finite limit",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\frac{H_n}{D_n}\\to c\\ \\Longrightarrow\\ \\frac{H_n}{E_n}\\to c\\sqrt2",
+          "fallback": "Any real sequence with a finite limit on the first scale has this limit on the second.",
+          "plain": "Any real sequence with a finite limit on the first scale has this limit on the second.",
+          "relationship": "Divide by the convergent scale ratio and cancel Dₙ eventually.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For U, L positive and 0 < K₁ ≤ εₙ ≤ K₂ write Dₙ = UL√(n ln n), Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ). Use ordinary ratios on the tail where n > 1 and Xₙ > 1.",
+            "assumptions": "Assume U, L > 0, 0 < K₁ ≤ εₙ ≤ K₂ and a finite limit c of Hₙ/Dₙ.",
+            "parameters": "The sequence is indexed by all natural horizons.",
+            "guarantee": "Any real sequence with a finite limit on the first scale has this limit on the second.",
+            "evaluation": "Where does the reciprocal appear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Neither Hₙ nor the coefficient c needs a sign condition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative test sequence",
+        "intro": "Set Hₙ = −Dₙ. Both denominators are positive on a tail.",
+        "steps": [
+          {
+            "title": "Start on the original scale",
+            "detail": "The denominator Dₙ is positive for n above one.",
+            "math": "H_n/D_n=-1",
+            "fallback": "The original coefficient is negative."
+          },
+          {
+            "title": "Keep the numerator",
+            "detail": "Take the reciprocal of the scale ratio and include the sign.",
+            "math": "H_n/E_n=-1/(E_n/D_n)",
+            "fallback": "The new scale appears in the denominator."
+          },
+          {
+            "title": "Evaluate the limit",
+            "detail": "The reciprocal of the limiting scale quotient is √2.",
+            "math": "H_n/E_n\\to-\\sqrt2",
+            "fallback": "The negative sign is unchanged."
+          }
+        ],
+        "takeaway": "The magnitude of the coefficient increases by a factor of √2. Its negative sign stays with the numerator.",
+        "boundary": "This transfer requires an existing finite limit in the first normalization."
+      },
+      "proof_bridge": {
+        "title": "Cancel the common scale",
+        "summary": "Write both the target numerator and the new denominator in units of Dₙ.",
+        "steps": [
+          {
+            "title": "Use the doubled logarithm",
+            "detail": "Let rₙ = 2 ln Xₙ / ln n, which tends to one.",
+            "math": "E_n/D_n=\\sqrt{r_n/2}",
+            "fallback": "The factor one half is inside the square root."
+          },
+          {
+            "title": "Divide two limits",
+            "detail": "Use the finite limit c for the normalized numerator.",
+            "math": "\\frac{H_n/D_n}{E_n/D_n}\\to\\frac{c}{\\sqrt{1/2}}",
+            "fallback": "The denominator tends to a strictly positive limit."
+          },
+          {
+            "title": "Simplify the constant",
+            "detail": "Cancel the common positive scale on the tail.",
+            "math": "H_n/E_n\\longrightarrow c\\sqrt2",
+            "fallback": "This also applies at c = 0."
+          }
+        ],
+        "boundary": "The finite identity in Lean uses total real operations. For ordinary normalization the domain check matters."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-rescaled-bounds",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar analysis of the scalar upper and lower expressions"
+      },
+      "notation": [
+        {
+          "term": "W",
+          "meaning": "Nonnegative branch of the Lambert function for positive inputs."
+        },
+        {
+          "term": "Fₙ",
+          "meaning": "Explicit lower expression from Theorem 5.8."
+        },
+        {
+          "term": "Bₙ",
+          "meaning": "Explicit upper expression from the paired policy."
+        },
+        {
+          "term": "Eₙ",
+          "meaning": "Chosen second denominator using ln Xₙ."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the formulas on the same scale",
+        "kind": "the scalar upper and lower expressions",
+        "steps": [
+          {
+            "title": "Start with the lower expression",
+            "detail": "The Lambert limit gives a coefficient of one on the first scale.",
+            "math": "F_n/D_n\\to1",
+            "fallback": "This is the normalization printed with the lower bound."
+          },
+          {
+            "title": "Use the upper expression",
+            "detail": "The paired rule gives the same coefficient for its upper formula.",
+            "math": "B_n/D_n\\to1",
+            "fallback": "This calculation uses the horizon chosen before play."
+          },
+          {
+            "title": "Change both denominators",
+            "detail": "Apply the scale transfer twice.",
+            "math": "F_n/E_n\\to\\sqrt2,\\quad B_n/E_n\\to\\sqrt2",
+            "fallback": "Both limits change by the same factor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.lower_rescaled",
+        "BanditRL.OnlineLower.upper_rescaled",
+        "BanditRL.OnlineLower.bound_ratio"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lower expression on the new scale",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "F_n/E_n\\longrightarrow\\sqrt2",
+          "fallback": "The explicit lower formula has coefficient √2 after division by Eₙ.",
+          "plain": "The explicit lower formula has coefficient √2 after division by Eₙ.",
+          "relationship": "Apply the scale transfer to the normalized lower limit of one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂. Write z = ln n, Xₙ = UL√n/(5εₙ), Dₙ = UL√(nz) and Eₙ = UL√(n ln Xₙ). The lower expression is Fₙ = UL√n(√(2W(Xₙ)) − 1) − 2UL + εₙ. The upper expression is Bₙ = εₙ + (UL√n/√z)(z − (ln z)/2 + ln(2UL/εₙ) − 1). Use ordinary ratios on the tail where n > 1, Xₙ > 1 and Bₙ > 0.",
+            "assumptions": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂ uniformly.",
+            "parameters": "Use the Lambert argument UL√n/(5εₙ).",
+            "guarantee": "The explicit lower formula has coefficient √2 after division by Eₙ.",
+            "evaluation": "Can matching limits of formulas alone settle a claim about the regret of a policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula has a limit even though the finite witness has additional conditions."
+          }
+        },
+        {
+          "label": "Upper expression on the new scale",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "B_n/E_n\\longrightarrow\\sqrt2",
+          "fallback": "The upper expression for the tuned policy has coefficient √2 on the same scale.",
+          "plain": "The upper expression for the tuned policy has coefficient √2 on the same scale.",
+          "relationship": "Transfer the established upper limit of one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂. Write z = ln n, Xₙ = UL√n/(5εₙ), Dₙ = UL√(nz) and Eₙ = UL√(n ln Xₙ). The lower expression is Fₙ = UL√n(√(2W(Xₙ)) − 1) − 2UL + εₙ. The upper expression is Bₙ = εₙ + (UL√n/√z)(z − (ln z)/2 + ln(2UL/εₙ) − 1). Use ordinary ratios on the tail where n > 1, Xₙ > 1 and Bₙ > 0.",
+            "assumptions": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂ uniformly.",
+            "parameters": "Take a separate target-horizon strategy for each n.",
+            "guarantee": "The upper expression for the tuned policy has coefficient √2 on the same scale.",
+            "evaluation": "Can matching limits of formulas alone settle a claim about the regret of a policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The upper expression bounds regret and need not equal it."
+          }
+        },
+        {
+          "label": "Ratio of the formulas",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "F_n/B_n\\longrightarrow1",
+          "fallback": "The lower formula divided by the upper formula tends to one.",
+          "plain": "The lower formula divided by the upper formula tends to one.",
+          "relationship": "Divide the two original limits and cancel their common scale on a tail.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix U, L > 0 and 0 < K₁ ≤ εₙ ≤ K₂. Write z = ln n, Xₙ = UL√n/(5εₙ), Dₙ = UL√(nz) and Eₙ = UL√(n ln Xₙ). The lower expression is Fₙ = UL√n(√(2W(Xₙ)) − 1) − 2UL + εₙ. The upper expression is Bₙ = εₙ + (UL√n/√z)(z − (ln z)/2 + ln(2UL/εₙ) − 1). Use ordinary ratios on the tail where n > 1, Xₙ > 1 and Bₙ > 0.",
+            "assumptions": "Use the same positive U and L and budgets in a common interval 0 < K₁ ≤ εₙ ≤ K₂.",
+            "parameters": "Compare Fₙ and Bₙ at the same n.",
+            "guarantee": "The lower formula divided by the upper formula tends to one.",
+            "evaluation": "Can matching limits of formulas alone settle a claim about the regret of a policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This ratio concerns formulas on all natural horizons. It gives no pointwise equality for a particular loss sequence."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A choice with an exact scale ratio",
+        "intro": "Take U = 5, L = 1 and εₙ = 1 for every n. Work at n > 1.",
+        "steps": [
+          {
+            "title": "Cancel the constant",
+            "detail": "The chosen parameters remove the constant inside Xₙ.",
+            "math": "X_n=\\sqrt n",
+            "fallback": "The logarithm is positive."
+          },
+          {
+            "title": "Take the logarithm",
+            "detail": "For this choice there is no additive correction.",
+            "math": "\\ln X_n=(\\ln n)/2",
+            "fallback": "The exact factor is one half."
+          },
+          {
+            "title": "Divide the scales",
+            "detail": "The square root in the denominator changes the factor.",
+            "math": "E_n/D_n=1/\\sqrt2",
+            "fallback": "This holds exactly for every n above one."
+          }
+        ],
+        "takeaway": "Here every numerator has its normalized value multiplied by exactly √2 when the denominator changes.",
+        "boundary": "The exact scale ratio in this example does not imply that either normalized bound equals its limit at a finite horizon."
+      },
+      "proof_bridge": {
+        "title": "A ratio without the comparison scale",
+        "summary": "Use the two limits with denominator Dₙ directly. On a tail both Dₙ and Bₙ are positive.",
+        "steps": [
+          {
+            "title": "Check the denominator",
+            "detail": "The normalized upper expression converges to one.",
+            "math": "B_n/D_n>0\\quad\\text{eventually}",
+            "fallback": "Thus Bₙ itself is eventually positive."
+          },
+          {
+            "title": "Cancel the old scale",
+            "detail": "Divide the two original ratios on their common domain.",
+            "math": "F_n/B_n=\\frac{F_n/D_n}{B_n/D_n}",
+            "fallback": "Both normalized expressions have the same limit."
+          },
+          {
+            "title": "Take the quotient limit",
+            "detail": "The limiting denominator is one.",
+            "math": "F_n/B_n\\to1",
+            "fallback": "This conclusion needs no choice of a second denominator."
+          }
+        ],
+        "boundary": "The limits hold for the expressions along the natural numbers. A lower witness on a legal path still requires the even horizon and the window from Theorem 5.8."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
     }
   ]
 }

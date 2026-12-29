@@ -97,6 +97,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-penalty-limit", "online-budget-limit", "online-rate-limit",
     "online-tilt-chord", "online-tilt-path", "online-tilt-regret",
     "online-horizon-tilt", "online-tuned-rate", "online-tuned-limit",
+    "online-comparison-log", "online-comparison-scale", "online-rescaled-bounds",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -5566,6 +5567,29 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-tuned-limit", (
                 "horizon_refund", "horizon_log_fee", "tuned_limit",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_rescaledbounds_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-comparison-log", (
+                "comparison_log", "comparison_log_limit", "comparison_positive",
+                "comparisonScale",
+            )),
+            ("online-comparison-scale", (
+                "comparison_quotient", "comparison_limit", "rescale_comparison",
+            )),
+            ("online-rescaled-bounds", (
+                "lower_rescaled", "upper_rescaled", "bound_ratio",
             )),
         ):
             chapter = "teaching:" + slug
