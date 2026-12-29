@@ -1603,3 +1603,6 @@ import BanditRLProof.OnlineScalarValue
 import BanditRLProof.OnlineDualPlay
 import BanditRLProof.OnlineDualEndpoints
 import BanditRLProof.OnlineDualLower
+import BanditRLProof.OnlineDualLosses
+import BanditRLProof.OnlineAntipodes
+import BanditRLProof.OnlineFixedComparator

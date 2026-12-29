@@ -163640,6 +163640,531 @@
           "sections": "The endpoint proof and Remarks 5.2 and 5.3"
         }
       ]
+    },
+    {
+      "slug": "online-dual-losses",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 59 / PDF p. 71",
+        "pdf_page": 71,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 5.1, linear losses as convex feedback"
+      },
+      "notation": [
+        {
+          "term": "Bₜ",
+          "meaning": "The response to a list of t earlier loss functions."
+        },
+        {
+          "term": "gᵢ",
+          "meaning": "A continuous linear functional."
+        },
+        {
+          "term": "ℓᵢ",
+          "meaning": "The function sending x to gᵢ(x)."
+        },
+        {
+          "term": "L",
+          "meaning": "A nonnegative global Lipschitz bound."
+        }
+      ],
+      "algorithm": {
+        "title": "Pass a complete function at each step",
+        "kind": "linear losses as convex feedback",
+        "steps": [
+          {
+            "title": "Keep the domain",
+            "detail": "Regard evaluation of the functional as a real-valued loss.",
+            "math": "\\ell_i(x)=g_i(x)",
+            "fallback": "The player can use its values anywhere."
+          },
+          {
+            "title": "Keep the prefix",
+            "detail": "Collect exactly the first t functions.",
+            "math": "\\ell_{<t}=(\\ell_0,\\ldots,\\ell_{t-1})",
+            "fallback": "At time zero there are none."
+          },
+          {
+            "title": "Keep the response",
+            "detail": "Ask B what it would do on those functions.",
+            "math": "A_t(g_{<t})=B_t(\\ell_{<t})",
+            "fallback": "The two actions are equal."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.dual_convex_loss",
+        "BanditRL.OnlineLower.dual_lipschitz_loss",
+        "BanditRL.OnlineLower.loss_to_dual_play"
+      ],
+      "source_theorems": [
+        {
+          "label": "Global convexity",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "g(ax+by)=ag(x)+bg(y)",
+          "fallback": "Every continuous linear functional is convex on the whole space.",
+          "plain": "Every continuous linear functional is convex on the whole space.",
+          "relationship": "Convex combinations are preserved exactly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic player B chooses a point anywhere in a real normed space after seeing all earlier loss functions. A continuous linear functional is itself a real-valued function on this space.",
+            "assumptions": "Take a continuous real linear functional on a real normed space.",
+            "parameters": "There is no bound on the arguments.",
+            "guarantee": "Every continuous linear functional is convex on the whole space.",
+            "evaluation": "Does the conversion preserve every decision of the original player?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The displayed identity illustrates convexity for nonnegative a and b with sum one."
+          }
+        },
+        {
+          "label": "Global slope",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "|g(x)-g(y)|\\le L\\|x-y\\|",
+          "fallback": "A continuous linear functional with dual norm at most L is globally L-Lipschitz.",
+          "plain": "A continuous linear functional with dual norm at most L is globally L-Lipschitz.",
+          "relationship": "Estimate evaluation on the difference by the operator norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic player B chooses a point anywhere in a real normed space after seeing all earlier loss functions. A continuous linear functional is itself a real-valued function on this space.",
+            "assumptions": "Assume the operator norm does not exceed L.",
+            "parameters": "Take L ≥ 0.",
+            "guarantee": "A continuous linear functional with dual norm at most L is globally L-Lipschitz.",
+            "evaluation": "Does the conversion preserve every decision of the original player?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This also includes the zero functional."
+          }
+        },
+        {
+          "label": "Same action",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "A_t(g_{<t})=B_t(\\ell_{<t})",
+          "fallback": "The player induced from B chooses exactly the action that B would choose on the earlier functions.",
+          "plain": "The player induced from B chooses exactly the action that B would choose on the earlier functions.",
+          "relationship": "Unfold the history conversion and the definition of the play.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic player B chooses a point anywhere in a real normed space after seeing all earlier loss functions. A continuous linear functional is itself a real-valued function on this space.",
+            "assumptions": "Take a deterministic full-function strategy and any path of continuous linear functionals.",
+            "parameters": "Use any time t.",
+            "guarantee": "The player induced from B chooses exactly the action that B would choose on the earlier functions.",
+            "evaluation": "Does the conversion preserve every decision of the original player?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A list of functionals supplies all values of each previous function."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A player can query an earlier loss away from its last action",
+        "intro": "On the real line let the next decision be the value of the first loss at 7. Take the first loss to be x ↦ −2x.",
+        "steps": [
+          {
+            "title": "Receive a functional",
+            "detail": "A linear map with operator norm two is allowed when L = 2.",
+            "math": "g_0(x)=-2x",
+            "fallback": "This map is defined on the whole line."
+          },
+          {
+            "title": "Pass it as a function",
+            "detail": "The player evaluates the function at 7.",
+            "math": "\\ell_0(7)=-14",
+            "fallback": "This query uses only past feedback."
+          },
+          {
+            "title": "Read the decision",
+            "detail": "Both ways of presenting this input give the same answer.",
+            "math": "A_1(g_0)=B_1(\\ell_0)=-14",
+            "fallback": "An action of this size is allowed on the full line."
+          }
+        ],
+        "takeaway": "The conversion retains all values of every earlier loss, including values away from the played points.",
+        "boundary": "Seeing only the loss value at the played action would give less information. The model here supplies full functions."
+      },
+      "proof_bridge": {
+        "title": "Why the losses are admissible",
+        "summary": "Linearity gives equality in the convexity inequality. A bound on the operator norm controls differences anywhere.",
+        "steps": [
+          {
+            "title": "Interpolate",
+            "detail": "For nonnegative a and b summing to one, use linearity.",
+            "math": "g(ax+by)=a g(x)+b g(y)",
+            "fallback": "Equality implies convexity."
+          },
+          {
+            "title": "Translate",
+            "detail": "Express the difference as one evaluation.",
+            "math": "g(x)-g(y)=g(x-y)",
+            "fallback": "The difference can point in any direction."
+          },
+          {
+            "title": "Use the operator norm",
+            "detail": "If the dual norm is at most L, the slope bound is global.",
+            "math": "|g(x)-g(y)|\\le L\\|x-y\\|",
+            "fallback": "No restriction on the two arguments is needed."
+          }
+        ],
+        "boundary": "The radius is prescribed. The direction of the comparator and a difficult sequence still have to be chosen."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "Theorem 5.1 and the linear game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 51 / PDF p. 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "sections": "The endpoint proof and Remarks 5.2 and 5.3"
+        }
+      ]
+    },
+    {
+      "slug": "online-antipodes",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 59 / PDF p. 71",
+        "pdf_page": 71,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 5.1, two opposite comparators"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "The prescribed positive norm."
+        },
+        {
+          "term": "v",
+          "meaning": "A vector of norm U."
+        },
+        {
+          "term": "L",
+          "meaning": "A nonnegative bound on dual norms."
+        },
+        {
+          "term": "n",
+          "meaning": "The number of rounds."
+        }
+      ],
+      "algorithm": {
+        "title": "Offer a choice of two comparison points",
+        "kind": "two opposite comparators",
+        "steps": [
+          {
+            "title": "Choose a direction",
+            "detail": "Scale a nonzero vector to length U.",
+            "math": "\\|v\\|=U",
+            "fallback": "Nontriviality gives a nonzero vector."
+          },
+          {
+            "title": "Reverse it",
+            "detail": "Reflect through the origin.",
+            "math": "\\|-v\\|=U",
+            "fallback": "Both choices meet the exact norm requirement."
+          },
+          {
+            "title": "Read their separation",
+            "detail": "Homogeneity of the norm gives twice the radius.",
+            "math": "\\|v-(-v)\\|=2U",
+            "fallback": "The pair is distinct since U is positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.normed_antipodes",
+        "BanditRL.OnlineLower.fixed_size_dual"
+      ],
+      "source_theorems": [
+        {
+          "label": "Opposite points",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "\\|v\\|=U,\\quad\\|v-(-v)\\|=2U",
+          "fallback": "There is a vector of norm U distinct from its negative, at distance 2U from it.",
+          "plain": "There is a vector of norm U distinct from its negative, at distance 2U from it.",
+          "relationship": "Choose a vector on the sphere. The difference is twice that vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive length U in a nontrivial real normed space. A deterministic player responds to earlier linear functionals and may act anywhere. We may choose the direction of one comparator of norm U.",
+            "assumptions": "Use a nontrivial real normed space.",
+            "parameters": "Fix any U > 0.",
+            "guarantee": "There is a vector of norm U distinct from its negative, at distance 2U from it.",
+            "evaluation": "Why can we use just two points on the sphere?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "In a space containing only zero there is no point of positive norm."
+          }
+        },
+        {
+          "label": "Fixed size, free direction",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{2}UL\\sqrt n",
+          "fallback": "A path of losses of dual norm L over the first n rounds and a comparator of norm exactly U achieve this bound.",
+          "plain": "A path of losses of dual norm L over the first n rounds and a comparator of norm exactly U achieve this bound.",
+          "relationship": "Use the two-point witness and the separation of opposite points.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive length U in a nontrivial real normed space. A deterministic player responds to earlier linear functionals and may act anywhere. We may choose the direction of one comparator of norm U.",
+            "assumptions": "Take any deterministic player on dual histories in a nontrivial real normed space.",
+            "parameters": "Use U > 0, L ≥ 0 and any natural horizon n.",
+            "guarantee": "A path of losses of dual norm L over the first n rounds and a comparator of norm exactly U achieve this bound.",
+            "evaluation": "Why can we use just two points on the sphere?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No restriction on the norm of the actions enters this argument."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The sign matters even in one dimension",
+        "intro": "Suppose the player starts at 0, U = 3 and the first loss has slope 2. Either comparison point is three units from the origin.",
+        "steps": [
+          {
+            "title": "Pay at zero",
+            "detail": "The played loss vanishes.",
+            "math": "g_0(0)=0",
+            "fallback": "One round is enough to see the choice."
+          },
+          {
+            "title": "Try the positive point",
+            "detail": "At y = 3 the comparison loss is positive.",
+            "math": "R_1(3)=0-6=-6",
+            "fallback": "This direction favors the player."
+          },
+          {
+            "title": "Try the opposite point",
+            "detail": "At y = −3 the comparison loss is negative.",
+            "math": "R_1(-3)=0-(-6)=6",
+            "fallback": "This direction gives a positive lower bound."
+          }
+        ],
+        "takeaway": "The same length can give very different regret in two directions.",
+        "boundary": "The example fixes the initial action at zero. The theorem constructs a path for each given player, including players that start elsewhere."
+      },
+      "proof_bridge": {
+        "title": "Insert twice the radius into the endpoint estimate",
+        "summary": "The endpoint lemma does not require the actions to lie in the segment between the two comparison points.",
+        "steps": [
+          {
+            "title": "Choose endpoints",
+            "detail": "Both candidates have the prescribed norm.",
+            "math": "y\\in\\{v,-v\\}",
+            "fallback": "After the path is selected one endpoint suffices."
+          },
+          {
+            "title": "Use the separation",
+            "detail": "The bound for endpoints a distance 2U apart applies.",
+            "math": "R_n(y)\\ge\\tfrac{\\sqrt2}{4}L(2U)\\sqrt n",
+            "fallback": "Every loss on the prefix has dual norm L."
+          },
+          {
+            "title": "Collect constants",
+            "detail": "Combine the two and the four.",
+            "math": "R_n(y)\\ge\\tfrac{\\sqrt2}{2}UL\\sqrt n",
+            "fallback": "The numerical coefficient exceeds one half."
+          }
+        ],
+        "boundary": "The witness may depend on the strategy and horizon. This result chooses a direction and does not guarantee a bound for a comparator specified in advance."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "Theorem 5.1 and the linear game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 51 / PDF p. 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "sections": "The endpoint proof and Remarks 5.2 and 5.3"
+        }
+      ]
+    },
+    {
+      "slug": "online-fixed-comparator",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 59 / PDF p. 71",
+        "pdf_page": 71,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 5.1, a prescribed comparator norm"
+      },
+      "notation": [
+        {
+          "term": "U",
+          "meaning": "The norm of the comparator, fixed before the loss sequence."
+        },
+        {
+          "term": "y",
+          "meaning": "One comparison point, with direction free."
+        },
+        {
+          "term": "ℓₜ",
+          "meaning": "A convex function on the whole space."
+        },
+        {
+          "term": "Rₙ(y)",
+          "meaning": "The sum of played losses minus the sum at y."
+        }
+      ],
+      "algorithm": {
+        "title": "Construct a difficult instance for the given player",
+        "kind": "a prescribed comparator norm",
+        "steps": [
+          {
+            "title": "Pass earlier linear functions to B",
+            "detail": "Build the linear-history player using complete past functions.",
+            "math": "A_t(g_{<t})=B_t(\\ell_{<t})",
+            "fallback": "The current loss does not enter this computation."
+          },
+          {
+            "title": "Choose a path and a direction",
+            "detail": "Use the opposite points to find linear losses and a comparator.",
+            "math": "\\|y\\|=U,\\quad\\|g_t\\|_*=L\\quad(t<n)",
+            "fallback": "Every loss on the observed prefix meets the budget."
+          },
+          {
+            "title": "Return the functions",
+            "detail": "Use each linear functional on the whole space.",
+            "math": "\\ell_t(x)=g_t(x)",
+            "fallback": "The same actions incur the same total regret."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.problem_5_1"
+      ],
+      "source_theorems": [
+        {
+          "label": "Problem 5.1",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "R_n(y)\\ge \\tfrac12\\|y\\|L\\sqrt n",
+          "fallback": "Some comparator of norm U and some sequence of globally convex L-Lipschitz losses on the first n rounds force this regret for the given player.",
+          "plain": "Some comparator of norm U and some sequence of globally convex L-Lipschitz losses on the first n rounds force this regret for the given player.",
+          "relationship": "Apply the fixed-size witness to the induced player. Convert the path to functions and use the exact equality of actions.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On a nontrivial real normed space a deterministic strategy B reads full past loss functions. For a positive horizon n and radius U, the adversary may choose convex losses with global Lipschitz bound L ≥ 0 and a comparator y of norm U.",
+            "assumptions": "Use a nontrivial real normed space and any deterministic strategy acting on all earlier loss functions. Actions need not be bounded.",
+            "parameters": "Assume U > 0, L ≥ 0 and n > 0. The witnesses can depend on all three and on the strategy.",
+            "guarantee": "Some comparator of norm U and some sequence of globally convex L-Lipschitz losses on the first n rounds force this regret for the given player.",
+            "evaluation": "What can depend on the strategy and what has to be fixed before play?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The direction is free. In Euclidean space take dimension at least one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A numerical lower bound in the Euclidean plane",
+        "intro": "Fix a deterministic player in two dimensions. Set U = 3, L = 2 and n = 4. The player can know all three numbers.",
+        "steps": [
+          {
+            "title": "Choose the size",
+            "detail": "Some direction on the circle will serve as the comparator.",
+            "math": "\\|y\\|_2=3",
+            "fallback": "Its length cannot be reduced."
+          },
+          {
+            "title": "Evaluate the stronger estimate",
+            "detail": "Insert the three parameters into the linear bound.",
+            "math": "\\tfrac{\\sqrt2}{2}\\,3\\cdot2\\sqrt4=6\\sqrt2",
+            "fallback": "The constructed path achieves at least this much regret."
+          },
+          {
+            "title": "Read the exercise constant",
+            "detail": "Use the weaker bound requested in the exercise.",
+            "math": "\\tfrac12\\,3\\cdot2\\sqrt4=6",
+            "fallback": "The comparator is unchanged."
+          }
+        ],
+        "takeaway": "The exercise is satisfied with the same loss functions and the same comparison point.",
+        "boundary": "The comparator need not minimize total loss over the whole space. A positive radius requires positive dimension in Euclidean space."
+      },
+      "proof_bridge": {
+        "title": "Track the actual play of B",
+        "summary": "The two losses evaluated at each round agree under the history conversion, for both the chosen action and the comparator.",
+        "steps": [
+          {
+            "title": "Check convexity and slope",
+            "detail": "Use the linear loss on every point of the space.",
+            "math": "|\\ell_t(x)-\\ell_t(z)|\\le L\\|x-z\\|",
+            "fallback": "Linearity also implies convexity."
+          },
+          {
+            "title": "Match the regrets",
+            "detail": "The sequence of actions is identical on these inputs.",
+            "math": "R_n(B,\\ell,y)=R_n(A,g,y)",
+            "fallback": "There is no optimization over a different strategy."
+          },
+          {
+            "title": "Use nonnegativity",
+            "detail": "The coefficient can be weakened when all factors are nonnegative.",
+            "math": "R_n(y)\\ge\\tfrac12\\|y\\|L\\sqrt n",
+            "fallback": "The witness is unchanged when the lower bound is weakened."
+          }
+        ],
+        "boundary": "The claim is deterministic, with a possibly different path for each player and horizon. Remark 5.3 discusses a separate expected-regret question for randomized players."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "Theorem 5.1 and the linear game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 51 / PDF p. 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "sections": "The endpoint proof and Remarks 5.2 and 5.3"
+        }
+      ]
     }
   ]
 }

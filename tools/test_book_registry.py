@@ -100,6 +100,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-comparison-log", "online-comparison-scale", "online-rescaled-bounds",
     "online-asymptotic-window", "online-scalar-ceilings", "online-scalar-value",
     "online-dual-play", "online-dual-endpoints", "online-dual-lower",
+    "online-dual-losses", "online-antipodes", "online-fixed-comparator",
     "online-kt-coordinate", "online-linearization", "online-lipschitz",
     "online-magnitude-direction", "online-kt-counterexample", "online-kt-rate", "online-minorant", "online-mixed", "online-quantile", "online-betting-reduction", "online-kt-advice", "online-paced-betting", "online-paced-oco", "online-ray-reduction", "online-sleeping-reduction", "online-skipping-kt", "online-sleeping-kt", "online-countable-kt", "online-normal-cone", "online-ogd", "online-optimal-step",
     "online-optimality", "online-osd", "online-osd-policy", "online-support-growth", "online-strong-monotonicity", "online-strong-attainment",
@@ -5638,6 +5639,29 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-dual-lower", (
                 "dual_compact_witness", "problem_5_2",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_prescribed_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-dual-losses", (
+                "dual_convex_loss", "dual_lipschitz_loss", "loss_to_dual_play",
+                "lossToDual",
+            )),
+            ("online-antipodes", (
+                "normed_antipodes", "fixed_size_dual",
+            )),
+            ("online-fixed-comparator", (
+                "problem_5_1",
             )),
         ):
             chapter = "teaching:" + slug

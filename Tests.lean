@@ -990,3 +990,6 @@ import Tests.OnlineScalarValue
 import Tests.OnlineDualPlay
 import Tests.OnlineDualEndpoints
 import Tests.OnlineDualLower
+import Tests.OnlineDualLosses
+import Tests.OnlineAntipodes
+import Tests.OnlineFixedComparator

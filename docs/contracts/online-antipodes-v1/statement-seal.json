@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 5.1, two opposite comparators, printed p. 59 / PDF p. 71",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=71"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a positive length U in a nontrivial real normed space. A deterministic player responds to earlier linear functionals and may act anywhere. We may choose the direction of one comparator of norm U.",
+    "A vector and its negative are distinct for positive radius. The witness also works at zero rounds."
+  ],
+  "representation": [
+    "The witness may depend on the strategy and horizon. This result chooses a direction and does not guarantee a bound for a comparator specified in advance.",
+    "Each point is an available comparator. Neither point restricts the possible actions."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.normed_antipodes": {
+      "header": "theorem normed_antipodes {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]\n    (U : ℝ) (hU : 0 < U) :\n    ∃ v : E, ‖v‖ = U ∧ v ≠ -v ∧ ‖v - -v‖ = 2*U",
+      "sha256": "6a38e115f73756e91ef26593682fd1f63a70a143c1bdc1fe2650331323b89274"
+    },
+    "BanditRL.OnlineLower.fixed_size_dual": {
+      "header": "theorem fixed_size_dual {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (U L : ℝ) (hU : 0 < U) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E →L[ℝ] ℝ, (∀ t < n, ‖g t‖ = L) ∧ ∃ y : E, ‖y‖ = U ∧\n      Real.sqrt 2 * U * L * Real.sqrt (n:ℝ) / 2 ≤ comparatorRegret (fun t x => g t x) (dualPlay A g) y n",
+      "sha256": "9d3e8711b102630d237981c3d531f24204f5cdbb2f970e6a9722d4588d980a6c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineAntipodes.lean": "542b94992feed82f635e9938175e9f49688b59e5da9b35e0cb81808085e3355d"
+  },
+  "blind_packet_sha256": "1d13c31f8f88030010640cb29deb0d8d99a576c38269660984344d0a649604bc",
+  "packet_digests": [
+    "1d13c31f8f88030010640cb29deb0d8d99a576c38269660984344d0a649604bc"
+  ],
+  "reviewed_statement": "theorem normed_antipodes {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]\n    (U : ℝ) (hU : 0 < U) :\n    ∃ v : E, ‖v‖ = U ∧ v ≠ -v ∧ ‖v - -v‖ = 2*U\n\ntheorem fixed_size_dual {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (U L : ℝ) (hU : 0 < U) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E →L[ℝ] ℝ, (∀ t < n, ‖g t‖ = L) ∧ ∃ y : E, ‖y‖ = U ∧\n      Real.sqrt 2 * U * L * Real.sqrt (n:ℝ) / 2 ≤ comparatorRegret (fun t x => g t x) (dualPlay A g) y n",
+  "correspondence": "The stronger coefficient comes directly from the shared sign argument."
+}

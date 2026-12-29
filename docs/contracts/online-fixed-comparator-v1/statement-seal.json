@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 5.1, a prescribed comparator norm, printed p. 59 / PDF p. 71",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=71"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On a nontrivial real normed space a deterministic strategy B reads full past loss functions. For a positive horizon n and radius U, the adversary may choose convex losses with global Lipschitz bound L ≥ 0 and a comparator y of norm U.",
+    "The length is prescribed before constructing the difficult instance. The direction is selected as part of that instance."
+  ],
+  "representation": [
+    "The claim is deterministic, with a possibly different path for each player and horizon. Remark 5.3 discusses a separate expected-regret question for randomized players.",
+    "The player sees every earlier loss as a whole function. All first n losses must satisfy the conditions, including the last loss, which arrives after the last decision."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.problem_5_1": {
+      "header": "theorem problem_5_1 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]\n    (B : (t : ℕ) → (Fin t → (E → ℝ)) → E) (U : ℝ) (hU : 0 < U) (L : ℝ≥0)\n    (n : ℕ) (_hn : 0 < n) :\n    ∃ y : E, ‖y‖ = U ∧ ∃ loss : ℕ → E → ℝ,\n      (∀ t < n, ConvexOn ℝ Set.univ (loss t) ∧ LipschitzWith L (loss t)) ∧\n      (1/2 : ℝ) * ‖y‖ * (L:ℝ) * Real.sqrt (n:ℝ) ≤\n        comparatorRegret loss (fun t => B t (fun i => loss i.val)) y n",
+      "sha256": "af1cb1001d43f0ab230415f485278cc972db2838b76a3e859437c132f798972f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFixedComparator.lean": "2bccd463b42953f94d13077b52a29180dec4fb7141f64ee83d679ea5de7a839c"
+  },
+  "blind_packet_sha256": "1d13c31f8f88030010640cb29deb0d8d99a576c38269660984344d0a649604bc",
+  "packet_digests": [
+    "1d13c31f8f88030010640cb29deb0d8d99a576c38269660984344d0a649604bc"
+  ],
+  "reviewed_statement": "theorem problem_5_1 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]\n    (B : (t : ℕ) → (Fin t → (E → ℝ)) → E) (U : ℝ) (hU : 0 < U) (L : ℝ≥0)\n    (n : ℕ) (_hn : 0 < n) :\n    ∃ y : E, ‖y‖ = U ∧ ∃ loss : ℕ → E → ℝ,\n      (∀ t < n, ConvexOn ℝ Set.univ (loss t) ∧ LipschitzWith L (loss t)) ∧\n      (1/2 : ℝ) * ‖y‖ * (L:ℝ) * Real.sqrt (n:ℝ) ≤\n        comparatorRegret loss (fun t => B t (fun i => loss i.val)) y n",
+  "correspondence": "Problem 5.1 follows for deterministic play in every nontrivial real normed space, including every positive-dimensional Euclidean space."
+}

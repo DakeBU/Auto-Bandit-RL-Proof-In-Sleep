@@ -56754,6 +56754,114 @@
       "dependencies": [
         "BanditRL.OnlineLower.dual_compact_witness"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_convex_loss",
+      "title": "Global convexity",
+      "chapter": "online-dual-losses",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every continuous linear functional is convex on the whole space.",
+      "math": "g(ax+by)=ag(x)+bg(y)",
+      "intuition": "Convex combinations are preserved exactly.",
+      "why": "Feed the earlier functionals to the original player as whole functions. The actions agree at every round. If every dual norm is at most L, the resulting losses are convex and globally L-Lipschitz.",
+      "position": "Global convexity",
+      "proof_idea": "Convex combinations are preserved exactly.",
+      "lean_notes": "The displayed identity illustrates convexity for nonnegative a and b with sum one.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_lipschitz_loss",
+      "title": "Global slope",
+      "chapter": "online-dual-losses",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A continuous linear functional with dual norm at most L is globally L-Lipschitz.",
+      "math": "|g(x)-g(y)|\\le L\\|x-y\\|",
+      "intuition": "Estimate evaluation on the difference by the operator norm.",
+      "why": "Feed the earlier functionals to the original player as whole functions. The actions agree at every round. If every dual norm is at most L, the resulting losses are convex and globally L-Lipschitz.",
+      "position": "Global slope",
+      "proof_idea": "Estimate evaluation on the difference by the operator norm.",
+      "lean_notes": "This also includes the zero functional.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.loss_to_dual_play",
+      "title": "Same action",
+      "chapter": "online-dual-losses",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The player induced from B chooses exactly the action that B would choose on the earlier functions.",
+      "math": "A_t(g_{<t})=B_t(\\ell_{<t})",
+      "intuition": "Unfold the history conversion and the definition of the play.",
+      "why": "Feed the earlier functionals to the original player as whole functions. The actions agree at every round. If every dual norm is at most L, the resulting losses are convex and globally L-Lipschitz.",
+      "position": "Same action",
+      "proof_idea": "Unfold the history conversion and the definition of the play.",
+      "lean_notes": "A list of functionals supplies all values of each previous function.",
+      "dependencies": [
+        "BanditRL.OnlineLower.lossToDual",
+        "BanditRL.OnlineLower.dualPlay"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.normed_antipodes",
+      "title": "Opposite points",
+      "chapter": "online-antipodes",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a vector of norm U distinct from its negative, at distance 2U from it.",
+      "math": "\\|v\\|=U,\\quad\\|v-(-v)\\|=2U",
+      "intuition": "Choose a vector on the sphere. The difference is twice that vector.",
+      "why": "Two opposite points have the same norm and are twice that norm apart. They yield a large regret against one comparator without imposing a constraint on the player.",
+      "position": "Opposite points",
+      "proof_idea": "Choose a vector on the sphere. The difference is twice that vector.",
+      "lean_notes": "In a space containing only zero there is no point of positive norm.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.fixed_size_dual",
+      "title": "Fixed size, free direction",
+      "chapter": "online-antipodes",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A path of losses of dual norm L over the first n rounds and a comparator of norm exactly U achieve this bound.",
+      "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{2}UL\\sqrt n",
+      "intuition": "Use the two-point witness and the separation of opposite points.",
+      "why": "Two opposite points have the same norm and are twice that norm apart. They yield a large regret against one comparator without imposing a constraint on the player.",
+      "position": "Fixed size, free direction",
+      "proof_idea": "Use the two-point witness and the separation of opposite points.",
+      "lean_notes": "No restriction on the norm of the actions enters this argument.",
+      "dependencies": [
+        "BanditRL.OnlineLower.normed_antipodes",
+        "BanditRL.OnlineLower.dual_endpoint_witness"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.problem_5_1",
+      "title": "Problem 5.1",
+      "chapter": "online-fixed-comparator",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Some comparator of norm U and some sequence of globally convex L-Lipschitz losses on the first n rounds force this regret for the given player.",
+      "math": "R_n(y)\\ge \\tfrac12\\|y\\|L\\sqrt n",
+      "intuition": "Apply the fixed-size witness to the induced player. Convert the path to functions and use the exact equality of actions.",
+      "why": "Construct linear losses that are valid convex losses for the original player. One comparator of the required length makes regret at least half the product of the radius, slope bound and square root of time.",
+      "position": "Problem 5.1",
+      "proof_idea": "Apply the fixed-size witness to the induced player. Convert the path to functions and use the exact equality of actions.",
+      "lean_notes": "The direction is free. In Euclidean space take dimension at least one.",
+      "dependencies": [
+        "BanditRL.OnlineLower.lossToDual",
+        "BanditRL.OnlineLower.fixed_size_dual",
+        "BanditRL.OnlineLower.dual_convex_loss",
+        "BanditRL.OnlineLower.dual_lipschitz_loss",
+        "BanditRL.OnlineLower.loss_to_dual_play"
+      ]
     }
   ]
 }
