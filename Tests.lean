@@ -996,3 +996,6 @@ import Tests.OnlineFixedComparator
 import Tests.CircleGeometry
 import Tests.CircleSign
 import Tests.CircleEnergy
+import Tests.CircleHistory
+import Tests.CircleContinuity
+import Tests.CircleTransport

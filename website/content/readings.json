@@ -164782,6 +164782,603 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-circle-history",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on the probability of a sign history"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "Past signs stored newest first."
+        },
+        {
+          "term": "b :: h",
+          "meaning": "An extra sign b at the front."
+        },
+        {
+          "term": "p(h)",
+          "meaning": "Probability of the entire history."
+        },
+        {
+          "term": "t",
+          "meaning": "Number of observations already made."
+        }
+      ],
+      "algorithm": {
+        "title": "Extend a history by one observation",
+        "kind": "the probability of a sign history",
+        "steps": [
+          {
+            "title": "Begin with no signs",
+            "detail": "The empty history has full mass.",
+            "math": "p([])=1",
+            "fallback": "No action has been rewarded yet."
+          },
+          {
+            "title": "Choose from the old list",
+            "detail": "Use A(h) to evaluate the conditional reward mean.",
+            "math": "u_h=u(A(h),\\theta)",
+            "fallback": "The next sign is still unknown."
+          },
+          {
+            "title": "Multiply the probabilities",
+            "detail": "Place the observed sign at the front.",
+            "math": "p(b::h)=p(h)q_b(h)",
+            "fallback": "The rule may now adapt to the longer list."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angular_mass_pos",
+        "BanditRLProof.RL.AngularLower.angular_mass_split",
+        "BanditRLProof.RL.AngularLower.angular_mass_one",
+        "BanditRLProof.RL.AngularLower.angular_distribution"
+      ],
+      "source_theorems": [
+        {
+          "label": "Every path is possible",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "p(h)>0",
+          "fallback": "Every finite sign history has positive mass.",
+          "plain": "Every finite sign history has positive mass.",
+          "relationship": "Start with one and multiply positive branch probabilities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed deterministic rule A chooses angles from the signs already observed. Store the most recent sign first. Given parameter θ, write p(h) for the probability of the finite history h and qᵦ(h) for the conditional probability of the next sign b.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Fix A, θ and a finite list h.",
+            "guarantee": "Every finite sign history has positive mass.",
+            "evaluation": "At which history is the action used to price the next sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All histories are evaluated using the same rule."
+          }
+        },
+        {
+          "label": "Two children",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "p(-::h)+p(+::h)=p(h)",
+          "fallback": "The two one-step extensions have total mass equal to the original mass.",
+          "plain": "The two one-step extensions have total mass equal to the original mass.",
+          "relationship": "Factor out p(h) and add the two weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed deterministic rule A chooses angles from the signs already observed. Store the most recent sign first. Given parameter θ, write p(h) for the probability of the finite history h and qᵦ(h) for the conditional probability of the next sign b.",
+            "assumptions": "There is no separate positivity assumption.",
+            "parameters": "Use the same parent h for both signs.",
+            "guarantee": "The two one-step extensions have total mass equal to the original mass.",
+            "evaluation": "At which history is the action used to price the next sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebra uses only the sum of the sign weights."
+          }
+        },
+        {
+          "label": "Normalization at every length",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_{|h|=t}p(h)=1",
+          "fallback": "The mass summed over all lists of any given length equals one.",
+          "plain": "The mass summed over all lists of any given length equals one.",
+          "relationship": "Split the finite vector sum by the latest sign and use the two-child identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed deterministic rule A chooses angles from the signs already observed. Store the most recent sign first. Given parameter θ, write p(h) for the probability of the finite history h and qᵦ(h) for the conditional probability of the next sign b.",
+            "assumptions": "Take a fixed action rule and parameter.",
+            "parameters": "The length t is a natural number.",
+            "guarantee": "The mass summed over all lists of any given length equals one.",
+            "evaluation": "At which history is the action used to price the next sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The counting argument also works at length zero."
+          }
+        },
+        {
+          "label": "A finite distribution",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "p(h)\\ge0,\\quad \\sum_{|h|=t}p(h)=1",
+          "fallback": "The weights on the full finite set of length-t histories form a probability distribution.",
+          "plain": "The weights on the full finite set of length-t histories form a probability distribution.",
+          "relationship": "Combine positivity with normalization.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A fixed deterministic rule A chooses angles from the signs already observed. Store the most recent sign first. Given parameter θ, write p(h) for the probability of the finite history h and qᵦ(h) for the conditional probability of the next sign b.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Fix A and θ and a natural length t.",
+            "guarantee": "The weights on the full finite set of length-t histories form a probability distribution.",
+            "evaluation": "At which history is the action used to price the next sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The shared finite distribution definition is used on histories."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions with different preferred signs",
+        "intro": "Take one pair and hidden angle zero. Play angle zero at the first round and π after the first sign.",
+        "steps": [
+          {
+            "title": "Take the positive branch",
+            "detail": "The first conditional mean is one half.",
+            "math": "p([+])=3/4",
+            "fallback": "The new list contains one sign."
+          },
+          {
+            "title": "Update the action",
+            "detail": "The second mean is minus one half.",
+            "math": "q_-([+])=3/4",
+            "fallback": "A negative sign is now more likely."
+          },
+          {
+            "title": "Store the latest sign first",
+            "detail": "The list [−,+] means positive first, then negative.",
+            "math": "p([-,+])=(3/4)^2=9/16",
+            "fallback": "Both probabilities use the correct earlier list."
+          }
+        ],
+        "takeaway": "A path probability is a product of successive conditional probabilities.",
+        "boundary": "The action on the second round may depend on the first sign. Identical marginal laws are not needed."
+      },
+      "proof_bridge": {
+        "title": "Sum over all children",
+        "summary": "Each path of length t + 1 comes from exactly one shorter history and one new sign.",
+        "steps": [
+          {
+            "title": "Fix the parent",
+            "detail": "Both children use the same conditional mean.",
+            "math": "q_+(h)+q_-(h)=1",
+            "fallback": "The split preserves the full parent mass."
+          },
+          {
+            "title": "Regroup the paths",
+            "detail": "Add the two children of every parent.",
+            "math": "\\sum_{b}p(b::h)=p(h)",
+            "fallback": "The latest sign is the index that disappears."
+          },
+          {
+            "title": "Repeat to the root",
+            "detail": "The shorter sum equals one by induction.",
+            "math": "\\sum_{|h|=t}p(h)=1",
+            "fallback": "This also covers length zero."
+          }
+        ],
+        "boundary": "The calculation gives a finite probability distribution for each length. The observed signs need not be independent."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-circle-continuity",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on continuity at a fixed history"
+      },
+      "notation": [
+        {
+          "term": "θ",
+          "meaning": "Vector of hidden angles."
+        },
+        {
+          "term": "u",
+          "meaning": "The conditional mean at a fixed action."
+        },
+        {
+          "term": "Sⱼ(h)",
+          "meaning": "The score for parameter coordinate j."
+        },
+        {
+          "term": "qᵦ",
+          "meaning": "Conditional sign probability."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the history visible throughout the calculation",
+        "kind": "continuity at a fixed history",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "There is no contribution before the first sign.",
+            "math": "S_j([])=0",
+            "fallback": "The empty mass is one."
+          },
+          {
+            "title": "Read the derivative",
+            "detail": "At each prefix h the action is fixed when θ varies.",
+            "math": "v_j=\\sin(A(h)_j-\\theta_j)/(2m)",
+            "fallback": "This is continuous in θ."
+          },
+          {
+            "title": "Extend the list",
+            "detail": "Add the increment for the sign at the front.",
+            "math": "S_j(b::h)=S_j(h)+J_{b,j}",
+            "fallback": "Use the parent action in J."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.continuous_circle",
+        "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+        "BanditRLProof.RL.AngularLower.angular_score_continuous"
+      ],
+      "source_theorems": [
+        {
+          "label": "Continuous mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\theta\\mapsto u(a,\\theta)",
+          "fallback": "The reward mean is continuous in the vector of hidden angles for any fixed action.",
+          "plain": "The reward mean is continuous in the vector of hidden angles for any fixed action.",
+          "relationship": "Compose each coordinate projection with a shifted cosine and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the rule A and the realized sign list h. The list stores the newest sign first, so earlier chronological prefixes appear as suffixes of this list. The action on each such history is fixed while θ varies. The coordinate score Sⱼ(h) is the sum of its sign increments.",
+            "assumptions": "No positivity premise is required.",
+            "parameters": "Fix any action vector a.",
+            "guarantee": "The reward mean is continuous in the vector of hidden angles for any fixed action.",
+            "evaluation": "Why does adaptation leave the mean at each fixed prefix continuous?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scaling factor is fixed."
+          }
+        },
+        {
+          "label": "Continuous likelihood",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\theta\\mapsto p_\\theta(h)",
+          "fallback": "The probability of a given history is continuous in θ.",
+          "plain": "The probability of a given history is continuous in θ.",
+          "relationship": "Use the continuous mean to multiply the earlier mass by a continuous sign weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the rule A and the realized sign list h. The list stores the newest sign first, so earlier chronological prefixes appear as suffixes of this list. The action on each such history is fixed while θ varies. The coordinate score Sⱼ(h) is the sum of its sign increments.",
+            "assumptions": "Fix the rule A and one finite history.",
+            "parameters": "The entire parameter vector can vary.",
+            "guarantee": "The probability of a given history is continuous in θ.",
+            "evaluation": "Why does adaptation leave the mean at each fixed prefix continuous?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An empty history gives a constant."
+          }
+        },
+        {
+          "label": "Continuous score",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\theta\\mapsto S_j(h;\\theta)",
+          "fallback": "Every coordinate of the score of a fixed list is continuous in the hidden angles.",
+          "plain": "Every coordinate of the score of a fixed list is continuous in the hidden angles.",
+          "relationship": "Check the two denominators at every update and add the continuous increments.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the rule A and the realized sign list h. The list stores the newest sign first, so earlier chronological prefixes appear as suffixes of this list. The action on each such history is fixed while θ varies. The coordinate score Sⱼ(h) is the sum of its sign increments.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Choose an index j, a rule and a history.",
+            "guarantee": "Every coordinate of the score of a fixed list is continuous in the hidden angles.",
+            "evaluation": "Why does adaptation leave the mean at each fixed prefix continuous?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selected sign is held fixed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative sign at a quarter turn",
+        "intro": "Take m = 1, A([]) = π/2 and θ = 0. Consider the history consisting of one negative sign.",
+        "steps": [
+          {
+            "title": "Evaluate the bias",
+            "detail": "At zero the cosine gives zero mean.",
+            "math": "u=\\tfrac12\\cos(\\pi/2)=0",
+            "fallback": "The sign has probability one half."
+          },
+          {
+            "title": "Evaluate the derivative",
+            "detail": "The sine equals one.",
+            "math": "v=\\tfrac12\\sin(\\pi/2)=1/2",
+            "fallback": "This derivative is with respect to the hidden angle."
+          },
+          {
+            "title": "Read the negative score",
+            "detail": "The minus branch contributes a negative increment.",
+            "math": "S([-])=-v/(1-u)=-1/2",
+            "fallback": "At nearby θ the denominator also stays positive."
+          }
+        ],
+        "takeaway": "The list is fixed even though its probability changes with the parameter.",
+        "boundary": "This calculation does not couple sample paths drawn under two different parameters."
+      },
+      "proof_bridge": {
+        "title": "Build continuity by induction",
+        "summary": "The mass is updated by multiplication and the score by addition.",
+        "steps": [
+          {
+            "title": "Control the mean",
+            "detail": "Each summand is a cosine of a shifted coordinate.",
+            "math": "\\theta\\mapsto u(a,\\theta)",
+            "fallback": "A finite sum of continuous functions is continuous."
+          },
+          {
+            "title": "Multiply the mass",
+            "detail": "Each sign weight is affine in the mean.",
+            "math": "p(b::h)=p(h)q_b(h)",
+            "fallback": "The two factors depend continuously on the parameter."
+          },
+          {
+            "title": "Check the quotients",
+            "detail": "The mean range keeps both denominators away from zero.",
+            "math": "1\\pm u\\ge 1/2",
+            "fallback": "The new term in the score is continuous."
+          }
+        ],
+        "boundary": "Continuity of the score justifies later integration. Differentiating the likelihood is a separate identity."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-circle-transport",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on a periodic likelihood identity"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "The selected hidden angle."
+        },
+        {
+          "term": "p",
+          "meaning": "The likelihood of the given history."
+        },
+        {
+          "term": "S",
+          "meaning": "Coordinate score on that history."
+        },
+        {
+          "term": "a",
+          "meaning": "The chosen coordinate after that history."
+        }
+      ],
+      "algorithm": {
+        "title": "Vary just one angle",
+        "kind": "a periodic likelihood identity",
+        "steps": [
+          {
+            "title": "Hold the rest fixed",
+            "detail": "Change only coordinate j of the parameter vector.",
+            "math": "\\theta_j=z",
+            "fallback": "Every historical action is fixed."
+          },
+          {
+            "title": "Differentiate the path probability",
+            "detail": "Apply the one-sign product rule at every update.",
+            "math": "p'(z)=p(z)S(z)",
+            "fallback": "The empty list has derivative zero."
+          },
+          {
+            "title": "Compare the endpoints",
+            "detail": "Each conditional cosine is periodic.",
+            "math": "p(2\\pi)=p(0)",
+            "fallback": "The product has equal endpoint values."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angular_mass_ends",
+        "BanditRLProof.RL.AngularLower.angular_mass_derivative",
+        "BanditRLProof.RL.AngularLower.history_transfer"
+      ],
+      "source_theorems": [
+        {
+          "label": "Endpoint matching",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "p(2\\pi)=p(0)",
+          "fallback": "For any fixed list the likelihood has the same value at the endpoints of a full turn.",
+          "plain": "For any fixed list the likelihood has the same value at the endpoints of a full turn.",
+          "relationship": "Propagate the endpoint equality through each sign weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a coordinate j and a fixed history h. Only the hidden angle z in coordinate j varies over one full turn. Write a for A(h)ⱼ, p(z) for the path probability and S(z) for its coordinate score.",
+            "assumptions": "Fix a coordinate index, a rule and a finite history.",
+            "parameters": "Keep all other angles unchanged.",
+            "guarantee": "For any fixed list the likelihood has the same value at the endpoints of a full turn.",
+            "evaluation": "Why does the score integral enter with a plus sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only one hidden coordinate is varied."
+          }
+        },
+        {
+          "label": "Coordinate likelihood derivative",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "p'(z)=p(z)S(z)",
+          "fallback": "At every real coordinate value the likelihood derivative is the likelihood times its accumulated score.",
+          "plain": "At every real coordinate value the likelihood derivative is the likelihood times its accumulated score.",
+          "relationship": "Use the weighted derivative formula and the derivative of the cosine mean at the earlier history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a coordinate j and a fixed history h. Only the hidden angle z in coordinate j varies over one full turn. Write a for A(h)ⱼ, p(z) for the path probability and S(z) for its coordinate score.",
+            "assumptions": "Assume m > 0.",
+            "parameters": "Fix A, a list h, index j and coordinate value z.",
+            "guarantee": "At every real coordinate value the likelihood derivative is the likelihood times its accumulated score.",
+            "evaluation": "Why does the score integral enter with a plus sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both factors use the same updated parameter."
+          }
+        },
+        {
+          "label": "Transfer an integral",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int\\cos(a-z)p=\\int\\sin(a-z)pS",
+          "fallback": "Over one full turn the cosine integral with likelihood weight equals the sine integral with likelihood times score.",
+          "plain": "Over one full turn the cosine integral with likelihood weight equals the sine integral with likelihood times score.",
+          "relationship": "The boundary term vanishes by periodicity. Insert the coordinate derivative of the mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a coordinate j and a fixed history h. Only the hidden angle z in coordinate j varies over one full turn. Write a for A(h)ⱼ, p(z) for the path probability and S(z) for its coordinate score.",
+            "assumptions": "Take m > 0 and a fixed rule and history.",
+            "parameters": "Use coordinate j and hold the other angles fixed.",
+            "guarantee": "Over one full turn the cosine integral with likelihood weight equals the sine integral with likelihood times score.",
+            "evaluation": "Why does the score integral enter with a plus sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both integrals use the unnormalized interval from 0 to 2π."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The two integrals for an empty history",
+        "intro": "With h empty, the probability is constant and the score is zero. Choose a fixed a.",
+        "steps": [
+          {
+            "title": "Use the fixed weight",
+            "detail": "No sign has arrived.",
+            "math": "p(z)=1,\\qquad S(z)=0",
+            "fallback": "The score integral vanishes pointwise."
+          },
+          {
+            "title": "Check the cosine side",
+            "detail": "Integrate over a complete period.",
+            "math": "\\int_0^{2\\pi}\\cos(a-z)\\,dz=0",
+            "fallback": "The integrand itself need not vanish."
+          },
+          {
+            "title": "Compare the boundary values",
+            "detail": "The sine takes equal values at the two ends.",
+            "math": "\\sin(a-2\\pi)=\\sin a",
+            "fallback": "The two integrals agree."
+          }
+        ],
+        "takeaway": "An equality of integrals does not require pointwise equality.",
+        "boundary": "For a nonempty history the derivative can contribute to the integral. The plus sign in the identity does not imply the value is positive. With one angle, one negative sign and both actions zero, both integrals equal −π/4."
+      },
+      "proof_bridge": {
+        "title": "Compute the boundary term explicitly",
+        "summary": "Use Lebesgue integration over the interval from 0 to 2π. Both the mass and the score are continuous.",
+        "steps": [
+          {
+            "title": "Differentiate the sine",
+            "detail": "The hidden angle enters with a minus sign.",
+            "math": "(\\sin(a-z))'=-\\cos(a-z)",
+            "fallback": "Moving this term to the other side will reverse its sign."
+          },
+          {
+            "title": "Integrate the product derivative",
+            "detail": "Periodicity makes the difference at the endpoints zero.",
+            "math": "[\\sin(a-z)p(z)]_0^{2\\pi}=0",
+            "fallback": "The integral of the derivative is zero."
+          },
+          {
+            "title": "Use the score identity",
+            "detail": "Substitute the derivative of the mass.",
+            "math": "\\int\\cos(a-z)p=\\int\\sin(a-z)pS",
+            "fallback": "Both integrals are over the same full turn."
+          }
+        ],
+        "boundary": "This equality holds for one fixed history and one coordinate. Later arguments sum over histories and integrate the other coordinates."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

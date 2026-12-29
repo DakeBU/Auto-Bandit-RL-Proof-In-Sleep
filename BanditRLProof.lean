@@ -1609,3 +1609,6 @@ import BanditRLProof.OnlineFixedComparator
 import BanditRLProof.RL.CircleGeometry
 import BanditRLProof.RL.CircleSign
 import BanditRLProof.RL.CircleEnergy
+import BanditRLProof.RL.CircleHistory
+import BanditRLProof.RL.CircleContinuity
+import BanditRLProof.RL.CircleTransport

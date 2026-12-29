@@ -57070,6 +57070,204 @@
         "BanditRLProof.RL.AngularLower.circleMean",
         "BanditRLProof.RL.AngularLower.scoreJump"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_mass_pos",
+      "title": "Every path is possible",
+      "chapter": "rl-circle-history",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every finite sign history has positive mass.",
+      "math": "p(h)>0",
+      "intuition": "Start with one and multiply positive branch probabilities.",
+      "why": "Split the mass at each old history between its two children. The rule can change its action after every observation without disturbing total mass.",
+      "position": "Every path is possible",
+      "proof_idea": "Start with one and multiply positive branch probabilities.",
+      "lean_notes": "All histories are evaluated using the same rule.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularMass",
+        "BanditRLProof.RL.AngularLower.circle_mean_abs",
+        "BanditRLProof.RL.AngularLower.sign_chance_pos"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_mass_split",
+      "title": "Two children",
+      "chapter": "rl-circle-history",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The two one-step extensions have total mass equal to the original mass.",
+      "math": "p(-::h)+p(+::h)=p(h)",
+      "intuition": "Factor out p(h) and add the two weights.",
+      "why": "Split the mass at each old history between its two children. The rule can change its action after every observation without disturbing total mass.",
+      "position": "Two children",
+      "proof_idea": "Factor out p(h) and add the two weights.",
+      "lean_notes": "The algebra uses only the sum of the sign weights.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularMass",
+        "BanditRLProof.RL.AngularLower.sign_chance_law"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_mass_one",
+      "title": "Normalization at every length",
+      "chapter": "rl-circle-history",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The mass summed over all lists of any given length equals one.",
+      "math": "\\sum_{|h|=t}p(h)=1",
+      "intuition": "Split the finite vector sum by the latest sign and use the two-child identity.",
+      "why": "Split the mass at each old history between its two children. The rule can change its action after every observation without disturbing total mass.",
+      "position": "Normalization at every length",
+      "proof_idea": "Split the finite vector sum by the latest sign and use the two-child identity.",
+      "lean_notes": "The counting argument also works at length zero.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_mass_split",
+        "BanditRL.OnlineLearning.GuessingLower.sum_vectors_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_distribution",
+      "title": "A finite distribution",
+      "chapter": "rl-circle-history",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The weights on the full finite set of length-t histories form a probability distribution.",
+      "math": "p(h)\\ge0,\\quad \\sum_{|h|=t}p(h)=1",
+      "intuition": "Combine positivity with normalization.",
+      "why": "Split the mass at each old history between its two children. The rule can change its action after every observation without disturbing total mass.",
+      "position": "A finite distribution",
+      "proof_idea": "Combine positivity with normalization.",
+      "lean_notes": "The shared finite distribution definition is used on histories.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_mass_pos",
+        "BanditRLProof.RL.AngularLower.angular_mass_one"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.continuous_circle",
+      "title": "Continuous mean",
+      "chapter": "rl-circle-continuity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The reward mean is continuous in the vector of hidden angles for any fixed action.",
+      "math": "\\theta\\mapsto u(a,\\theta)",
+      "intuition": "Compose each coordinate projection with a shifted cosine and sum.",
+      "why": "The mean, the probability of this list and its score vary continuously with θ. No continuity assumption on the action rule as a function of histories is needed.",
+      "position": "Continuous mean",
+      "proof_idea": "Compose each coordinate projection with a shifted cosine and sum.",
+      "lean_notes": "The scaling factor is fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.circleMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+      "title": "Continuous likelihood",
+      "chapter": "rl-circle-continuity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The probability of a given history is continuous in θ.",
+      "math": "\\theta\\mapsto p_\\theta(h)",
+      "intuition": "Use the continuous mean to multiply the earlier mass by a continuous sign weight.",
+      "why": "The mean, the probability of this list and its score vary continuously with θ. No continuity assumption on the action rule as a function of histories is needed.",
+      "position": "Continuous likelihood",
+      "proof_idea": "Use the continuous mean to multiply the earlier mass by a continuous sign weight.",
+      "lean_notes": "An empty history gives a constant.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.continuous_circle",
+        "BanditRLProof.RL.AngularLower.angularMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_score_continuous",
+      "title": "Continuous score",
+      "chapter": "rl-circle-continuity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every coordinate of the score of a fixed list is continuous in the hidden angles.",
+      "math": "\\theta\\mapsto S_j(h;\\theta)",
+      "intuition": "Check the two denominators at every update and add the continuous increments.",
+      "why": "The mean, the probability of this list and its score vary continuously with θ. No continuity assumption on the action rule as a function of histories is needed.",
+      "position": "Continuous score",
+      "proof_idea": "Check the two denominators at every update and add the continuous increments.",
+      "lean_notes": "The selected sign is held fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularScore",
+        "BanditRLProof.RL.AngularLower.continuous_circle",
+        "BanditRLProof.RL.AngularLower.circle_mean_abs",
+        "BanditRLProof.RL.AngularLower.scoreJump"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_mass_ends",
+      "title": "Endpoint matching",
+      "chapter": "rl-circle-transport",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any fixed list the likelihood has the same value at the endpoints of a full turn.",
+      "math": "p(2\\pi)=p(0)",
+      "intuition": "Propagate the endpoint equality through each sign weight.",
+      "why": "Integration by parts replaces a cosine weighted by probability with a sine weighted by probability times score. The equal endpoint values remove the boundary term.",
+      "position": "Endpoint matching",
+      "proof_idea": "Propagate the endpoint equality through each sign weight.",
+      "lean_notes": "Only one hidden coordinate is varied.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularMass",
+        "BanditRLProof.RL.AngularLower.circle_period_endpoints"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_mass_derivative",
+      "title": "Coordinate likelihood derivative",
+      "chapter": "rl-circle-transport",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At every real coordinate value the likelihood derivative is the likelihood times its accumulated score.",
+      "math": "p'(z)=p(z)S(z)",
+      "intuition": "Use the weighted derivative formula and the derivative of the cosine mean at the earlier history.",
+      "why": "Integration by parts replaces a cosine weighted by probability with a sine weighted by probability times score. The equal endpoint values remove the boundary term.",
+      "position": "Coordinate likelihood derivative",
+      "proof_idea": "Use the weighted derivative formula and the derivative of the cosine mean at the earlier history.",
+      "lean_notes": "Both factors use the same updated parameter.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularScore",
+        "BanditRLProof.RL.AngularLower.angularMass",
+        "BanditRLProof.RL.AngularLower.weighted_chance_derivative",
+        "BanditRLProof.RL.AngularLower.circle_coordinate_derivative",
+        "BanditRLProof.RL.AngularLower.circle_mean_abs"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.history_transfer",
+      "title": "Transfer an integral",
+      "chapter": "rl-circle-transport",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Over one full turn the cosine integral with likelihood weight equals the sine integral with likelihood times score.",
+      "math": "\\int\\cos(a-z)p=\\int\\sin(a-z)pS",
+      "intuition": "The boundary term vanishes by periodicity. Insert the coordinate derivative of the mass.",
+      "why": "Integration by parts replaces a cosine weighted by probability with a sine weighted by probability times score. The equal endpoint values remove the boundary term.",
+      "position": "Transfer an integral",
+      "proof_idea": "The boundary term vanishes by periodicity. Insert the coordinate derivative of the mass.",
+      "lean_notes": "Both integrals use the unnormalized interval from 0 to 2π.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_mass_derivative",
+        "BanditRLProof.RL.AngularLower.angular_mass_ends",
+        "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+        "BanditRLProof.RL.AngularLower.angular_score_continuous",
+        "BanditRLProof.RL.AngularLower.angular_transfer"
+      ]
     }
   ]
 }

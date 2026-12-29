@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument on a periodic likelihood identity, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Choose a coordinate j and a fixed history h. Only the hidden angle z in coordinate j varies over one full turn. Write a for A(h)ⱼ, p(z) for the path probability and S(z) for its coordinate score.",
+    "The derivative and integral use m > 0. The endpoint equality only requires a valid coordinate."
+  ],
+  "representation": [
+    "This equality holds for one fixed history and one coordinate. Later arguments sum over histories and integrate the other coordinates.",
+    "Past actions are fixed on each chronological prefix, which appears as a suffix in newest-first storage."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.angular_mass_ends": {
+      "header": "theorem angular_mass_ends {m : ℕ} (A : List Bool → Fin m → ℝ) (θ : Fin m → ℝ)\n    (h : List Bool) (j : Fin m) :\n    angularMass A (Function.update θ j (2*Real.pi)) h =\n      angularMass A (Function.update θ j 0) h",
+      "sha256": "6a4374b37f40035dc66e70ad30b6156ae81611005f820b22ea04a08e5ef83054"
+    },
+    "BanditRLProof.RL.AngularLower.angular_mass_derivative": {
+      "header": "theorem angular_mass_derivative {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) (j : Fin m) (x : ℝ) :\n    HasDerivAt (fun z => angularMass A (Function.update θ j z) h)\n      (angularMass A (Function.update θ j x) h *\n        angularScore A (Function.update θ j x) h j) x",
+      "sha256": "c6200d4ea68736050ebba7669aef2ee7caf4f25c62e8275d1c66590097d7de3d"
+    },
+    "BanditRLProof.RL.AngularLower.history_transfer": {
+      "header": "theorem history_transfer {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) (j : Fin m) :\n    (∫ z in (0:ℝ)..(2*Real.pi),\n      Real.cos (A h j-z)*angularMass A (Function.update θ j z) h) =\n    ∫ z in (0:ℝ)..(2*Real.pi), Real.sin (A h j-z)*\n      (angularMass A (Function.update θ j z) h * angularScore A (Function.update θ j z) h j)",
+      "sha256": "876cd4165acea8a443e078320d3a63e4ea2ffe049cf7ed9516f7bef39e2dbf2d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CircleTransport.lean": "aea890754daa41c4a140c04bded3b100592d964b8406df984815744c0c6561ca"
+  },
+  "blind_packet_sha256": "d02028f28e4a6b594f389f36fda43194129724cac7a8ab52fc773630f38f4cf5",
+  "packet_digests": [
+    "d02028f28e4a6b594f389f36fda43194129724cac7a8ab52fc773630f38f4cf5"
+  ],
+  "reviewed_statement": "theorem angular_mass_ends {m : ℕ} (A : List Bool → Fin m → ℝ) (θ : Fin m → ℝ)\n    (h : List Bool) (j : Fin m) :\n    angularMass A (Function.update θ j (2*Real.pi)) h =\n      angularMass A (Function.update θ j 0) h\n\ntheorem angular_mass_derivative {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) (j : Fin m) (x : ℝ) :\n    HasDerivAt (fun z => angularMass A (Function.update θ j z) h)\n      (angularMass A (Function.update θ j x) h *\n        angularScore A (Function.update θ j x) h j) x\n\ntheorem history_transfer {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) (j : Fin m) :\n    (∫ z in (0:ℝ)..(2*Real.pi),\n      Real.cos (A h j-z)*angularMass A (Function.update θ j z) h) =\n    ∫ z in (0:ℝ)..(2*Real.pi), Real.sin (A h j-z)*\n      (angularMass A (Function.update θ j z) h * angularScore A (Function.update θ j z) h j)",
+  "correspondence": "The equality is integrated over a full period. No pointwise identity between alignment and score is asserted."
+}
