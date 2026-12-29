@@ -182247,6 +182247,826 @@
           "sections": "The final comparison"
         }
       ]
+    },
+    {
+      "slug": "online-doubling-balls",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 89 / PDF p. 101",
+        "pdf_page": 101,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.5 on printed page 89"
+      },
+      "notation": [
+        {
+          "term": "Dᵢ",
+          "meaning": "The radius of ball i."
+        },
+        {
+          "term": "cᵢ",
+          "meaning": "The scale attached to ball i."
+        },
+        {
+          "term": "S",
+          "meaning": "The sum of all scales."
+        },
+        {
+          "term": "pₜ",
+          "meaning": "The weights after t updates."
+        }
+      ],
+      "algorithm": {
+        "title": "Initialize the mixture",
+        "kind": "Starting the doubling ensemble",
+        "steps": [
+          {
+            "title": "Choose the radii",
+            "detail": "Double the radius as the index increases.",
+            "math": "D_i=R2^i",
+            "fallback": "The first ball has radius R."
+          },
+          {
+            "title": "Scale the costs",
+            "detail": "Use one positive Lipschitz constant for all experts.",
+            "math": "c_i=LD_i",
+            "fallback": "The least scale is the first one."
+          },
+          {
+            "title": "Fill in the other entries",
+            "detail": "For each positive index multiply the scale prior by the indicated ratio.",
+            "math": "p_{0,i}=\\frac{c_0}{c_i}\\frac{c_i}{S}",
+            "fallback": "The first weight absorbs the remaining mass."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.doubling_min",
+        "BanditRL.OnlineEnsemble.doubling_start",
+        "BanditRL.OnlineEnsemble.doubling_probability"
+      ],
+      "source_theorems": [
+        {
+          "label": "The least scale",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "0<c_i,\\quad c_0\\le c_i",
+          "fallback": "Every scale is positive and the first is minimal.",
+          "plain": "Every scale is positive and the first is minimal.",
+          "relationship": "Multiply the radius inequality by the positive Lipschitz constant.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Number experts from zero. Expert i moves in the ball of radius R times two to the power i, centered at the origin. Multiply each radius by the Lipschitz bound L to get its scale.",
+            "assumptions": "Both R and L are positive.",
+            "parameters": "Take any finite number of doubling steps.",
+            "guarantee": "Every scale is positive and the first is minimal.",
+            "evaluation": "With two scales of one and two, which expert receives two thirds of the initial weight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The family has at least one member."
+          }
+        },
+        {
+          "label": "Initial probabilities",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "\\begin{gathered}p_{0,i}=c_0/S\\quad(i>0)\\\\p_{0,0}=1-\\sum_{i>0}p_{0,i}\\end{gathered}",
+          "fallback": "The experts with positive indices share a common initial weight. The first expert, indexed by zero, receives the remainder.",
+          "plain": "The experts with positive indices share a common initial weight. The first expert, indexed by zero, receives the remainder.",
+          "relationship": "Substitute the minimum index in the multiscale initialization.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Number experts from zero. Expert i moves in the ball of radius R times two to the power i, centered at the origin. Multiply each radius by the Lipschitz bound L to get its scale.",
+            "assumptions": "The fixed-step run has positive R and L.",
+            "parameters": "Evaluate its weights at time zero.",
+            "guarantee": "The experts with positive indices share a common initial weight. The first expert, indexed by zero, receives the remainder.",
+            "evaluation": "With two scales of one and two, which expert receives two thirds of the initial weight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The original product for each positive index simplifies because its scale is positive."
+          }
+        },
+        {
+          "label": "Strictly positive mass",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "\\sum_i p_{t,i}=1,\\quad p_{t,i}>0",
+          "fallback": "The probability vector is strictly positive through the terminal state.",
+          "plain": "The probability vector is strictly positive through the terminal state.",
+          "relationship": "Use the general ensemble invariant with the first scale as the minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Number experts from zero. Expert i moves in the ball of radius R times two to the power i, centered at the origin. Multiply each radius by the Lipschitz bound L to get its scale.",
+            "assumptions": "A valid fixed-step run uses positive R and L.",
+            "parameters": "Take any time between zero and T inclusive.",
+            "guarantee": "The probability vector is strictly positive through the terminal state.",
+            "evaluation": "With two scales of one and two, which expert receives two thirds of the initial weight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero-round run still has a probability vector."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two concentric balls on the line",
+        "intro": "Take R and L both equal to one and start both experts at zero.",
+        "steps": [
+          {
+            "title": "Find the scales",
+            "detail": "The radii are one and two.",
+            "math": "S=1+2=3",
+            "fallback": "Their sum is the normalizing constant."
+          },
+          {
+            "title": "Price the outer ball",
+            "detail": "Use the rule for positive indices.",
+            "math": "p_{0,1}=\\tfrac12\\tfrac23=\\tfrac13",
+            "fallback": "The ratio cuts the scale prior in half."
+          },
+          {
+            "title": "Leave the rest inside",
+            "detail": "Subtract the outer weight from one.",
+            "math": "p_{0,0}=1-\\tfrac13=\\tfrac23",
+            "fallback": "The first expert gets the larger weight."
+          }
+        ],
+        "takeaway": "The extra mass on the first expert makes all weights add to one. The larger balls retain a positive share.",
+        "boundary": "With a single expert the sum over all other indices is empty. The first weight is one."
+      },
+      "proof_bridge": {
+        "title": "Why the probability invariant persists",
+        "summary": "Consider a valid trajectory with one fixed step per expert. The scales and the initial rule determine the base case.",
+        "steps": [
+          {
+            "title": "Check the smallest index",
+            "detail": "Powers of two start at one.",
+            "math": "0<c_0\\le c_i",
+            "fallback": "Every division in the initialization is legitimate."
+          },
+          {
+            "title": "Check the seed",
+            "detail": "The remaining mass fills the simplex.",
+            "math": "\\sum_i p_{0,i}=1",
+            "fallback": "The smallest scale gives a strictly positive lower bound."
+          },
+          {
+            "title": "Propagate the invariant",
+            "detail": "The controller preserves positive mass.",
+            "math": "p_{t,i}>0",
+            "fallback": "The conclusion includes the state after the final update."
+          }
+        ],
+        "boundary": "Probability conservation alone gives no estimate of the regret."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 90 / PDF p. 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "sections": "The choice of rates"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 88 / PDF p. 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "sections": "The multiscale prior"
+        }
+      ]
+    },
+    {
+      "slug": "online-doubling-feedback",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 89 / PDF p. 101",
+        "pdf_page": 101,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.5 on printed page 89"
+      },
+      "notation": [
+        {
+          "term": "yₜ,ᵢ",
+          "meaning": "The current point of expert i."
+        },
+        {
+          "term": "xₜ",
+          "meaning": "The mixture played on this round."
+        },
+        {
+          "term": "gₜ",
+          "meaning": "A subgradient of the current loss at the mixture."
+        },
+        {
+          "term": "zₜ,ᵢ",
+          "meaning": "The signed fee sent to the controller."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow one round",
+        "kind": "One response at the mixture",
+        "steps": [
+          {
+            "title": "Mix first",
+            "detail": "Use the weights and actions before either update.",
+            "math": "x_t=\\sum_i p_{t,i}y_{t,i}",
+            "fallback": "No current loss appears in this expression."
+          },
+          {
+            "title": "Observe the loss",
+            "detail": "Apply the same selection rule at the point played.",
+            "math": "g_t\\in\\partial\\ell_t(x_t)",
+            "fallback": "All experts receive this vector."
+          },
+          {
+            "title": "Charge the current points",
+            "detail": "Evaluate the linear costs before projection.",
+            "math": "z_{t,i}=\\langle g_t,y_{t,i}\\rangle",
+            "fallback": "Given the current weights and fixed controller parameters, the fees determine the next weights."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.algorithm_6_5",
+        "BanditRL.OnlineEnsemble.doubling_prefix",
+        "BanditRL.OnlineEnsemble.doubling_controller"
+      ],
+      "source_theorems": [
+        {
+          "label": "A run with fixed expert steps",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "\\exists(p,y,g),\\quad g_t=G(\\ell_t,x_t)",
+          "fallback": "There is a run using the chosen support at each prediction.",
+          "plain": "There is a run using the chosen support at each prediction.",
+          "relationship": "Give the selector to the general construction on the doubling balls.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give each expert a fixed step. Form a prediction from the current probabilities and actions. The current loss provides a supporting vector at that prediction.",
+            "assumptions": "Assume finite dimension, positive R and L, and a subgradient everywhere for each loss.",
+            "parameters": "Fix a step per expert, a controller rate and a horizon.",
+            "guarantee": "There is a run using the chosen support at each prediction.",
+            "evaluation": "Can two different first losses cause different predictions at time zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The controller and the projections use the same vector."
+          }
+        },
+        {
+          "label": "Only earlier losses matter",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "\\ell_{<t}=\\ell'_{<t}\\Rightarrow(p_t,y_t,x_t)=(p'_t,y'_t,x'_t)",
+          "fallback": "Two runs with equal past functions have equal weights, expert points and predictions at time t.",
+          "plain": "Two runs with equal past functions have equal weights, expert points and predictions at time t.",
+          "relationship": "At every earlier round the selection rule agrees on equal input pairs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give each expert a fixed step. Form a prediction from the current probabilities and actions. The current loss provides a supporting vector at that prediction.",
+            "assumptions": "Both runs have the same parameters, positive R and L and use the same fixed selector in finite dimension.",
+            "parameters": "Compare through time T using only losses strictly before t.",
+            "guarantee": "Two runs with equal past functions have equal weights, expert points and predictions at time t.",
+            "evaluation": "Can two different first losses cause different predictions at time zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current losses can differ."
+          }
+        },
+        {
+          "label": "Admissible controller feedback",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "|z_{t,i}|\\le c_i,\\quad c_i=LR2^i",
+          "fallback": "The signed fees and weights satisfy the multiscale play conditions.",
+          "plain": "The signed fees and weights satisfy the multiscale play conditions.",
+          "relationship": "Apply the ensemble admissibility result to the geometric family.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give each expert a fixed step. Form a prediction from the current probabilities and actions. The current loss provides a supporting vector at that prediction.",
+            "assumptions": "Use a valid fixed-step run, globally L-Lipschitz losses in finite dimension, positive R, L and controller rate.",
+            "parameters": "Take the first scale as the minimum and all current points for pricing.",
+            "guarantee": "The signed fees and weights satisfy the multiscale play conditions.",
+            "evaluation": "Can two different first losses cause different predictions at time zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The invariant includes positive weights and the controller update."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A nonzero gradient with zero fees",
+        "intro": "Let the loss on the real line be the identity. Give each expert a unit step and radii one and two.",
+        "steps": [
+          {
+            "title": "Read the initial actions",
+            "detail": "Both experts begin at zero.",
+            "math": "x_0=0",
+            "fallback": "The weights sum to one."
+          },
+          {
+            "title": "Choose the support",
+            "detail": "The loss has slope one everywhere.",
+            "math": "g_0=1",
+            "fallback": "The shared direction is nonzero."
+          },
+          {
+            "title": "Compare two times",
+            "detail": "Each current action is zero and the projected action will be minus one.",
+            "math": "z_{0,i}=1\\cdot 0=0",
+            "fallback": "Using the new action would give the wrong fee."
+          }
+        ],
+        "takeaway": "The loss observed now affects the next prediction. Using the same support rule lets equal past losses determine equal predictions.",
+        "boundary": "A different selection from a multivalued subdifferential can produce a different next state."
+      },
+      "proof_bridge": {
+        "title": "Separate existence and pricing",
+        "summary": "Work in finite dimension with positive radius and Lipschitz parameter. Every loss must have a support everywhere for this construction.",
+        "steps": [
+          {
+            "title": "Construct the run",
+            "detail": "Take the selected support at each mixture.",
+            "math": "g_t=G(\\ell_t,x_t)",
+            "fallback": "The selector depends only on the current function and point."
+          },
+          {
+            "title": "Compare histories",
+            "detail": "At equal points the same past loss gives the same selected vector.",
+            "math": "p_t=p'_t,\\quad y_t=y'_t",
+            "fallback": "Induction uses rounds strictly before t."
+          },
+          {
+            "title": "Bound a fee",
+            "detail": "With globally Lipschitz losses, use the norm bounds on the vector and the action.",
+            "math": "|z_{t,i}|\\le LD_i",
+            "fallback": "A positive controller rate then gives an admissible play."
+          }
+        ],
+        "boundary": "The construction is mathematical. It does not give a method for computing an arbitrary supporting vector."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 90 / PDF p. 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "sections": "The choice of rates"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 88 / PDF p. 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "sections": "The multiscale prior"
+        }
+      ]
+    },
+    {
+      "slug": "online-doubling-guarantee",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.37 on printed pages 90 and 91"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "One plus the ceiling of the base-two logarithm of √T."
+        },
+        {
+          "term": "a",
+          "meaning": "The value 1 + ln(2ᴺ − 1)."
+        },
+        {
+          "term": "b",
+          "meaning": "The natural logarithm of √T."
+        },
+        {
+          "term": "M",
+          "meaning": "The larger of twice the norm of u and R."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the rates before playing",
+        "kind": "The simultaneous comparator bound",
+        "steps": [
+          {
+            "title": "Choose the depth",
+            "detail": "Cover the comparator ball with geometrically increasing radii.",
+            "math": "N=1+\\lceil\\log_2\\sqrt T\\rceil",
+            "fallback": "The smallest radius is R."
+          },
+          {
+            "title": "Choose a fixed expert step",
+            "detail": "Use the radius of that expert at every round.",
+            "math": "\\eta_i=\\frac{R2^i}{L\\sqrt T}",
+            "fallback": "L and the square root of T both occur in the denominator."
+          },
+          {
+            "title": "Tune the controller",
+            "detail": "Set a equal to one plus the logarithm of the sum of the powers of two.",
+            "math": "\\alpha=\\frac{\\sqrt a}{5\\sqrt a+\\sqrt T}",
+            "fallback": "This positive rate is at most one fifth."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.doubling_zero",
+        "BanditRL.OnlineEnsemble.doubling_rate",
+        "BanditRL.OnlineEnsemble.theorem_6_37",
+        "BanditRL.OnlineEnsemble.doubling_guarantee"
+      ],
+      "source_theorems": [
+        {
+          "label": "Zero Lipschitz constant",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "L=0\\Rightarrow\\operatorname{Reg}(u)=0",
+          "fallback": "Every action sequence has zero loss difference against every comparator.",
+          "plain": "Every action sequence has zero loss difference against every comparator.",
+          "relationship": "Apply the zero Lipschitz inequality separately on each round.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let T, R and L be positive. In a finite-dimensional real inner product space take losses that are globally L-Lipschitz. Write Reg for the sum over rounds of the loss at the mixture minus the loss at u.",
+            "assumptions": "Each loss is globally zero-Lipschitz.",
+            "parameters": "Choose arbitrary predictions and any comparator.",
+            "guarantee": "Every action sequence has zero loss difference against every comparator.",
+            "evaluation": "Why is it safe to choose the comparison expert after all predictions have been made?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no division by the Lipschitz constant."
+          }
+        },
+        {
+          "label": "An admissible rate",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "0<\\alpha\\le 1/5",
+          "fallback": "The tuned controller step lies in the required interval.",
+          "plain": "The tuned controller step lies in the required interval.",
+          "relationship": "The grid logarithm gives a lower bound of one for a.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let T, R and L be positive. In a finite-dimensional real inner product space take losses that are globally L-Lipschitz. Write Reg for the sum over rounds of the loss at the mixture minus the loss at u.",
+            "assumptions": "The horizon is positive.",
+            "parameters": "Set a to one plus the logarithm of the sum of the N powers of two.",
+            "guarantee": "The tuned controller step lies in the required interval.",
+            "evaluation": "Why is it safe to choose the comparison expert after all predictions have been made?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The denominator is positive."
+          }
+        },
+        {
+          "label": "Theorem 6.37",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\begin{gathered}\\operatorname{Reg}(u)\\le ML\\,B\\\\B=\\sqrt T+2\\sqrt{T(3+b)}+15+5b\\end{gathered}",
+          "fallback": "Every valid run with the prescribed rates satisfies the printed estimate for each comparator in the allowed ball.",
+          "plain": "Every valid run with the prescribed rates satisfies the printed estimate for each comparator in the allowed ball.",
+          "relationship": "Combine the controller bound with the projected comparison at a covering index.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let T, R and L be positive. In a finite-dimensional real inner product space take losses that are globally L-Lipschitz. Write Reg for the sum over rounds of the loss at the mixture minus the loss at u.",
+            "assumptions": "Take positive T, R and L and globally L-Lipschitz losses in finite dimension.",
+            "parameters": "Use the displayed depth and rates with a comparator of norm at most R√T.",
+            "guarantee": "Every valid run with the prescribed rates satisfies the printed estimate for each comparator in the allowed ball.",
+            "evaluation": "Why is it safe to choose the comparison expert after all predictions have been made?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "M is the maximum of R and twice the norm of u. The symbol b denotes the natural logarithm of the square root of T."
+          }
+        },
+        {
+          "label": "One run for the entire ball",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\exists\\,\\text{run}\\ \\forall u\\in U,\\quad\\operatorname{Reg}(u)\\le ML\\,B",
+          "fallback": "A single run using the specified support selector achieves the theorem’s bound for every eligible comparator.",
+          "plain": "A single run using the specified support selector achieves the theorem’s bound for every eligible comparator.",
+          "relationship": "Construct the run first and apply the theorem to it with the comparator still free.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let T, R and L be positive. In a finite-dimensional real inner product space take losses that are globally L-Lipschitz. Write Reg for the sum over rounds of the loss at the mixture minus the loss at u.",
+            "assumptions": "Assume all rate hypotheses and a subgradient at every point for every round.",
+            "parameters": "Choose the same rates for all comparisons.",
+            "guarantee": "A single run using the specified support selector achieves the theorem’s bound for every eligible comparator.",
+            "evaluation": "Why is it safe to choose the comparison expert after all predictions have been made?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "U is the ball of radius R√T about zero and B is the factor displayed above. M may depend on u."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One round and a unit comparator",
+        "intro": "Take T, R and L equal to one. Use the identity loss on the line and compare to minus one.",
+        "steps": [
+          {
+            "title": "Count the experts",
+            "detail": "The first ball covers the comparator interval.",
+            "math": "N=1,\\quad a=1",
+            "fallback": "The logarithm is zero."
+          },
+          {
+            "title": "Set the rates",
+            "detail": "The expert and the controller have different steps.",
+            "math": "\\eta_0=1,\\quad\\alpha=1/6",
+            "fallback": "The mixture begins at zero."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "The actual loss difference is one.",
+            "math": "1\\le 2(16+2\\sqrt 3)",
+            "fallback": "The factor two comes from the norm of the comparator."
+          }
+        ],
+        "takeaway": "The comparator affects the proof through the radius of its covering ball. The prediction rule is already fixed.",
+        "boundary": "If L is zero, losses are constant in space. Their differences vanish without evaluating a step that divides by L."
+      },
+      "proof_bridge": {
+        "title": "Add the two comparisons",
+        "summary": "Fix any comparator in the allowed ball. Put M equal to the larger of R and twice its norm. Use b for the natural logarithm of the square root of T.",
+        "steps": [
+          {
+            "title": "Cover the comparator",
+            "detail": "Choose the first ball containing u.",
+            "math": "\\|u\\|\\le D_j\\le M",
+            "fallback": "For the innermost ball the term R covers the small-norm case."
+          },
+          {
+            "title": "Control projected regret",
+            "detail": "Use the prescribed step on that ball.",
+            "math": "\\sum_t\\langle g_t,y_{t,j}-u\\rangle\\le LD_j\\sqrt T",
+            "fallback": "This supplies the first square-root contribution."
+          },
+          {
+            "title": "Add the controller cost",
+            "detail": "The remaining factor multiplying the scale has two terms.",
+            "math": "2\\sqrt{T(3+b)}+15+5b",
+            "fallback": "Replace the chosen radius by M in the combined bound."
+          }
+        ],
+        "boundary": "The rate assumes the displayed parameters and a valid run. Constructing a common run here uses the additional availability of supports at every point."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "The doubling update"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "Finishing the estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-doubling-schedule",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 89 / PDF p. 101",
+        "pdf_page": 101,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.5 on printed page 89"
+      },
+      "notation": [
+        {
+          "term": "ρₜ,ᵢ",
+          "meaning": "The step for round t and expert i."
+        },
+        {
+          "term": "Dᵢ",
+          "meaning": "The radius of the ball for expert i."
+        },
+        {
+          "term": "Πᵢ",
+          "meaning": "Projection onto ball i."
+        },
+        {
+          "term": "G",
+          "meaning": "The fixed support selector."
+        }
+      ],
+      "algorithm": {
+        "title": "Use one row per update",
+        "kind": "Reading the step table",
+        "steps": [
+          {
+            "title": "Form the prediction",
+            "detail": "Read only the current state.",
+            "math": "x_t=\\sum_i p_{t,i}y_{t,i}",
+            "fallback": "The step row is absent from this mixture."
+          },
+          {
+            "title": "Get a shared support",
+            "detail": "Use the loss and the point just played.",
+            "math": "g_t=G(\\ell_t,x_t)",
+            "fallback": "The old actions supply the fees for the weight update."
+          },
+          {
+            "title": "Read one entry per expert",
+            "detail": "Apply the step and project back onto the corresponding ball.",
+            "math": "y_{t+1,i}=\\Pi_i(y_{t,i}-\\rho_{t,i}g_t)",
+            "fallback": "Both indices matter."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.scheduled_fixed",
+        "BanditRL.OnlineEnsemble.scheduled_exists",
+        "BanditRL.OnlineEnsemble.scheduled_prefix"
+      ],
+      "source_theorems": [
+        {
+          "label": "Constant rows recover fixed steps",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "\\rho_{t,i}=\\eta_i\\Rightarrow(S\\iff F)",
+          "fallback": "When the rows are constant over time the two run conditions are equivalent.",
+          "plain": "When the rows are constant over time the two run conditions are equivalent.",
+          "relationship": "Reorder the initial conditions, feedback, controller step and individual projections.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give each round a row of steps. Entry ρₜ,ᵢ scales the shared vector in expert i’s trial step before projection. The controller has its own fixed rate.",
+            "assumptions": "Use the same balls with positive R and the same inputs.",
+            "parameters": "Repeat one vector of steps at every round.",
+            "guarantee": "When the rows are constant over time the two run conditions are equivalent.",
+            "evaluation": "If two tables first differ on row one, can that change the prediction made before the second update?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "S means the scheduled recurrence holds. F means the fixed-step recurrence holds."
+          }
+        },
+        {
+          "label": "Existence for a step table",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "\\exists(p,y,g),\\quad p_{t,i}>0,\\quad\\sum_i p_{t,i}=1",
+          "fallback": "There is a scheduled run using the fixed support rule whose probabilities are positive through the final state.",
+          "plain": "There is a scheduled run using the fixed support rule whose probabilities are positive through the final state.",
+          "relationship": "Construct a state with strictly positive weights and apply the update recursively.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give each round a row of steps. Entry ρₜ,ᵢ scales the shared vector in expert i’s trial step before projection. The controller has its own fixed rate.",
+            "assumptions": "Assume finite dimension, positive R and L, and a subgradient at every point each round.",
+            "parameters": "Give one step per round and expert and a fixed controller rate.",
+            "guarantee": "There is a scheduled run using the fixed support rule whose probabilities are positive through the final state.",
+            "evaluation": "If two tables first differ on row one, can that change the prediction made before the second update?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The step table can vary across both indices."
+          }
+        },
+        {
+          "label": "Agreement of earlier rows and losses",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "(\\ell,\\rho)_{<t}=(\\ell',\\rho')_{<t}\\Rightarrow x_t=x'_t",
+          "fallback": "The current weights, actions and prediction agree under the same strict past.",
+          "plain": "The current weights, actions and prediction agree under the same strict past.",
+          "relationship": "Induct while preserving positivity and use uniqueness of the controller update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give each round a row of steps. Entry ρₜ,ᵢ scales the shared vector in expert i’s trial step before projection. The controller has its own fixed rate.",
+            "assumptions": "Use finite dimension, positive R and L, and runs with the same selector, controller rate and ball family.",
+            "parameters": "Match all loss functions and all step rows strictly before t, with t at most T.",
+            "guarantee": "The current weights, actions and prediction agree under the same strict past.",
+            "evaluation": "If two tables first differ on row one, can that change the prediction made before the second update?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality also holds at the terminal state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two rows for two experts",
+        "intro": "Count rounds and experts from zero. Compare a table with rows (0, 0) and (1, 2) to a table with two zero rows.",
+        "steps": [
+          {
+            "title": "Read row zero",
+            "detail": "Both columns are zero in both tables.",
+            "math": "\\rho_{0,\\cdot}=(0,0)",
+            "fallback": "The first update agrees under the same first loss and selector."
+          },
+          {
+            "title": "Compare the next predictions",
+            "detail": "Before the second update the states agree.",
+            "math": "x_1=x'_1",
+            "fallback": "The current row is still unused."
+          },
+          {
+            "title": "Read row one",
+            "detail": "The table now assigns different steps to the two experts.",
+            "math": "\\rho_{1,\\cdot}=(1,2)",
+            "fallback": "These steps can affect the state at time two."
+          }
+        ],
+        "takeaway": "Only the earlier step rows and earlier loss functions enter the current prediction when the selection rule is fixed.",
+        "boundary": "Agreement of earlier rows is an input to the comparison. The argument does not prescribe how to generate the table."
+      },
+      "proof_bridge": {
+        "title": "Connect the two recurrences",
+        "summary": "Given the current weights and fixed controller parameters, the fees determine the next weights. The scheduled projection can be followed independently for each column.",
+        "steps": [
+          {
+            "title": "Repeat a row",
+            "detail": "Each column takes one value at every time.",
+            "math": "\\rho_{t,i}=\\eta_i",
+            "fallback": "Regrouping the conditions gives the fixed-step relation in both directions."
+          },
+          {
+            "title": "Build states recursively",
+            "detail": "Use the controller step and the projected points at the same time.",
+            "math": "(p_t,y_t)\\mapsto(p_{t+1},y_{t+1})",
+            "fallback": "The weights stay strictly positive and sum to one."
+          },
+          {
+            "title": "Use the strict past",
+            "detail": "At matching states, earlier losses and steps determine identical updates.",
+            "math": "(\\ell,\\rho)_{<t}=(\\ell',\\rho')_{<t}",
+            "fallback": "Assume equality for every earlier row and loss, then induct to time t."
+          }
+        ],
+        "boundary": "The theorem selects particular repeated rows. Existence of a trajectory for a general table does not extend the rate to that table."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 90 / PDF p. 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "sections": "The choice of rates"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 88 / PDF p. 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "sections": "The multiscale prior"
+        }
+      ]
     }
   ]
 }

@@ -1083,3 +1083,7 @@ import Tests.OnlineEnsembleRate
 import Tests.OnlineProjectedAdvice
 import Tests.OnlineEnsembleRun
 import Tests.OnlineEnsembleComparison
+import Tests.OnlineDoublingBalls
+import Tests.OnlineDoublingFeedback
+import Tests.OnlineDoublingGuarantee
+import Tests.OnlineDoublingSchedule

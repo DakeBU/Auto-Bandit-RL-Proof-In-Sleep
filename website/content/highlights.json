@@ -62517,6 +62517,255 @@
         "BanditRL.OnlineEnsemble.ensemble_expert_bound",
         "BanditRL.OnlineEnsemble.ensemble_transfer"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.doubling_min",
+      "title": "The least scale",
+      "chapter": "online-doubling-balls",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every scale is positive and the first is minimal.",
+      "math": "0<c_i,\\quad c_0\\le c_i",
+      "intuition": "Multiply the radius inequality by the positive Lipschitz constant.",
+      "why": "The innermost ball has the smallest scale. Reserve the remaining probability for that expert after assigning the other weights. Every weight stays positive throughout the run.",
+      "position": "The least scale",
+      "proof_idea": "Multiply the radius inequality by the positive Lipschitz constant.",
+      "lean_notes": "The family has at least one member.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.gridRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.doubling_start",
+      "title": "Initial probabilities",
+      "chapter": "online-doubling-balls",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The experts with positive indices share a common initial weight. The first expert, indexed by zero, receives the remainder.",
+      "math": "\\begin{gathered}p_{0,i}=c_0/S\\quad(i>0)\\\\p_{0,0}=1-\\sum_{i>0}p_{0,i}\\end{gathered}",
+      "intuition": "Substitute the minimum index in the multiscale initialization.",
+      "why": "The innermost ball has the smallest scale. Reserve the remaining probability for that expert after assigning the other weights. Every weight stays positive throughout the run.",
+      "position": "Initial probabilities",
+      "proof_idea": "Substitute the minimum index in the multiscale initialization.",
+      "lean_notes": "The original product for each positive index simplifies because its scale is positive.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.doubling_min",
+        "BanditRL.OnlineEntropy.scale_seed_prior"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.doubling_probability",
+      "title": "Strictly positive mass",
+      "chapter": "online-doubling-balls",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The probability vector is strictly positive through the terminal state.",
+      "math": "\\sum_i p_{t,i}=1,\\quad p_{t,i}>0",
+      "intuition": "Use the general ensemble invariant with the first scale as the minimum.",
+      "why": "The innermost ball has the smallest scale. Reserve the remaining probability for that expert after assigning the other weights. Every weight stays positive throughout the run.",
+      "position": "Strictly positive mass",
+      "proof_idea": "Use the general ensemble invariant with the first scale as the minimum.",
+      "lean_notes": "A zero-round run still has a probability vector.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.doubling_min",
+        "BanditRL.OnlineEnsemble.ensemble_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.algorithm_6_5",
+      "title": "A run with fixed expert steps",
+      "chapter": "online-doubling-feedback",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a run using the chosen support at each prediction.",
+      "math": "\\exists(p,y,g),\\quad g_t=G(\\ell_t,x_t)",
+      "intuition": "Give the selector to the general construction on the doubling balls.",
+      "why": "The same vector prices the current actions and moves each expert. Fixing the rule that selects this vector lets us compare two histories before the current loss arrives.",
+      "position": "A run with fixed expert steps",
+      "proof_idea": "Give the selector to the general construction on the doubling balls.",
+      "lean_notes": "The controller and the projections use the same vector.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.doubling_min",
+        "BanditRL.OnlineEnsemble.ensemble_exists",
+        "BanditRL.OnlineSubgradientDescent.currentSubgradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.doubling_prefix",
+      "title": "Only earlier losses matter",
+      "chapter": "online-doubling-feedback",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Two runs with equal past functions have equal weights, expert points and predictions at time t.",
+      "math": "\\ell_{<t}=\\ell'_{<t}\\Rightarrow(p_t,y_t,x_t)=(p'_t,y'_t,x'_t)",
+      "intuition": "At every earlier round the selection rule agrees on equal input pairs.",
+      "why": "The same vector prices the current actions and moves each expert. Fixing the rule that selects this vector lets us compare two histories before the current loss arrives.",
+      "position": "Only earlier losses matter",
+      "proof_idea": "At every earlier round the selection rule agrees on equal input pairs.",
+      "lean_notes": "The current losses can differ.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.doubling_min",
+        "BanditRL.OnlineEnsemble.ensemble_prefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.doubling_controller",
+      "title": "Admissible controller feedback",
+      "chapter": "online-doubling-feedback",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The signed fees and weights satisfy the multiscale play conditions.",
+      "math": "|z_{t,i}|\\le c_i,\\quad c_i=LR2^i",
+      "intuition": "Apply the ensemble admissibility result to the geometric family.",
+      "why": "The same vector prices the current actions and moves each expert. Fixing the rule that selects this vector lets us compare two histories before the current loss arrives.",
+      "position": "Admissible controller feedback",
+      "proof_idea": "Apply the ensemble admissibility result to the geometric family.",
+      "lean_notes": "The invariant includes positive weights and the controller update.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.doubling_min",
+        "BanditRL.OnlineEnsemble.ensemble_admissible"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.doubling_zero",
+      "title": "Zero Lipschitz constant",
+      "chapter": "online-doubling-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every action sequence has zero loss difference against every comparator.",
+      "math": "L=0\\Rightarrow\\operatorname{Reg}(u)=0",
+      "intuition": "Apply the zero Lipschitz inequality separately on each round.",
+      "why": "Use one expert per doubling radius. Select a ball containing u only in the proof. Its projected comparison and its controller cost yield the bound for the same prediction sequence.",
+      "position": "Zero Lipschitz constant",
+      "proof_idea": "Apply the zero Lipschitz inequality separately on each round.",
+      "lean_notes": "There is no division by the Lipschitz constant.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceLipschitzOn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.doubling_rate",
+      "title": "An admissible rate",
+      "chapter": "online-doubling-guarantee",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The tuned controller step lies in the required interval.",
+      "math": "0<\\alpha\\le 1/5",
+      "intuition": "The grid logarithm gives a lower bound of one for a.",
+      "why": "Use one expert per doubling radius. Select a ball containing u only in the proof. Its projected comparison and its controller cost yield the bound for the same prediction sequence.",
+      "position": "An admissible rate",
+      "proof_idea": "The grid logarithm gives a lower bound of one for a.",
+      "lean_notes": "The denominator is positive.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.grid_log"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.theorem_6_37",
+      "title": "Theorem 6.37",
+      "chapter": "online-doubling-guarantee",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Every valid run with the prescribed rates satisfies the printed estimate for each comparator in the allowed ball.",
+      "math": "\\begin{gathered}\\operatorname{Reg}(u)\\le ML\\,B\\\\B=\\sqrt T+2\\sqrt{T(3+b)}+15+5b\\end{gathered}",
+      "intuition": "Combine the controller bound with the projected comparison at a covering index.",
+      "why": "Use one expert per doubling radius. Select a ball containing u only in the proof. Its projected comparison and its controller cost yield the bound for the same prediction sequence.",
+      "position": "Theorem 6.37",
+      "proof_idea": "Combine the controller bound with the projected comparison at a covering index.",
+      "lean_notes": "M is the maximum of R and twice the norm of u. The symbol b denotes the natural logarithm of the square root of T.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.doubling_controller",
+        "BanditRL.OnlineEnsemble.doubling_rate",
+        "BanditRL.OnlineEnsemble.grid_finish",
+        "BanditRL.OnlineEnsemble.ensemble_comparison"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.doubling_guarantee",
+      "title": "One run for the entire ball",
+      "chapter": "online-doubling-guarantee",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A single run using the specified support selector achieves the theorem’s bound for every eligible comparator.",
+      "math": "\\exists\\,\\text{run}\\ \\forall u\\in U,\\quad\\operatorname{Reg}(u)\\le ML\\,B",
+      "intuition": "Construct the run first and apply the theorem to it with the comparator still free.",
+      "why": "Use one expert per doubling radius. Select a ball containing u only in the proof. Its projected comparison and its controller cost yield the bound for the same prediction sequence.",
+      "position": "One run for the entire ball",
+      "proof_idea": "Construct the run first and apply the theorem to it with the comparator still free.",
+      "lean_notes": "U is the ball of radius R√T about zero and B is the factor displayed above. M may depend on u.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.algorithm_6_5",
+        "BanditRL.OnlineEnsemble.theorem_6_37"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.scheduled_fixed",
+      "title": "Constant rows recover fixed steps",
+      "chapter": "online-doubling-schedule",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "When the rows are constant over time the two run conditions are equivalent.",
+      "math": "\\rho_{t,i}=\\eta_i\\Rightarrow(S\\iff F)",
+      "intuition": "Reorder the initial conditions, feedback, controller step and individual projections.",
+      "why": "Algorithm 6.5 accepts a table indexed by round and expert. Repeating a single row recovers the fixed-step recurrence used in Theorem 6.37. A change to the current row can first affect the next state.",
+      "position": "Constant rows recover fixed steps",
+      "proof_idea": "Reorder the initial conditions, feedback, controller step and individual projections.",
+      "lean_notes": "S means the scheduled recurrence holds. F means the fixed-step recurrence holds.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.scheduledRun",
+        "BanditRL.OnlineEnsemble.doublingRun"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.scheduled_exists",
+      "title": "Existence for a step table",
+      "chapter": "online-doubling-schedule",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "There is a scheduled run using the fixed support rule whose probabilities are positive through the final state.",
+      "math": "\\exists(p,y,g),\\quad p_{t,i}>0,\\quad\\sum_i p_{t,i}=1",
+      "intuition": "Construct a state with strictly positive weights and apply the update recursively.",
+      "why": "Algorithm 6.5 accepts a table indexed by round and expert. Repeating a single row recovers the fixed-step recurrence used in Theorem 6.37. A change to the current row can first affect the next state.",
+      "position": "Existence for a step table",
+      "proof_idea": "Construct a state with strictly positive weights and apply the update recursively.",
+      "lean_notes": "The step table can vary across both indices.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.scheduledRun",
+        "BanditRL.OnlineEnsemble.doubling_min",
+        "BanditRL.OnlineEntropy.scale_step_unique"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.scheduled_prefix",
+      "title": "Agreement of earlier rows and losses",
+      "chapter": "online-doubling-schedule",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The current weights, actions and prediction agree under the same strict past.",
+      "math": "(\\ell,\\rho)_{<t}=(\\ell',\\rho')_{<t}\\Rightarrow x_t=x'_t",
+      "intuition": "Induct while preserving positivity and use uniqueness of the controller update.",
+      "why": "Algorithm 6.5 accepts a table indexed by round and expert. Repeating a single row recovers the fixed-step recurrence used in Theorem 6.37. A change to the current row can first affect the next state.",
+      "position": "Agreement of earlier rows and losses",
+      "proof_idea": "Induct while preserving positivity and use uniqueness of the controller update.",
+      "lean_notes": "The equality also holds at the terminal state.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.scheduledRun",
+        "BanditRL.OnlineEnsemble.doubling_min",
+        "BanditRL.OnlineEntropy.scale_step_unique"
+      ]
     }
   ]
 }

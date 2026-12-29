@@ -1696,3 +1696,7 @@ import BanditRLProof.OnlineEnsembleRate
 import BanditRLProof.OnlineProjectedAdvice
 import BanditRLProof.OnlineEnsembleRun
 import BanditRLProof.OnlineEnsembleComparison
+import BanditRLProof.OnlineDoublingBalls
+import BanditRLProof.OnlineDoublingFeedback
+import BanditRLProof.OnlineDoublingGuarantee
+import BanditRLProof.OnlineDoublingSchedule

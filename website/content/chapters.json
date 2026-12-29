@@ -20010,6 +20010,90 @@
         "The actual grid parameters and the final closed-form bound are handled separately."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-doubling-balls",
+      "title": "How much initial weight does each ball receive?",
+      "short_title": "Starting the doubling ensemble",
+      "summary": "The innermost ball has the smallest scale. Reserve the remaining probability for that expert after assigning the other weights. Every weight stays positive throughout the run.",
+      "audience": "Readers checking the initialization and the meaning of the first expert.",
+      "completion_definition": "Construct the doubling balls, recover the initial distribution and keep every weight positive.",
+      "learning_goals": [
+        "Locate the least scale.",
+        "Compute the residual mass.",
+        "Check the terminal probability vector."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineDoublingBalls.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A loss sequence and a rule for selecting the supporting vector are still needed."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-doubling-feedback",
+      "title": "When does the current loss enter the prediction?",
+      "short_title": "One response at the mixture",
+      "summary": "The same vector prices the current actions and moves each expert. Fixing the rule that selects this vector lets us compare two histories before the current loss arrives.",
+      "audience": "Readers tracking information available before a prediction.",
+      "completion_definition": "Realize the ensemble with a fixed support rule and prove that predictions use past losses only.",
+      "learning_goals": [
+        "Locate the current loss.",
+        "Prove equality from equal past functions.",
+        "Bound the signed fees."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineDoublingFeedback.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The regret estimate also needs the geometric depth and the prescribed rates."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-doubling-guarantee",
+      "title": "How can one run compete at many radii?",
+      "short_title": "The simultaneous comparator bound",
+      "summary": "Use one expert per doubling radius. Select a ball containing u only in the proof. Its projected comparison and its controller cost yield the bound for the same prediction sequence.",
+      "audience": "Readers checking the comparator quantifier and the exact constants in Theorem 6.37.",
+      "completion_definition": "Combine the controller and projected experts to obtain the simultaneous comparator bound.",
+      "learning_goals": [
+        "Set the two rates.",
+        "Add the estimates.",
+        "Check the order of quantifiers."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineDoublingGuarantee.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "No rate for arbitrary time-varying steps is claimed."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-doubling-schedule",
+      "title": "Which steps may change with time?",
+      "short_title": "Reading the step table",
+      "summary": "Algorithm 6.5 accepts a table indexed by round and expert. Repeating a single row recovers the fixed-step recurrence used in Theorem 6.37. A change to the current row can first affect the next state.",
+      "audience": "Readers checking the two indices of the update on printed page 89.",
+      "completion_definition": "Allow a different step for each expert at each round and identify the fixed schedule as an exact special case.",
+      "learning_goals": [
+        "Track both step indices.",
+        "Match the repeated-row special case.",
+        "Separate earlier rows from the current one."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineDoublingSchedule.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "No computational implementation of the selection rule or guarantee about the origin of a step table is included."
+      ],
+      "status": "compiled"
     }
   ]
 }

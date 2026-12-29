@@ -39,6 +39,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-ensemble-support", "online-ensemble-feedback", "online-ensemble-split",
     "online-ensemble-grid", "online-ensemble-scales", "online-ensemble-rate",
     "online-projected-advice", "online-ensemble-run", "online-ensemble-comparison",
+    "online-doubling-balls", "online-doubling-feedback", "online-doubling-guarantee", "online-doubling-schedule",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6419,6 +6420,34 @@ class BookRegistryTests(unittest.TestCase):
             ("online-ensemble-comparison", (
                 "ensemble_fees", "ensemble_admissible", "ensemble_expert_bound",
                 "ensemble_comparison",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEnsemble." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_doubling_guarantee_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-doubling-balls", (
+                "doubling_min", "doubling_start", "doubling_probability",
+                "doublingBall", "doublingRun",
+            )),
+            ("online-doubling-feedback", (
+                "algorithm_6_5", "doubling_prefix", "doubling_controller",
+            )),
+            ("online-doubling-guarantee", (
+                "doubling_zero", "doubling_rate", "theorem_6_37",
+                "doubling_guarantee",
+            )),
+            ("online-doubling-schedule", (
+                "scheduled_fixed", "scheduled_exists", "scheduled_prefix",
+                "scheduledRun",
             )),
         ):
             chapter = "teaching:" + slug
