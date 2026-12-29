@@ -1615,3 +1615,6 @@ import BanditRLProof.RL.CircleTransport
 import BanditRLProof.RL.CircleGap
 import BanditRLProof.RL.CircleScoreEnergy
 import BanditRLProof.RL.CircleMixed
+import BanditRLProof.RL.CirclePrior
+import BanditRLProof.RL.CircleSlices
+import BanditRLProof.RL.CircleAlignment

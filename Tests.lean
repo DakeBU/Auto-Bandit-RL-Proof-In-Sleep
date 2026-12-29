@@ -1002,3 +1002,6 @@ import Tests.CircleTransport
 import Tests.CircleGap
 import Tests.CircleScoreEnergy
 import Tests.CircleMixed
+import Tests.CirclePrior
+import Tests.CircleSlices
+import Tests.CircleAlignment

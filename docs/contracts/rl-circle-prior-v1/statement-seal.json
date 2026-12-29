@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a uniform law on a box, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Draw each of m angles independently and uniformly over one turn. The prior is a measure on real vectors of length m.",
+    "Each marginal has the same positive finite normalization."
+  ],
+  "representation": [
+    "The prior averages hidden angles. The sign history has its own probability conditional on those angles.",
+    "The prior is a measure on real tuples with a compact set of full mass."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.circle_law_probability": {
+      "header": "theorem circle_law_probability : IsProbabilityMeasure circleLaw",
+      "sha256": "74412e5d2b47a0be794bd500cfd5536e0e83d490c587531cacacbd6caf2dc073"
+    },
+    "BanditRLProof.RL.AngularLower.circle_law_closed": {
+      "header": "theorem circle_law_closed : circleLaw (Set.Icc 0 (2*Real.pi)) = 1",
+      "sha256": "b010247f935de5227c36d04306ae074f1b4dfbef036e1d34349a3d20518d203f"
+    },
+    "BanditRLProof.RL.AngularLower.circle_law_integral": {
+      "header": "theorem circle_law_integral (f : ℝ → ℝ) :\n    (∫ z, f z ∂circleLaw) = (2*Real.pi)⁻¹ * ∫ z in (0:ℝ)..2*Real.pi, f z",
+      "sha256": "c63f905e1a309172a9786efb6ec943a637464d0eac70ddca485e0550d1ea6700"
+    },
+    "BanditRLProof.RL.AngularLower.angular_probability": {
+      "header": "theorem angular_probability (m : ℕ) : IsProbabilityMeasure (angularPrior m)",
+      "sha256": "48478fdee71d1ebfb48e724c266e8fb676c31adb0ad32f82aa429c9b5b292507"
+    },
+    "BanditRLProof.RL.AngularLower.angular_box_ae": {
+      "header": "theorem angular_box_ae (m : ℕ) :\n    ∀ᵐ θ ∂angularPrior m, θ ∈ Set.univ.pi (fun _ => Set.Icc 0 (2*Real.pi))",
+      "sha256": "785faf9e3ffb6924dacd7b66bf5725cc04f5a232231fef692f1b4b942cd7491e"
+    },
+    "BanditRLProof.RL.AngularLower.angular_integrable": {
+      "header": "theorem angular_integrable {m : ℕ} {f : (Fin m → ℝ) → ℝ} (hf : Continuous f) :\n    Integrable f (angularPrior m)",
+      "sha256": "daa83b3c578d46052b6834be00e9d3617fa155171b0a0629647d80bc65f10ae1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CirclePrior.lean": "88681d8d2acce0be1f0d4e02760bda5e5131bc65e3c3a9ba6a5131e149379238"
+  },
+  "blind_packet_sha256": "070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa",
+  "packet_digests": [
+    "070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa"
+  ],
+  "reviewed_statement": "theorem circle_law_probability : IsProbabilityMeasure circleLaw\n\ntheorem circle_law_closed : circleLaw (Set.Icc 0 (2*Real.pi)) = 1\n\ntheorem circle_law_integral (f : ℝ → ℝ) :\n    (∫ z, f z ∂circleLaw) = (2*Real.pi)⁻¹ * ∫ z in (0:ℝ)..2*Real.pi, f z\n\ntheorem angular_probability (m : ℕ) : IsProbabilityMeasure (angularPrior m)\n\ntheorem angular_box_ae (m : ℕ) :\n    ∀ᵐ θ ∂angularPrior m, θ ∈ Set.univ.pi (fun _ => Set.Icc 0 (2*Real.pi))\n\ntheorem angular_integrable {m : ℕ} {f : (Fin m → ℝ) → ℝ} (hf : Continuous f) :\n    Integrable f (angularPrior m)",
+  "correspondence": "The product law belongs to this construction."
+}

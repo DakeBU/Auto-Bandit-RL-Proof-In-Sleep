@@ -165996,6 +165996,627 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-circle-prior",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a uniform law on a box"
+      },
+      "notation": [
+        {
+          "term": "I",
+          "meaning": "The interval (0, 2π]."
+        },
+        {
+          "term": "μ",
+          "meaning": "Uniform probability on I."
+        },
+        {
+          "term": "Πₘ",
+          "meaning": "Product of m copies of μ."
+        },
+        {
+          "term": "Bₘ",
+          "meaning": "The closed box [0, 2π]ᵐ."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a distribution for the hidden parameter",
+        "kind": "a uniform law on a box",
+        "steps": [
+          {
+            "title": "Restrict length to a turn",
+            "detail": "Start from Lebesgue measure on the line.",
+            "math": "\\lambda(I)=2\\pi",
+            "fallback": "The interval has finite positive length."
+          },
+          {
+            "title": "Divide by the length",
+            "detail": "Multiply the restricted measure by the reciprocal length.",
+            "math": "\\mu(E)=\\frac{\\lambda(E\\cap I)}{2\\pi}",
+            "fallback": "The whole line now has mass one."
+          },
+          {
+            "title": "Draw the angles independently",
+            "detail": "Use the same law on each axis.",
+            "math": "\\Pi_m=\\mu^{\\otimes m}",
+            "fallback": "A product of probability laws has total mass one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.circle_law_probability",
+        "BanditRLProof.RL.AngularLower.circle_law_closed",
+        "BanditRLProof.RL.AngularLower.circle_law_integral",
+        "BanditRLProof.RL.AngularLower.angular_probability",
+        "BanditRLProof.RL.AngularLower.angular_box_ae",
+        "BanditRLProof.RL.AngularLower.angular_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "One turn has mass one",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mu(\\mathbb R)=1",
+          "fallback": "The normalized law on one turn is a probability measure.",
+          "plain": "The normalized law on one turn is a probability measure.",
+          "relationship": "Cancel the positive length against its reciprocal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw each of m angles independently and uniformly over one turn. The prior is a measure on real vectors of length m.",
+            "assumptions": "Use length restricted to (0, 2π].",
+            "parameters": "The turn has length 2π.",
+            "guarantee": "The normalized law on one turn is a probability measure.",
+            "evaluation": "Why can we average a continuous function that grows without bound far from the box?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The measure lives on the real line."
+          }
+        },
+        {
+          "label": "Closed interval of full mass",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mu([0,2\\pi])=1",
+          "fallback": "The closed interval contains the full mass.",
+          "plain": "The closed interval contains the full mass.",
+          "relationship": "Intersect it with the half-open interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw each of m angles independently and uniformly over one turn. The prior is a measure on real vectors of length m.",
+            "assumptions": "Use the normalized law on a turn.",
+            "parameters": "The closed interval includes both endpoints.",
+            "guarantee": "The closed interval contains the full mass.",
+            "evaluation": "Why can we average a continuous function that grows without bound far from the box?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The lower endpoint is absent from the defining restriction."
+          }
+        },
+        {
+          "label": "Integral on one turn",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int f\\,d\\mu=\\frac{1}{2\\pi}\\int_0^{2\\pi}f(z)\\,dz",
+          "fallback": "Integration against the uniform law is normalized interval integration.",
+          "plain": "Integration against the uniform law is normalized interval integration.",
+          "relationship": "Move the scale outside and rewrite the restricted integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw each of m angles independently and uniformly over one turn. The prior is a measure on real vectors of length m.",
+            "assumptions": "Use the real integral with its total convention.",
+            "parameters": "The function is real-valued on the line.",
+            "guarantee": "Integration against the uniform law is normalized interval integration.",
+            "evaluation": "Why can we average a continuous function that grows without bound far from the box?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity of Lean integrals alone gives no integrability claim."
+          }
+        },
+        {
+          "label": "Product probability",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\Pi_m(\\mathbb R^m)=1",
+          "fallback": "The prior is a probability measure for every finite dimension.",
+          "plain": "The prior is a probability measure for every finite dimension.",
+          "relationship": "Apply the finite product construction to normalized factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw each of m angles independently and uniformly over one turn. The prior is a measure on real vectors of length m.",
+            "assumptions": "Every marginal is the law on one turn.",
+            "parameters": "The number m is a natural number.",
+            "guarantee": "The prior is a probability measure for every finite dimension.",
+            "evaluation": "Why can we average a continuous function that grows without bound far from the box?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is one empty tuple in dimension zero."
+          }
+        },
+        {
+          "label": "Location of the angles",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\theta\\in B_m\\quad\\Pi_m\\text{-a.s.}",
+          "fallback": "Almost every sampled vector lies in the closed box.",
+          "plain": "Almost every sampled vector lies in the closed box.",
+          "relationship": "Multiply the masses of its coordinate intervals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw each of m angles independently and uniformly over one turn. The prior is a measure on real vectors of length m.",
+            "assumptions": "The prior is a finite product of uniform laws.",
+            "parameters": "Any number of angles is allowed.",
+            "guarantee": "Almost every sampled vector lies in the closed box.",
+            "evaluation": "Why can we average a continuous function that grows without bound far from the box?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The ambient vector space includes points outside the box."
+          }
+        },
+        {
+          "label": "Integrability on the box",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int\\lvert f\\rvert\\,d\\Pi_m<\\infty",
+          "fallback": "Every continuous real function of the angles is integrable under the prior.",
+          "plain": "Every continuous real function of the angles is integrable under the prior.",
+          "relationship": "Integrate on a compact set of full measure.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Draw each of m angles independently and uniformly over one turn. The prior is a measure on real vectors of length m.",
+            "assumptions": "The function is continuous on the ambient space.",
+            "parameters": "The vector has m real coordinates.",
+            "guarantee": "Every continuous real function of the angles is integrable under the prior.",
+            "evaluation": "Why can we average a continuous function that grows without bound far from the box?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No growth condition outside the box is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A function that grows on the plane",
+        "intro": "Take two angles and square the second coordinate.",
+        "steps": [
+          {
+            "title": "Allow large inputs",
+            "detail": "The formula defines a continuous function on the entire plane.",
+            "math": "f(x,y)=y^2",
+            "fallback": "Its values have no finite global upper bound."
+          },
+          {
+            "title": "Locate the sampled inputs",
+            "detail": "The closed square has full probability.",
+            "math": "\\Pi_2([0,2\\pi]^2)=1",
+            "fallback": "Every point drawn outside it belongs to a null set."
+          },
+          {
+            "title": "Bound the values on the square",
+            "detail": "A bound there suffices for the integral.",
+            "math": "0\\le f(x,y)\\le 4\\pi^2",
+            "fallback": "The upper bound integrates to a finite number."
+          }
+        ],
+        "takeaway": "Compactness supplies a bound exactly where the measure needs one.",
+        "boundary": "The empty product also has total mass one. Reward formulas that divide by m will require m positive."
+      },
+      "proof_bridge": {
+        "title": "From a turn to a compact box",
+        "summary": "The half-open interval in the definition sits inside the closed interval used for compactness.",
+        "steps": [
+          {
+            "title": "Check the endpoints",
+            "detail": "Including zero in the larger set loses no mass.",
+            "math": "\\mu([0,2\\pi])=1",
+            "fallback": "The point zero has mass zero."
+          },
+          {
+            "title": "Multiply full masses",
+            "detail": "The measure of a rectangle is a product.",
+            "math": "\\Pi_m(B_m)=\\prod_{j<m} 1=1",
+            "fallback": "This statement includes dimension zero."
+          },
+          {
+            "title": "Apply compactness",
+            "detail": "Continuity gives a bound on the closed box.",
+            "math": "\\int\\! \\lvert f\\rvert\\,d\\Pi_m<\\infty",
+            "fallback": "The complement contributes nothing."
+          }
+        ],
+        "boundary": "The prior averages hidden angles. The sign history has its own probability conditional on those angles."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-circle-slices",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using integration along one coordinate"
+      },
+      "notation": [
+        {
+          "term": "μ",
+          "meaning": "Uniform probability on (0, 2π]."
+        },
+        {
+          "term": "Πₘ",
+          "meaning": "The law of m independent angles."
+        },
+        {
+          "term": "ιⱼ(z,y)",
+          "meaning": "Insert z at position j in the shorter tuple y."
+        },
+        {
+          "term": "θ[j←z]",
+          "meaning": "Replace the entry at j by z."
+        }
+      ],
+      "algorithm": {
+        "title": "Isolate the variable of integration",
+        "kind": "integration along one coordinate",
+        "steps": [
+          {
+            "title": "Choose the coordinate",
+            "detail": "Pick one of m + 1 slots for the inner integral.",
+            "math": "j\\in\\{0,\\ldots,m\\}",
+            "fallback": "The other m entries keep their relative order."
+          },
+          {
+            "title": "Form a complete vector",
+            "detail": "Insert the inner variable into the shorter vector.",
+            "math": "\\theta=\\iota_j(z,y)",
+            "fallback": "Removing that entry recovers y."
+          },
+          {
+            "title": "Average in two stages",
+            "detail": "Average z first and then average y.",
+            "math": "H_f(y)=\\int f(\\iota_j(z,y))\\,d\\mu(z)",
+            "fallback": "The outer mean equals the original product integral."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angular_slice",
+        "BanditRLProof.RL.AngularLower.angular_substitute"
+      ],
+      "source_theorems": [
+        {
+          "label": "One coordinate first",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_{\\Pi_{m+1}}f=\\mathbb E_{\\Pi_m}H_f",
+          "fallback": "Insert a fresh uniform angle at any chosen slot and integrate it first to obtain the same product mean.",
+          "plain": "Insert a fresh uniform angle at any chosen slot and integrate it first to obtain the same product mean.",
+          "relationship": "Split off the selected marginal by a measure-preserving map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Under the uniform product prior, select a coordinate j of a real vector. Freeze all remaining entries and vary that coordinate through one period.",
+            "assumptions": "The real function is continuous on the full tuple space.",
+            "parameters": "There are m + 1 slots and j is one of them.",
+            "guarantee": "Insert a fresh uniform angle at any chosen slot and integrate it first to obtain the same product mean.",
+            "evaluation": "How do we keep the other coordinates in their original order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inner variable goes into the chosen slot."
+          }
+        },
+        {
+          "label": "Equal slice integrals",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int f\\,d\\Pi_m=\\int g\\,d\\Pi_m",
+          "fallback": "Equality of every integral along the selected coordinate gives equal prior means.",
+          "plain": "Equality of every integral along the selected coordinate gives equal prior means.",
+          "relationship": "Write each inserted vector as a coordinate update and normalize both integrals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Under the uniform product prior, select a coordinate j of a real vector. Freeze all remaining entries and vary that coordinate through one period.",
+            "assumptions": "Both functions are continuous and the two full-turn integrals agree for every base tuple.",
+            "parameters": "Choose one coordinate j among m slots.",
+            "guarantee": "Equality of every integral along the selected coordinate gives equal prior means.",
+            "evaluation": "How do we keep the other coordinates in their original order?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The single-coordinate integrals in the hypothesis are unnormalized."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A function of the second angle alone",
+        "intro": "Consider the cosine of the last entry of a pair.",
+        "steps": [
+          {
+            "title": "Insert into the last slot",
+            "detail": "There is just one remaining angle x.",
+            "math": "\\iota_1(z,(x))=(x,z)",
+            "fallback": "Indexing starts at zero."
+          },
+          {
+            "title": "Compute the inner integral",
+            "detail": "One turn of the cosine has zero integral.",
+            "math": "\\int_0^{2\\pi}\\cos z\\,dz=0",
+            "fallback": "The result is independent of x."
+          },
+          {
+            "title": "Compare with the zero function",
+            "detail": "Both inner integrals vanish for every x.",
+            "math": "\\int \\cos(\\theta_1)\\,d\\Pi_2=0",
+            "fallback": "The same argument applies to any continuous function with zero integral on the turn."
+          }
+        ],
+        "takeaway": "The equality comes from integrating each slice.",
+        "boundary": "The cosine and the zero function have different values at individual points."
+      },
+      "proof_bridge": {
+        "title": "Why insertion works",
+        "summary": "For a fixed shorter tuple, both functions are compared on exactly the same line.",
+        "steps": [
+          {
+            "title": "Reorder the product",
+            "detail": "Splitting off a coordinate preserves the distribution.",
+            "math": "(z,y)\\sim\\mu\\otimes\\Pi_m",
+            "fallback": "Insertion sends this pair to the original prior."
+          },
+          {
+            "title": "Apply Fubini",
+            "detail": "Continuity on the full space supplies integrability under the prior.",
+            "math": "\\int f\\,d\\Pi_{m+1}=\\int H_f\\,d\\Pi_m",
+            "fallback": "We can take the inner mean first."
+          },
+          {
+            "title": "Use the same scale",
+            "detail": "Each raw integral is divided by the same length.",
+            "math": "H_f(y)=H_g(y)",
+            "fallback": "Taking the outer integral preserves the equality."
+          }
+        ],
+        "boundary": "At every fixed base tuple we will compare p cos(δⱼ) with (∂ⱼp) sin(δⱼ) over one turn. Here p is the probability of a fixed sign history."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-circle-alignment",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a full-turn integral for each history"
+      },
+      "notation": [
+        {
+          "term": "δⱼ",
+          "meaning": "Difference between the action angle and θⱼ."
+        },
+        {
+          "term": "p",
+          "meaning": "Probability of the fixed history at θ."
+        },
+        {
+          "term": "Mₜ",
+          "meaning": "Sum of p sin(δⱼ) sⱼ over coordinates and histories of length t."
+        },
+        {
+          "term": "Gₜ",
+          "meaning": "Expected gap after t signs at fixed θ."
+        }
+      ],
+      "algorithm": {
+        "title": "Move the derivative across a product",
+        "kind": "a full-turn integral for each history",
+        "steps": [
+          {
+            "title": "Fix a history",
+            "detail": "Only the parameter changes along a slice.",
+            "math": "\\partial_j p=p s_j",
+            "fallback": "The likelihood enters once."
+          },
+          {
+            "title": "Differentiate the sine",
+            "detail": "The hidden angle has a minus sign in the difference.",
+            "math": "\\partial_j\\sin\\delta_j=-\\cos\\delta_j",
+            "fallback": "The derivative contributes a negative cosine."
+          },
+          {
+            "title": "Integrate over a turn",
+            "detail": "The product has equal values at both ends.",
+            "math": "\\int_0^{2\\pi}\\partial_j(p\\sin\\delta_j)=0",
+            "fallback": "The two terms cancel after integration."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.averaged_coordinate",
+        "BanditRLProof.RL.AngularLower.averaged_history",
+        "BanditRLProof.RL.AngularLower.averaged_alignment"
+      ],
+      "source_theorems": [
+        {
+          "label": "One coordinate",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_\\Pi[p s_j\\sin\\delta_j]=\\mathbb E_\\Pi[p\\cos\\delta_j]",
+          "fallback": "The two weighted terms have equal prior means at a fixed history and coordinate.",
+          "plain": "The two weighted terms have equal prior means at a fixed history and coordinate.",
+          "relationship": "Apply the full-turn identity on each slice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a deterministic action rule with m positive angle pairs. At a fixed sign history h, write p for its probability at θ and sⱼ for its score in angle j. The action at h stays fixed while θ varies.",
+            "assumptions": "Use a deterministic rule with m positive.",
+            "parameters": "Fix any history and one coordinate j.",
+            "guarantee": "The two weighted terms have equal prior means at a fixed history and coordinate.",
+            "evaluation": "Where does the weight of each history enter the calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The likelihood is already present in its derivative."
+          }
+        },
+        {
+          "label": "One history",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_\\Pi\\sum_j p s_j\\sin\\delta_j=\\mathbb E_\\Pi C_h",
+          "fallback": "Adding the coordinates gives the prior mean of the weighted cosine sum for this history.",
+          "plain": "Adding the coordinates gives the prior mean of the weighted cosine sum for this history.",
+          "relationship": "Integrate each continuous summand separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a deterministic action rule with m positive angle pairs. At a fixed sign history h, write p for its probability at θ and sⱼ for its score in angle j. The action at h stays fixed while θ varies.",
+            "assumptions": "Use m positive and any deterministic action rule.",
+            "parameters": "The sign string can have any finite length.",
+            "guarantee": "Adding the coordinates gives the prior mean of the weighted cosine sum for this history.",
+            "evaluation": "Where does the weight of each history enter the calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The history is held fixed throughout."
+          }
+        },
+        {
+          "label": "All histories at one time",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_\\Pi M_t=m-2m\\,\\mathbb E_\\Pi G_t",
+          "fallback": "The mean mixed moment equals m minus twice m times the mean gap.",
+          "plain": "The mean mixed moment equals m minus twice m times the mean gap.",
+          "relationship": "Sum over all sign strings of length t and use the cosine sum for the gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a deterministic action rule with m positive angle pairs. At a fixed sign history h, write p for its probability at θ and sⱼ for its score in angle j. The action at h stays fixed while θ varies.",
+            "assumptions": "Use m positive, a fixed rule and the product prior.",
+            "parameters": "The natural time t can be zero.",
+            "guarantee": "The mean mixed moment equals m minus twice m times the mean gap.",
+            "evaluation": "Where does the weight of each history enter the calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rule acts on the first t signs before another sign is drawn."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Before the first sign",
+        "intro": "Use two pairs and any deterministic initial action.",
+        "steps": [
+          {
+            "title": "Start with the empty history",
+            "detail": "The empty string has constant probability one.",
+            "math": "p=1,\\quad s_0=s_1=0",
+            "fallback": "There is no information from observations yet."
+          },
+          {
+            "title": "Read the mixed moment",
+            "detail": "Both products contain a zero score.",
+            "math": "M_0=0",
+            "fallback": "Its prior mean vanishes."
+          },
+          {
+            "title": "Solve for the first gap",
+            "detail": "Insert m equal to two in the averaged identity.",
+            "math": "0=2-4\\,\\mathbb E_\\Pi G_0",
+            "fallback": "The initial prior mean of the gap is one half."
+          }
+        ],
+        "takeaway": "A fixed first action can align well with some angles and poorly with others.",
+        "boundary": "At a particular parameter the initial gap can be zero, even though its prior mean is positive."
+      },
+      "proof_bridge": {
+        "title": "Sum the integrated identities",
+        "summary": "Let the expectation below average θ over the uniform product prior.",
+        "steps": [
+          {
+            "title": "Lift a full turn to the box",
+            "detail": "Apply the slice result to the two continuous terms.",
+            "math": "\\mathbb E_\\Pi[p s_j\\sin\\delta_j]=\\mathbb E_\\Pi[p\\cos\\delta_j]",
+            "fallback": "This comparison keeps the same history on both sides."
+          },
+          {
+            "title": "Add the coordinates",
+            "detail": "Finite sums commute with integration of the continuous functions.",
+            "math": "C_h=p\\sum_j\\cos\\delta_j",
+            "fallback": "The sum of the weighted cosines describes this history."
+          },
+          {
+            "title": "Add the histories",
+            "detail": "The weighted cosines sum to m times one minus twice the gap.",
+            "math": "\\mathbb E_\\Pi M_t=m-2m\\,\\mathbb E_\\Pi G_t",
+            "fallback": "The prior has total mass one."
+          }
+        ],
+        "boundary": "The identity holds after averaging over the prior. A bound on the mixed moment is still needed for a cumulative lower bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

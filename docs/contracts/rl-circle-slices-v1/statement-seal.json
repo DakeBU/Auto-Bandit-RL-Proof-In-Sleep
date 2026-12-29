@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using integration along one coordinate, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Under the uniform product prior, select a coordinate j of a real vector. Freeze all remaining entries and vary that coordinate through one period.",
+    "The selected slot exists and all other coordinates remain fixed."
+  ],
+  "representation": [
+    "At every fixed base tuple we will compare p cos(δⱼ) with (∂ⱼp) sin(δⱼ) over one turn. Here p is the probability of a fixed sign history.",
+    "The inner uniform law contributes one factor of the reciprocal length."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.angular_slice": {
+      "header": "theorem angular_slice {m : ℕ} (j : Fin (m+1)) (f : (Fin (m+1) → ℝ) → ℝ)\n    (hf : Continuous f) :\n    (∫ θ, f θ ∂angularPrior (m+1)) =\n      ∫ y, (∫ z, f (j.insertNth (α := fun _ => ℝ) z y) ∂circleLaw) ∂angularPrior m",
+      "sha256": "d26d54cdfedbd098aab593bc62c1d65d6b968440e7e39f77e4a57f46de31335e"
+    },
+    "BanditRLProof.RL.AngularLower.angular_substitute": {
+      "header": "theorem angular_substitute {m : ℕ} (j : Fin m) (f g : (Fin m → ℝ) → ℝ)\n    (hf : Continuous f) (hg : Continuous g)\n    (h : ∀ θ, (∫ z in (0:ℝ)..2*Real.pi, f (Function.update θ j z)) =\n        ∫ z in (0:ℝ)..2*Real.pi, g (Function.update θ j z)) :\n    (∫ θ, f θ ∂angularPrior m) = ∫ θ, g θ ∂angularPrior m",
+      "sha256": "752cd3ef7b3c3a0cc0b70ea3b046aa2ddce1806d7acf228d1a9e9f9de831e31c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CircleSlices.lean": "ed1dca7026c15653624935a61c2a34000331b1451703577d61e8ee3e0cd1c30e"
+  },
+  "blind_packet_sha256": "070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa",
+  "packet_digests": [
+    "070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa"
+  ],
+  "reviewed_statement": "theorem angular_slice {m : ℕ} (j : Fin (m+1)) (f : (Fin (m+1) → ℝ) → ℝ)\n    (hf : Continuous f) :\n    (∫ θ, f θ ∂angularPrior (m+1)) =\n      ∫ y, (∫ z, f (j.insertNth (α := fun _ => ℝ) z y) ∂circleLaw) ∂angularPrior m\n\ntheorem angular_substitute {m : ℕ} (j : Fin m) (f g : (Fin m → ℝ) → ℝ)\n    (hf : Continuous f) (hg : Continuous g)\n    (h : ∀ θ, (∫ z in (0:ℝ)..2*Real.pi, f (Function.update θ j z)) =\n        ∫ z in (0:ℝ)..2*Real.pi, g (Function.update θ j z)) :\n    (∫ θ, f θ ∂angularPrior m) = ∫ θ, g θ ∂angularPrior m",
+  "correspondence": "This change of variables uses the independence of the constructed prior."
+}

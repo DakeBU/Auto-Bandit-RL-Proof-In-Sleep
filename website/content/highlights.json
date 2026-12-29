@@ -57492,6 +57492,214 @@
         "BanditRLProof.RL.AngularLower.weighted_mixed_term",
         "BanditRLProof.RL.AngularLower.angular_mass_pos"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.circle_law_probability",
+      "title": "One turn has mass one",
+      "chapter": "rl-circle-prior",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The normalized law on one turn is a probability measure.",
+      "math": "\\mu(\\mathbb R)=1",
+      "intuition": "Cancel the positive length against its reciprocal.",
+      "why": "A single turn gives a probability law after division by its length. A compact box carries all the mass, so continuous functions can be integrated there.",
+      "position": "One turn has mass one",
+      "proof_idea": "Cancel the positive length against its reciprocal.",
+      "lean_notes": "The measure lives on the real line.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.circleLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.circle_law_closed",
+      "title": "Closed interval of full mass",
+      "chapter": "rl-circle-prior",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The closed interval contains the full mass.",
+      "math": "\\mu([0,2\\pi])=1",
+      "intuition": "Intersect it with the half-open interval.",
+      "why": "A single turn gives a probability law after division by its length. A compact box carries all the mass, so continuous functions can be integrated there.",
+      "position": "Closed interval of full mass",
+      "proof_idea": "Intersect it with the half-open interval.",
+      "lean_notes": "The lower endpoint is absent from the defining restriction.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.circleLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.circle_law_integral",
+      "title": "Integral on one turn",
+      "chapter": "rl-circle-prior",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Integration against the uniform law is normalized interval integration.",
+      "math": "\\int f\\,d\\mu=\\frac{1}{2\\pi}\\int_0^{2\\pi}f(z)\\,dz",
+      "intuition": "Move the scale outside and rewrite the restricted integral.",
+      "why": "A single turn gives a probability law after division by its length. A compact box carries all the mass, so continuous functions can be integrated there.",
+      "position": "Integral on one turn",
+      "proof_idea": "Move the scale outside and rewrite the restricted integral.",
+      "lean_notes": "This identity of Lean integrals alone gives no integrability claim.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.circleLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_probability",
+      "title": "Product probability",
+      "chapter": "rl-circle-prior",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The prior is a probability measure for every finite dimension.",
+      "math": "\\Pi_m(\\mathbb R^m)=1",
+      "intuition": "Apply the finite product construction to normalized factors.",
+      "why": "A single turn gives a probability law after division by its length. A compact box carries all the mass, so continuous functions can be integrated there.",
+      "position": "Product probability",
+      "proof_idea": "Apply the finite product construction to normalized factors.",
+      "lean_notes": "There is one empty tuple in dimension zero.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularPrior",
+        "BanditRLProof.RL.AngularLower.circle_law_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_box_ae",
+      "title": "Location of the angles",
+      "chapter": "rl-circle-prior",
+      "featured": true,
+      "teaching_order": 5,
+      "source_match": "consumer",
+      "plain": "Almost every sampled vector lies in the closed box.",
+      "math": "\\theta\\in B_m\\quad\\Pi_m\\text{-a.s.}",
+      "intuition": "Multiply the masses of its coordinate intervals.",
+      "why": "A single turn gives a probability law after division by its length. A compact box carries all the mass, so continuous functions can be integrated there.",
+      "position": "Location of the angles",
+      "proof_idea": "Multiply the masses of its coordinate intervals.",
+      "lean_notes": "The ambient vector space includes points outside the box.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_probability",
+        "BanditRLProof.RL.AngularLower.circle_law_closed"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_integrable",
+      "title": "Integrability on the box",
+      "chapter": "rl-circle-prior",
+      "featured": true,
+      "teaching_order": 6,
+      "source_match": "consumer",
+      "plain": "Every continuous real function of the angles is integrable under the prior.",
+      "math": "\\int\\lvert f\\rvert\\,d\\Pi_m<\\infty",
+      "intuition": "Integrate on a compact set of full measure.",
+      "why": "A single turn gives a probability law after division by its length. A compact box carries all the mass, so continuous functions can be integrated there.",
+      "position": "Integrability on the box",
+      "proof_idea": "Integrate on a compact set of full measure.",
+      "lean_notes": "No growth condition outside the box is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_box_ae",
+        "BanditRLProof.RL.AngularLower.angular_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_slice",
+      "title": "One coordinate first",
+      "chapter": "rl-circle-slices",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Insert a fresh uniform angle at any chosen slot and integrate it first to obtain the same product mean.",
+      "math": "\\mathbb E_{\\Pi_{m+1}}f=\\mathbb E_{\\Pi_m}H_f",
+      "intuition": "Split off the selected marginal by a measure-preserving map.",
+      "why": "For two continuous functions, equality of the selected coordinate integrals at every fixed base tuple gives equality of their prior means.",
+      "position": "One coordinate first",
+      "proof_idea": "Split off the selected marginal by a measure-preserving map.",
+      "lean_notes": "The inner variable goes into the chosen slot.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_integrable",
+        "BanditRLProof.RL.AngularLower.circle_law_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_substitute",
+      "title": "Equal slice integrals",
+      "chapter": "rl-circle-slices",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Equality of every integral along the selected coordinate gives equal prior means.",
+      "math": "\\int f\\,d\\Pi_m=\\int g\\,d\\Pi_m",
+      "intuition": "Write each inserted vector as a coordinate update and normalize both integrals.",
+      "why": "For two continuous functions, equality of the selected coordinate integrals at every fixed base tuple gives equality of their prior means.",
+      "position": "Equal slice integrals",
+      "proof_idea": "Write each inserted vector as a coordinate update and normalize both integrals.",
+      "lean_notes": "The single-coordinate integrals in the hypothesis are unnormalized.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_slice",
+        "BanditRLProof.RL.AngularLower.circle_law_integral"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.averaged_coordinate",
+      "title": "One coordinate",
+      "chapter": "rl-circle-alignment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The two weighted terms have equal prior means at a fixed history and coordinate.",
+      "math": "\\mathbb E_\\Pi[p s_j\\sin\\delta_j]=\\mathbb E_\\Pi[p\\cos\\delta_j]",
+      "intuition": "Apply the full-turn identity on each slice.",
+      "why": "Averaging over the prior turns a weighted sine times the score into a weighted cosine. Summing this identity gives the average gap in terms of the mixed moment.",
+      "position": "One coordinate",
+      "proof_idea": "Apply the full-turn identity on each slice.",
+      "lean_notes": "The likelihood is already present in its derivative.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.history_transfer",
+        "BanditRLProof.RL.AngularLower.angular_substitute",
+        "BanditRLProof.RL.AngularLower.angular_score_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.averaged_history",
+      "title": "One history",
+      "chapter": "rl-circle-alignment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Adding the coordinates gives the prior mean of the weighted cosine sum for this history.",
+      "math": "\\mathbb E_\\Pi\\sum_j p s_j\\sin\\delta_j=\\mathbb E_\\Pi C_h",
+      "intuition": "Integrate each continuous summand separately.",
+      "why": "Averaging over the prior turns a weighted sine times the score into a weighted cosine. Summing this identity gives the average gap in terms of the mixed moment.",
+      "position": "One history",
+      "proof_idea": "Integrate each continuous summand separately.",
+      "lean_notes": "The history is held fixed throughout.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.averaged_coordinate",
+        "BanditRLProof.RL.AngularLower.angular_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.averaged_alignment",
+      "title": "All histories at one time",
+      "chapter": "rl-circle-alignment",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The mean mixed moment equals m minus twice m times the mean gap.",
+      "math": "\\mathbb E_\\Pi M_t=m-2m\\,\\mathbb E_\\Pi G_t",
+      "intuition": "Sum over all sign strings of length t and use the cosine sum for the gap.",
+      "why": "Averaging over the prior turns a weighted sine times the score into a weighted cosine. Summing this identity gives the average gap in terms of the mixed moment.",
+      "position": "All histories at one time",
+      "proof_idea": "Sum over all sign strings of length t and use the cosine sum for the gap.",
+      "lean_notes": "The rule acts on the first t signs before another sign is drawn.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.averaged_history",
+        "BanditRLProof.RL.AngularLower.angular_cosine_sum",
+        "BanditRLProof.RL.AngularLower.angular_probability"
+      ]
     }
   ]
 }
