@@ -1055,3 +1055,6 @@ import Tests.OnlineChargeBall
 import Tests.OnlineTruncatedPenalty
 import Tests.OnlineSignedStep
 import Tests.OnlineMirrorDisplacement
+import Tests.OnlineHintPath
+import Tests.OnlineHintRound
+import Tests.OnlineHintRegret

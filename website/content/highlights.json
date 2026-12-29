@@ -60851,6 +60851,143 @@
       "dependencies": [
         "BanditRL.OnlineConvex.signed_update_variation"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.scaled_linear_choice",
+      "title": "Scaling the linear term",
+      "chapter": "online-hint-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A feasible minimizer of the divergence plus the scaled linear term is exactly a unit-step mirror candidate with scaled feedback.",
+      "math": "\\eta\\langle g,y\\rangle=\\langle\\eta g,y\\rangle",
+      "intuition": "Expand the objective and move the real scalar into the inner product.",
+      "why": "Start at a feasible point interior to X. For a fixed horizon and zero endpoint hints the updates admit a path. Its decision at index t uses steps and feedback strictly before t and hints through t.",
+      "position": "Scaling the linear term",
+      "proof_idea": "Expand the objective and move the real scalar into the inner product.",
+      "lean_notes": "The argument includes a zero step.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.mirrorCandidates"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hinted_path_exists",
+      "title": "A realized path exists",
+      "chapter": "online-hint-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Under the mirror model a path exists for every finite horizon, every step and feedback sequence and every hint sequence with zero endpoints.",
+      "math": "\\exists x\\ \\operatorname{hintedPath}(x)",
+      "intuition": "Use a unit step on the scaled adjusted vector at each decision.",
+      "why": "Start at a feasible point interior to X. For a fixed horizon and zero endpoint hints the updates admit a path. Its decision at index t uses steps and feedback strictly before t and hints through t.",
+      "position": "A realized path exists",
+      "proof_idea": "Use a unit step on the scaled adjusted vector at each decision.",
+      "lean_notes": "The model and initial point are given. The horizon can be zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.hintedPath",
+        "BanditRL.OnlineConvex.scaled_linear_choice",
+        "BanditRL.OnlineConvex.step_ready"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hinted_path_interior",
+      "title": "All updates stay interior",
+      "chapter": "online-hint-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every path with the prescribed start stays feasible and interior to X at all indices through T.",
+      "math": "x_t\\in V\\cap X^\\circ",
+      "intuition": "Induct using the unique interior minimizer at the scaled unit step.",
+      "why": "Start at a feasible point interior to X. For a fixed horizon and zero endpoint hints the updates admit a path. Its decision at index t uses steps and feedback strictly before t and hints through t.",
+      "position": "All updates stay interior",
+      "proof_idea": "Induct using the unique interior minimizer at the scaled unit step.",
+      "lean_notes": "The update at index T is included.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.hintedPath",
+        "BanditRL.OnlineConvex.scaled_linear_choice",
+        "BanditRL.OnlineConvex.step_ready"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hinted_path_prefix",
+      "title": "Equal data before a prediction",
+      "chapter": "online-hint-path",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For two paths with common model, initialization and horizon, predictions at t agree if steps and feedback agree strictly before t and hints agree through t.",
+      "math": "x_t=x'_t",
+      "intuition": "At each earlier update all arguments of the uniquely minimized objective coincide.",
+      "why": "Start at a feasible point interior to X. For a fixed horizon and zero endpoint hints the updates admit a path. Its decision at index t uses steps and feedback strictly before t and hints through t.",
+      "position": "Equal data before a prediction",
+      "proof_idea": "At each earlier update all arguments of the uniquely minimized objective coincide.",
+      "lean_notes": "No condition on feedback at t is required.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.hinted_path_interior",
+        "BanditRL.OnlineConvex.hintedPath",
+        "BanditRL.OnlineConvex.scaled_linear_choice",
+        "BanditRL.OnlineConvex.step_ready"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hinted_round",
+      "title": "One corrected loss inequality",
+      "chapter": "online-hint-round",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At a feasible comparator, the loss difference plus the next hint pairing minus the current hint pairing is bounded by the comparator divergence decrease divided by the step plus Q.",
+      "math": "L+\\Delta H\\le\\Delta D/\\eta+Q",
+      "intuition": "Use a supporting vector at x and the optimality of z for the adjusted objective.",
+      "why": "The loss difference plus the new hint pairing minus the old one is bounded by a divergence difference divided by the step and a signed local cost. The hint pairings cancel when the rounds are added.",
+      "position": "One corrected loss inequality",
+      "proof_idea": "Use a supporting vector at x and the optimality of z for the adjusted objective.",
+      "lean_notes": "This inequality needs neither a strong convexity bound nor an assumption about future rounds.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.signed_update_variation"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hinted_charge",
+      "title": "Pointwise prediction cost",
+      "chapter": "online-hint-round",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "On a realized path each positive-step local cost is bounded by η times W over twice μ and hence by η times B times the smaller of B and twice C over twice μ.",
+      "math": "2\\mu Q\\le\\eta W\\le\\eta B\\min(B,2C)",
+      "intuition": "Apply adjusted update control at two consecutive feasible interior points.",
+      "why": "The loss difference plus the new hint pairing minus the old one is bounded by a divergence difference divided by the step and a signed local cost. The hint pairings cancel when the rounds are added.",
+      "position": "Pointwise prediction cost",
+      "proof_idea": "Apply adjusted update control at two consecutive feasible interior points.",
+      "lean_notes": "This estimate needs no loss or monotonicity assumption.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.hinted_path_interior",
+        "BanditRL.OnlineConvex.adjusted_update_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.hinted_regret",
+      "title": "Theorem 6.38 with both step rules",
+      "chapter": "online-hint-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Nonincreasing played steps give the displayed bound. Constant positive steps k also give initial divergence divided by k plus S. At every played index the signed cost is at most the step times W over twice μ and hence at most the step times B times the smaller of B and twice C over twice μ.",
+      "math": "R\\le M/\\eta_{T-1}+S",
+      "intuition": "Sum the corrected round estimates, cancel endpoint pairings, control the weighted divergence sum and use the local cost inequality.",
+      "why": "Nonincreasing steps give a bound using the largest comparator divergence at a played point and the last played step. A positive constant step gives a bound using the initial divergence. Both retain the sum of signed local costs.",
+      "position": "Theorem 6.38 with both step rules",
+      "proof_idea": "Sum the corrected round estimates, cancel endpoint pairings, control the weighted divergence sum and use the local cost inequality.",
+      "lean_notes": "The local estimates require no step monotonicity. M excludes the final update.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.hintedPath",
+        "BanditRL.OnlineConvex.hinted_path_interior",
+        "BanditRL.OnlineConvex.hinted_round",
+        "BanditRL.OnlineConvex.hinted_charge"
+      ]
     }
   ]
 }

@@ -1668,3 +1668,6 @@ import BanditRLProof.OnlineChargeBall
 import BanditRLProof.OnlineTruncatedPenalty
 import BanditRLProof.OnlineSignedStep
 import BanditRLProof.OnlineMirrorDisplacement
+import BanditRLProof.OnlineHintPath
+import BanditRLProof.OnlineHintRound
+import BanditRLProof.OnlineHintRegret

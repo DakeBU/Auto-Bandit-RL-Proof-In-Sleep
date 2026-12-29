@@ -176587,6 +176587,571 @@
           "sections": "Application to the local penalty"
         }
       ]
+    },
+    {
+      "slug": "online-hint-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 91 / PDF p. 103",
+        "pdf_page": 103,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.6, the order of information in optimistic mirror descent"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Prediction sequence including the final update."
+        },
+        {
+          "term": "b",
+          "meaning": "Sequence of hints with both endpoints zero."
+        },
+        {
+          "term": "g",
+          "meaning": "Sequence of feedback vectors."
+        },
+        {
+          "term": "η",
+          "meaning": "Step sequence."
+        }
+      ],
+      "algorithm": {
+        "title": "Determine the next point",
+        "kind": "the order of information in optimistic mirror descent",
+        "steps": [
+          {
+            "title": "Read the prediction",
+            "detail": "At time t the current hint is available. The book starts counting rounds at one.",
+            "math": "t=0,\\ldots,T-1",
+            "fallback": "The first prediction equals the prescribed start."
+          },
+          {
+            "title": "Observe feedback and another hint",
+            "detail": "Use the current error plus the next hint for the update.",
+            "math": "a_t=g_t-b_t+b_{t+1}",
+            "fallback": "The entire adjusted vector is scaled by the current step."
+          },
+          {
+            "title": "Minimize over V",
+            "detail": "Add the scaled pairing with the candidate y to the divergence of y from the current point.",
+            "math": "D(y,x_t)+\\eta_t\\langle a_t,y\\rangle",
+            "fallback": "The chosen minimizer is the next prediction or final update."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.scaled_linear_choice",
+        "BanditRL.OnlineConvex.hinted_path_exists",
+        "BanditRL.OnlineConvex.hinted_path_interior",
+        "BanditRL.OnlineConvex.hinted_path_prefix"
+      ],
+      "source_theorems": [
+        {
+          "label": "Scaling the linear term",
+          "pages": "printed 91 / PDF 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "math": "\\eta\\langle g,y\\rangle=\\langle\\eta g,y\\rangle",
+          "fallback": "A feasible minimizer of the divergence plus the scaled linear term is exactly a unit-step mirror candidate with scaled feedback.",
+          "plain": "A feasible minimizer of the divergence plus the scaled linear term is exactly a unit-step mirror candidate with scaled feedback.",
+          "relationship": "Expand the objective and move the real scalar into the inner product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The mirror model uses a norm p and a strictly convex potential on X differentiable in its interior, with a lower semicontinuous extension by infinity outside X. The nonempty closed convex set V lies in X. Assume the mirror interior condition and strong convexity on V with positive coefficient μ.",
+            "assumptions": "Take a real inner product space with any potential and feasible set.",
+            "parameters": "Choose arbitrary points, feedback and a real step.",
+            "guarantee": "A feasible minimizer of the divergence plus the scaled linear term is exactly a unit-step mirror candidate with scaled feedback.",
+            "evaluation": "Does prediction t depend on the next hint or on current feedback?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument includes a zero step."
+          }
+        },
+        {
+          "label": "A realized path exists",
+          "pages": "printed 91 / PDF 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "math": "\\exists x\\ \\operatorname{hintedPath}(x)",
+          "fallback": "Under the mirror model a path exists for every finite horizon, every step and feedback sequence and every hint sequence with zero endpoints.",
+          "plain": "Under the mirror model a path exists for every finite horizon, every step and feedback sequence and every hint sequence with zero endpoints.",
+          "relationship": "Use a unit step on the scaled adjusted vector at each decision.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The mirror model uses a norm p and a strictly convex potential on X differentiable in its interior, with a lower semicontinuous extension by infinity outside X. The nonempty closed convex set V lies in X. Assume the mirror interior condition and strong convexity on V with positive coefficient μ.",
+            "assumptions": "Use the finite dimensional mirror model and a feasible initial point interior to X. Both endpoint hints vanish.",
+            "parameters": "Use any natural T and arbitrary real steps.",
+            "guarantee": "Under the mirror model a path exists for every finite horizon, every step and feedback sequence and every hint sequence with zero endpoints.",
+            "evaluation": "Does prediction t depend on the next hint or on current feedback?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The model and initial point are given. The horizon can be zero."
+          }
+        },
+        {
+          "label": "All updates stay interior",
+          "pages": "printed 91 / PDF 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "math": "x_t\\in V\\cap X^\\circ",
+          "fallback": "Every path with the prescribed start stays feasible and interior to X at all indices through T.",
+          "plain": "Every path with the prescribed start stays feasible and interior to X at all indices through T.",
+          "relationship": "Induct using the unique interior minimizer at the scaled unit step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The mirror model uses a norm p and a strictly convex potential on X differentiable in its interior, with a lower semicontinuous extension by infinity outside X. The nonempty closed convex set V lies in X. Assume the mirror interior condition and strong convexity on V with positive coefficient μ.",
+            "assumptions": "Use the finite dimensional mirror model and a path starting at a feasible point interior to X.",
+            "parameters": "Take any index t at most T.",
+            "guarantee": "Every path with the prescribed start stays feasible and interior to X at all indices through T.",
+            "evaluation": "Does prediction t depend on the next hint or on current feedback?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The update at index T is included."
+          }
+        },
+        {
+          "label": "Equal data before a prediction",
+          "pages": "printed 91 / PDF 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "math": "x_t=x'_t",
+          "fallback": "For two paths with common model, initialization and horizon, predictions at t agree if steps and feedback agree strictly before t and hints agree through t.",
+          "plain": "For two paths with common model, initialization and horizon, predictions at t agree if steps and feedback agree strictly before t and hints agree through t.",
+          "relationship": "At each earlier update all arguments of the uniquely minimized objective coincide.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The mirror model uses a norm p and a strictly convex potential on X differentiable in its interior, with a lower semicontinuous extension by infinity outside X. The nonempty closed convex set V lies in X. Assume the mirror interior condition and strong convexity on V with positive coefficient μ.",
+            "assumptions": "Use the same finite dimensional mirror model, feasible interior start and horizon for two paths with the stated equalities.",
+            "parameters": "Choose any t at most T.",
+            "guarantee": "For two paths with common model, initialization and horizon, predictions at t agree if steps and feedback agree strictly before t and hints agree through t.",
+            "evaluation": "Does prediction t depend on the next hint or on current feedback?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No condition on feedback at t is required."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two decisions with a misleading hint",
+        "intro": "Take V = X = ℝ with p(x) = |x| and ψ(x) = x²/2. Start at zero, use unit steps and take feedback one then minus one.",
+        "steps": [
+          {
+            "title": "Choose the hints",
+            "detail": "Use three as the second hint and zero at the two boundaries.",
+            "math": "b=(0,3,0)",
+            "fallback": "The learner sees the middle hint before the second prediction."
+          },
+          {
+            "title": "Update from the first point",
+            "detail": "First feedback and the middle hint give an adjustment of four.",
+            "math": "x_1=0-(1+3)=-4",
+            "fallback": "No second feedback has been used."
+          },
+          {
+            "title": "Finish the path",
+            "detail": "The final adjustment is minus four.",
+            "math": "x_2=-4-(-1-3)=0",
+            "fallback": "The final point is outside the two played indices."
+          }
+        ],
+        "takeaway": "Changing only the second feedback would leave the second prediction intact.",
+        "boundary": "The path predicate takes realized sequences as inputs. It does not produce the hints."
+      },
+      "proof_bridge": {
+        "title": "Prove existence and the information order",
+        "summary": "Use uniqueness of the mirror minimizer for a unit step.",
+        "steps": [
+          {
+            "title": "Scale the vector",
+            "detail": "Absorb any real step into the linear term.",
+            "math": "\\eta\\langle g,y\\rangle=\\langle\\eta g,y\\rangle",
+            "fallback": "A positive unit step now suffices for the existing mirror result."
+          },
+          {
+            "title": "Iterate the minimizer",
+            "detail": "The mirror model supplies a unique feasible point in the interior of X at the next update.",
+            "math": "x_{t+1}\\in V\\cap X^\\circ",
+            "fallback": "The same property holds through the last update."
+          },
+          {
+            "title": "Compare two paths",
+            "detail": "When earlier data and the next required hint agree, the minimization objectives agree.",
+            "math": "x_t=x'_t",
+            "fallback": "Induct from the common initial point and apply uniqueness."
+          }
+        ],
+        "boundary": "The path arguments allow signed steps. The regret estimate separately assumes positive played steps."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 92 / PDF p. 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "sections": "Theorem 6.38 and the order of hints"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 93 / PDF p. 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "sections": "The two local lemmas"
+        }
+      ]
+    },
+    {
+      "slug": "online-hint-round",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 92 / PDF p. 104",
+        "pdf_page": 104,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.38, the signed correction for one round"
+      },
+      "notation": [
+        {
+          "term": "u",
+          "meaning": "Feasible comparator."
+        },
+        {
+          "term": "D",
+          "meaning": "Divergence with reference point second."
+        },
+        {
+          "term": "Q",
+          "meaning": "Pairing of e with x minus z, less D of z from x divided by η."
+        },
+        {
+          "term": "H",
+          "meaning": "Pairing of a hint with the displacement of its prediction from u."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate correction and local cost",
+        "kind": "the signed correction for one round",
+        "steps": [
+          {
+            "title": "Use the loss support",
+            "detail": "The supporting vector bounds loss relative to u.",
+            "math": "\\ell(x)-\\ell(u)\\le\\langle g,x-u\\rangle",
+            "fallback": "The comparison is on V."
+          },
+          {
+            "title": "Collect the hint terms",
+            "detail": "Add the next hint pairing and subtract the present one.",
+            "math": "\\Delta H=\\langle c,z-u\\rangle-\\langle b,x-u\\rangle",
+            "fallback": "This places both pairings on the loss side."
+          },
+          {
+            "title": "Keep the signed residual",
+            "detail": "Deduct the scaled movement divergence from the error pairing.",
+            "math": "Q=\\langle e,x-z\\rangle-D(z,x)/\\eta",
+            "fallback": "This term is not required to be positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.hinted_round",
+        "BanditRL.OnlineConvex.hinted_charge"
+      ],
+      "source_theorems": [
+        {
+          "label": "One corrected loss inequality",
+          "pages": "printed 92 / PDF 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "math": "L+\\Delta H\\le\\Delta D/\\eta+Q",
+          "fallback": "At a feasible comparator, the loss difference plus the next hint pairing minus the current hint pairing is bounded by the comparator divergence decrease divided by the step plus Q.",
+          "plain": "At a feasible comparator, the loss difference plus the next hint pairing minus the current hint pairing is bounded by the comparator divergence decrease divided by the step plus Q.",
+          "relationship": "Use a supporting vector at x and the optimality of z for the adjusted objective.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be the current prediction and z the next point. Write b and c for the current and next hints. A supporting vector g of the loss restricted to V gives error e equal to g minus b. The update uses e plus c.",
+            "assumptions": "In finite dimension use convex V, feasible x, z and u, differentiability at x and z, positive step, a supporting vector for the restricted loss at x and z minimizing the adjusted objective.",
+            "parameters": "Choose the current and next hints b and c.",
+            "guarantee": "At a feasible comparator, the loss difference plus the next hint pairing minus the current hint pairing is bounded by the comparator divergence decrease divided by the step plus Q.",
+            "evaluation": "Can the local cost be negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This inequality needs neither a strong convexity bound nor an assumption about future rounds."
+          }
+        },
+        {
+          "label": "Pointwise prediction cost",
+          "pages": "printed 92 / PDF 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "math": "2\\mu Q\\le\\eta W\\le\\eta B\\min(B,2C)",
+          "fallback": "On a realized path each positive-step local cost is bounded by η times W over twice μ and hence by η times B times the smaller of B and twice C over twice μ.",
+          "plain": "On a realized path each positive-step local cost is bounded by η times W over twice μ and hence by η times B times the smaller of B and twice C over twice μ.",
+          "relationship": "Apply adjusted update control at two consecutive feasible interior points.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let x be the current prediction and z the next point. Write b and c for the current and next hints. A supporting vector g of the loss restricted to V gives error e equal to g minus b. The update uses e plus c.",
+            "assumptions": "Use the finite dimensional mirror model, a feasible interior start and a realized hinted path.",
+            "parameters": "Choose a played t with positive step η at that index.",
+            "guarantee": "On a realized path each positive-step local cost is bounded by η times W over twice μ and hence by η times B times the smaller of B and twice C over twice μ.",
+            "evaluation": "Can the local cost be negative?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This estimate needs no loss or monotonicity assumption."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first round of the two-step example",
+        "intro": "Use V = X = ℝ with p(x) = |x| and ψ(x) = x²/2. Take a unit step with x and u zero. Use g one, b zero and c three.",
+        "steps": [
+          {
+            "title": "Compute movement",
+            "detail": "The adjusted vector is four, so the next point is minus four.",
+            "math": "D(z,x)=8",
+            "fallback": "The error alone is one."
+          },
+          {
+            "title": "Compute the cost",
+            "detail": "The error pairing contributes four.",
+            "math": "Q=4-8=-4",
+            "fallback": "The cost is negative."
+          },
+          {
+            "title": "Verify the loss side",
+            "detail": "The loss difference is zero and the new hint contributes minus twelve.",
+            "math": "\\Delta H=3(-4)=-12",
+            "fallback": "The divergence difference is minus eight, so both sides equal minus twelve."
+          }
+        ],
+        "takeaway": "Dropping the negative cost would lose information.",
+        "boundary": "This round calculation uses the old point as the reference in the movement divergence."
+      },
+      "proof_bridge": {
+        "title": "Apply the two local arguments",
+        "summary": "Let B be the dual norm of the error and C the dual norm of the adjusted vector.",
+        "steps": [
+          {
+            "title": "Use the adjusted update",
+            "detail": "Apply first-order optimality and the three-point divergence identity.",
+            "math": "\\Delta D=D(u,x)-D(u,z)",
+            "fallback": "The two comparator divergences use x and z as reference points."
+          },
+          {
+            "title": "Collect the remaining terms",
+            "detail": "The local loss difference L and the change in the hint pairing remain on the left.",
+            "math": "L+\\Delta H\\le\\Delta D/\\eta+Q",
+            "fallback": "The new hint is evaluated at z."
+          },
+          {
+            "title": "Apply the displacement estimate",
+            "detail": "The adjusted norm controls the cap. Write W for B squared minus the squared positive part of B minus C.",
+            "math": "Q\\le\\eta W/(2\\mu)",
+            "fallback": "Replacing W by B times the smaller of B and twice C gives a second bound."
+          }
+        ],
+        "boundary": "The full regret bound needs the sum over the played indices and the boundary hints."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "Algorithm 6.6 and its initialization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 93 / PDF p. 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "sections": "The local bounds"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 94 / PDF p. 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "sections": "Summing the regret"
+        }
+      ]
+    },
+    {
+      "slug": "online-hint-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 92 / PDF p. 104",
+        "pdf_page": 104,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.38, two bounds for the same signed costs"
+      },
+      "notation": [
+        {
+          "term": "R",
+          "meaning": "Cumulative loss difference from the feasible comparator u."
+        },
+        {
+          "term": "M",
+          "meaning": "Largest D of u from a played point, excluding the final update."
+        },
+        {
+          "term": "Q",
+          "meaning": "Local error pairing with the old point minus the new one, less movement divergence divided by the current step."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of the signed Q values over played rounds."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a bound for the step sequence",
+        "kind": "two bounds for the same signed costs",
+        "steps": [
+          {
+            "title": "Compute the signed sum",
+            "detail": "Use the current step in each local cost.",
+            "math": "S=\\sum_{t<T}Q_t",
+            "fallback": "The costs need not be positive."
+          },
+          {
+            "title": "Use a nonincreasing sequence",
+            "detail": "Take the maximum divergence over predictions only.",
+            "math": "R\\le M/\\eta_{T-1}+S",
+            "fallback": "The denominator is the final played step."
+          },
+          {
+            "title": "Use a constant step k",
+            "detail": "The divergence differences telescope with a common factor.",
+            "math": "R\\le D(u,x_0)/k+S",
+            "fallback": "This bound retains the starting divergence."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.hinted_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Theorem 6.38 with both step rules",
+          "pages": "printed 92 / PDF 104",
+          "pdf_page": 104,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=104",
+          "math": "R\\le M/\\eta_{T-1}+S",
+          "fallback": "Nonincreasing played steps give the displayed bound. Constant positive steps k also give initial divergence divided by k plus S. At every played index the signed cost is at most the step times W over twice μ and hence at most the step times B times the smaller of B and twice C over twice μ.",
+          "plain": "Nonincreasing played steps give the displayed bound. Constant positive steps k also give initial divergence divided by k plus S. At every played index the signed cost is at most the step times W over twice μ and hence at most the step times B times the smaller of B and twice C over twice μ.",
+          "relationship": "Sum the corrected round estimates, cancel endpoint pairings, control the weighted divergence sum and use the local cost inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use the finite dimensional mirror model with positive strong convexity coefficient μ on V, a feasible start interior to X and a realized hinted path. Both endpoint hints are zero. The positive horizon has positive played steps and supporting feedback for each restricted loss.",
+            "assumptions": "Assume the finite dimensional mirror model, a feasible interior initialization, a realized path with zero endpoint hints, positive played steps and supporting feedback for each restricted loss at its prediction.",
+            "parameters": "Use positive horizon T and any feasible comparator. For the two global bounds impose the corresponding nonincreasing or constant step condition.",
+            "guarantee": "Nonincreasing played steps give the displayed bound. Constant positive steps k also give initial divergence divided by k plus S. At every played index the signed cost is at most the step times W over twice μ and hence at most the step times B times the smaller of B and twice C over twice μ.",
+            "evaluation": "Is the final update included when taking the maximum divergence?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The local estimates require no step monotonicity. M excludes the final update."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Change only the last step",
+        "intro": "Use V = X = ℝ with p(x) = |x| and ψ(x) = x²/2. Start and compare at zero, use losses x then minus x and hints zero, three, zero.",
+        "steps": [
+          {
+            "title": "Compute the common regret",
+            "detail": "With first step one both choices of final step give predictions zero and minus four.",
+            "math": "R=0+4=4,\\quad M=8",
+            "fallback": "The final update is excluded from M."
+          },
+          {
+            "title": "Use two unit steps",
+            "detail": "The signed costs are minus four and eight.",
+            "math": "S=-4+8=4",
+            "fallback": "The maximum bound gives twelve and the initial divergence bound gives four."
+          },
+          {
+            "title": "Halve the last step",
+            "detail": "The final point changes to minus two and the second cost becomes four.",
+            "math": "M/(1/2)+0=16",
+            "fallback": "The signed costs sum to zero. The constant-step premise fails."
+          }
+        ],
+        "takeaway": "Changing the last step can change the bound even when all played predictions agree.",
+        "boundary": "The example compares upper bounds for these two paths only."
+      },
+      "proof_bridge": {
+        "title": "Telescope and retain the local estimates",
+        "summary": "Write B for the dual norm of the current error and C for the dual norm after adding the next hint.",
+        "steps": [
+          {
+            "title": "Cancel the hint pairings",
+            "detail": "The new pairing in one round becomes the old pairing in the next.",
+            "math": "H_T-H_0=0",
+            "fallback": "Both endpoint hints vanish."
+          },
+          {
+            "title": "Sum the divergence terms",
+            "detail": "For nonincreasing steps the reciprocal steps increase. Bound the interior divergences by M.",
+            "math": "D(u,x_t)\\le M\\quad(t<T)",
+            "fallback": "The last divergence has a negative coefficient and may be discarded."
+          },
+          {
+            "title": "Bound each signed cost",
+            "detail": "Let W be B squared minus the squared positive part of B minus C.",
+            "math": "2\\mu Q_t\\le\\eta_t W",
+            "fallback": "Also W is at most B times the smaller of B and twice C. These estimates hold without monotonicity."
+          }
+        ],
+        "boundary": "This theorem analyzes realized sequences with supporting feedback. It supplies no prediction oracle or stochastic filtration."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "Algorithm 6.6 and its initialization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 93 / PDF p. 105",
+          "pdf_page": 105,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=105",
+          "sections": "The local bounds"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 94 / PDF p. 106",
+          "pdf_page": 106,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=106",
+          "sections": "Summing the regret"
+        }
+      ]
     }
   ]
 }

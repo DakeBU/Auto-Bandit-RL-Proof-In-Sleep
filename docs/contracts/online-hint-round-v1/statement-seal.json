@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.38, the signed correction for one round, printed p. 92 / PDF p. 104",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=104"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let x be the current prediction and z the next point. Write b and c for the current and next hints. A supporting vector g of the loss restricted to V gives error e equal to g minus b. The update uses e plus c.",
+    "The support assumption applies to the loss extended by infinity away from V."
+  ],
+  "representation": [
+    "The full regret bound needs the sum over the played indices and the boundary hints.",
+    "The current error and the adjusted update vector generally have different dual norms."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.hinted_round": {
+      "header": "theorem hinted_round {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {V : Set E} (hv : Convex ℝ V)\n    {x z : E} (hx : x ∈ V) (hz : z ∈ V)\n    (dx : DifferentiableAt ℝ ψ x) (dz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} (hη : 0 < η) {g b c : E} {ℓ : E → ℝ}\n    (hg : g ∈ SourceSubdifferential (restrictedPenalty V ℓ) x)\n    (hmin : IsMinOn (fun y => divergence ψ y x + η * inner ℝ (g-b+c) y) V z)\n    {u : E} (hu : u ∈ V) :\n    ℓ x - ℓ u + (inner ℝ c (z-u) - inner ℝ b (x-u)) ≤\n      (divergence ψ u x - divergence ψ u z) * η⁻¹ +\n      (inner ℝ (g-b) (x-z) - 1/η * divergence ψ z x)",
+      "sha256": "ef7a50c0970a1a9a67c42728b77db7a864c02eb1889d8c11fc91fcddb1efa7de"
+    },
+    "BanditRL.OnlineConvex.hinted_charge": {
+      "header": "theorem hinted_charge {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    {η : ℕ → ℝ} {g b x : ℕ → E} {T : ℕ}\n    (h : hintedPath ψ V x₀ η g b x T)\n    {t : ℕ} (ht : t < T) (hη : 0 < η t) :\n    let e := g t - b t\n    let B := dualSize p e\n    let C := dualSize p (e + b (t+1))\n    inner ℝ e (x t - x (t+1)) - 1 / η t * divergence ψ (x (t+1)) (x t) ≤\n      η t * (B^2 - max (B-C) 0 ^ 2) / (2*μ) ∧\n    η t * (B^2 - max (B-C) 0 ^ 2) / (2*μ) ≤ η t * B * min B (2*C) / (2*μ)",
+      "sha256": "f5f66be736aadf8f10d01d518cc78b3bd2ff447af0a761388d16aa8659075fc0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHintRound.lean": "106241126c448551eefc9c0d5761bff87b6353a939f7d53c0df5166919e53b21"
+  },
+  "blind_packet_sha256": "9ea2dd1ef67c537f853581e9ac3f8288a8b8d35829d603a5245f68bcf7811f45",
+  "packet_digests": [
+    "9ea2dd1ef67c537f853581e9ac3f8288a8b8d35829d603a5245f68bcf7811f45"
+  ],
+  "reviewed_statement": "theorem hinted_round {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {V : Set E} (hv : Convex ℝ V)\n    {x z : E} (hx : x ∈ V) (hz : z ∈ V)\n    (dx : DifferentiableAt ℝ ψ x) (dz : DifferentiableAt ℝ ψ z)\n    {η : ℝ} (hη : 0 < η) {g b c : E} {ℓ : E → ℝ}\n    (hg : g ∈ SourceSubdifferential (restrictedPenalty V ℓ) x)\n    (hmin : IsMinOn (fun y => divergence ψ y x + η * inner ℝ (g-b+c) y) V z)\n    {u : E} (hu : u ∈ V) :\n    ℓ x - ℓ u + (inner ℝ c (z-u) - inner ℝ b (x-u)) ≤\n      (divergence ψ u x - divergence ψ u z) * η⁻¹ +\n      (inner ℝ (g-b) (x-z) - 1/η * divergence ψ z x)\n\ntheorem hinted_charge {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    {η : ℕ → ℝ} {g b x : ℕ → E} {T : ℕ}\n    (h : hintedPath ψ V x₀ η g b x T)\n    {t : ℕ} (ht : t < T) (hη : 0 < η t) :\n    let e := g t - b t\n    let B := dualSize p e\n    let C := dualSize p (e + b (t+1))\n    inner ℝ e (x t - x (t+1)) - 1 / η t * divergence ψ (x (t+1)) (x t) ≤\n      η t * (B^2 - max (B-C) 0 ^ 2) / (2*μ) ∧\n    η t * (B^2 - max (B-C) 0 ^ 2) / (2*μ) ≤ η t * B * min B (2*C) / (2*μ)",
+  "correspondence": "The one-round inequality and the cost bound have separate hypotheses."
+}
