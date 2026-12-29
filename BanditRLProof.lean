@@ -1621,3 +1621,6 @@ import BanditRLProof.RL.CircleAlignment
 import BanditRLProof.RL.AnglePathRisk
 import BanditRLProof.RL.AngleMoments
 import BanditRLProof.RL.AngleDeterministic
+import BanditRLProof.RL.AngleSeedMeasurable
+import BanditRLProof.RL.AngleSeedIntegrable
+import BanditRLProof.RL.AngleSeedRate

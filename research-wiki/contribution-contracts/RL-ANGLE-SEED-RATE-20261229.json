@@ -1,0 +1,170 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-ANGLE-SEED-RATE-20261229",
+  "route": "reinforcement-learning/chapter-5/angle-seed-rate",
+  "frontier_cell": "rl-angle-seed-rate",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using an independent seed for angular decisions, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Transfer the lower bound to strategies represented by an independent seed.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/AngleSeedRate.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.random_angle_rate",
+    "BanditRLProof.RL.AngularLower.random_angle_book_constant"
+  ],
+  "source_assumptions": [
+    "A rule on m angle pairs uses the same seed throughout the run and chooses actions measurably in that seed at every fixed history. Its seed law is independent of the uniform angular prior. Take m to be the integer part of d/2.",
+    "The seed has one fixed probability law and the parameter prior is common to all seeds."
+  ],
+  "representation": [
+    "The result is for a specified sign experiment and measurable seeded angular rules. The Euclidean instance, noise assumptions and representation of general policies still require separate checks.",
+    "The outer mean averages the seeded risk over the constructed parameter distribution."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the measurable finite sums for the path law, the uniform risk bound and the deterministic lower bound."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.angle_model_rate",
+      "BanditRLProof.RL.AngularLower.risk_order",
+      "BanditRLProof.RL.AngularLower.random_angle_rate"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.random_angle_rate",
+      "BanditRLProof.RL.AngularLower.random_angle_book_constant"
+    ],
+    "known_consumers": [
+      "Tests.AngleSeedRateCanary.odd_seeded",
+      "Tests.AngleSeedRateCanary.first_book_horizon",
+      "Tests.AngleSeedRateCanary.above_threshold"
+    ],
+    "planned_consumers": [
+      "Check the Euclidean action representation and the noise model."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep both horizon cutoffs in the coefficient comparison."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-angle-seed-rate",
+    "blind_decoder": "The independent reconstruction retained a separate seed probability, measurable actions at each history and an outer average over the angles. Packet SHA256 values 0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92",
+    "source_reviewer": "The reviewer checked the exchange of integrals, the initial expected loss and both horizon thresholds.",
+    "remaining_semantic_delta": "The result is for a specified sign experiment and measurable seeded angular rules. The Euclidean instance, noise assumptions and representation of general policies still require separate checks. The outer mean averages the seeded risk over the constructed parameter distribution."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A randomized rule can be compared with deterministic rules by fixing the seed, provided the parameter prior stays the same and both averages are justified.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.random_angle_rate",
+      "BanditRLProof.RL.AngularLower.random_angle_book_constant"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Does the lower bound survive randomization?",
+    "banditrlwiki": "no-change-with-reason: A measurable angular rule can use an independent random seed. Its risk averaged over the seed, signs and angles obeys the same lower bound as a deterministic rule. The formalization here covers the sign experiment with this seed representation.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The proof handles measurable rules in the sign experiment.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.AngleSeedRate",
+      "python -B -m unittest tools.test_book_registry",
+      "How do the two horizon thresholds affect the final comparison?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/AngleSeedRate.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-angle-seed-rate:0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92"
+      ],
+      "expected_information_gain": "Transfer the lower bound to strategies represented by an independent seed.",
+      "shared_verified_context_digest": "0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The first cutoff forces at least one round.",
+      "selection_reason": "Keep both horizon cutoffs in the coefficient comparison."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument using an independent seed for angular decisions",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.random_angle_rate",
+        "BanditRLProof.RL.AngularLower.random_angle_book_constant"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

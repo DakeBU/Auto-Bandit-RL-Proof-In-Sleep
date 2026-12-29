@@ -1008,3 +1008,6 @@ import Tests.CircleAlignment
 import Tests.AnglePathRisk
 import Tests.AngleMoments
 import Tests.AngleDeterministic
+import Tests.AngleSeedMeasurable
+import Tests.AngleSeedIntegrable
+import Tests.AngleSeedRate

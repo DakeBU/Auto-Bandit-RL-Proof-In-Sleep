@@ -57918,6 +57918,197 @@
         "BanditRLProof.RL.AngularLower.averaged_info_step",
         "BanditRLProof.RL.AngularLower.averaged_young"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.measurable_circle_mean",
+      "title": "Jointly measurable reward mean",
+      "chapter": "rl-angle-seed-measurable",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The conditional reward mean is jointly measurable at any fixed history.",
+      "math": "(\\omega,\\theta)\\mapsto u_h",
+      "intuition": "Compose measurable coordinate maps and take a finite sum.",
+      "why": "For a fixed string, the conditional reward mean and its path probability vary measurably with both the seed and the parameter. Finite sums then give a measurable risk.",
+      "position": "Jointly measurable reward mean",
+      "proof_idea": "Compose measurable coordinate maps and take a finite sum.",
+      "lean_notes": "The formal measurability statement includes the total convention for division at zero.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.circleMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.measurable_angular_mass",
+      "title": "Measurable history probability",
+      "chapter": "rl-angle-seed-measurable",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The probability assigned to a given sign string is jointly measurable.",
+      "math": "(\\omega,\\theta)\\mapsto p_h",
+      "intuition": "Induct on the list by multiplying by a measurable sign probability.",
+      "why": "For a fixed string, the conditional reward mean and its path probability vary measurably with both the seed and the parameter. Finite sums then give a measurable risk.",
+      "position": "Measurable history probability",
+      "proof_idea": "Induct on the list by multiplying by a measurable sign probability.",
+      "lean_notes": "The seed is shared by the entire path.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.measurable_circle_mean",
+        "BanditRLProof.RL.AngularLower.angularMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.measurable_angular_gap",
+      "title": "Measurable expected gap",
+      "chapter": "rl-angle-seed-measurable",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The expected gap at time t is jointly measurable.",
+      "math": "(\\omega,\\theta)\\mapsto G_t",
+      "intuition": "Sum the products of path probabilities and gaps.",
+      "why": "For a fixed string, the conditional reward mean and its path probability vary measurably with both the seed and the parameter. Finite sums then give a measurable risk.",
+      "position": "Measurable expected gap",
+      "proof_idea": "Sum the products of path probabilities and gaps.",
+      "lean_notes": "The signs have already been averaged out.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.measurable_circle_mean",
+        "BanditRLProof.RL.AngularLower.measurable_angular_mass",
+        "BanditRLProof.RL.AngularLower.angularGap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.measurable_angle_risk",
+      "title": "Measurable cumulative risk",
+      "chapter": "rl-angle-seed-measurable",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The cumulative risk is jointly measurable in the seed and angles.",
+      "math": "(\\omega,\\theta)\\mapsto R_n",
+      "intuition": "Apply the representation by a sum of expected gaps.",
+      "why": "For a fixed string, the conditional reward mean and its path probability vary measurably with both the seed and the parameter. Finite sums then give a measurable risk.",
+      "position": "Measurable cumulative risk",
+      "proof_idea": "Apply the representation by a sum of expected gaps.",
+      "lean_notes": "No distribution on the seed is needed here.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angle_risk_sum",
+        "BanditRLProof.RL.AngularLower.measurable_angular_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_risk_integrable",
+      "title": "Risk at a fixed parameter",
+      "chapter": "rl-angle-seed-integrable",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For every parameter the risk is integrable in the seed.",
+      "math": "\\int\\lvert R_n(\\omega,\\theta)\\rvert\\,d\\nu<\\infty",
+      "intuition": "Restrict the measurable map to the chosen parameter and bound it by n.",
+      "why": "The risk is jointly measurable and bounded by the horizon. Its product integral is therefore finite, so both orders of averaging give the same value.",
+      "position": "Risk at a fixed parameter",
+      "proof_idea": "Restrict the measurable map to the chosen parameter and bound it by n.",
+      "lean_notes": "The bound is uniform in the seed.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.measurable_angle_risk",
+        "BanditRLProof.RL.AngularLower.angle_risk_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+      "title": "Joint integrability",
+      "chapter": "rl-angle-seed-integrable",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The risk is integrable under the product law.",
+      "math": "R_n\\in L^1(\\nu\\otimes\\Pi)",
+      "intuition": "Use the constant n to dominate the jointly measurable risk.",
+      "why": "The risk is jointly measurable and bounded by the horizon. Its product integral is therefore finite, so both orders of averaging give the same value.",
+      "position": "Joint integrability",
+      "proof_idea": "Use the constant n to dominate the jointly measurable risk.",
+      "lean_notes": "The prior and the seed law both have mass one.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.measurable_angle_risk",
+        "BanditRLProof.RL.AngularLower.angle_risk_bounds",
+        "BanditRLProof.RL.AngularLower.angular_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.seed_average_integrable",
+      "title": "Integrable seed average",
+      "chapter": "rl-angle-seed-integrable",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The mean risk over the seed is integrable in the angles.",
+      "math": "F\\in L^1(\\Pi)",
+      "intuition": "Apply the section integral result for product measures.",
+      "why": "The risk is jointly measurable and bounded by the horizon. Its product integral is therefore finite, so both orders of averaging give the same value.",
+      "position": "Integrable seed average",
+      "proof_idea": "Apply the section integral result for product measures.",
+      "lean_notes": "The inner integration uses the seed measure.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+        "BanditRLProof.RL.AngularLower.angular_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.risk_order",
+      "title": "Interchange of means",
+      "chapter": "rl-angle-seed-integrable",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Exchanging the two averages preserves the expected risk.",
+      "math": "\\mathbb E_\\Pi\\mathbb E_\\nu R_n=\\mathbb E_\\nu\\mathbb E_\\Pi R_n",
+      "intuition": "Identify each iterated integral with the product integral.",
+      "why": "The risk is jointly measurable and bounded by the horizon. Its product integral is therefore finite, so both orders of averaging give the same value.",
+      "position": "Interchange of means",
+      "proof_idea": "Identify each iterated integral with the product integral.",
+      "lean_notes": "The two orders use exactly the same seed and parameter laws.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+        "BanditRLProof.RL.AngularLower.angular_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.random_angle_rate",
+      "title": "Lower bound with an independent seed",
+      "chapter": "rl-angle-seed-rate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The prior average of the randomized risk is at least d√n/20 over the stated range.",
+      "math": "B\\ge d\\sqrt n/20",
+      "intuition": "Use Fubini and integrate the fixed-seed lower estimate.",
+      "why": "Each fixed seed gives a deterministic rule with the same prior lower bound. Averaging over seeds leaves that constant unchanged.",
+      "position": "Lower bound with an independent seed",
+      "proof_idea": "Use Fubini and integrate the fixed-seed lower estimate.",
+      "lean_notes": "This is an average over the parameter, seed and observed signs.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angle_model_rate",
+        "BanditRLProof.RL.AngularLower.risk_order",
+        "BanditRLProof.RL.AngularLower.joint_risk_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.random_angle_book_constant",
+      "title": "Comparison at the printed coefficient",
+      "chapter": "rl-angle-seed-rate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At the longer horizon the seeded sign experiment also has the lower bound d√n/2500.",
+      "math": "B\\ge d\\sqrt n/2500",
+      "intuition": "Extract the two horizon conditions and weaken the coefficient.",
+      "why": "Each fixed seed gives a deterministic rule with the same prior lower bound. Averaging over seeds leaves that constant unchanged.",
+      "position": "Comparison at the printed coefficient",
+      "proof_idea": "Extract the two horizon conditions and weaken the coefficient.",
+      "lean_notes": "The project still needs a formal connection to the general linear bandit statement.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.random_angle_rate"
+      ]
     }
   ]
 }

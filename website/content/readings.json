@@ -167238,6 +167238,603 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-angle-seed-measurable",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using joint measurability of the risk"
+      },
+      "notation": [
+        {
+          "term": "ω",
+          "meaning": "Seed used throughout the run."
+        },
+        {
+          "term": "θ",
+          "meaning": "Vector of hidden angles."
+        },
+        {
+          "term": "pₕ",
+          "meaning": "Probability of h given the seed and angles."
+        },
+        {
+          "term": "uₕ",
+          "meaning": "Conditional reward mean at h."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow one fixed history",
+        "kind": "joint measurability of the risk",
+        "steps": [
+          {
+            "title": "Read the seed and angles",
+            "detail": "Both projections from the product space are measurable.",
+            "math": "(\\omega,\\theta)\\mapsto(A(\\omega,h),\\theta)",
+            "fallback": "For this step the sign string is fixed."
+          },
+          {
+            "title": "Compute a measurable mean",
+            "detail": "Cosine is continuous and the sum is finite.",
+            "math": "u_h=\\frac{1}{2m}\\sum_j\\cos(A_j(\\omega,h)-\\theta_j)",
+            "fallback": "For the reward interpretation take m positive."
+          },
+          {
+            "title": "Multiply the branch weights",
+            "detail": "The next sign b takes the value +1 or −1.",
+            "math": "p_{b::h}=p_h(1+b u_h)/2",
+            "fallback": "A measurable factor extends the recursion."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.measurable_circle_mean",
+        "BanditRLProof.RL.AngularLower.measurable_angular_mass",
+        "BanditRLProof.RL.AngularLower.measurable_angular_gap",
+        "BanditRLProof.RL.AngularLower.measurable_angle_risk"
+      ],
+      "source_theorems": [
+        {
+          "label": "Jointly measurable reward mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(\\omega,\\theta)\\mapsto u_h",
+          "fallback": "The conditional reward mean is jointly measurable at any fixed history.",
+          "plain": "The conditional reward mean is jointly measurable at any fixed history.",
+          "relationship": "Compose measurable coordinate maps and take a finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Ω be a measurable space. A rule uses a seed ω and an observed sign string h to choose a vector of m angles. Require the action to be measurable in ω at each fixed h.",
+            "assumptions": "Take measurable seed actions for each history.",
+            "parameters": "Fix a history h and any natural m.",
+            "guarantee": "The conditional reward mean is jointly measurable at any fixed history.",
+            "evaluation": "Which functions on the product of the seed space and angle space must be measurable?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal measurability statement includes the total convention for division at zero."
+          }
+        },
+        {
+          "label": "Measurable history probability",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(\\omega,\\theta)\\mapsto p_h",
+          "fallback": "The probability assigned to a given sign string is jointly measurable.",
+          "plain": "The probability assigned to a given sign string is jointly measurable.",
+          "relationship": "Induct on the list by multiplying by a measurable sign probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Ω be a measurable space. A rule uses a seed ω and an observed sign string h to choose a vector of m angles. Require the action to be measurable in ω at each fixed h.",
+            "assumptions": "Actions are measurable in the seed at each history.",
+            "parameters": "The string is arbitrary and finite.",
+            "guarantee": "The probability assigned to a given sign string is jointly measurable.",
+            "evaluation": "Which functions on the product of the seed space and angle space must be measurable?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The seed is shared by the entire path."
+          }
+        },
+        {
+          "label": "Measurable expected gap",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(\\omega,\\theta)\\mapsto G_t",
+          "fallback": "The expected gap at time t is jointly measurable.",
+          "plain": "The expected gap at time t is jointly measurable.",
+          "relationship": "Sum the products of path probabilities and gaps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Ω be a measurable space. A rule uses a seed ω and an observed sign string h to choose a vector of m angles. Require the action to be measurable in ω at each fixed h.",
+            "assumptions": "Require measurable seed actions at every fixed history.",
+            "parameters": "Time t is a natural number.",
+            "guarantee": "The expected gap at time t is jointly measurable.",
+            "evaluation": "Which functions on the product of the seed space and angle space must be measurable?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The signs have already been averaged out."
+          }
+        },
+        {
+          "label": "Measurable cumulative risk",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(\\omega,\\theta)\\mapsto R_n",
+          "fallback": "The cumulative risk is jointly measurable in the seed and angles.",
+          "plain": "The cumulative risk is jointly measurable in the seed and angles.",
+          "relationship": "Apply the representation by a sum of expected gaps.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Ω be a measurable space. A rule uses a seed ω and an observed sign string h to choose a vector of m angles. Require the action to be measurable in ω at each fixed h.",
+            "assumptions": "The rule acts measurably in its seed at fixed histories.",
+            "parameters": "Both dimension and horizon may be zero.",
+            "guarantee": "The cumulative risk is jointly measurable in the seed and angles.",
+            "evaluation": "Which functions on the product of the seed space and angle space must be measurable?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No distribution on the seed is needed here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A rule that switches after the first round",
+        "intro": "Let the seed be a real number x and take two angle coordinates.",
+        "steps": [
+          {
+            "title": "Choose the initial action",
+            "detail": "Put the same value in both coordinates.",
+            "math": "A(x,[])=(x,x)",
+            "fallback": "This action is continuous in x."
+          },
+          {
+            "title": "Choose later actions",
+            "detail": "On every nonempty history negate the seed.",
+            "math": "A(x,h)=(-x,-x)",
+            "fallback": "The branch tests whether the history is empty. It ignores the observed sign values."
+          },
+          {
+            "title": "Trace a particular path",
+            "detail": "Consider a minus followed by a plus.",
+            "math": "p_{[+,-]}=\\frac{1-u_{[]}}2\\frac{1+u_{[-]}}2",
+            "fallback": "The probability is a product of two measurable functions."
+          }
+        ],
+        "takeaway": "We can verify each branch with the history held fixed.",
+        "boundary": "Other admissible rules may depend on the actual signs. This example uses only the empty-history test."
+      },
+      "proof_bridge": {
+        "title": "From a path to the risk",
+        "summary": "Each level of the binary tree has finitely many histories.",
+        "steps": [
+          {
+            "title": "Start from the root",
+            "detail": "No sign has been drawn yet.",
+            "math": "p_{[]}=1",
+            "fallback": "A constant function is measurable."
+          },
+          {
+            "title": "Form the expected gap",
+            "detail": "For length t, average the current loss over the paths.",
+            "math": "G_t=\\sum_{\\ell(h)=t}p_h(1/2-u_h)",
+            "fallback": "Every summand is measurable on the product space."
+          },
+          {
+            "title": "Sum the rounds",
+            "detail": "The cumulative risk equals a finite sum of gaps.",
+            "math": "R_n(\\omega,\\theta)=\\sum_{t<n}G_t",
+            "fallback": "The product-space risk is measurable."
+          }
+        ],
+        "boundary": "The seed needs only a measurable space for this step. Integrating the risk will also require a probability law and an integrable bound."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-seed-integrable",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a product integral for the risk"
+      },
+      "notation": [
+        {
+          "term": "ν",
+          "meaning": "Probability law of the seed."
+        },
+        {
+          "term": "Π",
+          "meaning": "Uniform angle prior."
+        },
+        {
+          "term": "Rₙ",
+          "meaning": "Expected cumulative gap at fixed seed and parameter."
+        },
+        {
+          "term": "F",
+          "meaning": "Mean of the risk over the seed for a fixed parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Check integrability before changing the order",
+        "kind": "a product integral for the risk",
+        "steps": [
+          {
+            "title": "Fix the angles",
+            "detail": "The risk of each deterministic rule is bounded by the horizon.",
+            "math": "0\\le R_n(\\omega,\\theta)\\le n",
+            "fallback": "The constant n is integrable under any seed probability."
+          },
+          {
+            "title": "Use the product law",
+            "detail": "Joint measurability and the same bound apply to the product.",
+            "math": "\\int\\lvert R_n\\rvert\\,d(\\nu\\otimes\\Pi)\\le n",
+            "fallback": "The uniform prior also has mass one."
+          },
+          {
+            "title": "Average over the seed",
+            "detail": "Integrate the risk at each parameter.",
+            "math": "F(\\theta)=\\int R_n(\\omega,\\theta)\\,d\\nu",
+            "fallback": "F is integrable under the angular prior."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.seed_risk_integrable",
+        "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+        "BanditRLProof.RL.AngularLower.seed_average_integrable",
+        "BanditRLProof.RL.AngularLower.risk_order"
+      ],
+      "source_theorems": [
+        {
+          "label": "Risk at a fixed parameter",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\int\\lvert R_n(\\omega,\\theta)\\rvert\\,d\\nu<\\infty",
+          "fallback": "For every parameter the risk is integrable in the seed.",
+          "plain": "For every parameter the risk is integrable in the seed.",
+          "relationship": "Restrict the measurable map to the chosen parameter and bound it by n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive number of angle pairs and a measurable action at each history. Draw a seed from a probability law ν independently of the angular parameter with prior Π. The risk already averages over the observed signs.",
+            "assumptions": "Assume m positive, a seed probability and measurable actions at each history.",
+            "parameters": "Fix any θ and finite horizon n.",
+            "guarantee": "For every parameter the risk is integrable in the seed.",
+            "evaluation": "Which bound lets us apply Fubini without a moment assumption on the seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound is uniform in the seed."
+          }
+        },
+        {
+          "label": "Joint integrability",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R_n\\in L^1(\\nu\\otimes\\Pi)",
+          "fallback": "The risk is integrable under the product law.",
+          "plain": "The risk is integrable under the product law.",
+          "relationship": "Use the constant n to dominate the jointly measurable risk.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive number of angle pairs and a measurable action at each history. Draw a seed from a probability law ν independently of the angular parameter with prior Π. The risk already averages over the observed signs.",
+            "assumptions": "Use m positive and a measurable seeded rule under a seed probability.",
+            "parameters": "The horizon is a natural number.",
+            "guarantee": "The risk is integrable under the product law.",
+            "evaluation": "Which bound lets us apply Fubini without a moment assumption on the seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The prior and the seed law both have mass one."
+          }
+        },
+        {
+          "label": "Integrable seed average",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "F\\in L^1(\\Pi)",
+          "fallback": "The mean risk over the seed is integrable in the angles.",
+          "plain": "The mean risk over the seed is integrable in the angles.",
+          "relationship": "Apply the section integral result for product measures.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive number of angle pairs and a measurable action at each history. Draw a seed from a probability law ν independently of the angular parameter with prior Π. The risk already averages over the observed signs.",
+            "assumptions": "Take m positive and measurable actions under a seed probability.",
+            "parameters": "The rule and horizon stay fixed.",
+            "guarantee": "The mean risk over the seed is integrable in the angles.",
+            "evaluation": "Which bound lets us apply Fubini without a moment assumption on the seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inner integration uses the seed measure."
+          }
+        },
+        {
+          "label": "Interchange of means",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_\\Pi\\mathbb E_\\nu R_n=\\mathbb E_\\nu\\mathbb E_\\Pi R_n",
+          "fallback": "Exchanging the two averages preserves the expected risk.",
+          "plain": "Exchanging the two averages preserves the expected risk.",
+          "relationship": "Identify each iterated integral with the product integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a positive number of angle pairs and a measurable action at each history. Draw a seed from a probability law ν independently of the angular parameter with prior Π. The risk already averages over the observed signs.",
+            "assumptions": "Use m positive, a measurable rule and independent seed and parameter laws.",
+            "parameters": "Take any finite horizon n.",
+            "guarantee": "Exchanging the two averages preserves the expected risk.",
+            "evaluation": "Which bound lets us apply Fubini without a moment assumption on the seed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two orders use exactly the same seed and parameter laws."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A random first action",
+        "intro": "Use one pair. Draw any real seed x and use x as the action angle on the first round.",
+        "steps": [
+          {
+            "title": "Fix the seed",
+            "detail": "The first-round gap depends on the difference between x and the angle.",
+            "math": "R_1(x,\\theta)=\\tfrac12(1-\\cos(x-\\theta))",
+            "fallback": "For every x this lies between zero and one."
+          },
+          {
+            "title": "Average the angles first",
+            "detail": "A full turn of cosine has zero mean.",
+            "math": "\\int R_1(x,\\theta)\\,d\\Pi=1/2",
+            "fallback": "Every fixed seed gives the same average."
+          },
+          {
+            "title": "Return to the original order",
+            "detail": "The constant one half integrates to itself under ν.",
+            "math": "\\int F(\\theta)\\,d\\Pi=1/2",
+            "fallback": "The distribution of x can be arbitrary."
+          }
+        ],
+        "takeaway": "The seed may even be concentrated on a single action.",
+        "boundary": "A seed chosen using the hidden parameter need not have this product law."
+      },
+      "proof_bridge": {
+        "title": "Compare both iterated integrals",
+        "summary": "Both expressions integrate the same bounded measurable function.",
+        "steps": [
+          {
+            "title": "Integrate on the product",
+            "detail": "Use the independent joint distribution.",
+            "math": "I=\\int R_n\\,d(\\nu\\otimes\\Pi)",
+            "fallback": "The bound by n makes I finite."
+          },
+          {
+            "title": "Put the angles outside",
+            "detail": "The seed mean is the inner integral.",
+            "math": "I=\\mathbb E_\\Pi\\mathbb E_\\nu R_n",
+            "fallback": "This order averages the randomized risk over instances."
+          },
+          {
+            "title": "Put the seed outside",
+            "detail": "Evaluate the risk averaged over instances for each fixed seed.",
+            "math": "I=\\mathbb E_\\nu\\mathbb E_\\Pi R_n",
+            "fallback": "This order permits the deterministic lower bound."
+          }
+        ],
+        "boundary": "The argument uses a product of two probability measures. No claim is made here about rules that use information from the hidden parameter."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-seed-rate",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using an independent seed for angular decisions"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "Dimension used to choose the number of pairs."
+        },
+        {
+          "term": "n",
+          "meaning": "Number of signs observed."
+        },
+        {
+          "term": "Rₙ",
+          "meaning": "Risk for a fixed seed and parameter."
+        },
+        {
+          "term": "B",
+          "meaning": "Mean risk over the angles and the seed."
+        }
+      ],
+      "algorithm": {
+        "title": "Apply one lower bound to all seeds",
+        "kind": "an independent seed for angular decisions",
+        "steps": [
+          {
+            "title": "Fix the seed",
+            "detail": "Suppose d ≥ 2, n ≥ 1 and d² ≤ 16n. The resulting rule is deterministic.",
+            "math": "\\mathbb E_\\Pi R_n(\\omega,\\cdot)\\ge d\\sqrt n/20",
+            "fallback": "All seeds use the same angular prior."
+          },
+          {
+            "title": "Integrate the constant",
+            "detail": "The seed law ν has total mass one.",
+            "math": "\\mathbb E_\\nu[d\\sqrt n/20]=d\\sqrt n/20",
+            "fallback": "A common lower bound survives averaging."
+          },
+          {
+            "title": "Return to the randomized rule",
+            "detail": "Exchange the integrals to place the prior on the outside.",
+            "math": "B=\\mathbb E_\\Pi\\mathbb E_\\nu R_n",
+            "fallback": "The inner mean is the randomized risk at a fixed parameter."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.random_angle_rate",
+        "BanditRLProof.RL.AngularLower.random_angle_book_constant"
+      ],
+      "source_theorems": [
+        {
+          "label": "Lower bound with an independent seed",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "B\\ge d\\sqrt n/20",
+          "fallback": "The prior average of the randomized risk is at least d√n/20 over the stated range.",
+          "plain": "The prior average of the randomized risk is at least d√n/20 over the stated range.",
+          "relationship": "Use Fubini and integrate the fixed-seed lower estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A rule on m angle pairs uses the same seed throughout the run and chooses actions measurably in that seed at every fixed history. Its seed law is independent of the uniform angular prior. Take m to be the integer part of d/2.",
+            "assumptions": "Use d ≥ 2, n ≥ 1, d² ≤ 16n and measurable seed actions under an independent probability law.",
+            "parameters": "The angle count is the integer part of d/2.",
+            "guarantee": "The prior average of the randomized risk is at least d√n/20 over the stated range.",
+            "evaluation": "How do the two horizon thresholds affect the final comparison?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an average over the parameter, seed and observed signs."
+          }
+        },
+        {
+          "label": "Comparison at the printed coefficient",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "B\\ge d\\sqrt n/2500",
+          "fallback": "At the longer horizon the seeded sign experiment also has the lower bound d√n/2500.",
+          "plain": "At the longer horizon the seeded sign experiment also has the lower bound d√n/2500.",
+          "relationship": "Extract the two horizon conditions and weaken the coefficient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A rule on m angle pairs uses the same seed throughout the run and chooses actions measurably in that seed at every fixed history. Its seed law is independent of the uniform angular prior. Take m to be the integer part of d/2.",
+            "assumptions": "Require d ≥ 2 and n ≥ max(256, d²/16) with measurable actions and an independent seed probability.",
+            "parameters": "There are exactly ⌊d/2⌋ angle pairs.",
+            "guarantee": "At the longer horizon the seeded sign experiment also has the lower bound d√n/2500.",
+            "evaluation": "How do the two horizon thresholds affect the final comparison?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The project still needs a formal connection to the general linear bandit statement."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When the dimension sets the threshold",
+        "intro": "Take dimension 68 with 34 pairs.",
+        "steps": [
+          {
+            "title": "Compute the two cutoffs",
+            "detail": "The larger cutoff comes from the square of the dimension.",
+            "math": "68^2/16=289>256",
+            "fallback": "Use exactly 289 rounds."
+          },
+          {
+            "title": "Evaluate the stronger estimate",
+            "detail": "The square root of 289 is 17.",
+            "math": "B\\ge68\\cdot17/20=57.8",
+            "fallback": "This estimate uses the angular strategy class."
+          },
+          {
+            "title": "Compare the smaller coefficient",
+            "detail": "At this horizon the same bound also implies the weaker inequality.",
+            "math": "B\\ge68\\cdot17/2500=0.4624",
+            "fallback": "Reducing the coefficient leaves the strategy class unchanged."
+          }
+        ],
+        "takeaway": "The example at dimension 64 and 256 rounds is the point where both cutoffs coincide.",
+        "boundary": "A calculation at the printed coefficient alone does not establish the full scope of the book statement."
+      },
+      "proof_bridge": {
+        "title": "Separate the horizon and coefficient checks",
+        "summary": "Now use the longer-horizon condition in the comparison.",
+        "steps": [
+          {
+            "title": "Read the minimum length",
+            "detail": "The first cutoff forces at least one round.",
+            "math": "n\\ge256\\ge1",
+            "fallback": "This applies even in small dimensions."
+          },
+          {
+            "title": "Read the dimension condition",
+            "detail": "The second cutoff is equivalent to the required square inequality.",
+            "math": "n\\ge d^2/16\\implies d^2\\le16n",
+            "fallback": "Equality is permitted."
+          },
+          {
+            "title": "Compare nonnegative multiples",
+            "detail": "The dimension times the square root of the horizon is nonnegative.",
+            "math": "d\\sqrt n/2500\\le d\\sqrt n/20",
+            "fallback": "Use transitivity with the seeded lower bound."
+          }
+        ],
+        "boundary": "The result is for a specified sign experiment and measurable seeded angular rules. The Euclidean instance, noise assumptions and representation of general policies still require separate checks."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

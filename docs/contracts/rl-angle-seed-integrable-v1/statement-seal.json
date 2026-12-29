@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a product integral for the risk, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a positive number of angle pairs and a measurable action at each history. Draw a seed from a probability law ν independently of the angular parameter with prior Π. The risk already averages over the observed signs.",
+    "The seed has probability law ν and the angular prior is independent of it."
+  ],
+  "representation": [
+    "The argument uses a product of two probability measures. No claim is made here about rules that use information from the hidden parameter.",
+    "A deterministic risk is obtained by freezing the seed."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.seed_risk_integrable": {
+      "header": "theorem seed_risk_integrable {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} (hm : 0 < m)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin m → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h))\n    (θ : Fin m → ℝ) (n : ℕ) : Integrable (fun ω => angleRisk (A ω) θ n) ν",
+      "sha256": "6a49a19b02ff52e3ea8dba60b1f37c89eaa270a393b8e8fd26eb30a7000ce057"
+    },
+    "BanditRLProof.RL.AngularLower.joint_risk_integrable": {
+      "header": "theorem joint_risk_integrable {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} (hm : 0 < m)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin m → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h))\n    (n : ℕ) : Integrable (fun z : Ω × (Fin m → ℝ) => angleRisk (A z.1) z.2 n) (ν.prod (angularPrior m))",
+      "sha256": "58f5310624275c6e3ebdab69d9cd6e3ccbf6c93a05a1fa20326556ca4a9478dc"
+    },
+    "BanditRLProof.RL.AngularLower.seed_average_integrable": {
+      "header": "theorem seed_average_integrable {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} (hm : 0 < m)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin m → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h))\n    (n : ℕ) : Integrable (fun θ => ∫ ω, angleRisk (A ω) θ n ∂ν) (angularPrior m)",
+      "sha256": "113f49d702d2133fd8ab537c5398da9cb1a0b7b8c16e433ba2ea9e515a43963d"
+    },
+    "BanditRLProof.RL.AngularLower.risk_order": {
+      "header": "theorem risk_order {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} (hm : 0 < m)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin m → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h))\n    (n : ℕ) :\n    (∫ θ, ∫ ω, angleRisk (A ω) θ n ∂ν ∂angularPrior m) =\n      (∫ ω, ∫ θ, angleRisk (A ω) θ n ∂angularPrior m ∂ν)",
+      "sha256": "4a60a8c92799334d71d0406026c9094b8c82970516d5ac810bfea27e88b2667b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AngleSeedIntegrable.lean": "fd2e72c7245cb8d8a05499647d3ef96ffb05d86a9889d3e9df2a6f5af9cacda4"
+  },
+  "blind_packet_sha256": "0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92",
+  "packet_digests": [
+    "0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92"
+  ],
+  "reviewed_statement": "theorem seed_risk_integrable {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} (hm : 0 < m)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin m → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h))\n    (θ : Fin m → ℝ) (n : ℕ) : Integrable (fun ω => angleRisk (A ω) θ n) ν\n\ntheorem joint_risk_integrable {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} (hm : 0 < m)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin m → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h))\n    (n : ℕ) : Integrable (fun z : Ω × (Fin m → ℝ) => angleRisk (A z.1) z.2 n) (ν.prod (angularPrior m))\n\ntheorem seed_average_integrable {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} (hm : 0 < m)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin m → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h))\n    (n : ℕ) : Integrable (fun θ => ∫ ω, angleRisk (A ω) θ n ∂ν) (angularPrior m)\n\ntheorem risk_order {Ω : Type*} [MeasurableSpace Ω] {m : ℕ} (hm : 0 < m)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (A : Ω → List Bool → Fin m → ℝ) (ha : ∀ h, Measurable (fun ω => A ω h))\n    (n : ℕ) :\n    (∫ θ, ∫ ω, angleRisk (A ω) θ n ∂ν ∂angularPrior m) =\n      (∫ ω, ∫ θ, angleRisk (A ω) θ n ∂angularPrior m ∂ν)",
+  "correspondence": "The proof works for an arbitrary measurable seed space with a probability law."
+}
