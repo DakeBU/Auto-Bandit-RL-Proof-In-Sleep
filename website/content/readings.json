@@ -174422,6 +174422,794 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "rl-prefix-distribution",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using an algebraic split of prefix weights"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Weight at the chosen tape."
+        },
+        {
+          "term": "h",
+          "meaning": "Earlier signs."
+        },
+        {
+          "term": "t",
+          "meaning": "Depth of the sign list."
+        },
+        {
+          "term": "u",
+          "meaning": "Current action mean."
+        }
+      ],
+      "algorithm": {
+        "title": "Sum a level of the tree",
+        "kind": "an algebraic split of prefix weights",
+        "steps": [
+          {
+            "title": "Evaluate both possibilities",
+            "detail": "Use the same action for the two possible signs.",
+            "math": "q_+(u)+q_-(u)=1",
+            "fallback": "The latest sign comes after the choice."
+          },
+          {
+            "title": "Group by the earlier list",
+            "detail": "Both children carry the old weight as a common factor.",
+            "math": "P(h)(q_++q_-)=P(h)",
+            "fallback": "Summing the children leaves the old value."
+          },
+          {
+            "title": "Return to the empty list",
+            "detail": "Sum over old lists and repeat.",
+            "math": "P([])=1",
+            "fallback": "Every fixed depth has this total."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.prefix_weight_split",
+        "BanditRLProof.RL.AngularLower.prefix_weight_one",
+        "BanditRLProof.RL.AngularLower.prefix_weight_integrable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Sum of sibling weights",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P(-::h)+P(+::h)=P(h)",
+          "fallback": "At every fixed tape the weights of the two one-sign extensions add to the old weight.",
+          "plain": "At every fixed tape the weights of the two one-sign extensions add to the old weight.",
+          "relationship": "Factor out the old weight and sum the two linear factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Freeze a tape and a parameter. Every sign list h has weight P(h) equal to the product of successive sign factors at the selected actions. Adding either sign extends that same earlier list.",
+            "assumptions": "Choose a feasible padding point and an arbitrary rule.",
+            "parameters": "Fix a tape, a parameter and a history.",
+            "guarantee": "At every fixed tape the weights of the two one-sign extensions add to the old weight.",
+            "evaluation": "Does a sum of one alone imply nonnegative weights?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity holds for arbitrary real means."
+          }
+        },
+        {
+          "label": "Total at any depth",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_{h:\\,\\ell(h)=t}P(h)=1",
+          "fallback": "The sum of the weights over all sign lists of any fixed length equals one on each tape.",
+          "plain": "The sum of the weights over all sign lists of any fixed length equals one on each tape.",
+          "relationship": "Partition by the earlier list and induct on depth.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Freeze a tape and a parameter. Every sign list h has weight P(h) equal to the product of successive sign factors at the selected actions. Adding either sign extends that same earlier list.",
+            "assumptions": "Fix a padding action and a rule.",
+            "parameters": "Take any tape, parameter and natural length t.",
+            "guarantee": "The sum of the weights over all sign lists of any fixed length equals one on each tape.",
+            "evaluation": "Does a sum of one alone imply nonnegative weights?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positivity or upper bound on t is required."
+          }
+        },
+        {
+          "label": "Integrability of each prefix",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P(h)\\in L^1(\\nu)",
+          "fallback": "For a fixed prefix its weight is integrable under the product tape law.",
+          "plain": "For a fixed prefix its weight is integrable under the product tape law.",
+          "relationship": "Specialize weighted payoff integrability to one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Freeze a tape and a parameter. Every sign list h has weight P(h) equal to the product of successive sign factors at the selected actions. Adding either sign extends that same earlier list.",
+            "assumptions": "Use feasible padding, a jointly measurable rule at each sign list and means bounded by one half in magnitude at every feasible action.",
+            "parameters": "Take n plus one inputs and any sign list.",
+            "guarantee": "For a fixed prefix its weight is integrable under the product tape law.",
+            "evaluation": "Does a sum of one alone imply nonnegative weights?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion concerns one prefix at a time."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An invalid mean still gives a sum of one",
+        "intro": "Test the algebra with a first mean of two.",
+        "steps": [
+          {
+            "title": "Compute the positive factor",
+            "detail": "The linear formula gives a value above one.",
+            "math": "q_+(2)=3/2",
+            "fallback": "This cannot be a probability."
+          },
+          {
+            "title": "Compute the negative factor",
+            "detail": "The other factor is negative.",
+            "math": "q_-(2)=-1/2",
+            "fallback": "Both factors violate the probability interval."
+          },
+          {
+            "title": "Check the sum",
+            "detail": "The two failures cancel in the total.",
+            "math": "3/2-1/2=1",
+            "fallback": "The split identity still holds."
+          }
+        ],
+        "takeaway": "A separate sign bound is essential to interpret the weights as probabilities.",
+        "boundary": "The example lies outside the legal mean range."
+      },
+      "proof_bridge": {
+        "title": "Separate counting from integration",
+        "summary": "The first two arguments are pointwise. The last argument averages over independent uniform inputs.",
+        "steps": [
+          {
+            "title": "Split the extensions",
+            "detail": "Each longer list has a unique newest sign and shorter tail.",
+            "math": "h'=b::h",
+            "fallback": "Each pair has total weight P(h)."
+          },
+          {
+            "title": "Use induction",
+            "detail": "Writing A for the level sum gives a constant sequence.",
+            "math": "A_{t+1}=A_t",
+            "fallback": "Its value at zero is one."
+          },
+          {
+            "title": "Integrate a single prefix",
+            "detail": "Multiply its weight by the constant measurable function one.",
+            "math": "P\\cdot1\\in L^1(\\nu)",
+            "fallback": "Here use measurable decisions and the bound on every feasible mean."
+          }
+        ],
+        "boundary": "The algebra allows arbitrarily long lists on a fixed tape. Independent sampling beyond its available entries is a separate matter."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-branch-distribution",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the constant terminal score"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Recursive integral along one sign path."
+        },
+        {
+          "term": "P",
+          "meaning": "Prefix weight at a fixed tape."
+        },
+        {
+          "term": "ν",
+          "meaning": "Probability of n plus one independent inputs."
+        },
+        {
+          "term": "p",
+          "meaning": "Mass of one path after averaging."
+        }
+      ],
+      "algorithm": {
+        "title": "Assign a mass to each path",
+        "kind": "the constant terminal score",
+        "steps": [
+          {
+            "title": "Choose a terminal score",
+            "detail": "Use the same value at every final action sequence.",
+            "math": "F(s)=1",
+            "fallback": "No terminal payoff is attached."
+          },
+          {
+            "title": "Average the likelihood",
+            "detail": "Use the branch comparison with this score.",
+            "math": "p(h)=\\int P(h)\\,d\\nu",
+            "fallback": "All histories here have length n."
+          },
+          {
+            "title": "Collect the masses",
+            "detail": "Sum over every possible string of n signs.",
+            "math": "\\sum_h p(h)=1",
+            "fallback": "Each mass is strictly positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.sign_branch_probability",
+        "BanditRLProof.RL.AngularLower.sign_branch_positive",
+        "BanditRLProof.RL.AngularLower.sign_branch_distribution"
+      ],
+      "source_theorems": [
+        {
+          "label": "Mass by tape integration",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "L_h(1)=\\mathbb E P(h)",
+          "fallback": "For a path of length n the branch integral with score one equals the tape expectation of its weight.",
+          "plain": "For a path of length n the branch integral with score one equals the tape expectation of its weight.",
+          "relationship": "Use the completed path identity with a constant score.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix n decisions and a feasible padding action. Assume each action kernel has a jointly measurable sampler at each sign list realizing the kernel at every sequence. All feasible means have magnitude at most one half.",
+            "assumptions": "Assume legal means, feasible padding and Markov kernels realized at every state by jointly measurable samplers for each sign list.",
+            "parameters": "Fix n and a length n path.",
+            "guarantee": "For a path of length n the branch integral with score one equals the tape expectation of its weight.",
+            "evaluation": "What does the branch integral measure when the terminal score is constant?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "One extra input can remain unused."
+          }
+        },
+        {
+          "label": "Every path is possible",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "0<L_h(1)",
+          "fallback": "Every length n path has strictly positive branch mass.",
+          "plain": "Every length n path has strictly positive branch mass.",
+          "relationship": "Integrate a strictly positive integrable weight over the tape probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix n decisions and a feasible padding action. Assume each action kernel has a jointly measurable sampler at each sign list realizing the kernel at every sequence. All feasible means have magnitude at most one half.",
+            "assumptions": "Assume legal means, feasible padding and Markov kernels with exact jointly measurable samplers at each history.",
+            "parameters": "Fix n and any length n sign list.",
+            "guarantee": "Every length n path has strictly positive branch mass.",
+            "evaluation": "What does the branch integral measure when the terminal score is constant?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Strict positivity is stronger than nonnegativity."
+          }
+        },
+        {
+          "label": "Normalized path law",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_h L_h(1)=1",
+          "fallback": "The branch masses form a finite probability distribution on the full set of length n sign strings.",
+          "plain": "The branch masses form a finite probability distribution on the full set of length n sign strings.",
+          "relationship": "Use positivity and integrate the pointwise sum of one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix n decisions and a feasible padding action. Assume each action kernel has a jointly measurable sampler at each sign list realizing the kernel at every sequence. All feasible means have magnitude at most one half.",
+            "assumptions": "Assume legal means, feasible padding and Markov kernels with exact jointly measurable samplers at each history.",
+            "parameters": "Allow any natural n.",
+            "guarantee": "The branch masses form a finite probability distribution on the full set of length n sign strings.",
+            "evaluation": "What does the branch integral measure when the terminal score is constant?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For n equal to zero the empty list is the sole outcome."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One decision with random actions",
+        "intro": "Use two equally probable actions of means one half and minus one half.",
+        "steps": [
+          {
+            "title": "Compute a positive sign probability",
+            "detail": "Average the two positive probabilities.",
+            "math": "p(+)=(3/4+1/4)/2=1/2",
+            "fallback": "Both actions can lead to this observation."
+          },
+          {
+            "title": "Compute a negative sign probability",
+            "detail": "Exchange the two component probabilities.",
+            "math": "p(-)=(1/4+3/4)/2=1/2",
+            "fallback": "Both outcomes have positive mass."
+          },
+          {
+            "title": "Check the total",
+            "detail": "Sum over the two paths.",
+            "math": "p(+)+p(-)=1",
+            "fallback": "Neither path has been dropped."
+          }
+        ],
+        "takeaway": "Mixing the two action laws produces a fair observed sign in this example.",
+        "boundary": "Unequal choices need not produce equal sign probabilities."
+      },
+      "proof_bridge": {
+        "title": "Verify the distribution",
+        "summary": "The proof uses integrability and positivity for each path before summing.",
+        "steps": [
+          {
+            "title": "Use the constant function",
+            "detail": "Apply the fixed-path formula at length n.",
+            "math": "L_h(1)=\\int P(h)\\,d\\nu",
+            "fallback": "The constant one is bounded and measurable."
+          },
+          {
+            "title": "Prove strict positivity",
+            "detail": "Every prefix factor is positive and the tape measure has total mass one.",
+            "math": "\\nu\\{P(h)>0\\}=1",
+            "fallback": "An integrable strictly positive weight has positive integral."
+          },
+          {
+            "title": "Interchange a finite sum and an integral",
+            "detail": "Each of the finitely many terms is integrable.",
+            "math": "\\int\\sum_h P(h)\\,d\\nu=1",
+            "fallback": "Use the pointwise level sum."
+          }
+        ],
+        "boundary": "The distribution concerns a fixed parameter satisfying the legal mean bound and a fixed length n."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-kernel-terminal",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a finite sum over the occupied entries"
+      },
+      "notation": [
+        {
+          "term": "s",
+          "meaning": "Action sequence with the most recent first."
+        },
+        {
+          "term": "c",
+          "meaning": "Supremum of feasible linear means."
+        },
+        {
+          "term": "V",
+          "meaning": "Sum of selected linear means on a path."
+        },
+        {
+          "term": "F",
+          "meaning": "Terminal pseudo-regret score."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate a terminal state",
+        "kind": "a finite sum over the occupied entries",
+        "steps": [
+          {
+            "title": "Fix the comparator",
+            "detail": "Take the supremum over feasible actions for this parameter.",
+            "math": "c=\\sup_{x\\in D}w\\cdot x",
+            "fallback": "Use the same comparator at every step."
+          },
+          {
+            "title": "Read the occupied coordinates",
+            "detail": "Use precisely the first n entries.",
+            "math": "V=\\sum_{i<n}w\\cdot s_i",
+            "fallback": "At a length n history these are the actual decisions."
+          },
+          {
+            "title": "Subtract from the benchmark",
+            "detail": "The comparator contributes n copies of c.",
+            "math": "F(s)=nc-V",
+            "fallback": "No padding coordinate is added."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.terminal_measurable",
+        "BanditRLProof.RL.AngularLower.terminal_bound",
+        "BanditRLProof.RL.AngularLower.past_pay",
+        "BanditRLProof.RL.AngularLower.terminal_pay"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable terminal score",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "s\\mapsto F(s)",
+          "fallback": "For any fixed parameter and n the terminal value is measurable on sequences of feasible actions.",
+          "plain": "For any fixed parameter and n the terminal value is measurable on sequences of feasible actions.",
+          "relationship": "Use finitely many coordinate evaluations and a constant comparator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At horizon n a sequence s stores earlier actions in reverse order, followed by padding. Write c for the supremum feasible linear mean. The terminal score subtracts the first n action means from n times c.",
+            "assumptions": "Use the measurable structure inherited by the feasible action space.",
+            "parameters": "Fix a parameter and natural n.",
+            "guarantee": "For any fixed parameter and n the terminal value is measurable on sequences of feasible actions.",
+            "evaluation": "Why can the same padding action affect the policy without adding an extra payoff?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No bound on the linear means is needed here."
+          }
+        },
+        {
+          "label": "Uniform terminal bound",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\lvert F(s)\\rvert\\le n",
+          "fallback": "When c is one half and each feasible mean has magnitude at most one half, the absolute terminal score is at most n.",
+          "plain": "When c is one half and each feasible mean has magnitude at most one half, the absolute terminal score is at most n.",
+          "relationship": "Each of the n mean gaps belongs to the unit interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At horizon n a sequence s stores earlier actions in reverse order, followed by padding. Write c for the supremum feasible linear mean. The terminal score subtracts the first n action means from n times c.",
+            "assumptions": "Require the feasible mean bound and supremum one half.",
+            "parameters": "Take any sequence and any natural n.",
+            "guarantee": "When c is one half and each feasible mean has magnitude at most one half, the absolute terminal score is at most n.",
+            "evaluation": "Why can the same padding action affect the policy without adding an extra payoff?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This bound holds on every sequence, including padded sequences."
+          }
+        },
+        {
+          "label": "Sum of recorded actions",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_{i<t}w\\cdot s_i=V_h",
+          "fallback": "The first t entries of the past sequence for a history of length t sum in linear mean to the recursive path payoff.",
+          "plain": "The first t entries of the past sequence for a history of length t sum in linear mean to the recursive path payoff.",
+          "relationship": "Use the prepend identity to isolate the newest mean and apply induction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At horizon n a sequence s stores earlier actions in reverse order, followed by padding. Write c for the supremum feasible linear mean. The terminal score subtracts the first n action means from n times c.",
+            "assumptions": "Use a feasible padding point and an arbitrary rule.",
+            "parameters": "Choose any tape, history and parameter.",
+            "guarantee": "The first t entries of the past sequence for a history of length t sum in linear mean to the recursive path payoff.",
+            "evaluation": "Why can the same padding action affect the policy without adding an extra payoff?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity is algebraic and allows arbitrary lengths."
+          }
+        },
+        {
+          "label": "Score on a full history",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "F(s_h)=nc-V_h",
+          "fallback": "The terminal value at a length n history equals n times the supremum mean minus the recursive payoff.",
+          "plain": "The terminal value at a length n history equals n times the supremum mean minus the recursive payoff.",
+          "relationship": "Substitute the recorded sum into the definition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At horizon n a sequence s stores earlier actions in reverse order, followed by padding. Write c for the supremum feasible linear mean. The terminal score subtracts the first n action means from n times c.",
+            "assumptions": "Choose feasible padding and a rule.",
+            "parameters": "Use n plus one tape entries, a length n sign path and a parameter.",
+            "guarantee": "The terminal value at a length n history equals n times the supremum mean minus the recursive payoff.",
+            "evaluation": "Why can the same padding action affect the policy without adding an extra payoff?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity does not require the supremum to equal one half."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three entries after two choices",
+        "intro": "Suppose the first mean is minus one quarter, the second one half and the best feasible mean one half.",
+        "steps": [
+          {
+            "title": "List the means",
+            "detail": "The newest action comes first.",
+            "math": "(1/2,-1/4,\\ldots)",
+            "fallback": "The third position is already padding."
+          },
+          {
+            "title": "Sum two entries",
+            "detail": "Take both actual decisions once.",
+            "math": "V=1/2-1/4=1/4",
+            "fallback": "The chronological sum gives the same result."
+          },
+          {
+            "title": "Compute pseudo-regret",
+            "detail": "The two comparator values sum to one.",
+            "math": "F(s)=1-1/4=3/4",
+            "fallback": "The padding mean is irrelevant to this sum."
+          }
+        ],
+        "takeaway": "The number of observations determines which entries contribute.",
+        "boundary": "A policy can still read padding while choosing its actions."
+      },
+      "proof_bridge": {
+        "title": "Compare the two sums",
+        "summary": "Prepending shifts all old entries by one position.",
+        "steps": [
+          {
+            "title": "Check the finite score",
+            "detail": "Coordinate evaluation and finite linear sums are measurable.",
+            "math": "s\\mapsto F(s)",
+            "fallback": "If c equals one half and means are legal, every gap lies between zero and one."
+          },
+          {
+            "title": "Extend the sum",
+            "detail": "Add the new mean at position zero and shift the old terms.",
+            "math": "V'=w\\cdot x+V",
+            "fallback": "Induction identifies the sum with the recursive path payoff."
+          },
+          {
+            "title": "Use the correct length",
+            "detail": "At a completed path the history length equals n.",
+            "math": "F(s_h)=nc-V_h",
+            "fallback": "The subtraction now uses precisely the observed number of actions."
+          }
+        ],
+        "boundary": "The terminal score measures mean differences. It does not subtract realized noisy rewards."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-kernel-risk",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a finite sum of weighted payoffs"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "Path likelihood at a fixed tape."
+        },
+        {
+          "term": "F",
+          "meaning": "Terminal pseudo-regret score."
+        },
+        {
+          "term": "L",
+          "meaning": "Recursive branch integral."
+        },
+        {
+          "term": "R",
+          "meaning": "Vector risk for a fixed tape."
+        }
+      ],
+      "algorithm": {
+        "title": "Assemble the expected score",
+        "kind": "a finite sum of weighted payoffs",
+        "steps": [
+          {
+            "title": "Choose a sign path",
+            "detail": "At the reconstructed state evaluate the difference between the comparator total and the sum of means.",
+            "math": "F_h=nc-V_h",
+            "fallback": "The score depends on the tape."
+          },
+          {
+            "title": "Include its weight once",
+            "detail": "Use the path integral to account for the probability of that history.",
+            "math": "L_h(F)=\\mathbb E[P_hF_h]",
+            "fallback": "The expectation is over the tape."
+          },
+          {
+            "title": "Sum the contributions",
+            "detail": "Add these integrals over all paths of length n.",
+            "math": "\\sum_h L_h(F)=\\mathbb E R",
+            "fallback": "The sum inside the expectation is vector risk."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.kernel_term_integrable",
+        "BanditRLProof.RL.AngularLower.kernel_term_tape",
+        "BanditRLProof.RL.AngularLower.kernel_risk_tape"
+      ],
+      "source_theorems": [
+        {
+          "label": "One integrable contribution",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P_h(nc-V_h)\\in L^1(\\nu)",
+          "fallback": "The likelihood of a length n path times its comparator difference is integrable over the tape.",
+          "plain": "The likelihood of a length n path times its comparator difference is integrable over the tape.",
+          "relationship": "Use the terminal bound and measurability of the recorded actions in the weighted integral lemma.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix w with all feasible means of magnitude at most one half and supremum one half. A jointly measurable sampler realizes the action kernel at each state. Kernel risk sums branch integrals of the terminal pseudo-regret over length n sign paths.",
+            "assumptions": "Use feasible padding, a jointly measurable rule at each sign list, legal means and supremum one half.",
+            "parameters": "Take n plus one independent inputs and a length n path.",
+            "guarantee": "The likelihood of a length n path times its comparator difference is integrable over the tape.",
+            "evaluation": "Why would a second multiplication by path probability be wrong?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This result only requires a measurable sampler, without a kernel law."
+          }
+        },
+        {
+          "label": "Branch contribution",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "L_h(F)=\\mathbb E[P_hF_h]",
+          "fallback": "The branch integral equals the tape expectation of the product of the path likelihood and the terminal score.",
+          "plain": "The branch integral equals the tape expectation of the product of the path likelihood and the terminal score.",
+          "relationship": "Use the branch formula and the payoff identity at length n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix w with all feasible means of magnitude at most one half and supremum one half. A jointly measurable sampler realizes the action kernel at each state. Kernel risk sums branch integrals of the terminal pseudo-regret over length n sign paths.",
+            "assumptions": "Use feasible padding, legal means with supremum one half and jointly measurable samplers at each history realizing the Markov kernels for every state.",
+            "parameters": "Fix n and a path of that length.",
+            "guarantee": "The branch integral equals the tape expectation of the product of the path likelihood and the terminal score.",
+            "evaluation": "Why would a second multiplication by path probability be wrong?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The score and the weight use the same tape."
+          }
+        },
+        {
+          "label": "Kernel and tape risk",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "R_\\kappa=\\mathbb E R",
+          "fallback": "The sum of terminal branch contributions equals the expectation over the tape of vector risk for the reconstructed decisions.",
+          "plain": "The sum of terminal branch contributions equals the expectation over the tape of vector risk for the reconstructed decisions.",
+          "relationship": "Interchange a finite sum with the integral and identify the vector risk formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix w with all feasible means of magnitude at most one half and supremum one half. A jointly measurable sampler realizes the action kernel at each state. Kernel risk sums branch integrals of the terminal pseudo-regret over length n sign paths.",
+            "assumptions": "Use feasible padding, legal means with supremum one half and exact jointly measurable realizations of the Markov kernels at each history.",
+            "parameters": "Use horizon n and n plus one independent uniform inputs.",
+            "guarantee": "The sum of terminal branch contributions equals the expectation over the tape of vector risk for the reconstructed decisions.",
+            "evaluation": "Why would a second multiplication by path probability be wrong?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The parameter is fixed on both sides."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One decision with a fixed suboptimal action",
+        "intro": "Take an action of mean minus one half and a best action of mean one half.",
+        "steps": [
+          {
+            "title": "Compute the score",
+            "detail": "The gap is one no matter which sign occurs.",
+            "math": "F=1/2-(-1/2)=1",
+            "fallback": "The observed reward does not enter the gap."
+          },
+          {
+            "title": "Evaluate both branches",
+            "detail": "The two sign probabilities weight the same score.",
+            "math": "L_+(F)=1/4,\\quad L_-(F)=3/4",
+            "fallback": "The branch sum gives risk one."
+          },
+          {
+            "title": "Check an erroneous second weighting",
+            "detail": "Multiplying both contributions by their probabilities again gives too little.",
+            "math": "(1/4)^2+(3/4)^2=5/8",
+            "fallback": "Each branch already used its probability."
+          }
+        ],
+        "takeaway": "A branch contributes its unnormalized score integral once.",
+        "boundary": "With several decisions the terminal score may vary within the same sign path."
+      },
+      "proof_bridge": {
+        "title": "Exchange the sum and integral",
+        "summary": "First verify each contribution separately.",
+        "steps": [
+          {
+            "title": "Establish integrability",
+            "detail": "The terminal score is measurable and bounded by n in absolute value.",
+            "math": "P_hF_h\\in L^1(\\nu)",
+            "fallback": "Apply the weighted prefix result."
+          },
+          {
+            "title": "Identify each branch",
+            "detail": "Use the path formula with the terminal score and replace the recorded sum by the recursive payoff.",
+            "math": "L_h(F)=\\int P_hF_h\\,d\\nu",
+            "fallback": "All terms use the same tape law."
+          },
+          {
+            "title": "Sum a finite family",
+            "detail": "Interchange the finite sum and integral of integrable functions.",
+            "math": "R=\\sum_h P_hF_h",
+            "fallback": "This is the fixed-tape vector risk."
+          }
+        ],
+        "boundary": "The identity is at a fixed parameter. A prior average requires a separate integrability argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }

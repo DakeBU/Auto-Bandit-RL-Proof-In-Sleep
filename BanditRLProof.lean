@@ -1657,3 +1657,7 @@ import BanditRLProof.RL.WeightedTape
 import BanditRLProof.RL.WeightedActionKernel
 import BanditRLProof.RL.KernelContinuation
 import BanditRLProof.RL.KernelBranch
+import BanditRLProof.RL.PrefixDistribution
+import BanditRLProof.RL.BranchDistribution
+import BanditRLProof.RL.KernelTerminal
+import BanditRLProof.RL.KernelRisk

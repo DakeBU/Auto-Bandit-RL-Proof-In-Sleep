@@ -60209,6 +60209,259 @@
         "BanditRLProof.RL.AngularLower.next_average_bound",
         "BanditRLProof.RL.AngularLower.seed_cube_probability"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.prefix_weight_split",
+      "title": "Sum of sibling weights",
+      "chapter": "rl-prefix-distribution",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At every fixed tape the weights of the two one-sign extensions add to the old weight.",
+      "math": "P(-::h)+P(+::h)=P(h)",
+      "intuition": "Factor out the old weight and sum the two linear factors.",
+      "why": "Children have total weight equal to their parent, so the total at every depth is one. With measurable rules and legal means each individual weight is integrable over the tape.",
+      "position": "Sum of sibling weights",
+      "proof_idea": "Factor out the old weight and sum the two linear factors.",
+      "lean_notes": "This identity holds for arbitrary real means.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.prefix_weight_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.prefix_weight_one",
+      "title": "Total at any depth",
+      "chapter": "rl-prefix-distribution",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum of the weights over all sign lists of any fixed length equals one on each tape.",
+      "math": "\\sum_{h:\\,\\ell(h)=t}P(h)=1",
+      "intuition": "Partition by the earlier list and induct on depth.",
+      "why": "Children have total weight equal to their parent, so the total at every depth is one. With measurable rules and legal means each individual weight is integrable over the tape.",
+      "position": "Total at any depth",
+      "proof_idea": "Partition by the earlier list and induct on depth.",
+      "lean_notes": "No positivity or upper bound on t is required.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.prefix_weight_split"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.prefix_weight_integrable",
+      "title": "Integrability of each prefix",
+      "chapter": "rl-prefix-distribution",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For a fixed prefix its weight is integrable under the product tape law.",
+      "math": "P(h)\\in L^1(\\nu)",
+      "intuition": "Specialize weighted payoff integrability to one.",
+      "why": "Children have total weight equal to their parent, so the total at every depth is one. With measurable rules and legal means each individual weight is integrable over the tape.",
+      "position": "Integrability of each prefix",
+      "proof_idea": "Specialize weighted payoff integrability to one.",
+      "lean_notes": "The conclusion concerns one prefix at a time.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.weighted_prefix_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_branch_probability",
+      "title": "Mass by tape integration",
+      "chapter": "rl-branch-distribution",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For a path of length n the branch integral with score one equals the tape expectation of its weight.",
+      "math": "L_h(1)=\\mathbb E P(h)",
+      "intuition": "Use the completed path identity with a constant score.",
+      "why": "The score one turns a branch integral into the average likelihood of a length n path. Each such likelihood has positive integral and the sum over paths is one.",
+      "position": "Mass by tape integration",
+      "proof_idea": "Use the completed path identity with a constant score.",
+      "lean_notes": "One extra input can remain unused.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.branch_tape"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_branch_positive",
+      "title": "Every path is possible",
+      "chapter": "rl-branch-distribution",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every length n path has strictly positive branch mass.",
+      "math": "0<L_h(1)",
+      "intuition": "Integrate a strictly positive integrable weight over the tape probability.",
+      "why": "The score one turns a branch integral into the average likelihood of a length n path. Each such likelihood has positive integral and the sum over paths is one.",
+      "position": "Every path is possible",
+      "proof_idea": "Integrate a strictly positive integrable weight over the tape probability.",
+      "lean_notes": "Strict positivity is stronger than nonnegativity.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_branch_probability",
+        "BanditRLProof.RL.AngularLower.prefix_weight_interval",
+        "BanditRLProof.RL.AngularLower.prefix_weight_integrable",
+        "BanditRLProof.RL.AngularLower.seed_cube_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_branch_distribution",
+      "title": "Normalized path law",
+      "chapter": "rl-branch-distribution",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The branch masses form a finite probability distribution on the full set of length n sign strings.",
+      "math": "\\sum_h L_h(1)=1",
+      "intuition": "Use positivity and integrate the pointwise sum of one.",
+      "why": "The score one turns a branch integral into the average likelihood of a length n path. Each such likelihood has positive integral and the sum over paths is one.",
+      "position": "Normalized path law",
+      "proof_idea": "Use positivity and integrate the pointwise sum of one.",
+      "lean_notes": "For n equal to zero the empty list is the sole outcome.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_branch_positive",
+        "BanditRLProof.RL.AngularLower.sign_branch_probability",
+        "BanditRLProof.RL.AngularLower.prefix_weight_integrable",
+        "BanditRLProof.RL.AngularLower.prefix_weight_one"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.terminal_measurable",
+      "title": "Measurable terminal score",
+      "chapter": "rl-kernel-terminal",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any fixed parameter and n the terminal value is measurable on sequences of feasible actions.",
+      "math": "s\\mapsto F(s)",
+      "intuition": "Use finitely many coordinate evaluations and a constant comparator.",
+      "why": "At a completed length n history the score equals n times the supremum feasible mean minus the recursive sum of selected means. It is measurable and bounded in magnitude by n under the legal mean and comparator assumptions.",
+      "position": "Measurable terminal score",
+      "proof_idea": "Use finitely many coordinate evaluations and a constant comparator.",
+      "lean_notes": "No bound on the linear means is needed here.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.terminalValue"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.terminal_bound",
+      "title": "Uniform terminal bound",
+      "chapter": "rl-kernel-terminal",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "When c is one half and each feasible mean has magnitude at most one half, the absolute terminal score is at most n.",
+      "math": "\\lvert F(s)\\rvert\\le n",
+      "intuition": "Each of the n mean gaps belongs to the unit interval.",
+      "why": "At a completed length n history the score equals n times the supremum feasible mean minus the recursive sum of selected means. It is measurable and bounded in magnitude by n under the legal mean and comparator assumptions.",
+      "position": "Uniform terminal bound",
+      "proof_idea": "Each of the n mean gaps belongs to the unit interval.",
+      "lean_notes": "This bound holds on every sequence, including padded sequences.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.terminalValue"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.past_pay",
+      "title": "Sum of recorded actions",
+      "chapter": "rl-kernel-terminal",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The first t entries of the past sequence for a history of length t sum in linear mean to the recursive path payoff.",
+      "math": "\\sum_{i<t}w\\cdot s_i=V_h",
+      "intuition": "Use the prepend identity to isolate the newest mean and apply induction.",
+      "why": "At a completed length n history the score equals n times the supremum feasible mean minus the recursive sum of selected means. It is measurable and bounded in magnitude by n under the legal mean and comparator assumptions.",
+      "position": "Sum of recorded actions",
+      "proof_idea": "Use the prepend identity to isolate the newest mean and apply induction.",
+      "lean_notes": "The identity is algebraic and allows arbitrary lengths.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.past_step",
+        "BanditRLProof.RL.AngularLower.actionCons",
+        "BanditRLProof.RL.AngularLower.vectorPay"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.terminal_pay",
+      "title": "Score on a full history",
+      "chapter": "rl-kernel-terminal",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The terminal value at a length n history equals n times the supremum mean minus the recursive payoff.",
+      "math": "F(s_h)=nc-V_h",
+      "intuition": "Substitute the recorded sum into the definition.",
+      "why": "At a completed length n history the score equals n times the supremum feasible mean minus the recursive sum of selected means. It is measurable and bounded in magnitude by n under the legal mean and comparator assumptions.",
+      "position": "Score on a full history",
+      "proof_idea": "Substitute the recorded sum into the definition.",
+      "lean_notes": "The identity does not require the supremum to equal one half.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.terminalValue",
+        "BanditRLProof.RL.AngularLower.past_pay"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_term_integrable",
+      "title": "One integrable contribution",
+      "chapter": "rl-kernel-risk",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The likelihood of a length n path times its comparator difference is integrable over the tape.",
+      "math": "P_h(nc-V_h)\\in L^1(\\nu)",
+      "intuition": "Use the terminal bound and measurability of the recorded actions in the weighted integral lemma.",
+      "why": "The risk computed by integrating each branch equals the tape expectation of vector risk. Each branch already includes the likelihood of its signs.",
+      "position": "One integrable contribution",
+      "proof_idea": "Use the terminal bound and measurability of the recorded actions in the weighted integral lemma.",
+      "lean_notes": "This result only requires a measurable sampler, without a kernel law.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.terminal_measurable",
+        "BanditRLProof.RL.AngularLower.terminal_bound",
+        "BanditRLProof.RL.AngularLower.terminal_pay",
+        "BanditRLProof.RL.AngularLower.past_measurable",
+        "BanditRLProof.RL.AngularLower.weighted_prefix_integrable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_term_tape",
+      "title": "Branch contribution",
+      "chapter": "rl-kernel-risk",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The branch integral equals the tape expectation of the product of the path likelihood and the terminal score.",
+      "math": "L_h(F)=\\mathbb E[P_hF_h]",
+      "intuition": "Use the branch formula and the payoff identity at length n.",
+      "why": "The risk computed by integrating each branch equals the tape expectation of vector risk. Each branch already includes the likelihood of its signs.",
+      "position": "Branch contribution",
+      "proof_idea": "Use the branch formula and the payoff identity at length n.",
+      "lean_notes": "The score and the weight use the same tape.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.branch_tape",
+        "BanditRLProof.RL.AngularLower.terminal_measurable",
+        "BanditRLProof.RL.AngularLower.terminal_bound",
+        "BanditRLProof.RL.AngularLower.terminal_pay"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.kernel_risk_tape",
+      "title": "Kernel and tape risk",
+      "chapter": "rl-kernel-risk",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sum of terminal branch contributions equals the expectation over the tape of vector risk for the reconstructed decisions.",
+      "math": "R_\\kappa=\\mathbb E R",
+      "intuition": "Interchange a finite sum with the integral and identify the vector risk formula.",
+      "why": "The risk computed by integrating each branch equals the tape expectation of vector risk. Each branch already includes the likelihood of its signs.",
+      "position": "Kernel and tape risk",
+      "proof_idea": "Interchange a finite sum with the integral and identify the vector risk formula.",
+      "lean_notes": "The parameter is fixed on both sides.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.kernelRisk",
+        "BanditRLProof.RL.AngularLower.kernel_term_integrable",
+        "BanditRLProof.RL.AngularLower.kernel_term_tape",
+        "BanditRLProof.RL.AngularLower.vectorRisk"
+      ]
     }
   ]
 }

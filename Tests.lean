@@ -1044,3 +1044,7 @@ import Tests.WeightedTape
 import Tests.WeightedActionKernel
 import Tests.KernelContinuation
 import Tests.KernelBranch
+import Tests.PrefixDistribution
+import Tests.BranchDistribution
+import Tests.KernelTerminal
+import Tests.KernelRisk

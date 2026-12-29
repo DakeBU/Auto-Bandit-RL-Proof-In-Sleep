@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-KERNEL-TERMINAL-20261229",
+  "route": "reinforcement-learning/chapter-5/kernel-terminal",
+  "frontier_cell": "rl-kernel-terminal",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a finite sum over the occupied entries, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Track the payoff at the terminal history.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/KernelTerminal.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.terminal_measurable",
+    "BanditRLProof.RL.AngularLower.terminal_bound",
+    "BanditRLProof.RL.AngularLower.past_pay",
+    "BanditRLProof.RL.AngularLower.terminal_pay"
+  ],
+  "source_assumptions": [
+    "At horizon n a sequence s stores earlier actions in reverse order, followed by padding. Write c for the supremum feasible linear mean. The terminal score subtracts the first n action means from n times c.",
+    "The numerical bound uses supremum one half and legal linear means."
+  ],
+  "representation": [
+    "The terminal score measures mean differences. It does not subtract realized noisy rewards.",
+    "The finite sum reads exactly as many actions as there are signs on a completed path."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Sum the two extensions of each old path. Then place the terminal regret inside each branch before interchanging a finite sum and an integral."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.terminal_measurable",
+      "BanditRLProof.RL.AngularLower.terminal_bound",
+      "BanditRLProof.RL.AngularLower.past_pay",
+      "BanditRLProof.RL.AngularLower.terminal_pay"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.terminal_measurable",
+      "BanditRLProof.RL.AngularLower.terminal_bound",
+      "BanditRLProof.RL.AngularLower.past_pay",
+      "BanditRLProof.RL.AngularLower.terminal_pay",
+      "BanditRLProof.RL.AngularLower.terminalValue"
+    ],
+    "known_consumers": [
+      "Tests.KernelTerminalCanary.terminal_two",
+      "Tests.KernelTerminalCanary.zero_time",
+      "Tests.KernelTerminalCanary.one_time",
+      "Tests.KernelTerminalCanary.two_actual_actions",
+      "Tests.KernelTerminalCanary.excludes_padding"
+    ],
+    "planned_consumers": [
+      "Use the terminal function in the path integral."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Count the newest action once and skip all unused positions."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-kernel-terminal",
+    "blind_decoder": "The reconstruction kept the total mass identity separate from positivity and counted the latest action once. Packet SHA256 values 003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007",
+    "source_reviewer": "The review checked normalization at length zero, the comparator, and absolute integrability of every path contribution.",
+    "remaining_semantic_delta": "The terminal score measures mean differences. It does not subtract realized noisy rewards. The finite sum reads exactly as many actions as there are signs on a completed path."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A risk comparison needs normalized path probabilities and the correct payoff at the terminal action sequence.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.terminal_measurable",
+      "BanditRLProof.RL.AngularLower.terminal_bound",
+      "BanditRLProof.RL.AngularLower.past_pay",
+      "BanditRLProof.RL.AngularLower.terminal_pay"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which actions count in the terminal regret?",
+    "banditrlwiki": "no-change-with-reason: For each fixed length n, a jointly measurable realization of the action kernels and legal means give a positive probability distribution over the sign paths. When the supremum mean is one half the expected pseudo-regret equals the tape average of vector risk.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "At length n the terminal score agrees with the vector path expression.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.KernelTerminal",
+      "python -B -m unittest tools.test_book_registry",
+      "Why can the same padding action affect the policy without adding an extra payoff?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/KernelTerminal.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-kernel-terminal:003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007"
+      ],
+      "expected_information_gain": "Track the payoff at the terminal history.",
+      "shared_verified_context_digest": "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Coordinate evaluation and finite linear sums are measurable.",
+      "selection_reason": "Count the newest action once and skip all unused positions."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument using a finite sum over the occupied entries",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.terminal_measurable",
+        "BanditRLProof.RL.AngularLower.terminal_bound",
+        "BanditRLProof.RL.AngularLower.past_pay",
+        "BanditRLProof.RL.AngularLower.terminal_pay"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

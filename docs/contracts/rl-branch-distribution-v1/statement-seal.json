@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using the constant terminal score, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix n decisions and a feasible padding action. Assume each action kernel has a jointly measurable sampler at each sign list realizing the kernel at every sequence. All feasible means have magnitude at most one half.",
+    "The realization at a state sends the uniform law to the prescribed Markov law."
+  ],
+  "representation": [
+    "The distribution concerns a fixed parameter satisfying the legal mean bound and a fixed length n.",
+    "The score one removes any terminal payoff from the branch."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.sign_branch_probability": {
+      "header": "theorem sign_branch_probability {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (h : List.Vector Bool n) :\n    signBranch x₀ κ w h.toList (fun _ => 1) = ∫ ω, prefixWeight x₀ f w ω h.toList ∂seedCube (n+1)",
+      "sha256": "9720625f6fdbf45051bed98281dcb91e2bbbf324112251feab250c9f9bb57ad6"
+    },
+    "BanditRLProof.RL.AngularLower.sign_branch_positive": {
+      "header": "theorem sign_branch_positive {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (h : List.Vector Bool n) : 0 < signBranch x₀ κ w h.toList (fun _ => 1)",
+      "sha256": "09baa1120e32176dcd07c7e0d2951415341663e7317ca0100d0972b9428c4da5"
+    },
+    "BanditRLProof.RL.AngularLower.sign_branch_distribution": {
+      "header": "theorem sign_branch_distribution {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) :\n    BanditRLProof.Exp3.FiniteActionDistribution (univ : Finset (List.Vector Bool n))\n      (fun h => signBranch x₀ κ w h.toList (fun _ => 1))",
+      "sha256": "1518b06ec4017e205e50842d892e3f5f0feaa0ab232b6b05a3d8309eaf1050d3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BranchDistribution.lean": "5f8925e7fc7d3a910fd181b3618c28a74e97267da37f43daaf9a67599d00ee42"
+  },
+  "blind_packet_sha256": "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007",
+  "packet_digests": [
+    "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007"
+  ],
+  "reviewed_statement": "theorem sign_branch_probability {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (h : List.Vector Bool n) :\n    signBranch x₀ κ w h.toList (fun _ => 1) = ∫ ω, prefixWeight x₀ f w ω h.toList ∂seedCube (n+1)\n\ntheorem sign_branch_positive {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (h : List.Vector Bool n) : 0 < signBranch x₀ κ w h.toList (fun _ => 1)\n\ntheorem sign_branch_distribution {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) :\n    BanditRLProof.Exp3.FiniteActionDistribution (univ : Finset (List.Vector Bool n))\n      (fun h => signBranch x₀ κ w h.toList (fun _ => 1))",
+  "correspondence": "The recursive masses give a probability distribution with full support on the finite set of sign strings."
+}
