@@ -58717,6 +58717,215 @@
         "BanditRLProof.RL.AngularLower.pair_top",
         "BanditRLProof.RL.AngularLower.pair_linear"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_phase_range",
+      "title": "Range of the phase",
+      "chapter": "rl-angle-phase",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The chosen phase always lies in the closed turn.",
+      "math": "B(x,y)\\in[0,2\\pi]",
+      "intuition": "Use the principal arccosine range on each branch.",
+      "why": "The first coordinate gives an angle in the upper semicircle. Reflecting it when y is negative restores the lower semicircle.",
+      "position": "Range of the phase",
+      "proof_idea": "Use the principal arccosine range on each branch.",
+      "lean_notes": "The formal definition covers inputs outside the circle.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairPhase"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_phase_cos",
+      "title": "Cosine recovery",
+      "chapter": "rl-angle-phase",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The phase recovers the cosine of the input angle.",
+      "math": "\\cos B(\\cos a,\\sin a)=\\cos a",
+      "intuition": "Use the inverse property on [−1,1] and invariance under reflection.",
+      "why": "The first coordinate gives an angle in the upper semicircle. Reflecting it when y is negative restores the lower semicircle.",
+      "position": "Cosine recovery",
+      "proof_idea": "Use the inverse property on [−1,1] and invariance under reflection.",
+      "lean_notes": "The argument uses a point on the circle.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairPhase"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_phase_sin",
+      "title": "Sine recovery",
+      "chapter": "rl-angle-phase",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The phase recovers the signed sine of the input angle.",
+      "math": "\\sin B(\\cos a,\\sin a)=\\sin a",
+      "intuition": "Reflect the principal sine when the original sine is negative.",
+      "why": "The first coordinate gives an angle in the upper semicircle. Reflecting it when y is negative restores the lower semicircle.",
+      "position": "Sine recovery",
+      "proof_idea": "Reflect the principal sine when the original sine is negative.",
+      "lean_notes": "The case of zero uses the upper branch.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairPhase"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_phase_measurable",
+      "title": "Measurable phase",
+      "chapter": "rl-angle-phase",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The phase function is measurable on all real pairs.",
+      "math": "B:\\mathbb R^2\\to\\mathbb R",
+      "intuition": "Combine two measurable functions on the measurable branch set.",
+      "why": "The first coordinate gives an angle in the upper semicircle. Reflecting it when y is negative restores the lower semicircle.",
+      "position": "Measurable phase",
+      "proof_idea": "Combine two measurable functions on the measurable branch set.",
+      "lean_notes": "A discontinuity at a branch cut is allowed.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairPhase"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.read_pair_measurable",
+      "title": "Measurable reading map",
+      "chapter": "rl-angle-section",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The map reading all angle pairs is measurable.",
+      "math": "D:\\mathbb R^d\\to\\mathbb R^m",
+      "intuition": "Compose the phase map with the two coordinate projections at each index.",
+      "why": "The reading map is measurable on every vector and always returns angles in one closed box. Mapping those angles back gives the original action whenever the vector is feasible.",
+      "position": "Measurable reading map",
+      "proof_idea": "Compose the phase map with the two coordinate projections at each index.",
+      "lean_notes": "Its domain is the entire vector space.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.readPair",
+        "BanditRLProof.RL.AngularLower.pair_phase_measurable"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.read_pair_range",
+      "title": "Box of representatives",
+      "chapter": "rl-angle-section",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every vector yields a tuple in the closed angle box.",
+      "math": "D(x)\\in[0,2\\pi]^m",
+      "intuition": "Apply the phase range one coordinate at a time.",
+      "why": "The reading map is measurable on every vector and always returns angles in one closed box. Mapping those angles back gives the original action whenever the vector is feasible.",
+      "position": "Box of representatives",
+      "proof_idea": "Apply the phase range one coordinate at a time.",
+      "lean_notes": "No feasibility check is needed for this range bound.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.readPair",
+        "BanditRLProof.RL.AngularLower.pair_phase_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.read_pair_recovers",
+      "title": "Exact reconstruction",
+      "chapter": "rl-angle-section",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Re-encoding the chosen angles recovers every feasible vector.",
+      "math": "v(D(x))=x",
+      "intuition": "Use the two coordinate identities and check the spare zero.",
+      "why": "The reading map is measurable on every vector and always returns angles in one closed box. Mapping those angles back gives the original action whenever the vector is feasible.",
+      "position": "Exact reconstruction",
+      "proof_idea": "Use the two coordinate identities and check the spare zero.",
+      "lean_notes": "The angle tuple itself need not be recovered.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.readPair",
+        "BanditRLProof.RL.AngularLower.pair_phase_cos",
+        "BanditRLProof.RL.AngularLower.pair_phase_sin",
+        "BanditRLProof.RL.AngularLower.pair_unused",
+        "BanditRLProof.RL.AngularLower.pairChoices"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_image_box",
+      "title": "Closed-box image",
+      "chapter": "rl-angle-compact-choices",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The feasible set is exactly the image of the closed box.",
+      "math": "S=v([0,2\\pi]^m)",
+      "intuition": "Read a bounded representative for each feasible vector and encode it again.",
+      "why": "The feasible set is the image of a compact angle box. Reading each output of a vector policy gives a measurable angular rule with exactly the same actions after encoding.",
+      "position": "Closed-box image",
+      "proof_idea": "Read a bounded representative for each feasible vector and encode it again.",
+      "lean_notes": "The unrestricted image and this compact image coincide.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.read_pair_range",
+        "BanditRLProof.RL.AngularLower.read_pair_recovers",
+        "BanditRLProof.RL.AngularLower.pairChoices"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_choices_compact",
+      "title": "Compact feasible set",
+      "chapter": "rl-angle-compact-choices",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The feasible vectors form a compact set.",
+      "math": "S\\text{ is compact}",
+      "intuition": "Map the compact box continuously into the vector space.",
+      "why": "The feasible set is the image of a compact angle box. Reading each output of a vector policy gives a measurable angular rule with exactly the same actions after encoding.",
+      "position": "Compact feasible set",
+      "proof_idea": "Map the compact box continuously into the vector space.",
+      "lean_notes": "A continuous choice of inverse angles is unnecessary.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pair_image_box",
+        "BanditRLProof.RL.AngularLower.pair_vector_continuous"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.pair_choices_nonempty",
+      "title": "Nonempty feasible set",
+      "chapter": "rl-angle-compact-choices",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "There is at least one feasible vector.",
+      "math": "v(0)\\in S",
+      "intuition": "Use the all-zero tuple in the range definition.",
+      "why": "The feasible set is the image of a compact angle box. Reading each output of a vector policy gives a measurable angular rule with exactly the same actions after encoding.",
+      "position": "Nonempty feasible set",
+      "proof_idea": "Use the all-zero tuple in the range definition.",
+      "lean_notes": "This also works with no angle pairs.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.pairChoices",
+        "BanditRLProof.RL.AngularLower.pairVector"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.read_pair_policy",
+      "title": "Measurable angular policy",
+      "chapter": "rl-angle-compact-choices",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "There exists an angular rule measurable in the seed at each fixed history that reconstructs the vector decision everywhere.",
+      "math": "\\exists A,\\quad v(A(\\omega,h))=X(\\omega,h)",
+      "intuition": "Compose the given rule with D and use the reconstruction identity.",
+      "why": "The feasible set is the image of a compact angle box. Reading each output of a vector policy gives a measurable angular rule with exactly the same actions after encoding.",
+      "position": "Measurable angular policy",
+      "proof_idea": "Compose the given rule with D and use the reconstruction identity.",
+      "lean_notes": "A seed probability measure is unnecessary for this representation.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.read_pair_measurable",
+        "BanditRLProof.RL.AngularLower.read_pair_recovers"
+      ]
     }
   ]
 }

@@ -169722,6 +169722,627 @@
           "sections": "Check the optimal linear reward used as the comparator."
         }
       ]
+    },
+    {
+      "slug": "rl-angle-phase",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a measurable choice of phase"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "First coordinate."
+        },
+        {
+          "term": "y",
+          "meaning": "Second coordinate."
+        },
+        {
+          "term": "α",
+          "meaning": "Principal arccosine of x."
+        },
+        {
+          "term": "B",
+          "meaning": "Chosen angle between zero and 2π."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a semicircle",
+        "kind": "a measurable choice of phase",
+        "steps": [
+          {
+            "title": "Read the first coordinate",
+            "detail": "Use the principal branch.",
+            "math": "0\\le\\alpha=\\arccos x\\le\\pi",
+            "fallback": "Lean extends the real arccosine to all real inputs."
+          },
+          {
+            "title": "Keep the upper half",
+            "detail": "When the second coordinate is nonnegative use α itself.",
+            "math": "B=\\alpha\\quad(y\\ge0)",
+            "fallback": "Both endpoints on the horizontal axis use this branch."
+          },
+          {
+            "title": "Reflect the lower half",
+            "detail": "A negative second coordinate selects the other side.",
+            "math": "B=2\\pi-\\alpha\\quad(y<0)",
+            "fallback": "Reflection keeps the cosine and reverses the sine."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.pair_phase_range",
+        "BanditRLProof.RL.AngularLower.pair_phase_cos",
+        "BanditRLProof.RL.AngularLower.pair_phase_sin",
+        "BanditRLProof.RL.AngularLower.pair_phase_measurable"
+      ],
+      "source_theorems": [
+        {
+          "label": "Range of the phase",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "B(x,y)\\in[0,2\\pi]",
+          "fallback": "The chosen phase always lies in the closed turn.",
+          "plain": "The chosen phase always lies in the closed turn.",
+          "relationship": "Use the principal arccosine range on each branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given two real inputs x and y, set α equal to the real arccosine of x. Use the sign of y to select an angle B in a single closed turn.",
+            "assumptions": "The real arccosine is extended to all real inputs.",
+            "parameters": "Both x and y are arbitrary real numbers.",
+            "guarantee": "The chosen phase always lies in the closed turn.",
+            "evaluation": "Why does the sign of the second coordinate matter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal definition covers inputs outside the circle."
+          }
+        },
+        {
+          "label": "Cosine recovery",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\cos B(\\cos a,\\sin a)=\\cos a",
+          "fallback": "The phase recovers the cosine of the input angle.",
+          "plain": "The phase recovers the cosine of the input angle.",
+          "relationship": "Use the inverse property on [−1,1] and invariance under reflection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given two real inputs x and y, set α equal to the real arccosine of x. Use the sign of y to select an angle B in a single closed turn.",
+            "assumptions": "Supply both coordinates from the same angle.",
+            "parameters": "The real angle a may be negative.",
+            "guarantee": "The phase recovers the cosine of the input angle.",
+            "evaluation": "Why does the sign of the second coordinate matter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument uses a point on the circle."
+          }
+        },
+        {
+          "label": "Sine recovery",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sin B(\\cos a,\\sin a)=\\sin a",
+          "fallback": "The phase recovers the signed sine of the input angle.",
+          "plain": "The phase recovers the signed sine of the input angle.",
+          "relationship": "Reflect the principal sine when the original sine is negative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given two real inputs x and y, set α equal to the real arccosine of x. Use the sign of y to select an angle B in a single closed turn.",
+            "assumptions": "Use the sine and cosine of a common angle.",
+            "parameters": "Take any real angle a.",
+            "guarantee": "The phase recovers the signed sine of the input angle.",
+            "evaluation": "Why does the sign of the second coordinate matter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The case of zero uses the upper branch."
+          }
+        },
+        {
+          "label": "Measurable phase",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "B:\\mathbb R^2\\to\\mathbb R",
+          "fallback": "The phase function is measurable on all real pairs.",
+          "plain": "The phase function is measurable on all real pairs.",
+          "relationship": "Combine two measurable functions on the measurable branch set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Given two real inputs x and y, set α equal to the real arccosine of x. Use the sign of y to select an angle B in a single closed turn.",
+            "assumptions": "Use the usual Borel structure on the real coordinates.",
+            "parameters": "There is no circle restriction for measurability.",
+            "guarantee": "The phase function is measurable on all real pairs.",
+            "evaluation": "Why does the sign of the second coordinate matter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A discontinuity at a branch cut is allowed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The lowest point of the circle",
+        "intro": "Take x equal to zero and y equal to minus one.",
+        "steps": [
+          {
+            "title": "Evaluate the arccosine",
+            "detail": "The principal angle is a quarter turn.",
+            "math": "\\alpha=\\pi/2",
+            "fallback": "Its sine is positive."
+          },
+          {
+            "title": "Use the second coordinate",
+            "detail": "Since y is negative, reflect the angle.",
+            "math": "B=2\\pi-\\pi/2=3\\pi/2",
+            "fallback": "The chosen angle lies in the lower half."
+          },
+          {
+            "title": "Check both coordinates",
+            "detail": "Take the cosine and sine of the chosen angle.",
+            "math": "(\\cos B,\\sin B)=(0,-1)",
+            "fallback": "The original point is recovered."
+          }
+        ],
+        "takeaway": "The second coordinate tells us which of two possible sine values is correct.",
+        "boundary": "For the off-circle input (7,−3), Lean uses arccos 7 = 0, giving B(7,−3) = 2π. This checks the range alone."
+      },
+      "proof_bridge": {
+        "title": "Recover a pair that came from an angle",
+        "summary": "Start with x equal to cos a and y equal to sin a.",
+        "steps": [
+          {
+            "title": "Recover the cosine",
+            "detail": "On the circle the first coordinate belongs to [−1,1].",
+            "math": "\\cos(2\\pi-\\alpha)=\\cos\\alpha=x",
+            "fallback": "Either branch works for the first coordinate."
+          },
+          {
+            "title": "Find the sine magnitude",
+            "detail": "The principal sine is nonnegative.",
+            "math": "\\sin\\alpha=\\sqrt{1-x^2}=\\lvert y\\rvert",
+            "fallback": "The branch restores the correct sign."
+          },
+          {
+            "title": "Check measurability",
+            "detail": "The branch set is a closed half-plane.",
+            "math": "H=\\{(x,y):y\\ge0\\}",
+            "fallback": "Both formulas are continuous, so the piecewise map is measurable."
+          }
+        ],
+        "boundary": "The chosen angle may jump across the positive horizontal axis. Recovering the point does not require a globally continuous phase."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Read the vector action model that motivates a measurable angular representative."
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-section",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using measurable angle coordinates"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Integer part of d/2."
+        },
+        {
+          "term": "D",
+          "meaning": "The angle tuple read from a vector."
+        },
+        {
+          "term": "v",
+          "meaning": "Vector map from the angles."
+        },
+        {
+          "term": "X",
+          "meaning": "Image of the vector map."
+        }
+      ],
+      "algorithm": {
+        "title": "Read a tuple from two blocks",
+        "kind": "measurable angle coordinates",
+        "steps": [
+          {
+            "title": "Extract a pair",
+            "detail": "Take matching offsets from the cosine and sine blocks.",
+            "math": "(x_j,x_{m+j})\\quad(0\\le j<m)",
+            "fallback": "Any spare slot lies outside both blocks."
+          },
+          {
+            "title": "Apply the phase map",
+            "detail": "Choose one angle B from each pair.",
+            "math": "D_j(x)=B(x_j,x_{m+j})",
+            "fallback": "Each coordinate is a measurable function."
+          },
+          {
+            "title": "Collect the representatives",
+            "detail": "All chosen angles lie in the closed turn.",
+            "math": "D(x)\\in[0,2\\pi]^m",
+            "fallback": "This holds even for an infeasible vector."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.read_pair_measurable",
+        "BanditRLProof.RL.AngularLower.read_pair_range",
+        "BanditRLProof.RL.AngularLower.read_pair_recovers"
+      ],
+      "source_theorems": [
+        {
+          "label": "Measurable reading map",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "D:\\mathbb R^d\\to\\mathbb R^m",
+          "fallback": "The map reading all angle pairs is measurable.",
+          "plain": "The map reading all angle pairs is measurable.",
+          "relationship": "Compose the phase map with the two coordinate projections at each index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action map v puts m cosines before m sines and adds a zero in any remaining slot. Its image X is the set of feasible vectors. A map D reads the phase of each matched pair.",
+            "assumptions": "Use the fixed slot equivalence and the real Borel structure.",
+            "parameters": "Take any natural dimension d.",
+            "guarantee": "The map reading all angle pairs is measurable.",
+            "evaluation": "Which direction of composition gives an identity on all feasible inputs?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Its domain is the entire vector space."
+          }
+        },
+        {
+          "label": "Box of representatives",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "D(x)\\in[0,2\\pi]^m",
+          "fallback": "Every vector yields a tuple in the closed angle box.",
+          "plain": "Every vector yields a tuple in the closed angle box.",
+          "relationship": "Apply the phase range one coordinate at a time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action map v puts m cosines before m sines and adds a zero in any remaining slot. Its image X is the set of feasible vectors. A map D reads the phase of each matched pair.",
+            "assumptions": "Use the selected phase in each pair.",
+            "parameters": "The input x is any vector in dimension d.",
+            "guarantee": "Every vector yields a tuple in the closed angle box.",
+            "evaluation": "Which direction of composition gives an identity on all feasible inputs?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No feasibility check is needed for this range bound."
+          }
+        },
+        {
+          "label": "Exact reconstruction",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v(D(x))=x",
+          "fallback": "Re-encoding the chosen angles recovers every feasible vector.",
+          "plain": "Re-encoding the chosen angles recovers every feasible vector.",
+          "relationship": "Use the two coordinate identities and check the spare zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The action map v puts m cosines before m sines and adds a zero in any remaining slot. Its image X is the set of feasible vectors. A map D reads the phase of each matched pair.",
+            "assumptions": "Require x in the image of v.",
+            "parameters": "The dimension and feasible action are arbitrary.",
+            "guarantee": "Re-encoding the chosen angles recovers every feasible vector.",
+            "evaluation": "Which direction of composition gives an identity on all feasible inputs?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The angle tuple itself need not be recovered."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative angle in dimension three",
+        "intro": "Begin with a single angle −π/2.",
+        "steps": [
+          {
+            "title": "Form the action",
+            "detail": "Insert the spare zero in the last position.",
+            "math": "v(-\\pi/2)=(0,-1,0)",
+            "fallback": "The first two coordinates lie on the unit circle."
+          },
+          {
+            "title": "Read its representative",
+            "detail": "The negative second coordinate selects the reflected branch.",
+            "math": "D(0,-1,0)=3\\pi/2",
+            "fallback": "This angle differs from the original by a full turn."
+          },
+          {
+            "title": "Reconstruct the action",
+            "detail": "The spare zero is inserted again.",
+            "math": "v(3\\pi/2)=(0,-1,0)",
+            "fallback": "All three coordinates agree."
+          }
+        ],
+        "takeaway": "The selected angle can change while the action remains identical.",
+        "boundary": "In dimension three the vector (1,1,1) is infeasible because its last coordinate is nonzero."
+      },
+      "proof_bridge": {
+        "title": "Prove reconstruction on the image",
+        "summary": "Take a feasible x and choose any tuple a with x equal to v(a).",
+        "steps": [
+          {
+            "title": "Recover the first block",
+            "detail": "Each cosine is preserved by the phase selection.",
+            "math": "\\cos D_j(x)=\\cos a_j",
+            "fallback": "Each matched pair came from a common angle."
+          },
+          {
+            "title": "Recover the second block",
+            "detail": "The sign test gives the original sine.",
+            "math": "\\sin D_j(x)=\\sin a_j",
+            "fallback": "The reconstructed sine block agrees as well."
+          },
+          {
+            "title": "Check the last slot",
+            "detail": "In odd dimension both spare coordinates are zero.",
+            "math": "v(D(x))=x\\quad(x\\in X)",
+            "fallback": "In even dimension the first two blocks already exhaust the slots."
+          }
+        ],
+        "boundary": "The identity is on feasible vectors. The reverse composition may select a different tuple because the angles are periodic."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Identify the feasible decision vector to be recovered."
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-compact-choices",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a compact action set and a policy representation"
+      },
+      "notation": [
+        {
+          "term": "K",
+          "meaning": "The box [0, 2π]ᵐ."
+        },
+        {
+          "term": "S",
+          "meaning": "Set of feasible action vectors."
+        },
+        {
+          "term": "D",
+          "meaning": "Map reading angles from a vector."
+        },
+        {
+          "term": "A",
+          "meaning": "Angular rule obtained from X."
+        }
+      ],
+      "algorithm": {
+        "title": "Restrict the parameterization to a compact box",
+        "kind": "a compact action set and a policy representation",
+        "steps": [
+          {
+            "title": "Start with a feasible action",
+            "detail": "For each x in S the tuple D(x) lies in K.",
+            "math": "v(D(x))=x",
+            "fallback": "Every feasible vector is represented in the box."
+          },
+          {
+            "title": "Use both inclusions",
+            "detail": "Every vector produced from a point of K is feasible by definition.",
+            "math": "S=v(K)",
+            "fallback": "The unbounded angle domain is unnecessary."
+          },
+          {
+            "title": "Use continuity",
+            "detail": "The box is a finite product of compact intervals.",
+            "math": "K\\text{ compact}\\ \\Longrightarrow\\ v(K)\\text{ compact}",
+            "fallback": "The all-zero angle tuple also witnesses nonemptiness."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.pair_image_box",
+        "BanditRLProof.RL.AngularLower.pair_choices_compact",
+        "BanditRLProof.RL.AngularLower.pair_choices_nonempty",
+        "BanditRLProof.RL.AngularLower.read_pair_policy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Closed-box image",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "S=v([0,2\\pi]^m)",
+          "fallback": "The feasible set is exactly the image of the closed box.",
+          "plain": "The feasible set is exactly the image of the closed box.",
+          "relationship": "Read a bounded representative for each feasible vector and encode it again.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let v be the paired vector map in dimension d with m angle pairs. A policy X chooses a feasible vector from a seed and a finite sign string. For each string assume X is measurable in the seed.",
+            "assumptions": "Use the paired action representation.",
+            "parameters": "The dimension is any natural number.",
+            "guarantee": "The feasible set is exactly the image of the closed box.",
+            "evaluation": "What assumptions on the vector policy make this construction possible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The unrestricted image and this compact image coincide."
+          }
+        },
+        {
+          "label": "Compact feasible set",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "S\\text{ is compact}",
+          "fallback": "The feasible vectors form a compact set.",
+          "plain": "The feasible vectors form a compact set.",
+          "relationship": "Map the compact box continuously into the vector space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let v be the paired vector map in dimension d with m angle pairs. A policy X chooses a feasible vector from a seed and a finite sign string. For each string assume X is measurable in the seed.",
+            "assumptions": "Use the usual topology of real tuples.",
+            "parameters": "The number of coordinates is finite.",
+            "guarantee": "The feasible vectors form a compact set.",
+            "evaluation": "What assumptions on the vector policy make this construction possible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A continuous choice of inverse angles is unnecessary."
+          }
+        },
+        {
+          "label": "Nonempty feasible set",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "v(0)\\in S",
+          "fallback": "There is at least one feasible vector.",
+          "plain": "There is at least one feasible vector.",
+          "relationship": "Use the all-zero tuple in the range definition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let v be the paired vector map in dimension d with m angle pairs. A policy X chooses a feasible vector from a seed and a finite sign string. For each string assume X is measurable in the seed.",
+            "assumptions": "Use the image of the paired vector map.",
+            "parameters": "The dimension can be zero.",
+            "guarantee": "There is at least one feasible vector.",
+            "evaluation": "What assumptions on the vector policy make this construction possible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This also works with no angle pairs."
+          }
+        },
+        {
+          "label": "Measurable angular policy",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\exists A,\\quad v(A(\\omega,h))=X(\\omega,h)",
+          "fallback": "There exists an angular rule measurable in the seed at each fixed history that reconstructs the vector decision everywhere.",
+          "plain": "There exists an angular rule measurable in the seed at each fixed history that reconstructs the vector decision everywhere.",
+          "relationship": "Compose the given rule with D and use the reconstruction identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let v be the paired vector map in dimension d with m angle pairs. A policy X chooses a feasible vector from a seed and a finite sign string. For each string assume X is measurable in the seed.",
+            "assumptions": "Assume X is measurable in the seed for each h and feasible at every pair of seed and history.",
+            "parameters": "The seed space is any measurable space and d any natural number.",
+            "guarantee": "There exists an angular rule measurable in the seed at each fixed history that reconstructs the vector decision everywhere.",
+            "evaluation": "What assumptions on the vector policy make this construction possible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A seed probability measure is unnecessary for this representation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A policy driven by one real seed",
+        "intro": "In dimension two, let x be the seed and choose an action at angle x plus the length of the history.",
+        "steps": [
+          {
+            "title": "Form a feasible vector",
+            "detail": "For each fixed history h, set t to its length.",
+            "math": "X(x,h)=(\\cos(x+t),\\sin(x+t))",
+            "fallback": "The vector is continuous in x."
+          },
+          {
+            "title": "Choose an angle",
+            "detail": "Read the two entries with the measurable phase map.",
+            "math": "A(x,h)=D(X(x,h))",
+            "fallback": "The resulting rule is measurable for each h."
+          },
+          {
+            "title": "Encode the choice",
+            "detail": "Reconstruction applies at every seed.",
+            "math": "v(A(x,h))=X(x,h)",
+            "fallback": "The two vector outputs agree exactly."
+          }
+        ],
+        "takeaway": "The angular policy can have a discontinuity even when the vector policy is continuous.",
+        "boundary": "The example starts from an explicit seed representation. A general transition kernel would require its own argument."
+      },
+      "proof_bridge": {
+        "title": "Preserve the rule at every history",
+        "summary": "The same reading map works for all seeds and all observed strings.",
+        "steps": [
+          {
+            "title": "Fix the history",
+            "detail": "The hypothesis supplies a measurable map from the seed space.",
+            "math": "X_h:\\Omega\\to\\mathbb R^d",
+            "fallback": "Its values always lie in S."
+          },
+          {
+            "title": "Compose measurable maps",
+            "detail": "Use the selected angle tuple at each seed.",
+            "math": "A_h=D\\circ X_h",
+            "fallback": "Measurability holds at each fixed string."
+          },
+          {
+            "title": "Recover every decision",
+            "detail": "Pointwise feasibility permits pointwise reconstruction.",
+            "math": "v\\circ A_h=X_h",
+            "fallback": "The equality holds for every seed, including those of probability zero if a law is later chosen."
+          }
+        ],
+        "boundary": "The argument represents a given measurable seeded rule. It supplies no universal representation of arbitrary randomized strategies."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Locate the compact decision set in the vector model."
+        }
+      ]
     }
   ]
 }

@@ -1020,3 +1020,6 @@ import Tests.AngleObservation
 import Tests.AngleEmbedding
 import Tests.AngleLinear
 import Tests.AngleOptimum
+import Tests.AnglePhase
+import Tests.AngleSection
+import Tests.AngleCompactChoices

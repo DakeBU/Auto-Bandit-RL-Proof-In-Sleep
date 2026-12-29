@@ -5907,6 +5907,31 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_anglecompactchoices_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-angle-phase", (
+                "pair_phase_range", "pair_phase_cos", "pair_phase_sin",
+                "pair_phase_measurable", "pairPhase",
+            )),
+            ("rl-angle-section", (
+                "read_pair_measurable", "read_pair_range", "read_pair_recovers",
+                "readPair",
+            )),
+            ("rl-angle-compact-choices", (
+                "pair_image_box", "pair_choices_compact", "pair_choices_nonempty",
+                "read_pair_policy",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

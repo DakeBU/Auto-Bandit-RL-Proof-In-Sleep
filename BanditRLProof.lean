@@ -1633,3 +1633,6 @@ import BanditRLProof.RL.AngleObservation
 import BanditRLProof.RL.AngleEmbedding
 import BanditRLProof.RL.AngleLinear
 import BanditRLProof.RL.AngleOptimum
+import BanditRLProof.RL.AnglePhase
+import BanditRLProof.RL.AngleSection
+import BanditRLProof.RL.AngleCompactChoices
