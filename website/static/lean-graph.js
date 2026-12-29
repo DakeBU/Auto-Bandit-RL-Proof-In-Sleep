@@ -961,7 +961,13 @@
   loadGraphSlice(app.dataset.graphOverviewSource, "overview").then(async (loaded) => {
     const id = new URLSearchParams(window.location.search).get("node");
     if (!loaded || !id || !(await ensureSearchData())) return;
-    const match = searchNodes.find((node) => node.id === id);
+    let match = searchNodes.find((node) => node.id === id);
+    if (!match) {
+      const aliases = JSON.parse(app.dataset.legacyLinks || "{}");
+      if (Object.prototype.hasOwnProperty.call(aliases, id)) {
+        match = searchNodes.find((node) => node.id === aliases[id]);
+      }
+    }
     if (!match) {
       count.textContent = "Requested node is absent from this snapshot";
       return;

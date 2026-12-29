@@ -62,6 +62,31 @@ class SourceDeclarationBoundaryTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in after[0].items() if k != "statement"},
                          {k: v for k, v in before[0].items() if k != "statement"})
 
+    def test_noncomputable_section_does_not_consume_enclosing_namespace(self):
+        self.file.write_text(
+            "namespace Example.Outer\nnoncomputable section\n"
+            "def first : Nat := 0\nend\n"
+            "def second : Nat := first\nnamespace Box\n"
+            "section\nend\ntheorem Has.add : True := by trivial\n"
+            "end Box\nend Example.Outer\ndef last : Nat := 1\n", encoding="utf-8"
+        )
+        names = [d["full_name"] for d in site.scan_module(self.file)["declarations"]]
+        self.assertEqual(names, ["Example.Outer.first", "Example.Outer.second",
+                                 "Example.Outer.Box.Has.add", "last"])
+
+    def test_interval_witness_links_resolve_to_full_names(self):
+        path = Path(site.__file__).resolve().parents[2] / "BanditRLProof/OnlineKTWitnessInterval.lean"
+        with patch.object(site, "ROOT", path.parents[1]):
+            declarations = site.scan_module(path)["declarations"]
+        names = {d["full_name"] for d in declarations}
+        aliases = site.legacy_graph_links()
+        self.assertEqual(len(aliases), 19)
+        self.assertEqual(len(set(aliases.values())), 19)
+        self.assertIn("BanditRL.OnlineKT.ScalarWitness.Box.Has.add", names)
+        for old, full in aliases.items():
+            self.assertIn(full.removeprefix("declaration:"), names)
+            self.assertNotIn(old.removeprefix("declaration:"), names)
+
     def test_anonymous_local_instance_preserves_the_proposition(self):
         lines = [
             "theorem policy (x : X) :",

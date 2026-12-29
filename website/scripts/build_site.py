@@ -75,7 +75,7 @@ PAPER_TITLE = (
 PRIMARY_TEXTBOOK_TITLE = "Bandit Algorithms"
 PRIMARY_TEXTBOOK_AUTHORS = "Tor Lattimore and Csaba Szepesvári"
 PRIMARY_TEXTBOOK_URL = "https://tor-lattimore.com/downloads/book/book.pdf"
-ASSET_VERSION = "20261229-book-graph"
+ASSET_VERSION = "20261229-book-scope"
 CATALOG_PAGE_SIZE = 20
 MILESTONE_PAGE_SIZE = 12
 MODULE_PAGE_SIZE = 30
@@ -172,7 +172,7 @@ DECL_HEAD_RE = re.compile(
     r"(?P<kind>abbrev|def|theorem|lemma|structure|class|inductive|axiom|opaque)\s*$"
 )
 NAMESPACE_RE = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.]+)")
-SECTION_RE = re.compile(r"^\s*section(?:\s+[A-Za-z0-9_.]+)?\s*$")
+SECTION_RE = re.compile(r"^\s*(?:noncomputable\s+)?section(?:\s+[A-Za-z0-9_.]+)?\s*$")
 END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.]+))?\s*$")
 IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)")
 PLACEHOLDER_RE = re.compile(r"\b(?:sorry|admit)\b")
@@ -264,6 +264,26 @@ def render_math_statement(label: str, source: str, fallback: str) -> str:
         '<span class="overflow-hint" aria-hidden="true">Swipe to read the full formula <span>→</span></span>'
         "</div>"
     )
+
+
+# Earlier book snapshots popped the namespace at the end of a noncomputable
+# section. Keep their links usable without indexing the short names as Lean names.
+LEGACY_DECLARATION_NAMES = {
+    f"BanditRL.OnlineKT.ScalarWitness.{short}": short
+    for short in (
+        "Q", "Qpos", "Box", "Box.Has", "Box.point", "Box.neg", "Box.add", "Box.div",
+        "Box.mul", "Box.clip", "Box.has_point", "Box.Has.neg", "Box.Has.add",
+        "Box.Has.clip", "Box.floor_le", "Box.Has.div", "Box.corners", "Box.shrink",
+        "Box.Has.mul",
+    )
+}
+
+
+def legacy_graph_links() -> dict[str, str]:
+    return {
+        f"declaration:{old}": f"declaration:{full}"
+        for full, old in LEGACY_DECLARATION_NAMES.items()
+    }
 
 
 def decl_anchor(full_name: str) -> str:
@@ -3330,10 +3350,12 @@ def build_module_pages(
             step = proof_finder.graph_index().get("declaration:" + declaration["full_name"])
             guide = (f'<a href="{href_from(page_path, proof_finder.PATH)}#{step}">See this proof in context</a>'
                      if step else "")
+            old_name = LEGACY_DECLARATION_NAMES.get(declaration["full_name"])
+            old_fragment = f' id="{decl_anchor(old_name)}"' if old_name else ""
             declarations_html.append(
                 f"""
 <details class="declaration" id="{declaration['anchor']}">
-  <summary>
+  <summary{old_fragment}>
     <span class="kind">{html.escape(declaration['kind'])}</span>
     <code>{html.escape(declaration['full_name'])}</code>
     <span>{status_badge(status)} {private}</span>
@@ -5368,7 +5390,7 @@ def build_lean_graph(
 </section>
 
 <section id="explorer">
-  <div class="lean-graph-app" data-lean-graph data-proof-index="{html.escape(json.dumps(proof_finder.graph_index()))}" data-graph-overview-source="overview.json" data-graph-search-source="search-index.json">
+  <div class="lean-graph-app" data-lean-graph data-proof-index="{html.escape(json.dumps(proof_finder.graph_index()))}" data-legacy-links="{html.escape(json.dumps(legacy_graph_links()))}" data-graph-overview-source="overview.json" data-graph-search-source="search-index.json">
     <header class="lean-graph-toolbar">
       <div class="lean-graph-views" role="group" aria-label="Lean Graph view">
         <button type="button" data-graph-view="overview" data-graph-view-source="overview.json" aria-pressed="true">Overview</button>
