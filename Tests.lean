@@ -1064,3 +1064,7 @@ import Tests.OnlinePowerStrong
 import Tests.OnlineFixedExponential
 import Tests.OnlineExponentialPath
 import Tests.OnlineExponentialLoss
+import Tests.OnlineScaledFee
+import Tests.OnlineScaledComparison
+import Tests.OnlineScaledMinimum
+import Tests.OnlineScaledRegret

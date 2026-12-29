@@ -61330,6 +61330,238 @@
         "BanditRL.OnlineEntropy.KLBoundary.egRun",
         "BanditRL.OnlineGamma.nonnegativeMassSimplex"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_shift_size",
+      "title": "Magnitude of the corrected fee",
+      "chapter": "online-scaled-fee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The absolute corrected fee is at most the absolute original fee multiplied by one plus the rate.",
+      "math": "|q|\\le |g|(1+\\eta)",
+      "intuition": "Apply the triangle inequality and use the fee bound on one factor of its square.",
+      "why": "The correction adds the learning rate times the squared fee divided by its scale. A scalar logarithm estimate explains how the extra term controls the cost of changing a probability.",
+      "position": "Magnitude of the corrected fee",
+      "proof_idea": "Apply the triangle inequality and use the fee bound on one factor of its square.",
+      "lean_notes": "Equation (6.15) also holds when the rate equals zero.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scaledFee"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_log_floor",
+      "title": "A lower bound for the logarithm",
+      "chapter": "online-scaled-fee",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The logarithm of one minus a is at least minus a minus its square.",
+      "math": "-a-a^2\\le\\log(1-a)",
+      "intuition": "Split the reciprocal into two positive ratios and bound the logarithm of each.",
+      "why": "The correction adds the learning rate times the squared fee divided by its scale. A scalar logarithm estimate explains how the extra term controls the cost of changing a probability.",
+      "position": "A lower bound for the logarithm",
+      "proof_idea": "Split the reciprocal into two positive ratios and bound the logarithm of each.",
+      "lean_notes": "This elementary estimate replaces a local norm argument in the proof.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_move_charge",
+      "title": "The cost of moving one coordinate",
+      "chapter": "online-scaled-fee",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The rate times the old fee payment minus the rate times the corrected fee at the new mass is at most the scaled entropy divergence.",
+      "math": "\\eta(gx-qy)\\le c\\,D(y,x)",
+      "intuition": "Set a = ηg/c. Compare y to x(1−a) and apply the logarithm estimate.",
+      "why": "The correction adds the learning rate times the squared fee divided by its scale. A scalar logarithm estimate explains how the extra term controls the cost of changing a probability.",
+      "position": "The cost of moving one coordinate",
+      "proof_idea": "Set a = ηg/c. Compare y to x(1−a) and apply the logarithm estimate.",
+      "lean_notes": "Here D is the one-coordinate expression y log of y over x minus y plus x. The masses need no unit sum.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scale_log_floor",
+        "BanditRL.OnlineEntropy.scaledFee",
+        "BanditRL.OnlineEntropy.KLBoundary.atom_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_formula",
+      "title": "Weighted entropy at a positive base",
+      "chapter": "online-scaled-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Weighted entropy is differentiable at x. Its divergence is the sum of the scalar gaps times their respective weights.",
+      "math": "D(u,x)=\\sum_i c_i D_i(u_i,x_i)",
+      "intuition": "Insert the shared derivative formula and split off zero comparison coordinates.",
+      "why": "At a positive base, differentiating weighted negative entropy yields a sum of scalar gaps. Under a common multiplier, the difference between two update objectives is exactly another divergence.",
+      "position": "Weighted entropy at a positive base",
+      "proof_idea": "Insert the shared derivative formula and split off zero comparison coordinates.",
+      "lean_notes": "The formula uses real weights of either sign. Each scalar gap is the log ratio times the first mass minus that mass plus the second mass.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.weightedEntropy_differential",
+        "BanditRL.OnlineBregman.divergence"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_strict",
+      "title": "When the divergence vanishes",
+      "chapter": "online-scaled-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "With positive weights the divergence is nonnegative and vanishes precisely at equality.",
+      "math": "D(u,x)=0\\iff u=x",
+      "intuition": "Sum the nonnegative scalar gaps and use strictness at any unequal coordinate.",
+      "why": "At a positive base, differentiating weighted negative entropy yields a sum of scalar gaps. Under a common multiplier, the difference between two update objectives is exactly another divergence.",
+      "position": "When the divergence vanishes",
+      "proof_idea": "Sum the nonnegative scalar gaps and use strictness at any unequal coordinate.",
+      "lean_notes": "This statement requires no unit mass condition.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scale_formula",
+        "BanditRL.OnlineEntropy.KLBoundary.atom_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_compare",
+      "title": "An exact difference of objectives",
+      "chapter": "online-scaled-comparison",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Under the common multiplier condition the value at any feasible comparator equals the candidate value plus the divergence with the candidate as base.",
+      "math": "J(u)=J(y)+D(u,y)",
+      "intuition": "Expand the two derivatives and cancel the common multiple of the mass difference.",
+      "why": "At a positive base, differentiating weighted negative entropy yields a sum of scalar gaps. Under a common multiplier, the difference between two update objectives is exactly another divergence.",
+      "position": "An exact difference of objectives",
+      "proof_idea": "Expand the two derivatives and cancel the common multiple of the mass difference.",
+      "lean_notes": "Here J adds the rate times the pairing with the corrected fees to the divergence based at x. The identity alone does not need positive weights.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.weightedEntropy_differential",
+        "BanditRL.OnlineEntropy.scaledFee"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_normalizer",
+      "title": "A feasible common multiplier",
+      "chapter": "online-scaled-minimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A strictly positive distribution y and one common real multiplier solve all coordinate equations simultaneously.",
+      "math": "c_i\\log(y_i/x_i)+\\eta q_i=r",
+      "intuition": "Vary the multiplier continuously. The smallest and largest values of ηqᵢ bracket a solution with unit mass.",
+      "why": "Use one multiplier to set the total mass to one. It appears inside each coordinate’s exponential, divided by that coordinate’s scale. The resulting distribution is the only minimizer, even when the search includes the boundary.",
+      "position": "A feasible common multiplier",
+      "proof_idea": "Vary the multiplier continuously. The smallest and largest values of ηqᵢ bracket a solution with unit mass.",
+      "lean_notes": "The formal proof uses a symmetric bracket with radius equal to the sum of the absolute values of ηqᵢ.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scaledFee",
+        "BanditRL.OnlineGamma.nonnegativeMassSimplex"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_step_exact",
+      "title": "An exact test for the minimizer",
+      "chapter": "online-scaled-minimum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A point minimizes the update objective exactly when it is a positive distribution satisfying the common multiplier equations.",
+      "math": "\\arg\\min_{\\Delta}J=\\{y\\in\\Delta_+: h_i=h_j\\ \\forall i,j\\}",
+      "intuition": "Construct one candidate and compare its objective to that of any minimizer.",
+      "why": "Use one multiplier to set the total mass to one. It appears inside each coordinate’s exponential, divided by that coordinate’s scale. The resulting distribution is the only minimizer, even when the search includes the boundary.",
+      "position": "An exact test for the minimizer",
+      "proof_idea": "Construct one candidate and compare its objective to that of any minimizer.",
+      "lean_notes": "Positive distributions form the set marked with a plus. Each h is the weighted log ratio plus the rate times the corrected fee.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scaleStep",
+        "BanditRL.OnlineEntropy.scale_normalizer",
+        "BanditRL.OnlineEntropy.scale_compare",
+        "BanditRL.OnlineEntropy.scale_strict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_step_unique",
+      "title": "The next point is unique",
+      "chapter": "online-scaled-minimum",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The closed-simplex objective has exactly one minimizing point.",
+      "math": "\\exists!\\,y\\in\\Delta,\\quad J(y)=\\min_{\\Delta}J",
+      "intuition": "At any other point the divergence based at the constructed solution is positive.",
+      "why": "Use one multiplier to set the total mass to one. It appears inside each coordinate’s exponential, divided by that coordinate’s scale. The resulting distribution is the only minimizer, even when the search includes the boundary.",
+      "position": "The next point is unique",
+      "proof_idea": "At any other point the divergence based at the constructed solution is positive.",
+      "lean_notes": "The existence and uniqueness statements hold for arbitrary rates. The regret theorem uses a smaller range.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scale_step_exact",
+        "BanditRL.OnlineEntropy.scale_compare",
+        "BanditRL.OnlineEntropy.scale_strict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_run_exists",
+      "title": "A run from a positive start",
+      "chapter": "online-scaled-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "From every positive initial distribution there is a run for the given admissible fees through the entire finite horizon.",
+      "math": "\\exists x,\\ x_0=b\\land\\mathrm{Play}(x)",
+      "intuition": "Use the existence and positivity of each minimizing update to extend the sequence.",
+      "why": "The remaining quadratic cost is weighted by the comparator. For a comparator concentrated on one expert, only that expert’s squared fees enter this cost. The initial divergence can still depend on all scales.",
+      "position": "A run from a positive start",
+      "proof_idea": "Use the existence and positivity of each minimizing update to extend the sequence.",
+      "lean_notes": "The step only uses the current distribution and current fee. This result does not require the upper bound of one fifth on the rate.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scalePlay",
+        "BanditRL.OnlineEntropy.scale_step_unique",
+        "BanditRL.OnlineEntropy.scale_step_exact"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_round",
+      "title": "One step at a fixed comparator",
+      "chapter": "online-scaled-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The next point is strictly positive. Rate times one round of regret is at most the divergence decrease plus rate squared times the comparator-weighted term.",
+      "math": "\\eta r_t+\\Delta D_t\\le\\eta^2 V_t(u)",
+      "intuition": "Add the coordinate movement estimates and use the exact comparison of shifted objectives.",
+      "why": "The remaining quadratic cost is weighted by the comparator. For a comparator concentrated on one expert, only that expert’s squared fees enter this cost. The initial divergence can still depend on all scales.",
+      "position": "One step at a fixed comparator",
+      "proof_idea": "Add the coordinate movement estimates and use the exact comparison of shifted objectives.",
+      "lean_notes": "The change in divergence is its final value minus its initial value in this round. V sums each squared fee divided by its scale with the comparator weights.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scale_move_charge",
+        "BanditRL.OnlineEntropy.scale_formula",
+        "BanditRL.OnlineEntropy.scale_compare",
+        "BanditRL.OnlineEntropy.scale_step_exact"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEntropy.scale_play_regret",
+      "title": "Theorem 6.36 with a positive start",
+      "chapter": "online-scaled-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Cumulative regret is at most the initial divergence divided by the rate plus the rate times the sum of the comparator-weighted squared fees divided by their respective scales.",
+      "math": "R\\le\\frac{D(u,x_0)}{\\eta}+\\eta\\sum_{t<T}V_t(u)",
+      "intuition": "Sum the one-step comparisons and omit the nonnegative terminal divergence.",
+      "why": "The remaining quadratic cost is weighted by the comparator. For a comparator concentrated on one expert, only that expert’s squared fees enter this cost. The initial divergence can still depend on all scales.",
+      "position": "Theorem 6.36 with a positive start",
+      "proof_idea": "Sum the one-step comparisons and omit the nonnegative terminal divergence.",
+      "lean_notes": "The initial domain is corrected using Definition 6.4. The proof uses a scalar logarithm argument in place of the local norm estimate.",
+      "dependencies": [
+        "BanditRL.OnlineEntropy.scalePlay",
+        "BanditRL.OnlineEntropy.scale_round",
+        "BanditRL.OnlineEntropy.scale_strict"
+      ]
     }
   ]
 }

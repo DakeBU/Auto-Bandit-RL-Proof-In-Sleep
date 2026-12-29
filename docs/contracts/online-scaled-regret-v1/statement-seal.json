@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.36 with an explicit correction to the initial domain, printed p. 86 / PDF p. 98",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=98"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Each expert has a positive scale bounding the magnitude of its signed fees. The learner starts with a strictly positive distribution, pays the unmodified linear fee, and takes the minimizing update using corrected fees. The comparator is any fixed point of the closed simplex.",
+    "Each comparison holds for every fixed simplex comparator. The rate is positive and at most one fifth for regret."
+  ],
+  "representation": [
+    "The individual scales and positive starting distribution are given. The later choices of prior and tuning parameters require further arguments.",
+    "The correction concerns the starting base point. All subsequent bases are proved positive from the minimizing property."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.scale_run_exists": {
+      "header": "theorem scale_run_exists {d : ℕ} {η : ℝ} {c b : Fin d → ℝ} (g : ℕ → Fin d → ℝ)\n    (T : ℕ) (hη : 0 < η) (hc : ∀ i, 0 < c i)\n    (hbs : b ∈ nonnegativeMassSimplex d 1) (hb : ∀ i, 0 < b i)\n    (hg : ∀ t < T, ∀ i, |g t i| ≤ c i) :\n    ∃ x, x 0 = b ∧ scalePlay η c g x T",
+      "sha256": "855389947d9c397ff5c35b2d6d63b1a2ca3032db1b8d9307a7bcd26e1f28ac7a"
+    },
+    "BanditRL.OnlineEntropy.scale_round": {
+      "header": "theorem scale_round {d : ℕ} {η : ℝ} {c g x y : Fin d → ℝ}\n    (hη : 0 < η) (hb : η ≤ 1/5) (hc : ∀ i, 0 < c i)\n    (hxs : x ∈ nonnegativeMassSimplex d 1) (hx : ∀ i, 0 < x i)\n    (hg : ∀ i, |g i| ≤ c i) (step : scaleStep η c g x y)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∀ i, 0 < y i) ∧\n    η * (∑ i, g i * (x i - u i)) ≤\n      divergence (weightedEntropy c) u x - divergence (weightedEntropy c) u y +\n      η ^ 2 * (∑ i, u i * g i ^ 2 / c i)",
+      "sha256": "6fc199a4ed79dfc95e6c8c7e5b26cb6bdae9857664d0d92e76a8f5e497e6d549"
+    },
+    "BanditRL.OnlineEntropy.scale_play_regret": {
+      "header": "theorem scale_play_regret {d T : ℕ} {η : ℝ} {c : Fin d → ℝ}\n    {g x : ℕ → Fin d → ℝ} (run : scalePlay η c g x T) (hb : η ≤ 1/5)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∑ t ∈ range T, ∑ i, g t i * (x t i - u i)) ≤\n      divergence (weightedEntropy c) u (x 0) / η +\n      η * (∑ t ∈ range T, ∑ i, u i * g t i ^ 2 / c i)",
+      "sha256": "61ccc3e36dcb5078d9f6cdb796737a86bce7083bfe6f5f8636dcc759e0c2c611"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledRegret.lean": "64bce699aab41a1a6c3b88de5dbfa56ee8bcad5a3f81a3400abfa3d6e68893b6"
+  },
+  "blind_packet_sha256": "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f",
+  "packet_digests": [
+    "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f"
+  ],
+  "reviewed_statement": "theorem scale_run_exists {d : ℕ} {η : ℝ} {c b : Fin d → ℝ} (g : ℕ → Fin d → ℝ)\n    (T : ℕ) (hη : 0 < η) (hc : ∀ i, 0 < c i)\n    (hbs : b ∈ nonnegativeMassSimplex d 1) (hb : ∀ i, 0 < b i)\n    (hg : ∀ t < T, ∀ i, |g t i| ≤ c i) :\n    ∃ x, x 0 = b ∧ scalePlay η c g x T\n\ntheorem scale_round {d : ℕ} {η : ℝ} {c g x y : Fin d → ℝ}\n    (hη : 0 < η) (hb : η ≤ 1/5) (hc : ∀ i, 0 < c i)\n    (hxs : x ∈ nonnegativeMassSimplex d 1) (hx : ∀ i, 0 < x i)\n    (hg : ∀ i, |g i| ≤ c i) (step : scaleStep η c g x y)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∀ i, 0 < y i) ∧\n    η * (∑ i, g i * (x i - u i)) ≤\n      divergence (weightedEntropy c) u x - divergence (weightedEntropy c) u y +\n      η ^ 2 * (∑ i, u i * g i ^ 2 / c i)\n\ntheorem scale_play_regret {d T : ℕ} {η : ℝ} {c : Fin d → ℝ}\n    {g x : ℕ → Fin d → ℝ} (run : scalePlay η c g x T) (hb : η ≤ 1/5)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    (∑ t ∈ range T, ∑ i, g t i * (x t i - u i)) ≤\n      divergence (weightedEntropy c) u (x 0) / η +\n      η * (∑ t ∈ range T, ∑ i, u i * g t i ^ 2 / c i)",
+  "correspondence": "The proof preserves the coefficient of the comparator-weighted term. Theorem 6.36 is tracked with an explicit initial domain correction."
+}

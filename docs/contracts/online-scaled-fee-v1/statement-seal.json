@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (6.15) and a coordinate estimate for Theorem 6.36, printed p. 86 / PDF p. 98",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=98"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For one coordinate, c is its positive scale and g is a signed fee with absolute value at most c. The learner pays the original fee and uses a corrected fee in the update.",
+    "The bound on the corrected fee allows zero rate. The movement estimate uses a positive rate of at most one fifth."
+  ],
+  "representation": [
+    "The movement inequality gives an alternative proof of the regret bound. A counterexample at rate one only rules out this movement estimate for unrestricted rates.",
+    "The scalar expression is the generalized entropy divergence before multiplication by the scale."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.scale_shift_size": {
+      "header": "theorem scale_shift_size {η c g : ℝ} (hη : 0 ≤ η) (hc : 0 < c) (hg : |g| ≤ c) :\n    |scaledFee η c g| ≤ |g| * (1 + η)",
+      "sha256": "470937a4faafb935daaec32b690f6a536464d0de6747baee8d81c3b2b2257b2c"
+    },
+    "BanditRL.OnlineEntropy.scale_log_floor": {
+      "header": "theorem scale_log_floor {a : ℝ} (ha : |a| ≤ 1/5) :\n    -a - a ^ 2 ≤ Real.log (1 - a)",
+      "sha256": "3f956c4f116bab2eab9b79884074476be13a05e2dbe0374db667db26abf8b095"
+    },
+    "BanditRL.OnlineEntropy.scale_move_charge": {
+      "header": "theorem scale_move_charge {η c g x y : ℝ} (hη : 0 < η) (hu : η ≤ 1/5)\n    (hc : 0 < c) (hg : |g| ≤ c) (hx : 0 < x) (hy : 0 < y) :\n    η * g * x - η * scaledFee η c g * y ≤ c * (y * Real.log (y/x) - y + x)",
+      "sha256": "2a801a556a7b772672dc70f3087599226d17fdd3c25d4be72d28848b474ed471"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledFee.lean": "b74b823fbeb74483e063f249948a02b8da3e39dbbb493978c4d9d7493178d566"
+  },
+  "blind_packet_sha256": "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f",
+  "packet_digests": [
+    "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f"
+  ],
+  "reviewed_statement": "theorem scale_shift_size {η c g : ℝ} (hη : 0 ≤ η) (hc : 0 < c) (hg : |g| ≤ c) :\n    |scaledFee η c g| ≤ |g| * (1 + η)\n\ntheorem scale_log_floor {a : ℝ} (ha : |a| ≤ 1/5) :\n    -a - a ^ 2 ≤ Real.log (1 - a)\n\ntheorem scale_move_charge {η c g x y : ℝ} (hη : 0 < η) (hu : η ≤ 1/5)\n    (hc : 0 < c) (hg : |g| ≤ c) (hx : 0 < x) (hy : 0 < y) :\n    η * g * x - η * scaledFee η c g * y ≤ c * (y * Real.log (y/x) - y + x)",
+  "correspondence": "The magnitude estimate is from the source. The logarithm argument proves an additional inequality with the required coefficient."
+}

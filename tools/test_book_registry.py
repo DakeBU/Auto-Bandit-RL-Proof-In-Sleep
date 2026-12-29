@@ -33,6 +33,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-taylor-segment", "online-taylor-endpoint", "online-hessian-metric", "online-mirror-boundary", "online-mirror-local",
     "online-power-contact", "online-power-support", "online-power-strong",
     "online-fixed-exponential", "online-exponential-path", "online-exponential-loss",
+    "online-scaled-fee", "online-scaled-comparison", "online-scaled-minimum", "online-scaled-regret",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6269,6 +6270,34 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineEntropy.KLBoundary." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_scaledexperts_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-scaled-fee", (
+                "scale_shift_size", "scale_log_floor", "scale_move_charge",
+                "scaledFee",
+            )),
+            ("online-scaled-comparison", (
+                "scale_formula", "scale_strict", "scale_compare",
+            )),
+            ("online-scaled-minimum", (
+                "scale_normalizer", "scale_step_exact", "scale_step_unique",
+                "scaleStep",
+            )),
+            ("online-scaled-regret", (
+                "scale_run_exists", "scale_round", "scale_play_regret",
+                "scalePlay",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEntropy." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

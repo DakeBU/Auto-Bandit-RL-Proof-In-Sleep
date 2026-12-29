@@ -178346,6 +178346,802 @@
           "sections": "Where the update comes from"
         }
       ]
+    },
+    {
+      "slug": "online-scaled-fee",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 86 / PDF p. 98",
+        "pdf_page": 98,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (6.15) and a coordinate estimate for Theorem 6.36"
+      },
+      "notation": [
+        {
+          "term": "η",
+          "meaning": "A positive learning rate in the algorithm."
+        },
+        {
+          "term": "q",
+          "meaning": "The corrected fee used in the update."
+        },
+        {
+          "term": "a",
+          "meaning": "The learning rate times the fee divided by its scale."
+        },
+        {
+          "term": "x, y",
+          "meaning": "The old and new masses on one coordinate."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute the fee for the update",
+        "kind": "The corrected fee",
+        "steps": [
+          {
+            "title": "Observe the cost",
+            "detail": "Use the actual signed fee when paying for the action.",
+            "math": "|g|\\le c",
+            "fallback": "The allowed magnitude depends on the coordinate."
+          },
+          {
+            "title": "Add the correction",
+            "detail": "The correction is nonnegative.",
+            "math": "q=g+\\eta g^2/c",
+            "fallback": "Divide by this coordinate’s own scale."
+          },
+          {
+            "title": "Bound its magnitude",
+            "detail": "Use the absolute value bound on one copy of g.",
+            "math": "|q|\\le(1+\\eta)|g|",
+            "fallback": "Multiply the absolute fee by the factor one plus the learning rate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.scale_shift_size",
+        "BanditRL.OnlineEntropy.scale_log_floor",
+        "BanditRL.OnlineEntropy.scale_move_charge"
+      ],
+      "source_theorems": [
+        {
+          "label": "Magnitude of the corrected fee",
+          "pages": "printed 86 / PDF 98",
+          "pdf_page": 98,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+          "math": "|q|\\le |g|(1+\\eta)",
+          "fallback": "The absolute corrected fee is at most the absolute original fee multiplied by one plus the rate.",
+          "plain": "The absolute corrected fee is at most the absolute original fee multiplied by one plus the rate.",
+          "relationship": "Apply the triangle inequality and use the fee bound on one factor of its square.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "For one coordinate, c is its positive scale and g is a signed fee with absolute value at most c. The learner pays the original fee and uses a corrected fee in the update.",
+            "assumptions": "The scale is positive, the absolute fee is at most the scale and the rate is nonnegative.",
+            "parameters": "Choose one real fee, one scale and a learning rate.",
+            "guarantee": "The absolute corrected fee is at most the absolute original fee multiplied by one plus the rate.",
+            "evaluation": "Does the extra term change the loss paid in the current round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equation (6.15) also holds when the rate equals zero."
+          }
+        },
+        {
+          "label": "A lower bound for the logarithm",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "-a-a^2\\le\\log(1-a)",
+          "fallback": "The logarithm of one minus a is at least minus a minus its square.",
+          "plain": "The logarithm of one minus a is at least minus a minus its square.",
+          "relationship": "Split the reciprocal into two positive ratios and bound the logarithm of each.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one coordinate, c is its positive scale and g is a signed fee with absolute value at most c. The learner pays the original fee and uses a corrected fee in the update.",
+            "assumptions": "The absolute value of a is at most one fifth.",
+            "parameters": "Use a real number a.",
+            "guarantee": "The logarithm of one minus a is at least minus a minus its square.",
+            "evaluation": "Does the extra term change the loss paid in the current round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This elementary estimate replaces a local norm argument in the proof."
+          }
+        },
+        {
+          "label": "The cost of moving one coordinate",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "\\eta(gx-qy)\\le c\\,D(y,x)",
+          "fallback": "The rate times the old fee payment minus the rate times the corrected fee at the new mass is at most the scaled entropy divergence.",
+          "plain": "The rate times the old fee payment minus the rate times the corrected fee at the new mass is at most the scaled entropy divergence.",
+          "relationship": "Set a = ηg/c. Compare y to x(1−a) and apply the logarithm estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one coordinate, c is its positive scale and g is a signed fee with absolute value at most c. The learner pays the original fee and uses a corrected fee in the update.",
+            "assumptions": "Both masses and the scale are positive. The fee has magnitude at most the scale and the positive rate is at most one fifth.",
+            "parameters": "Choose real masses x and y, a fee g and a scale c.",
+            "guarantee": "The rate times the old fee payment minus the rate times the corrected fee at the new mass is at most the scaled entropy divergence.",
+            "evaluation": "Does the extra term change the loss paid in the current round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here D is the one-coordinate expression y log of y over x minus y plus x. The masses need no unit sum."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite signs at the same scale",
+        "intro": "Set the scale to one and the rate to one fifth. Compare fees of plus one and minus one.",
+        "steps": [
+          {
+            "title": "Compute the adjustment",
+            "detail": "The sign disappears when the fee is squared.",
+            "math": "\\eta g^2/c=1/5",
+            "fallback": "Both fees receive the same addition."
+          },
+          {
+            "title": "Start with a positive fee",
+            "detail": "Adding one fifth gives six fifths.",
+            "math": "q(1)=6/5",
+            "fallback": "The magnitude bound is tight here."
+          },
+          {
+            "title": "Start with a negative fee",
+            "detail": "Adding the correction moves the fee toward zero.",
+            "math": "q(-1)=-4/5",
+            "fallback": "Its magnitude decreases to four fifths."
+          }
+        ],
+        "takeaway": "The adjustment increases either signed fee by the same amount when the scale and absolute fee agree.",
+        "boundary": "The magnitude bound also holds at rate zero. The regret argument will divide by the rate, which must then be positive."
+      },
+      "proof_bridge": {
+        "title": "Use two bounds for a logarithm",
+        "summary": "Write a = ηg/c using the original fee g. When the positive rate is at most one fifth, the absolute value of a is at most one fifth. All ratios used below are positive.",
+        "steps": [
+          {
+            "title": "Split the reciprocal",
+            "detail": "Write the reciprocal of one minus a as a product.",
+            "math": "\\frac1{1-a}=\\frac1{1-a/2}\\frac{1-a/2}{1-a}",
+            "fallback": "Both factors are positive."
+          },
+          {
+            "title": "Bound each log",
+            "detail": "The log of either factor is at most that factor minus one. Adding gives the stated lower bound after clearing positive denominators.",
+            "math": "\\log(1-a)\\ge-a-a^2",
+            "fallback": "After taking out a squared, the remaining factor is one quarter minus a plus half its square."
+          },
+          {
+            "title": "Change the base mass",
+            "detail": "Apply the nonnegative scalar entropy gap at the next mass with the following reference mass.",
+            "math": "z=x(1-a)",
+            "fallback": "The log estimate gives the required movement inequality."
+          }
+        ],
+        "boundary": "The movement inequality gives an alternative proof of the regret bound. A counterexample at rate one only rules out this movement estimate for unrestricted rates."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 87 / PDF p. 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "sections": "The update and the printed proof"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "sections": "Entropy with a positive base"
+        }
+      ]
+    },
+    {
+      "slug": "online-scaled-comparison",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 87 / PDF p. 99",
+        "pdf_page": 99,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.4 and the divergence for its weighted entropy"
+      },
+      "notation": [
+        {
+          "term": "c",
+          "meaning": "The coordinate weights, positive for strictness."
+        },
+        {
+          "term": "D",
+          "meaning": "The weighted entropy divergence with the second point as its base."
+        },
+        {
+          "term": "J",
+          "meaning": "The divergence from the current point plus the scaled linear term."
+        },
+        {
+          "term": "q",
+          "meaning": "The vector of corrected fees."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute a divergence at the boundary",
+        "kind": "Comparing weighted entropy costs",
+        "steps": [
+          {
+            "title": "Evaluate the regularizer",
+            "detail": "Extend each term continuously to a zero coordinate.",
+            "math": "\\psi_c(u)=\\sum_i c_i u_i\\log u_i",
+            "fallback": "A zero comparison coordinate contributes zero here."
+          },
+          {
+            "title": "Differentiate at the base",
+            "detail": "Every base coordinate is positive.",
+            "math": "\\partial_i\\psi_c(x)=c_i(1+\\log x_i)",
+            "fallback": "No derivative at the comparison point is needed."
+          },
+          {
+            "title": "Subtract the linear prediction",
+            "detail": "Each coordinate contributes its weight times the following scalar gap.",
+            "math": "u_i\\log(u_i/x_i)-u_i+x_i",
+            "fallback": "A zero comparison coordinate leaves the base mass in this gap."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.scale_formula",
+        "BanditRL.OnlineEntropy.scale_strict",
+        "BanditRL.OnlineEntropy.scale_compare"
+      ],
+      "source_theorems": [
+        {
+          "label": "Weighted entropy at a positive base",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "D(u,x)=\\sum_i c_i D_i(u_i,x_i)",
+          "fallback": "Weighted entropy is differentiable at x. Its divergence is the sum of the scalar gaps times their respective weights.",
+          "plain": "Weighted entropy is differentiable at x. Its divergence is the sum of the scalar gaps times their respective weights.",
+          "relationship": "Insert the shared derivative formula and split off zero comparison coordinates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The regularizer sums the negative entropy terms of the coordinates with separate weights. The reference point has strictly positive coordinates. The comparison point may have zeros.",
+            "assumptions": "The comparator has nonnegative coordinates and the base has strictly positive coordinates.",
+            "parameters": "Use finite real vectors with arbitrary weights.",
+            "guarantee": "Weighted entropy is differentiable at x. Its divergence is the sum of the scalar gaps times their respective weights.",
+            "evaluation": "Why can a vertex serve as the comparator even when the current point must be positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula uses real weights of either sign. Each scalar gap is the log ratio times the first mass minus that mass plus the second mass."
+          }
+        },
+        {
+          "label": "When the divergence vanishes",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "D(u,x)=0\\iff u=x",
+          "fallback": "With positive weights the divergence is nonnegative and vanishes precisely at equality.",
+          "plain": "With positive weights the divergence is nonnegative and vanishes precisely at equality.",
+          "relationship": "Sum the nonnegative scalar gaps and use strictness at any unequal coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The regularizer sums the negative entropy terms of the coordinates with separate weights. The reference point has strictly positive coordinates. The comparison point may have zeros.",
+            "assumptions": "The weights and base coordinates are strictly positive. The comparator is nonnegative.",
+            "parameters": "Choose three real vectors of the same finite dimension.",
+            "guarantee": "With positive weights the divergence is nonnegative and vanishes precisely at equality.",
+            "evaluation": "Why can a vertex serve as the comparator even when the current point must be positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This statement requires no unit mass condition."
+          }
+        },
+        {
+          "label": "An exact difference of objectives",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "J(u)=J(y)+D(u,y)",
+          "fallback": "Under the common multiplier condition the value at any feasible comparator equals the candidate value plus the divergence with the candidate as base.",
+          "plain": "Under the common multiplier condition the value at any feasible comparator equals the candidate value plus the divergence with the candidate as base.",
+          "relationship": "Expand the two derivatives and cancel the common multiple of the mass difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The regularizer sums the negative entropy terms of the coordinates with separate weights. The reference point has strictly positive coordinates. The comparison point may have zeros.",
+            "assumptions": "Both x and y are strictly positive, y has unit mass and the corrected gradient differences are constant across coordinates.",
+            "parameters": "Take a real rate, weights, feedback and any comparator in the closed simplex.",
+            "guarantee": "Under the common multiplier condition the value at any feasible comparator equals the candidate value plus the divergence with the candidate as base.",
+            "evaluation": "Why can a vertex serve as the comparator even when the current point must be positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here J adds the rate times the pairing with the corrected fees to the divergence based at x. The identity alone does not need positive weights."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Comparing the first vertex to the uniform point",
+        "intro": "Let the two scales be one and forty-nine over twenty-four. The base has two equal coordinates. The comparator puts all its mass on the first coordinate.",
+        "steps": [
+          {
+            "title": "First coordinate",
+            "detail": "Compare one to one half with weight one.",
+            "math": "c_1D_1=\\log 2-1/2",
+            "fallback": "The linear correction subtracts one half."
+          },
+          {
+            "title": "Second coordinate",
+            "detail": "The comparator has zero mass here. Its log term vanishes, leaving half the second scale.",
+            "math": "c_2D_2=49/48",
+            "fallback": "The second coordinate still contributes to the divergence."
+          },
+          {
+            "title": "Combine the two contributions",
+            "detail": "The linear corrections do not cancel when the scales differ.",
+            "math": "D(u,x)=\\log 2+25/48",
+            "fallback": "This is the initial divergence used in the regret example."
+          }
+        ],
+        "takeaway": "The log ratio alone omits a term when the coordinates have unequal weights.",
+        "boundary": "Definition 6.4 requires an interior base. Giving zero times log zero its limiting value defines a function value at the boundary. It leaves the finite derivative there undefined."
+      },
+      "proof_bridge": {
+        "title": "Compare an arbitrary feasible point to a candidate",
+        "summary": "Let x be the current point, y a strictly positive candidate distribution and u any distribution.",
+        "steps": [
+          {
+            "title": "Use a common value",
+            "detail": "The same real number r applies to each coordinate.",
+            "math": "c_i\\log(y_i/x_i)+\\eta q_i=r",
+            "fallback": "The value may depend on the round."
+          },
+          {
+            "title": "Subtract two objectives",
+            "detail": "Subtract the divergence with u as comparator and y as base. The remaining term is a constant times the difference of the masses.",
+            "math": "r\\sum_i(u_i-y_i)=0",
+            "fallback": "Both distributions sum to one."
+          },
+          {
+            "title": "Identify the difference",
+            "detail": "The objective gap equals a divergence based at y.",
+            "math": "J(u)-J(y)=D(u,y)",
+            "fallback": "Strictly positive scales make it positive whenever the points differ."
+          }
+        ],
+        "boundary": "The comparison identity assumes the candidate satisfies a common multiplier equation. The next argument constructs such a candidate."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75",
+          "sections": "The domain in Definition 6.4"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 64 / PDF p. 76",
+          "pdf_page": 76,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=76",
+          "sections": "Generalized entropy in Example 6.6"
+        }
+      ]
+    },
+    {
+      "slug": "online-scaled-minimum",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 87 / PDF p. 99",
+        "pdf_page": 99,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.4 with the interior condition on the current point"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "The corrected fee vector."
+        },
+        {
+          "term": "r",
+          "meaning": "A common scalar multiplier."
+        },
+        {
+          "term": "y",
+          "meaning": "The candidate next distribution."
+        },
+        {
+          "term": "J",
+          "meaning": "The update objective on the closed simplex."
+        }
+      ],
+      "algorithm": {
+        "title": "Fit the total mass",
+        "kind": "A positive minimizing update",
+        "steps": [
+          {
+            "title": "Choose a multiplier",
+            "detail": "For each coordinate form the proposed next mass.",
+            "math": "y_i(r)=x_i e^{(r-\\eta q_i)/c_i}",
+            "fallback": "Every coordinate stays positive."
+          },
+          {
+            "title": "Bracket the total",
+            "detail": "At the smallest value of ηqᵢ no mass increases. At the largest no mass decreases.",
+            "math": "r_-= \\min_i \\eta q_i,\\quad r_+=\\max_i\\eta q_i",
+            "fallback": "The sum moves from at most one to at least one."
+          },
+          {
+            "title": "Apply continuity",
+            "detail": "Choose a value of the multiplier with the required total.",
+            "math": "\\sum_i y_i(r)=1",
+            "fallback": "This gives a feasible point inside the positive orthant."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.scale_normalizer",
+        "BanditRL.OnlineEntropy.scale_step_exact",
+        "BanditRL.OnlineEntropy.scale_step_unique"
+      ],
+      "source_theorems": [
+        {
+          "label": "A feasible common multiplier",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "c_i\\log(y_i/x_i)+\\eta q_i=r",
+          "fallback": "A strictly positive distribution y and one common real multiplier solve all coordinate equations simultaneously.",
+          "plain": "A strictly positive distribution y and one common real multiplier solve all coordinate equations simultaneously.",
+          "relationship": "Vary the multiplier continuously. The smallest and largest values of ηqᵢ bracket a solution with unit mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current distribution has strictly positive coordinates and each scale is positive. Minimize the weighted entropy divergence from the current point plus the rate times the corrected linear fee over the closed simplex.",
+            "assumptions": "Use positive scales and a strictly positive current distribution.",
+            "parameters": "The rate and fee vector can be arbitrary real inputs for this existence statement.",
+            "guarantee": "A strictly positive distribution y and one common real multiplier solve all coordinate equations simultaneously.",
+            "evaluation": "How can one enforce unit mass without assuming that a solution already exists?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal proof uses a symmetric bracket with radius equal to the sum of the absolute values of ηqᵢ."
+          }
+        },
+        {
+          "label": "An exact test for the minimizer",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "\\arg\\min_{\\Delta}J=\\{y\\in\\Delta_+: h_i=h_j\\ \\forall i,j\\}",
+          "fallback": "A point minimizes the update objective exactly when it is a positive distribution satisfying the common multiplier equations.",
+          "plain": "A point minimizes the update objective exactly when it is a positive distribution satisfying the common multiplier equations.",
+          "relationship": "Construct one candidate and compare its objective to that of any minimizer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current distribution has strictly positive coordinates and each scale is positive. Minimize the weighted entropy divergence from the current point plus the rate times the corrected linear fee over the closed simplex.",
+            "assumptions": "All scales and current coordinates are positive. The current distribution sums to one.",
+            "parameters": "Choose the rate, raw fee vector and a candidate next point.",
+            "guarantee": "A point minimizes the update objective exactly when it is a positive distribution satisfying the common multiplier equations.",
+            "evaluation": "How can one enforce unit mass without assuming that a solution already exists?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Positive distributions form the set marked with a plus. Each h is the weighted log ratio plus the rate times the corrected fee."
+          }
+        },
+        {
+          "label": "The next point is unique",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "\\exists!\\,y\\in\\Delta,\\quad J(y)=\\min_{\\Delta}J",
+          "fallback": "The closed-simplex objective has exactly one minimizing point.",
+          "plain": "The closed-simplex objective has exactly one minimizing point.",
+          "relationship": "At any other point the divergence based at the constructed solution is positive.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The current distribution has strictly positive coordinates and each scale is positive. Minimize the weighted entropy divergence from the current point plus the rate times the corrected linear fee over the closed simplex.",
+            "assumptions": "Take a positive current distribution and positive scales.",
+            "parameters": "Fix any real rate and a real fee vector of the same dimension.",
+            "guarantee": "The closed-simplex objective has exactly one minimizing point.",
+            "evaluation": "How can one enforce unit mass without assuming that a solution already exists?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The existence and uniqueness statements hold for arbitrary rates. The regret theorem uses a smaller range."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Different raw fees can give the same update fee",
+        "intro": "Choose scales one and forty-nine over twenty-four. The fees are minus one and minus seven eighths. Set the rate to one fifth and start at the midpoint of the simplex.",
+        "steps": [
+          {
+            "title": "Correct the first fee",
+            "detail": "Add a fifth to minus one.",
+            "math": "q_1=-1+1/5=-4/5",
+            "fallback": "The first corrected fee is minus four fifths."
+          },
+          {
+            "title": "Correct the second fee",
+            "detail": "Divide the squared fee by the larger scale before multiplying by the rate.",
+            "math": "q_2=-7/8+3/40=-4/5",
+            "fallback": "Both corrected fees now agree."
+          },
+          {
+            "title": "Set the multiplier",
+            "detail": "Both exponents vanish at the same value of r.",
+            "math": "r=-4/25,\\quad y=(1/2,1/2)",
+            "fallback": "The minimizing update makes no change to the midpoint."
+          }
+        ],
+        "takeaway": "The learner can stay still even when one expert has a lower raw fee.",
+        "boundary": "The starting point must be strictly positive for the finite derivative in Definition 6.4. This is an explicit correction to the input line in Algorithm 6.4. Competitors may still be vertices."
+      },
+      "proof_bridge": {
+        "title": "Rule out a different minimizer",
+        "summary": "The update definition asks only for an objective minimum over the closed simplex. Positivity of the next point follows from the construction.",
+        "steps": [
+          {
+            "title": "Take logs",
+            "detail": "The normalized candidate satisfies a common equation.",
+            "math": "c_i\\log(y_i/x_i)+\\eta q_i=r",
+            "fallback": "The weighted gradient increment plus the corrected fee term is constant."
+          },
+          {
+            "title": "Compare with any minimizer",
+            "detail": "Let z minimize the objective. The exact comparison gives a nonpositive divergence.",
+            "math": "D(z,y)=J(z)-J(y)\\le0",
+            "fallback": "The comparison holds even if z is on the boundary."
+          },
+          {
+            "title": "Use strictness",
+            "detail": "The divergence is nonnegative and vanishes only at equality.",
+            "math": "D(z,y)=0\\Rightarrow z=y",
+            "fallback": "Every minimizer is the same strictly positive point."
+          }
+        ],
+        "boundary": "The existence proof uses continuity. It gives no numerical procedure with a specified approximation error."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75",
+          "sections": "The divergence domain in Definition 6.4"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 88 / PDF p. 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "sections": "A strictly positive initialization"
+        }
+      ]
+    },
+    {
+      "slug": "online-scaled-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 86 / PDF p. 98",
+        "pdf_page": 98,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Theorem 6.36 with an explicit correction to the initial domain"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "The weighted entropy divergence, with the second argument as base."
+        },
+        {
+          "term": "R",
+          "meaning": "Cumulative linear loss minus the cumulative loss at the fixed comparator u."
+        },
+        {
+          "term": "V",
+          "meaning": "The sum of each squared fee divided by its own scale and weighted by the comparator."
+        },
+        {
+          "term": "T",
+          "meaning": "The number of losses, counted from time zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Run the update through the final point",
+        "kind": "Regret at individual scales",
+        "steps": [
+          {
+            "title": "Initialize inside the simplex",
+            "detail": "Choose strictly positive initial coordinates with unit sum.",
+            "math": "x_{0,i}>0,\\quad\\sum_i x_{0,i}=1",
+            "fallback": "The starting entropy derivative is finite."
+          },
+          {
+            "title": "Play and pay",
+            "detail": "At time t pay for the current distribution using actual fees.",
+            "math": "\\ell_t=\\langle g_t,x_t\\rangle",
+            "fallback": "Signed fees are allowed."
+          },
+          {
+            "title": "Update for the next action",
+            "detail": "The unique minimizing point is positive and has unit mass.",
+            "math": "x_{t+1}\\in\\arg\\min_{\\Delta}J_t",
+            "fallback": "The last update produces a terminal point with no further loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEntropy.scale_run_exists",
+        "BanditRL.OnlineEntropy.scale_round",
+        "BanditRL.OnlineEntropy.scale_play_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "A run from a positive start",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "\\exists x,\\ x_0=b\\land\\mathrm{Play}(x)",
+          "fallback": "From every positive initial distribution there is a run for the given admissible fees through the entire finite horizon.",
+          "plain": "From every positive initial distribution there is a run for the given admissible fees through the entire finite horizon.",
+          "relationship": "Use the existence and positivity of each minimizing update to extend the sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each expert has a positive scale bounding the magnitude of its signed fees. The learner starts with a strictly positive distribution, pays the unmodified linear fee, and takes the minimizing update using corrected fees. The comparator is any fixed point of the closed simplex.",
+            "assumptions": "The rate and all scales are positive. Each absolute fee through the horizon is at most its own scale.",
+            "parameters": "Specify an initial distribution b with strictly positive entries, a sequence of vectors and a finite horizon.",
+            "guarantee": "From every positive initial distribution there is a run for the given admissible fees through the entire finite horizon.",
+            "evaluation": "Which terms still involve other experts when the comparator is a vertex?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The step only uses the current distribution and current fee. This result does not require the upper bound of one fifth on the rate."
+          }
+        },
+        {
+          "label": "One step at a fixed comparator",
+          "pages": "printed 87 / PDF 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "math": "\\eta r_t+\\Delta D_t\\le\\eta^2 V_t(u)",
+          "fallback": "The next point is strictly positive. Rate times one round of regret is at most the divergence decrease plus rate squared times the comparator-weighted term.",
+          "plain": "The next point is strictly positive. Rate times one round of regret is at most the divergence decrease plus rate squared times the comparator-weighted term.",
+          "relationship": "Add the coordinate movement estimates and use the exact comparison of shifted objectives.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each expert has a positive scale bounding the magnitude of its signed fees. The learner starts with a strictly positive distribution, pays the unmodified linear fee, and takes the minimizing update using corrected fees. The comparator is any fixed point of the closed simplex.",
+            "assumptions": "The current distribution is positive, the update is a minimizer, scales are positive and fees are within their scales. The positive rate is at most one fifth.",
+            "parameters": "Fix one played round and a comparator in the closed simplex.",
+            "guarantee": "The next point is strictly positive. Rate times one round of regret is at most the divergence decrease plus rate squared times the comparator-weighted term.",
+            "evaluation": "Which terms still involve other experts when the comparator is a vertex?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The change in divergence is its final value minus its initial value in this round. V sums each squared fee divided by its scale with the comparator weights."
+          }
+        },
+        {
+          "label": "Theorem 6.36 with a positive start",
+          "pages": "printed 86 / PDF 98",
+          "pdf_page": 98,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=98",
+          "math": "R\\le\\frac{D(u,x_0)}{\\eta}+\\eta\\sum_{t<T}V_t(u)",
+          "fallback": "Cumulative regret is at most the initial divergence divided by the rate plus the rate times the sum of the comparator-weighted squared fees divided by their respective scales.",
+          "plain": "Cumulative regret is at most the initial divergence divided by the rate plus the rate times the sum of the comparator-weighted squared fees divided by their respective scales.",
+          "relationship": "Sum the one-step comparisons and omit the nonnegative terminal divergence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each expert has a positive scale bounding the magnitude of its signed fees. The learner starts with a strictly positive distribution, pays the unmodified linear fee, and takes the minimizing update using corrected fees. The comparator is any fixed point of the closed simplex.",
+            "assumptions": "Use a run with positive initial coordinates and scales, signed fees within each scale and a fixed positive rate at most one fifth.",
+            "parameters": "Fix any finite horizon and one comparator in the closed simplex, including a vertex.",
+            "guarantee": "Cumulative regret is at most the initial divergence divided by the rate plus the rate times the sum of the comparator-weighted squared fees divided by their respective scales.",
+            "evaluation": "Which terms still involve other experts when the comparator is a vertex?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initial domain is corrected using Definition 6.4. The proof uses a scalar logarithm argument in place of the local norm estimate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A stationary distribution with nonzero regret",
+        "intro": "Start at the midpoint. Repeat the two fees minus one and minus seven eighths, with scales one and forty-nine over twenty-four. At rate one fifth the two corrected fees agree, so every update stays at the midpoint.",
+        "steps": [
+          {
+            "title": "Compute the cost difference",
+            "detail": "The midpoint pays minus fifteen sixteenths. The first expert pays minus one.",
+            "math": "R=T/16",
+            "fallback": "The difference is one sixteenth in every round."
+          },
+          {
+            "title": "Use the first vertex",
+            "detail": "The first scale and its squared fee both equal one. The second comparator weight vanishes.",
+            "math": "V_t(u)=1,\\quad u=(1,0)",
+            "fallback": "Each round adds one to the comparator-weighted sum."
+          },
+          {
+            "title": "Insert the initial divergence",
+            "detail": "The second scale still enters the divergence at the initial point.",
+            "math": "T/16\\le5(\\log 2+25/48)+T/5",
+            "fallback": "The second expert makes no contribution to the comparator-weighted term T/5."
+          }
+        ],
+        "takeaway": "A vertex removes every other expert from the sum of squared fees. It need not remove those experts from the initial cost.",
+        "boundary": "The input restriction is a domain correction. Definition 6.4 needs a strictly positive entropy base even though Algorithm 6.4 prints the full simplex. Every comparator in that simplex is still allowed. The bound also holds for zero rounds."
+      },
+      "proof_bridge": {
+        "title": "Sum the decrease in divergence",
+        "summary": "Let y be the next point and x the current one. The common multiplier identity and the coordinate inequality refer to the same divergence from x to y.",
+        "steps": [
+          {
+            "title": "Sum the movement costs",
+            "detail": "The difference between the original payment and the shifted payment at the new point is controlled by the divergence.",
+            "math": "\\eta(g\\cdot x-q\\cdot y)\\le D(y,x)",
+            "fallback": "Both payments carry the learning rate."
+          },
+          {
+            "title": "Cancel the movement term",
+            "detail": "Expand the corrected comparator fee. Write r for this round’s regret and ΔD for the divergence to the comparator after the update minus its value before.",
+            "math": "\\eta r_t+\\Delta D_t\\le\\eta^2 V_t(u)",
+            "fallback": "Each term in V uses the comparator’s weight."
+          },
+          {
+            "title": "Sum over the rounds",
+            "detail": "Interior divergences cancel consecutively. Drop the nonnegative terminal term and divide by the positive rate.",
+            "math": "R\\le D(u,x_0)/\\eta+\\eta\\sum_{t<T}V_t(u)",
+            "fallback": "The comparator must remain fixed in this sum."
+          }
+        ],
+        "boundary": "The individual scales and positive starting distribution are given. The later choices of prior and tuning parameters require further arguments."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 87 / PDF p. 99",
+          "pdf_page": 99,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=99",
+          "sections": "The update in Algorithm 6.4"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 63 / PDF p. 75",
+          "pdf_page": 75,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=75",
+          "sections": "The base-point requirement"
+        }
+      ]
     }
   ]
 }

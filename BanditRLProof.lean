@@ -1677,3 +1677,7 @@ import BanditRLProof.OnlinePowerStrong
 import BanditRLProof.OnlineFixedExponential
 import BanditRLProof.OnlineExponentialPath
 import BanditRLProof.OnlineExponentialLoss
+import BanditRLProof.OnlineScaledFee
+import BanditRLProof.OnlineScaledComparison
+import BanditRLProof.OnlineScaledMinimum
+import BanditRLProof.OnlineScaledRegret
