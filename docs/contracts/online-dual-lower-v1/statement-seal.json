@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 5.2, the diameter under an arbitrary norm, printed p. 59 / PDF p. 71",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=71"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a nonempty closed bounded convex set V in a finite-dimensional real normed space. Assume its diameter D is positive. The deterministic player always chooses in V. Each linear loss has dual norm at most L, with L nonnegative.",
+    "The final statement retains convexity and a positive horizon, even though the compact lemma can dispense with them."
+  ],
+  "representation": [
+    "Problem 5.2 uses deterministic players. A guarantee for a randomized player in expectation needs a separate argument.",
+    "The comparator is selected once after fixing a challenging sequence. The player uses only earlier losses."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.dual_compact_witness": {
+      "header": "theorem dual_compact_witness {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (hc : IsCompact V) (hv : V.Nonempty) (hd : 0 < Metric.diam V)\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E →L[ℝ] ℝ, (∀ t < n, ‖g t‖ = L) ∧ ∃ y ∈ V,\n      Real.sqrt 2 * L * Metric.diam V * Real.sqrt (n:ℝ) / 4 ≤\n        comparatorRegret (fun t x => g t x) (dualPlay A g) y n",
+      "sha256": "fe38a92138a28249fc9a401479202c3de11301e217a6ce16da6961bc8a934f89"
+    },
+    "BanditRL.OnlineLower.problem_5_2": {
+      "header": "theorem problem_5_2 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (hv : V.Nonempty) (hb : Bornology.IsBounded V)\n    (hc : IsClosed V ∧ Convex ℝ V) (hd : 0 < Metric.diam V)\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (ha : ∀ t p, A t p ∈ V)\n    (L : ℝ) (hL : 0 ≤ L) (n : ℕ) (_hn : 0 < n) :\n    ∃ g : ℕ → E →L[ℝ] ℝ, (∀ t < n, ‖g t‖ ≤ L ∧ dualPlay A g t ∈ V) ∧\n      ∃ y ∈ V, Real.sqrt 2 * L * Metric.diam V * Real.sqrt (n:ℝ) / 4 ≤\n        comparatorRegret (fun t x => g t x) (dualPlay A g) y n",
+      "sha256": "c0545d2eef1acb1f68f9cb9c797f2c1c2a05a7ce090ba45fd89563631b6a264e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualLower.lean": "271c69702bbf06d117d2aab73748c225e7351183f1ccbd5ba66dddcb8ac147b6"
+  },
+  "blind_packet_sha256": "5150ac5d19278089e0ef19eaf9778e755b6fb759613202c80a02a7b1e16833ec",
+  "packet_digests": [
+    "5150ac5d19278089e0ef19eaf9778e755b6fb759613202c80a02a7b1e16833ec"
+  ],
+  "reviewed_statement": "theorem dual_compact_witness {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (hc : IsCompact V) (hv : V.Nonempty) (hd : 0 < Metric.diam V)\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (L : ℝ) (hL : 0 ≤ L) (n : ℕ) :\n    ∃ g : ℕ → E →L[ℝ] ℝ, (∀ t < n, ‖g t‖ = L) ∧ ∃ y ∈ V,\n      Real.sqrt 2 * L * Metric.diam V * Real.sqrt (n:ℝ) / 4 ≤\n        comparatorRegret (fun t x => g t x) (dualPlay A g) y n\n\ntheorem problem_5_2 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (hv : V.Nonempty) (hb : Bornology.IsBounded V)\n    (hc : IsClosed V ∧ Convex ℝ V) (hd : 0 < Metric.diam V)\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (ha : ∀ t p, A t p ∈ V)\n    (L : ℝ) (hL : 0 ≤ L) (n : ℕ) (_hn : 0 < n) :\n    ∃ g : ℕ → E →L[ℝ] ℝ, (∀ t < n, ‖g t‖ ≤ L ∧ dualPlay A g t ∈ V) ∧\n      ∃ y ∈ V, Real.sqrt 2 * L * Metric.diam V * Real.sqrt (n:ℝ) / 4 ≤\n        comparatorRegret (fun t x => g t x) (dualPlay A g) y n",
+  "correspondence": "The final theorem gives the deterministic interpretation of Problem 5.2 in any finite-dimensional real normed space."
+}

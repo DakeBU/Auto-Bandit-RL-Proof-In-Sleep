@@ -987,3 +987,6 @@ import Tests.OnlineRescaledBounds
 import Tests.OnlineAsymptoticWindow
 import Tests.OnlineScalarCeilings
 import Tests.OnlineScalarValue
+import Tests.OnlineDualPlay
+import Tests.OnlineDualEndpoints
+import Tests.OnlineDualLower

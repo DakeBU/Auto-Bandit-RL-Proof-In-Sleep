@@ -1600,3 +1600,6 @@ import BanditRLProof.OnlineRescaledBounds
 import BanditRLProof.OnlineAsymptoticWindow
 import BanditRLProof.OnlineScalarCeilings
 import BanditRLProof.OnlineScalarValue
+import BanditRLProof.OnlineDualPlay
+import BanditRLProof.OnlineDualEndpoints
+import BanditRLProof.OnlineDualLower

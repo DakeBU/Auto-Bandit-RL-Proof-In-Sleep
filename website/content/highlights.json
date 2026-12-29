@@ -56606,6 +56606,154 @@
         "BanditRL.OnlineLower.lower_rescaled",
         "BanditRL.OnlineLower.upper_rescaled"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_scalar_play",
+      "title": "Strict histories",
+      "chapter": "online-dual-play",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The measured strategy sees exactly the earlier scalar coefficients.",
+      "math": "P_t(G_{<t})=\\varphi(x_t)",
+      "intuition": "Lift the history first, then apply the original player and measure its output.",
+      "why": "Measure each action with φ and feed back scalar multiples of that same functional. Both the played loss and the comparator loss survive this change of variables.",
+      "position": "Strict histories",
+      "proof_idea": "Lift the history first, then apply the original player and measure its output.",
+      "lean_notes": "No value of the current loss enters this identity.",
+      "dependencies": [
+        "BanditRL.OnlineLower.dualPlay",
+        "BanditRL.OnlineLower.dualScalar"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_scalar_cost",
+      "title": "Preserved regret",
+      "chapter": "online-dual-play",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The scalar and original regrets agree for the same fixed comparator after measurement.",
+      "math": "C_n(P,G,\\varphi(y))=R_n(A,g,y)",
+      "intuition": "Expand the two sums and use linear evaluation at the player and at y.",
+      "why": "Measure each action with φ and feed back scalar multiples of that same functional. Both the played loss and the comparator loss survive this change of variables.",
+      "position": "Preserved regret",
+      "proof_idea": "Expand the two sums and use linear evaluation at the player and at y.",
+      "lean_notes": "The history contains the functionals Gᵢφ.",
+      "dependencies": [
+        "BanditRL.OnlineLower.dual_scalar_play",
+        "BanditRL.OnlineCombine.linearCost",
+        "BanditRL.OnlineLearning.comparatorRegret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_scalar_norm",
+      "title": "Preserved size",
+      "chapter": "online-dual-play",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A scalar path of magnitude L gives a path of dual norm L.",
+      "math": "\\|G_t\\varphi\\|_* = L\\quad(t<n)",
+      "intuition": "Use homogeneity of the operator norm.",
+      "why": "Measure each action with φ and feed back scalar multiples of that same functional. Both the played loss and the comparator loss survive this change of variables.",
+      "position": "Preserved size",
+      "proof_idea": "Use homogeneity of the operator norm.",
+      "lean_notes": "When L is zero the entire observed path vanishes.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_separated_points",
+      "title": "A norming functional",
+      "chapter": "online-dual-endpoints",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A unit functional preserves the distance of the selected pair.",
+      "math": "\\varphi(v)-\\varphi(u)=\\|v-u\\|",
+      "intuition": "Apply Hahn–Banach to the nonzero difference and expand by linearity.",
+      "why": "A functional of dual norm one reads the entire length of v − u. The scalar sign argument can then select a difficult path and one of those very endpoints.",
+      "position": "A norming functional",
+      "proof_idea": "Apply Hahn–Banach to the nonzero difference and expand by linearity.",
+      "lean_notes": "Its sign is chosen so that the displayed difference is positive.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_projected_witness",
+      "title": "Select a scalar path",
+      "chapter": "online-dual-endpoints",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For some scalar path of magnitude L and some endpoint y, measured regret reaches the endpoint bound.",
+      "math": "C_n(P,G,\\varphi(y))\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+      "intuition": "Use the scalar witness along the real direction 1. Lift its chosen endpoint back to the original pair.",
+      "why": "A functional of dual norm one reads the entire length of v − u. The scalar sign argument can then select a difficult path and one of those very endpoints.",
+      "position": "Select a scalar path",
+      "proof_idea": "Use the scalar witness along the real direction 1. Lift its chosen endpoint back to the original pair.",
+      "lean_notes": "Only the difference equality is required here. The endpoints may coincide.",
+      "dependencies": [
+        "BanditRL.OnlineLower.dualScalar",
+        "BanditRL.OnlineLower.sign_endpoint_witness",
+        "BanditRL.OnlineLower.sign_tape_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_endpoint_witness",
+      "title": "Lift the witness",
+      "chapter": "online-dual-endpoints",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "There are losses with dual norm L on the first n rounds and one endpoint y giving the bound.",
+      "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+      "intuition": "Use the unit functional to transfer both the path norm and the regret.",
+      "why": "A functional of dual norm one reads the entire length of v − u. The scalar sign argument can then select a difficult path and one of those very endpoints.",
+      "position": "Lift the witness",
+      "proof_idea": "Use the unit functional to transfer both the path norm and the regret.",
+      "lean_notes": "The player may act outside the segment and need not be bounded.",
+      "dependencies": [
+        "BanditRL.OnlineLower.dual_separated_points",
+        "BanditRL.OnlineLower.dual_projected_witness",
+        "BanditRL.OnlineLower.dual_scalar_cost",
+        "BanditRL.OnlineLower.dual_scalar_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.dual_compact_witness",
+      "title": "A compact set of comparators",
+      "chapter": "online-dual-lower",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Some path of dual norm L over the first n rounds and one point in V achieve the diameter bound.",
+      "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+      "intuition": "Maximize distance on the compact product and use the endpoint witness.",
+      "why": "Find two feasible points as far apart as possible. A loss path along a single functional then forces regret proportional to their distance.",
+      "position": "A compact set of comparators",
+      "proof_idea": "Maximize distance on the compact product and use the endpoint witness.",
+      "lean_notes": "Only the comparator must lie in V in this lemma. Convexity is unnecessary here.",
+      "dependencies": [
+        "BanditRL.OnlineLower.dual_endpoint_witness"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.problem_5_2",
+      "title": "Problem 5.2",
+      "chapter": "online-dual-lower",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "For every feasible deterministic player there are legal linear losses and a fixed feasible comparator attaining at least this lower bound.",
+      "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+      "intuition": "Use finite dimensionality to obtain compactness, then apply feasibility to every observed prefix.",
+      "why": "Find two feasible points as far apart as possible. A loss path along a single functional then forces regret proportional to their distance.",
+      "position": "Problem 5.2",
+      "proof_idea": "Use finite dimensionality to obtain compactness, then apply feasibility to every observed prefix.",
+      "lean_notes": "The norm on losses is dual to the chosen norm on decisions. No symmetry about zero is assumed.",
+      "dependencies": [
+        "BanditRL.OnlineLower.dual_compact_witness"
+      ]
     }
   ]
 }

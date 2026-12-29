@@ -163067,6 +163067,579 @@
           "sections": "Historical discussion of matching upper bounds"
         }
       ]
+    },
+    {
+      "slug": "online-dual-play",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 59 / PDF p. 71",
+        "pdf_page": 71,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 5.2, one direction in the dual space"
+      },
+      "notation": [
+        {
+          "term": "φ",
+          "meaning": "A continuous linear functional on E."
+        },
+        {
+          "term": "Gᵢ",
+          "meaning": "A real coefficient."
+        },
+        {
+          "term": "Pₜ",
+          "meaning": "The measured action after t observations."
+        },
+        {
+          "term": "y",
+          "meaning": "A fixed comparator in E."
+        }
+      ],
+      "algorithm": {
+        "title": "Run the original player on one line of losses",
+        "kind": "one direction in the dual space",
+        "steps": [
+          {
+            "title": "Build the history",
+            "detail": "Turn each past coefficient into a functional.",
+            "math": "g_i=G_i\\varphi,\\quad i<t",
+            "fallback": "The current coefficient is absent."
+          },
+          {
+            "title": "Ask for the decision",
+            "detail": "Use all t functionals in their original order.",
+            "math": "x_t=A_t(g_{<t})",
+            "fallback": "At time zero the list is empty."
+          },
+          {
+            "title": "Measure the output",
+            "detail": "Apply the same functional to the decision.",
+            "math": "P_t=\\varphi(x_t)",
+            "fallback": "This real number is the scalar prediction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.dual_scalar_play",
+        "BanditRL.OnlineLower.dual_scalar_cost",
+        "BanditRL.OnlineLower.dual_scalar_norm"
+      ],
+      "source_theorems": [
+        {
+          "label": "Strict histories",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "P_t(G_{<t})=\\varphi(x_t)",
+          "fallback": "The measured strategy sees exactly the earlier scalar coefficients.",
+          "plain": "The measured strategy sees exactly the earlier scalar coefficients.",
+          "relationship": "Lift the history first, then apply the original player and measure its output.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic player A reads t earlier continuous linear functionals and chooses a point xₜ in a real normed space E. Fix one functional φ. A scalar history G becomes the history of multiples Gᵢφ. Write Cₙ for scalar regret and Rₙ for the original regret. Each subtracts the loss at a fixed comparator from the loss of the player over n rounds.",
+            "assumptions": "Use a real normed space and a deterministic player defined on every finite history.",
+            "parameters": "Choose any functional, scalar path and time.",
+            "guarantee": "The measured strategy sees exactly the earlier scalar coefficients.",
+            "evaluation": "Does the scalar strategy get to see the current slope?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No value of the current loss enters this identity."
+          }
+        },
+        {
+          "label": "Preserved regret",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "C_n(P,G,\\varphi(y))=R_n(A,g,y)",
+          "fallback": "The scalar and original regrets agree for the same fixed comparator after measurement.",
+          "plain": "The scalar and original regrets agree for the same fixed comparator after measurement.",
+          "relationship": "Expand the two sums and use linear evaluation at the player and at y.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic player A reads t earlier continuous linear functionals and chooses a point xₜ in a real normed space E. Fix one functional φ. A scalar history G becomes the history of multiples Gᵢφ. Write Cₙ for scalar regret and Rₙ for the original regret. Each subtracts the loss at a fixed comparator from the loss of the player over n rounds.",
+            "assumptions": "The scalar path and functional are arbitrary.",
+            "parameters": "Use a fixed y and any horizon n.",
+            "guarantee": "The scalar and original regrets agree for the same fixed comparator after measurement.",
+            "evaluation": "Does the scalar strategy get to see the current slope?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The history contains the functionals Gᵢφ."
+          }
+        },
+        {
+          "label": "Preserved size",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "\\|G_t\\varphi\\|_* = L\\quad(t<n)",
+          "fallback": "A scalar path of magnitude L gives a path of dual norm L.",
+          "plain": "A scalar path of magnitude L gives a path of dual norm L.",
+          "relationship": "Use homogeneity of the operator norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic player A reads t earlier continuous linear functionals and chooses a point xₜ in a real normed space E. Fix one functional φ. A scalar history G becomes the history of multiples Gᵢφ. Write Cₙ for scalar regret and Rₙ for the original regret. Each subtracts the loss at a fixed comparator from the loss of the player over n rounds.",
+            "assumptions": "Assume the dual norm of φ equals one and each |Gₜ| equals L for t < n.",
+            "parameters": "The horizon can be zero.",
+            "guarantee": "A scalar path of magnitude L gives a path of dual norm L.",
+            "evaluation": "Does the scalar strategy get to see the current slope?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "When L is zero the entire observed path vanishes."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A decision can look negative after measurement",
+        "intro": "Take E to be the real line and let every action equal 2. Measure with φ(x) = −x. Choose y = 1 and let the next coefficient be 3.",
+        "steps": [
+          {
+            "title": "Measure both points",
+            "detail": "The two values have the same sign.",
+            "math": "P_t=-2,\\quad\\varphi(y)=-1",
+            "fallback": "The comparator also uses the negative functional."
+          },
+          {
+            "title": "Compute the scalar difference",
+            "detail": "Multiply the difference of predictions by the new coefficient.",
+            "math": "3(-2+1)=-3",
+            "fallback": "The player pays three less."
+          },
+          {
+            "title": "Compute the functional difference",
+            "detail": "The loss sends x to −3x.",
+            "math": "g_t(2)-g_t(1)=-6+3=-3",
+            "fallback": "The two results agree."
+          }
+        ],
+        "takeaway": "A negative measurement does not reverse the sign convention for regret.",
+        "boundary": "The example uses a constant action. The identity allows every deterministic response to the strict prefix."
+      },
+      "proof_bridge": {
+        "title": "Keep the two sums separate",
+        "summary": "The cost at a fixed point has exactly the same scalar description as the cost of the player.",
+        "steps": [
+          {
+            "title": "Evaluate the played point",
+            "detail": "Apply the definition of a scalar multiple.",
+            "math": "g_t(x_t)=G_tP_t",
+            "fallback": "The measured action is already fixed."
+          },
+          {
+            "title": "Evaluate the comparator",
+            "detail": "Use the same coefficient at the same time.",
+            "math": "g_t(y)=G_t\\varphi(y)",
+            "fallback": "The comparator stays fixed for the whole path."
+          },
+          {
+            "title": "Check the allowed slope",
+            "detail": "Under the unit norm condition, the magnitude is unchanged.",
+            "math": "\\|G_t\\varphi\\|_* = |G_t|",
+            "fallback": "The norm on functionals is the operator norm."
+          }
+        ],
+        "boundary": "The cost identity allows any functional. To transfer a gradient budget exactly, the functional must have norm one or the coefficient must vanish."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "Theorem 5.1 and the linear game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 51 / PDF p. 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "sections": "The endpoint proof and Remarks 5.2 and 5.3"
+        }
+      ]
+    },
+    {
+      "slug": "online-dual-endpoints",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 59 / PDF p. 71",
+        "pdf_page": 71,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 5.2, the endpoint measurement"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "The distance between the two endpoints."
+        },
+        {
+          "term": "εₜ",
+          "meaning": "A sign equal to 1 or −1."
+        },
+        {
+          "term": "Gₜ",
+          "meaning": "The scaled sign Lεₜ."
+        },
+        {
+          "term": "Rₙ",
+          "meaning": "Played loss minus loss at one fixed point over n rounds."
+        }
+      ],
+      "algorithm": {
+        "title": "Restrict the adversary to a line",
+        "kind": "the endpoint measurement",
+        "steps": [
+          {
+            "title": "Select a measurement",
+            "detail": "Use the difference vector as the input to the norming functional theorem.",
+            "math": "\\varphi(v-u)=\\|v-u\\|=D",
+            "fallback": "The functional has dual norm one."
+          },
+          {
+            "title": "Challenge the measured player",
+            "detail": "Choose a path of scaled signs through the scalar endpoint witness.",
+            "math": "G_t=L\\varepsilon_t",
+            "fallback": "The sign path may depend on the fixed strategy."
+          },
+          {
+            "title": "Bring back the path",
+            "detail": "Convert each scalar coefficient to a linear loss.",
+            "math": "g_t=G_t\\varphi",
+            "fallback": "The norm on each of the first n losses equals L."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.dual_separated_points",
+        "BanditRL.OnlineLower.dual_projected_witness",
+        "BanditRL.OnlineLower.dual_endpoint_witness"
+      ],
+      "source_theorems": [
+        {
+          "label": "A norming functional",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "\\varphi(v)-\\varphi(u)=\\|v-u\\|",
+          "fallback": "A unit functional preserves the distance of the selected pair.",
+          "plain": "A unit functional preserves the distance of the selected pair.",
+          "relationship": "Apply Hahn–Banach to the nonzero difference and expand by linearity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let v and u be distinct points of a real normed space. The player responds to strict histories of linear functionals. We are free to pick one unit functional before constructing the loss sequence.",
+            "assumptions": "Assume v and u are distinct.",
+            "parameters": "Work in any real normed space.",
+            "guarantee": "A unit functional preserves the distance of the selected pair.",
+            "evaluation": "Which distances must the functional preserve?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Its sign is chosen so that the displayed difference is positive."
+          }
+        },
+        {
+          "label": "Select a scalar path",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "C_n(P,G,\\varphi(y))\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+          "fallback": "For some scalar path of magnitude L and some endpoint y, measured regret reaches the endpoint bound.",
+          "plain": "For some scalar path of magnitude L and some endpoint y, measured regret reaches the endpoint bound.",
+          "relationship": "Use the scalar witness along the real direction 1. Lift its chosen endpoint back to the original pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let v and u be distinct points of a real normed space. The player responds to strict histories of linear functionals. We are free to pick one unit functional before constructing the loss sequence.",
+            "assumptions": "Assume φ(v) − φ(u) equals the distance D and L ≥ 0.",
+            "parameters": "Take any deterministic player and any horizon.",
+            "guarantee": "For some scalar path of magnitude L and some endpoint y, measured regret reaches the endpoint bound.",
+            "evaluation": "Which distances must the functional preserve?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the difference equality is required here. The endpoints may coincide."
+          }
+        },
+        {
+          "label": "Lift the witness",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+          "fallback": "There are losses with dual norm L on the first n rounds and one endpoint y giving the bound.",
+          "plain": "There are losses with dual norm L on the first n rounds and one endpoint y giving the bound.",
+          "relationship": "Use the unit functional to transfer both the path norm and the regret.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let v and u be distinct points of a real normed space. The player responds to strict histories of linear functionals. We are free to pick one unit functional before constructing the loss sequence.",
+            "assumptions": "Take distinct v and u with distance D and assume L ≥ 0.",
+            "parameters": "The path may depend on the player and n.",
+            "guarantee": "There are losses with dual norm L on the first n rounds and one endpoint y giving the bound.",
+            "evaluation": "Which distances must the functional preserve?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The player may act outside the segment and need not be bounded."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The maximum norm on a plane",
+        "intro": "Take v = (3,4), u = (0,0) and use the maximum of the two absolute coordinates as the norm.",
+        "steps": [
+          {
+            "title": "Find the distance",
+            "detail": "The second coordinate determines this difference.",
+            "math": "D=\\max(3,4)=4",
+            "fallback": "The distance is four."
+          },
+          {
+            "title": "Pick the measurement",
+            "detail": "Read off the second coordinate.",
+            "math": "\\varphi(x_1,x_2)=x_2",
+            "fallback": "Its absolute value never exceeds the norm, and at (0,1) equality holds."
+          },
+          {
+            "title": "Check the endpoints",
+            "detail": "Both measurements are now real numbers.",
+            "math": "\\varphi(v)-\\varphi(u)=4-0=4",
+            "fallback": "This pair keeps its full distance."
+          }
+        ],
+        "takeaway": "Any change confined to the first coordinate is invisible to this functional. That causes no loss in the distance we need.",
+        "boundary": "A single unit functional chosen in advance need not preserve the distance of every pair."
+      },
+      "proof_bridge": {
+        "title": "Average over sign paths, then keep one",
+        "summary": "The larger endpoint regret equals regret against the midpoint plus half the endpoint distance times the magnitude of the accumulated coefficient.",
+        "steps": [
+          {
+            "title": "Average at the midpoint",
+            "detail": "For each prefix the two current signs cancel.",
+            "math": "\\mathbb E R_n((v+u)/2)=0",
+            "fallback": "The expectation here is the uniform average over all sign paths."
+          },
+          {
+            "title": "Keep the scale L",
+            "detail": "The mean absolute sum of n unit signs is at least the square root of n/2.",
+            "math": "\\mathbb E|\\sum_tG_t|\\ge L\\sqrt{n/2}",
+            "fallback": "Scaling contributes one factor of L."
+          },
+          {
+            "title": "Select a path and an endpoint",
+            "detail": "At least one path attains the average lower bound.",
+            "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+            "fallback": "The comparator is v or u, chosen once for that path."
+          }
+        ],
+        "boundary": "This endpoint argument imposes no constraint on the actions. A domain restriction is applied separately in the exercise."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "Theorem 5.1 and the linear game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 51 / PDF p. 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "sections": "The endpoint proof and Remarks 5.2 and 5.3"
+        }
+      ]
+    },
+    {
+      "slug": "online-dual-lower",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 59 / PDF p. 71",
+        "pdf_page": 71,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Problem 5.2, the diameter under an arbitrary norm"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "The set of feasible decisions."
+        },
+        {
+          "term": "D",
+          "meaning": "The diameter in the chosen norm."
+        },
+        {
+          "term": "n",
+          "meaning": "A positive number of rounds."
+        },
+        {
+          "term": "y",
+          "meaning": "One feasible point used on every round."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the endpoints before the path",
+        "kind": "the diameter under an arbitrary norm",
+        "steps": [
+          {
+            "title": "Use compactness",
+            "detail": "In finite dimensions closed and bounded sets are compact.",
+            "math": "V\\times V\\ \\text{is compact}",
+            "fallback": "The distance function is continuous."
+          },
+          {
+            "title": "Attain the diameter",
+            "detail": "Choose a pair maximizing the distance.",
+            "math": "\\|v-u\\|=D",
+            "fallback": "Positive diameter makes the endpoints distinct."
+          },
+          {
+            "title": "Apply the endpoint bound",
+            "detail": "Choose a path and one of its two comparison points.",
+            "math": "y\\in\\{v,u\\}\\subseteq V",
+            "fallback": "Feasibility of the player holds on this history too."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.dual_compact_witness",
+        "BanditRL.OnlineLower.problem_5_2"
+      ],
+      "source_theorems": [
+        {
+          "label": "A compact set of comparators",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+          "fallback": "Some path of dual norm L over the first n rounds and one point in V achieve the diameter bound.",
+          "plain": "Some path of dual norm L over the first n rounds and one point in V achieve the diameter bound.",
+          "relationship": "Maximize distance on the compact product and use the endpoint witness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a nonempty closed bounded convex set V in a finite-dimensional real normed space. Assume its diameter D is positive. The deterministic player always chooses in V. Each linear loss has dual norm at most L, with L nonnegative.",
+            "assumptions": "Take any nonempty compact V of diameter D > 0 and L ≥ 0.",
+            "parameters": "A deterministic player and nonnegative integer horizon are arbitrary.",
+            "guarantee": "Some path of dual norm L over the first n rounds and one point in V achieve the diameter bound.",
+            "evaluation": "How does a bound about two points give a legal play on the whole set?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the comparator must lie in V in this lemma. Convexity is unnecessary here."
+          }
+        },
+        {
+          "label": "Problem 5.2",
+          "pages": "printed 59 / PDF 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "math": "R_n(y)\\ge \\tfrac{\\sqrt2}{4}LD\\sqrt n",
+          "fallback": "For every feasible deterministic player there are legal linear losses and a fixed feasible comparator attaining at least this lower bound.",
+          "plain": "For every feasible deterministic player there are legal linear losses and a fixed feasible comparator attaining at least this lower bound.",
+          "relationship": "Use finite dimensionality to obtain compactness, then apply feasibility to every observed prefix.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a nonempty closed bounded convex set V in a finite-dimensional real normed space. Assume its diameter D is positive. The deterministic player always chooses in V. Each linear loss has dual norm at most L, with L nonnegative.",
+            "assumptions": "Take a nonempty closed bounded convex set of positive diameter in a finite-dimensional real normed space. The player is feasible for every history.",
+            "parameters": "Take L ≥ 0 and n > 0. Every one of the first n dual norms is at most L.",
+            "guarantee": "For every feasible deterministic player there are legal linear losses and a fixed feasible comparator attaining at least this lower bound.",
+            "evaluation": "How does a bound about two points give a legal play on the whole set?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The norm on losses is dual to the chosen norm on decisions. No symmetry about zero is assumed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A ball away from the origin",
+        "intro": "Use the maximum norm on the plane. Let V be the closed ball of radius 2 centered at (1,3). Take four rounds and L = 1.",
+        "steps": [
+          {
+            "title": "Read the coordinate ranges",
+            "detail": "The ball is a rectangle in the ordinary drawing of the plane.",
+            "math": "V=[-1,3]\\times[1,5]",
+            "fallback": "The origin lies outside."
+          },
+          {
+            "title": "Exhibit a diameter",
+            "detail": "Use opposite faces at the same first coordinate.",
+            "math": "\\|(1,5)-(1,1)\\|_\\infty=4",
+            "fallback": "No coordinate can change by more than four."
+          },
+          {
+            "title": "Evaluate the bound",
+            "detail": "Substitute D = 4, L = 1 and n = 4.",
+            "math": "\\tfrac{\\sqrt2}{4}\\,4\\sqrt4=2\\sqrt2",
+            "fallback": "One path forces at least this much regret."
+          }
+        ],
+        "takeaway": "The location of the center never appears in the lower bound.",
+        "boundary": "The calculation gives a guarantee for one sequence against the chosen player. It need not hold for every sequence."
+      },
+      "proof_bridge": {
+        "title": "Check the domain and the loss budget separately",
+        "summary": "The compact endpoint lemma finds the comparator. The strategy itself supplies feasibility at each time.",
+        "steps": [
+          {
+            "title": "Pick a comparator",
+            "detail": "The diameter lemma returns an endpoint in V.",
+            "math": "y\\in V",
+            "fallback": "Keep it fixed."
+          },
+          {
+            "title": "Check every loss",
+            "detail": "A scaled unit functional has the full allowed size.",
+            "math": "\\|g_t\\|_*=L\\quad(t<n)",
+            "fallback": "Equality implies the requested upper bound."
+          },
+          {
+            "title": "Check every action",
+            "detail": "Evaluate the policy at the prefix of the same losses.",
+            "math": "x_t=A_t(g_{<t})\\in V",
+            "fallback": "The policy is feasible on all histories."
+          }
+        ],
+        "boundary": "Problem 5.2 uses deterministic players. A guarantee for a randomized player in expectation needs a separate argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 50 / PDF p. 62",
+          "pdf_page": 62,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=62",
+          "sections": "Theorem 5.1 and the linear game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 51 / PDF p. 63",
+          "pdf_page": 63,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=63",
+          "sections": "The endpoint proof and Remarks 5.2 and 5.3"
+        }
+      ]
     }
   ]
 }
