@@ -181626,6 +181626,627 @@
           "sections": "Combining the two bounds"
         }
       ]
+    },
+    {
+      "slug": "online-projected-advice",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The projected comparison in the proof of Theorem 6.37 on printed page 90"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "The expert’s nonempty closed convex set."
+        },
+        {
+          "term": "yₜ",
+          "meaning": "The expert’s point before round t."
+        },
+        {
+          "term": "η",
+          "meaning": "A fixed step size."
+        },
+        {
+          "term": "u",
+          "meaning": "A comparator inside V."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow one expert",
+        "kind": "A projected path",
+        "steps": [
+          {
+            "title": "Start from zero",
+            "detail": "Choose the origin as the initial point.",
+            "math": "y_0=0",
+            "fallback": "A ball centered at zero contains the initial point."
+          },
+          {
+            "title": "Move in the shared direction",
+            "detail": "Take a step using the vector from the mixture.",
+            "math": "v_t=y_t-\\eta g_t",
+            "fallback": "The update uses the supplied vector directly."
+          },
+          {
+            "title": "Project the trial point",
+            "detail": "Choose the nearest point in the feasible set.",
+            "math": "y_{t+1}=\\Pi_V(v_t)",
+            "fallback": "The terminal state is also feasible on a ball."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.advice_iterate",
+        "BanditRL.OnlineEnsemble.advice_feasible",
+        "BanditRL.OnlineEnsemble.advice_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "The same iterate",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "y_t=\\operatorname{GD}_t(\\ell,0),\\quad \\ell_s(v)=\\langle g_s,v\\rangle",
+          "fallback": "The supplied projected path equals linear gradient descent from zero through time T.",
+          "plain": "The supplied projected path equals linear gradient descent from zero through time T.",
+          "relationship": "Induct on the number of completed updates and substitute the gradient of a linear functional.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An expert starts at the origin of a complete real inner product space and uses the same step size throughout. Each round supplies a vector gₜ, followed by a projection onto a fixed closed convex set.",
+            "assumptions": "A nonempty closed convex set and a path satisfying the specified update are given.",
+            "parameters": "Choose any time from zero through T.",
+            "guarantee": "The supplied projected path equals linear gradient descent from zero through time T.",
+            "evaluation": "Why does a ball of radius D give an initial distance bound of D even though its diameter is twice as large?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The general set need not contain the starting point for this identity."
+          }
+        },
+        {
+          "label": "Radius after projection",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\|y_t\\|\\le D\\quad(0\\le t\\le T)",
+          "fallback": "Every state of the path has norm at most the radius.",
+          "plain": "Every state of the path has norm at most the radius.",
+          "relationship": "Use feasibility of the linear descent iterate, including the initial state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An expert starts at the origin of a complete real inner product space and uses the same step size throughout. Each round supplies a vector gₜ, followed by a projection onto a fixed closed convex set.",
+            "assumptions": "The domain is the closed ball of nonnegative radius D about zero.",
+            "parameters": "Choose a time up to and including the terminal state.",
+            "guarantee": "Every state of the path has norm at most the radius.",
+            "evaluation": "Why does a ball of radius D give an initial distance bound of D even though its diameter is twice as large?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A ball of radius zero is allowed."
+          }
+        },
+        {
+          "label": "A linear comparison on the ball",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\sum_t\\langle g_t,y_t-u\\rangle\\le DL\\sqrt T",
+          "fallback": "For any comparator in the ball the linear regret is at most the radius times the vector norm bound times the square root of T.",
+          "plain": "For any comparator in the ball the linear regret is at most the radius times the vector norm bound times the square root of T.",
+          "relationship": "Use the initial-distance version of the gradient descent bound for the linear losses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An expert starts at the origin of a complete real inner product space and uses the same step size throughout. Each round supplies a vector gₜ, followed by a projection onto a fixed closed convex set.",
+            "assumptions": "The closed ball is centered at zero with radius D. Every vector has norm at most L, and D, L and T are positive.",
+            "parameters": "Set the step to D/(L√T) and choose a comparator in the ball.",
+            "guarantee": "For any comparator in the ball the linear regret is at most the radius times the vector norm bound times the square root of T.",
+            "evaluation": "Why does a ball of radius D give an initial distance bound of D even though its diameter is twice as large?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The gradient of each linear loss equals the supplied vector everywhere."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The interval [−1, 1] as a one-dimensional ball",
+        "intro": "Use the interval from minus one to one. The projection is easy to inspect.",
+        "steps": [
+          {
+            "title": "Try a large move",
+            "detail": "Take a trial point two units to the left of zero.",
+            "math": "v=-2",
+            "fallback": "The trial point lies outside the ball."
+          },
+          {
+            "title": "Find the nearest point",
+            "detail": "Projection returns the left endpoint.",
+            "math": "\\Pi_V(-2)=-1",
+            "fallback": "The projection proof checks the variational condition."
+          },
+          {
+            "title": "Check a unit step",
+            "detail": "From zero, a unit step with g equal to one already reaches the boundary.",
+            "math": "\\Pi_V(0-1)=-1",
+            "fallback": "The two trial points yield the same feasible point."
+          }
+        ],
+        "takeaway": "Only the starting distance to the comparator enters the distance estimate. Starting at the center of the ball saves a factor of two over a diameter bound.",
+        "boundary": "Trajectory agreement includes time zero and the state after the last update. The rate formula requires a positive horizon, radius and norm bound."
+      },
+      "proof_bridge": {
+        "title": "Reuse the distance estimate",
+        "summary": "Take D as the radius and L as the bound on the supplied vectors. Set the step to D divided by L times the square root of T, with both factors in the denominator.",
+        "steps": [
+          {
+            "title": "Match the update",
+            "detail": "Each linear surrogate has a constant gradient.",
+            "math": "\\nabla\\langle g_t,v\\rangle=g_t",
+            "fallback": "Induction identifies the path with the existing iterate."
+          },
+          {
+            "title": "Check feasibility",
+            "detail": "The starting point is zero and the comparator lies in the ball.",
+            "math": "\\|0-u\\|\\le D",
+            "fallback": "The shared result only needs this initial distance."
+          },
+          {
+            "title": "Substitute the step",
+            "detail": "The two contributions are equal.",
+            "math": "\\frac{D^2}{2\\eta}+\\frac{\\eta TL^2}{2}=DL\\sqrt T",
+            "fallback": "This is the expert’s linear comparison bound."
+          }
+        ],
+        "boundary": "This comparison concerns linear costs supplied to the expert. The original losses are evaluated at the mixture."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "The shared update"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "The final comparison"
+        }
+      ]
+    },
+    {
+      "slug": "online-ensemble-run",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 89 / PDF p. 101",
+        "pdf_page": 101,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 6.5 on printed page 89"
+      },
+      "notation": [
+        {
+          "term": "pₜ",
+          "meaning": "The positive probability vector used at time t."
+        },
+        {
+          "term": "yₜ,ᵢ",
+          "meaning": "Expert i’s action before the update."
+        },
+        {
+          "term": "Xₜ",
+          "meaning": "The mixture formed using the current weights and actions."
+        },
+        {
+          "term": "P",
+          "meaning": "A supplied rule selecting a supporting vector at a time and point."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the two updates together",
+        "kind": "The coupled update",
+        "steps": [
+          {
+            "title": "Form a prediction",
+            "detail": "Use the state available at the beginning of the round.",
+            "math": "X_t=\\sum_i p_{t,i}y_{t,i}",
+            "fallback": "The current response has yet to enter the state."
+          },
+          {
+            "title": "Select one vector",
+            "detail": "Apply the given rule to the mixture.",
+            "math": "g_t=P(t,X_t)",
+            "fallback": "Use this same vector in both updates."
+          },
+          {
+            "title": "Price the old actions",
+            "detail": "Pass the fee vector to the controller and project each expert’s step.",
+            "math": "z_{t,i}=\\langle g_t,y_{t,i}\\rangle",
+            "fallback": "The fees use actions from time t, before projection."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.ensemble_probability",
+        "BanditRL.OnlineEnsemble.ensemble_exists",
+        "BanditRL.OnlineEnsemble.ensemble_prefix"
+      ],
+      "source_theorems": [
+        {
+          "label": "Probability at every state",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "p_t\\in\\Delta,\\quad p_{t,i}>0",
+          "fallback": "The weights are a strictly positive probability distribution through the terminal state.",
+          "plain": "The weights are a strictly positive probability distribution through the terminal state.",
+          "relationship": "Start at the valid seed and propagate positivity with the controller update.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The experts start from zero in a complete real inner product space. The controller starts at the distribution built from a minimum scale. A support rule assigns a vector to each round and each possible mixture.",
+            "assumptions": "The joint update holds. All scales are positive and the seed uses a minimum index.",
+            "parameters": "Choose a state from time zero to T.",
+            "guarantee": "The weights are a strictly positive probability distribution through the terminal state.",
+            "evaluation": "Why does agreement of responses only through the previous round determine the current actions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This statement alone does not require a positive controller rate."
+          }
+        },
+        {
+          "label": "Existence under a support rule",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "\\exists\\,\\text{run},\\quad g_t=P(t,X_t)\\ (t<T)",
+          "fallback": "There is a joint run following the given selector at every played point.",
+          "plain": "There is a joint run following the given selector at every played point.",
+          "relationship": "Recursively advance a positive distribution and the entire array of actions together.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The experts start from zero in a complete real inner product space. The controller starts at the distribution built from a minimum scale. A support rule assigns a vector to each round and each possible mixture.",
+            "assumptions": "The scales are positive and the distinguished index minimizes them. Each selector response supports the loss at that point.",
+            "parameters": "Supply the domains, step sizes, controller parameter, horizon, losses and rule.",
+            "guarantee": "There is a joint run following the given selector at every played point.",
+            "evaluation": "Why does agreement of responses only through the previous round determine the current actions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rule must be legal at every possible input point during the horizon."
+          }
+        },
+        {
+          "label": "Agreement from earlier feedback",
+          "pages": "printed 89 / PDF 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "math": "(p_t,y_t)=(p'_t,y'_t)",
+          "fallback": "Two runs agree at time t if all earlier responses agree whenever the mixtures coincide.",
+          "plain": "Two runs agree at time t if all earlier responses agree whenever the mixtures coincide.",
+          "relationship": "Induct on t and apply uniqueness of the controller step and equality of the projection inputs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The experts start from zero in a complete real inner product space. The controller starts at the distribution built from a minimum scale. A support rule assigns a vector to each round and each possible mixture.",
+            "assumptions": "Two runs share the domains, update parameters, positive scales and minimizing index. Earlier responses agree at equal mixtures.",
+            "parameters": "Fix a time t up to T and allow the loss sequences to differ.",
+            "guarantee": "Two runs agree at time t if all earlier responses agree whenever the mixtures coincide.",
+            "evaluation": "Why does agreement of responses only through the previous round determine the current actions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The premise stops strictly before the state under comparison."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first round with one expert",
+        "intro": "Use a single expert on the line with a unit scale. Let the loss be the identity function.",
+        "steps": [
+          {
+            "title": "Read the starting state",
+            "detail": "The only expert has all the mass and starts at zero.",
+            "math": "p_{0,1}=1,\\qquad X_0=0",
+            "fallback": "Time begins at zero and the expert is labeled one here."
+          },
+          {
+            "title": "Select a response",
+            "detail": "Slope one supports the identity function everywhere.",
+            "math": "g_0=1",
+            "fallback": "The fee for the initial action is zero."
+          },
+          {
+            "title": "Follow the update",
+            "detail": "Use step one and the interval [−1, 1] for the expert.",
+            "math": "y_{1,1}=\\Pi_{[-1,1]}(-1)=-1",
+            "fallback": "The probability of the only expert remains one."
+          }
+        ],
+        "takeaway": "At time t the state is determined by compatible earlier responses. The current vector affects the next state.",
+        "boundary": "There may be several legitimate supports at a corner. Agreement of earlier responses at equal mixtures suffices for the states to agree."
+      },
+      "proof_bridge": {
+        "title": "Induction on the previous responses",
+        "summary": "Compare two runs with the same domains, steps, scales, initialization rule and horizon. Their loss sequences may differ.",
+        "steps": [
+          {
+            "title": "Start identically",
+            "detail": "Both runs start from the prescribed weights and zero actions.",
+            "math": "p_0=p'_0,\\quad y_0=y'_0",
+            "fallback": "No response is needed yet."
+          },
+          {
+            "title": "Compare mixtures",
+            "detail": "Equal states produce the same mixture. Assume their responses agree at that point.",
+            "math": "X_s=X'_s\\implies g_s=g'_s",
+            "fallback": "Only times s strictly below t are compared."
+          },
+          {
+            "title": "Use the two updates",
+            "detail": "The projection is fixed and the controller minimizer is unique.",
+            "math": "p_{s+1}=p'_{s+1},\\quad y_{s+1}=y'_{s+1}",
+            "fallback": "This proves agreement through the state at time t."
+          }
+        ],
+        "boundary": "The construction assumes a legal selector. The prefix argument does not certify how that selector was obtained or count the calls made by an implementation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 90 / PDF p. 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "sections": "The linearized comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 88 / PDF p. 100",
+          "pdf_page": 100,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=100",
+          "sections": "The multiscale distribution"
+        }
+      ]
+    },
+    {
+      "slug": "online-ensemble-comparison",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 90 / PDF p. 102",
+        "pdf_page": 102,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The projected comparison in the proof of Theorem 6.37 on printed page 90"
+      },
+      "notation": [
+        {
+          "term": "cᵢ",
+          "meaning": "The scale Lrᵢ for expert i."
+        },
+        {
+          "term": "zₜ,ᵢ",
+          "meaning": "The inner product of the common vector with expert i’s current action."
+        },
+        {
+          "term": "Hⱼ",
+          "meaning": "Cumulative excess fee of the weighted controller over expert j."
+        },
+        {
+          "term": "G",
+          "meaning": "The cumulative difference between real losses at the mixture and at u."
+        }
+      ],
+      "algorithm": {
+        "title": "Verify the comparison for each eligible expert",
+        "kind": "The comparison premise",
+        "steps": [
+          {
+            "title": "Check the fee",
+            "detail": "Use the support norm and the radius of the action.",
+            "math": "|z_{t,i}|\\le Lr_i",
+            "fallback": "This also verifies the fee condition in the controller run."
+          },
+          {
+            "title": "Check eligibility",
+            "detail": "Keep any expert whose closed ball contains the comparator.",
+            "math": "\\|u\\|\\le r_j",
+            "fallback": "No comparison of the observed expert losses is needed."
+          },
+          {
+            "title": "Combine the terms",
+            "detail": "Use the split and the projected estimate.",
+            "math": "G\\le H_j+c_j\\sqrt T",
+            "fallback": "The inequality holds for every eligible index."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineEnsemble.ensemble_fees",
+        "BanditRL.OnlineEnsemble.ensemble_admissible",
+        "BanditRL.OnlineEnsemble.ensemble_expert_bound",
+        "BanditRL.OnlineEnsemble.ensemble_comparison"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound every signed fee",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "|z_{t,i}|\\le c_i",
+          "fallback": "Each expert’s signed fee lies between the negative and positive scale for that expert.",
+          "plain": "Each expert’s signed fee lies between the negative and positive scale for that expert.",
+          "relationship": "Combine the support norm bound with feasibility of the projected action.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "In finite dimension, every expert updates in a closed ball about zero with positive radius rᵢ. The original losses are finite and globally L-Lipschitz. A common vector supports each loss at the mixture.",
+            "assumptions": "The joint run uses balls of positive radii and losses that are finite and globally L-Lipschitz in finite dimension.",
+            "parameters": "Fix a time within the horizon and any expert index.",
+            "guarantee": "Each expert’s signed fee lies between the negative and positive scale for that expert.",
+            "evaluation": "How can one vector at the mixture suffice to bound every expert’s fee and linear regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The common Lipschitz constant may be zero in this estimate."
+          }
+        },
+        {
+          "label": "A valid controller run",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "p_0\\in\\Delta,\\quad |z_{t,i}|\\le c_i",
+          "fallback": "The controller has a strictly positive initial distribution and satisfies the bounded-fee and update conditions for a multiscale run.",
+          "plain": "The controller has a strictly positive initial distribution and satisfies the bounded-fee and update conditions for a multiscale run.",
+          "relationship": "Combine the seed and step conditions with positivity and the fee estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In finite dimension, every expert updates in a closed ball about zero with positive radius rᵢ. The original losses are finite and globally L-Lipschitz. A common vector supports each loss at the mixture.",
+            "assumptions": "The joint run has globally L-Lipschitz losses, positive ball radii, positive L and positive controller rate. The seed uses a minimum scale.",
+            "parameters": "Use the initial weights and the fee vectors derived from the same run.",
+            "guarantee": "The controller has a strictly positive initial distribution and satisfies the bounded-fee and update conditions for a multiscale run.",
+            "evaluation": "How can one vector at the mixture suffice to bound every expert’s fee and linear regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The displayed conditions are part of the run. Its definition also requires the prescribed updates."
+          }
+        },
+        {
+          "label": "The projected expert term",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "\\sum_t\\langle g_t,y_{t,j}-u\\rangle\\le c_j\\sqrt T",
+          "fallback": "The expert’s cumulative linear gap is at most its own scale times the square root of T.",
+          "plain": "The expert’s cumulative linear gap is at most its own scale times the square root of T.",
+          "relationship": "Use the support bound at the mixture and apply the projected path estimate on expert j’s ball.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "In finite dimension, every expert updates in a closed ball about zero with positive radius rᵢ. The original losses are finite and globally L-Lipschitz. A common vector supports each loss at the mixture.",
+            "assumptions": "The positive radii, horizon and L give steps rᵢ/(L√T). Every loss is finite and globally L-Lipschitz.",
+            "parameters": "Choose expert j and any comparator u in its ball.",
+            "guarantee": "The expert’s cumulative linear gap is at most its own scale times the square root of T.",
+            "evaluation": "How can one vector at the mixture suffice to bound every expert’s fee and linear regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion holds for every expert whose ball contains u."
+          }
+        },
+        {
+          "label": "The actual loss comparison",
+          "pages": "printed 90 / PDF 102",
+          "pdf_page": 102,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=102",
+          "math": "G\\le H_j+c_j\\sqrt T",
+          "fallback": "The true cumulative gap is bounded by the controller’s excess fee over expert j plus the projected term at that scale.",
+          "plain": "The true cumulative gap is bounded by the controller’s excess fee over expert j plus the projected term at that scale.",
+          "relationship": "Apply the transfer from the linear split, then bound the expert’s term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In finite dimension, every expert updates in a closed ball about zero with positive radius rᵢ. The original losses are finite and globally L-Lipschitz. A common vector supports each loss at the mixture.",
+            "assumptions": "The coupled run has positive radii, positive T and L, finite globally Lipschitz losses and the specified expert steps.",
+            "parameters": "Fix any expert whose ball contains u.",
+            "guarantee": "The true cumulative gap is bounded by the controller’s excess fee over expert j plus the projected term at that scale.",
+            "evaluation": "How can one vector at the mixture suffice to bound every expert’s fee and linear regret?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This comparison still contains the controller’s excess fee."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tight projected term",
+        "intro": "One expert, one round, a unit ball and the identity loss on the line give a comparison with equality. The comparator is minus one.",
+        "steps": [
+          {
+            "title": "Evaluate the original loss",
+            "detail": "The mixture starts at zero.",
+            "math": "G=0-(-1)=1",
+            "fallback": "The true loss difference is positive."
+          },
+          {
+            "title": "Compute the fee gap",
+            "detail": "The controller and its only expert pay the same fee.",
+            "math": "H_1=0-0=0",
+            "fallback": "The controller contributes nothing to the gap."
+          },
+          {
+            "title": "Read the expert term",
+            "detail": "The norm bound, radius and horizon all equal one.",
+            "math": "G=H_1+1\\sqrt 1=1",
+            "fallback": "The whole comparison is paid by the expert term."
+          }
+        ],
+        "takeaway": "The comparison holds for each covering expert. For the geometric grid the numerical argument can choose a covering index with rⱼ ≤ max(2‖u‖, R).",
+        "boundary": "A zero Lipschitz constant still gives zero fees. The specified step sizes require positive L and T, and a valid multiscale run also needs positive scales."
+      },
+      "proof_bridge": {
+        "title": "From projected costs to the original losses",
+        "summary": "Use step rᵢ/(L√T) for each expert, with L and T positive. Write Bⱼ for the sum of the linear gaps between expert j and u.",
+        "steps": [
+          {
+            "title": "Use the same support",
+            "detail": "The norm bound holds at the mixture regardless of which expert is compared.",
+            "math": "\\|g_t\\|\\le L",
+            "fallback": "All projected experts receive this vector."
+          },
+          {
+            "title": "Apply the distance bound",
+            "detail": "The comparator lies inside the selected ball.",
+            "math": "B_j\\le r_j L\\sqrt T",
+            "fallback": "This upper bound equals the scale times the square root of T."
+          },
+          {
+            "title": "Insert the projected estimate",
+            "detail": "Linearization and the two-part identity imply the comparison.",
+            "math": "G\\le H_j+B_j\\le H_j+c_j\\sqrt T",
+            "fallback": "A separate controller bound is needed to remove Hⱼ."
+          }
+        ],
+        "boundary": "The fee bound permits L equal to zero. The last two comparisons require positive L and T. Legality of the controller is checked separately from the comparison."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 89 / PDF p. 101",
+          "pdf_page": 101,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=101",
+          "sections": "The shared update"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 91 / PDF p. 103",
+          "pdf_page": 103,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=103",
+          "sections": "The final comparison"
+        }
+      ]
     }
   ]
 }

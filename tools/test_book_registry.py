@@ -38,6 +38,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-scaled-prior", "online-scaled-vertex", "online-scaled-tuning",
     "online-ensemble-support", "online-ensemble-feedback", "online-ensemble-split",
     "online-ensemble-grid", "online-ensemble-scales", "online-ensemble-rate",
+    "online-projected-advice", "online-ensemble-run", "online-ensemble-comparison",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6393,6 +6394,31 @@ class BookRegistryTests(unittest.TestCase):
             ("online-ensemble-rate", (
                 "grid_rate", "grid_control", "grid_join",
                 "grid_finish",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEnsemble." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_projected_expert_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-projected-advice", (
+                "advice_iterate", "advice_feasible", "advice_bound",
+                "projectedAdvice",
+            )),
+            ("online-ensemble-run", (
+                "ensemble_probability", "ensemble_exists", "ensemble_prefix",
+                "ensembleRun",
+            )),
+            ("online-ensemble-comparison", (
+                "ensemble_fees", "ensemble_admissible", "ensemble_expert_bound",
+                "ensemble_comparison",
             )),
         ):
             chapter = "teaching:" + slug

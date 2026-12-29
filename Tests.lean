@@ -1080,3 +1080,6 @@ import Tests.OnlineEnsembleSplit
 import Tests.OnlineEnsembleGrid
 import Tests.OnlineEnsembleScales
 import Tests.OnlineEnsembleRate
+import Tests.OnlineProjectedAdvice
+import Tests.OnlineEnsembleRun
+import Tests.OnlineEnsembleComparison

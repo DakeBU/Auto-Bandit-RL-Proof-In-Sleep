@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The projected comparison in the proof of Theorem 6.37 on printed page 90, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "An expert starts at the origin of a complete real inner product space and uses the same step size throughout. Each round supplies a vector gₜ, followed by a projection onto a fixed closed convex set.",
+    "The path starts from zero. The bound uses a positive horizon, radius and norm limit."
+  ],
+  "representation": [
+    "This comparison concerns linear costs supplied to the expert. The original losses are evaluated at the mixture.",
+    "The projected recurrence is compared with the existing gradient descent iterate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.advice_iterate": {
+      "header": "theorem advice_iterate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {T : ℕ} {V : Domain E} {η : ℝ} {g y : ℕ → E} (h : projectedAdvice V η g y T)\n    (t : ℕ) (ht : t ≤ T) :\n    y t = iterate V η (fun s z => inner ℝ (g s) z) 0 t",
+      "sha256": "e7b9599cd2c59c3858e85eeb3cc7932a080f3c742071bd8a75fec0ea77b81da6"
+    },
+    "BanditRL.OnlineEnsemble.advice_feasible": {
+      "header": "theorem advice_feasible {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {T : ℕ} {V : Domain E} {η D : ℝ} {g y : ℕ → E} (h : projectedAdvice V η g y T)\n    (hD : 0 ≤ D) (hv : V.carrier = Metric.closedBall 0 D) (t : ℕ) (ht : t ≤ T) :\n    ‖y t‖ ≤ D",
+      "sha256": "0ab86b1858e13ea3fe9809279a627568dfe8069807fe76b087fc320f586b6d5a"
+    },
+    "BanditRL.OnlineEnsemble.advice_bound": {
+      "header": "theorem advice_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {T : ℕ} (hT : 0 < T) {V : Domain E} {D L : ℝ} {g y : ℕ → E}\n    (hD : 0 < D) (hL : 0 < L) (hv : V.carrier = Metric.closedBall 0 D)\n    (h : projectedAdvice V (D / (L * Real.sqrt T)) g y T)\n    (hg : ∀ t < T, ‖g t‖ ≤ L) (u : E) (hu : ‖u‖ ≤ D) :\n    (∑ t ∈ range T, inner ℝ (g t) (y t - u)) ≤ D * L * Real.sqrt T",
+      "sha256": "b74544457180fc8d182152ed9399789de6a026189b8c1bd46f684b7f93170969"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProjectedAdvice.lean": "6d98a6ee2994d7be0935768f518f96891bcb34694dba5b7fc5da9421b97e68de"
+  },
+  "blind_packet_sha256": "64f1374af815370cc738b34b9bab2be809cf2c25a229b7df1db6ea3a6c02ed2a",
+  "packet_digests": [
+    "64f1374af815370cc738b34b9bab2be809cf2c25a229b7df1db6ea3a6c02ed2a"
+  ],
+  "reviewed_statement": "theorem advice_iterate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {T : ℕ} {V : Domain E} {η : ℝ} {g y : ℕ → E} (h : projectedAdvice V η g y T)\n    (t : ℕ) (ht : t ≤ T) :\n    y t = iterate V η (fun s z => inner ℝ (g s) z) 0 t\n\ntheorem advice_feasible {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {T : ℕ} {V : Domain E} {η D : ℝ} {g y : ℕ → E} (h : projectedAdvice V η g y T)\n    (hD : 0 ≤ D) (hv : V.carrier = Metric.closedBall 0 D) (t : ℕ) (ht : t ≤ T) :\n    ‖y t‖ ≤ D\n\ntheorem advice_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {T : ℕ} (hT : 0 < T) {V : Domain E} {D L : ℝ} {g y : ℕ → E}\n    (hD : 0 < D) (hL : 0 < L) (hv : V.carrier = Metric.closedBall 0 D)\n    (h : projectedAdvice V (D / (L * Real.sqrt T)) g y T)\n    (hg : ∀ t < T, ‖g t‖ ≤ L) (u : E) (hu : ‖u‖ ≤ D) :\n    (∑ t ∈ range T, inner ℝ (g t) (y t - u)) ≤ D * L * Real.sqrt T",
+  "correspondence": "All three results support the application of the earlier gradient descent result to the linear sequence."
+}

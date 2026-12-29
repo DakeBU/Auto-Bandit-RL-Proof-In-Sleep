@@ -1693,3 +1693,6 @@ import BanditRLProof.OnlineEnsembleSplit
 import BanditRLProof.OnlineEnsembleGrid
 import BanditRLProof.OnlineEnsembleScales
 import BanditRLProof.OnlineEnsembleRate
+import BanditRLProof.OnlineProjectedAdvice
+import BanditRLProof.OnlineEnsembleRun
+import BanditRLProof.OnlineEnsembleComparison

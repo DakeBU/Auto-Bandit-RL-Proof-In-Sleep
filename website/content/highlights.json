@@ -62323,6 +62323,200 @@
         "BanditRL.OnlineEnsemble.grid_control",
         "BanditRL.OnlineEnsemble.grid_join"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.advice_iterate",
+      "title": "The same iterate",
+      "chapter": "online-projected-advice",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The supplied projected path equals linear gradient descent from zero through time T.",
+      "math": "y_t=\\operatorname{GD}_t(\\ell,0),\\quad \\ell_s(v)=\\langle g_s,v\\rangle",
+      "intuition": "Induct on the number of completed updates and substitute the gradient of a linear functional.",
+      "why": "An update driven by gₜ agrees with gradient descent on the linear loss with that coefficient. On a ball, the distance from the starting point controls regret against every feasible comparator.",
+      "position": "The same iterate",
+      "proof_idea": "Induct on the number of completed updates and substitute the gradient of a linear functional.",
+      "lean_notes": "The general set need not contain the starting point for this identity.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.projectedAdvice",
+        "BanditRL.OnlineGradientDescentSource.gradient_linear"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.advice_feasible",
+      "title": "Radius after projection",
+      "chapter": "online-projected-advice",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every state of the path has norm at most the radius.",
+      "math": "\\|y_t\\|\\le D\\quad(0\\le t\\le T)",
+      "intuition": "Use feasibility of the linear descent iterate, including the initial state.",
+      "why": "An update driven by gₜ agrees with gradient descent on the linear loss with that coefficient. On a ball, the distance from the starting point controls regret against every feasible comparator.",
+      "position": "Radius after projection",
+      "proof_idea": "Use feasibility of the linear descent iterate, including the initial state.",
+      "lean_notes": "A ball of radius zero is allowed.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.advice_iterate",
+        "BanditRL.OnlineGradientDescent.iterate_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.advice_bound",
+      "title": "A linear comparison on the ball",
+      "chapter": "online-projected-advice",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For any comparator in the ball the linear regret is at most the radius times the vector norm bound times the square root of T.",
+      "math": "\\sum_t\\langle g_t,y_t-u\\rangle\\le DL\\sqrt T",
+      "intuition": "Use the initial-distance version of the gradient descent bound for the linear losses.",
+      "why": "An update driven by gₜ agrees with gradient descent on the linear loss with that coefficient. On a ball, the distance from the starting point controls regret against every feasible comparator.",
+      "position": "A linear comparison on the ball",
+      "proof_idea": "Use the initial-distance version of the gradient descent bound for the linear losses.",
+      "lean_notes": "The gradient of each linear loss equals the supplied vector everywhere.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.advice_iterate",
+        "BanditRL.OnlineGradientDescentSource.equation_2_1_distance"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_probability",
+      "title": "Probability at every state",
+      "chapter": "online-ensemble-run",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The weights are a strictly positive probability distribution through the terminal state.",
+      "math": "p_t\\in\\Delta,\\quad p_{t,i}>0",
+      "intuition": "Start at the valid seed and propagate positivity with the controller update.",
+      "why": "Construct the next controller weights and projected actions from the current state and the same response. Equal responses at equal mixtures on past rounds give equal current predictions.",
+      "position": "Probability at every state",
+      "proof_idea": "Start at the valid seed and propagate positivity with the controller update.",
+      "lean_notes": "This statement alone does not require a positive controller rate.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensembleRun",
+        "BanditRL.OnlineEntropy.scale_seed_valid",
+        "BanditRL.OnlineEntropy.scale_step_exact"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_exists",
+      "title": "Existence under a support rule",
+      "chapter": "online-ensemble-run",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "There is a joint run following the given selector at every played point.",
+      "math": "\\exists\\,\\text{run},\\quad g_t=P(t,X_t)\\ (t<T)",
+      "intuition": "Recursively advance a positive distribution and the entire array of actions together.",
+      "why": "Construct the next controller weights and projected actions from the current state and the same response. Equal responses at equal mixtures on past rounds give equal current predictions.",
+      "position": "Existence under a support rule",
+      "proof_idea": "Recursively advance a positive distribution and the entire array of actions together.",
+      "lean_notes": "The rule must be legal at every possible input point during the horizon.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensembleRun",
+        "BanditRL.OnlineEntropy.scale_step_unique",
+        "BanditRL.OnlineEntropy.scale_seed_valid"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_prefix",
+      "title": "Agreement from earlier feedback",
+      "chapter": "online-ensemble-run",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Two runs agree at time t if all earlier responses agree whenever the mixtures coincide.",
+      "math": "(p_t,y_t)=(p'_t,y'_t)",
+      "intuition": "Induct on t and apply uniqueness of the controller step and equality of the projection inputs.",
+      "why": "Construct the next controller weights and projected actions from the current state and the same response. Equal responses at equal mixtures on past rounds give equal current predictions.",
+      "position": "Agreement from earlier feedback",
+      "proof_idea": "Induct on t and apply uniqueness of the controller step and equality of the projection inputs.",
+      "lean_notes": "The premise stops strictly before the state under comparison.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_probability",
+        "BanditRL.OnlineEntropy.scale_step_unique"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_fees",
+      "title": "Bound every signed fee",
+      "chapter": "online-ensemble-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Each expert’s signed fee lies between the negative and positive scale for that expert.",
+      "math": "|z_{t,i}|\\le c_i",
+      "intuition": "Combine the support norm bound with feasibility of the projected action.",
+      "why": "Bound all fees at once, then compare against every expert whose ball contains u. This supplies the missing inequality for the numerical rate calculation.",
+      "position": "Bound every signed fee",
+      "proof_idea": "Combine the support norm bound with feasibility of the projected action.",
+      "lean_notes": "The common Lipschitz constant may be zero in this estimate.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.advice_feasible",
+        "BanditRL.OnlineEnsemble.ensembleRun",
+        "BanditRL.OnlineEnsemble.ensemble_price"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_admissible",
+      "title": "A valid controller run",
+      "chapter": "online-ensemble-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The controller has a strictly positive initial distribution and satisfies the bounded-fee and update conditions for a multiscale run.",
+      "math": "p_0\\in\\Delta,\\quad |z_{t,i}|\\le c_i",
+      "intuition": "Combine the seed and step conditions with positivity and the fee estimate.",
+      "why": "Bound all fees at once, then compare against every expert whose ball contains u. This supplies the missing inequality for the numerical rate calculation.",
+      "position": "A valid controller run",
+      "proof_idea": "Combine the seed and step conditions with positivity and the fee estimate.",
+      "lean_notes": "The displayed conditions are part of the run. Its definition also requires the prescribed updates.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_probability",
+        "BanditRL.OnlineEnsemble.ensemble_fees",
+        "BanditRL.OnlineEntropy.scalePlay"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_expert_bound",
+      "title": "The projected expert term",
+      "chapter": "online-ensemble-comparison",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The expert’s cumulative linear gap is at most its own scale times the square root of T.",
+      "math": "\\sum_t\\langle g_t,y_{t,j}-u\\rangle\\le c_j\\sqrt T",
+      "intuition": "Use the support bound at the mixture and apply the projected path estimate on expert j’s ball.",
+      "why": "Bound all fees at once, then compare against every expert whose ball contains u. This supplies the missing inequality for the numerical rate calculation.",
+      "position": "The projected expert term",
+      "proof_idea": "Use the support bound at the mixture and apply the projected path estimate on expert j’s ball.",
+      "lean_notes": "The conclusion holds for every expert whose ball contains u.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.advice_bound",
+        "BanditRL.OnlineEnsemble.ensemble_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineEnsemble.ensemble_comparison",
+      "title": "The actual loss comparison",
+      "chapter": "online-ensemble-comparison",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The true cumulative gap is bounded by the controller’s excess fee over expert j plus the projected term at that scale.",
+      "math": "G\\le H_j+c_j\\sqrt T",
+      "intuition": "Apply the transfer from the linear split, then bound the expert’s term.",
+      "why": "Bound all fees at once, then compare against every expert whose ball contains u. This supplies the missing inequality for the numerical rate calculation.",
+      "position": "The actual loss comparison",
+      "proof_idea": "Apply the transfer from the linear split, then bound the expert’s term.",
+      "lean_notes": "This comparison still contains the controller’s excess fee.",
+      "dependencies": [
+        "BanditRL.OnlineEnsemble.ensemble_expert_bound",
+        "BanditRL.OnlineEnsemble.ensemble_transfer"
+      ]
     }
   ]
 }
