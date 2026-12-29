@@ -168480,6 +168480,627 @@
           "sections": "Historical discussion of matching upper bounds"
         }
       ]
+    },
+    {
+      "slug": "rl-angle-sign-law",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a binary reward distribution"
+      },
+      "notation": [
+        {
+          "term": "Y",
+          "meaning": "Reward taking values +1 and −1."
+        },
+        {
+          "term": "p₊",
+          "meaning": "Probability of true."
+        },
+        {
+          "term": "p₋",
+          "meaning": "Probability of false."
+        },
+        {
+          "term": "μᵤ",
+          "meaning": "Distribution on the two Boolean outcomes."
+        }
+      ],
+      "algorithm": {
+        "title": "Solve for the sign masses",
+        "kind": "a binary reward distribution",
+        "steps": [
+          {
+            "title": "Require unit mass",
+            "detail": "The two outcomes exhaust the sample space.",
+            "math": "p_++p_-=1",
+            "fallback": "Each weight will be nonnegative."
+          },
+          {
+            "title": "Require the desired mean",
+            "detail": "The negative reward enters with a minus sign.",
+            "math": "p_+-p_-=u",
+            "fallback": "The mean is the difference of the probabilities."
+          },
+          {
+            "title": "Solve both equations",
+            "detail": "Add and subtract the equations.",
+            "math": "p_\\pm=(1\\pm u)/2",
+            "fallback": "The assumed range of u keeps both probabilities between one quarter and three quarters."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.sign_law_distribution",
+        "BanditRLProof.RL.AngularLower.sign_law_probability",
+        "BanditRLProof.RL.AngularLower.sign_law_atom",
+        "BanditRLProof.RL.AngularLower.sign_law_expectation"
+      ],
+      "source_theorems": [
+        {
+          "label": "A valid distribution",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "p_\\pm\\ge0,\\quad p_++p_-=1",
+          "fallback": "The sign masses define a distribution on the two outcomes.",
+          "plain": "The sign masses define a distribution on the two outcomes.",
+          "relationship": "Use the range of the prescribed mean and add the two formulas.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An observation is encoded by a Boolean. True pays +1 and false pays −1. Choose a target mean u between −1/2 and 1/2.",
+            "assumptions": "Require −1/2 ≤ u ≤ 1/2.",
+            "parameters": "The target mean is real.",
+            "guarantee": "The sign masses define a distribution on the two outcomes.",
+            "evaluation": "How can a negative reward have a positive probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weights apply to the whole Boolean space."
+          }
+        },
+        {
+          "label": "Probability measure",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mu_u(\\{\\mathrm{false},\\mathrm{true}\\})=1",
+          "fallback": "The finite measure on the two outcomes has total mass one.",
+          "plain": "The finite measure on the two outcomes has total mass one.",
+          "relationship": "Use the distribution just checked.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An observation is encoded by a Boolean. True pays +1 and false pays −1. Choose a target mean u between −1/2 and 1/2.",
+            "assumptions": "Require the target mean in the stated interval.",
+            "parameters": "The measure depends on u.",
+            "guarantee": "The finite measure on the two outcomes has total mass one.",
+            "evaluation": "How can a negative reward have a positive probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There are no other possible outcomes."
+          }
+        },
+        {
+          "label": "Mass of a singleton",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mu_u(\\{b\\})=p_b",
+          "fallback": "The real mass of each singleton equals its prescribed sign probability.",
+          "plain": "The real mass of each singleton equals its prescribed sign probability.",
+          "relationship": "Evaluate the finite measure on one point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An observation is encoded by a Boolean. True pays +1 and false pays −1. Choose a target mean u between −1/2 and 1/2.",
+            "assumptions": "Take −1/2 ≤ u ≤ 1/2.",
+            "parameters": "Either outcome may be chosen.",
+            "guarantee": "The real mass of each singleton equals its prescribed sign probability.",
+            "evaluation": "How can a negative reward have a positive probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The atom is indexed by the Boolean outcome."
+          }
+        },
+        {
+          "label": "Mean of the sign",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_{\\mu_u}Y=u",
+          "fallback": "The integral of the signed reward equals u.",
+          "plain": "The integral of the signed reward equals u.",
+          "relationship": "Subtract the negative weight from the positive weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An observation is encoded by a Boolean. True pays +1 and false pays −1. Choose a target mean u between −1/2 and 1/2.",
+            "assumptions": "Use the same range of u.",
+            "parameters": "The reward takes values +1 and −1.",
+            "guarantee": "The integral of the signed reward equals u.",
+            "evaluation": "How can a negative reward have a positive probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This integral uses the reward value on each outcome."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The largest allowed positive mean",
+        "intro": "Set the target mean to one half.",
+        "steps": [
+          {
+            "title": "Compute the positive weight",
+            "detail": "Add the mean to one and halve the result.",
+            "math": "p_+=3/4",
+            "fallback": "True is more likely."
+          },
+          {
+            "title": "Compute the negative weight",
+            "detail": "Subtract the mean from one and halve the result.",
+            "math": "p_-=1/4",
+            "fallback": "A negative sign is still possible."
+          },
+          {
+            "title": "Take the expectation",
+            "detail": "Weight each reward by its own probability.",
+            "math": "\\mathbb E Y=3/4-1/4=1/2",
+            "fallback": "The two unequal weights give exactly the requested mean."
+          }
+        ],
+        "takeaway": "Even the best permitted mean leaves a chance of seeing a negative reward.",
+        "boundary": "This construction uses one observation shared by all coordinates."
+      },
+      "proof_bridge": {
+        "title": "From weights to a measure",
+        "summary": "The same finite distribution construction is used elsewhere in the library.",
+        "steps": [
+          {
+            "title": "Check nonnegativity",
+            "detail": "The magnitude bound on u gives a common lower bound.",
+            "math": "p_\\pm\\ge1/4",
+            "fallback": "The masses also sum to one."
+          },
+          {
+            "title": "Read each atom",
+            "detail": "Build the measure from the weights on the two outcomes.",
+            "math": "\\mu_u(\\{b\\})=p_b",
+            "fallback": "Here b indexes the two signs."
+          },
+          {
+            "title": "Integrate the reward",
+            "detail": "On this finite space integration is a weighted sum.",
+            "math": "\\int Y\\,d\\mu_u=u",
+            "fallback": "The sign values are fixed and only their probabilities depend on u."
+          }
+        ],
+        "boundary": "The law is specified for a target mean. Its link with the action and the observed history is checked separately."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Identify the conditional mean of the scalar reward in the linear model."
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-sign-noise",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using the exponential moment of a centered sign"
+      },
+      "notation": [
+        {
+          "term": "Y",
+          "meaning": "Observed sign reward."
+        },
+        {
+          "term": "u",
+          "meaning": "Expected reward."
+        },
+        {
+          "term": "Z",
+          "meaning": "The residual Y − u."
+        },
+        {
+          "term": "λ",
+          "meaning": "Real argument of the exponential moment."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the reward from its residual",
+        "kind": "the exponential moment of a centered sign",
+        "steps": [
+          {
+            "title": "Bound the reward",
+            "detail": "Both outcomes belong to the same interval.",
+            "math": "-1\\le Y\\le1",
+            "fallback": "These endpoints refer to the observed reward."
+          },
+          {
+            "title": "Subtract the mean",
+            "detail": "Each outcome is shifted by the same value.",
+            "math": "-1-u\\le Z\\le1-u",
+            "fallback": "The interval still has length two."
+          },
+          {
+            "title": "Check the expectation",
+            "detail": "Subtracting the mean centers the variable.",
+            "math": "\\mathbb E Z=u-u=0",
+            "fallback": "This cancellation is in expectation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.sign_law_range",
+        "BanditRLProof.RL.AngularLower.sign_law_center",
+        "BanditRLProof.RL.AngularLower.sign_law_mgf"
+      ],
+      "source_theorems": [
+        {
+          "label": "Reward range",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "Y(b)\\in[-1,1]",
+          "fallback": "Every reward value belongs to the interval from minus one to one.",
+          "plain": "Every reward value belongs to the interval from minus one to one.",
+          "relationship": "Inspect the two outcomes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Y pay +1 or −1 with mean u between −1/2 and 1/2. The noise is the residual after subtracting this mean.",
+            "assumptions": "The input is a Boolean outcome.",
+            "parameters": "Either sign is allowed.",
+            "guarantee": "Every reward value belongs to the interval from minus one to one.",
+            "evaluation": "Which feature of the support controls the exponential moment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No distribution is required to check a value."
+          }
+        },
+        {
+          "label": "Centered reward",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_{\\mu_u}(Y-u)=0",
+          "fallback": "Subtracting the target mean gives a residual with mean zero.",
+          "plain": "Subtracting the target mean gives a residual with mean zero.",
+          "relationship": "Use the expectation of Y and total mass one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Y pay +1 or −1 with mean u between −1/2 and 1/2. The noise is the residual after subtracting this mean.",
+            "assumptions": "Take −1/2 ≤ u ≤ 1/2.",
+            "parameters": "The expectation uses the law for u.",
+            "guarantee": "Subtracting the target mean gives a residual with mean zero.",
+            "evaluation": "Which feature of the support controls the exponential moment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two residual values can have different magnitudes."
+          }
+        },
+        {
+          "label": "Subgaussian proxy one",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_{\\mu_u}e^{\\lambda(Y-u)}\\le e^{\\lambda^2/2}",
+          "fallback": "The centered reward has finite exponential moments and the subgaussian bound with proxy one.",
+          "plain": "The centered reward has finite exponential moments and the subgaussian bound with proxy one.",
+          "relationship": "Apply the bounded-variable estimate to the original reward interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let Y pay +1 or −1 with mean u between −1/2 and 1/2. The noise is the residual after subtracting this mean.",
+            "assumptions": "Take −1/2 ≤ u ≤ 1/2.",
+            "parameters": "The estimate holds for every real λ.",
+            "guarantee": "The centered reward has finite exponential moments and the subgaussian bound with proxy one.",
+            "evaluation": "Which feature of the support controls the exponential moment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This proxy need not equal the variance."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A large negative residual",
+        "intro": "Set u equal to one half, so a minus sign occurs with probability one quarter.",
+        "steps": [
+          {
+            "title": "Consider the negative outcome",
+            "detail": "The realized reward equals minus one.",
+            "math": "Z=-1-1/2=-3/2",
+            "fallback": "Its absolute value exceeds one."
+          },
+          {
+            "title": "Consider the positive outcome",
+            "detail": "The realized reward equals one.",
+            "math": "Z=1-1/2=1/2",
+            "fallback": "The positive residual is smaller and more frequent."
+          },
+          {
+            "title": "Balance the two outcomes",
+            "detail": "Take the weighted sum.",
+            "math": "\\tfrac14(-\\tfrac32)+\\tfrac34(\\tfrac12)=0",
+            "fallback": "The expectation vanishes as required."
+          }
+        ],
+        "takeaway": "The residual can have absolute value three halves while the variance proxy is one.",
+        "boundary": "A variance proxy is an exponential-moment parameter. It does not put all residuals in the interval from −1 to 1."
+      },
+      "proof_bridge": {
+        "title": "Apply the bounded-variable estimate",
+        "summary": "Use the original interval for Y together with its exact mean.",
+        "steps": [
+          {
+            "title": "Identify the interval width",
+            "detail": "The two possible rewards differ by two.",
+            "math": "b-a=1-(-1)=2",
+            "fallback": "This is uniform in u."
+          },
+          {
+            "title": "Compute the proxy",
+            "detail": "For the centered bounded-variable estimate the proxy is one quarter of the squared width.",
+            "math": "(b-a)^2/4=1",
+            "fallback": "The same number works at both extreme means."
+          },
+          {
+            "title": "Read the moment bound",
+            "detail": "The centered exponential moment is bounded for every real λ.",
+            "math": "\\mathbb E e^{\\lambda Z}\\le e^{\\lambda^2/2}",
+            "fallback": "The bound uses the distribution at this fixed mean."
+          }
+        ],
+        "boundary": "The estimate is for a single draw. Later the mean can be chosen anew at each history."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Use the linear reward model to distinguish an observation from its centered noise."
+        }
+      ]
+    },
+    {
+      "slug": "rl-angle-observation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument using a conditional sign at each history"
+      },
+      "notation": [
+        {
+          "term": "P(h)",
+          "meaning": "Probability of the finite history at θ."
+        },
+        {
+          "term": "u",
+          "meaning": "Mean at the action selected after h."
+        },
+        {
+          "term": "μᵤ",
+          "meaning": "Binary law with mean u."
+        },
+        {
+          "term": "b::h",
+          "meaning": "The history extended by the newest outcome b."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the next transition",
+        "kind": "a conditional sign at each history",
+        "steps": [
+          {
+            "title": "Check the prefix",
+            "detail": "Every finite history has positive probability.",
+            "math": "P(h)>0",
+            "fallback": "The next conditional probability is well defined."
+          },
+          {
+            "title": "Divide the extended weight",
+            "detail": "The recursion multiplies the previous weight by the next sign mass.",
+            "math": "\\frac{P(b::h)}{P(h)}=\\mu_u(\\{b\\})",
+            "fallback": "All dependence on earlier signs enters through the current mean."
+          },
+          {
+            "title": "Use the current mean",
+            "detail": "The new observation Y has this law at the fixed prefix.",
+            "math": "\\mathbb E_{\\mu_u}Y=u",
+            "fallback": "The angular action was chosen before observing Y."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.angular_next_ratio",
+        "BanditRLProof.RL.AngularLower.angular_next_mean",
+        "BanditRLProof.RL.AngularLower.angular_next_mgf",
+        "BanditRLProof.RL.AngularLower.angular_next_mixture"
+      ],
+      "source_theorems": [
+        {
+          "label": "Transition probability",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "P(b::h)/P(h)=\\mu_u(\\{b\\})",
+          "fallback": "The ratio of the two path weights is the probability of the next outcome under the sign law.",
+          "plain": "The ratio of the two path weights is the probability of the next outcome under the sign law.",
+          "relationship": "Use the path recursion and cancel the strictly positive prefix weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a deterministic rule on a positive number of angle pairs, fix the parameter θ and a finite history h. The rule chooses its next action from h. The corresponding angular mean u defines a sign law.",
+            "assumptions": "Take m positive and a deterministic action rule.",
+            "parameters": "Fix any parameter, history and next sign.",
+            "guarantee": "The ratio of the two path weights is the probability of the next outcome under the sign law.",
+            "evaluation": "How can a distribution depending on the history still obey one common noise bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The new outcome is prepended to the stored list."
+          }
+        },
+        {
+          "label": "Mean after a history",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_{\\mu_u}Y=u",
+          "fallback": "The next sign distribution has the angular mean of the chosen action.",
+          "plain": "The next sign distribution has the angular mean of the chosen action.",
+          "relationship": "Apply the binary expectation formula at the current mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a deterministic rule on a positive number of angle pairs, fix the parameter θ and a finite history h. The rule chooses its next action from h. The corresponding angular mean u defines a sign law.",
+            "assumptions": "Take m positive and a fixed rule.",
+            "parameters": "The parameter and finite history are arbitrary.",
+            "guarantee": "The next sign distribution has the angular mean of the chosen action.",
+            "evaluation": "How can a distribution depending on the history still obey one common noise bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action depends on h alone."
+          }
+        },
+        {
+          "label": "Noise at the next step",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\mathbb E_{\\mu_u}e^{\\lambda(Y-u)}\\le e^{\\lambda^2/2}",
+          "fallback": "The centered observation under the next sign law has finite exponential moments with subgaussian proxy one.",
+          "plain": "The centered observation under the next sign law has finite exponential moments with subgaussian proxy one.",
+          "relationship": "Apply the fixed-mean result after bounding the angular mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a deterministic rule on a positive number of angle pairs, fix the parameter θ and a finite history h. The rule chooses its next action from h. The corresponding angular mean u defines a sign law.",
+            "assumptions": "Use a deterministic rule on m positive pairs.",
+            "parameters": "Fix any parameter and history and take λ real.",
+            "guarantee": "The centered observation under the next sign law has finite exponential moments with subgaussian proxy one.",
+            "evaluation": "How can a distribution depending on the history still obey one common noise bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a property of the law at the specified history."
+          }
+        },
+        {
+          "label": "Weighted next observation",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_b P(b::h)f(b)=P(h)\\int f\\,d\\mu_u",
+          "fallback": "Summing the two extended weights times any real function equals the prefix weight times its integral under the next law.",
+          "plain": "Summing the two extended weights times any real function equals the prefix weight times its integral under the next law.",
+          "relationship": "Expand the binary integral and factor out the prefix mass.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a deterministic rule on a positive number of angle pairs, fix the parameter θ and a finite history h. The rule chooses its next action from h. The corresponding angular mean u defines a sign law.",
+            "assumptions": "Take m positive and a deterministic rule at a fixed parameter.",
+            "parameters": "The test function on the two outcomes and the finite history are arbitrary.",
+            "guarantee": "Summing the two extended weights times any real function equals the prefix weight times its integral under the next law.",
+            "evaluation": "How can a distribution depending on the history still obey one common noise bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No normalization remains on the left."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An aligned first action",
+        "intro": "Take one angle and a parameter equal to the fixed first action.",
+        "steps": [
+          {
+            "title": "Read the root probability",
+            "detail": "At the empty string no observation is required.",
+            "math": "P([])=1",
+            "fallback": "The transition ratio equals the probability of the new history."
+          },
+          {
+            "title": "Evaluate the mean",
+            "detail": "The two angles coincide.",
+            "math": "u=\\tfrac12\\cos(0)=1/2",
+            "fallback": "Alignment gives the maximum mean."
+          },
+          {
+            "title": "Find the first sign probability",
+            "detail": "Use the binary law at one half.",
+            "math": "P([+])=3/4",
+            "fallback": "The complementary history has probability one quarter."
+          }
+        ],
+        "takeaway": "At later histories the rule can choose different actions and the mean can change.",
+        "boundary": "This example fixes one parameter that happens to align with the action. The rule only sees the past signs."
+      },
+      "proof_bridge": {
+        "title": "Weight an arbitrary function of the new sign",
+        "summary": "For any real function f on the two outcomes, compare the two ways of averaging.",
+        "steps": [
+          {
+            "title": "Multiply by the prefix mass",
+            "detail": "Undo the positive denominator.",
+            "math": "P(b::h)=P(h)\\mu_u(\\{b\\})",
+            "fallback": "Both extensions have the same prefix weight."
+          },
+          {
+            "title": "Sum over both outcomes",
+            "detail": "Use the finite expectation formula.",
+            "math": "\\sum_b P(b::h)f(b)=P(h)\\mathbb E_{\\mu_u} f",
+            "fallback": "Putting f equal to the reward recovers its weighted mean."
+          },
+          {
+            "title": "Center at this history",
+            "detail": "The moment bound applies because every action has mean between −1/2 and 1/2.",
+            "math": "\\mathbb E_{\\mu_u}e^{\\lambda(Y-u)}\\le e^{\\lambda^2/2}",
+            "fallback": "The bound is uniform in the history."
+          }
+        ],
+        "boundary": "This proof specifies transitions at finite histories. A conditional expectation on a filtered infinite process would require additional work."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "Locate the conditional mean after the history and the current action are fixed."
+        }
+      ]
     }
   ]
 }

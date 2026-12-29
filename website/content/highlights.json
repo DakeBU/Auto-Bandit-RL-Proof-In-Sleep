@@ -58296,6 +58296,215 @@
         "BanditRL.OnlineLower.rescale_comparison",
         "BanditRL.OnlineLower.comparisonScale"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_law_distribution",
+      "title": "A valid distribution",
+      "chapter": "rl-angle-sign-law",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sign masses define a distribution on the two outcomes.",
+      "math": "p_\\pm\\ge0,\\quad p_++p_-=1",
+      "intuition": "Use the range of the prescribed mean and add the two formulas.",
+      "why": "The two probabilities must sum to one and differ by u. Solving those equations gives a probability measure with the required mean.",
+      "position": "A valid distribution",
+      "proof_idea": "Use the range of the prescribed mean and add the two formulas.",
+      "lean_notes": "The weights apply to the whole Boolean space.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.signMass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_law_probability",
+      "title": "Probability measure",
+      "chapter": "rl-angle-sign-law",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The finite measure on the two outcomes has total mass one.",
+      "math": "\\mu_u(\\{\\mathrm{false},\\mathrm{true}\\})=1",
+      "intuition": "Use the distribution just checked.",
+      "why": "The two probabilities must sum to one and differ by u. Solving those equations gives a probability measure with the required mean.",
+      "position": "Probability measure",
+      "proof_idea": "Use the distribution just checked.",
+      "lean_notes": "There are no other possible outcomes.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.signExperiment",
+        "BanditRLProof.RL.AngularLower.sign_law_distribution"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_law_atom",
+      "title": "Mass of a singleton",
+      "chapter": "rl-angle-sign-law",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The real mass of each singleton equals its prescribed sign probability.",
+      "math": "\\mu_u(\\{b\\})=p_b",
+      "intuition": "Evaluate the finite measure on one point.",
+      "why": "The two probabilities must sum to one and differ by u. Solving those equations gives a probability measure with the required mean.",
+      "position": "Mass of a singleton",
+      "proof_idea": "Evaluate the finite measure on one point.",
+      "lean_notes": "The atom is indexed by the Boolean outcome.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_chance_pos",
+        "BanditRLProof.RL.AngularLower.signExperiment"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_law_expectation",
+      "title": "Mean of the sign",
+      "chapter": "rl-angle-sign-law",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The integral of the signed reward equals u.",
+      "math": "\\mathbb E_{\\mu_u}Y=u",
+      "intuition": "Subtract the negative weight from the positive weight.",
+      "why": "The two probabilities must sum to one and differ by u. Solving those equations gives a probability measure with the required mean.",
+      "position": "Mean of the sign",
+      "proof_idea": "Subtract the negative weight from the positive weight.",
+      "lean_notes": "This integral uses the reward value on each outcome.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_law_distribution",
+        "BanditRLProof.FixedRegression.rewardSign"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_law_range",
+      "title": "Reward range",
+      "chapter": "rl-angle-sign-noise",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every reward value belongs to the interval from minus one to one.",
+      "math": "Y(b)\\in[-1,1]",
+      "intuition": "Inspect the two outcomes.",
+      "why": "Centering moves both endpoints by the same amount. Their distance stays two, which gives subgaussian proxy one.",
+      "position": "Reward range",
+      "proof_idea": "Inspect the two outcomes.",
+      "lean_notes": "No distribution is required to check a value.",
+      "dependencies": [
+        "BanditRLProof.FixedRegression.rewardSign"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_law_center",
+      "title": "Centered reward",
+      "chapter": "rl-angle-sign-noise",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Subtracting the target mean gives a residual with mean zero.",
+      "math": "\\mathbb E_{\\mu_u}(Y-u)=0",
+      "intuition": "Use the expectation of Y and total mass one.",
+      "why": "Centering moves both endpoints by the same amount. Their distance stays two, which gives subgaussian proxy one.",
+      "position": "Centered reward",
+      "proof_idea": "Use the expectation of Y and total mass one.",
+      "lean_notes": "The two residual values can have different magnitudes.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_law_probability",
+        "BanditRLProof.RL.AngularLower.sign_law_expectation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.sign_law_mgf",
+      "title": "Subgaussian proxy one",
+      "chapter": "rl-angle-sign-noise",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The centered reward has finite exponential moments and the subgaussian bound with proxy one.",
+      "math": "\\mathbb E_{\\mu_u}e^{\\lambda(Y-u)}\\le e^{\\lambda^2/2}",
+      "intuition": "Apply the bounded-variable estimate to the original reward interval.",
+      "why": "Centering moves both endpoints by the same amount. Their distance stays two, which gives subgaussian proxy one.",
+      "position": "Subgaussian proxy one",
+      "proof_idea": "Apply the bounded-variable estimate to the original reward interval.",
+      "lean_notes": "This proxy need not equal the variance.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_law_range",
+        "BanditRLProof.RL.AngularLower.sign_law_expectation",
+        "BanditRLProof.RL.AngularLower.sign_law_probability"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_next_ratio",
+      "title": "Transition probability",
+      "chapter": "rl-angle-observation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The ratio of the two path weights is the probability of the next outcome under the sign law.",
+      "math": "P(b::h)/P(h)=\\mu_u(\\{b\\})",
+      "intuition": "Use the path recursion and cancel the strictly positive prefix weight.",
+      "why": "The ratio of an extended history probability to its prefix probability gives exactly the next sign distribution. The conditional mean and noise bound follow at every history.",
+      "position": "Transition probability",
+      "proof_idea": "Use the path recursion and cancel the strictly positive prefix weight.",
+      "lean_notes": "The new outcome is prepended to the stored list.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angular_mass_pos",
+        "BanditRLProof.RL.AngularLower.sign_law_atom"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_next_mean",
+      "title": "Mean after a history",
+      "chapter": "rl-angle-observation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The next sign distribution has the angular mean of the chosen action.",
+      "math": "\\mathbb E_{\\mu_u}Y=u",
+      "intuition": "Apply the binary expectation formula at the current mean.",
+      "why": "The ratio of an extended history probability to its prefix probability gives exactly the next sign distribution. The conditional mean and noise bound follow at every history.",
+      "position": "Mean after a history",
+      "proof_idea": "Apply the binary expectation formula at the current mean.",
+      "lean_notes": "The action depends on h alone.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_law_expectation",
+        "BanditRLProof.RL.AngularLower.circleMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_next_mgf",
+      "title": "Noise at the next step",
+      "chapter": "rl-angle-observation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The centered observation under the next sign law has finite exponential moments with subgaussian proxy one.",
+      "math": "\\mathbb E_{\\mu_u}e^{\\lambda(Y-u)}\\le e^{\\lambda^2/2}",
+      "intuition": "Apply the fixed-mean result after bounding the angular mean.",
+      "why": "The ratio of an extended history probability to its prefix probability gives exactly the next sign distribution. The conditional mean and noise bound follow at every history.",
+      "position": "Noise at the next step",
+      "proof_idea": "Apply the fixed-mean result after bounding the angular mean.",
+      "lean_notes": "This is a property of the law at the specified history.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.sign_law_mgf",
+        "BanditRLProof.RL.AngularLower.circleMean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.AngularLower.angular_next_mixture",
+      "title": "Weighted next observation",
+      "chapter": "rl-angle-observation",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Summing the two extended weights times any real function equals the prefix weight times its integral under the next law.",
+      "math": "\\sum_b P(b::h)f(b)=P(h)\\int f\\,d\\mu_u",
+      "intuition": "Expand the binary integral and factor out the prefix mass.",
+      "why": "The ratio of an extended history probability to its prefix probability gives exactly the next sign distribution. The conditional mean and noise bound follow at every history.",
+      "position": "Weighted next observation",
+      "proof_idea": "Expand the binary integral and factor out the prefix mass.",
+      "lean_notes": "No normalization remains on the left.",
+      "dependencies": [
+        "BanditRLProof.RL.AngularLower.angularMass",
+        "BanditRLProof.RL.AngularLower.circle_mean_abs",
+        "BanditRLProof.RL.AngularLower.sign_law_distribution"
+      ]
     }
   ]
 }

@@ -1627,3 +1627,6 @@ import BanditRLProof.RL.AngleSeedRate
 import BanditRLProof.OnlineShorterGame
 import BanditRLProof.OnlineEvenScale
 import BanditRLProof.OnlineAllHorizons
+import BanditRLProof.RL.AngleSignLaw
+import BanditRLProof.RL.AngleSignNoise
+import BanditRLProof.RL.AngleObservation

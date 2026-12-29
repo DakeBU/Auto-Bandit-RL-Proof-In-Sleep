@@ -599,6 +599,16 @@
       return { source: ids[row[0]], target: ids[row[1]], relation: row[2] };
     });
     const nodes = payload.nodes.map((node) => {
+      if (node.module_route === true) {
+        const match = /^module:([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)$/.exec(node.id);
+        if (node.kind !== "Lean module" || !match || match[0] !== node.id ||
+            match[1].length > 96 || "url" in node) {
+          throw new Error("Invalid module route");
+        }
+        const { module_route, ...fields } = node;
+        const slug = match[1].toLowerCase().replace(/\./g, "-");
+        node = { ...fields, url: "../modules/" + slug + "/index.html" };
+      }
       if (node.kind === "book chapter" && node.chapter_route === true) {
         const match = /^chapter:([a-z0-9][a-z0-9_-]*)$/.exec(node.id);
         if (!match || ["url", "parent", "shard", "statement"].some((key) => key in node)) {

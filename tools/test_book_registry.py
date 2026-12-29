@@ -152,6 +152,24 @@ class LeanGraphSearchTests(unittest.TestCase):
             del other[key]
             self.assertEqual(site.compact_chapter_route(other), other)
 
+    def test_book_graph_only_omits_recoverable_module_urls(self):
+        for name in ("BanditRLProof", "BanditRLProof.RL.CircleEnergy", "A" * 96):
+            base = dict(id="module:" + name, kind="Lean module", status="source",
+                        label="Custom title", parent="chapter:rl-circle-energy", order=11)
+            node = dict(base, url="../modules/" + site.module_slug(name) + "/index.html")
+            original = node.copy()
+            self.assertEqual(site.compact_module_route(node), dict(base, module_route=True))
+            self.assertEqual(node, original)
+            for change in ({"url": "../manual/index.html"}, {"module_route": False},
+                           {"kind": "book chapter"}, {"id": "other:" + name}):
+                other = dict(node, **change)
+                self.assertEqual(site.compact_module_route(other), other)
+            self.assertEqual(site.compact_module_route(base), base)
+        for name in ("", "A" * 97, "A..B", ".A", "A.", "A/B", "A_B", "A\n", "A.β"):
+            node = dict(id="module:" + name, kind="Lean module",
+                        url="../modules/" + name.lower().replace(".", "-") + "/index.html")
+            self.assertEqual(site.compact_module_route(node), node)
+
     def test_indexed_view_rejects_unknown_positions_and_malformed_rows(self):
         nodes = [{"id": "module:Z"}]
         for row in ([-1, 0, "a"], [0, 1, "b"], [False, 0, "a"], ["0", 0, "b"],
@@ -5839,6 +5857,30 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_angleobservation_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-angle-sign-law", (
+                "sign_law_distribution", "sign_law_probability", "sign_law_atom",
+                "sign_law_expectation", "signExperiment",
+            )),
+            ("rl-angle-sign-noise", (
+                "sign_law_range", "sign_law_center", "sign_law_mgf",
+            )),
+            ("rl-angle-observation", (
+                "angular_next_ratio", "angular_next_mean", "angular_next_mgf",
+                "angular_next_mixture",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)

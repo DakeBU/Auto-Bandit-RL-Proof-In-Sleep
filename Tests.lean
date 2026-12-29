@@ -1014,3 +1014,6 @@ import Tests.AngleSeedRate
 import Tests.OnlineShorterGame
 import Tests.OnlineEvenScale
 import Tests.OnlineAllHorizons
+import Tests.AngleSignLaw
+import Tests.AngleSignNoise
+import Tests.AngleObservation

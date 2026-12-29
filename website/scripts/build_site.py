@@ -4598,6 +4598,19 @@ def compact_module_names(node: dict[str, Any]) -> dict[str, Any]:
     return node
 
 
+def compact_module_route(node: dict[str, Any]) -> dict[str, Any]:
+    """Omit a standard module URL only when its exact slug follows from the ID."""
+    if node.get("kind") != "Lean module" or "module_route" in node:
+        return node
+    match = re.fullmatch(r"module:([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)", node["id"])
+    if not match or len(match[1]) > 96:
+        return node
+    slug = match[1].lower().replace(".", "-")
+    if node.get("url") != f"../modules/{slug}/index.html":
+        return node
+    return {**{k: v for k, v in node.items() if k != "url"}, "module_route": True}
+
+
 def compact_chapter_route(node: dict[str, Any]) -> dict[str, Any]:
     """Store the default chapter link and location once in the viewer."""
     if node.get("kind") != "book chapter" or "chapter_route" in node:
@@ -5103,7 +5116,10 @@ def build_lean_graph(
         # The teaching view includes every module. Keep its IDs, links, parent
         # and order intact without transmitting each Lean name three times.
         if relative_path == "views/book.json":
-            sliced_nodes = [compact_chapter_route(compact_module_names(node)) for node in sliced_nodes]
+            sliced_nodes = [
+                compact_chapter_route(compact_module_route(compact_module_names(node)))
+                for node in sliced_nodes
+            ]
 
         def encode_slice(indexed: bool) -> str:
             return json.dumps(

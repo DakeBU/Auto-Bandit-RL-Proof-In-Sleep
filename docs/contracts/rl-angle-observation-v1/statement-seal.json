@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a conditional sign at each history, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For a deterministic rule on a positive number of angle pairs, fix the parameter θ and a finite history h. The rule chooses its next action from h. The corresponding angular mean u defines a sign law.",
+    "Every history has positive mass under the sign model."
+  ],
+  "representation": [
+    "This proof specifies transitions at finite histories. A conditional expectation on a filtered infinite process would require additional work.",
+    "The one-step distribution is indexed by the current action and parameter."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.angular_next_ratio": {
+      "header": "theorem angular_next_ratio {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) (b : Bool) :\n    angularMass A θ (b :: h) / angularMass A θ h =\n      (signExperiment (circleMean (A h) θ)).real {b}",
+      "sha256": "d576af4462e807e191aafbf5aa721e24a09872b6bb67d603bffdca9d24a26e1b"
+    },
+    "BanditRLProof.RL.AngularLower.angular_next_mean": {
+      "header": "theorem angular_next_mean {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) :\n    (∫ b, BanditRLProof.FixedRegression.rewardSign b ∂signExperiment (circleMean (A h) θ)) = circleMean (A h) θ",
+      "sha256": "fcf69d415a3a3e0fb6c1510f86426f62b8d5939bbeecb7e8fe77a501abf06a1f"
+    },
+    "BanditRLProof.RL.AngularLower.angular_next_mgf": {
+      "header": "theorem angular_next_mgf {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) :\n    ProbabilityTheory.HasSubgaussianMGF\n      (fun b => BanditRLProof.FixedRegression.rewardSign b - circleMean (A h) θ) 1 (signExperiment (circleMean (A h) θ))",
+      "sha256": "5d36370af5a925372a2cea6efb9f42ee408a1dfccc9ac874cbefca82d1840a8d"
+    },
+    "BanditRLProof.RL.AngularLower.angular_next_mixture": {
+      "header": "theorem angular_next_mixture {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) (f : Bool → ℝ) :\n    (∑ b, angularMass A θ (b :: h) * f b) =\n      angularMass A θ h * ∫ b, f b ∂signExperiment (circleMean (A h) θ)",
+      "sha256": "55dbdb2a1d48e056e9396451c2e989902d25051d9816238f37aa2d49cbd58972"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AngleObservation.lean": "8c8b08bb31091d4fa3a024acf75a2c2dd90e0ca7bc9092aeabf4bf21bd400c05"
+  },
+  "blind_packet_sha256": "d16f4a34589c24b571dbcc07887393b879b54a741176ef1dfbf2edf157210a7f",
+  "packet_digests": [
+    "d16f4a34589c24b571dbcc07887393b879b54a741176ef1dfbf2edf157210a7f"
+  ],
+  "reviewed_statement": "theorem angular_next_ratio {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) (b : Bool) :\n    angularMass A θ (b :: h) / angularMass A θ h =\n      (signExperiment (circleMean (A h) θ)).real {b}\n\ntheorem angular_next_mean {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) :\n    (∫ b, BanditRLProof.FixedRegression.rewardSign b ∂signExperiment (circleMean (A h) θ)) = circleMean (A h) θ\n\ntheorem angular_next_mgf {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) :\n    ProbabilityTheory.HasSubgaussianMGF\n      (fun b => BanditRLProof.FixedRegression.rewardSign b - circleMean (A h) θ) 1 (signExperiment (circleMean (A h) θ))\n\ntheorem angular_next_mixture {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) (f : Bool → ℝ) :\n    (∑ b, angularMass A θ (b :: h) * f b) =\n      angularMass A θ h * ∫ b, f b ∂signExperiment (circleMean (A h) θ)",
+  "correspondence": "A transition identity at finite histories suffices for the finite-path calculation."
+}
