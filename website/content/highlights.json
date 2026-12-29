@@ -60988,6 +60988,173 @@
         "BanditRL.OnlineConvex.hinted_round",
         "BanditRL.OnlineConvex.hinted_charge"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_square_pairing",
+      "title": "Two squares control the pairing",
+      "chapter": "online-power-contact",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Twice the signed pairing is bounded above by the sum of the two squares.",
+      "math": "2\\langle z,x\\rangle\\le P(x)^2+Q(z)^2",
+      "intuition": "Apply the dual inequality and expand the square of the difference of the norms.",
+      "why": "Choose a dual vector that attains equality against x. For finite q at least two, the equality fixes the first derivative of the squared dual norm along every line through that vector.",
+      "position": "Two squares control the pairing",
+      "proof_idea": "Apply the dual inequality and expand the square of the difference of the norms.",
+      "lean_notes": "The estimate includes both endpoint pairs.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.conjugate_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_square_contact",
+      "title": "A point of equality",
+      "chapter": "online-power-contact",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For every x there is a vector z that realizes equality.",
+      "math": "\\exists z,\\ 2\\langle z,x\\rangle=P(x)^2+Q(z)^2",
+      "intuition": "Scale an attaining unit ball vector by P of x.",
+      "why": "Choose a dual vector that attains equality against x. For finite q at least two, the equality fixes the first derivative of the squared dual norm along every line through that vector.",
+      "position": "A point of equality",
+      "proof_idea": "Scale an attaining unit ball vector by P of x.",
+      "lean_notes": "The construction permits x equal to zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coord_square_pairing",
+        "BanditRL.OnlineConvex.conjugate_witness"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_contact_upper",
+      "title": "A quadratic upper bound",
+      "chapter": "online-power-contact",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The increase in the squared dual norm from z to z plus h is at most twice the pairing of h with x plus the product of q minus one and Q of h squared.",
+      "math": "\\Delta_h Q^2\\le 2\\langle h,x\\rangle+(q-1)Q(h)^2",
+      "intuition": "Differentiate the gap at zero, then apply the upper bound for the squared power norm.",
+      "why": "Choose a dual vector that attains equality against x. For finite q at least two, the equality fixes the first derivative of the squared dual norm along every line through that vector.",
+      "position": "A quadratic upper bound",
+      "proof_idea": "Differentiate the gap at zero, then apply the upper bound for the squared power norm.",
+      "lean_notes": "The increase is measured in the squared dual norm.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coord_square_pairing",
+        "BanditRL.OnlineLearning.GroupNorm.power_upper"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_conjugate_rate",
+      "title": "Conjugate exponent and coefficient",
+      "chapter": "online-power-support",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "There is a finite conjugate q at least two whose excess over one is reciprocal to the excess of p over one.",
+      "math": "q\\ge2,\\quad(q-1)(p-1)=1",
+      "intuition": "Take p divided by p minus one and check the reciprocal identity.",
+      "why": "Move in a dual direction that attains the norm of the displacement. The right scale leaves half the linear gain. One support at an interior point then yields the chord bound.",
+      "position": "Conjugate exponent and coefficient",
+      "proof_idea": "Take p divided by p minus one and check the reciprocal identity.",
+      "lean_notes": "The lower endpoint one is excluded.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_square_support",
+      "title": "One support for all comparison points",
+      "chapter": "online-power-support",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At each base point x, one vector z gives a quadratic lower bound valid for every y. The correction is half μ times the squared displacement.",
+      "math": "F(y)\\ge F(x)+\\langle z,d\\rangle+\\tfrac{\\mu}{2}P(d)^2",
+      "intuition": "Apply the two-square bound at the shifted point. Subtract the upper estimate and use the reciprocal identity.",
+      "why": "Move in a dual direction that attains the norm of the displacement. The right scale leaves half the linear gain. One support at an interior point then yields the chord bound.",
+      "position": "One support for all comparison points",
+      "proof_idea": "Apply the two-square bound at the shifted point. Subtract the upper estimate and use the reciprocal identity.",
+      "lean_notes": "At p equal to one the correction vanishes.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coord_square_contact",
+        "BanditRL.OnlineConvex.coord_contact_upper",
+        "BanditRL.OnlineConvex.coord_conjugate_rate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_square_chord",
+      "title": "The gap below the chord",
+      "chapter": "online-power-support",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The weighted endpoint average minus F at m is at least half μ times a times b times the squared distance.",
+      "math": "aF(x)+bF(y)-F(m)\\ge\\tfrac{\\mu ab}2 P(d)^2",
+      "intuition": "Use the same support twice, then cancel the first order terms.",
+      "why": "Move in a dual direction that attains the norm of the displacement. The right scale leaves half the linear gain. One support at an interior point then yields the chord bound.",
+      "position": "The gap below the chord",
+      "proof_idea": "Use the same support twice, then cancel the first order terms.",
+      "lean_notes": "The distance is unchanged if the endpoints are exchanged.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coord_square_support"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_square_curvature",
+      "title": "The strong convexity modulus",
+      "chapter": "online-power-strong",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Half the squared p norm is strongly convex with coefficient p minus one relative to that same norm on the entire space.",
+      "math": "F=\\tfrac12P^2,\\qquad\\mu=p-1",
+      "intuition": "Translate the chord inequality into the shared strong convexity predicate.",
+      "why": "Half the squared p norm admits curvature coefficient p minus one for 1 ≤ p ≤ 2. For 1 < p ≤ 2, differentiability gives the gradient inequality everywhere.",
+      "position": "The strong convexity modulus",
+      "proof_idea": "Translate the chord inequality into the shared strong convexity predicate.",
+      "lean_notes": "The value at p equal to one means convexity.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coord_square_chord",
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_square_differentiable",
+      "title": "Differentiability at every point",
+      "chapter": "online-power-strong",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Half the squared p norm is Fréchet differentiable everywhere, including at zero.",
+      "math": "1<p\\le2\\ \\Longrightarrow\\ D F(x)\\text{ exists}",
+      "intuition": "Differentiate each power of the absolute value and compose their sum with the outer power.",
+      "why": "Half the squared p norm admits curvature coefficient p minus one for 1 ≤ p ≤ 2. For 1 < p ≤ 2, differentiability gives the gradient inequality everywhere.",
+      "position": "Differentiability at every point",
+      "proof_idea": "Differentiate each power of the absolute value and compose their sum with the outer power.",
+      "lean_notes": "This proof makes no differentiability claim for p equal to one.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coordinate_norm_formula"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.coord_power_gradient",
+      "title": "The gradient support",
+      "chapter": "online-power-strong",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "F at y is bounded below by F at x plus the pairing of the gradient at x with y minus x and the correction μ times the squared distance divided by two.",
+      "math": "D_F(y,x)\\ge\\tfrac{p-1}{2}P(x-y)^2",
+      "intuition": "Apply the shared divergence bound to the chord and use differentiability at x.",
+      "why": "Half the squared p norm admits curvature coefficient p minus one for 1 ≤ p ≤ 2. For 1 < p ≤ 2, differentiability gives the gradient inequality everywhere.",
+      "position": "The gradient support",
+      "proof_idea": "Apply the shared divergence bound to the chord and use differentiability at x.",
+      "lean_notes": "Both points may be zero. The pairing uses y minus x.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.coord_square_chord",
+        "BanditRL.OnlineConvex.coord_square_differentiable",
+        "BanditRL.OnlineConvex.strong_gap"
+      ]
     }
   ]
 }

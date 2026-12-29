@@ -1058,3 +1058,6 @@ import Tests.OnlineMirrorDisplacement
 import Tests.OnlineHintPath
 import Tests.OnlineHintRound
 import Tests.OnlineHintRegret
+import Tests.OnlinePowerContact
+import Tests.OnlinePowerSupport
+import Tests.OnlinePowerStrong

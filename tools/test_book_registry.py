@@ -31,6 +31,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-mirror-update", "online-ball-conjugate", "online-bregman-projection", "online-strict-attainment", "online-mirror-two-step",
     "online-mirror-protocol", "online-mirror-interior", "online-mirror-attainment", "online-mirror-bound", "online-mirror-play", "online-mirror-regret", "online-mirror-adaptive",
     "online-taylor-segment", "online-taylor-endpoint", "online-hessian-metric", "online-mirror-boundary", "online-mirror-local",
+    "online-power-contact", "online-power-support", "online-power-strong",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6217,6 +6218,28 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("online-hint-regret", (
                 "hinted_regret",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_powercurvature_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-power-contact", (
+                "coord_square_pairing", "coord_square_contact", "coord_contact_upper",
+            )),
+            ("online-power-support", (
+                "coord_conjugate_rate", "coord_square_support", "coord_square_chord",
+            )),
+            ("online-power-strong", (
+                "coord_square_curvature", "coord_square_differentiable", "coord_power_gradient",
             )),
         ):
             chapter = "teaching:" + slug

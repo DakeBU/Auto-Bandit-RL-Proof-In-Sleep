@@ -177152,6 +177152,603 @@
           "sections": "Summing the regret"
         }
       ]
+    },
+    {
+      "slug": "online-power-contact",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 82 / PDF p. 94",
+        "pdf_page": 94,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=94",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.35, a proof via the dual norm"
+      },
+      "notation": [
+        {
+          "term": "P",
+          "meaning": "The primal coordinate norm."
+        },
+        {
+          "term": "Q",
+          "meaning": "The conjugate coordinate norm."
+        },
+        {
+          "term": "z",
+          "meaning": "A point of equality against x."
+        },
+        {
+          "term": "h",
+          "meaning": "A perturbation of z."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a dual vector",
+        "kind": "Equality in the dual bound",
+        "steps": [
+          {
+            "title": "Find a unit ball witness",
+            "detail": "Maximize the pairing against x on the closed Q unit ball.",
+            "math": "\\langle v,x\\rangle=P(x)",
+            "fallback": "A maximizing vector exists in finite dimensions."
+          },
+          {
+            "title": "Scale the witness",
+            "detail": "Use the primal norm as the scale.",
+            "math": "z=P(x)v",
+            "fallback": "A zero vector gives the zero witness."
+          },
+          {
+            "title": "Check equality",
+            "detail": "The two squares now add up to twice the pairing.",
+            "math": "P(x)^2+Q(z)^2=2\\langle z,x\\rangle",
+            "fallback": "Both estimates in the upper bound are tight."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.coord_square_pairing",
+        "BanditRL.OnlineConvex.coord_square_contact",
+        "BanditRL.OnlineConvex.coord_contact_upper"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two squares control the pairing",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=94",
+          "math": "2\\langle z,x\\rangle\\le P(x)^2+Q(z)^2",
+          "fallback": "Twice the signed pairing is bounded above by the sum of the two squares.",
+          "plain": "Twice the signed pairing is bounded above by the sum of the two squares.",
+          "relationship": "Apply the dual inequality and expand the square of the difference of the norms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with finite real coordinate vectors. Write P for the p norm and Q for the conjugate q norm. The pairing is the Euclidean inner product.",
+            "assumptions": "Take conjugate nonnegative extended exponents with reciprocals summing to one.",
+            "parameters": "Choose any primal vector x and dual vector z.",
+            "guarantee": "Twice the signed pairing is bounded above by the sum of the two squares.",
+            "evaluation": "Why does equality at one vector determine a derivative in every direction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate includes both endpoint pairs."
+          }
+        },
+        {
+          "label": "A point of equality",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=94",
+          "math": "\\exists z,\\ 2\\langle z,x\\rangle=P(x)^2+Q(z)^2",
+          "fallback": "For every x there is a vector z that realizes equality.",
+          "plain": "For every x there is a vector z that realizes equality.",
+          "relationship": "Scale an attaining unit ball vector by P of x.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with finite real coordinate vectors. Write P for the p norm and Q for the conjugate q norm. The pairing is the Euclidean inner product.",
+            "assumptions": "Take conjugate exponents, including the pairs one and infinity in either order.",
+            "parameters": "Fix a primal vector x.",
+            "guarantee": "For every x there is a vector z that realizes equality.",
+            "evaluation": "Why does equality at one vector determine a derivative in every direction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The construction permits x equal to zero."
+          }
+        },
+        {
+          "label": "A quadratic upper bound",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=95",
+          "math": "\\Delta_h Q^2\\le 2\\langle h,x\\rangle+(q-1)Q(h)^2",
+          "fallback": "The increase in the squared dual norm from z to z plus h is at most twice the pairing of h with x plus the product of q minus one and Q of h squared.",
+          "plain": "The increase in the squared dual norm from z to z plus h is at most twice the pairing of h with x plus the product of q minus one and Q of h squared.",
+          "relationship": "Differentiate the gap at zero, then apply the upper bound for the squared power norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work with finite real coordinate vectors. Write P for the p norm and Q for the conjugate q norm. The pairing is the Euclidean inner product.",
+            "assumptions": "Let q be finite and at least two, with p conjugate. Assume equality for the pair x and z.",
+            "parameters": "Vary the direction h freely.",
+            "guarantee": "The increase in the squared dual norm from z to z plus h is at most twice the pairing of h with x plus the product of q minus one and Q of h squared.",
+            "evaluation": "Why does equality at one vector determine a derivative in every direction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The increase is measured in the squared dual norm."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A signed endpoint",
+        "intro": "Use the sum norm on the plane and its dual maximum norm. Take x with coordinates one and minus one.",
+        "steps": [
+          {
+            "title": "Measure the vector",
+            "detail": "The two absolute values add.",
+            "math": "P(x)=2",
+            "fallback": "Both coordinates contribute."
+          },
+          {
+            "title": "Keep the signs",
+            "detail": "Choose v equal to x. It belongs to the dual unit ball.",
+            "math": "Q(v)=1,\\quad\\langle v,x\\rangle=2",
+            "fallback": "Matching signs in each coordinate make both products positive."
+          },
+          {
+            "title": "Scale by two",
+            "detail": "The vector z has coordinates two and minus two.",
+            "math": "2\\langle z,x\\rangle=8=4+4",
+            "fallback": "The primal and dual squares are both four."
+          }
+        ],
+        "takeaway": "The equality argument accepts an infinite dual exponent.",
+        "boundary": "The line derivative below uses a finite dual exponent at least two."
+      },
+      "proof_bridge": {
+        "title": "Differentiate the gap at its minimum",
+        "summary": "Fix a point of equality z and a direction h. The squared dual norm on this line is differentiable for the stated finite q.",
+        "steps": [
+          {
+            "title": "Compare along the line",
+            "detail": "The pairing bound applies at every real shift.",
+            "math": "g(t)=Q(z+th)^2-2t\\langle h,x\\rangle",
+            "fallback": "The constant part of the lower bound does not depend on t."
+          },
+          {
+            "title": "Locate the minimum",
+            "detail": "Equality holds at zero.",
+            "math": "g(t)\\ge g(0)",
+            "fallback": "The derivative of the gap vanishes there."
+          },
+          {
+            "title": "Read off the slope",
+            "detail": "Only the linear pairing term remains.",
+            "math": "(Q(z+th)^2)'_{t=0}=2\\langle h,x\\rangle",
+            "fallback": "Insert this slope into the upper estimate for the squared norm."
+          }
+        ],
+        "boundary": "This is an independent proof step. The book works with a regularized Hessian."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=95",
+          "sections": "The gradient target in (6.13)"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=96",
+          "sections": "From support to strong convexity"
+        }
+      ]
+    },
+    {
+      "slug": "online-power-support",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 83 / PDF p. 95",
+        "pdf_page": 95,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=95",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.35, constructing a quadratic support"
+      },
+      "notation": [
+        {
+          "term": "d",
+          "meaning": "The displacement y minus x."
+        },
+        {
+          "term": "v",
+          "meaning": "A maximizing vector on the closed dual unit ball."
+        },
+        {
+          "term": "r",
+          "meaning": "The scale in the perturbation r times v."
+        },
+        {
+          "term": "μ",
+          "meaning": "The coefficient p minus one."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the perturbation for p above one",
+        "kind": "A support for the primal square",
+        "steps": [
+          {
+            "title": "Choose the direction",
+            "detail": "Maximize the signed pairing against the displacement.",
+            "math": "\\langle v,d\\rangle=P(d)",
+            "fallback": "The dual norm of v is at most one."
+          },
+          {
+            "title": "Choose a scale",
+            "detail": "Multiply the distance by the coefficient.",
+            "math": "r=\\mu P(d)",
+            "fallback": "Zero displacement needs no division."
+          },
+          {
+            "title": "Subtract the cost",
+            "detail": "The quadratic penalty removes half the gain.",
+            "math": "2rP(d)-(q-1)r^2=\\mu P(d)^2",
+            "fallback": "Dividing by two gives the coefficient for F."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.coord_conjugate_rate",
+        "BanditRL.OnlineConvex.coord_square_support",
+        "BanditRL.OnlineConvex.coord_square_chord"
+      ],
+      "source_theorems": [
+        {
+          "label": "Conjugate exponent and coefficient",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=95",
+          "math": "q\\ge2,\\quad(q-1)(p-1)=1",
+          "fallback": "There is a finite conjugate q at least two whose excess over one is reciprocal to the excess of p over one.",
+          "plain": "There is a finite conjugate q at least two whose excess over one is reciprocal to the excess of p over one.",
+          "relationship": "Take p divided by p minus one and check the reciprocal identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For 1 ≤ p ≤ 2, let P be the p norm on real coordinate vectors and F half its square. When 1 < p ≤ 2, the perturbation uses the norm Q with conjugate exponent q.",
+            "assumptions": "Let p be real, strictly above one and at most two.",
+            "parameters": "Choose the conjugate exponent q.",
+            "guarantee": "There is a finite conjugate q at least two whose excess over one is reciprocal to the excess of p over one.",
+            "evaluation": "Which choice of scale turns the quadratic cost into half the linear gain?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The lower endpoint one is excluded."
+          }
+        },
+        {
+          "label": "One support for all comparison points",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=95",
+          "math": "F(y)\\ge F(x)+\\langle z,d\\rangle+\\tfrac{\\mu}{2}P(d)^2",
+          "fallback": "At each base point x, one vector z gives a quadratic lower bound valid for every y. The correction is half μ times the squared displacement.",
+          "plain": "At each base point x, one vector z gives a quadratic lower bound valid for every y. The correction is half μ times the squared displacement.",
+          "relationship": "Apply the two-square bound at the shifted point. Subtract the upper estimate and use the reciprocal identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For 1 ≤ p ≤ 2, let P be the p norm on real coordinate vectors and F half its square. When 1 < p ≤ 2, the perturbation uses the norm Q with conjugate exponent q.",
+            "assumptions": "Assume one at most p at most two.",
+            "parameters": "Fix x before choosing z, then vary y. Here μ equals p minus one.",
+            "guarantee": "At each base point x, one vector z gives a quadratic lower bound valid for every y. The correction is half μ times the squared displacement.",
+            "evaluation": "Which choice of scale turns the quadratic cost into half the linear gain?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At p equal to one the correction vanishes."
+          }
+        },
+        {
+          "label": "The gap below the chord",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=94",
+          "math": "aF(x)+bF(y)-F(m)\\ge\\tfrac{\\mu ab}2 P(d)^2",
+          "fallback": "The weighted endpoint average minus F at m is at least half μ times a times b times the squared distance.",
+          "plain": "The weighted endpoint average minus F at m is at least half μ times a times b times the squared distance.",
+          "relationship": "Use the same support twice, then cancel the first order terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For 1 ≤ p ≤ 2, let P be the p norm on real coordinate vectors and F half its square. When 1 < p ≤ 2, the perturbation uses the norm Q with conjugate exponent q.",
+            "assumptions": "Take p between one and two inclusive and a strictly between zero and one.",
+            "parameters": "Set b equal to one minus a and m equal to a times x plus b times y.",
+            "guarantee": "The weighted endpoint average minus F at m is at least half μ times a times b times the squared distance.",
+            "evaluation": "Which choice of scale turns the quadratic cost into half the linear gain?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The distance is unchanged if the endpoints are exchanged."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The exponent three halves",
+        "intro": "Take p equal to three halves and choose a displacement of primal norm two.",
+        "steps": [
+          {
+            "title": "Find the partner",
+            "detail": "The reciprocals of p and q sum to one.",
+            "math": "q=3,\\quad \\mu=1/2",
+            "fallback": "The dual square has coefficient two."
+          },
+          {
+            "title": "Set the scale",
+            "detail": "Multiply one half by two.",
+            "math": "r=1",
+            "fallback": "The shift lies on the dual unit sphere for a maximizing vector."
+          },
+          {
+            "title": "Compute the remainder",
+            "detail": "The linear gain is four and the quadratic cost is two.",
+            "math": "(4-2)/2=1",
+            "fallback": "The correction to the support for F is one."
+          }
+        ],
+        "takeaway": "The correction is one quarter of the squared displacement in this example.",
+        "boundary": "For p equal to one, use the original point of equality directly. No positive coefficient survives."
+      },
+      "proof_bridge": {
+        "title": "Cancel two linear terms",
+        "summary": "Pick one support z at the point m between x and y. Use the same z at both endpoints.",
+        "steps": [
+          {
+            "title": "Fix the base point",
+            "detail": "Use complementary weights a and b.",
+            "math": "m=ax+by,\\quad b=1-a",
+            "fallback": "Both weights are positive."
+          },
+          {
+            "title": "Take the weighted sum",
+            "detail": "The weighted displacements cancel.",
+            "math": "a(x-m)+b(y-m)=0",
+            "fallback": "The inner products against z cancel as well."
+          },
+          {
+            "title": "Collect the squares",
+            "detail": "Rescale both displacements by their lengths along the chord.",
+            "math": "ab^2+ba^2=ab",
+            "fallback": "The final coefficient is one half of μ times a times b."
+          }
+        ],
+        "boundary": "This argument constructs a support. Differentiability needs a separate proof."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 82 / PDF p. 94",
+          "pdf_page": 94,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=94",
+          "sections": "Lemma 6.35"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=96",
+          "sections": "The final implication"
+        }
+      ]
+    },
+    {
+      "slug": "online-power-strong",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 82 / PDF p. 94",
+        "pdf_page": 94,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=94",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Lemma 6.35 and equation (6.13)"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "The function P squared divided by two."
+        },
+        {
+          "term": "μ",
+          "meaning": "The coefficient p minus one."
+        },
+        {
+          "term": "d",
+          "meaning": "The displacement y minus x."
+        },
+        {
+          "term": "a",
+          "meaning": "The weight of x on a chord."
+        }
+      ],
+      "algorithm": {
+        "title": "Pass from a chord to a gradient",
+        "kind": "Strong convexity of the squared p norm",
+        "steps": [
+          {
+            "title": "Use the chord inequality",
+            "detail": "Its coefficient is nonnegative throughout the stated interval.",
+            "math": "\\mu=p-1\\ge0",
+            "fallback": "The extended function has finite values on the whole space."
+          },
+          {
+            "title": "Check differentiability",
+            "detail": "For p above one, the inner powers are differentiable at zero. The outer exponent is at least one.",
+            "math": "2F(x)=\\left(\\sum_i |x_i|^p\\right)^{2/p}",
+            "fallback": "A zero coordinate requires no division."
+          },
+          {
+            "title": "Apply the divergence bound",
+            "detail": "Subtract the linear prediction at the base point.",
+            "math": "D_F(y,x)\\ge \\tfrac{\\mu}{2}P(d)^2",
+            "fallback": "The gradient uses the ambient inner product."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.coord_square_curvature",
+        "BanditRL.OnlineConvex.coord_square_differentiable",
+        "BanditRL.OnlineConvex.coord_power_gradient"
+      ],
+      "source_theorems": [
+        {
+          "label": "The strong convexity modulus",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=94",
+          "math": "F=\\tfrac12P^2,\\qquad\\mu=p-1",
+          "fallback": "Half the squared p norm is strongly convex with coefficient p minus one relative to that same norm on the entire space.",
+          "plain": "Half the squared p norm is strongly convex with coefficient p minus one relative to that same norm on the entire space.",
+          "relationship": "Translate the chord inequality into the shared strong convexity predicate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On the entire finite real coordinate space, let P be the p norm and F half its square. Gradients use the Euclidean pairing. The curvature correction uses P.",
+            "assumptions": "Let p be real with one at most p at most two.",
+            "parameters": "Use any finite index set and the real coordinate space.",
+            "guarantee": "Half the squared p norm is strongly convex with coefficient p minus one relative to that same norm on the entire space.",
+            "evaluation": "Which part of the proof still works when the lower endpoint is included?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The value at p equal to one means convexity."
+          }
+        },
+        {
+          "label": "Differentiability at every point",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=95",
+          "math": "1<p\\le2\\ \\Longrightarrow\\ D F(x)\\text{ exists}",
+          "fallback": "Half the squared p norm is Fréchet differentiable everywhere, including at zero.",
+          "plain": "Half the squared p norm is Fréchet differentiable everywhere, including at zero.",
+          "relationship": "Differentiate each power of the absolute value and compose their sum with the outer power.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On the entire finite real coordinate space, let P be the p norm and F half its square. Gradients use the Euclidean pairing. The curvature correction uses P.",
+            "assumptions": "Take a real exponent strictly above one and at most two.",
+            "parameters": "Allow every finite index set and every base vector.",
+            "guarantee": "Half the squared p norm is Fréchet differentiable everywhere, including at zero.",
+            "evaluation": "Which part of the proof still works when the lower endpoint is included?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This proof makes no differentiability claim for p equal to one."
+          }
+        },
+        {
+          "label": "The gradient support",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=95",
+          "math": "D_F(y,x)\\ge\\tfrac{p-1}{2}P(x-y)^2",
+          "fallback": "F at y is bounded below by F at x plus the pairing of the gradient at x with y minus x and the correction μ times the squared distance divided by two.",
+          "plain": "F at y is bounded below by F at x plus the pairing of the gradient at x with y minus x and the correction μ times the squared distance divided by two.",
+          "relationship": "Apply the shared divergence bound to the chord and use differentiability at x.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On the entire finite real coordinate space, let P be the p norm and F half its square. Gradients use the Euclidean pairing. The curvature correction uses P.",
+            "assumptions": "Take a real exponent strictly above one and at most two.",
+            "parameters": "Choose any two real coordinate vectors x and y.",
+            "guarantee": "F at y is bounded below by F at x plus the pairing of the gradient at x with y minus x and the correction μ times the squared distance divided by two.",
+            "evaluation": "Which part of the proof still works when the lower endpoint is included?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both points may be zero. The pairing uses y minus x."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why zero curvature is sharp at p equal to one",
+        "intro": "Take the two positive coordinate unit vectors in the plane. Their midpoint has two coordinates equal to one half.",
+        "steps": [
+          {
+            "title": "Measure the endpoints",
+            "detail": "The sum norm is one at both endpoints.",
+            "math": "F(x)=F(y)=1/2",
+            "fallback": "The average of the endpoint values is one half."
+          },
+          {
+            "title": "Measure the midpoint",
+            "detail": "Its sum norm is also one.",
+            "math": "F((x+y)/2)=1/2",
+            "fallback": "The chord gap vanishes."
+          },
+          {
+            "title": "Try a positive coefficient",
+            "detail": "The endpoint distance is two. A positive coefficient r would require a positive gap.",
+            "math": "0\\ge r\\cdot 2^2/8=r/2",
+            "fallback": "No positive r satisfies this inequality."
+          }
+        ],
+        "takeaway": "Convexity is the best uniform assertion in this plane at p equal to one.",
+        "boundary": "The example concerns the plane. It makes no assertion about the optimal modulus in a single dimension."
+      },
+      "proof_bridge": {
+        "title": "Recover the gradient inequality",
+        "summary": "For p above one, compare the true change to the linear change at x.",
+        "steps": [
+          {
+            "title": "Name the remainder",
+            "detail": "Remove the first order prediction from the change in F.",
+            "math": "D_F=F(y)-F(x)-\\langle\\nabla F(x),d\\rangle",
+            "fallback": "The base point is x."
+          },
+          {
+            "title": "Use strong convexity",
+            "detail": "Apply the shared lower bound on the entire space.",
+            "math": "D_F\\ge (p-1)P(d)^2/2",
+            "fallback": "The coefficient is positive."
+          },
+          {
+            "title": "Restore the linear part",
+            "detail": "The norm ignores the orientation of the displacement.",
+            "math": "P(y-x)=P(x-y)",
+            "fallback": "The pairing retains the direction from x to y."
+          }
+        ],
+        "boundary": "The proof uses duality. The printed proof uses a regularized Hessian. Regret and learning rate choices require further arguments."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=95",
+          "sections": "The gradient inequality (6.13)"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=96",
+          "sections": "The conclusion of the proof"
+        }
+      ]
     }
   ]
 }
