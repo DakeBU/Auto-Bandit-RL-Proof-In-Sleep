@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument on the cost of one score update, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At m > 0 fixed angle pairs the mean u lies between −1/2 and 1/2. For each coordinate j set vⱼ = sin(aⱼ − θⱼ)/(2m). Both possible sign updates use all coordinates of the same old score s.",
+    "The scalar expansion is algebraic. The conditional bound uses the angular model with m > 0."
+  ],
+  "representation": [
+    "The estimate is conditional on one history. Averaging over all possible histories is a further step.",
+    "The one next sign affects every coordinate."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.jump_square": {
+      "header": "theorem jump_square (u v s : ℝ) :\n    BanditRLProof.FixedRegression.signMass u true * (s + scoreJump u v true)^2 +\n      BanditRLProof.FixedRegression.signMass u false * (s + scoreJump u v false)^2 = binaryEnergy u s v",
+      "sha256": "7adef6b620d037e139db87bf508049da21d4b3d99581c75504c3fcf3286bb242"
+    },
+    "BanditRLProof.RL.AngularLower.circle_jump_budget": {
+      "header": "theorem circle_jump_budget {m : ℕ} (hm : 0 < m) (a θ s : Fin m → ℝ) :\n    let u := circleMean a θ\n    let v := fun j => Real.sin (a j - θ j)/(2*m)\n    3*m*(BanditRLProof.FixedRegression.signMass u true * (∑ j, (s j + scoreJump u (v j) true)^2) +\n      BanditRLProof.FixedRegression.signMass u false * (∑ j, (s j + scoreJump u (v j) false)^2) - ∑ j, (s j)^2) ≤\n      4*(1/2-u)",
+      "sha256": "c940428f71df665ae4118532d45fc7444595345225569abfa52c835fec722e19"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CircleEnergy.lean": "96fd793dd3537e743e7d4dcaa65472fc919ba35adce69dc7ce1228694d356823"
+  },
+  "blind_packet_sha256": "6a4b7ac9b4ee8d345ebedc2570dba7be5347cdaf4076fd320b6de1c326ca05bc",
+  "packet_digests": [
+    "6a4b7ac9b4ee8d345ebedc2570dba7be5347cdaf4076fd320b6de1c326ca05bc"
+  ],
+  "reviewed_statement": "theorem jump_square (u v s : ℝ) :\n    BanditRLProof.FixedRegression.signMass u true * (s + scoreJump u v true)^2 +\n      BanditRLProof.FixedRegression.signMass u false * (s + scoreJump u v false)^2 = binaryEnergy u s v\n\ntheorem circle_jump_budget {m : ℕ} (hm : 0 < m) (a θ s : Fin m → ℝ) :\n    let u := circleMean a θ\n    let v := fun j => Real.sin (a j - θ j)/(2*m)\n    3*m*(BanditRLProof.FixedRegression.signMass u true * (∑ j, (s j + scoreJump u (v j) true)^2) +\n      BanditRLProof.FixedRegression.signMass u false * (∑ j, (s j + scoreJump u (v j) false)^2) - ∑ j, (s j)^2) ≤\n      4*(1/2-u)",
+  "correspondence": "This is a one-step estimate. No lower bound for every policy follows from it alone."
+}

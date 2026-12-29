@@ -1606,3 +1606,6 @@ import BanditRLProof.OnlineDualLower
 import BanditRLProof.OnlineDualLosses
 import BanditRLProof.OnlineAntipodes
 import BanditRLProof.OnlineFixedComparator
+import BanditRLProof.RL.CircleGeometry
+import BanditRLProof.RL.CircleSign
+import BanditRLProof.RL.CircleEnergy

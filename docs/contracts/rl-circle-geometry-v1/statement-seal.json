@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument on the geometry of angular rewards, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "An action a and a hidden parameter θ each have m angles. For m positive, the conditional mean u is the sum of cosines of their differences divided by 2m. All coordinates share one scalar reward.",
+    "A positive number of pairs gives a positive normalization."
+  ],
+  "representation": [
+    "These identities concern the mean at one fixed action. The next step specifies how the sign is drawn.",
+    "The partial derivative holds the action fixed."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.circle_mean_abs": {
+      "header": "theorem circle_mean_abs {m : ℕ} (hm : 0 < m) (a θ : Fin m → ℝ) :\n    |circleMean a θ| ≤ 1/2",
+      "sha256": "ed72d7077e1884fa355ae3ab7d0bdea414a9697181d6e349a4b72df7da3d4c3a"
+    },
+    "BanditRLProof.RL.AngularLower.circle_aligned": {
+      "header": "theorem circle_aligned {m : ℕ} (hm : 0 < m) (θ : Fin m → ℝ) :\n    circleMean θ θ = 1/2",
+      "sha256": "40590018e71e09683261cdfbbcee967ae4265281143b294fd374c79ddd8ed0ba"
+    },
+    "BanditRLProof.RL.AngularLower.circle_tangent_budget": {
+      "header": "theorem circle_tangent_budget {m : ℕ} (hm : 0 < m) (a θ : Fin m → ℝ) :\n    ∑ j, Real.sin (a j - θ j)^2 ≤ 4*m*(1/2 - circleMean a θ)",
+      "sha256": "695d9e089af322d85a9af4576adb689579f47e423332d9517248851bd75e658b"
+    },
+    "BanditRLProof.RL.AngularLower.circle_coordinate_derivative": {
+      "header": "theorem circle_coordinate_derivative {m : ℕ} (a θ : Fin m → ℝ) (j : Fin m) (x : ℝ) :\n    HasDerivAt (fun z => circleMean a (Function.update θ j z))\n      (Real.sin (a j - x)/(2*m)) x",
+      "sha256": "67a4cdefda61a641ad71b51fba6cf6e099ba986e61e1b7d082ae1e62999a86f2"
+    },
+    "BanditRLProof.RL.AngularLower.circle_period_endpoints": {
+      "header": "theorem circle_period_endpoints {m : ℕ} (a θ : Fin m → ℝ) (j : Fin m) :\n    circleMean a (Function.update θ j (2*Real.pi)) = circleMean a (Function.update θ j 0)",
+      "sha256": "f74c7ae88cde9d0327be388a891cfe58baa14a84cd6d5477afba3cacf0ff537c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CircleGeometry.lean": "19e8c5d027608862be7b2c71b3e3bc9e973a236e0c2ce5a16cf28f9589c48346"
+  },
+  "blind_packet_sha256": "6a4b7ac9b4ee8d345ebedc2570dba7be5347cdaf4076fd320b6de1c326ca05bc",
+  "packet_digests": [
+    "6a4b7ac9b4ee8d345ebedc2570dba7be5347cdaf4076fd320b6de1c326ca05bc"
+  ],
+  "reviewed_statement": "theorem circle_mean_abs {m : ℕ} (hm : 0 < m) (a θ : Fin m → ℝ) :\n    |circleMean a θ| ≤ 1/2\n\ntheorem circle_aligned {m : ℕ} (hm : 0 < m) (θ : Fin m → ℝ) :\n    circleMean θ θ = 1/2\n\ntheorem circle_tangent_budget {m : ℕ} (hm : 0 < m) (a θ : Fin m → ℝ) :\n    ∑ j, Real.sin (a j - θ j)^2 ≤ 4*m*(1/2 - circleMean a θ)\n\ntheorem circle_coordinate_derivative {m : ℕ} (a θ : Fin m → ℝ) (j : Fin m) (x : ℝ) :\n    HasDerivAt (fun z => circleMean a (Function.update θ j z))\n      (Real.sin (a j - x)/(2*m)) x\n\ntheorem circle_period_endpoints {m : ℕ} (a θ : Fin m → ℝ) (j : Fin m) :\n    circleMean a (Function.update θ j (2*Real.pi)) = circleMean a (Function.update θ j 0)",
+  "correspondence": "This geometry supplies a possible instance for a lower bound."
+}

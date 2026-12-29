@@ -164165,6 +164165,623 @@
           "sections": "The endpoint proof and Remarks 5.2 and 5.3"
         }
       ]
+    },
+    {
+      "slug": "rl-circle-geometry",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on the geometry of angular rewards"
+      },
+      "notation": [
+        {
+          "term": "δⱼ",
+          "meaning": "The difference aⱼ − θⱼ."
+        },
+        {
+          "term": "u",
+          "meaning": "Conditional reward mean."
+        },
+        {
+          "term": "r",
+          "meaning": "Gap from one half."
+        },
+        {
+          "term": "m",
+          "meaning": "Number of angle pairs."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the action with perfect alignment",
+        "kind": "the geometry of angular rewards",
+        "steps": [
+          {
+            "title": "Read each pair",
+            "detail": "Take a cosine and a sine for each angular difference.",
+            "math": "c_j=\\cos\\delta_j,\\quad y_j=\\sin\\delta_j",
+            "fallback": "The two squares add to one."
+          },
+          {
+            "title": "Average the cosines",
+            "detail": "The extra factor of two keeps the mean inside the allowed interval.",
+            "math": "u=\\frac{1}{2m}\\sum_j c_j",
+            "fallback": "Every cosine lies between −1 and 1."
+          },
+          {
+            "title": "Measure the gap",
+            "detail": "All cosines equal one at perfect alignment.",
+            "math": "r=\\tfrac12-u",
+            "fallback": "The gap ranges from zero to one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.circle_mean_abs",
+        "BanditRLProof.RL.AngularLower.circle_aligned",
+        "BanditRLProof.RL.AngularLower.circle_tangent_budget",
+        "BanditRLProof.RL.AngularLower.circle_coordinate_derivative",
+        "BanditRLProof.RL.AngularLower.circle_period_endpoints"
+      ],
+      "source_theorems": [
+        {
+          "label": "Range of the mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "|u|\\le 1/2",
+          "fallback": "The mean lies in the interval from −1/2 to 1/2.",
+          "plain": "The mean lies in the interval from −1/2 to 1/2.",
+          "relationship": "Bound each cosine in absolute value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An action a and a hidden parameter θ each have m angles. For m positive, the conditional mean u is the sum of cosines of their differences divided by 2m. All coordinates share one scalar reward.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Action and parameter angles are arbitrary.",
+            "guarantee": "The mean lies in the interval from −1/2 to 1/2.",
+            "evaluation": "How does the loss from misalignment constrain the change in the reward mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scale is 2m."
+          }
+        },
+        {
+          "label": "Best mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "u(\\theta,\\theta)=1/2",
+          "fallback": "An action equal to the parameter attains the upper endpoint.",
+          "plain": "An action equal to the parameter attains the upper endpoint.",
+          "relationship": "All m cosines are one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An action a and a hidden parameter θ each have m angles. For m positive, the conditional mean u is the sum of cosines of their differences divided by 2m. All coordinates share one scalar reward.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Use the same angles in both arguments.",
+            "guarantee": "An action equal to the parameter attains the upper endpoint.",
+            "evaluation": "How does the loss from misalignment constrain the change in the reward mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This benchmark depends on the hidden parameter."
+          }
+        },
+        {
+          "label": "Total tangent size",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_j y_j^2\\le 4mr",
+          "fallback": "The sum of squared sines is at most four times m times the gap.",
+          "plain": "The sum of squared sines is at most four times m times the gap.",
+          "relationship": "Apply the circle inequality to each pair and add.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An action a and a hidden parameter θ each have m angles. For m positive, the conditional mean u is the sum of cosines of their differences divided by 2m. All coordinates share one scalar reward.",
+            "assumptions": "Take m > 0.",
+            "parameters": "Set r = 1/2 − u.",
+            "guarantee": "The sum of squared sines is at most four times m times the gap.",
+            "evaluation": "How does the loss from misalignment constrain the change in the reward mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the total gap appears on the right."
+          }
+        },
+        {
+          "label": "Coordinate derivative",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "u_j'(x)=\\frac{\\sin(a_j-x)}{2m}",
+          "fallback": "Varying the jth hidden angle gives the displayed derivative at x.",
+          "plain": "Varying the jth hidden angle gives the displayed derivative at x.",
+          "relationship": "Only the updated coordinate contributes to the derivative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An action a and a hidden parameter θ each have m angles. For m positive, the conditional mean u is the sum of cosines of their differences divided by 2m. All coordinates share one scalar reward.",
+            "assumptions": "Fix an index j among m coordinates.",
+            "parameters": "Keep the action and all other angles fixed.",
+            "guarantee": "Varying the jth hidden angle gives the displayed derivative at x.",
+            "evaluation": "How does the loss from misalignment constrain the change in the reward mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here uⱼ is the original mean with coordinate j replaced by the variable."
+          }
+        },
+        {
+          "label": "One full turn",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "u_j(2\\pi)=u_j(0)",
+          "fallback": "Changing the selected angle from zero to a full turn preserves the mean.",
+          "plain": "Changing the selected angle from zero to a full turn preserves the mean.",
+          "relationship": "Use periodicity of the cosine term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An action a and a hidden parameter θ each have m angles. For m positive, the conditional mean u is the sum of cosines of their differences divided by 2m. All coordinates share one scalar reward.",
+            "assumptions": "Fix an index among the m coordinates.",
+            "parameters": "Use arbitrary values for the other coordinates.",
+            "guarantee": "Changing the selected angle from zero to a full turn preserves the mean.",
+            "evaluation": "How does the loss from misalignment constrain the change in the reward mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The endpoint equality will cancel a boundary term."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two pairs, only one misaligned",
+        "intro": "Take two coordinates with differences zero and a quarter turn.",
+        "steps": [
+          {
+            "title": "Compute the cosines",
+            "detail": "The first pair is aligned. The second has cosine zero.",
+            "math": "(c_1,c_2)=(1,0)",
+            "fallback": "Only one pair contributes to the mean."
+          },
+          {
+            "title": "Find the mean and gap",
+            "detail": "Divide the sum by four.",
+            "math": "u=1/4,\\quad r=1/4",
+            "fallback": "One quarter of reward has been lost."
+          },
+          {
+            "title": "Compare squared sines",
+            "detail": "The second sine equals one.",
+            "math": "\\sum_j y_j^2=1\\le 4mr=2",
+            "fallback": "The inequality has slack here."
+          }
+        ],
+        "takeaway": "Only the second coordinate has a nonzero derivative at these angles.",
+        "boundary": "Half a turn gives the largest gap for one pair but a zero derivative. The estimate is one-sided."
+      },
+      "proof_bridge": {
+        "title": "Use the circle identity",
+        "summary": "Hold the action fixed as the hidden angle varies.",
+        "steps": [
+          {
+            "title": "Factor the squared sine",
+            "detail": "Use the identity for a point on the circle.",
+            "math": "y_j^2=(1-c_j)(1+c_j)",
+            "fallback": "The second factor is at most two."
+          },
+          {
+            "title": "Sum the bounds",
+            "detail": "The gaps from perfect alignment add up.",
+            "math": "\\sum_j y_j^2\\le 2\\sum_j(1-c_j)=4mr",
+            "fallback": "This controls all coordinates at once."
+          },
+          {
+            "title": "Read the derivative",
+            "detail": "Differentiate in the hidden angle θⱼ and keep aⱼ fixed.",
+            "math": "\\partial_{\\theta_j}u=\\frac{y_j}{2m}",
+            "fallback": "The two minus signs cancel."
+          }
+        ],
+        "boundary": "These identities concern the mean at one fixed action. The next step specifies how the sign is drawn."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-circle-sign",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on the two sign weights"
+      },
+      "notation": [
+        {
+          "term": "b",
+          "meaning": "A sign, with true representing +1."
+        },
+        {
+          "term": "qᵦ",
+          "meaning": "Probability weight of the chosen sign."
+        },
+        {
+          "term": "Jᵦ",
+          "meaning": "Increment in one coordinate of the score."
+        },
+        {
+          "term": "s",
+          "meaning": "The score before the new observation."
+        }
+      ],
+      "algorithm": {
+        "title": "Update using the observed sign",
+        "kind": "the two sign weights",
+        "steps": [
+          {
+            "title": "Form both weights",
+            "detail": "Split unit mass between the two signs.",
+            "math": "q_\\pm=(1\\pm u)/2",
+            "fallback": "Their difference is u."
+          },
+          {
+            "title": "Read the new increment",
+            "detail": "Divide the derivative of the selected weight by that weight.",
+            "math": "J_\\pm=\\frac{\\pm v}{1\\pm u}",
+            "fallback": "A rarer sign can have a larger increment."
+          },
+          {
+            "title": "Add to the previous value",
+            "detail": "The update depends on which sign was observed.",
+            "math": "s'=s+J_b",
+            "fallback": "All coordinates use the same sign."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.sign_chance_pos",
+        "BanditRLProof.RL.AngularLower.sign_chance_law",
+        "BanditRLProof.RL.AngularLower.jump_center",
+        "BanditRLProof.RL.AngularLower.weighted_chance_derivative"
+      ],
+      "source_theorems": [
+        {
+          "label": "Positive branches",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "q_+>0,\\qquad q_->0",
+          "fallback": "Each possible sign has positive weight.",
+          "plain": "Each possible sign has positive weight.",
+          "relationship": "Use the half-unit bound in each branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A sign is positive with weight (1 + u)/2 and negative with weight (1 − u)/2. Here u is the conditional mean and v is its derivative in one parameter coordinate. On the model range |u| ≤ 1/2 both weights are positive.",
+            "assumptions": "Assume |u| ≤ 1/2.",
+            "parameters": "Choose either sign.",
+            "guarantee": "Each possible sign has positive weight.",
+            "evaluation": "Why do the two possible increments cancel even when their probabilities differ?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two cases use the shared sign probability."
+          }
+        },
+        {
+          "label": "Total mass and mean",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "q_++q_-=1,\\quad q_+-q_-=u",
+          "fallback": "The weights add to one and have difference u.",
+          "plain": "The weights add to one and have difference u.",
+          "relationship": "Expand the two affine expressions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A sign is positive with weight (1 + u)/2 and negative with weight (1 − u)/2. Here u is the conditional mean and v is its derivative in one parameter coordinate. On the model range |u| ≤ 1/2 both weights are positive.",
+            "assumptions": "No bound on u is needed for the equalities.",
+            "parameters": "Use any real u.",
+            "guarantee": "The weights add to one and have difference u.",
+            "evaluation": "Why do the two possible increments cancel even when their probabilities differ?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identities are algebraic even when a weight is negative."
+          }
+        },
+        {
+          "label": "Mean score",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_b q_b(s+J_b)=s",
+          "fallback": "The average updated score is the original score.",
+          "plain": "The average updated score is the original score.",
+          "relationship": "Cancel the denominators against their own weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A sign is positive with weight (1 + u)/2 and negative with weight (1 − u)/2. Here u is the conditional mean and v is its derivative in one parameter coordinate. On the model range |u| ≤ 1/2 both weights are positive.",
+            "assumptions": "Assume |u| ≤ 1/2.",
+            "parameters": "The real inputs s and v are arbitrary.",
+            "guarantee": "The average updated score is the original score.",
+            "evaluation": "Why do the two possible increments cancel even when their probabilities differ?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mean of the increment vanishes."
+          }
+        },
+        {
+          "label": "Path derivative",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "(pq_b)'=pq_b(s+J_b)",
+          "fallback": "Multiplying the path weight by one new branch adds the corresponding score increment in the derivative identity.",
+          "plain": "Multiplying the path weight by one new branch adds the corresponding score increment in the derivative identity.",
+          "relationship": "Use the product rule and the derivative of the selected sign weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A sign is positive with weight (1 + u)/2 and negative with weight (1 − u)/2. Here u is the conditional mean and v is its derivative in one parameter coordinate. On the model range |u| ≤ 1/2 both weights are positive.",
+            "assumptions": "At x assume p′ = ps, f′ = v and |f(x)| ≤ 1/2.",
+            "parameters": "Use u = f(x), either sign and a real s.",
+            "guarantee": "Multiplying the path weight by one new branch adds the corresponding score increment in the derivative identity.",
+            "evaluation": "Why do the two possible increments cancel even when their probabilities differ?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positivity assumption on the old weight is needed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Unequal weights, exact cancellation",
+        "intro": "To check the scalar formulas, take u = 1/2, v = 1/4 and s = 0. These numbers cannot occur together in the angular model because attaining the maximum mean forces every coordinate derivative to vanish.",
+        "steps": [
+          {
+            "title": "Compute both weights",
+            "detail": "A positive sign is three times as likely.",
+            "math": "q_+=3/4,\\qquad q_-=1/4",
+            "fallback": "The weights add to one."
+          },
+          {
+            "title": "Compute the increments",
+            "detail": "The less likely sign has the larger absolute increment.",
+            "math": "J_+=1/6,\\qquad J_-=-1/2",
+            "fallback": "The increments have opposite signs."
+          },
+          {
+            "title": "Average",
+            "detail": "Apply the probabilities to their respective signs.",
+            "math": "\\tfrac34\\tfrac16-\\tfrac14\\tfrac12=0",
+            "fallback": "The conditional mean of the increment is zero."
+          }
+        ],
+        "takeaway": "The two products have the same magnitude.",
+        "boundary": "At perfect angular alignment the derivative is zero. This numerical example exercises the more general algebra."
+      },
+      "proof_bridge": {
+        "title": "Differentiate a product of weights",
+        "summary": "Suppose p is an earlier path weight and its derivative equals ps at the point in question. Write q for one new sign weight.",
+        "steps": [
+          {
+            "title": "Start from the old weight",
+            "detail": "Use a multiplicative derivative identity.",
+            "math": "p'=p s",
+            "fallback": "This expression also makes sense at zero."
+          },
+          {
+            "title": "Differentiate the new weight",
+            "detail": "Its derivative equals the weight times its score increment.",
+            "math": "q'=q J_b",
+            "fallback": "The sign probabilities are positive on the model range."
+          },
+          {
+            "title": "Apply the product rule",
+            "detail": "Factor out the new path weight.",
+            "math": "(p q)'=p q(s+J_b)",
+            "fallback": "No division by the earlier path weight is used."
+          }
+        ],
+        "boundary": "The product formula at p = 0 does not define a logarithm there. The score interpretation as a log derivative requires positive path weight."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-circle-energy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 68 / PDF p. 80",
+        "pdf_page": 80,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 5.5, independent argument on the cost of one score update"
+      },
+      "notation": [
+        {
+          "term": "r",
+          "meaning": "Current reward gap 1/2 − u."
+        },
+        {
+          "term": "Jᵦ",
+          "meaning": "Vector of score increments for the observed sign b."
+        },
+        {
+          "term": "Δ",
+          "meaning": "Conditional mean squared score after the update minus its previous squared size."
+        }
+      ],
+      "algorithm": {
+        "title": "Calculate the cost before observing the sign",
+        "kind": "the cost of one score update",
+        "steps": [
+          {
+            "title": "Use a common sign",
+            "detail": "Build one possible vector for each sign.",
+            "math": "s_b'=s+J_b",
+            "fallback": "Do not sample a separate outcome for each coordinate."
+          },
+          {
+            "title": "Compute the two squared sizes",
+            "detail": "Keep the old squared size as the baseline.",
+            "math": "D_b=\\sum_j(s'_{b,j})^2-\\sum_j s_j^2",
+            "fallback": "A single realized change may be negative."
+          },
+          {
+            "title": "Use the sign weights",
+            "detail": "Average the two changes.",
+            "math": "\\Delta=q_+D_++q_-D_-",
+            "fallback": "This average can be controlled by the gap."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.AngularLower.jump_square",
+        "BanditRLProof.RL.AngularLower.circle_jump_budget"
+      ],
+      "source_theorems": [
+        {
+          "label": "Weighted squares",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "\\sum_b q_b(s+J_b)^2=E(u,s,v)",
+          "fallback": "The weighted scalar squares equal the library expression for binary energy E.",
+          "plain": "The weighted scalar squares equal the library expression for binary energy E.",
+          "relationship": "Expand the definitions of the two weights and the two increments.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At m > 0 fixed angle pairs the mean u lies between −1/2 and 1/2. For each coordinate j set vⱼ = sin(aⱼ − θⱼ)/(2m). Both possible sign updates use all coordinates of the same old score s.",
+            "assumptions": "The identity is scalar and takes arbitrary real inputs.",
+            "parameters": "Use a single coordinate with old score s and derivative v.",
+            "guarantee": "The weighted scalar squares equal the library expression for binary energy E.",
+            "evaluation": "Why is there just one average over signs for all the coordinates?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a total algebraic identity in Lean. Its probabilistic use requires valid weights and nonzero denominators."
+          }
+        },
+        {
+          "label": "One observation",
+          "pages": "printed 68 / PDF 80",
+          "pdf_page": 80,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80",
+          "math": "3m\\Delta\\le4(1/2-u)",
+          "fallback": "With a common sign the conditional increase of the total squared score is bounded by the loss of alignment.",
+          "plain": "With a common sign the conditional increase of the total squared score is bounded by the loss of alignment.",
+          "relationship": "Apply the energy cost bound to each coordinate and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At m > 0 fixed angle pairs the mean u lies between −1/2 and 1/2. For each coordinate j set vⱼ = sin(aⱼ − θⱼ)/(2m). Both possible sign updates use all coordinates of the same old score s.",
+            "assumptions": "The integer m is positive. The sign weights come from the angular mean.",
+            "parameters": "The action, parameter and old score each have m real entries.",
+            "guarantee": "With a common sign the conditional increase of the total squared score is bounded by the loss of alignment.",
+            "evaluation": "Why is there just one average over signs for all the coordinates?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient 3m multiplies the increment, including subtraction of the old square."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One coordinate at a quarter turn",
+        "intro": "Take m = 1 with a − θ = π/2 and start with score zero.",
+        "steps": [
+          {
+            "title": "Read the mean and derivative",
+            "detail": "The cosine vanishes and the sine equals one.",
+            "math": "u=0,\\qquad v=1/2",
+            "fallback": "Both signs have probability one half."
+          },
+          {
+            "title": "Update the score",
+            "detail": "The increments are opposites.",
+            "math": "J_+=1/2,\\qquad J_-=-1/2",
+            "fallback": "Their squares are the same."
+          },
+          {
+            "title": "Check the estimate",
+            "detail": "The gap is one half and the increase equals one quarter.",
+            "math": "3m\\Delta=3/4\\le 4r=2",
+            "fallback": "This illustrates a strict inequality."
+          }
+        ],
+        "takeaway": "The mean score can stay at zero even as its second moment grows.",
+        "boundary": "At perfect alignment all derivatives vanish, so the increase and the gap are both zero."
+      },
+      "proof_bridge": {
+        "title": "Sum one binary identity over the coordinates",
+        "summary": "For each coordinate the old score terms cancel when its previous square is subtracted from the conditional second moment.",
+        "steps": [
+          {
+            "title": "Expand one coordinate",
+            "detail": "Use the binary energy identity in the valid range.",
+            "math": "\\Delta_j=v_j^2/(1-u^2)",
+            "fallback": "The increase is nonnegative."
+          },
+          {
+            "title": "Use the range of the mean",
+            "detail": "The denominator is at least three quarters.",
+            "math": "\\Delta\\le \\tfrac43\\sum_j v_j^2",
+            "fallback": "No independence between coordinates is required."
+          },
+          {
+            "title": "Use the geometry",
+            "detail": "Insert the bound on the total squared sine.",
+            "math": "3m\\Delta\\le4r",
+            "fallback": "This holds for every fixed old score."
+          }
+        ],
+        "boundary": "The estimate is conditional on one history. Averaging over all possible histories is a further step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 67 / PDF p. 79",
+          "pdf_page": 79,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79",
+          "sections": "The decision set and the linear reward model"
+        }
+      ]
     }
   ]
 }
