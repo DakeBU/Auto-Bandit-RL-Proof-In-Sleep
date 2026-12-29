@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar comparison using the scalar value over all horizons, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix positive U and L. At each known horizon n a single deterministic scalar policy must meet the origin budget εₙ and a common ceiling against ±U on every legal path. Vₙ is the infimum of feasible ceilings at that horizon.",
+    "All budgets lie in a fixed compact subinterval of the positive reals."
+  ],
+  "representation": [
+    "The comparison uses a known horizon and a prescribed magnitude. The finite lower bound on page 56 retains its parity and window requirements. Remark 5.9 does not specify the alternative scale Qₙ.",
+    "The infimum is taken separately for each horizon over ceilings witnessed by a single policy for all paths."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.shorter_even_value_limit": {
+      "header": "theorem shorter_even_value_limit (U L K : ℝ) (hU : 0 < U) (hL : 0 < L) (hK : 0 < K) :\n    Tendsto (fun n : ℕ => scalarValue (2*(n/2)) U L K /\n      (U*L*Real.sqrt ((n : ℝ)*Real.log n))) atTop (𝓝 1)",
+      "sha256": "8844ea2a4219150dfd848acda015047d2917ba2d9c26b4d83bfb53041457521d"
+    },
+    "BanditRL.OnlineLower.scalar_value_all": {
+      "header": "theorem scalar_value_all (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => scalarValue n U L (ε n) /\n      (U*L*Real.sqrt ((n : ℝ)*Real.log n))) atTop (𝓝 1)",
+      "sha256": "aeec1d8469ce00340563f2c05d05a29a2ff0d850333c16cd3a9ba293a83933f9"
+    },
+    "BanditRL.OnlineLower.scalar_value_all_rescaled": {
+      "header": "theorem scalar_value_all_rescaled (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => scalarValue n U L (ε n) / comparisonScale n U L (ε n))\n      atTop (𝓝 (Real.sqrt 2))",
+      "sha256": "34eba51a6c8688197514abacbe962714ceb19ed4b0fc05cd48df793dc9e38b0d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineAllHorizons.lean": "ae62084ef917b3a6fb0d7527904bb500fe6d94cdc0685a26cf36f8d848b2cb75"
+  },
+  "blind_packet_sha256": "cf0cc05c7a35c302b98ffca9f7c2f9f5995cf6658efe47bc4678b02dda603df0",
+  "packet_digests": [
+    "cf0cc05c7a35c302b98ffca9f7c2f9f5995cf6658efe47bc4678b02dda603df0"
+  ],
+  "reviewed_statement": "theorem shorter_even_value_limit (U L K : ℝ) (hU : 0 < U) (hL : 0 < L) (hK : 0 < K) :\n    Tendsto (fun n : ℕ => scalarValue (2*(n/2)) U L K /\n      (U*L*Real.sqrt ((n : ℝ)*Real.log n))) atTop (𝓝 1)\n\ntheorem scalar_value_all (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => scalarValue n U L (ε n) /\n      (U*L*Real.sqrt ((n : ℝ)*Real.log n))) atTop (𝓝 1)\n\ntheorem scalar_value_all_rescaled (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => scalarValue n U L (ε n) / comparisonScale n U L (ε n))\n      atTop (𝓝 (Real.sqrt 2))",
+  "correspondence": "The all-horizon statement concerns the independently defined scalar value."
+}

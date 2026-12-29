@@ -1011,3 +1011,6 @@ import Tests.AngleDeterministic
 import Tests.AngleSeedMeasurable
 import Tests.AngleSeedIntegrable
 import Tests.AngleSeedRate
+import Tests.OnlineShorterGame
+import Tests.OnlineEvenScale
+import Tests.OnlineAllHorizons

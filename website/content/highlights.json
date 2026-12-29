@@ -58109,6 +58109,193 @@
       "dependencies": [
         "BanditRLProof.RL.AngularLower.random_angle_rate"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.cost_zero_extension",
+      "title": "Cost under zero continuation",
+      "chapter": "online-shorter-game",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Padding all gradients from index m onward with zeros leaves exactly the prefix cost.",
+      "math": "C_n(P,g',u)=C_m(P,g,u)",
+      "intuition": "Compare the two finite sums using equality of the strict histories.",
+      "why": "Padding a path with zeros preserves its cost. Consequently the chosen policy also meets the same budget and ceiling on every shorter prefix.",
+      "position": "Cost under zero continuation",
+      "proof_idea": "Compare the two finite sums using equality of the strict histories.",
+      "lean_notes": "The equality needs no gradient bound.",
+      "dependencies": [
+        "BanditRL.OnlineLower.real_regret_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.restrict_ceiling",
+      "title": "Restriction of feasible ceilings",
+      "chapter": "online-shorter-game",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A feasible ceiling remains feasible at a shorter horizon with at least the same origin budget.",
+      "math": "S_n(\\epsilon)\\subseteq S_m(\\eta)",
+      "intuition": "Apply the original policy to each zero extension.",
+      "why": "Padding a path with zeros preserves its cost. Consequently the chosen policy also meets the same budget and ceiling on every shorter prefix.",
+      "position": "Restriction of feasible ceilings",
+      "proof_idea": "Apply the original policy to each zero extension.",
+      "lean_notes": "The policy witnesses the origin and comparator constraints together.",
+      "dependencies": [
+        "BanditRL.OnlineLower.cost_zero_extension",
+        "BanditRL.OnlineLower.scalarCeilings"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.scalar_ceiling_nonneg",
+      "title": "Nonnegative ceiling",
+      "chapter": "online-shorter-game",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every feasible ceiling is nonnegative when U and L are nonnegative.",
+      "math": "b\\in S_n(\\epsilon)\\implies b\\ge0",
+      "intuition": "Test the all-zero path against u equal to U.",
+      "why": "Padding a path with zeros preserves its cost. Consequently the chosen policy also meets the same budget and ceiling on every shorter prefix.",
+      "position": "Nonnegative ceiling",
+      "proof_idea": "Test the all-zero path against u equal to U.",
+      "lean_notes": "The zero path remains legal when L vanishes.",
+      "dependencies": [
+        "BanditRL.OnlineLower.scalarCeilings",
+        "BanditRL.OnlineLower.real_regret_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.shorter_value_bounds",
+      "title": "Value between two bounds",
+      "chapter": "online-shorter-game",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The shorter value bounds the longer value from below and the tuned rate bounds it from above.",
+      "math": "V_m(\\eta)\\le V_n(\\epsilon)\\le B_n(\\epsilon)",
+      "intuition": "Use feasible-set inclusion, nonnegativity and the tuned strategy.",
+      "why": "Padding a path with zeros preserves its cost. Consequently the chosen policy also meets the same budget and ceiling on every shorter prefix.",
+      "position": "Value between two bounds",
+      "proof_idea": "Use feasible-set inclusion, nonnegativity and the tuned strategy.",
+      "lean_notes": "The value is an infimum, with no assumption of attainment.",
+      "dependencies": [
+        "BanditRL.OnlineLower.restrict_ceiling",
+        "BanditRL.OnlineLower.scalar_ceiling_nonneg",
+        "BanditRL.OnlineLower.ceiling_attainable",
+        "BanditRL.OnlineLower.scalarValue"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.even_length_ratio",
+      "title": "Length of the even prefix",
+      "chapter": "online-even-scale",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The longest even prefix has asymptotically full relative length.",
+      "math": "\\frac{2\\lfloor n/2\\rfloor}{n}\\longrightarrow1",
+      "intuition": "Squeeze the discarded fraction between zero and 1/n.",
+      "why": "Rounding down to an even number costs at most one round. More generally, a length ratio tending to one also preserves the logarithm and square-root scales asymptotically.",
+      "position": "Length of the even prefix",
+      "proof_idea": "Squeeze the discarded fraction between zero and 1/n.",
+      "lean_notes": "Integer division takes place before converting the length to a real number.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.prefix_log_ratio",
+      "title": "Logarithms of comparable lengths",
+      "chapter": "online-even-scale",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "If the length ratio tends to one, the logarithm ratio does too.",
+      "math": "\\frac{\\log m_n}{\\log n}\\longrightarrow1",
+      "intuition": "Use continuity of log at one and divergence of log n.",
+      "why": "Rounding down to an even number costs at most one round. More generally, a length ratio tending to one also preserves the logarithm and square-root scales asymptotically.",
+      "position": "Logarithms of comparable lengths",
+      "proof_idea": "Use continuity of log at one and divergence of log n.",
+      "lean_notes": "The proof works on a tail where the relevant arguments are positive.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.prefix_scale_ratio",
+      "title": "Root scale of comparable lengths",
+      "chapter": "online-even-scale",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The square-root scales have ratio tending to one.",
+      "math": "\\frac{s(m_n)}{s(n)}\\longrightarrow1",
+      "intuition": "Take a square root after multiplying the two ratios.",
+      "why": "Rounding down to an even number costs at most one round. More generally, a length ratio tending to one also preserves the logarithm and square-root scales asymptotically.",
+      "position": "Root scale of comparable lengths",
+      "proof_idea": "Take a square root after multiplying the two ratios.",
+      "lean_notes": "The scale is √(n log n).",
+      "dependencies": [
+        "BanditRL.OnlineLower.prefix_log_ratio"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.shorter_even_value_limit",
+      "title": "Fixed budget at the shorter length",
+      "chapter": "online-all-horizons",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The value at the even prefix divided by the full scale tends to one for every fixed positive budget.",
+      "math": "\\frac{V_{e_n}(K)}{D_n}\\longrightarrow1",
+      "intuition": "Compose the even limit with integer division and use the root-scale ratio.",
+      "why": "A fixed larger budget on the shorter even game gives a lower comparison. The full-horizon upper strategy uses the actual budget. The two bounds agree to first order even if the budgets never converge.",
+      "position": "Fixed budget at the shorter length",
+      "proof_idea": "Compose the even limit with integer division and use the root-scale ratio.",
+      "lean_notes": "The scale in the conclusion uses n.",
+      "dependencies": [
+        "BanditRL.OnlineLower.scalar_value_limit",
+        "BanditRL.OnlineLower.even_length_ratio",
+        "BanditRL.OnlineLower.prefix_scale_ratio"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.scalar_value_all",
+      "title": "All integer horizons",
+      "chapter": "online-all-horizons",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The scalar value divided by UL√(n log n) tends to one over all natural horizons.",
+      "math": "\\frac{V_n(\\epsilon_n)}{D_n}\\longrightarrow1",
+      "intuition": "Squeeze between the shorter value at K₂ and the full tuned rate.",
+      "why": "A fixed larger budget on the shorter even game gives a lower comparison. The full-horizon upper strategy uses the actual budget. The two bounds agree to first order even if the budgets never converge.",
+      "position": "All integer horizons",
+      "proof_idea": "Squeeze between the shorter value at K₂ and the full tuned rate.",
+      "lean_notes": "There is no assumption that εₙ converges or that the infimum is attained.",
+      "dependencies": [
+        "BanditRL.OnlineLower.shorter_value_bounds",
+        "BanditRL.OnlineLower.shorter_even_value_limit",
+        "BanditRL.OnlineLower.tuned_limit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLower.scalar_value_all_rescaled",
+      "title": "Alternative normalization",
+      "chapter": "online-all-horizons",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Using Qₙ in the denominator gives the limit √2 for the same values.",
+      "math": "\\frac{V_n(\\epsilon_n)}{Q_n}\\longrightarrow\\sqrt2",
+      "intuition": "Apply the comparison of the two normalizations to the first limit.",
+      "why": "A fixed larger budget on the shorter even game gives a lower comparison. The full-horizon upper strategy uses the actual budget. The two bounds agree to first order even if the budgets never converge.",
+      "position": "Alternative normalization",
+      "proof_idea": "Apply the comparison of the two normalizations to the first limit.",
+      "lean_notes": "The factor five and the budget are inside the logarithm in Qₙ.",
+      "dependencies": [
+        "BanditRL.OnlineLower.scalar_value_all",
+        "BanditRL.OnlineLower.rescale_comparison",
+        "BanditRL.OnlineLower.comparisonScale"
+      ]
     }
   ]
 }

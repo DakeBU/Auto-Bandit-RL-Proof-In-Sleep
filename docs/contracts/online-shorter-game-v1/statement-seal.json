@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar comparison using zero continuation of a scalar game, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A deterministic scalar policy for horizon n acts on past gradients only. On every path with absolute gradients at most L, it must meet the terminal budget ε against zero and one ceiling b against every comparator of magnitude U.",
+    "Every legal prefix admits a legal zero extension when L is nonnegative."
+  ],
+  "representation": [
+    "The policy can depend on the full horizon. The prefix argument does not construct one policy that optimizes every horizon.",
+    "For each feasible b a single policy works on every path and at both comparator signs."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.cost_zero_extension": {
+      "header": "theorem cost_zero_extension (P : LinearPolicy (E := ℝ)) (g : ℕ → ℝ) (u : ℝ)\n    (m n : ℕ) (hm : m ≤ n) :\n    linearCost P (fun i => if i < m then g i else 0) u n = linearCost P g u m",
+      "sha256": "8f9486db28305c9ef3a5e53f2a27af2399758141572c9ee8d6d3f52aee992edb"
+    },
+    "BanditRL.OnlineLower.restrict_ceiling": {
+      "header": "theorem restrict_ceiling (m n : ℕ) (hm : m ≤ n) (U L ε η : ℝ) (hL : 0 ≤ L) (he : ε ≤ η) :\n    scalarCeilings n U L ε ⊆ scalarCeilings m U L η",
+      "sha256": "8186df4d42137e28daedb58e4ac12631a35ba96b806111cf95a873737605d6bd"
+    },
+    "BanditRL.OnlineLower.scalar_ceiling_nonneg": {
+      "header": "theorem scalar_ceiling_nonneg (n : ℕ) (U L ε : ℝ) (hU : 0 ≤ U) (hL : 0 ≤ L)\n    (b : ℝ) (hb : b ∈ scalarCeilings n U L ε) : 0 ≤ b",
+      "sha256": "f4f40dc6d1b21bc06e2ffe2dc142a9dc1d03260a0e99168dc18557eebb174bda"
+    },
+    "BanditRL.OnlineLower.shorter_value_bounds": {
+      "header": "theorem shorter_value_bounds (m n : ℕ) (hm : m ≤ n) (hn : 1 < n)\n    (U L ε η : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε) (hle : ε ≤ η) :\n    scalarValue m U L η ≤ scalarValue n U L ε ∧ scalarValue n U L ε ≤ tunedRate n U L ε",
+      "sha256": "0fbf3f4288e441297230c3fc67c0cbb44748842bd2226402e2ef291977308364"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineShorterGame.lean": "85ef0241a63d12d5dc3466f6478baa8e1c1cafbc229e76d09586bb48f1d9299c"
+  },
+  "blind_packet_sha256": "cf0cc05c7a35c302b98ffca9f7c2f9f5995cf6658efe47bc4678b02dda603df0",
+  "packet_digests": [
+    "cf0cc05c7a35c302b98ffca9f7c2f9f5995cf6658efe47bc4678b02dda603df0"
+  ],
+  "reviewed_statement": "theorem cost_zero_extension (P : LinearPolicy (E := ℝ)) (g : ℕ → ℝ) (u : ℝ)\n    (m n : ℕ) (hm : m ≤ n) :\n    linearCost P (fun i => if i < m then g i else 0) u n = linearCost P g u m\n\ntheorem restrict_ceiling (m n : ℕ) (hm : m ≤ n) (U L ε η : ℝ) (hL : 0 ≤ L) (he : ε ≤ η) :\n    scalarCeilings n U L ε ⊆ scalarCeilings m U L η\n\ntheorem scalar_ceiling_nonneg (n : ℕ) (U L ε : ℝ) (hU : 0 ≤ U) (hL : 0 ≤ L)\n    (b : ℝ) (hb : b ∈ scalarCeilings n U L ε) : 0 ≤ b\n\ntheorem shorter_value_bounds (m n : ℕ) (hm : m ≤ n) (hn : 1 < n)\n    (U L ε η : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε) (hle : ε ≤ η) :\n    scalarValue m U L η ≤ scalarValue n U L ε ∧ scalarValue n U L ε ≤ tunedRate n U L ε",
+  "correspondence": "The value comparison concerns the defined scalar game."
+}

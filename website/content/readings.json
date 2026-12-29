@@ -167835,6 +167835,651 @@
           "sections": "The decision set and the linear reward model"
         }
       ]
+    },
+    {
+      "slug": "online-shorter-game",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar comparison using zero continuation of a scalar game"
+      },
+      "notation": [
+        {
+          "term": "Cₙ(u)",
+          "meaning": "Regret of a fixed policy and path against u."
+        },
+        {
+          "term": "Sₙ(ε)",
+          "meaning": "Set of feasible ceilings for fixed U and L."
+        },
+        {
+          "term": "Vₙ(ε)",
+          "meaning": "Infimum of Sₙ(ε)."
+        },
+        {
+          "term": "η",
+          "meaning": "Origin budget allowed in the shorter game."
+        }
+      ],
+      "algorithm": {
+        "title": "Extend a path without changing the cost",
+        "kind": "zero continuation of a scalar game",
+        "steps": [
+          {
+            "title": "Keep the first m gradients",
+            "detail": "For m at most n, leave each earlier gradient unchanged.",
+            "math": "g'_i=g_i\\quad(i<m)",
+            "fallback": "The earlier actions agree because the policy sees only the strict past."
+          },
+          {
+            "title": "Set later gradients to zero",
+            "detail": "Every subsequent cost term vanishes.",
+            "math": "g'_i(P_i-u)=0\\quad(i\\ge m)",
+            "fallback": "The actions themselves can still change."
+          },
+          {
+            "title": "Use the horizon guarantee",
+            "detail": "A legal prefix has a legal extension when L is nonnegative.",
+            "math": "C_n(P,g',u)=C_m(P,g,u)",
+            "fallback": "The same policy meets its original budget at each prefix."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.cost_zero_extension",
+        "BanditRL.OnlineLower.restrict_ceiling",
+        "BanditRL.OnlineLower.scalar_ceiling_nonneg",
+        "BanditRL.OnlineLower.shorter_value_bounds"
+      ],
+      "source_theorems": [
+        {
+          "label": "Cost under zero continuation",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "C_n(P,g',u)=C_m(P,g,u)",
+          "fallback": "Padding all gradients from index m onward with zeros leaves exactly the prefix cost.",
+          "plain": "Padding all gradients from index m onward with zeros leaves exactly the prefix cost.",
+          "relationship": "Compare the two finite sums using equality of the strict histories.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic scalar policy for horizon n acts on past gradients only. On every path with absolute gradients at most L, it must meet the terminal budget ε against zero and one ceiling b against every comparator of magnitude U.",
+            "assumptions": "Use a deterministic causal scalar policy and m ≤ n.",
+            "parameters": "The path and the real comparator are arbitrary.",
+            "guarantee": "Padding all gradients from index m onward with zeros leaves exactly the prefix cost.",
+            "evaluation": "In which direction does the inclusion of feasible ceilings go?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality needs no gradient bound."
+          }
+        },
+        {
+          "label": "Restriction of feasible ceilings",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "S_n(\\epsilon)\\subseteq S_m(\\eta)",
+          "fallback": "A feasible ceiling remains feasible at a shorter horizon with at least the same origin budget.",
+          "plain": "A feasible ceiling remains feasible at a shorter horizon with at least the same origin budget.",
+          "relationship": "Apply the original policy to each zero extension.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic scalar policy for horizon n acts on past gradients only. On every path with absolute gradients at most L, it must meet the terminal budget ε against zero and one ceiling b against every comparator of magnitude U.",
+            "assumptions": "Require m ≤ n, L ≥ 0 and ε ≤ η.",
+            "parameters": "Both games use the same U and L.",
+            "guarantee": "A feasible ceiling remains feasible at a shorter horizon with at least the same origin budget.",
+            "evaluation": "In which direction does the inclusion of feasible ceilings go?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy witnesses the origin and comparator constraints together."
+          }
+        },
+        {
+          "label": "Nonnegative ceiling",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "b\\in S_n(\\epsilon)\\implies b\\ge0",
+          "fallback": "Every feasible ceiling is nonnegative when U and L are nonnegative.",
+          "plain": "Every feasible ceiling is nonnegative when U and L are nonnegative.",
+          "relationship": "Test the all-zero path against u equal to U.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic scalar policy for horizon n acts on past gradients only. On every path with absolute gradients at most L, it must meet the terminal budget ε against zero and one ceiling b against every comparator of magnitude U.",
+            "assumptions": "Assume U ≥ 0, L ≥ 0 and feasibility of b.",
+            "parameters": "The horizon and origin budget are arbitrary.",
+            "guarantee": "Every feasible ceiling is nonnegative when U and L are nonnegative.",
+            "evaluation": "In which direction does the inclusion of feasible ceilings go?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The zero path remains legal when L vanishes."
+          }
+        },
+        {
+          "label": "Value between two bounds",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "V_m(\\eta)\\le V_n(\\epsilon)\\le B_n(\\epsilon)",
+          "fallback": "The shorter value bounds the longer value from below and the tuned rate bounds it from above.",
+          "plain": "The shorter value bounds the longer value from below and the tuned rate bounds it from above.",
+          "relationship": "Use feasible-set inclusion, nonnegativity and the tuned strategy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A deterministic scalar policy for horizon n acts on past gradients only. On every path with absolute gradients at most L, it must meet the terminal budget ε against zero and one ceiling b against every comparator of magnitude U.",
+            "assumptions": "Require n > 1, m ≤ n, U > 0, L > 0 and 0 < ε ≤ η.",
+            "parameters": "The tuned rate uses the full horizon n.",
+            "guarantee": "The shorter value bounds the longer value from below and the tuned rate bounds it from above.",
+            "evaluation": "In which direction does the inclusion of feasible ceilings go?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The value is an infimum, with no assumption of attainment."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A policy that sums past gradients",
+        "intro": "Use gradients 2, 0, 0 and comparator −3.",
+        "steps": [
+          {
+            "title": "Start from the empty sum",
+            "detail": "The first action is zero.",
+            "math": "2(0-(-3))=6",
+            "fallback": "The entire first-round cost is six."
+          },
+          {
+            "title": "Update the action",
+            "detail": "The cumulative sum of past gradients is now two.",
+            "math": "P_1=P_2=2",
+            "fallback": "The actions have changed from the initial value."
+          },
+          {
+            "title": "Finish with zero gradients",
+            "detail": "Each remaining factor multiplying the distance is zero.",
+            "math": "C_3(-3)=6+0+0=C_1(-3)",
+            "fallback": "The three-round cost equals the one-round cost."
+          }
+        ],
+        "takeaway": "A zero gradient removes a cost term even when the action is nonzero.",
+        "boundary": "The argument preserves the budget ε chosen for horizon n. It gives no automatic improvement to a smaller budget prescribed for a prefix."
+      },
+      "proof_bridge": {
+        "title": "Compare feasible sets before infima",
+        "summary": "For the value bound take n greater than one and U, L and ε positive.",
+        "steps": [
+          {
+            "title": "Reuse a feasible policy",
+            "detail": "At the shorter horizon allow at least the original budget.",
+            "math": "S_n(\\epsilon)\\subseteq S_m(\\eta)\\quad(\\eta\\ge\\epsilon)",
+            "fallback": "Both comparator guarantees use the very same policy."
+          },
+          {
+            "title": "Check lower and upper bounds",
+            "detail": "The zero path forces b nonnegative. The tuned exponential rule supplies a feasible bound Bₙ.",
+            "math": "0\\le b,\\qquad B_n(\\epsilon)\\in S_n(\\epsilon)",
+            "fallback": "The sets used here are nonempty and bounded below."
+          },
+          {
+            "title": "Take the infima",
+            "detail": "A larger feasible set has a weakly smaller infimum.",
+            "math": "V_m(\\eta)\\le V_n(\\epsilon)\\le B_n(\\epsilon)",
+            "fallback": "This comparison requires no minimizing policy."
+          }
+        ],
+        "boundary": "The policy can depend on the full horizon. The prefix argument does not construct one policy that optimizes every horizon."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "Even horizon and window assumptions for the finite lower bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-even-scale",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar comparison using the logarithmic scale of an even prefix"
+      },
+      "notation": [
+        {
+          "term": "mₙ",
+          "meaning": "Index used in a comparison."
+        },
+        {
+          "term": "eₙ",
+          "meaning": "Largest even integer at most n."
+        },
+        {
+          "term": "s(n)",
+          "meaning": "Square root of n times its natural logarithm, with both inside the root."
+        },
+        {
+          "term": "qₙ",
+          "meaning": "Ratio mₙ/n for positive n."
+        }
+      ],
+      "algorithm": {
+        "title": "Count the discarded rounds",
+        "kind": "the logarithmic scale of an even prefix",
+        "steps": [
+          {
+            "title": "Take the even prefix",
+            "detail": "Integer division gives the number of complete pairs.",
+            "math": "e_n=2\\lfloor n/2\\rfloor",
+            "fallback": "Either all rounds remain or exactly one is lost."
+          },
+          {
+            "title": "Bound the relative loss",
+            "detail": "For n positive, divide the rounding error by n.",
+            "math": "0\\le1-e_n/n\\le1/n",
+            "fallback": "Even and odd horizons obey the same estimate."
+          },
+          {
+            "title": "Take the limit",
+            "detail": "The upper error bound tends to zero.",
+            "math": "e_n/n\\longrightarrow1",
+            "fallback": "The shorter length grows without bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.even_length_ratio",
+        "BanditRL.OnlineLower.prefix_log_ratio",
+        "BanditRL.OnlineLower.prefix_scale_ratio"
+      ],
+      "source_theorems": [
+        {
+          "label": "Length of the even prefix",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\frac{2\\lfloor n/2\\rfloor}{n}\\longrightarrow1",
+          "fallback": "The longest even prefix has asymptotically full relative length.",
+          "plain": "The longest even prefix has asymptotically full relative length.",
+          "relationship": "Squeeze the discarded fraction between zero and 1/n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For each natural n choose a natural index mₙ. We compare the factors √(mₙ log mₙ) and √(n log n) as n tends to infinity. The main example uses the longest even prefix.",
+            "assumptions": "Consider natural horizons tending to infinity.",
+            "parameters": "The numerator uses twice the integer quotient by two.",
+            "guarantee": "The longest even prefix has asymptotically full relative length.",
+            "evaluation": "Why is the original horizon allowed in the denominator of a bound on a shorter game?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Integer division takes place before converting the length to a real number."
+          }
+        },
+        {
+          "label": "Logarithms of comparable lengths",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\frac{\\log m_n}{\\log n}\\longrightarrow1",
+          "fallback": "If the length ratio tends to one, the logarithm ratio does too.",
+          "plain": "If the length ratio tends to one, the logarithm ratio does too.",
+          "relationship": "Use continuity of log at one and divergence of log n.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For each natural n choose a natural index mₙ. We compare the factors √(mₙ log mₙ) and √(n log n) as n tends to infinity. The main example uses the longest even prefix.",
+            "assumptions": "Assume mₙ/n tends to one.",
+            "parameters": "The map n ↦ mₙ takes natural values.",
+            "guarantee": "If the length ratio tends to one, the logarithm ratio does too.",
+            "evaluation": "Why is the original horizon allowed in the denominator of a bound on a shorter game?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof works on a tail where the relevant arguments are positive."
+          }
+        },
+        {
+          "label": "Root scale of comparable lengths",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\frac{s(m_n)}{s(n)}\\longrightarrow1",
+          "fallback": "The square-root scales have ratio tending to one.",
+          "plain": "The square-root scales have ratio tending to one.",
+          "relationship": "Take a square root after multiplying the two ratios.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For each natural n choose a natural index mₙ. We compare the factors √(mₙ log mₙ) and √(n log n) as n tends to infinity. The main example uses the longest even prefix.",
+            "assumptions": "Assume mₙ/n tends to one.",
+            "parameters": "The sequence mₙ can lie above or below n.",
+            "guarantee": "The square-root scales have ratio tending to one.",
+            "evaluation": "Why is the original horizon allowed in the denominator of a bound on a shorter game?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scale is √(n log n)."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An index that can be longer",
+        "intro": "To isolate the scale argument, choose mₙ equal to n + 1.",
+        "steps": [
+          {
+            "title": "Compare the lengths",
+            "detail": "The relative excess is one over n.",
+            "math": "q_n=1+1/n",
+            "fallback": "The ratio still tends to one."
+          },
+          {
+            "title": "Compare the logarithms",
+            "detail": "For n greater than one, expand the logarithm of the product.",
+            "math": "\\frac{\\log(n+1)}{\\log n}=1+\\frac{\\log q_n}{\\log n}",
+            "fallback": "The second summand tends to zero."
+          },
+          {
+            "title": "Compare the square roots",
+            "detail": "Both ratios under the root tend to one.",
+            "math": "s(n+1)/s(n)\\longrightarrow1",
+            "fallback": "The proof of scale equivalence needs no order between the indices."
+          }
+        ],
+        "takeaway": "This example tests the hypothesis on the ratio alone.",
+        "boundary": "The game restriction argument still needs the shorter length to be at most n."
+      },
+      "proof_bridge": {
+        "title": "Track the logarithm before taking the root",
+        "summary": "Suppose mₙ/n tends to one. All quotients below may be evaluated at sufficiently large n.",
+        "steps": [
+          {
+            "title": "Establish the eventual domain",
+            "detail": "The ratio is eventually above one half.",
+            "math": "m_n>n/2>1",
+            "fallback": "Both logarithms and the denominator scale are then positive."
+          },
+          {
+            "title": "Split the log ratio",
+            "detail": "The logarithm of qₙ tends to zero while log n grows without bound.",
+            "math": "\\frac{\\log m_n}{\\log n}=1+\\frac{\\log q_n}{\\log n}",
+            "fallback": "The log ratio tends to one."
+          },
+          {
+            "title": "Combine by continuity",
+            "detail": "Multiply the length and log ratios and take the nonnegative square root.",
+            "math": "\\frac{s(m_n)}{s(n)}=\\sqrt{q_n\\frac{\\log m_n}{\\log n}}",
+            "fallback": "The resulting limit is one."
+          }
+        ],
+        "boundary": "The scale identity is used eventually. It gives no positive denominator at horizons zero or one."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "Even horizon and window assumptions for the finite lower bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
+    },
+    {
+      "slug": "online-all-horizons",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 58 / PDF p. 70",
+        "pdf_page": 70,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 5.9, independent scalar comparison using the scalar value over all horizons"
+      },
+      "notation": [
+        {
+          "term": "eₙ",
+          "meaning": "Longest even prefix of n."
+        },
+        {
+          "term": "K₁,K₂",
+          "meaning": "Fixed bounds with 0 < K₁ ≤ εₙ ≤ K₂ for all n."
+        },
+        {
+          "term": "Dₙ",
+          "meaning": "First scale UL√(n log n)."
+        },
+        {
+          "term": "Qₙ",
+          "meaning": "Scale UL√(n log(√n UL/(5εₙ)))."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the values at two lengths",
+        "kind": "the scalar value over all horizons",
+        "steps": [
+          {
+            "title": "Choose a common shorter budget",
+            "detail": "For n greater than one, a zero extension transfers each full-horizon ceiling to the shorter game.",
+            "math": "V_{e_n}(K_2)\\le V_n(\\epsilon_n)",
+            "fallback": "The shorter budget must allow the original budget."
+          },
+          {
+            "title": "Use the full-horizon upper rule",
+            "detail": "For n greater than one the tuned rate Bₙ is feasible.",
+            "math": "V_n(\\epsilon_n)\\le B_n(\\epsilon_n)",
+            "fallback": "This comparison uses εₙ itself."
+          },
+          {
+            "title": "Divide by a common scale",
+            "detail": "Both outside terms divided by Dₙ tend to one.",
+            "math": "V_n(\\epsilon_n)/D_n\\longrightarrow1",
+            "fallback": "The same denominator uses n on both sides of the squeeze."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLower.shorter_even_value_limit",
+        "BanditRL.OnlineLower.scalar_value_all",
+        "BanditRL.OnlineLower.scalar_value_all_rescaled"
+      ],
+      "source_theorems": [
+        {
+          "label": "Fixed budget at the shorter length",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\frac{V_{e_n}(K)}{D_n}\\longrightarrow1",
+          "fallback": "The value at the even prefix divided by the full scale tends to one for every fixed positive budget.",
+          "plain": "The value at the even prefix divided by the full scale tends to one for every fixed positive budget.",
+          "relationship": "Compose the even limit with integer division and use the root-scale ratio.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive U and L. At each known horizon n a single deterministic scalar policy must meet the origin budget εₙ and a common ceiling against ±U on every legal path. Vₙ is the infimum of feasible ceilings at that horizon.",
+            "assumptions": "Take U, L and K strictly positive.",
+            "parameters": "The budget K is constant in n.",
+            "guarantee": "The value at the even prefix divided by the full scale tends to one for every fixed positive budget.",
+            "evaluation": "How does the choice of normalization affect the limiting constant?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The scale in the conclusion uses n."
+          }
+        },
+        {
+          "label": "All integer horizons",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\frac{V_n(\\epsilon_n)}{D_n}\\longrightarrow1",
+          "fallback": "The scalar value divided by UL√(n log n) tends to one over all natural horizons.",
+          "plain": "The scalar value divided by UL√(n log n) tends to one over all natural horizons.",
+          "relationship": "Squeeze between the shorter value at K₂ and the full tuned rate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive U and L. At each known horizon n a single deterministic scalar policy must meet the origin budget εₙ and a common ceiling against ±U on every legal path. Vₙ is the infimum of feasible ceilings at that horizon.",
+            "assumptions": "Assume U, L positive and 0 < K₁ ≤ εₙ ≤ K₂ for every n.",
+            "parameters": "The comparator magnitude and the two budget bounds are fixed.",
+            "guarantee": "The scalar value divided by UL√(n log n) tends to one over all natural horizons.",
+            "evaluation": "How does the choice of normalization affect the limiting constant?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no assumption that εₙ converges or that the infimum is attained."
+          }
+        },
+        {
+          "label": "Alternative normalization",
+          "pages": "printed 58 / PDF 70",
+          "pdf_page": 70,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=70",
+          "math": "\\frac{V_n(\\epsilon_n)}{Q_n}\\longrightarrow\\sqrt2",
+          "fallback": "Using Qₙ in the denominator gives the limit √2 for the same values.",
+          "plain": "Using Qₙ in the denominator gives the limit √2 for the same values.",
+          "relationship": "Apply the comparison of the two normalizations to the first limit.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix positive U and L. At each known horizon n a single deterministic scalar policy must meet the origin budget εₙ and a common ceiling against ±U on every legal path. Vₙ is the infimum of feasible ceilings at that horizon.",
+            "assumptions": "Assume U, L positive and 0 < K₁ ≤ εₙ ≤ K₂ for all n.",
+            "parameters": "The budget is evaluated at the full horizon.",
+            "guarantee": "Using Qₙ in the denominator gives the limit √2 for the same values.",
+            "evaluation": "How does the choice of normalization affect the limiting constant?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The factor five and the budget are inside the logarithm in Qₙ."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Alternating allowances",
+        "intro": "Use U equal to two and L equal to three. Set the budget to one at even horizons and three at odd horizons.",
+        "steps": [
+          {
+            "title": "Inspect a single odd horizon",
+            "detail": "Five rounds allow budget three. The preceding even horizon would ordinarily allow one.",
+            "math": "\\epsilon_5=3,\\quad\\epsilon_4=1",
+            "fallback": "Using one at the shorter horizon would tighten the constraint."
+          },
+          {
+            "title": "Select the safe comparison",
+            "detail": "Use the upper budget three in the shorter game.",
+            "math": "V_4(3)\\le V_5(3)",
+            "fallback": "A five-round policy can be restricted with the same budget three."
+          },
+          {
+            "title": "Apply the uniform bounds",
+            "detail": "Both allowances belong to the same fixed interval.",
+            "math": "1\\le\\epsilon_n\\le3",
+            "fallback": "The two limits hold along the whole sequence of natural horizons."
+          }
+        ],
+        "takeaway": "The shorter comparison can use a budget different from the one in the original sequence at that shorter length.",
+        "boundary": "The argument requires a common strictly positive lower bound and a finite upper bound."
+      },
+      "proof_bridge": {
+        "title": "Rescale the even result and then the full value",
+        "summary": "The even-prefix limit uses a fixed positive K, chosen as K₂ in the squeeze.",
+        "steps": [
+          {
+            "title": "Change the even denominator",
+            "detail": "The even result and the scale ratio both tend to one.",
+            "math": "\\frac{V_{e_n}(K)}{D_{e_n}}\\frac{D_{e_n}}{D_n}\\to1",
+            "fallback": "The cancellation is valid for all sufficiently large horizons."
+          },
+          {
+            "title": "Compare the logarithms",
+            "detail": "The budget bounds keep the correction uniformly bounded.",
+            "math": "\\log\\frac{\\sqrt n\\,UL}{5\\epsilon_n}=\\tfrac12\\log n+O(1)",
+            "fallback": "The logarithm on the left is eventually positive."
+          },
+          {
+            "title": "Change the full denominator",
+            "detail": "Multiply the full value ratio by Dₙ/Qₙ, which tends to √2.",
+            "math": "\\frac{V_n(\\epsilon_n)}{Q_n}\\longrightarrow\\sqrt2",
+            "fallback": "The same scalar value appears in both limits."
+          }
+        ],
+        "boundary": "The comparison uses a known horizon and a prescribed magnitude. The finite lower bound on page 56 retains its parity and window requirements. Remark 5.9 does not specify the alternative scale Qₙ."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 56 / PDF p. 68",
+          "pdf_page": 68,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=68",
+          "sections": "Even horizon and window assumptions for the finite lower bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 57 / PDF p. 69",
+          "pdf_page": 69,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=69",
+          "sections": "The finite lower bound and its normalization"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 59 / PDF p. 71",
+          "pdf_page": 71,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=71",
+          "sections": "Historical discussion of matching upper bounds"
+        }
+      ]
     }
   ]
 }

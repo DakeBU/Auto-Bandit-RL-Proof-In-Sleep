@@ -1624,3 +1624,6 @@ import BanditRLProof.RL.AngleDeterministic
 import BanditRLProof.RL.AngleSeedMeasurable
 import BanditRLProof.RL.AngleSeedIntegrable
 import BanditRLProof.RL.AngleSeedRate
+import BanditRLProof.OnlineShorterGame
+import BanditRLProof.OnlineEvenScale
+import BanditRLProof.OnlineAllHorizons
