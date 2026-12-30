@@ -43,6 +43,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-support-cut", "online-ridge-loss", "online-twin-bowl", "online-observed-action",
     "online-known-penalty", "online-shrinkage", "online-threshold-minimum", "online-sparse-leader",
     "online-loss-curvature", "online-exact-decisions", "online-exact-stability", "online-exact-bounds",
+    "online-quadratic-trace", "online-quadratic-transfer", "online-weighted-projection", "online-quadratic-leader",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6945,6 +6946,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-exact-bounds", (
                 "corollary_7_25", "exact_logarithm", "affine_zero_curvature",
                 "zero_start_failure",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_quadraticfeedback_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-quadratic-trace", (
+                "quad_objective", "algorithm_7_5", "quad_past",
+                "quad_append", "quadLoss", "quadTrace",
+            )),
+            ("online-quadratic-transfer", (
+                "quad_gap", "quad_transfer", "quad_chord",
+                "quad_tangent",
+            )),
+            ("online-weighted-projection", (
+                "quad_expand", "quad_square", "quad_order",
+                "equation_7_9", "quadCenter",
+            )),
+            ("online-quadratic-leader", (
+                "quad_generate", "quad_family", "quad_regret",
+                "quad_empty_penalty",
             )),
         ):
             chapter = "teaching:" + slug

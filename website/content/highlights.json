@@ -67302,6 +67302,316 @@
       "dependencies": [
         "BanditRL.OnlineLearning.Leader.empty_choices"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_objective",
+      "title": "Write the real objective",
+      "chapter": "online-quadratic-trace",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The extended objective is the embedding of the displayed real sum.",
+      "math": "H_t(z)=\\psi_t(z)+\\sum_{i<t}q_i(z)",
+      "intuition": "Move the real embedding through the finite sum.",
+      "why": "Minimize the current penalty plus the earlier models built at the points actually played. Pay the loss, select a support and use the known modulus to form the next model.",
+      "position": "Write the real objective",
+      "proof_idea": "Move the real embedding through the finite sum.",
+      "lean_notes": "Each model has a real value.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quadLoss",
+        "BanditRL.OnlineLearning.Leader.obj",
+        "BanditRL.OnlineLearning.Leader.sum_cast"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.algorithm_7_5",
+      "title": "Read Algorithm 7.5",
+      "chapter": "online-quadratic-trace",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "A legal run makes a feasible minimizing choice each round and uses a global support of the actual loss at that point.",
+      "math": "x_t\\in\\arg\\min_V H_t,\\quad g_t\\in\\partial\\ell_t(x_t)",
+      "intuition": "Separate feasibility from comparison of objective values.",
+      "why": "Minimize the current penalty plus the earlier models built at the points actually played. Pay the loss, select a support and use the known modulus to form the next model.",
+      "position": "Read Algorithm 7.5",
+      "proof_idea": "Separate feasibility from comparison of objective values.",
+      "lean_notes": "The formal relation records the inequality for a support. The source provides finite values at feasible points.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quad_objective",
+        "BanditRL.OnlineLearning.Leader.quadTrace",
+        "BanditRL.OnlineLearning.Leader.play"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_past",
+      "title": "Identify the available points",
+      "chapter": "online-quadratic-trace",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Matching earlier points, supports and moduli and equal current penalties on V give the same set of minimizers.",
+      "math": "\\arg\\min_V H_t=\\arg\\min_V H'_t",
+      "intuition": "Compare each term at two feasible candidates.",
+      "why": "Minimize the current penalty plus the earlier models built at the points actually played. Pay the loss, select a support and use the known modulus to form the next model.",
+      "position": "Identify the available points",
+      "proof_idea": "Compare each term at two feasible candidates.",
+      "lean_notes": "The sets can both be empty.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.quadLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_append",
+      "title": "Extend a run",
+      "chapter": "online-quadratic-trace",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Append a minimizing point and a support there without changing past choices.",
+      "math": "(x_t,g_t)\\gets(z,L)",
+      "intuition": "Update only the current entries in the two sequences.",
+      "why": "Minimize the current penalty plus the earlier models built at the points actually played. Pay the loss, select a support and use the known modulus to form the next model.",
+      "position": "Extend a run",
+      "proof_idea": "Update only the current entries in the two sequences.",
+      "lean_notes": "This step needs an available minimizer.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quad_past",
+        "BanditRL.OnlineLearning.Leader.quadTrace"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_gap",
+      "title": "Subtract the strong support",
+      "chapter": "online-quadratic-transfer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A strong support lower bound at the comparator yields an upper bound for the actual loss gap.",
+      "math": "\\Delta_t\\le g_t(x_t-u)-\\tfrac{\\mu_t}2\\|x_t-u\\|^2",
+      "intuition": "Reverse the displacement in the linear term and use symmetry of the norm.",
+      "why": "The model keeps the entire curvature deduction in the one-round comparison. In Euclidean geometry it also inherits the stated modulus.",
+      "position": "Subtract the strong support",
+      "proof_idea": "Reverse the displacement in the linear term and use symmetry of the norm.",
+      "lean_notes": "Both values are finite on the comparison set.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.stronglyConvex_support_growth",
+        "BanditRL.OnlineConvex.normCurvature"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_transfer",
+      "title": "Sum the comparisons",
+      "chapter": "online-quadratic-transfer",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Actual regret is at most model regret along the same trajectory.",
+      "math": "R_T(\\ell,u)\\le R_T(q,u)",
+      "intuition": "Write each difference of two sums as a sum of differences.",
+      "why": "The model keeps the entire curvature deduction in the one-round comparison. In Euclidean geometry it also inherits the stated modulus.",
+      "position": "Sum the comparisons",
+      "proof_idea": "Write each difference of two sums as a sum of differences.",
+      "lean_notes": "The regularizers may vary by round.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quad_gap",
+        "BanditRL.OnlineLearning.Leader.quadTrace",
+        "BanditRL.OnlineLearning.Leader.quadLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_chord",
+      "title": "Check the model curvature",
+      "chapter": "online-quadratic-transfer",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The model inherits the required curvature in a real inner product space.",
+      "math": "q_t\\ \\text{is}\\ \\mu_t\\text{-strongly convex on }V",
+      "intuition": "Scale the chord inequality of a translated half squared norm.",
+      "why": "The model keeps the entire curvature deduction in the one-round comparison. In Euclidean geometry it also inherits the stated modulus.",
+      "position": "Check the model curvature",
+      "proof_idea": "Scale the chord inequality of a translated half squared norm.",
+      "lean_notes": "This argument includes the zero modulus.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.distance_curvature",
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_tangent",
+      "title": "Keep the exact remainder",
+      "chapter": "online-quadratic-transfer",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Expansion with the displayed linear term gives a quadratic remainder at every point.",
+      "math": "\\begin{aligned}q_t(u)-q_t(y)&=L_t(y)[u-y]\\\\&+\\tfrac{\\mu_t}2\\|u-y\\|^2\\end{aligned}",
+      "intuition": "Split the displacement at y and expand its squared norm.",
+      "why": "The model keeps the entire curvature deduction in the one-round comparison. In Euclidean geometry it also inherits the stated modulus.",
+      "position": "Keep the exact remainder",
+      "proof_idea": "Split the displacement at y and expand its squared norm.",
+      "lean_notes": "The algebraic equality holds for every real coefficient.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quadLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_expand",
+      "title": "Collect the linear term",
+      "chapter": "online-weighted-projection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Expanding the quadratic history gives a single scalar, a vector and a constant.",
+      "math": "H_t(z)=\\tfrac{A_t}2\\|z\\|^2-\\langle B_t,z\\rangle+C_t",
+      "intuition": "Use the inner product to evaluate each representing vector.",
+      "why": "Every past center is weighted by its modulus. Subtract each observed slope once, then divide by the past total and project.",
+      "position": "Collect the linear term",
+      "proof_idea": "Use the inner product to evaluate each representing vector.",
+      "lean_notes": "Here H denotes the history with zero regularizer.",
+      "dependencies": [
+        "BanditRL.OnlineKTRate.vec"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_square",
+      "title": "Complete the weighted square",
+      "chapter": "online-weighted-projection",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The center is the weighted sum of past points less the sum of slope vectors, divided by the past total.",
+      "math": "H_t(z)=\\tfrac{A_t}2(\\|c_t-z\\|^2-\\|c_t\\|^2)+C_t",
+      "intuition": "Multiply the center by the total to recover the vector in the cross term.",
+      "why": "Every past center is weighted by its modulus. Subtract each observed slope once, then divide by the past total and project.",
+      "position": "Complete the weighted square",
+      "proof_idea": "Multiply the center by the total to recover the vector in the cross term.",
+      "lean_notes": "Subtract half the past total times the squared norm of the center separately from the constant C.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quad_expand",
+        "BanditRL.OnlineLearning.Leader.quadCenter"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_order",
+      "title": "Compare two candidates",
+      "chapter": "online-weighted-projection",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The history ranks candidates by distance from the center.",
+      "math": "\\begin{aligned}&H_t(z)\\le H_t(y)\\\\&\\iff\\|c_t-z\\|\\le\\|c_t-y\\|\\end{aligned}",
+      "intuition": "Cancel the common constant and divide by the positive coefficient.",
+      "why": "Every past center is weighted by its modulus. Subtract each observed slope once, then divide by the past total and project.",
+      "position": "Compare two candidates",
+      "proof_idea": "Cancel the common constant and divide by the positive coefficient.",
+      "lean_notes": "The norms are nonnegative, so squaring preserves their order.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quad_objective",
+        "BanditRL.OnlineLearning.Leader.quad_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.equation_7_9",
+      "title": "Project in equation (7.9)",
+      "chapter": "online-weighted-projection",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The minimizing set is the singleton containing the metric projection of the center.",
+      "math": "\\arg\\min_{z\\in V}H_t(z)=\\{\\Pi_V(c_t)\\}",
+      "intuition": "Apply the nearest point characterization after comparing distances.",
+      "why": "Every past center is weighted by its modulus. Subtract each observed slope once, then divide by the past total and project.",
+      "position": "Project in equation (7.9)",
+      "proof_idea": "Apply the nearest point characterization after comparing distances.",
+      "lean_notes": "The proof establishes existence and uniqueness for this history without a time complexity claim.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quad_order",
+        "BanditRL.OnlineLearning.Leader.nearest_iff",
+        "BanditRL.OnlineLearning.Leader.quadCenter"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_generate",
+      "title": "Generate a finite run",
+      "chapter": "online-quadratic-leader",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Any prescribed feasible start extends to a run with zero penalties under the stated support and projection conditions.",
+      "math": "\\begin{aligned}&\\forall p\\in V,\\ \\exists x,g,\\\\&x_1=p\\land\\mathrm{Trace}_T(x,g)\\end{aligned}",
+      "intuition": "Choose any feasible first point and then project after each positive history. Append a support at each decision.",
+      "why": "Build the sequence from a feasible start. Invoke the exact leader bound on the quadratic models and transfer the result to the actual losses.",
+      "position": "Generate a finite run",
+      "proof_idea": "Choose any feasible first point and then project after each positive history. Append a support at each decision.",
+      "lean_notes": "The construction needs support inequalities at every feasible point. Their subgradient interpretation uses finite values.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.empty_choices",
+        "BanditRL.OnlineLearning.Leader.equation_7_9",
+        "BanditRL.OnlineLearning.Leader.quad_append"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_family",
+      "title": "Check the model family",
+      "chapter": "online-quadratic-leader",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The models have closed sublevels, the required curvature and global supports at feasible points.",
+      "math": "q_i(z)=g_i(z)+\\tfrac{\\mu_i}2\\|z-x_i\\|^2",
+      "intuition": "Combine continuity with the exact tangent remainder and the chord estimate.",
+      "why": "Build the sequence from a feasible start. Invoke the exact leader bound on the quadratic models and transfer the result to the actual losses.",
+      "position": "Check the model family",
+      "proof_idea": "Combine continuity with the exact tangent remainder and the chord estimate.",
+      "lean_notes": "This check concerns the models, which are finite everywhere.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quad_chord",
+        "BanditRL.OnlineLearning.Leader.quad_tangent",
+        "BanditRL.OnlineLearning.Leader.curvedLosses"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_regret",
+      "title": "Charge the supports actually used",
+      "chapter": "online-quadratic-leader",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For each feasible comparator the actual regret is bounded using the very supports in the trajectory.",
+      "math": "R_T(\\ell,u)\\le\\tfrac12\\sum_{t=1}^T\\|g_t\\|_*^2/M_t",
+      "intuition": "Apply the exact leader guarantee to the models and transfer the loss differences.",
+      "why": "Build the sequence from a feasible start. Invoke the exact leader bound on the quadratic models and transfer the result to the actual losses.",
+      "position": "Charge the supports actually used",
+      "proof_idea": "Apply the exact leader guarantee to the models and transfer the loss differences.",
+      "lean_notes": "The denominators include the current modulus. The first must be positive if a round is played.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quad_family",
+        "BanditRL.OnlineLearning.Leader.quad_transfer",
+        "BanditRL.OnlineLearning.Leader.exact_regret",
+        "BanditRL.OnlineLearning.Leader.positive_totals"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quad_empty_penalty",
+      "title": "Test the initial penalty",
+      "chapter": "online-quadratic-leader",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A real penalty alone need not admit even the first decision.",
+      "math": "\\arg\\min_{z\\in\\mathbb R}z=\\varnothing",
+      "intuition": "For each proposed point subtract one.",
+      "why": "Build the sequence from a feasible start. Invoke the exact leader bound on the quadratic models and transfer the result to the actual losses.",
+      "position": "Test the initial penalty",
+      "proof_idea": "For each proposed point subtract one.",
+      "lean_notes": "This example only concerns the unqualified choice of an arbitrary penalty.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices",
+        "BanditRL.OnlineLearning.Leader.quadLoss"
+      ]
     }
   ]
 }

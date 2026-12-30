@@ -1155,3 +1155,7 @@ import Tests.OnlineLossCurvature
 import Tests.OnlineExactDecisions
 import Tests.OnlineExactStability
 import Tests.OnlineExactBounds
+import Tests.OnlineQuadraticTrace
+import Tests.OnlineQuadraticTransfer
+import Tests.OnlineWeightedProjection
+import Tests.OnlineQuadraticLeader

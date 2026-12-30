@@ -1768,3 +1768,7 @@ import BanditRLProof.OnlineLossCurvature
 import BanditRLProof.OnlineExactDecisions
 import BanditRLProof.OnlineExactStability
 import BanditRLProof.OnlineExactBounds
+import BanditRLProof.OnlineQuadraticTrace
+import BanditRLProof.OnlineQuadraticTransfer
+import BanditRLProof.OnlineWeightedProjection
+import BanditRLProof.OnlineQuadraticLeader

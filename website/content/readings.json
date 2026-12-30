@@ -197499,6 +197499,898 @@
           "sections": "Using quadratic models instead"
         }
       ]
+    },
+    {
+      "slug": "online-quadratic-trace",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.5 on printed page 120"
+      },
+      "notation": [
+        {
+          "term": "x_t",
+          "meaning": "Point played on round t."
+        },
+        {
+          "term": "g_t",
+          "meaning": "A supporting functional selected there."
+        },
+        {
+          "term": "\\psi_t",
+          "meaning": "Current penalty."
+        },
+        {
+          "term": "q_t",
+          "meaning": "Quadratic model built after playing."
+        }
+      ],
+      "algorithm": {
+        "title": "One round of the rule",
+        "kind": "Quadratic models from past feedback",
+        "steps": [
+          {
+            "title": "Read the earlier models",
+            "detail": "Add the current penalty.",
+            "math": "H_t(z)=\\psi_t(z)+\\sum_{i<t}q_i(z)",
+            "fallback": "At the start only the penalty remains."
+          },
+          {
+            "title": "Play a minimizer",
+            "detail": "Take any minimizing point in the feasible set.",
+            "math": "x_t\\in\\arg\\min_{z\\in V}H_t(z)",
+            "fallback": "Pay the actual loss at that point."
+          },
+          {
+            "title": "Record a support",
+            "detail": "Select a global support at the play after observing the loss.",
+            "math": "q_t(z)=g_t(z)+\\tfrac{\\mu_t}2\\|z-x_t\\|^2",
+            "fallback": "The update needs the chosen modulus as well as the support."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.quad_objective",
+        "BanditRL.OnlineLearning.Leader.algorithm_7_5",
+        "BanditRL.OnlineLearning.Leader.quad_past",
+        "BanditRL.OnlineLearning.Leader.quad_append"
+      ],
+      "source_theorems": [
+        {
+          "label": "Write the real objective",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "H_t(z)=\\psi_t(z)+\\sum_{i<t}q_i(z)",
+          "fallback": "The extended objective is the embedding of the displayed real sum.",
+          "plain": "The extended objective is the embedding of the displayed real sum.",
+          "relationship": "Move the real embedding through the finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner faces a nonempty closed convex set V and given real penalties. Actual losses are finite and subdifferentiable on V, with specified nonnegative moduli there. A support inequality is tested on the whole space.",
+            "assumptions": "Take real penalties, moduli and continuous linear functionals.",
+            "parameters": "Evaluate at any candidate and any date.",
+            "guarantee": "The extended objective is the embedding of the displayed real sum.",
+            "evaluation": "Which data can vary while the set of available decisions stays fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each model has a real value."
+          }
+        },
+        {
+          "label": "Read Algorithm 7.5",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "x_t\\in\\arg\\min_V H_t,\\quad g_t\\in\\partial\\ell_t(x_t)",
+          "fallback": "A legal run makes a feasible minimizing choice each round and uses a global support of the actual loss at that point.",
+          "plain": "A legal run makes a feasible minimizing choice each round and uses a global support of the actual loss at that point.",
+          "relationship": "Separate feasibility from comparison of objective values.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The learner faces a nonempty closed convex set V and given real penalties. Actual losses are finite and subdifferentiable on V, with specified nonnegative moduli there. A support inequality is tested on the whole space.",
+            "assumptions": "Interpret the support as a subgradient at finite points under the source hypotheses.",
+            "parameters": "Use the current penalty and only earlier models through any finite horizon.",
+            "guarantee": "A legal run makes a feasible minimizing choice each round and uses a global support of the actual loss at that point.",
+            "evaluation": "Which data can vary while the set of available decisions stays fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal relation records the inequality for a support. The source provides finite values at feasible points."
+          }
+        },
+        {
+          "label": "Identify the available points",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\arg\\min_V H_t=\\arg\\min_V H'_t",
+          "fallback": "Matching earlier points, supports and moduli and equal current penalties on V give the same set of minimizers.",
+          "plain": "Matching earlier points, supports and moduli and equal current penalties on V give the same set of minimizers.",
+          "relationship": "Compare each term at two feasible candidates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner faces a nonempty closed convex set V and given real penalties. Actual losses are finite and subdifferentiable on V, with specified nonnegative moduli there. A support inequality is tested on the whole space.",
+            "assumptions": "Match the full history of model inputs and the current penalty on V.",
+            "parameters": "Keep the comparison set fixed.",
+            "guarantee": "Matching earlier points, supports and moduli and equal current penalties on V give the same set of minimizers.",
+            "evaluation": "Which data can vary while the set of available decisions stays fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sets can both be empty."
+          }
+        },
+        {
+          "label": "Extend a run",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "(x_t,g_t)\\gets(z,L)",
+          "fallback": "Append a minimizing point and a support there without changing past choices.",
+          "plain": "Append a minimizing point and a support there without changing past choices.",
+          "relationship": "Update only the current entries in the two sequences.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner faces a nonempty closed convex set V and given real penalties. Actual losses are finite and subdifferentiable on V, with specified nonnegative moduli there. A support inequality is tested on the whole space.",
+            "assumptions": "Take a legal prefix, a current feasible minimizer and a global support at it.",
+            "parameters": "Update the decision and functional together.",
+            "guarantee": "Append a minimizing point and a support there without changing past choices.",
+            "evaluation": "Which data can vary while the set of available decisions stays fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step needs an available minimizer."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A choice that changes the next round",
+        "intro": "Use the real line and zero penalties. Take the first loss to be half the square plus the absolute value.",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "Every point minimizes the empty sum.",
+            "math": "x_1=0,\\quad\\ell_1(z)=z^2/2+|z|",
+            "fallback": "The first loss paid is zero."
+          },
+          {
+            "title": "Take the right slope",
+            "detail": "One is a valid supporting slope.",
+            "math": "g_1=1,\\quad q_1(z)=z+z^2/2",
+            "fallback": "The first modulus is one."
+          },
+          {
+            "title": "Choose again",
+            "detail": "The second point minimizes the model.",
+            "math": "q_1(z)=(z+1)^2/2-1/2",
+            "fallback": "The second decision is minus one."
+          }
+        ],
+        "takeaway": "Choosing slope zero would keep the second point at zero.",
+        "boundary": "An arbitrary real penalty can fail to attain its minimum. The rule records minimizing choices whenever they exist."
+      },
+      "proof_bridge": {
+        "title": "Changing only the unseen data",
+        "summary": "Consider two histories with the same past points, moduli and chosen supports, and the same current penalty on V.",
+        "steps": [
+          {
+            "title": "Compare one term",
+            "detail": "Its inputs all belong to the common history.",
+            "math": "q_i(z)=g_i(z)+\\tfrac{\\mu_i}{2}\\|z-x_i\\|^2",
+            "fallback": "This is a finite real number."
+          },
+          {
+            "title": "Compare objectives",
+            "detail": "Use equality on V at every candidate.",
+            "math": "H_t(z)=H'_t(z)\\quad(z\\in V)",
+            "fallback": "All feasible comparisons agree."
+          },
+          {
+            "title": "Append one observation",
+            "detail": "Now fix one history and the entire penalty sequence. Update only the current point and its support.",
+            "math": "H'_s=H_s\\quad(s\\le t)",
+            "fallback": "The new model first enters the following objective."
+          }
+        ],
+        "boundary": "Equality of candidate sets leaves the tie rule unspecified. Reading a support as a subgradient also requires finiteness at the point played."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "sections": "The exact leader comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=111",
+          "sections": "The general leader rule"
+        }
+      ]
+    },
+    {
+      "slug": "online-quadratic-transfer",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The model comparison below Algorithm 7.5, printed page 120"
+      },
+      "notation": [
+        {
+          "term": "\\ell_t",
+          "meaning": "Actual loss."
+        },
+        {
+          "term": "\\mu_t",
+          "meaning": "A nonnegative modulus of strong convexity."
+        },
+        {
+          "term": "u",
+          "meaning": "One feasible comparator."
+        },
+        {
+          "term": "\\Delta_t",
+          "meaning": "The difference between actual losses at the two points."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two points",
+        "kind": "Comparing the two losses",
+        "steps": [
+          {
+            "title": "Evaluate at the play",
+            "detail": "The centered square vanishes.",
+            "math": "q_t(x_t)=g_t(x_t)",
+            "fallback": "Only the linear part survives."
+          },
+          {
+            "title": "Evaluate at the comparator",
+            "detail": "The model retains its quadratic term.",
+            "math": "q_t(u)=g_t(u)+\\tfrac{\\mu_t}2\\|u-x_t\\|^2",
+            "fallback": "Keep the same center."
+          },
+          {
+            "title": "Subtract the values",
+            "detail": "Use the strong support inequality.",
+            "math": "\\Delta_t\\le q_t(x_t)-q_t(u)",
+            "fallback": "The square enters with a minus sign."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.quad_gap",
+        "BanditRL.OnlineLearning.Leader.quad_transfer",
+        "BanditRL.OnlineLearning.Leader.quad_chord",
+        "BanditRL.OnlineLearning.Leader.quad_tangent"
+      ],
+      "source_theorems": [
+        {
+          "label": "Subtract the strong support",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\Delta_t\\le g_t(x_t-u)-\\tfrac{\\mu_t}2\\|x_t-u\\|^2",
+          "fallback": "A strong support lower bound at the comparator yields an upper bound for the actual loss gap.",
+          "plain": "A strong support lower bound at the comparator yields an upper bound for the actual loss gap.",
+          "relationship": "Reverse the displacement in the linear term and use symmetry of the norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper loss is finite on a convex set V. It has a stated modulus for the ambient norm. The chosen functional supports the loss globally at the played point.",
+            "assumptions": "Take an actual loss of the specified curvature with a global support at the point played.",
+            "parameters": "Fix a feasible play and comparator.",
+            "guarantee": "A strong support lower bound at the comparator yields an upper bound for the actual loss gap.",
+            "evaluation": "Which property needs an inner product and which holds for every norm?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both values are finite on the comparison set."
+          }
+        },
+        {
+          "label": "Sum the comparisons",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "R_T(\\ell,u)\\le R_T(q,u)",
+          "fallback": "Actual regret is at most model regret along the same trajectory.",
+          "plain": "Actual regret is at most model regret along the same trajectory.",
+          "relationship": "Write each difference of two sums as a sum of differences.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper loss is finite on a convex set V. It has a stated modulus for the ambient norm. The chosen functional supports the loss globally at the played point.",
+            "assumptions": "Assume a legal trajectory and the actual curvature condition on each round.",
+            "parameters": "Use one fixed feasible comparator for both regrets.",
+            "guarantee": "Actual regret is at most model regret along the same trajectory.",
+            "evaluation": "Which property needs an inner product and which holds for every norm?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The regularizers may vary by round."
+          }
+        },
+        {
+          "label": "Check the model curvature",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "q_t\\ \\text{is}\\ \\mu_t\\text{-strongly convex on }V",
+          "fallback": "The model inherits the required curvature in a real inner product space.",
+          "plain": "The model inherits the required curvature in a real inner product space.",
+          "relationship": "Scale the chord inequality of a translated half squared norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper loss is finite on a convex set V. It has a stated modulus for the ambient norm. The chosen functional supports the loss globally at the played point.",
+            "assumptions": "Assume a convex set and a nonnegative modulus in an inner product space.",
+            "parameters": "Use any model center and linear coefficient.",
+            "guarantee": "The model inherits the required curvature in a real inner product space.",
+            "evaluation": "Which property needs an inner product and which holds for every norm?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This argument includes the zero modulus."
+          }
+        },
+        {
+          "label": "Keep the exact remainder",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\begin{aligned}q_t(u)-q_t(y)&=L_t(y)[u-y]\\\\&+\\tfrac{\\mu_t}2\\|u-y\\|^2\\end{aligned}",
+          "fallback": "Expansion with the displayed linear term gives a quadratic remainder at every point.",
+          "plain": "Expansion with the displayed linear term gives a quadratic remainder at every point.",
+          "relationship": "Split the displacement at y and expand its squared norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A proper loss is finite on a convex set V. It has a stated modulus for the ambient norm. The chosen functional supports the loss globally at the played point.",
+            "assumptions": "Work in a finite dimensional real inner product space.",
+            "parameters": "Compare arbitrary y and u.",
+            "guarantee": "Expansion with the displayed linear term gives a quadratic remainder at every point.",
+            "evaluation": "Which property needs an inner product and which holds for every norm?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebraic equality holds for every real coefficient."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An exact comparison at one point",
+        "intro": "On the real line, use the square loss centered at three. Play one and compare with two.",
+        "steps": [
+          {
+            "title": "Evaluate the loss",
+            "detail": "The two costs are four and one.",
+            "math": "\\ell(z)=(z-3)^2,\\quad\\Delta=3",
+            "fallback": "The strong convexity modulus is two."
+          },
+          {
+            "title": "Take the derivative",
+            "detail": "The slope at one is minus four.",
+            "math": "g=-4,\\quad q(z)=-4z+(z-1)^2",
+            "fallback": "This model agrees with the loss up to a constant."
+          },
+          {
+            "title": "Recover the difference",
+            "detail": "The two model values are negative.",
+            "math": "q(1)-q(2)=-4-(-7)=3",
+            "fallback": "The comparison is tight."
+          }
+        ],
+        "takeaway": "A model can take different absolute values and still reproduce all of the relevant differences.",
+        "boundary": "A zero modulus leaves a linear model. Retaining curvature gives a stronger comparison when the points differ and the modulus is positive."
+      },
+      "proof_bridge": {
+        "title": "Where Euclidean geometry enters",
+        "summary": "In an inner product space, expansion at any point y gives an exact second-order formula.",
+        "steps": [
+          {
+            "title": "Identify the linear term",
+            "detail": "This functional is also the derivative of the model.",
+            "math": "L_t(y)=g_t+\\mu_t\\langle y-x_t,\\cdot\\rangle",
+            "fallback": "The formal calculation gives its exact remainder."
+          },
+          {
+            "title": "Calculate the remainder",
+            "detail": "Expand the squared distance around y.",
+            "math": "D_{\\rm rem}=\\tfrac{\\mu_t}{2}\\|u-y\\|^2",
+            "fallback": "This term is nonnegative for the chosen modulus."
+          },
+          {
+            "title": "Read off curvature",
+            "detail": "The linear part contributes no chord gap.",
+            "math": "\\text{modulus of }q_t\\ \\ge\\ \\mu_t",
+            "fallback": "The centered square supplies the required curvature."
+          }
+        ],
+        "boundary": "The comparison works in a normed space. A squared norm can have flat segments, so the Euclidean curvature conclusion has its own hypothesis."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "Strong convexity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "sections": "Exact leader regret"
+        }
+      ]
+    },
+    {
+      "slug": "online-weighted-projection",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.9) on printed page 120"
+      },
+      "notation": [
+        {
+          "term": "A_t",
+          "meaning": "Sum of the moduli strictly before t."
+        },
+        {
+          "term": "B_t",
+          "meaning": "Weighted sum of past decisions minus the sum of past slope vectors."
+        },
+        {
+          "term": "C_t",
+          "meaning": "Constant from expanding the squares."
+        },
+        {
+          "term": "c_t",
+          "meaning": "Unconstrained center when the past total is positive."
+        }
+      ],
+      "algorithm": {
+        "title": "Calculate the next decision",
+        "kind": "Weighted centers and unweighted feedback",
+        "steps": [
+          {
+            "title": "Sum the past moduli",
+            "detail": "Read only completed rounds.",
+            "math": "A_t=\\sum_{i<t}\\mu_i",
+            "fallback": "The first round has total zero."
+          },
+          {
+            "title": "Accumulate the vector",
+            "detail": "Subtract each slope from its weighted play.",
+            "math": "B_t=\\sum_{i<t}(\\mu_i x_i-g_i)",
+            "fallback": "The slope has coefficient minus one."
+          },
+          {
+            "title": "Project the center",
+            "detail": "Use this update for a positive past total.",
+            "math": "x_t=\\Pi_V(B_t/A_t)",
+            "fallback": "For the empty history choose any feasible point."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.quad_expand",
+        "BanditRL.OnlineLearning.Leader.quad_square",
+        "BanditRL.OnlineLearning.Leader.quad_order",
+        "BanditRL.OnlineLearning.Leader.equation_7_9"
+      ],
+      "source_theorems": [
+        {
+          "label": "Collect the linear term",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "H_t(z)=\\tfrac{A_t}2\\|z\\|^2-\\langle B_t,z\\rangle+C_t",
+          "fallback": "Expanding the quadratic history gives a single scalar, a vector and a constant.",
+          "plain": "Expanding the quadratic history gives a single scalar, a vector and a constant.",
+          "relationship": "Use the inner product to evaluate each representing vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space, a nonempty closed convex feasible set and zero regularization. Identify each linear functional with its representing vector.",
+            "assumptions": "Work in a finite dimensional real inner product space.",
+            "parameters": "Allow arbitrary histories and any point z.",
+            "guarantee": "Expanding the quadratic history gives a single scalar, a vector and a constant.",
+            "evaluation": "Can feedback from a round of zero curvature move the next decision?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here H denotes the history with zero regularizer."
+          }
+        },
+        {
+          "label": "Complete the weighted square",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "H_t(z)=\\tfrac{A_t}2(\\|c_t-z\\|^2-\\|c_t\\|^2)+C_t",
+          "fallback": "The center is the weighted sum of past points less the sum of slope vectors, divided by the past total.",
+          "plain": "The center is the weighted sum of past points less the sum of slope vectors, divided by the past total.",
+          "relationship": "Multiply the center by the total to recover the vector in the cross term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space, a nonempty closed convex feasible set and zero regularization. Identify each linear functional with its representing vector.",
+            "assumptions": "Take a strictly positive sum of earlier moduli.",
+            "parameters": "Use the same history for the scalar and vector sums.",
+            "guarantee": "The center is the weighted sum of past points less the sum of slope vectors, divided by the past total.",
+            "evaluation": "Can feedback from a round of zero curvature move the next decision?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Subtract half the past total times the squared norm of the center separately from the constant C."
+          }
+        },
+        {
+          "label": "Compare two candidates",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\begin{aligned}&H_t(z)\\le H_t(y)\\\\&\\iff\\|c_t-z\\|\\le\\|c_t-y\\|\\end{aligned}",
+          "fallback": "The history ranks candidates by distance from the center.",
+          "plain": "The history ranks candidates by distance from the center.",
+          "relationship": "Cancel the common constant and divide by the positive coefficient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space, a nonempty closed convex feasible set and zero regularization. Identify each linear functional with its representing vector.",
+            "assumptions": "Use Euclidean geometry, zero penalty and a positive past total.",
+            "parameters": "Compare arbitrary candidates.",
+            "guarantee": "The history ranks candidates by distance from the center.",
+            "evaluation": "Can feedback from a round of zero curvature move the next decision?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The norms are nonnegative, so squaring preserves their order."
+          }
+        },
+        {
+          "label": "Project in equation (7.9)",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\arg\\min_{z\\in V}H_t(z)=\\{\\Pi_V(c_t)\\}",
+          "fallback": "The minimizing set is the singleton containing the metric projection of the center.",
+          "plain": "The minimizing set is the singleton containing the metric projection of the center.",
+          "relationship": "Apply the nearest point characterization after comparing distances.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space, a nonempty closed convex feasible set and zero regularization. Identify each linear functional with its representing vector.",
+            "assumptions": "Use a nonempty closed convex set in a finite dimensional real inner product space and zero penalty.",
+            "parameters": "Form the center only for a positive past total.",
+            "guarantee": "The minimizing set is the singleton containing the metric projection of the center.",
+            "evaluation": "Can feedback from a round of zero curvature move the next decision?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof establishes existence and uniqueness for this history without a time complexity claim."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A zero modulus still matters",
+        "intro": "On the unit interval start at one half. Use a first modulus of two, then a modulus of zero.",
+        "steps": [
+          {
+            "title": "Project from outside",
+            "detail": "The first slope is minus three.",
+            "math": "B_2=2(1/2)-(-3)=4",
+            "fallback": "The unconstrained center is two, so play one."
+          },
+          {
+            "title": "Add the second observation",
+            "detail": "Its slope is three.",
+            "math": "B_3=4+0\\cdot1-3=1",
+            "fallback": "The numerator changes despite zero curvature."
+          },
+          {
+            "title": "Use the same denominator",
+            "detail": "Both past totals are two.",
+            "math": "x_3=\\Pi_{[0,1]}(1/2)=1/2",
+            "fallback": "The new center is feasible."
+          }
+        ],
+        "takeaway": "Multiplying the second slope by its modulus would lose the entire update.",
+        "boundary": "Only a strictly positive past total justifies this projection formula. With zero penalty the first round is a tie."
+      },
+      "proof_bridge": {
+        "title": "Recover the full minimizing set",
+        "summary": "Expand every centered square using the inner product. Collect all terms independent of z into one constant.",
+        "steps": [
+          {
+            "title": "Collect constants",
+            "detail": "The constant remembers every past center.",
+            "math": "C_t=\\sum_{i<t}\\tfrac{\\mu_i}{2}\\|x_i\\|^2",
+            "fallback": "It drops out of pairwise comparisons."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "Set the center to the vector divided by the total.",
+            "math": "c_t=B_t/A_t",
+            "fallback": "The cross term is minus the inner product with the vector sum."
+          },
+          {
+            "title": "Compare distances",
+            "detail": "The multiplier on the squared distance is positive.",
+            "math": "\\arg\\min_V H_t=\\{\\Pi_V(c_t)\\}",
+            "fallback": "A nonempty closed convex set has exactly one nearest point."
+          }
+        ],
+        "boundary": "Uniqueness holds for the specified past. Different earlier supports can lead to different centers."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "sections": "Quadratic model construction"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=88",
+          "sections": "Constrained minimization"
+        }
+      ]
+    },
+    {
+      "slug": "online-quadratic-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.5 and the comparison after (7.9), printed page 120"
+      },
+      "notation": [
+        {
+          "term": "M_t",
+          "meaning": "Sum of the moduli through round t."
+        },
+        {
+          "term": "g_t",
+          "meaning": "Functional used to build the model."
+        },
+        {
+          "term": "R_T",
+          "meaning": "Actual cumulative loss difference against u."
+        },
+        {
+          "term": "\\|\\cdot\\|_*",
+          "meaning": "Operator norm on the dual space."
+        }
+      ],
+      "algorithm": {
+        "title": "Two totals serve different purposes",
+        "kind": "Regret for the chosen trajectory",
+        "steps": [
+          {
+            "title": "Start from any feasible point",
+            "detail": "The initial objective is constant.",
+            "math": "x_1\\in V",
+            "fallback": "A support is selected only after the loss arrives."
+          },
+          {
+            "title": "Use the past to move",
+            "detail": "For positive past total use the projection formula.",
+            "math": "A_t=\\sum_{i<t}\\mu_i",
+            "fallback": "A finite trajectory only needs the past totals used to make decisions."
+          },
+          {
+            "title": "Include the latest modulus",
+            "detail": "Each charge uses the newly observed curvature as well.",
+            "math": "M_t=A_t+\\mu_t",
+            "fallback": "All denominators in the regret estimate must be positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.quad_generate",
+        "BanditRL.OnlineLearning.Leader.quad_family",
+        "BanditRL.OnlineLearning.Leader.quad_regret",
+        "BanditRL.OnlineLearning.Leader.quad_empty_penalty"
+      ],
+      "source_theorems": [
+        {
+          "label": "Generate a finite run",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\begin{aligned}&\\forall p\\in V,\\ \\exists x,g,\\\\&x_1=p\\land\\mathrm{Trace}_T(x,g)\\end{aligned}",
+          "fallback": "Any prescribed feasible start extends to a run with zero penalties under the stated support and projection conditions.",
+          "plain": "Any prescribed feasible start extends to a run with zero penalties under the stated support and projection conditions.",
+          "relationship": "Choose any feasible first point and then project after each positive history. Append a support at each decision.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space and zero penalties. Actual losses have the stated curvature on V. The learner uses the supporting functionals it selected at the points it played.",
+            "assumptions": "Use a nonempty closed convex domain, available global supports and positive past totals for decisions after the first.",
+            "parameters": "Choose a finite horizon and the first point.",
+            "guarantee": "Any prescribed feasible start extends to a run with zero penalties under the stated support and projection conditions.",
+            "evaluation": "Can one lower the bound by replacing an earlier support after the decisions are fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The construction needs support inequalities at every feasible point. Their subgradient interpretation uses finite values."
+          }
+        },
+        {
+          "label": "Check the model family",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "q_i(z)=g_i(z)+\\tfrac{\\mu_i}2\\|z-x_i\\|^2",
+          "fallback": "The models have closed sublevels, the required curvature and global supports at feasible points.",
+          "plain": "The models have closed sublevels, the required curvature and global supports at feasible points.",
+          "relationship": "Combine continuity with the exact tangent remainder and the chord estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space and zero penalties. Actual losses have the stated curvature on V. The learner uses the supporting functionals it selected at the points it played.",
+            "assumptions": "Use nonnegative moduli and a convex comparison set in Euclidean geometry.",
+            "parameters": "The model centers and linear coefficients are arbitrary.",
+            "guarantee": "The models have closed sublevels, the required curvature and global supports at feasible points.",
+            "evaluation": "Can one lower the bound by replacing an earlier support after the decisions are fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This check concerns the models, which are finite everywhere."
+          }
+        },
+        {
+          "label": "Charge the supports actually used",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "R_T(\\ell,u)\\le\\tfrac12\\sum_{t=1}^T\\|g_t\\|_*^2/M_t",
+          "fallback": "For each feasible comparator the actual regret is bounded using the very supports in the trajectory.",
+          "plain": "For each feasible comparator the actual regret is bounded using the very supports in the trajectory.",
+          "relationship": "Apply the exact leader guarantee to the models and transfer the loss differences.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space and zero penalties. Actual losses have the stated curvature on V. The learner uses the supporting functionals it selected at the points it played.",
+            "assumptions": "Use a legal zero-penalty run, the actual curvature on V and positive totals through each round.",
+            "parameters": "Keep the selected supports fixed and allow every feasible comparator.",
+            "guarantee": "For each feasible comparator the actual regret is bounded using the very supports in the trajectory.",
+            "evaluation": "Can one lower the bound by replacing an earlier support after the decisions are fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The denominators include the current modulus. The first must be positive if a round is played."
+          }
+        },
+        {
+          "label": "Test the initial penalty",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\arg\\min_{z\\in\\mathbb R}z=\\varnothing",
+          "fallback": "A real penalty alone need not admit even the first decision.",
+          "plain": "A real penalty alone need not admit even the first decision.",
+          "relationship": "For each proposed point subtract one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite dimensional real inner product space and zero penalties. Actual losses have the stated curvature on V. The learner uses the supporting functionals it selected at the points it played.",
+            "assumptions": "Use the whole real line and the identity penalty.",
+            "parameters": "Take the empty history.",
+            "guarantee": "A real penalty alone need not admit even the first decision.",
+            "evaluation": "Can one lower the bound by replacing an earlier support after the decisions are fixed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This example only concerns the unqualified choice of an arbitrary penalty."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why changing a support can break the bound",
+        "intro": "Start at zero on the real line. Use half the square plus absolute value first and half the square second. Compare with zero.",
+        "steps": [
+          {
+            "title": "Use slope one",
+            "detail": "The second play is minus one and its slope is minus one.",
+            "math": "R_2=0+\\tfrac12=\\tfrac12",
+            "fallback": "Both moduli are one."
+          },
+          {
+            "title": "Use the recorded slopes",
+            "detail": "The two totals are one and two.",
+            "math": "\\tfrac12(1+1/2)=\\tfrac34",
+            "fallback": "The true difference is below this value."
+          },
+          {
+            "title": "Change the first entry on paper",
+            "detail": "Zero also supports the first loss at zero.",
+            "math": "\\tfrac12(0+1/2)=\\tfrac14",
+            "fallback": "This value is too small for the original run."
+          }
+        ],
+        "takeaway": "Playing with the alternative support would change the second decision to zero. The original trajectory would no longer be the one being analyzed.",
+        "boundary": "This example concerns a fixed trajectory and a changed bound. The exact leader rule minimizes actual past losses and does not depend on which supports are used to analyze it."
+      },
+      "proof_bridge": {
+        "title": "Apply the exact leader argument to the models",
+        "summary": "At the point used as the center, the quadratic term contributes zero to the linear part of the expansion.",
+        "steps": [
+          {
+            "title": "Identify a model support",
+            "detail": "The same functional supports its model at the play.",
+            "math": "L_t(x_t)=g_t",
+            "fallback": "The model is continuous and has the required curvature."
+          },
+          {
+            "title": "Apply the exact bound",
+            "detail": "Use the positive totals through each round.",
+            "math": "R_T(q,u)\\le\\tfrac12\\sum_{t=1}^T\\|g_t\\|_*^2/M_t",
+            "fallback": "The choices minimize the earlier models."
+          },
+          {
+            "title": "Return to actual costs",
+            "detail": "Use the comparison against the same feasible point.",
+            "math": "R_T(\\ell,u)\\le R_T(q,u)",
+            "fallback": "The learner pays the actual losses throughout."
+          }
+        ],
+        "boundary": "Finiteness on V follows from the actual curvature predicate in the regret result. An extended-real support inequality alone can also hold at an infinite value."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "sections": "Exact leader bound"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "Definition of strong convexity"
+        }
+      ]
     }
   ]
 }
