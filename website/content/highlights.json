@@ -63805,6 +63805,272 @@
         "BanditRLProof.RL.TabularExploration.stage_stochastic",
         "BanditRLProof.RL.TabularExploration.tabular_log_range"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.pair_from_path",
+      "title": "Pairs on a true path",
+      "chapter": "rl-tabular-rollout",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "Reading the state and its chosen action from the true trajectory gives the policy occupancy at that stage.",
+      "math": "d_h=\\operatorname{Law}(S_h,\\pi_h(S_h))",
+      "intuition": "Use the state marginal of the true path law and compose it with the policy map.",
+      "why": "A model can assign high probability to a state that is rarely visited. The expected cost of executing a policy uses the actual chance of each state and action. This choice also lets successive value differences cancel.",
+      "position": "Pairs on a true path",
+      "proof_idea": "Use the state marginal of the true path law and compose it with the policy map.",
+      "lean_notes": "This identifies the joint law in the book with the forward recursion in Lean.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.dated_state_law"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.average_step",
+      "title": "One average step",
+      "chapter": "rl-tabular-rollout",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The decrease in expected value is bounded by the expected cost at this stage.",
+      "math": "u_h-u_{h+1}\\le\\mathbb E_{d_h}c_h",
+      "intuition": "Apply the true transition to the next value and integrate the pointwise bound.",
+      "why": "A model can assign high probability to a state that is rarely visited. The expected cost of executing a policy uses the actual chance of each state and action. This choice also lets successive value differences cancel.",
+      "position": "One average step",
+      "proof_idea": "Apply the true transition to the next value and integrate the pointwise bound.",
+      "lean_notes": "Here u is the mean of v under the state law at the indicated time.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.next_mean",
+        "BanditRLProof.RL.BellmanRank.occupancy_laws"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.telescope_cost",
+      "title": "Cancellation with signed costs",
+      "chapter": "rl-tabular-rollout",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "If each difference is bounded above by a cost and the final value is zero, the initial value is bounded by their sum.",
+      "math": "u_0\\le\\sum_{h<H}w_h",
+      "intuition": "Expand the sum of consecutive differences.",
+      "why": "A model can assign high probability to a state that is rarely visited. The expected cost of executing a policy uses the actual chance of each state and action. This choice also lets successive value differences cancel.",
+      "position": "Cancellation with signed costs",
+      "proof_idea": "Expand the sum of consecutive differences.",
+      "lean_notes": "An empty sum works when the horizon is zero.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.episode_unroll",
+      "title": "From states to an episode",
+      "chapter": "rl-tabular-rollout",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "An upper recursion at every state and stage gives a bound on the value at the fixed starting state.",
+      "math": "v_0(s_0)\\le\\sum_{h<H}\\mathbb E_{d_h}c_h",
+      "intuition": "Apply the one-step average at each date, then telescope the inequalities.",
+      "why": "A model can assign high probability to a state that is rarely visited. The expected cost of executing a policy uses the actual chance of each state and action. This choice also lets successive value differences cancel.",
+      "position": "From states to an episode",
+      "proof_idea": "Apply the one-step average at each date, then telescope the inequalities.",
+      "lean_notes": "The terminal condition is imposed at every state.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.average_step",
+        "BanditRLProof.RL.TabularExploration.telescope_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.calendar_end",
+      "title": "Terminal date",
+      "chapter": "rl-tabular-calendar",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The plan has value zero at the terminal date.",
+      "math": "\\widehat V_H(s)=0",
+      "intuition": "Use the zero-step table at date H.",
+      "why": "At the first decision there are H steps left. Use slot H minus one for the first reward, bonus and model row in the backward routine. Read the policy from the raw scores, even when the state value is capped.",
+      "position": "Terminal date",
+      "proof_idea": "Use the zero-step table at date H.",
+      "lean_notes": "There is no reward after the last decision.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_terminal",
+        "BanditRLProof.RL.TabularExploration.calendarValue"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.calendar_max",
+      "title": "A particular greedy policy",
+      "chapter": "rl-tabular-calendar",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The action read from the table maximizes the raw score among all actions.",
+      "math": "Q_n(s,a)\\le Q_n(s,\\widehat\\pi_h(s))",
+      "intuition": "Apply the maximizing property to the layer with H minus h steps remaining.",
+      "why": "At the first decision there are H steps left. Use slot H minus one for the first reward, bonus and model row in the backward routine. Read the policy from the raw scores, even when the state value is capped.",
+      "position": "A particular greedy policy",
+      "proof_idea": "Apply the maximizing property to the layer with H minus h steps remaining.",
+      "lean_notes": "The comparison is used before a decision is made.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_greedy_max",
+        "BanditRLProof.RL.TabularExploration.calendarAction"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.calendar_cap",
+      "title": "Read a capped backup",
+      "chapter": "rl-tabular-calendar",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For any raw maximizer, capping its reward plus bonus and weighted next value gives the current planned state value.",
+      "math": "\\begin{gathered}p=(s,u),\\quad i=H-h-1\\\\W=r_h(p)+b_i(p)+P_i(p)\\widehat V_{h+1}\\\\\\widehat V_h(s)=\\min\\{H-h,W\\}\\end{gathered}",
+      "intuition": "Use the maximizing property and unfold the matching layer of the recursion.",
+      "why": "At the first decision there are H steps left. Use slot H minus one for the first reward, bonus and model row in the backward routine. Read the policy from the raw scores, even when the state value is capped.",
+      "position": "Read a capped backup",
+      "proof_idea": "Use the maximizing property and unfold the matching layer of the recursion.",
+      "lean_notes": "The reward is indexed by the date and the bonus and planning row by the slot.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.calendarValue",
+        "BanditRLProof.RL.TabularExploration.tabularQ",
+        "BanditRLProof.StageControl.reverseData"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.charge_last",
+      "title": "The final decision",
+      "chapter": "rl-tabular-model-error",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At the last stage the cost is exactly the bonus from input slot zero.",
+      "math": "C_{H-1}(p)=b^{\\mathrm{slot}}_0(p)",
+      "intuition": "Both transition terms use the zero terminal value.",
+      "why": "The same reward occurs in the raw score and in the true policy return, so it cancels. The bonus and the difference between two averages remain. The true kernel also transports the gap to the next state.",
+      "position": "The final decision",
+      "proof_idea": "Both transition terms use the zero terminal value.",
+      "lean_notes": "The bonus subscript in this formula is the backward slot.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.calendar_end",
+        "BanditRLProof.RL.TabularExploration.modelCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.charge_gap",
+      "title": "Add and subtract the true mean",
+      "chapter": "rl-tabular-model-error",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a raw maximizer the current planned value is bounded above by the reward, the cost and the true mean of the planned next value.",
+      "math": "\\widehat V_h\\le r_h+C_h+P_h^\\star\\widehat V_{h+1}",
+      "intuition": "Drop the cap for an upper bound and expand the cost.",
+      "why": "The same reward occurs in the raw score and in the true policy return, so it cancels. The bonus and the difference between two averages remain. The true kernel also transports the gap to the next state.",
+      "position": "Add and subtract the true mean",
+      "proof_idea": "Drop the cap for an upper bound and expand the cost.",
+      "lean_notes": "No sign restriction is needed on the transition error.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.calendar_cap",
+        "BanditRLProof.RL.TabularExploration.modelCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.policy_subtract",
+      "title": "Subtract a policy equation",
+      "chapter": "rl-tabular-model-error",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "An upper bound with the policy reward and a true continuation gives a gap inequality after subtracting the policy return.",
+      "math": "u-U_h\\le c+P_h^\\star(v-U_{h+1})",
+      "intuition": "Use the dated return recursion and linearity of integration.",
+      "why": "The same reward occurs in the raw score and in the true policy return, so it cancels. The bonus and the difference between two averages remain. The true kernel also transports the gap to the next state.",
+      "position": "Subtract a policy equation",
+      "proof_idea": "Use the dated return recursion and linearity of integration.",
+      "lean_notes": "The proposed value and the cost can be any real numbers.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.dated_return"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.calendar_step",
+      "title": "One-step gap in Lemma 6.5",
+      "chapter": "rl-tabular-model-error",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "At a state where the policy is raw greedy, the planned value minus its return is at most the current cost plus the true mean of the next gap.",
+      "math": "\\Delta_h(s)\\le C_h(p)+P_h^\\star(p)\\Delta_{h+1}",
+      "intuition": "Apply the subtraction result to the bound for the chosen action.",
+      "why": "The same reward occurs in the raw score and in the true policy return, so it cancels. The bonus and the difference between two averages remain. The true kernel also transports the gap to the next state.",
+      "position": "One-step gap in Lemma 6.5",
+      "proof_idea": "Apply the subtraction result to the bound for the chosen action.",
+      "lean_notes": "The pair p uses the very action taken by the evaluated policy.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.charge_gap",
+        "BanditRLProof.RL.TabularExploration.policy_subtract"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.raw_policy_gap",
+      "title": "Any raw greedy policy",
+      "chapter": "rl-tabular-decomposition",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The starting difference is bounded by the sum of the expected signed costs for any policy choosing raw maximizers.",
+      "math": "\\widehat V_0(s_0)-U_0(s_0)\\le\\sum_{h<H}\\mathbb E_{d_h}C_h",
+      "intuition": "Apply the integrated inequality to the local differences and use the zero terminal gap.",
+      "why": "The planned starting value can exceed the return of the policy that it selects. The signed difference between these values is bounded by the expected bonuses and signed model errors encountered by that policy over one episode. The expectations use the true environment.",
+      "position": "Any raw greedy policy",
+      "proof_idea": "Apply the integrated inequality to the local differences and use the zero terminal gap.",
+      "lean_notes": "This version allows arbitrary planning weights and bonuses.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.calendar_step",
+        "BanditRLProof.RL.TabularExploration.calendar_end",
+        "BanditRLProof.RL.TabularExploration.episode_unroll"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.chosen_policy_gap",
+      "title": "A policy from the table",
+      "chapter": "rl-tabular-decomposition",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Choosing the maximizing action supplied by the table gives the same bound without a separate maximality premise.",
+      "math": "\\Delta_0^{\\widehat\\pi}(s_0)\\le\\sum_{h<H}\\mathbb E_{d_h^{\\widehat\\pi}}C_h",
+      "intuition": "Apply the general policy bound with the selected maximizer.",
+      "why": "The planned starting value can exceed the return of the policy that it selects. The signed difference between these values is bounded by the expected bonuses and signed model errors encountered by that policy over one episode. The expectations use the true environment.",
+      "position": "A policy from the table",
+      "proof_idea": "Apply the general policy bound with the selected maximizer.",
+      "lean_notes": "The action set is finite and nonempty. The selection can break ties arbitrarily.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.calendar_max",
+        "BanditRLProof.RL.TabularExploration.raw_policy_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_5",
+      "title": "Lemma 6.5 for one episode",
+      "chapter": "rl-tabular-decomposition",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For one UCBVI episode the planned starting value minus the policy return is at most the sum of expected bonuses and signed model errors under the true policy occupancy.",
+      "math": "\\begin{gathered}\\widehat V_0^k(s_0)-V_0^{\\pi^k}(s_0)\\\\\\le \\sum_{h<H}\\mathbb E_{d_h^{\\pi^k}}C_h\\\\ C_h=b_h^k+(\\widehat P_h^k-P_h^\\star)\\widehat V_{h+1}^k\\end{gathered}",
+      "intuition": "Substitute the empirical table, the bonus and the raw greedy rule into the policy inequality.",
+      "why": "The planned starting value can exceed the return of the policy that it selects. The signed difference between these values is bounded by the expected bonuses and signed model errors encountered by that policy over one episode. The expectations use the true environment.",
+      "position": "Lemma 6.5 for one episode",
+      "proof_idea": "Substitute the empirical table, the bonus and the raw greedy rule into the policy inequality.",
+      "lean_notes": "The algebra holds for arbitrary records and fallback weights. The book uses actual prior records and probability rows.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.raw_policy_gap",
+        "BanditRLProof.RL.TabularExploration.stageVisits",
+        "BanditRLProof.RL.TabularExploration.stageModel",
+        "BanditRLProof.RL.TabularExploration.tabularBonus",
+        "BanditRLProof.RL.TabularExploration.tabularLog"
+      ]
     }
   ]
 }

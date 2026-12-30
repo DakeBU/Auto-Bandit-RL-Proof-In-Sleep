@@ -6569,6 +6569,34 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_tabular_one_episode_decomposition_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-tabular-rollout", (
+                "pair_from_path", "average_step", "telescope_cost",
+                "episode_unroll",
+            )),
+            ("rl-tabular-calendar", (
+                "calendar_end", "calendar_max", "calendar_cap",
+                "calendarValue", "calendarAction",
+            )),
+            ("rl-tabular-model-error", (
+                "charge_last", "charge_gap", "policy_subtract",
+                "calendar_step", "modelCharge",
+            )),
+            ("rl-tabular-decomposition", (
+                "raw_policy_gap", "chosen_policy_gap", "lemma_6_5",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

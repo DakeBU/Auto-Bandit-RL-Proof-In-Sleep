@@ -20430,6 +20430,90 @@
         "The uniform probability bound, sampling step and one-episode decomposition require further arguments."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-rollout",
+      "title": "How much weight should each state receive?",
+      "short_title": "Following the true trajectory",
+      "summary": "A model can assign high probability to a state that is rarely visited. The expected cost of executing a policy uses the actual chance of each state and action. This choice also lets successive value differences cancel.",
+      "audience": "Readers moving from an inequality at a single state to an average over a trajectory.",
+      "completion_definition": "Recover the exact state and action law from true trajectories and sum one-step inequalities.",
+      "learning_goals": [
+        "Identify the law of a visited pair.",
+        "Average a bound under the true transitions.",
+        "Cancel adjacent expected values."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularRollout.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The cost used in the chapter still has to be identified."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-calendar",
+      "title": "Which row does the first decision read?",
+      "short_title": "Matching the two clocks",
+      "summary": "At the first decision there are H steps left. Use slot H minus one for the first reward, bonus and model row in the backward routine. Read the policy from the raw scores, even when the state value is capped.",
+      "audience": "Readers comparing a chronological trajectory with a backward calculation.",
+      "completion_definition": "Read the backward table in calendar order and select an action by its raw score.",
+      "learning_goals": [
+        "Match slot numbers to dates.",
+        "Read the terminal state value.",
+        "Evaluate an arbitrary raw maximizer."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularCalendar.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A raw score may exceed the capped state value."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-model-error",
+      "title": "Can the transition error be negative?",
+      "short_title": "The sign of a model error",
+      "summary": "The same reward occurs in the raw score and in the true policy return, so it cancels. The bonus and the difference between two averages remain. The true kernel also transports the gap to the next state.",
+      "audience": "Readers checking the order of subtraction in the one-episode bound.",
+      "completion_definition": "Keep the signed empirical minus true transition term when comparing two values.",
+      "learning_goals": [
+        "Compute the signed error.",
+        "Check its sign on a pair of states.",
+        "Cancel the shared immediate reward."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularModelError.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A signed cost need not be an upper confidence radius."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-decomposition",
+      "title": "What explains the gap at the start of one episode?",
+      "short_title": "One episode of UCBVI",
+      "summary": "The planned starting value can exceed the return of the policy that it selects. The signed difference between these values is bounded by the expected bonuses and signed model errors encountered by that policy over one episode. The expectations use the true environment.",
+      "audience": "Readers connecting the local Bellman comparison to the first step of the regret analysis.",
+      "completion_definition": "Decompose the starting gap for a policy greedy in the raw table under its true state and action laws.",
+      "learning_goals": [
+        "Identify the two starting values.",
+        "Compute the expected costs under true occupancy.",
+        "Recover the statement for the empirical table."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularDecomposition.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This result alone does not control regret across episodes."
+      ],
+      "status": "compiled"
     }
   ]
 }

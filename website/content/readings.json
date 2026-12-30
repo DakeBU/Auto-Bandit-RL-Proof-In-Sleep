@@ -186415,6 +186415,818 @@
           "sections": "Positive counts"
         }
       ]
+    },
+    {
+      "slug": "rl-tabular-rollout",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 78 / PDF p. 90",
+        "pdf_page": 90,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The occupancy law in Section 6.4.3 on printed page 78"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "A stage counted forward from zero."
+        },
+        {
+          "term": "μₕ",
+          "meaning": "The distribution of the state at stage h."
+        },
+        {
+          "term": "dₕ",
+          "meaning": "The distribution of the state together with its chosen action."
+        },
+        {
+          "term": "cₕ",
+          "meaning": "A signed cost assigned to a state and an action."
+        }
+      ],
+      "algorithm": {
+        "title": "Average the right quantities",
+        "kind": "Following the true trajectory",
+        "steps": [
+          {
+            "title": "Follow the policy",
+            "detail": "At the current state, take the action dictated by the rule for this stage.",
+            "math": "A_h=\\pi_h(S_h)",
+            "fallback": "The action need not be the same at another stage."
+          },
+          {
+            "title": "Read a pair",
+            "detail": "The trajectory supplies both components of the pair.",
+            "math": "d_h=\\operatorname{Law}(S_h,A_h)",
+            "fallback": "The probability of an unchosen action at this state is zero."
+          },
+          {
+            "title": "Advance one stage",
+            "detail": "Mix the true successor laws over the current pairs.",
+            "math": "\\mu_{h+1}=d_h P_h^\\star",
+            "fallback": "The resulting distribution is exactly the next state law."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.pair_from_path",
+        "BanditRLProof.RL.TabularExploration.average_step",
+        "BanditRLProof.RL.TabularExploration.telescope_cost",
+        "BanditRLProof.RL.TabularExploration.episode_unroll"
+      ],
+      "source_theorems": [
+        {
+          "label": "Pairs on a true path",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "d_h=\\operatorname{Law}(S_h,\\pi_h(S_h))",
+          "fallback": "Reading the state and its chosen action from the true trajectory gives the policy occupancy at that stage.",
+          "plain": "Reading the state and its chosen action from the true trajectory gives the policy occupancy at that stage.",
+          "relationship": "Use the state marginal of the true path law and compose it with the policy map.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a finite Markov decision process, a starting state and a deterministic policy that may change with the stage. Let the true transitions generate a trajectory. Use the prescribed action at each visited state.",
+            "assumptions": "Start from a fixed state and use a measurable deterministic policy.",
+            "parameters": "Choose a stage and map each path to its state and chosen action.",
+            "guarantee": "Reading the state and its chosen action from the true trajectory gives the policy occupancy at that stage.",
+            "evaluation": "A state has probability one quarter and costs eight. If all other states cost zero, how much does this stage contribute?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identifies the joint law in the book with the forward recursion in Lean."
+          }
+        },
+        {
+          "label": "One average step",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "u_h-u_{h+1}\\le\\mathbb E_{d_h}c_h",
+          "fallback": "The decrease in expected value is bounded by the expected cost at this stage.",
+          "plain": "The decrease in expected value is bounded by the expected cost at this stage.",
+          "relationship": "Apply the true transition to the next value and integrate the pointwise bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite Markov decision process, a starting state and a deterministic policy that may change with the stage. Let the true transitions generate a trajectory. Use the prescribed action at each visited state.",
+            "assumptions": "At every state v is bounded above by the chosen cost plus the true mean next value.",
+            "parameters": "Use the state and action distribution induced by that policy.",
+            "guarantee": "The decrease in expected value is bounded by the expected cost at this stage.",
+            "evaluation": "A state has probability one quarter and costs eight. If all other states cost zero, how much does this stage contribute?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here u is the mean of v under the state law at the indicated time."
+          }
+        },
+        {
+          "label": "Cancellation with signed costs",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "u_0\\le\\sum_{h<H}w_h",
+          "fallback": "If each difference is bounded above by a cost and the final value is zero, the initial value is bounded by their sum.",
+          "plain": "If each difference is bounded above by a cost and the final value is zero, the initial value is bounded by their sum.",
+          "relationship": "Expand the sum of consecutive differences.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite Markov decision process, a starting state and a deterministic policy that may change with the stage. Let the true transitions generate a trajectory. Use the prescribed action at each visited state.",
+            "assumptions": "Take real sequences with u at H equal to zero.",
+            "parameters": "At every stage below H assume the difference between the current and next values is at most the current cost.",
+            "guarantee": "If each difference is bounded above by a cost and the final value is zero, the initial value is bounded by their sum.",
+            "evaluation": "A state has probability one quarter and costs eight. If all other states cost zero, how much does this stage contribute?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An empty sum works when the horizon is zero."
+          }
+        },
+        {
+          "label": "From states to an episode",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "v_0(s_0)\\le\\sum_{h<H}\\mathbb E_{d_h}c_h",
+          "fallback": "An upper recursion at every state and stage gives a bound on the value at the fixed starting state.",
+          "plain": "An upper recursion at every state and stage gives a bound on the value at the fixed starting state.",
+          "relationship": "Apply the one-step average at each date, then telescope the inequalities.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a finite Markov decision process, a starting state and a deterministic policy that may change with the stage. Let the true transitions generate a trajectory. Use the prescribed action at each visited state.",
+            "assumptions": "The terminal function vanishes and each current value is at most the cost of the chosen pair plus the true mean next value.",
+            "parameters": "Use the same policy throughout the episode.",
+            "guarantee": "An upper recursion at every state and stage gives a bound on the value at the fixed starting state.",
+            "evaluation": "A state has probability one quarter and costs eight. If all other states cost zero, how much does this stage contribute?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal condition is imposed at every state."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A rare state with a large cost",
+        "intro": "Suppose a policy visits one of two states at stage one. Only the second state incurs a cost.",
+        "steps": [
+          {
+            "title": "Use the true probabilities",
+            "detail": "The second state is reached on a quarter of the paths.",
+            "math": "\\mu_1=(3/4,1/4)",
+            "fallback": "The action at each state is already fixed."
+          },
+          {
+            "title": "Assign the costs",
+            "detail": "The second state costs eight.",
+            "math": "c_1=(0,8)",
+            "fallback": "These are the costs of the selected actions."
+          },
+          {
+            "title": "Take the average",
+            "detail": "Multiply each cost by its probability.",
+            "math": "\\mathbb E_{d_1}c_1=2",
+            "fallback": "An equal average over the two states would give four."
+          }
+        ],
+        "takeaway": "The distribution used in the average is determined by the true transitions and the policy being evaluated.",
+        "boundary": "A state outside the support contributes zero, even if its cost is large."
+      },
+      "proof_bridge": {
+        "title": "Why consecutive expectations cancel",
+        "summary": "Let v denote a function of stage and state. Its final value is zero. Assume its value at each state is bounded by the current cost plus the true expected next value.",
+        "steps": [
+          {
+            "title": "Average the local inequality",
+            "detail": "Integrate using the current state law.",
+            "math": "u_h=\\mathbb E_{\\mu_h} v_h",
+            "fallback": "The mean over successors is an expectation at the next stage."
+          },
+          {
+            "title": "Move one term",
+            "detail": "Write the difference of the two expected values.",
+            "math": "u_h-u_{h+1}\\le\\mathbb E_{d_h}c_h",
+            "fallback": "The same next value occurs with opposite signs at consecutive stages."
+          },
+          {
+            "title": "Sum over time",
+            "detail": "The final term vanishes and the initial state is fixed.",
+            "math": "v_0(s_0)\\le\\sum_{h<H}\\mathbb E_{d_h}c_h",
+            "fallback": "The cost can have either sign."
+          }
+        ],
+        "boundary": "These steps use one fixed policy and a given local inequality. They do not estimate visitation frequencies from previous episodes."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The planning rule"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-calendar",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The planning rule on printed page 75 and its use on page 78"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "The physical stage of a decision."
+        },
+        {
+          "term": "i",
+          "meaning": "The slot for inputs in the backward routine."
+        },
+        {
+          "term": "Q",
+          "meaning": "The raw action scores for the current number of remaining steps."
+        },
+        {
+          "term": "V̂",
+          "meaning": "The capped state value in chronological order."
+        }
+      ],
+      "algorithm": {
+        "title": "Read one decision from the table",
+        "kind": "Matching the two clocks",
+        "steps": [
+          {
+            "title": "Count what remains",
+            "detail": "A decision at h has this many steps left.",
+            "math": "n=H-h",
+            "fallback": "The next state has one fewer step left."
+          },
+          {
+            "title": "Read the input slot",
+            "detail": "The slot is the next layer number.",
+            "math": "i=n-1",
+            "fallback": "Reversing the order of rewards puts the true stage h reward in this slot."
+          },
+          {
+            "title": "Choose an action",
+            "detail": "Take any action with the greatest raw score.",
+            "math": "\\pi_h(s)\\in\\arg\\max_a Q_n(s,a)",
+            "fallback": "If there is a tie, either maximizing action works."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.calendar_end",
+        "BanditRLProof.RL.TabularExploration.calendar_max",
+        "BanditRLProof.RL.TabularExploration.calendar_cap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Terminal date",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\widehat V_H(s)=0",
+          "fallback": "The plan has value zero at the terminal date.",
+          "plain": "The plan has value zero at the terminal date.",
+          "relationship": "Use the zero-step table at date H.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Suppose the true model lists rewards and transitions in chronological order. The planning routine builds its table starting from the last decision. Its arrays of bonuses and estimated transition rows already follow that backward order.",
+            "assumptions": "The finite action set is nonempty.",
+            "parameters": "Choose any state, horizon, bonus table and planning weights.",
+            "guarantee": "The plan has value zero at the terminal date.",
+            "evaluation": "With three steps to take, which slot holds the bonus for stage zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no reward after the last decision."
+          }
+        },
+        {
+          "label": "A particular greedy policy",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "Q_n(s,a)\\le Q_n(s,\\widehat\\pi_h(s))",
+          "fallback": "The action read from the table maximizes the raw score among all actions.",
+          "plain": "The action read from the table maximizes the raw score among all actions.",
+          "relationship": "Apply the maximizing property to the layer with H minus h steps remaining.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Suppose the true model lists rewards and transitions in chronological order. The planning routine builds its table starting from the last decision. Its arrays of bonuses and estimated transition rows already follow that backward order.",
+            "assumptions": "The finite action set is nonempty.",
+            "parameters": "At stage h, compare a competing action with the selected action at the same state.",
+            "guarantee": "The action read from the table maximizes the raw score among all actions.",
+            "evaluation": "With three steps to take, which slot holds the bonus for stage zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison is used before a decision is made."
+          }
+        },
+        {
+          "label": "Read a capped backup",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\begin{gathered}p=(s,u),\\quad i=H-h-1\\\\W=r_h(p)+b_i(p)+P_i(p)\\widehat V_{h+1}\\\\\\widehat V_h(s)=\\min\\{H-h,W\\}\\end{gathered}",
+          "fallback": "For any raw maximizer, capping its reward plus bonus and weighted next value gives the current planned state value.",
+          "plain": "For any raw maximizer, capping its reward plus bonus and weighted next value gives the current planned state value.",
+          "relationship": "Use the maximizing property and unfold the matching layer of the recursion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose the true model lists rewards and transitions in chronological order. The planning routine builds its table starting from the last decision. Its arrays of bonuses and estimated transition rows already follow that backward order.",
+            "assumptions": "Choose a date h strictly below H.",
+            "parameters": "At this state the chosen action u must maximize the raw scores.",
+            "guarantee": "For any raw maximizer, capping its reward plus bonus and weighted next value gives the current planned state value.",
+            "evaluation": "With three steps to take, which slot holds the bonus for stage zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The reward is indexed by the date and the bonus and planning row by the slot."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two clocks for three decisions",
+        "intro": "Start with a horizon of three. Each step moves forward through the trajectory and backward through the array slots.",
+        "steps": [
+          {
+            "title": "First decision",
+            "detail": "Read slot two.",
+            "math": "h=0,\\quad n=3,\\quad i=2",
+            "fallback": "Its continuation uses the two-step table."
+          },
+          {
+            "title": "Middle decision",
+            "detail": "Read slot one.",
+            "math": "h=1,\\quad n=2,\\quad i=1",
+            "fallback": "Its continuation uses the one-step table."
+          },
+          {
+            "title": "Last decision",
+            "detail": "Read slot zero.",
+            "math": "h=2,\\quad n=1,\\quad i=0",
+            "fallback": "Its continuation is zero."
+          }
+        ],
+        "takeaway": "The first decision reads the highest occupied slot. A terminal state has no decision to read.",
+        "boundary": "The slot formula is used only for h strictly below H. No table access for a terminal action is needed."
+      },
+      "proof_bridge": {
+        "title": "Use any maximizing action",
+        "summary": "The proof of the decomposition works with whichever raw maximizer the policy selected.",
+        "steps": [
+          {
+            "title": "Locate the reward",
+            "detail": "The reversed reward array looks up the correct chronological stage.",
+            "math": "H-1-i=h",
+            "fallback": "The equality uses h below H."
+          },
+          {
+            "title": "Read the continuation",
+            "detail": "The table with i steps remaining describes the next date.",
+            "math": "H-(h+1)=i",
+            "fallback": "The cap on that next value has already been applied."
+          },
+          {
+            "title": "Cap the selected score",
+            "detail": "Replace the maximum by the chosen action score.",
+            "math": "\\widehat V_h(s)=\\min\\{n,Q_n(s,\\pi_h(s))\\}",
+            "fallback": "The selected raw score is an upper bound on the state value."
+          }
+        ],
+        "boundary": "Finding a maximizing action does not establish that the estimated transition agrees with the true transition."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "The one-step comparison"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-model-error",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 78 / PDF p. 90",
+        "pdf_page": 90,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The one-step inequality on printed page 78"
+      },
+      "notation": [
+        {
+          "term": "P̂",
+          "meaning": "The row used by the plan."
+        },
+        {
+          "term": "P★",
+          "meaning": "The true transition law at this stage."
+        },
+        {
+          "term": "C",
+          "meaning": "The bonus plus the signed difference between the two averages."
+        },
+        {
+          "term": "Δ",
+          "meaning": "The planned state value minus the policy return."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the continuation fixed",
+        "kind": "The sign of a model error",
+        "steps": [
+          {
+            "title": "Read the next values",
+            "detail": "For each possible successor take its planned value.",
+            "math": "v(z)=\\widehat V_{h+1}(z)",
+            "fallback": "Use the same vector on both sides of the comparison."
+          },
+          {
+            "title": "Subtract the true mean",
+            "detail": "Compute the planning mean first and subtract the true mean.",
+            "math": "e=\\widehat P_h v-P_h^\\star v",
+            "fallback": "A planning row can put less weight on a valuable state."
+          },
+          {
+            "title": "Include the bonus",
+            "detail": "Add the bonus for the current pair.",
+            "math": "C_h=b_h+e",
+            "fallback": "The resulting cost is allowed to be negative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.charge_last",
+        "BanditRLProof.RL.TabularExploration.charge_gap",
+        "BanditRLProof.RL.TabularExploration.policy_subtract",
+        "BanditRLProof.RL.TabularExploration.calendar_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "The final decision",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "C_{H-1}(p)=b^{\\mathrm{slot}}_0(p)",
+          "fallback": "At the last stage the cost is exactly the bonus from input slot zero.",
+          "plain": "At the last stage the cost is exactly the bonus from input slot zero.",
+          "relationship": "Both transition terms use the zero terminal value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare the plan with the true return of the policy it selects. At a fixed state and action, apply the estimated and the true transitions to the same planned next value. Use chronological subscripts below.",
+            "assumptions": "The current stage plus one equals H.",
+            "parameters": "Evaluate the cost at any state and action.",
+            "guarantee": "At the last stage the cost is exactly the bonus from input slot zero.",
+            "evaluation": "If the plan leads to value zero and the true transition leads to value one, what is the signed error?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bonus subscript in this formula is the backward slot."
+          }
+        },
+        {
+          "label": "Add and subtract the true mean",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\widehat V_h\\le r_h+C_h+P_h^\\star\\widehat V_{h+1}",
+          "fallback": "For a raw maximizer the current planned value is bounded above by the reward, the cost and the true mean of the planned next value.",
+          "plain": "For a raw maximizer the current planned value is bounded above by the reward, the cost and the true mean of the planned next value.",
+          "relationship": "Drop the cap for an upper bound and expand the cost.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare the plan with the true return of the policy it selects. At a fixed state and action, apply the estimated and the true transitions to the same planned next value. Use chronological subscripts below.",
+            "assumptions": "The date is below the horizon.",
+            "parameters": "Use any maximizing action at the current state.",
+            "guarantee": "For a raw maximizer the current planned value is bounded above by the reward, the cost and the true mean of the planned next value.",
+            "evaluation": "If the plan leads to value zero and the true transition leads to value one, what is the signed error?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No sign restriction is needed on the transition error."
+          }
+        },
+        {
+          "label": "Subtract a policy equation",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "u-U_h\\le c+P_h^\\star(v-U_{h+1})",
+          "fallback": "An upper bound with the policy reward and a true continuation gives a gap inequality after subtracting the policy return.",
+          "plain": "An upper bound with the policy reward and a true continuation gives a gap inequality after subtracting the policy return.",
+          "relationship": "Use the dated return recursion and linearity of integration.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare the plan with the true return of the policy it selects. At a fixed state and action, apply the estimated and the true transitions to the same planned next value. Use chronological subscripts below.",
+            "assumptions": "Use a date below H and the action prescribed by a measurable policy.",
+            "parameters": "Assume u is at most this reward plus c and the true expectation of v.",
+            "guarantee": "An upper bound with the policy reward and a true continuation gives a gap inequality after subtracting the policy return.",
+            "evaluation": "If the plan leads to value zero and the true transition leads to value one, what is the signed error?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proposed value and the cost can be any real numbers."
+          }
+        },
+        {
+          "label": "One-step gap in Lemma 6.5",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\Delta_h(s)\\le C_h(p)+P_h^\\star(p)\\Delta_{h+1}",
+          "fallback": "At a state where the policy is raw greedy, the planned value minus its return is at most the current cost plus the true mean of the next gap.",
+          "plain": "At a state where the policy is raw greedy, the planned value minus its return is at most the current cost plus the true mean of the next gap.",
+          "relationship": "Apply the subtraction result to the bound for the chosen action.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Compare the plan with the true return of the policy it selects. At a fixed state and action, apply the estimated and the true transitions to the same planned next value. Use chronological subscripts below.",
+            "assumptions": "Use a date below H and a measurable policy.",
+            "parameters": "At this state and date the prescribed action maximizes the raw score.",
+            "guarantee": "At a state where the policy is raw greedy, the planned value minus its return is at most the current cost plus the true mean of the next gap.",
+            "evaluation": "If the plan leads to value zero and the true transition leads to value one, what is the signed error?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The pair p uses the very action taken by the evaluated policy."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite predictions about the next state",
+        "intro": "Use two stages and two states. Set the bonus to zero to isolate the transition term in the general recursion. The final rewards are zero and one.",
+        "steps": [
+          {
+            "title": "Read the last values",
+            "detail": "There is only one action at each state.",
+            "math": "v=(0,1)",
+            "fallback": "There is no later reward, so the last values equal the rewards."
+          },
+          {
+            "title": "Send the plan to the first state",
+            "detail": "The true row leads to the second state.",
+            "math": "C_0=0+(0-1)=-1",
+            "fallback": "The planning average is smaller."
+          },
+          {
+            "title": "Swap the destinations",
+            "detail": "The plan now leads to the second state.",
+            "math": "C_0=0+(1-0)=1",
+            "fallback": "The model error changes sign."
+          }
+        ],
+        "takeaway": "The order is planning mean minus true mean. Both means use the same planned next value.",
+        "boundary": "At the last decision the common next value is zero. Each transition contributes zero and only the bonus remains."
+      },
+      "proof_bridge": {
+        "title": "Subtract the policy return",
+        "summary": "Fix an action that maximizes the raw score. Write U for the actual return of the same policy.",
+        "steps": [
+          {
+            "title": "Rewrite the upper bound",
+            "detail": "Use the cap and insert the true mean of the planned continuation.",
+            "math": "\\widehat V_h\\le r_h+C_h+P_h^\\star\\widehat V_{h+1}",
+            "fallback": "The true means cancel when C is expanded."
+          },
+          {
+            "title": "Write the true equation",
+            "detail": "This time the next value is the policy return.",
+            "math": "U_h=r_h+P_h^\\star U_{h+1}",
+            "fallback": "The action and immediate reward agree with those above."
+          },
+          {
+            "title": "Cancel the immediate reward",
+            "detail": "Subtract and use linearity under the true kernel.",
+            "math": "\\Delta_h\\le C_h+P_h^\\star\\Delta_{h+1}",
+            "fallback": "The gap is transported by the true kernel."
+          }
+        ],
+        "boundary": "A signed difference is an algebraic quantity. Bounding it with high probability requires additional information about the data."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Inputs to the backup"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-decomposition",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 78 / PDF p. 90",
+        "pdf_page": 90,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 6.5 on printed page 78"
+      },
+      "notation": [
+        {
+          "term": "s₀",
+          "meaning": "The given initial state."
+        },
+        {
+          "term": "U",
+          "meaning": "The true value of the policy selected from the planned scores."
+        },
+        {
+          "term": "Cₕ",
+          "meaning": "The bonus plus the estimated mean minus the true mean of the same planned continuation."
+        },
+        {
+          "term": "dₕ",
+          "meaning": "The distribution of visited pairs under this policy in the true environment."
+        }
+      ],
+      "algorithm": {
+        "title": "Account for one episode",
+        "kind": "One episode of UCBVI",
+        "steps": [
+          {
+            "title": "Fix the table",
+            "detail": "Read the estimates from observations before this episode.",
+            "math": "L=\\ln(2SAHK/\\delta)",
+            "fallback": "The table stays fixed while evaluating the policy."
+          },
+          {
+            "title": "Track the difference",
+            "detail": "Subtract the policy return at each stage.",
+            "math": "\\Delta_h=\\widehat V_h^k-U_h",
+            "fallback": "No comparison with the optimal policy is needed."
+          },
+          {
+            "title": "Average the costs",
+            "detail": "Weight each pair by its true probability under the policy.",
+            "math": "w_h=\\mathbb E_{d_h}C_h",
+            "fallback": "Use the true row for the chosen action when generating the next state."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.raw_policy_gap",
+        "BanditRLProof.RL.TabularExploration.chosen_policy_gap",
+        "BanditRLProof.RL.TabularExploration.lemma_6_5"
+      ],
+      "source_theorems": [
+        {
+          "label": "Any raw greedy policy",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\widehat V_0(s_0)-U_0(s_0)\\le\\sum_{h<H}\\mathbb E_{d_h}C_h",
+          "fallback": "The starting difference is bounded by the sum of the expected signed costs for any policy choosing raw maximizers.",
+          "plain": "The starting difference is bounded by the sum of the expected signed costs for any policy choosing raw maximizers.",
+          "relationship": "Apply the integrated inequality to the local differences and use the zero terminal gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive horizon H and an episode k below K. Use the earlier episodes for the stage counts and empirical rows, a probability vector on each unseen row and the bonus of Equation (6.1) with a failure parameter between zero and one. Fix a deterministic policy maximizing the raw scores of Equation (6.2) at every state and stage.",
+            "assumptions": "Fix a starting state and a measurable deterministic policy.",
+            "parameters": "The policy must maximize the raw scores at every state and each date below H.",
+            "guarantee": "The starting difference is bounded by the sum of the expected signed costs for any policy choosing raw maximizers.",
+            "evaluation": "Which transition law determines the weight on the second-stage cost?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This version allows arbitrary planning weights and bonuses."
+          }
+        },
+        {
+          "label": "A policy from the table",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\Delta_0^{\\widehat\\pi}(s_0)\\le\\sum_{h<H}\\mathbb E_{d_h^{\\widehat\\pi}}C_h",
+          "fallback": "Choosing the maximizing action supplied by the table gives the same bound without a separate maximality premise.",
+          "plain": "Choosing the maximizing action supplied by the table gives the same bound without a separate maximality premise.",
+          "relationship": "Apply the general policy bound with the selected maximizer.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a positive horizon H and an episode k below K. Use the earlier episodes for the stage counts and empirical rows, a probability vector on each unseen row and the bonus of Equation (6.1) with a failure parameter between zero and one. Fix a deterministic policy maximizing the raw scores of Equation (6.2) at every state and stage.",
+            "assumptions": "Supply a model, a starting state, a bonus table and transition weights.",
+            "parameters": "Use the policy returned by the table at every date.",
+            "guarantee": "Choosing the maximizing action supplied by the table gives the same bound without a separate maximality premise.",
+            "evaluation": "Which transition law determines the weight on the second-stage cost?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action set is finite and nonempty. The selection can break ties arbitrarily."
+          }
+        },
+        {
+          "label": "Lemma 6.5 for one episode",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\begin{gathered}\\widehat V_0^k(s_0)-V_0^{\\pi^k}(s_0)\\\\\\le \\sum_{h<H}\\mathbb E_{d_h^{\\pi^k}}C_h\\\\ C_h=b_h^k+(\\widehat P_h^k-P_h^\\star)\\widehat V_{h+1}^k\\end{gathered}",
+          "fallback": "For one UCBVI episode the planned starting value minus the policy return is at most the sum of expected bonuses and signed model errors under the true policy occupancy.",
+          "plain": "For one UCBVI episode the planned starting value minus the policy return is at most the sum of expected bonuses and signed model errors under the true policy occupancy.",
+          "relationship": "Substitute the empirical table, the bonus and the raw greedy rule into the policy inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a positive horizon H and an episode k below K. Use the earlier episodes for the stage counts and empirical rows, a probability vector on each unseen row and the bonus of Equation (6.1) with a failure parameter between zero and one. Fix a deterministic policy maximizing the raw scores of Equation (6.2) at every state and stage.",
+            "assumptions": "Choose a fixed initial state and a policy maximizing the raw score at every state and stage.",
+            "parameters": "For the book use a positive horizon, an episode below K, a failure parameter in the open unit interval and probability rows for unseen pairs.",
+            "guarantee": "For one UCBVI episode the planned starting value minus the policy return is at most the sum of expected bonuses and signed model errors under the true policy occupancy.",
+            "evaluation": "Which transition law determines the weight on the second-stage cost?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebra holds for arbitrary records and fallback weights. The book uses actual prior records and probability rows."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A negative contribution in the first step",
+        "intro": "In the general two-step calculation, let the starting reward and all bonuses be zero. There is one action. At the last stage the two states pay zero and one. The plan predicts the first state and the true transition leads to the second.",
+        "steps": [
+          {
+            "title": "Compare the returns",
+            "detail": "The plan expects zero while the policy earns one.",
+            "math": "\\widehat V_0=0,\\qquad U_0=1",
+            "fallback": "The return difference is negative."
+          },
+          {
+            "title": "Read the two costs",
+            "detail": "The first error is negative and the last continuation vanishes.",
+            "math": "w_0=-1,\\qquad w_1=0",
+            "fallback": "No bonus contributes in this example."
+          },
+          {
+            "title": "Add the costs",
+            "detail": "The upper bound is attained.",
+            "math": "\\Delta_0=-1=w_0+w_1",
+            "fallback": "This example isolates the signed term in the general calculation."
+          }
+        ],
+        "takeaway": "The bound concerns a planned value and the return of the same policy. Optimism is a separate step in a regret proof.",
+        "boundary": "With zero steps both values and the empty sum vanish. The UCBVI interpretation uses a positive horizon."
+      },
+      "proof_bridge": {
+        "title": "Unroll the one-step inequality",
+        "summary": "At each visited pair the current difference is bounded by the cost plus the true mean of the next difference.",
+        "steps": [
+          {
+            "title": "Integrate at each date",
+            "detail": "Take expectations over the current state and action.",
+            "math": "\\mathbb E\\Delta_h-\\mathbb E\\Delta_{h+1}\\le w_h",
+            "fallback": "The successor distribution is the next true state law."
+          },
+          {
+            "title": "Use the terminal condition",
+            "detail": "Both terminal values vanish at every state.",
+            "math": "\\Delta_H=0",
+            "fallback": "All intermediate expected differences cancel in the sum."
+          },
+          {
+            "title": "Start at the fixed state",
+            "detail": "The initial distribution is concentrated at one state.",
+            "math": "\\Delta_0(s_0)\\le\\sum_{h<H}w_h",
+            "fallback": "Substitute the empirical rows and the exploration bonus."
+          }
+        ],
+        "boundary": "The result is a one-episode decomposition for a given table. A regret guarantee also requires additional arguments about the data and the model error."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The UCBVI update"
+        }
+      ]
     }
   ]
 }

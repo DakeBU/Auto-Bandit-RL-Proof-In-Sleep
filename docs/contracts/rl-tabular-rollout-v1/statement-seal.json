@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The occupancy law in Section 6.4.3 on printed page 78, printed p. 78 / PDF p. 90",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a finite Markov decision process, a starting state and a deterministic policy that may change with the stage. Let the true transitions generate a trajectory. Use the prescribed action at each visited state.",
+    "Take forward marginals under a fixed policy."
+  ],
+  "representation": [
+    "These steps use one fixed policy and a given local inequality. They do not estimate visitation frequencies from previous episodes.",
+    "Use the terminal condition after summing the differences."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.pair_from_path": {
+      "header": "theorem pair_from_path {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A) (hp : ∀ i, Measurable (π i)) (h : ℕ) :\n    (RL.BellmanRank.rolloutLaw M (Measure.dirac s₀) π hp).map (fun w => (w h,π h (w h))) =\n      RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h",
+      "sha256": "14480dee8c72b6c6fe4bfd9f7f0772ff6688c2a1af37bb9901e7b18259ba82ae"
+    },
+    "BanditRLProof.RL.TabularExploration.average_step": {
+      "header": "theorem average_step {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A) (h : ℕ)\n    (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (hs : ∀ s, v h s ≤ c h (s,π h s) + ∫ z, v (h+1) z ∂M.P h (s,π h s)) :\n    (∫ z, v h z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π h) -\n      (∫ z, v (h+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (h+1)) ≤\n      ∫ p, c h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h",
+      "sha256": "d24705ff0325a0a7f30536cb4f5f508dfa899b7e98d382c435cc99de9ead9167"
+    },
+    "BanditRLProof.RL.TabularExploration.telescope_cost": {
+      "header": "theorem telescope_cost (H : ℕ) (u w : ℕ → ℝ) (ht : u H = 0)\n    (hs : ∀ h < H, u h - u (h+1) ≤ w h) :\n    u 0 ≤ ∑ h ∈ range H, w h",
+      "sha256": "bd74de93a68837da3612476076c34ae102aa862a6f03fe7ffdd0e30c715ba0af"
+    },
+    "BanditRLProof.RL.TabularExploration.episode_unroll": {
+      "header": "theorem episode_unroll {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A) (H : ℕ)\n    (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ) (ht : ∀ s, v H s = 0)\n    (hs : ∀ h < H, ∀ s, v h s ≤ c h (s,π h s) + ∫ z, v (h+1) z ∂M.P h (s,π h s)) :\n    v 0 s₀ ≤ ∑ h ∈ range H, ∫ p, c h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h",
+      "sha256": "870b540ff7d132cb3fdab5a7c97d8fda5de7b90c6f2709dcb6c3869c8196cd30"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularRollout.lean": "29364608747fa0bcb0ac3f7e7d3ba1a1238990dd908820daafdc539e77e807eb"
+  },
+  "blind_packet_sha256": "23c6c976f1cf0cbfc8253629789f5a9186fedc88010b3b3f1694ed3ad3bf5a63",
+  "packet_digests": [
+    "23c6c976f1cf0cbfc8253629789f5a9186fedc88010b3b3f1694ed3ad3bf5a63"
+  ],
+  "reviewed_statement": "theorem pair_from_path {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A) (hp : ∀ i, Measurable (π i)) (h : ℕ) :\n    (RL.BellmanRank.rolloutLaw M (Measure.dirac s₀) π hp).map (fun w => (w h,π h (w h))) =\n      RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h\n\ntheorem average_step {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A) (h : ℕ)\n    (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (hs : ∀ s, v h s ≤ c h (s,π h s) + ∫ z, v (h+1) z ∂M.P h (s,π h s)) :\n    (∫ z, v h z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π h) -\n      (∫ z, v (h+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (h+1)) ≤\n      ∫ p, c h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h\n\ntheorem telescope_cost (H : ℕ) (u w : ℕ → ℝ) (ht : u H = 0)\n    (hs : ∀ h < H, u h - u (h+1) ≤ w h) :\n    u 0 ≤ ∑ h ∈ range H, w h\n\ntheorem episode_unroll {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A) (H : ℕ)\n    (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ) (ht : ∀ s, v H s = 0)\n    (hs : ∀ h < H, ∀ s, v h s ≤ c h (s,π h s) + ∫ z, v (h+1) z ∂M.P h (s,π h s)) :\n    v 0 s₀ ≤ ∑ h ∈ range H, ∫ p, c h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h",
+  "correspondence": "The path projection identifies the measure. The integration argument uses its forward recursion."
+}

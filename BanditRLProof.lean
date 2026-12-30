@@ -1716,3 +1716,7 @@ import BanditRLProof.RL.TabularBackup
 import BanditRLProof.RL.TabularGreedy
 import BanditRLProof.RL.TabularComparison
 import BanditRLProof.RL.TabularOptimism
+import BanditRLProof.RL.TabularRollout
+import BanditRLProof.RL.TabularCalendar
+import BanditRLProof.RL.TabularModelError
+import BanditRLProof.RL.TabularDecomposition

@@ -1103,3 +1103,7 @@ import Tests.TabularBackup
 import Tests.TabularGreedy
 import Tests.TabularComparison
 import Tests.TabularOptimism
+import Tests.TabularRollout
+import Tests.TabularCalendar
+import Tests.TabularModelError
+import Tests.TabularDecomposition
