@@ -1704,3 +1704,7 @@ import BanditRLProof.OnlineSupportCut
 import BanditRLProof.OnlineRidgeLoss
 import BanditRLProof.OnlineTwinBowl
 import BanditRLProof.OnlineObservedAction
+import BanditRLProof.RL.StageVisits
+import BanditRLProof.RL.TabularStageModel
+import BanditRLProof.RL.StageReindex
+import BanditRLProof.RL.TabularStagePotential

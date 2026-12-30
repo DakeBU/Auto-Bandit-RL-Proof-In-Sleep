@@ -6486,6 +6486,34 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
 
+    def test_tabular_stage_count_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-stage-visits", (
+                "stage_visits_eq", "stage_transitions_eq", "stage_advance",
+                "stage_row_sum", "stageVisits", "stageTransitions",
+            )),
+            ("rl-tabular-stage-model", (
+                "stage_unvisited", "stage_observed", "stage_stochastic",
+                "stageModel",
+            )),
+            ("rl-stage-reindex", (
+                "stage_reindex", "stage_partition", "stage_pair_bound",
+            )),
+            ("rl-tabular-stage-potential", (
+                "stage_total", "stage_cauchy", "stage_potential",
+                "lemma_6_6",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

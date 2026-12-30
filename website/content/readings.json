@@ -183907,6 +183907,834 @@
           "sections": "Local approximations"
         }
       ]
+    },
+    {
+      "slug": "rl-stage-visits",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Stage counts on printed page 75"
+      },
+      "notation": [
+        {
+          "term": "k",
+          "meaning": "The episode about to start. Indices begin at zero."
+        },
+        {
+          "term": "p",
+          "meaning": "One state and action at the fixed stage."
+        },
+        {
+          "term": "z",
+          "meaning": "A possible next state."
+        }
+      ],
+      "algorithm": {
+        "title": "Add one recorded transition",
+        "kind": "Stage counts",
+        "steps": [
+          {
+            "title": "Read the pair",
+            "detail": "Select a stage of the episode.",
+            "math": "p_k=(x_{k,h},a_{k,h})",
+            "fallback": "Keep h fixed."
+          },
+          {
+            "title": "Read its successor",
+            "detail": "Advance the stage within this episode.",
+            "math": "z_k=x_{k,h+1}",
+            "fallback": "This can be the terminal state."
+          },
+          {
+            "title": "Update the row",
+            "detail": "Increment the cell for that successor.",
+            "math": "M^{k+1}(p_k,z_k)=M^k(p_k,z_k)+1",
+            "fallback": "The count for this pair also increases by one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+        "BanditRLProof.RL.TabularExploration.stage_transitions_eq",
+        "BanditRLProof.RL.TabularExploration.stage_advance",
+        "BanditRLProof.RL.TabularExploration.stage_row_sum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Visits before episode k",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "N^k(p)=\\sum_{i<k}\\mathbf1\\{p_i=p\\}",
+          "fallback": "At a fixed stage the visit count is the number of earlier episodes with this pair.",
+          "plain": "At a fixed stage the visit count is the number of earlier episodes with this pair.",
+          "relationship": "Apply the counting identity to the sequence of pairs at this stage.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At stage h of episode i, write pᵢ for the state and action observed together. Keep a separate count for each stage and each pair. A successor belongs to the same episode.",
+            "assumptions": "States and actions come from finite indexed sets.",
+            "parameters": "Choose the stage, episode cutoff and pair.",
+            "guarantee": "At a fixed stage the visit count is the number of earlier episodes with this pair.",
+            "evaluation": "If a pair occurs at two stages in the same episode, which counter changes at each stage?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A pair observed in episode k does not yet contribute."
+          }
+        },
+        {
+          "label": "Transitions before episode k",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "M^k(p,z)=\\sum_{i<k}\\mathbf1\\{(p_i,z_i)=(p,z)\\}",
+          "fallback": "The joint count selects earlier occurrences of a pair followed by a specified next state.",
+          "plain": "The joint count selects earlier occurrences of a pair followed by a specified next state.",
+          "relationship": "Count the sequence of pairs together with their successors.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At stage h of episode i, write pᵢ for the state and action observed together. Keep a separate count for each stage and each pair. A successor belongs to the same episode.",
+            "assumptions": "The state at the following stage is recorded.",
+            "parameters": "Choose a pair and a successor at a fixed stage.",
+            "guarantee": "The joint count selects earlier occurrences of a pair followed by a specified next state.",
+            "evaluation": "If a pair occurs at two stages in the same episode, which counter changes at each stage?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The successor shares the episode index."
+          }
+        },
+        {
+          "label": "One more episode",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\begin{gathered}\\Delta N(p)=\\mathbf1\\{p_k=p\\}\\\\\\Delta M(p,z)=\\mathbf1\\{(p_k,z_k)=(p,z)\\}\\end{gathered}",
+          "fallback": "Both counts update by the indicator for the newly included episode.",
+          "plain": "Both counts update by the indicator for the newly included episode.",
+          "relationship": "Separate the last term in each finite sum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At stage h of episode i, write pᵢ for the state and action observed together. Keep a separate count for each stage and each pair. A successor belongs to the same episode.",
+            "assumptions": "The two counts use the same trajectory data.",
+            "parameters": "Increase the cutoff from k to k plus one.",
+            "guarantee": "Both counts update by the indicator for the newly included episode.",
+            "evaluation": "If a pair occurs at two stages in the same episode, which counter changes at each stage?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "ΔN and ΔM denote the changes when the cutoff advances from k to k + 1. The stage stays fixed."
+          }
+        },
+        {
+          "label": "Row total",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\sum_z M^k(p,z)=N^k(p)",
+          "fallback": "The sum of the successor counts for a pair equals its visit count.",
+          "plain": "The sum of the successor counts for a pair equals its visit count.",
+          "relationship": "Interchange the order of summation and count the unique observed successor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At stage h of episode i, write pᵢ for the state and action observed together. Keep a separate count for each stage and each pair. A successor belongs to the same episode.",
+            "assumptions": "Use all possible successor states.",
+            "parameters": "Fix one row before episode k.",
+            "guarantee": "The sum of the successor counts for a pair equals its visit count.",
+            "evaluation": "If a pair occurs at two stages in the same episode, which counter changes at each stage?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a counting identity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One pair at two different stages",
+        "intro": "During each of the first two episodes the initial pair is (0,0). At the second stage the pairs are (1,0) and (0,0), in that order.",
+        "steps": [
+          {
+            "title": "Read stage zero",
+            "detail": "Count the initial occurrences.",
+            "math": "N_0^2(0,0)=2",
+            "fallback": "Both episodes match."
+          },
+          {
+            "title": "Read stage one",
+            "detail": "Count the later occurrences.",
+            "math": "N_1^2(0,0)=1",
+            "fallback": "Only the second episode matches."
+          },
+          {
+            "title": "Split the first row",
+            "detail": "The two successors differ.",
+            "math": "M_0^2((0,0),1)=1",
+            "fallback": "State zero was also observed once."
+          }
+        ],
+        "takeaway": "Counting all stages together would change the data used by each empirical row.",
+        "boundary": "The first episode sees an empty history. A successor observation remains in the same episode even at the last action."
+      },
+      "proof_bridge": {
+        "title": "Why the successor counts add up",
+        "summary": "Each matching episode contributes to exactly one cell in its row.",
+        "steps": [
+          {
+            "title": "Fix an episode",
+            "detail": "Check whether its pair matches.",
+            "math": "I_i=\\mathbf1\\{p_i=p\\}",
+            "fallback": "A mismatch contributes zero."
+          },
+          {
+            "title": "Sum over successors",
+            "detail": "Exactly one successor matches the observation.",
+            "math": "\\sum_z\\mathbf1\\{z_i=z\\}=1",
+            "fallback": "Each observation has a single next state."
+          },
+          {
+            "title": "Exchange the sums",
+            "detail": "Count by episode first.",
+            "math": "\\sum_z M^k(p,z)=\\sum_{i<k}I_i",
+            "fallback": "The right side is precisely the visit count."
+          }
+        ],
+        "boundary": "The table records observations. Its definition says nothing about the law that generated them."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Problem setting"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "sections": "The counting bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-stage-model",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Empirical transitions on printed page 75"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Earlier visits to this row."
+        },
+        {
+          "term": "M(z)",
+          "meaning": "Earlier transitions from this row to z."
+        },
+        {
+          "term": "q",
+          "meaning": "The vector supplied for an unobserved row."
+        }
+      ],
+      "algorithm": {
+        "title": "Form an empirical transition row",
+        "kind": "Empirical transitions",
+        "steps": [
+          {
+            "title": "Check for observations",
+            "detail": "Look up the total for the row.",
+            "math": "N=\\sum_z M(z)",
+            "fallback": "All counts are nonnegative."
+          },
+          {
+            "title": "Use the fallback",
+            "detail": "Return the supplied row when there is no observation.",
+            "math": "N=0\\Rightarrow\\widehat P=q",
+            "fallback": "A uniform distribution is one choice."
+          },
+          {
+            "title": "Use the frequencies",
+            "detail": "Divide each count by the positive total.",
+            "math": "N>0\\Rightarrow\\widehat P(z)=M(z)/N",
+            "fallback": "This branch ignores q."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.stage_unvisited",
+        "BanditRLProof.RL.TabularExploration.stage_observed",
+        "BanditRLProof.RL.TabularExploration.stage_stochastic"
+      ],
+      "source_theorems": [
+        {
+          "label": "An unobserved row",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "N=0\\Rightarrow(\\widehat P=q\\ \\land\\ \\forall z,\\ M(z)=0)",
+          "fallback": "A zero visit count returns the fallback unchanged and forces every successor count to vanish.",
+          "plain": "A zero visit count returns the fallback unchanged and forces every successor count to vanish.",
+          "relationship": "Use the zero branch and the row total of nonnegative counts.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage and a pair. Let N be the earlier visit count and M(z) the count of observed successors equal to z. Supply a fallback vector q for the case N equals zero.",
+            "assumptions": "The visit count is zero.",
+            "parameters": "Supply any real vector q.",
+            "guarantee": "A zero visit count returns the fallback unchanged and forces every successor count to vanish.",
+            "evaluation": "Which assumptions on q are needed to claim a probability row, and when does its choice affect the output?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first conclusion is the model rule. The second follows from counting."
+          }
+        },
+        {
+          "label": "An observed row",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "N>0\\Rightarrow\\widehat P(z)=M(z)/N",
+          "fallback": "With at least one observation each entry is the fraction of visits followed by that state.",
+          "plain": "With at least one observation each entry is the fraction of visits followed by that state.",
+          "relationship": "Take the positive branch of the definition.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a stage and a pair. Let N be the earlier visit count and M(z) the count of observed successors equal to z. Supply a fallback vector q for the case N equals zero.",
+            "assumptions": "There is at least one earlier visit to the pair.",
+            "parameters": "Choose any fallback and successor.",
+            "guarantee": "With at least one observation each entry is the fraction of visits followed by that state.",
+            "evaluation": "Which assumptions on q are needed to claim a probability row, and when does its choice affect the output?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The denominator is the actual count."
+          }
+        },
+        {
+          "label": "The empirical row is a distribution",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\begin{gathered}\\forall z,\\ \\widehat P(z)\\ge0\\\\\\sum_z\\widehat P(z)=1\\end{gathered}",
+          "fallback": "A nonnegative fallback of total mass one gives a nonnegative normalized empirical row at every count.",
+          "plain": "A nonnegative fallback of total mass one gives a nonnegative normalized empirical row at every count.",
+          "relationship": "Use the fallback assumptions at zero and divide the row sum by its positive total otherwise.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage and a pair. Let N be the earlier visit count and M(z) the count of observed successors equal to z. Supply a fallback vector q for the case N equals zero.",
+            "assumptions": "Every entry of q is nonnegative and the entries sum to one.",
+            "parameters": "Choose any stage, pair and episode cutoff.",
+            "guarantee": "A nonnegative fallback of total mass one gives a nonnegative normalized empirical row at every count.",
+            "evaluation": "Which assumptions on q are needed to claim a probability row, and when does its choice affect the output?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This claim concerns one row at a time."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two states and two distinct successors",
+        "intro": "Choose a fallback concentrated at state zero. The first recorded successor is one and the second is zero.",
+        "steps": [
+          {
+            "title": "Start with no data",
+            "detail": "Use the chosen distribution.",
+            "math": "q=(1,0)",
+            "fallback": "At this point the output depends on the fallback."
+          },
+          {
+            "title": "See state one",
+            "detail": "Only one successor has appeared.",
+            "math": "\\widehat P=(0,1)",
+            "fallback": "One observation replaces the whole fallback."
+          },
+          {
+            "title": "See state zero",
+            "detail": "Each successor has occurred once.",
+            "math": "\\widehat P=(1/2,1/2)",
+            "fallback": "Both probabilities now come from data."
+          }
+        ],
+        "takeaway": "The fallback completes the definition. It contributes no extra counts to an observed row.",
+        "boundary": "A signed vector can test the zero branch as a function. Such a test alone gives no probability guarantee."
+      },
+      "proof_bridge": {
+        "title": "Recover total mass one",
+        "summary": "Separate the empty and observed cases before dividing.",
+        "steps": [
+          {
+            "title": "Handle an empty row",
+            "detail": "Every nonnegative count must vanish.",
+            "math": "N=0\\Rightarrow \\forall z,\\ M(z)=0",
+            "fallback": "Use the assumptions on q for the output."
+          },
+          {
+            "title": "Divide the row sum",
+            "detail": "For positive N the same denominator applies throughout.",
+            "math": "\\sum_z M(z)/N=N/N",
+            "fallback": "This ratio equals one."
+          },
+          {
+            "title": "Check signs",
+            "detail": "Each entry is a ratio of nonnegative counts.",
+            "math": "M(z)/N\\ge0",
+            "fallback": "Together the two properties give a distribution."
+          }
+        ],
+        "boundary": "The statements do not impose a time at which q must be chosen or establish statistical accuracy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Problem setting"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "sections": "The counting bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-stage-reindex",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 79 / PDF p. 91",
+        "pdf_page": 91,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The proof of Lemma 6.6 on printed page 79"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "One state and action at the chosen stage."
+        },
+        {
+          "term": "j",
+          "meaning": "The number of earlier visits to the same pair."
+        },
+        {
+          "term": "f",
+          "meaning": "A real cost assigned to each prior count."
+        }
+      ],
+      "algorithm": {
+        "title": "Group a cost by the pair visited",
+        "kind": "Visits in order",
+        "steps": [
+          {
+            "title": "Select a pair",
+            "detail": "Keep just the matching episodes.",
+            "math": "I_p=\\{i<K:p_i=p\\}",
+            "fallback": "Intervening episodes need no charge in this group."
+          },
+          {
+            "title": "Read the prior count",
+            "detail": "Number the matching visits in order.",
+            "math": "j=0,\\ldots,n-1",
+            "fallback": "The first index is zero."
+          },
+          {
+            "title": "Sum the group",
+            "detail": "Replace episode indices by visit indices.",
+            "math": "\\sum_{i\\in I_p} f(N^i(p))=\\sum_{j<n} f(j)",
+            "fallback": "The weight may even be negative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.stage_reindex",
+        "BanditRLProof.RL.TabularExploration.stage_partition",
+        "BanditRLProof.RL.TabularExploration.stage_pair_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Reindex one pair",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "\\sum_{i\\in I_p}f(N^i(p))=\\sum_{j<N^K(p)}f(j)",
+          "fallback": "The cost on visits to one pair equals the sum over consecutive prior counts.",
+          "plain": "The cost on visits to one pair equals the sum over consecutive prior counts.",
+          "relationship": "Apply the shared reindexing identity at this fixed stage.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a fixed stage, label each episode by the pair observed there. Let Nⁱ(p) count earlier visits to p and let n be its count after K episodes.",
+            "assumptions": "The weight is a real function of a natural number.",
+            "parameters": "Select one pair and a cutoff K.",
+            "guarantee": "The cost on visits to one pair equals the sum over consecutive prior counts.",
+            "evaluation": "If a pair appears in episodes zero, four and nine, what are its three earlier visit counts?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no positivity condition on the cost."
+          }
+        },
+        {
+          "label": "Partition all episodes",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "\\sum_{i<K} f(N^i(p_i))=\\sum_p\\sum_{j<N^K(p)} f(j)",
+          "fallback": "Each episode contributes to the group of its observed pair exactly once.",
+          "plain": "Each episode contributes to the group of its observed pair exactly once.",
+          "relationship": "Reindex every group and exchange the finite sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a fixed stage, label each episode by the pair observed there. Let Nⁱ(p) count earlier visits to p and let n be its count after K episodes.",
+            "assumptions": "The same real cost function is used for all pairs.",
+            "parameters": "Use one stage and sum over every pair.",
+            "guarantee": "Each episode contributes to the group of its observed pair exactly once.",
+            "evaluation": "If a pair appears in episodes zero, four and nine, what are its three earlier visit counts?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This alternative identity allows signed weights."
+          }
+        },
+        {
+          "label": "The cost of one pair",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "\\sum_{i\\in I_p}\\frac1{\\sqrt{N^i(p)+1}}\\le 2\\sqrt{N^K(p)}",
+          "fallback": "The total inverse square root cost for a pair is at most twice the square root of its final count.",
+          "plain": "The total inverse square root cost for a pair is at most twice the square root of its final count.",
+          "relationship": "Reindex the matching episodes and use the square root sum bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At a fixed stage, label each episode by the pair observed there. Let Nⁱ(p) count earlier visits to p and let n be its count after K episodes.",
+            "assumptions": "Each episode has one pair at the stage being considered.",
+            "parameters": "Charge the reciprocal square root of one plus the prior count.",
+            "guarantee": "The total inverse square root cost for a pair is at most twice the square root of its final count.",
+            "evaluation": "If a pair appears in episodes zero, four and nine, what are its three earlier visit counts?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A first visit has denominator one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three widely spaced visits",
+        "intro": "A pair occurs in episodes zero, four and nine. Use the inverse square root cost.",
+        "steps": [
+          {
+            "title": "First visit",
+            "detail": "There are no earlier visits.",
+            "math": "f(0)=1",
+            "fallback": "This is the largest charge."
+          },
+          {
+            "title": "Second visit",
+            "detail": "Only one earlier episode matches.",
+            "math": "f(1)=1/\\sqrt 2",
+            "fallback": "The gap does not enter the denominator."
+          },
+          {
+            "title": "Third visit",
+            "detail": "Two earlier episodes match.",
+            "math": "f(2)=1/\\sqrt 3",
+            "fallback": "All other episodes charge other pairs."
+          }
+        ],
+        "takeaway": "The final count fixes the cost of the group regardless of the gaps between its visits.",
+        "boundary": "A pair with no visits contributes the empty sum. The inverse square root cost is always evaluated with one added to the prior count."
+      },
+      "proof_bridge": {
+        "title": "Pay for the charges with square root increments",
+        "summary": "Use the shared finite sum inequality after changing indices.",
+        "steps": [
+          {
+            "title": "Compare adjacent roots",
+            "detail": "Bound the reciprocal by the increment.",
+            "math": "1/\\sqrt{j+1}\\le 2(\\sqrt{j+1}-\\sqrt j)",
+            "fallback": "Rationalize the difference of the roots."
+          },
+          {
+            "title": "Add the increments",
+            "detail": "Adjacent contributions cancel.",
+            "math": "\\sum_{j<n}(\\sqrt{j+1}-\\sqrt j)=\\sqrt n",
+            "fallback": "The initial root is zero."
+          },
+          {
+            "title": "Restore the group",
+            "detail": "Read n from the terminal count.",
+            "math": "\\sum_{j<n}1/\\sqrt{j+1}\\le2\\sqrt n",
+            "fallback": "This bounds the contribution of a single pair."
+          }
+        ],
+        "boundary": "Different pairs can have very different counts. Summing their bounds still requires a constraint on the total."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Stage counts and planning with a bonus"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Problem setting"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-stage-potential",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 79 / PDF p. 91",
+        "pdf_page": 91,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 6.6 on printed page 79"
+      },
+      "notation": [
+        {
+          "term": "nₚ",
+          "meaning": "Visits to one pair over K episodes at the fixed stage."
+        },
+        {
+          "term": "Cₕ",
+          "meaning": "Total cost at stage h."
+        },
+        {
+          "term": "pₖₕ",
+          "meaning": "The pair observed in episode k at stage h."
+        }
+      ],
+      "algorithm": {
+        "title": "Sum a table of final counts",
+        "kind": "The cost across stages",
+        "steps": [
+          {
+            "title": "Use one stage",
+            "detail": "Every episode adds one visit.",
+            "math": "\\sum_p n_p=K",
+            "fallback": "There are SA possible pairs."
+          },
+          {
+            "title": "Apply Cauchy–Schwarz",
+            "detail": "Pair the square roots with the all-ones vector.",
+            "math": "\\sum_p\\sqrt{n_p}\\le\\sqrt{SAK}",
+            "fallback": "The count vector can have zero entries."
+          },
+          {
+            "title": "Add the stages",
+            "detail": "Add one bound for each of the H stages.",
+            "math": "\\sum_{h<H}C_h\\le2H\\sqrt{SAK}",
+            "fallback": "No independence is used."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.stage_total",
+        "BanditRLProof.RL.TabularExploration.stage_cauchy",
+        "BanditRLProof.RL.TabularExploration.stage_potential",
+        "BanditRLProof.RL.TabularExploration.lemma_6_6"
+      ],
+      "source_theorems": [
+        {
+          "label": "Visits at a fixed stage",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "\\sum_p N_h^K(p)=K",
+          "fallback": "The final visit counts across all pairs at one stage sum to K.",
+          "plain": "The final visit counts across all pairs at one stage sum to K.",
+          "relationship": "Apply the finite counting identity to the sequence at that stage.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are S states, A actions, H stages and K episodes. In each episode, charge each stage the reciprocal square root of one plus the earlier count of its current pair at that stage.",
+            "assumptions": "The finite state and action sets contain the observations.",
+            "parameters": "Fix one stage and count K episodes.",
+            "guarantee": "The final visit counts across all pairs at one stage sum to K.",
+            "evaluation": "Why does each stage have K visits in total even if some state and action pairs are never seen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is one pair per episode."
+          }
+        },
+        {
+          "label": "Square roots of the counts",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "\\sum_p\\sqrt{N_h^K(p)}\\le\\sqrt{SAK}",
+          "fallback": "The sum of the square roots is bounded by the square root of the product SAK.",
+          "plain": "The sum of the square roots is bounded by the square root of the product SAK.",
+          "relationship": "Apply Cauchy–Schwarz and substitute the stage total.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are S states, A actions, H stages and K episodes. In each episode, charge each stage the reciprocal square root of one plus the earlier count of its current pair at that stage.",
+            "assumptions": "The table has S times A possible pairs.",
+            "parameters": "Use the terminal counts at a fixed stage.",
+            "guarantee": "The sum of the square roots is bounded by the square root of the product SAK.",
+            "evaluation": "Why does each stage have K visits in total even if some state and action pairs are never seen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Unused pairs contribute zero."
+          }
+        },
+        {
+          "label": "Cost of one stage",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "\\sum_{k<K}\\frac1{\\sqrt{N_h^k(p_{kh})+1}}\\le2\\sqrt{SAK}",
+          "fallback": "Each stage contributes at most twice the square root of the product SAK.",
+          "plain": "Each stage contributes at most twice the square root of the product SAK.",
+          "relationship": "Sum the pair bounds, identify one pair per episode and apply the square root estimate.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are S states, A actions, H stages and K episodes. In each episode, charge each stage the reciprocal square root of one plus the earlier count of its current pair at that stage.",
+            "assumptions": "Each episode supplies one pair at the chosen stage.",
+            "parameters": "Use the K episode prefix.",
+            "guarantee": "Each stage contributes at most twice the square root of the product SAK.",
+            "evaluation": "Why does each stage have K visits in total even if some state and action pairs are never seen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Charges use the counts before the current episode."
+          }
+        },
+        {
+          "label": "Lemma 6.6",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "\\begin{gathered}c_{kh}=\\frac1{\\sqrt{N_h^k(p_{kh})+1}}\\\\\\sum_{k<K}\\sum_{h<H}c_{kh}\\le2H\\sqrt{SAK}\\end{gathered}",
+          "fallback": "On every sequence of trajectories the total visit charge is at most twice the horizon times the square root of the product SAK.",
+          "plain": "On every sequence of trajectories the total visit charge is at most twice the horizon times the square root of the product SAK.",
+          "relationship": "Exchange the finite sums and use the same bound at each stage.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are S states, A actions, H stages and K episodes. In each episode, charge each stage the reciprocal square root of one plus the earlier count of its current pair at that stage.",
+            "assumptions": "There are S states and A actions with one observed pair per stage of each episode.",
+            "parameters": "Count strictly earlier episodes at each of H stages for K episodes.",
+            "guarantee": "On every sequence of trajectories the total visit charge is at most twice the horizon times the square root of the product SAK.",
+            "evaluation": "Why does each stage have K visits in total even if some state and action pairs are never seen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity of the two summation orders requires no distributional assumption."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two stages and three episodes",
+        "intro": "Use two states and two actions. At the first stage one pair occurs twice and another once. At the second stage three different pairs occur.",
+        "steps": [
+          {
+            "title": "First stage",
+            "detail": "One visit repeats a pair.",
+            "math": "C_0=2+1/\\sqrt2",
+            "fallback": "The repeated visit costs less than one."
+          },
+          {
+            "title": "Second stage",
+            "detail": "All three pairs are fresh here.",
+            "math": "C_1=3",
+            "fallback": "A match at another stage cannot reduce this cost."
+          },
+          {
+            "title": "Check the total",
+            "detail": "Add the six charges.",
+            "math": "5+1/\\sqrt2\\le4\\sqrt{12}",
+            "fallback": "The right side uses the full table size."
+          }
+        ],
+        "takeaway": "The number of stages appears as a factor H because each stage separately contributes a sum over K episodes.",
+        "boundary": "With zero episodes or zero stages the total is zero. Having a recorded state and action already implies that both index sets are nonempty."
+      },
+      "proof_bridge": {
+        "title": "From a single pair to Lemma 6.6",
+        "summary": "Work at a fixed stage before exchanging the stage and episode sums.",
+        "steps": [
+          {
+            "title": "Sum the group estimates",
+            "detail": "Use the bound for each pair.",
+            "math": "C_h\\le 2\\sum_p\\sqrt{n_p}",
+            "fallback": "The formal proof adds the group inequalities directly."
+          },
+          {
+            "title": "Substitute the total",
+            "detail": "Apply the square root estimate.",
+            "math": "C_h\\le2\\sqrt{SAK}",
+            "fallback": "Each stage has the same bound."
+          },
+          {
+            "title": "Change summation order",
+            "detail": "Every term still uses its own prior count.",
+            "math": "\\sum_{k<K}\\sum_{h<H}c_{kh}=\\sum_{h<H}C_h",
+            "fallback": "Here each individual charge is denoted by c with its two indices."
+          }
+        ],
+        "boundary": "This is a bound on a deterministic sum of visit costs. A regret proof must also compare values and control estimation errors."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Stage counts and planning with a bonus"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Problem setting"
+        }
+      ]
     }
   ]
 }

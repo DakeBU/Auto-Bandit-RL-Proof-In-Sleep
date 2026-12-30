@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 6.6 on printed page 79, printed p. 79 / PDF p. 91",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "There are S states, A actions, H stages and K episodes. In each episode, charge each stage the reciprocal square root of one plus the earlier count of its current pair at that stage.",
+    "Every episode contributes one visit per stage."
+  ],
+  "representation": [
+    "This is a bound on a deterministic sum of visit costs. A regret proof must also compare values and control estimation errors.",
+    "Apply Cauchy–Schwarz to a vector of length SA."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.stage_total": {
+      "header": "theorem stage_total {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) : (∑ p, stageVisits x a h k p) = k",
+      "sha256": "abf01e6e633aea91ac49395b13fc14a2d2fb8181d40a0f28a58ebcdc837b8af5"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_cauchy": {
+      "header": "theorem stage_cauchy {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) :\n    (∑ p, Real.sqrt (stageVisits x a h k p)) ≤ Real.sqrt ((S:ℝ) * A * k)",
+      "sha256": "950a4e49e621c821ff508f7a464b24d102ef6213ee739cf6fff76c0ec204da51"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_potential": {
+      "header": "theorem stage_potential {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) :\n    (∑ i ∈ range k, 1 / Real.sqrt ((stageVisits x a h i (x i h, a i h) : ℝ) + 1)) ≤\n      2 * Real.sqrt ((S:ℝ) * A * k)",
+      "sha256": "740376dd9e4a044c6d87fe0d844524df6adf5cbf3f68458ac581b7f61d33f9df"
+    },
+    "BanditRLProof.RL.TabularExploration.lemma_6_6": {
+      "header": "theorem lemma_6_6 {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) :\n    (∑ k ∈ range K, ∑ h ∈ range H,\n      1 / Real.sqrt ((stageVisits x a h k (x k h, a k h) : ℝ) + 1)) ≤\n        2 * H * Real.sqrt ((S:ℝ) * A * K)",
+      "sha256": "ba9db08bef8d1539e952b302e2306183f6bd750af2240e8336bd0e1a44c2ea0e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularStagePotential.lean": "bc472186eda549c553a97aadfcb728dc4a8133cc45d3cdb565375002fc4ac899"
+  },
+  "blind_packet_sha256": "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972",
+  "packet_digests": [
+    "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972"
+  ],
+  "reviewed_statement": "theorem stage_total {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) : (∑ p, stageVisits x a h k p) = k\n\ntheorem stage_cauchy {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) :\n    (∑ p, Real.sqrt (stageVisits x a h k p)) ≤ Real.sqrt ((S:ℝ) * A * k)\n\ntheorem stage_potential {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) :\n    (∑ i ∈ range k, 1 / Real.sqrt ((stageVisits x a h i (x i h, a i h) : ℝ) + 1)) ≤\n      2 * Real.sqrt ((S:ℝ) * A * k)\n\ntheorem lemma_6_6 {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) :\n    (∑ k ∈ range K, ∑ h ∈ range H,\n      1 / Real.sqrt ((stageVisits x a h k (x k h, a k h) : ℝ) + 1)) ≤\n        2 * H * Real.sqrt ((S:ℝ) * A * K)",
+  "correspondence": "All four statements give the counting steps and conclusion of Lemma 6.6."
+}

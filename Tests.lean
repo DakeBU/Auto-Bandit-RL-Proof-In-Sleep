@@ -1091,3 +1091,7 @@ import Tests.OnlineSupportCut
 import Tests.OnlineRidgeLoss
 import Tests.OnlineTwinBowl
 import Tests.OnlineObservedAction
+import Tests.StageVisits
+import Tests.TabularStageModel
+import Tests.StageReindex
+import Tests.TabularStagePotential

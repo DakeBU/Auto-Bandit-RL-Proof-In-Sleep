@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Stage counts on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At stage h of episode i, write pᵢ for the state and action observed together. Keep a separate count for each stage and each pair. A successor belongs to the same episode.",
+    "The cutoff excludes the current episode."
+  ],
+  "representation": [
+    "The table records observations. Its definition says nothing about the law that generated them.",
+    "Every recorded pair has one successor."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.stage_visits_eq": {
+      "header": "theorem stage_visits_eq {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) :\n    stageVisits x a h k p = ∑ i ∈ range k, if (x i h, a i h) = p then 1 else 0",
+      "sha256": "9fab30a1ada09664c03fa453eac448fac43907452f6ebe3e9707ec2d49a4e7c6"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_transitions_eq": {
+      "header": "theorem stage_transitions_eq {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (z : Fin S) :\n    stageTransitions x a h k p z =\n      ∑ i ∈ range k, if ((x i h, a i h), x i (h+1)) = (p,z) then 1 else 0",
+      "sha256": "d93de8e79c3402962ddfe3266d6c280952c52cb9c2590e25cd5920d949baf679"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_advance": {
+      "header": "theorem stage_advance {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (z : Fin S) :\n    stageVisits x a h (k+1) p = stageVisits x a h k p +\n        (if (x k h, a k h) = p then 1 else 0) ∧\n    stageTransitions x a h (k+1) p z = stageTransitions x a h k p z +\n        (if ((x k h, a k h), x k (h+1)) = (p,z) then 1 else 0)",
+      "sha256": "007bb0ea43892310184af9d71b454a89b2060f2b6948c2e04aa6f3ca16095719"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_row_sum": {
+      "header": "theorem stage_row_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) :\n    (∑ z, stageTransitions x a h k p z) = stageVisits x a h k p",
+      "sha256": "715303e710ff9419a4b05ab0464ae4b601a25b4e0d381568f4e401841ac2d869"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StageVisits.lean": "fa428e3e9327c2183fce6cdf7e97fed7e8e6b37648aee366a84692f0dbf7c4f6"
+  },
+  "blind_packet_sha256": "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972",
+  "packet_digests": [
+    "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972"
+  ],
+  "reviewed_statement": "theorem stage_visits_eq {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) :\n    stageVisits x a h k p = ∑ i ∈ range k, if (x i h, a i h) = p then 1 else 0\n\ntheorem stage_transitions_eq {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (z : Fin S) :\n    stageTransitions x a h k p z =\n      ∑ i ∈ range k, if ((x i h, a i h), x i (h+1)) = (p,z) then 1 else 0\n\ntheorem stage_advance {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (z : Fin S) :\n    stageVisits x a h (k+1) p = stageVisits x a h k p +\n        (if (x k h, a k h) = p then 1 else 0) ∧\n    stageTransitions x a h (k+1) p z = stageTransitions x a h k p z +\n        (if ((x k h, a k h), x k (h+1)) = (p,z) then 1 else 0)\n\ntheorem stage_row_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) :\n    (∑ z, stageTransitions x a h k p z) = stageVisits x a h k p",
+  "correspondence": "The row total is derived from the two count definitions."
+}

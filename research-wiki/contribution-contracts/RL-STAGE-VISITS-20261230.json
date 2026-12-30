@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-STAGE-VISITS-20261230",
+  "route": "reinforcement-learning/chapter-6/stage-visits",
+  "frontier_cell": "rl-stage-visits",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Stage counts on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "target": "Count visits and their successors separately at each stage using only earlier episodes.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/StageVisits.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+    "BanditRLProof.RL.TabularExploration.stage_transitions_eq",
+    "BanditRLProof.RL.TabularExploration.stage_advance",
+    "BanditRLProof.RL.TabularExploration.stage_row_sum"
+  ],
+  "source_assumptions": [
+    "At stage h of episode i, write pᵢ for the state and action observed together. Keep a separate count for each stage and each pair. A successor belongs to the same episode.",
+    "The cutoff excludes the current episode."
+  ],
+  "representation": [
+    "The table records observations. Its definition says nothing about the law that generated them.",
+    "Every recorded pair has one successor."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Fix the stage. Reindex each pair by its earlier occurrences, then use the stage total to sum over pairs."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+      "BanditRLProof.RL.TabularExploration.stage_transitions_eq",
+      "BanditRLProof.RL.TabularExploration.stage_row_sum"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+      "BanditRLProof.RL.TabularExploration.stage_transitions_eq",
+      "BanditRLProof.RL.TabularExploration.stage_advance",
+      "BanditRLProof.RL.TabularExploration.stage_row_sum",
+      "BanditRLProof.RL.TabularExploration.stageVisits",
+      "BanditRLProof.RL.TabularExploration.stageTransitions"
+    ],
+    "known_consumers": [
+      "Tests.StageVisitsCanary.visits_at_start",
+      "Tests.StageVisitsCanary.first_two",
+      "Tests.StageVisitsCanary.first_two_later",
+      "Tests.StageVisitsCanary.transitions_first",
+      "Tests.StageVisitsCanary.transitions_second",
+      "Tests.StageVisitsCanary.skip_other_action",
+      "Tests.StageVisitsCanary.step_other_action",
+      "Tests.StageVisitsCanary.row_two"
+    ],
+    "planned_consumers": [
+      "Check the first episode and the first repeated pair."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Read one row at one stage."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-stage-visits",
+    "blind_decoder": "The blind reconstruction picked out the strict prefix of episodes, same-episode successors, free fallback row and pathwise square root bound. Packet SHA256 values d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972",
+    "source_reviewer": "The review distinguished a free vector from a probability row. It also checked that the first visit costs one and the stage index stays fixed.",
+    "remaining_semantic_delta": "The table records observations. Its definition says nothing about the law that generated them. Every recorded pair has one successor."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Each visit changes one row at one stage. The count before that change determines the cost of the current visit.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+      "BanditRLProof.RL.TabularExploration.stage_transitions_eq",
+      "BanditRLProof.RL.TabularExploration.stage_advance",
+      "BanditRLProof.RL.TabularExploration.stage_row_sum"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What was known before this episode?",
+    "banditrlwiki": "no-change-with-reason: The counts at each stage use strictly earlier episodes. A probability row supplies the fallback for zero visits. Lemma 6.6 holds pathwise and requires no concentration event. The regret guarantee needs additional arguments.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The row total is derived from the two count definitions.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.StageVisits",
+      "python -B -m unittest tools.test_book_registry",
+      "If a pair occurs at two stages in the same episode, which counter changes at each stage?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/StageVisits.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-stage-visits:d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972"
+      ],
+      "expected_information_gain": "Count visits and their successors separately at each stage using only earlier episodes.",
+      "shared_verified_context_digest": "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Check whether its pair matches.",
+      "selection_reason": "Read one row at one stage."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Stage counts on printed page 75",
+        "Problem setting",
+        "The counting bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+        "BanditRLProof.RL.TabularExploration.stage_transitions_eq",
+        "BanditRLProof.RL.TabularExploration.stage_advance",
+        "BanditRLProof.RL.TabularExploration.stage_row_sum"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

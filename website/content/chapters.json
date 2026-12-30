@@ -20178,6 +20178,90 @@
         "The loss designer must be allowed to use the actual prediction."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-stage-visits",
+      "title": "What was known before this episode?",
+      "short_title": "Stage counts",
+      "summary": "The table at episode k includes episodes with index below k. Changing k by one adds a single observation at each stage. Splitting a row by successor recovers its total.",
+      "audience": "Readers tracing which observations enter a transition estimate.",
+      "completion_definition": "Count visits and their successors separately at each stage using only earlier episodes.",
+      "learning_goals": [
+        "Track the cutoff.",
+        "Locate the successor.",
+        "Recover the row sum."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/StageVisits.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The full planning rule also requires rewards, bonuses and a backward value recursion."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-stage-model",
+      "title": "How do you estimate a row with no visits?",
+      "short_title": "Empirical transitions",
+      "summary": "After a visit the empirical probability is the observed fraction. Before any visit the model returns q. A nonnegative q with unit sum makes both branches probability rows.",
+      "audience": "Readers checking the two branches of an empirical transition model.",
+      "completion_definition": "Form empirical transition probabilities and verify the arbitrary distribution used at zero visits.",
+      "learning_goals": [
+        "Read each branch.",
+        "Check the role of the fallback.",
+        "Verify normalization."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularStageModel.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Concentration of estimates requires a probability model for the observations."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-stage-reindex",
+      "title": "Why can we forget the gaps between visits?",
+      "short_title": "Visits in order",
+      "summary": "Visits to a given pair have distinct prior counts running from zero to n minus one. Any cost depending only on that count can be summed in visit order.",
+      "audience": "Readers following the first summation in the proof of Lemma 6.6.",
+      "completion_definition": "Group visits to one pair by their prior counts and sum their inverse square root costs.",
+      "learning_goals": [
+        "Reindex visits.",
+        "Allow signed weights.",
+        "Sum the reciprocal roots."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/StageReindex.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This estimate still treats just one pair at one stage."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-stage-potential",
+      "title": "How much can all visits cost?",
+      "short_title": "The cost across stages",
+      "summary": "Each stage contributes at most twice the square root of the product SAK. Summing over the stages gives Lemma 6.6 on every trajectory.",
+      "audience": "Readers checking how the horizon enters the exploration bound.",
+      "completion_definition": "Sum over pairs and stages to prove the pathwise bound in Lemma 6.6.",
+      "learning_goals": [
+        "Compute the stage total.",
+        "Use Cauchy–Schwarz.",
+        "Sum over the horizon."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularStagePotential.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The bonus and the transition concentration estimates need separate arguments."
+      ],
+      "status": "compiled"
     }
   ]
 }

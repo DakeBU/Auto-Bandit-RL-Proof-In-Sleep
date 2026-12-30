@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The proof of Lemma 6.6 on printed page 79, printed p. 79 / PDF p. 91",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At a fixed stage, label each episode by the pair observed there. Let Nⁱ(p) count earlier visits to p and let n be its count after K episodes.",
+    "A skipped episode leaves the chosen count unchanged."
+  ],
+  "representation": [
+    "Different pairs can have very different counts. Summing their bounds still requires a constraint on the total.",
+    "Consecutive visits receive consecutive prior counts."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.stage_reindex": {
+      "header": "theorem stage_reindex {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (f : ℕ → ℝ) :\n    (∑ i ∈ range k, if (x i h, a i h) = p then f (stageVisits x a h i p) else 0) =\n      ∑ j ∈ range (stageVisits x a h k p), f j",
+      "sha256": "7fd41928639ff3aa53f1030f8eb4c4eb3c23c2c86f26b7434e9cec171262d866"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_partition": {
+      "header": "theorem stage_partition {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (f : ℕ → ℝ) :\n    (∑ i ∈ range k, f (stageVisits x a h i (x i h, a i h))) =\n      ∑ p, ∑ j ∈ range (stageVisits x a h k p), f j",
+      "sha256": "70bc10b000f4f0bc53513d1a180188fe1cbdd109e436d1865c43e716d1b65cd6"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_pair_bound": {
+      "header": "theorem stage_pair_bound {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) :\n    (∑ i ∈ range k, if (x i h, a i h) = p then\n      1 / Real.sqrt ((stageVisits x a h i p : ℝ) + 1) else 0) ≤\n        2 * Real.sqrt (stageVisits x a h k p)",
+      "sha256": "39d6c446571cfa55085559f1bf5613f130c582351b0ae5f5653eb785a17c997f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StageReindex.lean": "c164b0af51b79eb70e8bd034c1e842c4f43f299efc3e0f3a41a9453c0ad8ff9b"
+  },
+  "blind_packet_sha256": "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972",
+  "packet_digests": [
+    "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972"
+  ],
+  "reviewed_statement": "theorem stage_reindex {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (f : ℕ → ℝ) :\n    (∑ i ∈ range k, if (x i h, a i h) = p then f (stageVisits x a h i p) else 0) =\n      ∑ j ∈ range (stageVisits x a h k p), f j\n\ntheorem stage_partition {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (f : ℕ → ℝ) :\n    (∑ i ∈ range k, f (stageVisits x a h i (x i h, a i h))) =\n      ∑ p, ∑ j ∈ range (stageVisits x a h k p), f j\n\ntheorem stage_pair_bound {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) :\n    (∑ i ∈ range k, if (x i h, a i h) = p then\n      1 / Real.sqrt ((stageVisits x a h i p : ℝ) + 1) else 0) ≤\n        2 * Real.sqrt (stageVisits x a h k p)",
+  "correspondence": "The arbitrary-weight identities generalize the reindexing used by the book."
+}

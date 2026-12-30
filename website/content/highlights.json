@@ -63028,6 +63028,264 @@
         "BanditRL.OnlineConvex.shifted_support",
         "BanditRL.OnlineConvex.figure_6_2"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+      "title": "Visits before episode k",
+      "chapter": "rl-stage-visits",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "At a fixed stage the visit count is the number of earlier episodes with this pair.",
+      "math": "N^k(p)=\\sum_{i<k}\\mathbf1\\{p_i=p\\}",
+      "intuition": "Apply the counting identity to the sequence of pairs at this stage.",
+      "why": "The table at episode k includes episodes with index below k. Changing k by one adds a single observation at each stage. Splitting a row by successor recovers its total.",
+      "position": "Visits before episode k",
+      "proof_idea": "Apply the counting identity to the sequence of pairs at this stage.",
+      "lean_notes": "A pair observed in episode k does not yet contribute.",
+      "dependencies": [
+        "BanditRLProof.pullCount_eq_finset_filter_card"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_transitions_eq",
+      "title": "Transitions before episode k",
+      "chapter": "rl-stage-visits",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The joint count selects earlier occurrences of a pair followed by a specified next state.",
+      "math": "M^k(p,z)=\\sum_{i<k}\\mathbf1\\{(p_i,z_i)=(p,z)\\}",
+      "intuition": "Count the sequence of pairs together with their successors.",
+      "why": "The table at episode k includes episodes with index below k. Changing k by one adds a single observation at each stage. Splitting a row by successor recovers its total.",
+      "position": "Transitions before episode k",
+      "proof_idea": "Count the sequence of pairs together with their successors.",
+      "lean_notes": "The successor shares the episode index.",
+      "dependencies": [
+        "BanditRLProof.pullCount_eq_finset_filter_card"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_advance",
+      "title": "One more episode",
+      "chapter": "rl-stage-visits",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Both counts update by the indicator for the newly included episode.",
+      "math": "\\begin{gathered}\\Delta N(p)=\\mathbf1\\{p_k=p\\}\\\\\\Delta M(p,z)=\\mathbf1\\{(p_k,z_k)=(p,z)\\}\\end{gathered}",
+      "intuition": "Separate the last term in each finite sum.",
+      "why": "The table at episode k includes episodes with index below k. Changing k by one adds a single observation at each stage. Splitting a row by successor recovers its total.",
+      "position": "One more episode",
+      "proof_idea": "Separate the last term in each finite sum.",
+      "lean_notes": "ΔN and ΔM denote the changes when the cutoff advances from k to k + 1. The stage stays fixed.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+        "BanditRLProof.RL.TabularExploration.stage_transitions_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_row_sum",
+      "title": "Row total",
+      "chapter": "rl-stage-visits",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The sum of the successor counts for a pair equals its visit count.",
+      "math": "\\sum_z M^k(p,z)=N^k(p)",
+      "intuition": "Interchange the order of summation and count the unique observed successor.",
+      "why": "The table at episode k includes episodes with index below k. Changing k by one adds a single observation at each stage. Splitting a row by successor recovers its total.",
+      "position": "Row total",
+      "proof_idea": "Interchange the order of summation and count the unique observed successor.",
+      "lean_notes": "This is a counting identity.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_visits_eq",
+        "BanditRLProof.RL.TabularExploration.stage_transitions_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_unvisited",
+      "title": "An unobserved row",
+      "chapter": "rl-tabular-stage-model",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A zero visit count returns the fallback unchanged and forces every successor count to vanish.",
+      "math": "N=0\\Rightarrow(\\widehat P=q\\ \\land\\ \\forall z,\\ M(z)=0)",
+      "intuition": "Use the zero branch and the row total of nonnegative counts.",
+      "why": "After a visit the empirical probability is the observed fraction. Before any visit the model returns q. A nonnegative q with unit sum makes both branches probability rows.",
+      "position": "An unobserved row",
+      "proof_idea": "Use the zero branch and the row total of nonnegative counts.",
+      "lean_notes": "The first conclusion is the model rule. The second follows from counting.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_row_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_observed",
+      "title": "An observed row",
+      "chapter": "rl-tabular-stage-model",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "With at least one observation each entry is the fraction of visits followed by that state.",
+      "math": "N>0\\Rightarrow\\widehat P(z)=M(z)/N",
+      "intuition": "Take the positive branch of the definition.",
+      "why": "After a visit the empirical probability is the observed fraction. Before any visit the model returns q. A nonnegative q with unit sum makes both branches probability rows.",
+      "position": "An observed row",
+      "proof_idea": "Take the positive branch of the definition.",
+      "lean_notes": "The denominator is the actual count.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stageModel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_stochastic",
+      "title": "The empirical row is a distribution",
+      "chapter": "rl-tabular-stage-model",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A nonnegative fallback of total mass one gives a nonnegative normalized empirical row at every count.",
+      "math": "\\begin{gathered}\\forall z,\\ \\widehat P(z)\\ge0\\\\\\sum_z\\widehat P(z)=1\\end{gathered}",
+      "intuition": "Use the fallback assumptions at zero and divide the row sum by its positive total otherwise.",
+      "why": "After a visit the empirical probability is the observed fraction. Before any visit the model returns q. A nonnegative q with unit sum makes both branches probability rows.",
+      "position": "The empirical row is a distribution",
+      "proof_idea": "Use the fallback assumptions at zero and divide the row sum by its positive total otherwise.",
+      "lean_notes": "This claim concerns one row at a time.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_unvisited",
+        "BanditRLProof.RL.TabularExploration.stage_observed",
+        "BanditRLProof.RL.TabularExploration.stage_row_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_reindex",
+      "title": "Reindex one pair",
+      "chapter": "rl-stage-reindex",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The cost on visits to one pair equals the sum over consecutive prior counts.",
+      "math": "\\sum_{i\\in I_p}f(N^i(p))=\\sum_{j<N^K(p)}f(j)",
+      "intuition": "Apply the shared reindexing identity at this fixed stage.",
+      "why": "Visits to a given pair have distinct prior counts running from zero to n minus one. Any cost depending only on that count can be summed in visit order.",
+      "position": "Reindex one pair",
+      "proof_idea": "Apply the shared reindexing identity at this fixed stage.",
+      "lean_notes": "There is no positivity condition on the cost.",
+      "dependencies": [
+        "BanditRLProof.sum_selected_pullCount"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_partition",
+      "title": "Partition all episodes",
+      "chapter": "rl-stage-reindex",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Each episode contributes to the group of its observed pair exactly once.",
+      "math": "\\sum_{i<K} f(N^i(p_i))=\\sum_p\\sum_{j<N^K(p)} f(j)",
+      "intuition": "Reindex every group and exchange the finite sums.",
+      "why": "Visits to a given pair have distinct prior counts running from zero to n minus one. Any cost depending only on that count can be summed in visit order.",
+      "position": "Partition all episodes",
+      "proof_idea": "Reindex every group and exchange the finite sums.",
+      "lean_notes": "This alternative identity allows signed weights.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_reindex"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_pair_bound",
+      "title": "The cost of one pair",
+      "chapter": "rl-stage-reindex",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The total inverse square root cost for a pair is at most twice the square root of its final count.",
+      "math": "\\sum_{i\\in I_p}\\frac1{\\sqrt{N^i(p)+1}}\\le 2\\sqrt{N^K(p)}",
+      "intuition": "Reindex the matching episodes and use the square root sum bound.",
+      "why": "Visits to a given pair have distinct prior counts running from zero to n minus one. Any cost depending only on that count can be summed in visit order.",
+      "position": "The cost of one pair",
+      "proof_idea": "Reindex the matching episodes and use the square root sum bound.",
+      "lean_notes": "A first visit has denominator one.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_reindex",
+        "BanditRLProof.Tsallis.sum_range_one_div_sqrt_natSucc_le_two_sqrt"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_total",
+      "title": "Visits at a fixed stage",
+      "chapter": "rl-tabular-stage-potential",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The final visit counts across all pairs at one stage sum to K.",
+      "math": "\\sum_p N_h^K(p)=K",
+      "intuition": "Apply the finite counting identity to the sequence at that stage.",
+      "why": "Each stage contributes at most twice the square root of the product SAK. Summing over the stages gives Lemma 6.6 on every trajectory.",
+      "position": "Visits at a fixed stage",
+      "proof_idea": "Apply the finite counting identity to the sequence at that stage.",
+      "lean_notes": "There is one pair per episode.",
+      "dependencies": [
+        "BanditRLProof.finset_sum_pullCount_eq_time"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_cauchy",
+      "title": "Square roots of the counts",
+      "chapter": "rl-tabular-stage-potential",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The sum of the square roots is bounded by the square root of the product SAK.",
+      "math": "\\sum_p\\sqrt{N_h^K(p)}\\le\\sqrt{SAK}",
+      "intuition": "Apply Cauchy–Schwarz and substitute the stage total.",
+      "why": "Each stage contributes at most twice the square root of the product SAK. Summing over the stages gives Lemma 6.6 on every trajectory.",
+      "position": "Square roots of the counts",
+      "proof_idea": "Apply Cauchy–Schwarz and substitute the stage total.",
+      "lean_notes": "Unused pairs contribute zero.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_total"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_potential",
+      "title": "Cost of one stage",
+      "chapter": "rl-tabular-stage-potential",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Each stage contributes at most twice the square root of the product SAK.",
+      "math": "\\sum_{k<K}\\frac1{\\sqrt{N_h^k(p_{kh})+1}}\\le2\\sqrt{SAK}",
+      "intuition": "Sum the pair bounds, identify one pair per episode and apply the square root estimate.",
+      "why": "Each stage contributes at most twice the square root of the product SAK. Summing over the stages gives Lemma 6.6 on every trajectory.",
+      "position": "Cost of one stage",
+      "proof_idea": "Sum the pair bounds, identify one pair per episode and apply the square root estimate.",
+      "lean_notes": "Charges use the counts before the current episode.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_pair_bound",
+        "BanditRLProof.RL.TabularExploration.stage_cauchy"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_6",
+      "title": "Lemma 6.6",
+      "chapter": "rl-tabular-stage-potential",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "On every sequence of trajectories the total visit charge is at most twice the horizon times the square root of the product SAK.",
+      "math": "\\begin{gathered}c_{kh}=\\frac1{\\sqrt{N_h^k(p_{kh})+1}}\\\\\\sum_{k<K}\\sum_{h<H}c_{kh}\\le2H\\sqrt{SAK}\\end{gathered}",
+      "intuition": "Exchange the finite sums and use the same bound at each stage.",
+      "why": "Each stage contributes at most twice the square root of the product SAK. Summing over the stages gives Lemma 6.6 on every trajectory.",
+      "position": "Lemma 6.6",
+      "proof_idea": "Exchange the finite sums and use the same bound at each stage.",
+      "lean_notes": "This identity of the two summation orders requires no distributional assumption.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_potential"
+      ]
     }
   ]
 }
