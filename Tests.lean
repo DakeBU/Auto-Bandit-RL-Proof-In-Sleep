@@ -1111,3 +1111,7 @@ import Tests.VisitPrefix
 import Tests.VisitDeviation
 import Tests.VisitUniformity
 import Tests.VisitConcentration
+import Tests.ValueDeviation
+import Tests.ValueUniformity
+import Tests.ModelAccuracy
+import Tests.VisitOptimism

@@ -148,6 +148,23 @@ class LeanGraphSearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             site.indexed_graph_edges(nodes, [dict(edges[0], note="extra")])
 
+        # A large slice can contain a mix of repeated and custom node fields.
+        repeated = [dict(id=f"chapter:{i}", kind="book chapter", order=i, status="compiled",
+                         meta=[["Declarations", str(i)]], chapter_route=True) for i in range(8)]
+        custom = dict(repeated[0], id="chapter:custom", url="../custom/")
+        original = repeated + [custom]
+        layouts, packed = site.pack_graph_nodes(original)
+        self.assertEqual(layouts, [("order", "status", "meta", "chapter_route")])
+        self.assertEqual(packed[-1], custom)
+        for node, row in zip(repeated, packed[:-1], strict=True):
+            self.assertEqual(set(row), {"id", "kind", "values"})
+            index, *values = row["values"]
+            restored = dict(zip(layouts[index], values, strict=True))
+            self.assertEqual(dict(id=row["id"], kind=row["kind"], **restored), node)
+        self.assertEqual(site.pack_graph_nodes(repeated[:7]), ([], repeated[:7]))
+        reserved = original + [dict(custom, values=[])]
+        self.assertEqual(site.pack_graph_nodes(reserved), ([], reserved))
+
     def test_chapter_view_omits_only_exact_default_routes(self):
         base = {"id": "chapter:rl-risk", "kind": "book chapter", "label": "Risk", "order": 7}
         node = dict(base, url="../chapters/rl-risk/index.html", parent="group:book-map",
@@ -6616,6 +6633,35 @@ class BookRegistryTests(unittest.TestCase):
             )),
             ("rl-visit-concentration", (
                 "observed_row_bound", "uniform_row_event", "lemma_6_2",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_fixed_continuation_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-value-deviation", (
+                "stream_expectation", "bounded_prefix_tail", "fixed_value_budget",
+                "fixed_value_event", "valueRadius",
+            )),
+            ("rl-value-uniformity", (
+                "continuation_range", "uniform_fixed_prefixes", "lemma_6_3",
+                "trueContinuation",
+            )),
+            ("rl-model-accuracy", (
+                "model_event", "backward_estimate", "calendar_optimism",
+                "modelAccuracy",
+            )),
+            ("rl-visit-optimism", (
+                "probability_span", "adaptive_estimate", "planned_range",
+                "optimism_and_prediction",
             )),
         ):
             chapter = "teaching:" + slug

@@ -188063,6 +188063,850 @@
           "sections": "The recorded table"
         }
       ]
+    },
+    {
+      "slug": "rl-value-deviation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Fixed sample size on printed page 77"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "The positive number of observations."
+        },
+        {
+          "term": "v",
+          "meaning": "A fixed function of a successor state."
+        },
+        {
+          "term": "H",
+          "meaning": "The common upper bound on values."
+        },
+        {
+          "term": "L",
+          "meaning": "The logarithm of twice the number of tests divided by the failure parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Set a threshold for one prefix",
+        "kind": "A single row average",
+        "steps": [
+          {
+            "title": "Evaluate each draw",
+            "detail": "Convert the successor into a scalar.",
+            "math": "Z_i=v(Y_i)",
+            "fallback": "The range has width at most H."
+          },
+          {
+            "title": "Average the values",
+            "detail": "Use the same function at every draw.",
+            "math": "\\bar Z_n=\\frac1n\\sum_{i=1}^n Z_i",
+            "fallback": "Counting states first gives the same number."
+          },
+          {
+            "title": "Set the threshold",
+            "detail": "Use the horizon and log factor.",
+            "math": "B_n=H\\sqrt{L/n}",
+            "fallback": "The bound decreases as the sample grows."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.stream_expectation",
+        "BanditRLProof.RL.TabularExploration.bounded_prefix_tail",
+        "BanditRLProof.RL.TabularExploration.fixed_value_budget",
+        "BanditRLProof.RL.TabularExploration.fixed_value_event"
+      ],
+      "source_theorems": [
+        {
+          "label": "Prefix expectation",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\sum_z F_n(z)v(z)=\\frac1n\\sum_{i=1}^n v(y_i)",
+          "fallback": "The empirical expectation is the mean of the observed values.",
+          "plain": "The empirical expectation is the mean of the observed values.",
+          "relationship": "Identify the empirical law as the image of a uniformly chosen index, then integrate over that index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a stage and a state and action pair. Each draw is a successor state. Assign each possible successor a number between zero and the horizon before drawing the samples.",
+            "assumptions": "Take a list of states and any real function on the state space.",
+            "parameters": "Use a prefix of positive length n.",
+            "guarantee": "The empirical expectation is the mean of the observed values.",
+            "evaluation": "Why does the fixed function have to be chosen before the samples are seen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity holds for any list, including repeated states."
+          }
+        },
+        {
+          "label": "Two-sided deviation",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\Pr(|F_n v-\\nu v|\\ge e)\\le 2e^{-2ne^2/H^2}",
+          "fallback": "A single fixed function gives a scalar deviation estimate.",
+          "plain": "A single fixed function gives a scalar deviation estimate.",
+          "relationship": "Compose each sample with the same function. Independence is preserved and the pushforward law gives the mean. Apply the two-sided bounded average estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a stage and a state and action pair. Each draw is a successor state. Assign each possible successor a number between zero and the horizon before drawing the samples.",
+            "assumptions": "Use n positive independent measurable draws with common law nu and a fixed function taking values in the interval from zero to H.",
+            "parameters": "Take a positive horizon and a positive deviation threshold.",
+            "guarantee": "A single fixed function gives a scalar deviation estimate.",
+            "evaluation": "Why does the fixed function have to be chosen before the samples are seen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mean under the true law uses the very same function."
+          }
+        },
+        {
+          "label": "One test budget",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "2\\exp(-2nB_n^2/H^2)\\le\\frac{\\delta}{2SAHK}",
+          "fallback": "The designated radius pays for both tails of a single test.",
+          "plain": "The designated radius pays for both tails of a single test.",
+          "relationship": "Substitute the radius and use the log inequality to compare the exponential with the allowed failure probability.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a stage and a state and action pair. Each draw is a successor state. Assign each possible successor a number between zero and the horizon before drawing the samples.",
+            "assumptions": "All four sizes and the prefix length are positive. The failure parameter lies strictly between zero and one.",
+            "parameters": "Use the logarithm defined in Chapter 6.",
+            "guarantee": "The designated radius pays for both tails of a single test.",
+            "evaluation": "Why does the fixed function have to be chosen before the samples are seen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The log inequality absorbs the leading two."
+          }
+        },
+        {
+          "label": "One good prefix",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\Pr(|F_n v-\\nu v|>B_n)\\le\\frac{\\delta}{2SAHK}",
+          "fallback": "There is a measurable event of probability at least one minus the single-test budget on which the prediction error stays within the radius.",
+          "plain": "There is a measurable event of probability at least one minus the single-test budget on which the prediction error stays within the radius.",
+          "relationship": "Remove the measurable event that the absolute error is at least the designated threshold and use the single test budget.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a stage and a state and action pair. Each draw is a successor state. Assign each possible successor a number between zero and the horizon before drawing the samples.",
+            "assumptions": "Use independent measurable draws of common law and fix the function in the range from zero to H. Assume positive sizes and a failure parameter strictly between zero and one.",
+            "parameters": "Fix a positive sample count before constructing the event.",
+            "guarantee": "There is a measurable event of probability at least one minus the single-test budget on which the prediction error stays within the radius.",
+            "evaluation": "Why does the fixed function have to be chosen before the samples are seen?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The complement gives a strict inequality, which implies the weak one displayed here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two possible successors",
+        "intro": "Let the continuation equal zero at the first state and one at the second. Three of four draws reach the second state.",
+        "steps": [
+          {
+            "title": "Read the list",
+            "detail": "Apply the continuation to each state.",
+            "math": "(Z_1,Z_2,Z_3,Z_4)=(1,0,1,1)",
+            "fallback": "There is one zero."
+          },
+          {
+            "title": "Average",
+            "detail": "The sample mean is the fraction of ones.",
+            "math": "\\bar Z_4=3/4",
+            "fallback": "Both ways of reading the row agree."
+          },
+          {
+            "title": "Compare",
+            "detail": "Suppose the second state has true probability one half.",
+            "math": "|3/4-1/2|=1/4",
+            "fallback": "This is the observed error on this list."
+          }
+        ],
+        "takeaway": "Once the function is fixed, averaging its values on sampled states estimates exactly one expectation.",
+        "boundary": "No average of a positive number of observations is available at a count of zero."
+      },
+      "proof_bridge": {
+        "title": "Pay for both tails",
+        "summary": "For a fixed row the first n draws are independent with the same law. Their values have a common mean.",
+        "steps": [
+          {
+            "title": "Apply Lemma A.1",
+            "detail": "Use the range from zero to H and write m for the common mean.",
+            "math": "\\Pr(|\\bar Z_n-m|\\ge e)\\le 2e^{-2ne^2/H^2}",
+            "fallback": "Both directions of the error matter."
+          },
+          {
+            "title": "Insert the threshold",
+            "detail": "Squaring the threshold cancels the horizon and sample size.",
+            "math": "2nB_n^2/H^2=2L",
+            "fallback": "The remaining exponent depends only on L."
+          },
+          {
+            "title": "Check the budget",
+            "detail": "The log factor is at least the logarithm of two.",
+            "math": "2e^{-2L}\\le e^{-L}=\\frac{\\delta}{2SAHK}",
+            "fallback": "Reserve this much for one row, stage and length."
+          }
+        ],
+        "boundary": "The scalar bound controls the fixed function. Selecting the function after seeing the sample would change the event."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The log factor"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 189 / PDF p. 201",
+          "pdf_page": 201,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=201",
+          "sections": "Bounded averages"
+        }
+      ]
+    },
+    {
+      "slug": "rl-value-uniformity",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 6.3 on printed page 77"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "The actual stage, starting at zero."
+        },
+        {
+          "term": "p",
+          "meaning": "A state and action pair."
+        },
+        {
+          "term": "N",
+          "meaning": "The number of prior visits at this stage."
+        },
+        {
+          "term": "V^*",
+          "meaning": "The optimal value in the true model."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose the function before the event",
+        "kind": "The fixed optimal continuation",
+        "steps": [
+          {
+            "title": "Fix the true model",
+            "detail": "Use its next-stage value as the prediction.",
+            "math": "f_h(z)=V^*_{h+1}(z)",
+            "fallback": "No sample estimate enters this function."
+          },
+          {
+            "title": "Cover all lengths",
+            "detail": "One through K contains every positive prior count.",
+            "math": "n\\in\\{1,\\ldots,K\\}",
+            "fallback": "Include every row and stage."
+          },
+          {
+            "title": "Read the observed count",
+            "detail": "The actual empirical row equals the prefix frequency.",
+            "math": "\\widehat P_h^k=F_N",
+            "fallback": "Substitute N on the common event."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.continuation_range",
+        "BanditRLProof.RL.TabularExploration.uniform_fixed_prefixes",
+        "BanditRLProof.RL.TabularExploration.lemma_6_3"
+      ],
+      "source_theorems": [
+        {
+          "label": "Range of the true continuation",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "0\\le V^*_{h+1}(z)\\le H",
+          "fallback": "With rewards in the unit interval, the next-stage optimal value lies in the required range.",
+          "plain": "With rewards in the unit interval, the next-stage optimal value lies in the required range.",
+          "relationship": "Evaluate the optimal recursion with the dates reversed. Its value is bounded by the number of remaining steps, which is at most H.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The optimal value of a successor depends on the true model. It stays fixed while observations accumulate. The number of visits, on the other hand, depends on the history.",
+            "assumptions": "Use the true finite model with at least one action and rewards in the unit interval.",
+            "parameters": "Evaluate the next-stage value at any state.",
+            "guarantee": "With rewards in the unit interval, the next-stage optimal value lies in the required range.",
+            "evaluation": "If the count depends on past draws, why can we still use the bound at that count?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This range can be established before sampling."
+          }
+        },
+        {
+          "label": "All lengths for a fixed function",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "|F_{h,p,n}f_h-P_{h,p}f_h|\\le B_n",
+          "fallback": "For a fixed family of bounded functions, one event of probability at least one minus half the failure parameter protects all stages, pairs and positive lengths through K.",
+          "plain": "For a fixed family of bounded functions, one event of probability at least one minus half the failure parameter protects all stages, pairs and positive lengths through K.",
+          "relationship": "Index the union by the stage, the pair and a length from one through K. Add the individual failure bounds.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The optimal value of a successor depends on the true model. It stays fixed while observations accumulate. The number of visits, on the other hand, depends on the history.",
+            "assumptions": "Use positive sizes and a failure parameter strictly between zero and one. Within each row the first K samples are measurable, independent and have that row's true law.",
+            "parameters": "Fix one function into the interval from zero to H per stage.",
+            "guarantee": "For a fixed family of bounded functions, one event of probability at least one minus half the failure parameter protects all stages, pairs and positive lengths through K.",
+            "evaluation": "If the count depends on past draws, why can we still use the bound at that count?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Choose the functions before constructing the event."
+          }
+        },
+        {
+          "label": "Lemma 6.3 for preassigned rows",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "|(\\widehat P_h^k-P_h)V^*_{h+1}|\\le H\\sqrt{L/N}",
+          "fallback": "With probability at least one minus half the failure parameter, the optimal continuation satisfies this bound for every positive row count simultaneously.",
+          "plain": "With probability at least one minus half the failure parameter, the optimal continuation satisfies this bound for every positive row count simultaneously.",
+          "relationship": "Choose the true continuation for each stage and use the range bound. On the common event, identify each observed row with its positive prefix and choose that length.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The optimal value of a successor depends on the true model. It stays fixed while observations accumulate. The number of visits, on the other hand, depends on the history.",
+            "assumptions": "Use the preassigned sample space. Within each row the first K draws are measurable, independent and distributed according to the true row. Sizes are positive and the failure parameter lies strictly between zero and one.",
+            "parameters": "Consider any history that reads the next unused sample on each visit, any stage below H, any episode below K and a pair with positive prior count.",
+            "guarantee": "With probability at least one minus half the failure parameter, the optimal continuation satisfies this bound for every positive row count simultaneously.",
+            "evaluation": "If the count depends on past draws, why can we still use the bound at that count?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no additional factor for a sum over possible successors."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A row seen 127 times",
+        "intro": "Take two stages, two states, one action and 128 episodes. Each starts in the same state. Only the second stage pays a reward, equal to one in state one and zero in state zero.",
+        "steps": [
+          {
+            "title": "Fix the continuation",
+            "detail": "The first transition determines the remaining reward.",
+            "math": "V^*_1(z)=\\mathbf{1}\\{z=1\\}",
+            "fallback": "Its expectation is the probability of state one."
+          },
+          {
+            "title": "Compute the log factor",
+            "detail": "Take the failure parameter to be one half.",
+            "math": "L=\\ln(2048)",
+            "fallback": "The first row has 127 samples before the last episode."
+          },
+          {
+            "title": "Read the bound",
+            "detail": "Use the positive visit count.",
+            "math": "B_{127}=2\\sqrt{\\ln(2048)/127}\\approx 0.490",
+            "fallback": "With probability at least three quarters, the frequency error is at most this radius."
+          }
+        ],
+        "takeaway": "The event covers all positive lengths together. No independence claim about samples conditional on the final count is needed.",
+        "boundary": "With no previous visits this lemma gives no prediction guarantee. The planning bonus will handle an unvisited row."
+      },
+      "proof_bridge": {
+        "title": "Use a finite union, then substitute",
+        "summary": "Give each combination of stage, pair and positive sample count its own test. The function at a stage is already fixed.",
+        "steps": [
+          {
+            "title": "Count the tests",
+            "detail": "There are H stages, SA pairs and K lengths.",
+            "math": "H(SA)K=SAHK",
+            "fallback": "Tests on different rows may be dependent."
+          },
+          {
+            "title": "Combine them",
+            "detail": "Sum the per-test failure probabilities.",
+            "math": "SAHK\\frac{\\delta}{2SAHK}=\\frac{\\delta}{2}",
+            "fallback": "The resulting event is measurable."
+          },
+          {
+            "title": "Transfer the event",
+            "detail": "A positive count before episode k is among the protected lengths.",
+            "math": "1\\le N\\le k<K",
+            "fallback": "Every history following the sample lists reads the appropriate prefix."
+          }
+        ],
+        "boundary": "The list construction specifies which sample a visit reads. Proving equality in law with an online execution also requires a model of how actions and transitions are generated."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Pre-episode counts"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "Uniform row error"
+        }
+      ]
+    },
+    {
+      "slug": "rl-model-accuracy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The model event on printed pages 77 and 78"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "A date in the episode."
+        },
+        {
+          "term": "i",
+          "meaning": "Steps left after the current decision."
+        },
+        {
+          "term": "N",
+          "meaning": "Earlier visits to the row at this date."
+        },
+        {
+          "term": "E",
+          "meaning": "A common event for both error bounds."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the same date throughout",
+        "kind": "From the joint event to optimism",
+        "steps": [
+          {
+            "title": "Translate the date",
+            "detail": "Count only steps after the current one.",
+            "math": "i=H-(h+1)",
+            "fallback": "The last decision uses a zero-step continuation."
+          },
+          {
+            "title": "Locate the samples",
+            "detail": "Look up the row by its original date.",
+            "math": "h=H-(i+1)",
+            "fallback": "Use the count from before the episode."
+          },
+          {
+            "title": "Read the estimate",
+            "detail": "Pair the true row with its own next value.",
+            "math": "|(\\widehat P_h-P_h)V^*_{h+1}|\\le B_N",
+            "fallback": "Only positive counts need this estimate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.model_event",
+        "BanditRLProof.RL.TabularExploration.backward_estimate",
+        "BanditRLProof.RL.TabularExploration.calendar_optimism"
+      ],
+      "source_theorems": [
+        {
+          "label": "The model event",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\Pr(E_{\\rm row}\\cap E_{\\rm fixed})\\ge 1-\\delta",
+          "fallback": "One measurable event protects the full row and the optimal continuation for every history consistent with the sampled rows.",
+          "plain": "One measurable event protects the full row and the optimal continuation for every history consistent with the sampled rows.",
+          "relationship": "Take the complement of the union of the two failure events. For a compatible history, use both estimates for the same positive count.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The observations are stored by calendar date. A backward recursion stores its entries by the number of steps left. To use a prediction error at the correct date, match both the continuation and the transition law.",
+            "assumptions": "Use positive sizes and a failure parameter strictly between zero and one. Within each row the first K samples are independent, measurable draws of the true row.",
+            "parameters": "Require the next unused sample rule and restrict both row estimates to positive counts.",
+            "guarantee": "One measurable event protects the full row and the optimal continuation for every history consistent with the sampled rows.",
+            "evaluation": "At the last decision, how many future stages contribute to the continuation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two bounds can share all their randomness."
+          }
+        },
+        {
+          "label": "The backward prediction input",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "|(\\widehat P_i-P_i)V_i^*|\\le B_{N_i}",
+          "fallback": "In a backward slot the estimate uses the true value with exactly i steps remaining.",
+          "plain": "In a backward slot the estimate uses the true value with exactly i steps remaining.",
+          "relationship": "Write the current date as H minus i minus one. The true value at the following date then has exactly i steps. Both kernels refer to the current date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The observations are stored by calendar date. A backward recursion stores its entries by the number of steps left. To use a prediction error at the correct date, match both the continuation and the transition law.",
+            "assumptions": "Assume both deterministic model bounds for the record and an episode below K.",
+            "parameters": "Take a slot below H with a positive prior count. The fallback values do not enter the row.",
+            "guarantee": "In a backward slot the estimate uses the true value with exactly i steps remaining.",
+            "evaluation": "At the last decision, how many future stages contribute to the continuation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The subscript i in this display is a backward slot."
+          }
+        },
+        {
+          "label": "Optimism in calendar order",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "V_h^*(s)\\le\\widehat V_h^k(s),\\qquad 0\\le h\\le H",
+          "fallback": "The plan dominates the true optimal value for every date and every state.",
+          "plain": "The plan dominates the true optimal value for every date and every state.",
+          "relationship": "Pass the backward prediction estimate to the conditional optimism theorem for the reversed model. Read its output in calendar order.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The observations are stored by calendar date. A backward recursion stores its entries by the number of steps left. To use a prediction error at the correct date, match both the continuation and the transition law.",
+            "assumptions": "Assume model accuracy with a positive horizon, at least one action and a failure parameter strictly between zero and one.",
+            "parameters": "Choose an episode below K. Each fallback row is a probability vector.",
+            "guarantee": "The plan dominates the true optimal value for every date and every state.",
+            "evaluation": "At the last decision, how many future stages contribute to the continuation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the fixed-value estimate is needed in this step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Four stages, two clocks",
+        "intro": "For a horizon of four, the table is filled from the last decision toward the first.",
+        "steps": [
+          {
+            "title": "Final decision",
+            "detail": "At date three there is no future reward after acting.",
+            "math": "h=3,\\quad i=0",
+            "fallback": "The terminal continuation is zero."
+          },
+          {
+            "title": "Earlier decision",
+            "detail": "At date one, the next value includes two remaining steps.",
+            "math": "h=1,\\quad i=2",
+            "fallback": "Use the transition law at date one."
+          },
+          {
+            "title": "Return to the data",
+            "detail": "Convert the slot back to a date.",
+            "math": "4-(2+1)=1",
+            "fallback": "Both table lookups refer to the same date."
+          }
+        ],
+        "takeaway": "The row is indexed by the current date. The value integrated against it starts at the following date.",
+        "boundary": "The optimism argument needs the sharp estimate only on visited rows. At zero visits the bonus reaches the remaining horizon."
+      },
+      "proof_bridge": {
+        "title": "Preserve both guarantees",
+        "summary": "The two estimates concern the same samples. They can be combined without independence.",
+        "steps": [
+          {
+            "title": "Intersect",
+            "detail": "Keep outcomes on which both bounds hold.",
+            "math": "E=E_{\\rm row}\\cap E_{\\rm fixed}",
+            "fallback": "The row bound is still available for later use."
+          },
+          {
+            "title": "Pay for both failures",
+            "detail": "Add their failure budgets.",
+            "math": "\\Pr(E^c)\\le\\delta/2+\\delta/2=\\delta",
+            "fallback": "No multiplication of probabilities is needed."
+          },
+          {
+            "title": "Apply optimism",
+            "detail": "The error against the true continuation has the right date and radius.",
+            "math": "V_h^*(s)\\le\\widehat V_h^k(s)",
+            "fallback": "The comparison includes the terminal date."
+          }
+        ],
+        "boundary": "The two inequalities alone do not describe how the observed history is generated. The probabilistic assertion uses the specified row samples."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "The induction step"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The empirical recursion"
+        }
+      ]
+    },
+    {
+      "slug": "rl-visit-optimism",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 79 / PDF p. 91",
+        "pdf_page": 91,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The first prediction estimate on printed page 79"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Visits to the current pair before the episode."
+        },
+        {
+          "term": "S",
+          "meaning": "The number of possible successor states."
+        },
+        {
+          "term": "H",
+          "meaning": "The horizon and a bound on all planned values."
+        },
+        {
+          "term": "L",
+          "meaning": "The log factor for the two model estimates."
+        }
+      ],
+      "algorithm": {
+        "title": "Handle both kinds of row",
+        "kind": "Prediction for the optimistic plan",
+        "steps": [
+          {
+            "title": "Check the range",
+            "detail": "The plan is nonnegative and capped at the remaining horizon.",
+            "math": "0\\le \\widehat V_{h+1}^k\\le H",
+            "fallback": "Its dependence on the data is unrestricted on the model event."
+          },
+          {
+            "title": "Use positive counts",
+            "detail": "Multiply the absolute row error by the value range.",
+            "math": "H D_N=2H\\sqrt{SL/N}",
+            "fallback": "This bound applies when N is positive."
+          },
+          {
+            "title": "Include zero",
+            "detail": "Use the span H at zero and enlarge the positive-count radius.",
+            "math": "R_N=2\\sqrt{2}H\\sqrt{SL/(N+1)}",
+            "fallback": "One expression now covers every row."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.probability_span",
+        "BanditRLProof.RL.TabularExploration.adaptive_estimate",
+        "BanditRLProof.RL.TabularExploration.planned_range",
+        "BanditRLProof.RL.TabularExploration.optimism_and_prediction"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two probability averages",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "|qv-\\nu v|\\le H",
+          "fallback": "Two probability averages of a function in the interval from zero to H differ by at most H.",
+          "plain": "Two probability averages of a function in the interval from zero to H differ by at most H.",
+          "relationship": "Bound each average from above by H and from below by zero using nonnegative probabilities of total mass one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The estimated row and the planned continuation are built from a common set of trajectories. Bound the row error before choosing a prediction from the estimated model.",
+            "assumptions": "Take a true probability law and a nonnegative vector of total mass one.",
+            "parameters": "Use any function with values between zero and H.",
+            "guarantee": "Two probability averages of a function in the interval from zero to H differ by at most H.",
+            "evaluation": "Why may the value chosen by the planner use the row bound even though it depends on the observations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This covers even a fallback row unrelated to the true law."
+          }
+        },
+        {
+          "label": "Prediction at any count",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "|(\\widehat P-P)v|\\le 2\\sqrt{2}H\\sqrt{SL/(N+1)}",
+          "fallback": "The adjusted estimate covers every function taking values from zero to H and includes zero visits.",
+          "plain": "The adjusted estimate covers every function taking values from zero to H and includes zero visits.",
+          "relationship": "At a positive count multiply the row bound by H and compare the two denominators. At zero, use the probability span and the lower bound on the log factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The estimated row and the planned continuation are built from a common set of trajectories. Bound the row error before choosing a prediction from the estimated model.",
+            "assumptions": "Assume model accuracy, a positive horizon, a failure parameter strictly between zero and one and a probability fallback.",
+            "parameters": "At a date below H and episode below K choose any pair and any function with values from zero to H.",
+            "guarantee": "The adjusted estimate covers every function taking values from zero to H and includes zero visits.",
+            "evaluation": "Why may the value chosen by the planner use the row bound even though it depends on the observations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The argument is deterministic once both model bounds hold."
+          }
+        },
+        {
+          "label": "Range of the estimated plan",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "0\\le \\widehat V_h^k(s)\\le H",
+          "fallback": "The computed continuation stays within the required range even at the terminal date.",
+          "plain": "The computed continuation stays within the required range even at the terminal date.",
+          "relationship": "Apply the range theorem for the capped recursion. Rewards, bonuses and empirical weights are nonnegative and the cap is at most H.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The estimated row and the planned continuation are built from a common set of trajectories. Bound the row error before choosing a prediction from the estimated model.",
+            "assumptions": "Use a finite model with at least one action and probability vectors for all fallback rows.",
+            "parameters": "Compute the table from the record, keeping the slot and date conventions distinct.",
+            "guarantee": "The computed continuation stays within the required range even at the terminal date.",
+            "evaluation": "Why may the value chosen by the planner use the row bound even though it depends on the observations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This range holds before imposing either error event."
+          }
+        },
+        {
+          "label": "Optimism and the planned prediction",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "V_h^*\\le\\widehat V_h^k,\\quad |(\\widehat P_h^k-P_h)\\widehat V_{h+1}^k|\\le R_N",
+          "fallback": "One event of probability at least one minus the failure parameter gives optimism at every date and the planned prediction bound at every transition.",
+          "plain": "One event of probability at least one minus the failure parameter gives optimism at every date and the planned prediction bound at every transition.",
+          "relationship": "For each compatible history keep both model bounds. Apply the sharp bound to prove optimism and the row estimate to the bounded continuation computed from that history.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The estimated row and the planned continuation are built from a common set of trajectories. Bound the row error before choosing a prediction from the estimated model.",
+            "assumptions": "Use positive sizes and a failure parameter strictly between zero and one. Each row has K independent measurable draws of its true law.",
+            "parameters": "Use any compatible history and any probability fallback. Optimism includes the terminal date. The prediction bound concerns dates before the terminal date.",
+            "guarantee": "One event of probability at least one minus the failure parameter gives optimism at every date and the planned prediction bound at every transition.",
+            "evaluation": "Why may the value chosen by the planner use the row bound even though it depends on the observations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No new failure probability is spent on the sample-dependent plan."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One transition can change the estimate",
+        "intro": "Let a successor be worth either zero or two. Suppose a fallback row concentrates on the high state and the true row on the low state.",
+        "steps": [
+          {
+            "title": "Compare the means",
+            "detail": "Before any visits the entire range can be lost.",
+            "math": "|2-0|=2",
+            "fallback": "This is why a positive-count formula cannot simply be evaluated at zero."
+          },
+          {
+            "title": "Check the first positive count",
+            "detail": "With one observation the two denominators differ by a factor of two.",
+            "math": "N=1,\\qquad N+1=2",
+            "fallback": "This is the largest possible factor at a positive count."
+          },
+          {
+            "title": "Check a later count",
+            "detail": "With nine observations the factor is closer to one.",
+            "math": "\\frac{N+1}{N}=\\frac{10}{9}",
+            "fallback": "A single square-root factor works for both positive counts."
+          }
+        ],
+        "takeaway": "The row bound protects every function taking values from zero to H at once. The planner can therefore use observations from the same data set.",
+        "boundary": "An arbitrary real vector could have an unbounded prediction error at zero observations. The fallback must be a probability distribution."
+      },
+      "proof_bridge": {
+        "title": "A simultaneous statement",
+        "summary": "Use the same measurable event for the true continuation and the planned continuation. Each needs a different part of the event.",
+        "steps": [
+          {
+            "title": "Prove optimism",
+            "detail": "Use the error against the true continuation.",
+            "math": "V_h^*(s)\\le\\widehat V_h^k(s)",
+            "fallback": "The fixed-function estimate pays no extra square root of the number of states."
+          },
+          {
+            "title": "Control the plan",
+            "detail": "For a positive count the row estimate controls every function taking values from zero to H.",
+            "math": "|(\\widehat P-P)v|\\le H\\|\\widehat P-P\\|_1",
+            "fallback": "Choose the planned continuation now."
+          },
+          {
+            "title": "Match denominators",
+            "detail": "Use the relation for positive counts and the span for zero.",
+            "math": "N+1\\le 2N\\quad(N\\ge1)",
+            "fallback": "Both planning statements hold on the same event."
+          }
+        ],
+        "boundary": "This controls a transition term in the regret proof. It does not establish the distribution of an online run or the cumulative regret theorem."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "The uniform row bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "The model event"
+        }
+      ]
     }
   ]
 }

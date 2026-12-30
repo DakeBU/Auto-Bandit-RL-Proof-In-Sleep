@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-VISIT-OPTIMISM-20261230",
+  "route": "reinforcement-learning/chapter-6/visit-optimism",
+  "frontier_cell": "rl-visit-optimism",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The first prediction estimate on printed page 79, printed p. 79 / PDF p. 91",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91"
+  },
+  "target": "Control optimism and the error against the data-dependent plan, including unvisited rows.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/VisitOptimism.lean",
+    "website/scripts/build_site.py",
+    "website/static/lean-graph.js",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.probability_span",
+    "BanditRLProof.RL.TabularExploration.adaptive_estimate",
+    "BanditRLProof.RL.TabularExploration.planned_range",
+    "BanditRLProof.RL.TabularExploration.optimism_and_prediction"
+  ],
+  "source_assumptions": [
+    "The estimated row and the planned continuation are built from a common set of trajectories. Bound the row error before choosing a prediction from the estimated model.",
+    "Keep the two estimates on the same event."
+  ],
+  "representation": [
+    "This controls a transition term in the regret proof. It does not establish the distribution of an online run or the cumulative regret theorem.",
+    "Use the row bound for a data-dependent continuation."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the two-sided average inequality in Lemma A.1, then combine every positive prefix length. Match actual dates to backward slots before applying Lemma 6.4."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.model_event",
+      "BanditRLProof.RL.TabularExploration.calendar_optimism",
+      "BanditRLProof.RL.TabularExploration.adaptive_estimate",
+      "BanditRLProof.RL.TabularExploration.planned_range"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.probability_span",
+      "BanditRLProof.RL.TabularExploration.adaptive_estimate",
+      "BanditRLProof.RL.TabularExploration.planned_range",
+      "BanditRLProof.RL.TabularExploration.optimism_and_prediction"
+    ],
+    "known_consumers": [
+      "Tests.VisitOptimismCanary.initial_span_bound",
+      "Tests.VisitOptimismCanary.later_span_bound",
+      "Tests.VisitOptimismCanary.initial_adapted_radius",
+      "Tests.VisitOptimismCanary.later_adapted_radius",
+      "Tests.VisitOptimismCanary.initial_planned_interval",
+      "Tests.VisitOptimismCanary.later_planned_interval",
+      "Tests.VisitOptimismCanary.initial_certified_plan",
+      "Tests.VisitOptimismCanary.later_certified_plan"
+    ],
+    "planned_consumers": [
+      "Insert the error estimate into the single-episode decomposition."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The proof still needs an expectation over the actual policy and its visits."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-visit-optimism",
+    "blind_decoder": "The independent reconstruction separated the fixed function from the plan chosen after viewing the data. It recovered both error budgets and the zero-count restriction. Packet SHA256 values 90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4",
+    "source_reviewer": "The source review checked the event order and the two time conventions. A separate two-stage example uses a nonconstant continuation and 127 past samples to test the bound at a positive count.",
+    "remaining_semantic_delta": "This controls a transition term in the regret proof. It does not establish the distribution of an online run or the cumulative regret theorem. Use the row bound for a data-dependent continuation."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The true optimal continuation is fixed before sampling. A scalar average gives the sharper error needed to prove optimism. The plan estimated from those samples requires a separate uniform bound.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.probability_span",
+      "BanditRLProof.RL.TabularExploration.adaptive_estimate",
+      "BanditRLProof.RL.TabularExploration.planned_range",
+      "BanditRLProof.RL.TabularExploration.optimism_and_prediction"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Decode the repeated node fields in large Lean graph slices and compare all values, views and ordered edges with the original data.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What changes when the data choose the prediction?",
+    "banditrlwiki": "no-change-with-reason: Use Lemma A.1 on a fixed true continuation at each date. Take a finite union over positive prefix lengths and rows. Intersect with the uniform row event, then use the fixed estimate for optimism and the row bound for the data-dependent plan. Preassigned samples need a separate distributional argument for online execution.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json",
+      "website/scripts/build_site.py",
+      "website/static/lean-graph.js"
+    ]
+  },
+  "truth_boundary": "The final statement joins optimism and the prediction bound in the preassigned sample model.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.VisitOptimism",
+      "python -B -m unittest tools.test_book_registry",
+      "Why may the value chosen by the planner use the row bound even though it depends on the observations?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/VisitOptimism.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-visit-optimism:90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4"
+      ],
+      "expected_information_gain": "Control optimism and the error against the data-dependent plan, including unvisited rows.",
+      "shared_verified_context_digest": "90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the error against the true continuation.",
+      "selection_reason": "The proof still needs an expectation over the actual policy and its visits."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The first prediction estimate on printed page 79",
+        "The uniform row bound",
+        "The model event"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.probability_span",
+        "BanditRLProof.RL.TabularExploration.adaptive_estimate",
+        "BanditRLProof.RL.TabularExploration.planned_range",
+        "BanditRLProof.RL.TabularExploration.optimism_and_prediction"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

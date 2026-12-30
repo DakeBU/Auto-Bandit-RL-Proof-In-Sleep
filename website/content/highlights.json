@@ -64332,6 +64332,283 @@
         "BanditRLProof.RL.TabularExploration.uniform_row_event",
         "BanditRLProof.RL.TabularExploration.row_integral_error"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stream_expectation",
+      "title": "Prefix expectation",
+      "chapter": "rl-value-deviation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The empirical expectation is the mean of the observed values.",
+      "math": "\\sum_z F_n(z)v(z)=\\frac1n\\sum_{i=1}^n v(y_i)",
+      "intuition": "Identify the empirical law as the image of a uniformly chosen index, then integrate over that index.",
+      "why": "Apply the bounded average inequality directly to these numbers. A single scalar average controls the error against this fixed function, so there is no sum over coordinates in its radius.",
+      "position": "Prefix expectation",
+      "proof_idea": "Identify the empirical law as the image of a uniformly chosen index, then integrate over that index.",
+      "lean_notes": "The identity holds for any list, including repeated states.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stream_fraction",
+        "BanditRLProof.DiscountedRL.row_average"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.bounded_prefix_tail",
+      "title": "Two-sided deviation",
+      "chapter": "rl-value-deviation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A single fixed function gives a scalar deviation estimate.",
+      "math": "\\Pr(|F_n v-\\nu v|\\ge e)\\le 2e^{-2ne^2/H^2}",
+      "intuition": "Compose each sample with the same function. Independence is preserved and the pushforward law gives the mean. Apply the two-sided bounded average estimate.",
+      "why": "Apply the bounded average inequality directly to these numbers. A single scalar average controls the error against this fixed function, so there is no sum over coordinates in its radius.",
+      "position": "Two-sided deviation",
+      "proof_idea": "Compose each sample with the same function. Independence is preserved and the pushforward law gives the mean. Apply the two-sided bounded average estimate.",
+      "lean_notes": "The mean under the true law uses the very same function.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stream_expectation",
+        "BanditRLProof.RL.ScalarConcentration.average_tails"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.fixed_value_budget",
+      "title": "One test budget",
+      "chapter": "rl-value-deviation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The designated radius pays for both tails of a single test.",
+      "math": "2\\exp(-2nB_n^2/H^2)\\le\\frac{\\delta}{2SAHK}",
+      "intuition": "Substitute the radius and use the log inequality to compare the exponential with the allowed failure probability.",
+      "why": "Apply the bounded average inequality directly to these numbers. A single scalar average controls the error against this fixed function, so there is no sum over coordinates in its radius.",
+      "position": "One test budget",
+      "proof_idea": "Substitute the radius and use the log inequality to compare the exponential with the allowed failure probability.",
+      "lean_notes": "The log inequality absorbs the leading two.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.valueRadius",
+        "BanditRLProof.RL.TabularExploration.visit_log_split",
+        "BanditRLProof.RL.TabularExploration.tabular_log_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.fixed_value_event",
+      "title": "One good prefix",
+      "chapter": "rl-value-deviation",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "There is a measurable event of probability at least one minus the single-test budget on which the prediction error stays within the radius.",
+      "math": "\\Pr(|F_n v-\\nu v|>B_n)\\le\\frac{\\delta}{2SAHK}",
+      "intuition": "Remove the measurable event that the absolute error is at least the designated threshold and use the single test budget.",
+      "why": "Apply the bounded average inequality directly to these numbers. A single scalar average controls the error against this fixed function, so there is no sum over coordinates in its radius.",
+      "position": "One good prefix",
+      "proof_idea": "Remove the measurable event that the absolute error is at least the designated threshold and use the single test budget.",
+      "lean_notes": "The complement gives a strict inequality, which implies the weak one displayed here.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.bounded_prefix_tail",
+        "BanditRLProof.RL.TabularExploration.fixed_value_budget",
+        "BanditRLProof.RL.TabularExploration.stream_expectation"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.continuation_range",
+      "title": "Range of the true continuation",
+      "chapter": "rl-value-uniformity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "With rewards in the unit interval, the next-stage optimal value lies in the required range.",
+      "math": "0\\le V^*_{h+1}(z)\\le H",
+      "intuition": "Evaluate the optimal recursion with the dates reversed. Its value is bounded by the number of remaining steps, which is at most H.",
+      "why": "Cover all possible positive prefix lengths first. When an episode starts, the observed count selects one of these lengths. The same event then supplies the sharper bound for the optimal continuation.",
+      "position": "Range of the true continuation",
+      "proof_idea": "Evaluate the optimal recursion with the dates reversed. Its value is bounded by the number of remaining steps, which is at most H.",
+      "lean_notes": "This range can be established before sampling.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.trueContinuation",
+        "BanditRLProof.StageControl.bell_bounds",
+        "BanditRLProof.StageControl.envelope_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.uniform_fixed_prefixes",
+      "title": "All lengths for a fixed function",
+      "chapter": "rl-value-uniformity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a fixed family of bounded functions, one event of probability at least one minus half the failure parameter protects all stages, pairs and positive lengths through K.",
+      "math": "|F_{h,p,n}f_h-P_{h,p}f_h|\\le B_n",
+      "intuition": "Index the union by the stage, the pair and a length from one through K. Add the individual failure bounds.",
+      "why": "Cover all possible positive prefix lengths first. When an episode starts, the observed count selects one of these lengths. The same event then supplies the sharper bound for the optimal continuation.",
+      "position": "All lengths for a fixed function",
+      "proof_idea": "Index the union by the stage, the pair and a length from one through K. Add the individual failure bounds.",
+      "lean_notes": "Choose the functions before constructing the event.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.fixed_value_event",
+        "BanditRLProof.RL.TabularExploration.simultaneous_events"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_3",
+      "title": "Lemma 6.3 for preassigned rows",
+      "chapter": "rl-value-uniformity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus half the failure parameter, the optimal continuation satisfies this bound for every positive row count simultaneously.",
+      "math": "|(\\widehat P_h^k-P_h)V^*_{h+1}|\\le H\\sqrt{L/N}",
+      "intuition": "Choose the true continuation for each stage and use the range bound. On the common event, identify each observed row with its positive prefix and choose that length.",
+      "why": "Cover all possible positive prefix lengths first. When an episode starts, the observed count selects one of these lengths. The same event then supplies the sharper bound for the optimal continuation.",
+      "position": "Lemma 6.3 for preassigned rows",
+      "proof_idea": "Choose the true continuation for each stage and use the range bound. On the common event, identify each observed row with its positive prefix and choose that length.",
+      "lean_notes": "There is no additional factor for a sum over possible successors.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.uniform_fixed_prefixes",
+        "BanditRLProof.RL.TabularExploration.continuation_range",
+        "BanditRLProof.RL.TabularExploration.prefix_rows",
+        "BanditRLProof.RL.TabularExploration.stage_visits_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.model_event",
+      "title": "The model event",
+      "chapter": "rl-model-accuracy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One measurable event protects the full row and the optimal continuation for every history consistent with the sampled rows.",
+      "math": "\\Pr(E_{\\rm row}\\cap E_{\\rm fixed})\\ge 1-\\delta",
+      "intuition": "Take the complement of the union of the two failure events. For a compatible history, use both estimates for the same positive count.",
+      "why": "Intersect the row estimate and the sharp fixed-value estimate. The second estimate supplies the hypothesis of the optimism proof after converting dates. The first remains available for a function chosen from the data.",
+      "position": "The model event",
+      "proof_idea": "Take the complement of the union of the two failure events. For a compatible history, use both estimates for the same positive count.",
+      "lean_notes": "The two bounds can share all their randomness.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.modelAccuracy",
+        "BanditRLProof.RL.TabularExploration.uniform_row_event",
+        "BanditRLProof.RL.TabularExploration.lemma_6_3"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.backward_estimate",
+      "title": "The backward prediction input",
+      "chapter": "rl-model-accuracy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "In a backward slot the estimate uses the true value with exactly i steps remaining.",
+      "math": "|(\\widehat P_i-P_i)V_i^*|\\le B_{N_i}",
+      "intuition": "Write the current date as H minus i minus one. The true value at the following date then has exactly i steps. Both kernels refer to the current date.",
+      "why": "Intersect the row estimate and the sharp fixed-value estimate. The second estimate supplies the hypothesis of the optimism proof after converting dates. The first remains available for a function chosen from the data.",
+      "position": "The backward prediction input",
+      "proof_idea": "Write the current date as H minus i minus one. The true value at the following date then has exactly i steps. Both kernels refer to the current date.",
+      "lean_notes": "The subscript i in this display is a backward slot.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.modelAccuracy",
+        "BanditRLProof.RL.TabularExploration.trueContinuation",
+        "BanditRLProof.StageControl.reverseData"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.calendar_optimism",
+      "title": "Optimism in calendar order",
+      "chapter": "rl-model-accuracy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The plan dominates the true optimal value for every date and every state.",
+      "math": "V_h^*(s)\\le\\widehat V_h^k(s),\\qquad 0\\le h\\le H",
+      "intuition": "Pass the backward prediction estimate to the conditional optimism theorem for the reversed model. Read its output in calendar order.",
+      "why": "Intersect the row estimate and the sharp fixed-value estimate. The second estimate supplies the hypothesis of the optimism proof after converting dates. The first remains available for a function chosen from the data.",
+      "position": "Optimism in calendar order",
+      "proof_idea": "Pass the backward prediction estimate to the conditional optimism theorem for the reversed model. Read its output in calendar order.",
+      "lean_notes": "Only the fixed-value estimate is needed in this step.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.backward_estimate",
+        "BanditRLProof.RL.TabularExploration.lemma_6_4"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.probability_span",
+      "title": "Two probability averages",
+      "chapter": "rl-visit-optimism",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Two probability averages of a function in the interval from zero to H differ by at most H.",
+      "math": "|qv-\\nu v|\\le H",
+      "intuition": "Bound each average from above by H and from below by zero using nonnegative probabilities of total mass one.",
+      "why": "A uniform bound on the entire row applies to the continuation computed from the later-stage rows of the same empirical model. A probability fallback gives a finite bound at zero visits. The resulting expression uses one plus the count in every case.",
+      "position": "Two probability averages",
+      "proof_idea": "Bound each average from above by H and from below by zero using nonnegative probabilities of total mass one.",
+      "lean_notes": "This covers even a fallback row unrelated to the true law.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.adaptive_estimate",
+      "title": "Prediction at any count",
+      "chapter": "rl-visit-optimism",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The adjusted estimate covers every function taking values from zero to H and includes zero visits.",
+      "math": "|(\\widehat P-P)v|\\le 2\\sqrt{2}H\\sqrt{SL/(N+1)}",
+      "intuition": "At a positive count multiply the row bound by H and compare the two denominators. At zero, use the probability span and the lower bound on the log factor.",
+      "why": "A uniform bound on the entire row applies to the continuation computed from the later-stage rows of the same empirical model. A probability fallback gives a finite bound at zero visits. The resulting expression uses one plus the count in every case.",
+      "position": "Prediction at any count",
+      "proof_idea": "At a positive count multiply the row bound by H and compare the two denominators. At zero, use the probability span and the lower bound on the log factor.",
+      "lean_notes": "The argument is deterministic once both model bounds hold.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.probability_span",
+        "BanditRLProof.RL.TabularExploration.modelAccuracy",
+        "BanditRLProof.RL.TabularExploration.row_integral_error",
+        "BanditRLProof.RL.TabularExploration.stage_stochastic",
+        "BanditRLProof.RL.TabularExploration.tabular_log_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.planned_range",
+      "title": "Range of the estimated plan",
+      "chapter": "rl-visit-optimism",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The computed continuation stays within the required range even at the terminal date.",
+      "math": "0\\le \\widehat V_h^k(s)\\le H",
+      "intuition": "Apply the range theorem for the capped recursion. Rewards, bonuses and empirical weights are nonnegative and the cap is at most H.",
+      "why": "A uniform bound on the entire row applies to the continuation computed from the later-stage rows of the same empirical model. A probability fallback gives a finite bound at zero visits. The resulting expression uses one plus the count in every case.",
+      "position": "Range of the estimated plan",
+      "proof_idea": "Apply the range theorem for the capped recursion. Rewards, bonuses and empirical weights are nonnegative and the cap is at most H.",
+      "lean_notes": "This range holds before imposing either error event.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_value_range",
+        "BanditRLProof.RL.TabularExploration.tabular_bonus_range",
+        "BanditRLProof.RL.TabularExploration.stage_stochastic",
+        "BanditRLProof.RL.TabularExploration.calendarValue"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.optimism_and_prediction",
+      "title": "Optimism and the planned prediction",
+      "chapter": "rl-visit-optimism",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One event of probability at least one minus the failure parameter gives optimism at every date and the planned prediction bound at every transition.",
+      "math": "V_h^*\\le\\widehat V_h^k,\\quad |(\\widehat P_h^k-P_h)\\widehat V_{h+1}^k|\\le R_N",
+      "intuition": "For each compatible history keep both model bounds. Apply the sharp bound to prove optimism and the row estimate to the bounded continuation computed from that history.",
+      "why": "A uniform bound on the entire row applies to the continuation computed from the later-stage rows of the same empirical model. A probability fallback gives a finite bound at zero visits. The resulting expression uses one plus the count in every case.",
+      "position": "Optimism and the planned prediction",
+      "proof_idea": "For each compatible history keep both model bounds. Apply the sharp bound to prove optimism and the row estimate to the bounded continuation computed from that history.",
+      "lean_notes": "No new failure probability is spent on the sample-dependent plan.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.model_event",
+        "BanditRLProof.RL.TabularExploration.calendar_optimism",
+        "BanditRLProof.RL.TabularExploration.adaptive_estimate",
+        "BanditRLProof.RL.TabularExploration.planned_range"
+      ]
     }
   ]
 }

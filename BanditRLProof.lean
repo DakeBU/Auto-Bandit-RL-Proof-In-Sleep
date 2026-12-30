@@ -1724,3 +1724,7 @@ import BanditRLProof.RL.VisitPrefix
 import BanditRLProof.RL.VisitDeviation
 import BanditRLProof.RL.VisitUniformity
 import BanditRLProof.RL.VisitConcentration
+import BanditRLProof.RL.ValueDeviation
+import BanditRLProof.RL.ValueUniformity
+import BanditRLProof.RL.ModelAccuracy
+import BanditRLProof.RL.VisitOptimism
