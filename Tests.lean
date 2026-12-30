@@ -1139,3 +1139,7 @@ import Tests.WeightedEpisode
 import Tests.RestartedRollout
 import Tests.OptimismGap
 import Tests.GapRecursion
+import Tests.ExcessWeight
+import Tests.GapTransfer
+import Tests.EpisodeCharges
+import Tests.RefinedEpisode

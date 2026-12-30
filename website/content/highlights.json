@@ -66217,6 +66217,279 @@
         "BanditRLProof.RL.TabularExploration.modelAccuracy",
         "BanditRLProof.RL.TabularExploration.tabularPenalty"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.excess_increment",
+      "title": "Advance the coefficient",
+      "chapter": "rl-excess-weight",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Multiplying the current extra weight by the continuation factor and adding the reciprocal of H gives the next weight.",
+      "math": "w_j u+H^{-1}=w_{j+1}",
+      "intuition": "Expand both powers and use the successor rule for exponentiation.",
+      "why": "In the double sum on page 83 the extra coefficient of a cost at date j is a geometric sum with j terms divided by H. It equals the jth power of the multiplier minus one, which stays below e minus one for dates strictly before H.",
+      "position": "Advance the coefficient",
+      "proof_idea": "Expand both powers and use the successor rule for exponentiation.",
+      "lean_notes": "This identity holds for all natural H and j.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.excessPower"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.excess_series",
+      "title": "Sum the earlier contributions",
+      "chapter": "rl-excess-weight",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The extra weight equals the exact geometric coefficient of the cost at j.",
+      "math": "w_j=H^{-1}\\sum_{i<j}u^i",
+      "intuition": "Multiply the finite geometric sum by u minus one.",
+      "why": "In the double sum on page 83 the extra coefficient of a cost at date j is a geometric sum with j terms divided by H. It equals the jth power of the multiplier minus one, which stays below e minus one for dates strictly before H.",
+      "position": "Sum the earlier contributions",
+      "proof_idea": "Multiply the finite geometric sum by u minus one.",
+      "lean_notes": "Both sides vanish at date zero.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.excessPower"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.excess_horizon",
+      "title": "Bound every coefficient",
+      "chapter": "rl-excess-weight",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The extra weight stays between zero and e minus one.",
+      "math": "0\\le w_j\\le e-1",
+      "intuition": "Use the nonnegative geometric sum for the lower bound and the finite power estimate for the upper bound.",
+      "why": "In the double sum on page 83 the extra coefficient of a cost at date j is a geometric sum with j terms divided by H. It equals the jth power of the multiplier minus one, which stays below e minus one for dates strictly before H.",
+      "position": "Bound every coefficient",
+      "proof_idea": "Use the nonnegative geometric sum for the lower bound and the finite power estimate for the upper bound.",
+      "lean_notes": "A date equal to H is allowed here.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.excess_series",
+        "BanditRLProof.RL.TabularExploration.horizon_power"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.transfer_mean",
+      "title": "Average the true transition",
+      "chapter": "rl-gap-transfer",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The mean of the row averages over current pairs equals the mean at the next date.",
+      "math": "\\mathbb E_{\\rho_j}T_j=\\mathbb E_{\\mu_{j+1}}v_{j+1}",
+      "intuition": "Push the joint law through the true transition kernel.",
+      "why": "Average the next value under the true transition from each current pair. Averaging those means over the current pairs gives the average under the next state law. The geometric coefficient makes these averages cancel across successive dates.",
+      "position": "Average the true transition",
+      "proof_idea": "Push the joint law through the true transition kernel.",
+      "lean_notes": "This identity holds at any date of the given finite process.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tailTransfer"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.transfer_step",
+      "title": "Move one fraction of the mean",
+      "chapter": "rl-gap-transfer",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted step has the next weighted mean and a subtracted fraction of the current row mean.",
+      "math": "w_j v_j\\le w_j c_j-T_j/H+w_{j+1}T_j",
+      "intuition": "Multiply the recursion by a nonnegative coefficient and use the coefficient identity.",
+      "why": "Average the next value under the true transition from each current pair. Averaging those means over the current pairs gives the average under the next state law. The geometric coefficient makes these averages cancel across successive dates.",
+      "position": "Move one fraction of the mean",
+      "proof_idea": "Multiply the recursion by a nonnegative coefficient and use the coefficient identity.",
+      "lean_notes": "Evaluate c and T at the state and its selected action.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.excess_horizon",
+        "BanditRLProof.RL.TabularExploration.excess_increment",
+        "BanditRLProof.RL.TabularExploration.tailTransfer"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.gap_transfers",
+      "title": "Keep every geometric weight",
+      "chapter": "rl-gap-transfer",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The average of the next values is bounded by the sum of expected costs with their exact extra weights.",
+      "math": "R\\le\\sum_{j<H}w_j\\mathbb E_{\\rho_j}c_j",
+      "intuition": "Sum the scaled steps over the episode. Convert each pair mean to the next state mean.",
+      "why": "Average the next value under the true transition from each current pair. Averaging those means over the current pairs gives the average under the next state law. The geometric coefficient makes these averages cancel across successive dates.",
+      "position": "Keep every geometric weight",
+      "proof_idea": "Sum the scaled steps over the episode. Convert each pair mean to the next state mean.",
+      "lean_notes": "No sign condition on the local costs is needed here.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.transfer_step",
+        "BanditRLProof.RL.TabularExploration.transfer_mean",
+        "BanditRLProof.RL.TabularExploration.episode_unroll"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.future_average",
+      "title": "Use one upper bound for all dates",
+      "chapter": "rl-gap-transfer",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The average of the next values is at most e minus one times the expected cost total.",
+      "math": "R\\le(e-1)\\sum_{j<H}\\mathbb E_{\\rho_j} c_j",
+      "intuition": "Compare each coefficient separately using the sign of the mean cost.",
+      "why": "Average the next value under the true transition from each current pair. Averaging those means over the current pairs gives the average under the next state law. The geometric coefficient makes these averages cancel across successive dates.",
+      "position": "Use one upper bound for all dates",
+      "proof_idea": "Compare each coefficient separately using the sign of the mean cost.",
+      "lean_notes": "The theorem assumes pointwise nonnegative costs, which ensure nonnegative means.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.gap_transfers",
+        "BanditRLProof.RL.TabularExploration.excess_horizon"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.charge_total",
+      "title": "Sum the signed charges",
+      "chapter": "rl-episode-charges",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Expected charges sum to at most the sum of mean costs plus the average of the next values.",
+      "math": "\\sum_j\\mathbb E_{\\rho_j} m_j\\le T+R",
+      "intuition": "Average the pointwise charge comparison and convert the true transition mean to the next state mean.",
+      "why": "Optimism permits replacing the optimal value by the planned value in an upper bound. The one-episode decomposition bounds the resulting difference by a sum of signed charges. One part is paid directly, and the next gap contributes the remaining part.",
+      "position": "Sum the signed charges",
+      "proof_idea": "Average the pointwise charge comparison and convert the true transition mean to the next state mean.",
+      "lean_notes": "This allows any comparison costs and continuation values. With an empty horizon both T and R are zero.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tailTransfer",
+        "BanditRLProof.RL.TabularExploration.transfer_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.charge_budget",
+      "title": "Combine the two terms",
+      "chapter": "rl-episode-charges",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum of expected charges is at most e times the sum of expected costs.",
+      "math": "\\sum_j\\mathbb E_{\\rho_j}m_j\\le eT",
+      "intuition": "Apply the future mean estimate and collect the direct and extra costs.",
+      "why": "Optimism permits replacing the optimal value by the planned value in an upper bound. The one-episode decomposition bounds the resulting difference by a sum of signed charges. One part is paid directly, and the next gap contributes the remaining part.",
+      "position": "Combine the two terms",
+      "proof_idea": "Apply the future mean estimate and collect the direct and extra costs.",
+      "lean_notes": "The comparison costs are nonnegative. The continuation values may have either sign.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.charge_total",
+        "BanditRLProof.RL.TabularExploration.future_average"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.optimal_charge",
+      "title": "Control the policy loss",
+      "chapter": "rl-episode-charges",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The true policy loss is at most the sum of mean signed model charges.",
+      "math": "V^\\star_0-V^\\pi_0\\le\\sum_j\\mathbb E_{\\rho_j}m_j",
+      "intuition": "Use optimism, subtract the policy return and apply the one-episode decomposition.",
+      "why": "Optimism permits replacing the optimal value by the planned value in an upper bound. The one-episode decomposition bounds the resulting difference by a sum of signed charges. One part is paid directly, and the next gap contributes the remaining part.",
+      "position": "Control the policy loss",
+      "proof_idea": "Use optimism, subtract the policy return and apply the one-episode decomposition.",
+      "lean_notes": "The fixed target bound suffices for this step.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.target_optimism",
+        "BanditRLProof.RL.TabularExploration.lemma_6_5",
+        "BanditRLProof.RL.TabularExploration.modelCharge"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_episode",
+      "title": "Use two bonuses and a remainder",
+      "chapter": "rl-episode-charges",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Under the two error estimates the policy loss is bounded by e times the expected local cost total.",
+      "math": "V^\\star_0-V^\\pi_0\\le e\\sum_j\\mathbb E_{\\rho_j}\\alpha_j",
+      "intuition": "Use the gap recursion and the charge estimate with the result for signed charges.",
+      "why": "Optimism permits replacing the optimal value by the planned value in an upper bound. The one-episode decomposition bounds the resulting difference by a sum of signed charges. One part is paid directly, and the next gap contributes the remaining part.",
+      "position": "Use two bonuses and a remainder",
+      "proof_idea": "Use the gap recursion and the charge estimate with the result for signed charges.",
+      "lean_notes": "The nonnegative remainder may vary with the date and the state and action pair.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.optimal_charge",
+        "BanditRLProof.RL.TabularExploration.charge_budget",
+        "BanditRLProof.RL.TabularExploration.gap_iteration",
+        "BanditRLProof.RL.TabularExploration.refined_charge",
+        "BanditRLProof.RL.TabularExploration.terminal_gap",
+        "BanditRLProof.RL.TabularExploration.refinedCost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.greedy_episode_cost",
+      "title": "Use any valid fallback witness",
+      "chapter": "rl-refined-episode",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A policy that is greedy for some valid fallback rows has the same episode bound if the error estimate works for every such row.",
+      "math": "V^\\star_0-V^\\pi_0\\le e\\sum_j\\mathbb E_{\\rho_j}[2b_j+c_j]",
+      "intuition": "Extract the rows witnessing greediness and use the uniform bound with these rows.",
+      "why": "On the model event, assume the function estimate of Lemma 6.9. Then the difference between the optimal return and the chosen policy return is at most e times the sum of expected local costs. Every cost consists of two bonuses and one logarithmic remainder.",
+      "position": "Use any valid fallback witness",
+      "proof_idea": "Extract the rows witnessing greediness and use the uniform bound with these rows.",
+      "lean_notes": "The cost does not depend on which fallback was selected.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.greedyEpisode",
+        "BanditRLProof.RL.TabularExploration.refined_episode",
+        "BanditRLProof.RL.TabularExploration.refinedCost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.penalty_nonnegative",
+      "title": "Check the logarithmic remainder",
+      "chapter": "rl-refined-episode",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The specified remainder is nonnegative for every natural visit count.",
+      "math": "CH^2SL_2/(N+1)\\ge0",
+      "intuition": "Use the lower bound on the smaller logarithm and the ordering of the logarithms.",
+      "why": "On the model event, assume the function estimate of Lemma 6.9. Then the difference between the optimal return and the chosen policy return is at most e times the sum of expected local costs. Every cost consists of two bonuses and one logarithmic remainder.",
+      "position": "Check the logarithmic remainder",
+      "proof_idea": "Use the lower bound on the smaller logarithm and the ordering of the logarithms.",
+      "lean_notes": "This verifies a sign condition only.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_log_range",
+        "BanditRLProof.RL.TabularExploration.tabularPenalty"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_11",
+      "title": "Lemma 6.11",
+      "chapter": "rl-refined-episode",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The loss in expected return for a single episode is bounded by e times the sum of true occupancy means of the two bonuses and the specified remainder.",
+      "math": "V^\\star_0-V^\\pi_0\\le e\\sum_j\\mathbb E_{\\rho_j}[2b_j+c_j]",
+      "intuition": "Take the fixed target part of the model event and apply the episode estimate after checking the remainder.",
+      "why": "On the model event, assume the function estimate of Lemma 6.9. Then the difference between the optimal return and the chosen policy return is at most e times the sum of expected local costs. Every cost consists of two bonuses and one logarithmic remainder.",
+      "position": "Lemma 6.11",
+      "proof_idea": "Take the fixed target part of the model event and apply the episode estimate after checking the remainder.",
+      "lean_notes": "The sum runs over the H decision dates. The expectations use the given initial state and the same chosen policy.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.refined_episode",
+        "BanditRLProof.RL.TabularExploration.penalty_nonnegative",
+        "BanditRLProof.RL.TabularExploration.modelAccuracy",
+        "BanditRLProof.RL.TabularExploration.refinedCost"
+      ]
     }
   ]
 }

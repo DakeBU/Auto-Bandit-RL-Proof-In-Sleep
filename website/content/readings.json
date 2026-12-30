@@ -194091,6 +194091,842 @@
           "sections": "Single episode regret in Lemma 6.11"
         }
       ]
+    },
+    {
+      "slug": "rl-excess-weight",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 83 / PDF p. 95",
+        "pdf_page": 95,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The geometric coefficient in Lemma 6.11 on printed page 83"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Number of decision dates."
+        },
+        {
+          "term": "u=1+1/H",
+          "meaning": "Factor on the next gap."
+        },
+        {
+          "term": "j",
+          "meaning": "Date when a cost is incurred."
+        },
+        {
+          "term": "w_j=u^j-1",
+          "meaning": "Weight due to earlier dates alone."
+        }
+      ],
+      "algorithm": {
+        "title": "Group contributions by the date of the cost",
+        "kind": "The extra weight of a later date",
+        "steps": [
+          {
+            "title": "List the earlier dates",
+            "detail": "A cost at date j can appear after dates zero through j minus one.",
+            "math": "0\\le h<j",
+            "fallback": "There are exactly j possible starting dates."
+          },
+          {
+            "title": "Track elapsed time",
+            "detail": "At the previous date the exponent is zero.",
+            "math": "i=j-h-1",
+            "fallback": "The exponents range from zero through j minus one."
+          },
+          {
+            "title": "Collect the weights",
+            "detail": "Each term also has the factor one over H.",
+            "math": "w_j=H^{-1}\\sum_{i<j}u^i",
+            "fallback": "The sum is empty at date zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.excess_increment",
+        "BanditRLProof.RL.TabularExploration.excess_series",
+        "BanditRLProof.RL.TabularExploration.excess_horizon"
+      ],
+      "source_theorems": [
+        {
+          "label": "Advance the coefficient",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "w_j u+H^{-1}=w_{j+1}",
+          "fallback": "Multiplying the current extra weight by the continuation factor and adding the reciprocal of H gives the next weight.",
+          "plain": "Multiplying the current extra weight by the continuation factor and adding the reciprocal of H gives the next weight.",
+          "relationship": "Expand both powers and use the successor rule for exponentiation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are H dates. The gap recursion multiplies the mean next gap by one plus the reciprocal of H. A cost at date j can occur in the continuations from earlier dates.",
+            "assumptions": "Real inversion is used.",
+            "parameters": "Choose a horizon and a date.",
+            "guarantee": "Multiplying the current extra weight by the continuation factor and adding the reciprocal of H gives the next weight.",
+            "evaluation": "Why does the first cost have zero extra weight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity holds for all natural H and j."
+          }
+        },
+        {
+          "label": "Sum the earlier contributions",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "w_j=H^{-1}\\sum_{i<j}u^i",
+          "fallback": "The extra weight equals the exact geometric coefficient of the cost at j.",
+          "plain": "The extra weight equals the exact geometric coefficient of the cost at j.",
+          "relationship": "Multiply the finite geometric sum by u minus one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are H dates. The gap recursion multiplies the mean next gap by one plus the reciprocal of H. A cost at date j can occur in the continuations from earlier dates.",
+            "assumptions": "The index set consists of the natural numbers strictly below j.",
+            "parameters": "Specify H and j.",
+            "guarantee": "The extra weight equals the exact geometric coefficient of the cost at j.",
+            "evaluation": "Why does the first cost have zero extra weight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both sides vanish at date zero."
+          }
+        },
+        {
+          "label": "Bound every coefficient",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "0\\le w_j\\le e-1",
+          "fallback": "The extra weight stays between zero and e minus one.",
+          "plain": "The extra weight stays between zero and e minus one.",
+          "relationship": "Use the nonnegative geometric sum for the lower bound and the finite power estimate for the upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are H dates. The gap recursion multiplies the mean next gap by one plus the reciprocal of H. A cost at date j can occur in the continuations from earlier dates.",
+            "assumptions": "The horizon is positive.",
+            "parameters": "Choose j from zero through H.",
+            "guarantee": "The extra weight stays between zero and e minus one.",
+            "evaluation": "Why does the first cost have zero extra weight?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A date equal to H is allowed here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three dates",
+        "intro": "Set H equal to three. The multiplier is four thirds. Consider each date before adding the direct contribution.",
+        "steps": [
+          {
+            "title": "At date zero",
+            "detail": "No earlier date can count this cost.",
+            "math": "w_0=0",
+            "fallback": "The direct contribution is still present."
+          },
+          {
+            "title": "At date one",
+            "detail": "Only the previous date counts this cost.",
+            "math": "w_1=1/3",
+            "fallback": "The exponent inside the sum is zero."
+          },
+          {
+            "title": "At date two",
+            "detail": "Both earlier dates contribute.",
+            "math": "w_2=(1+4/3)/3=7/9",
+            "fallback": "Including the direct cost gives weight sixteen ninths."
+          }
+        ],
+        "takeaway": "The extra weight is zero at the first date and always at most e minus one during the episode.",
+        "boundary": "The geometric identity also holds in Lean when H is zero because the inverse of zero is defined to be zero. The regret theorem uses a positive horizon."
+      },
+      "proof_bridge": {
+        "title": "One more term in the geometric sum",
+        "summary": "Shifting the weight by one date gives the identity needed to cancel the gap terms.",
+        "steps": [
+          {
+            "title": "Advance a date",
+            "detail": "Multiply the existing weight by u and add one over H.",
+            "math": "w_{j+1}=u w_j+1/H",
+            "fallback": "The new term accounts for the adjacent date."
+          },
+          {
+            "title": "Identify the geometric sum",
+            "detail": "Use the difference between u and one.",
+            "math": "u-1=1/H",
+            "fallback": "No division by this difference is needed."
+          },
+          {
+            "title": "Restrict the exponent",
+            "detail": "All dates lie within the horizon.",
+            "math": "0\\le w_j\\le e-1",
+            "fallback": "The upper bound follows from the finite power comparison."
+          }
+        ],
+        "boundary": "Replacing the coefficients by a common upper bound later requires nonnegative mean costs."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 82 / PDF p. 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "sections": "The gap recursion"
+        }
+      ]
+    },
+    {
+      "slug": "rl-gap-transfer",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 83 / PDF p. 95",
+        "pdf_page": 95,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Averaging and summing the next gap on printed page 83"
+      },
+      "notation": [
+        {
+          "term": "\\rho_j,\\ \\mu_{j+1}",
+          "meaning": "Current pair law and next state law under the same policy."
+        },
+        {
+          "term": "P_jv_{j+1}",
+          "meaning": "True mean of the next value at a given pair."
+        },
+        {
+          "term": "R",
+          "meaning": "Sum of the next state means divided by H."
+        },
+        {
+          "term": "u=1+1/H,\\ w_j=u^j-1",
+          "meaning": "Continuation multiplier and extra weight at date j."
+        }
+      ],
+      "algorithm": {
+        "title": "Average twice",
+        "kind": "Averaging the next gap",
+        "steps": [
+          {
+            "title": "Fix the pair",
+            "detail": "Integrate the next value with the true row.",
+            "math": "T_j(p)=P_jv_{j+1}(p)",
+            "fallback": "The result depends on the pair p."
+          },
+          {
+            "title": "Average the pairs",
+            "detail": "Use the occupancy distribution of the chosen policy.",
+            "math": "\\mathbb E_{\\rho_j} T_j",
+            "fallback": "This is an average over states and their chosen actions."
+          },
+          {
+            "title": "Read the next state law",
+            "detail": "The same mean can be taken in one step.",
+            "math": "\\mathbb E_{\\mu_{j+1}}v_{j+1}",
+            "fallback": "Both averages start from the same initial state."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.transfer_mean",
+        "BanditRLProof.RL.TabularExploration.transfer_step",
+        "BanditRLProof.RL.TabularExploration.gap_transfers",
+        "BanditRLProof.RL.TabularExploration.future_average"
+      ],
+      "source_theorems": [
+        {
+          "label": "Average the true transition",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "\\mathbb E_{\\rho_j}T_j=\\mathbb E_{\\mu_{j+1}}v_{j+1}",
+          "fallback": "The mean of the row averages over current pairs equals the mean at the next date.",
+          "plain": "The mean of the row averages over current pairs equals the mean at the next date.",
+          "relationship": "Push the joint law through the true transition kernel.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the initial state, the policy and the true transition law. The state law at date j and the joint law of the state and its chosen action come from this same process.",
+            "assumptions": "Use the same true model and policy for both laws.",
+            "parameters": "Fix a starting state, date and real value functions.",
+            "guarantee": "The mean of the row averages over current pairs equals the mean at the next date.",
+            "evaluation": "Why must the distribution of the next state use the same policy as the distribution of the current pair?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity holds at any date of the given finite process."
+          }
+        },
+        {
+          "label": "Move one fraction of the mean",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "w_j v_j\\le w_j c_j-T_j/H+w_{j+1}T_j",
+          "fallback": "The weighted step has the next weighted mean and a subtracted fraction of the current row mean.",
+          "plain": "The weighted step has the next weighted mean and a subtracted fraction of the current row mean.",
+          "relationship": "Multiply the recursion by a nonnegative coefficient and use the coefficient identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the initial state, the policy and the true transition law. The state law at date j and the joint law of the state and its chosen action come from this same process.",
+            "assumptions": "The value is at most the local cost plus u times the true mean next value.",
+            "parameters": "Fix a date before H and a state.",
+            "guarantee": "The weighted step has the next weighted mean and a subtracted fraction of the current row mean.",
+            "evaluation": "Why must the distribution of the next state use the same policy as the distribution of the current pair?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Evaluate c and T at the state and its selected action."
+          }
+        },
+        {
+          "label": "Keep every geometric weight",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "R\\le\\sum_{j<H}w_j\\mathbb E_{\\rho_j}c_j",
+          "fallback": "The average of the next values is bounded by the sum of expected costs with their exact extra weights.",
+          "plain": "The average of the next values is bounded by the sum of expected costs with their exact extra weights.",
+          "relationship": "Sum the scaled steps over the episode. Convert each pair mean to the next state mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the initial state, the policy and the true transition law. The state law at date j and the joint law of the state and its chosen action come from this same process.",
+            "assumptions": "The horizon is positive and the terminal value is zero. The recursion holds at every state and date before H.",
+            "parameters": "Fix one starting state, policy and finite model.",
+            "guarantee": "The average of the next values is bounded by the sum of expected costs with their exact extra weights.",
+            "evaluation": "Why must the distribution of the next state use the same policy as the distribution of the current pair?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No sign condition on the local costs is needed here."
+          }
+        },
+        {
+          "label": "Use one upper bound for all dates",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "R\\le(e-1)\\sum_{j<H}\\mathbb E_{\\rho_j} c_j",
+          "fallback": "The average of the next values is at most e minus one times the expected cost total.",
+          "plain": "The average of the next values is at most e minus one times the expected cost total.",
+          "relationship": "Compare each coefficient separately using the sign of the mean cost.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix the initial state, the policy and the true transition law. The state law at date j and the joint law of the state and its chosen action come from this same process.",
+            "assumptions": "The recursion holds throughout a positive horizon, costs are nonnegative and the terminal value vanishes.",
+            "parameters": "Use the same policy for every expectation.",
+            "guarantee": "The average of the next values is at most e minus one times the expected cost total.",
+            "evaluation": "Why must the distribution of the next state use the same policy as the distribution of the current pair?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The theorem assumes pointwise nonnegative costs, which ensure nonnegative means."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One transition with two possible successors",
+        "intro": "Take the three-date example with multiplier four thirds. At date one the process is in state zero. Its selected action moves to state one with probability one quarter. At date two the two costs are nine and twelve.",
+        "steps": [
+          {
+            "title": "Take the next mean",
+            "detail": "At date two there is no later cost.",
+            "math": "(3\\cdot9+12)/4=39/4",
+            "fallback": "These are the true transition probabilities."
+          },
+          {
+            "title": "Add the current cost",
+            "detail": "Take equality in the recursion with current cost six.",
+            "math": "6+(4/3)(39/4)=19",
+            "fallback": "This is the mean value at date one."
+          },
+          {
+            "title": "Include the terminal zero",
+            "detail": "Divide the three next means by the horizon.",
+            "math": "R=(19+39/4+0)/3=115/12",
+            "fallback": "The first-date value is excluded from R."
+          }
+        ],
+        "takeaway": "The continuation in a local estimate becomes a mean at the next date under the original process.",
+        "boundary": "Cancellation alone permits signed costs. To replace each weight by e minus one, the expected costs must be nonnegative."
+      },
+      "proof_bridge": {
+        "title": "Use the same coefficient as in the double sum",
+        "summary": "Multiply the recursion by the extra weight. Pay attention to the subtracted fraction of the next mean.",
+        "steps": [
+          {
+            "title": "Shift one coefficient",
+            "detail": "Move one reciprocal of H to the other side.",
+            "math": "u w_j=w_{j+1}-1/H",
+            "fallback": "The subtracted fraction is what must be controlled."
+          },
+          {
+            "title": "Cancel consecutive weighted values",
+            "detail": "The first weight and the terminal value vanish.",
+            "math": "w_0 v_0=w_H v_H=0",
+            "fallback": "The only terms left involve local costs and the sum R."
+          },
+          {
+            "title": "Use nonnegativity",
+            "detail": "Write a for the current mean cost.",
+            "math": "w_j a_j\\le(e-1)a_j",
+            "fallback": "Sum this inequality for the valid dates."
+          }
+        ],
+        "boundary": "The cost example checks a general recursion. Its chosen costs do not assert that a particular fitted model realizes them."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 82 / PDF p. 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "sections": "The optimistic gap"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-charges",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 83 / PDF p. 95",
+        "pdf_page": 95,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The direct and future costs on printed page 83"
+      },
+      "notation": [
+        {
+          "term": "m_j",
+          "meaning": "Bonus plus empirical minus true mean of the planned continuation."
+        },
+        {
+          "term": "\\alpha_j=2b_j+c_j",
+          "meaning": "Local cost of two bonuses and a remainder."
+        },
+        {
+          "term": "T",
+          "meaning": "Sum of the mean comparison costs, with one term for each date."
+        },
+        {
+          "term": "R",
+          "meaning": "Sum of the mean next values divided by H. Use zero for an empty horizon. In the policy application these values are the optimistic gaps."
+        }
+      ],
+      "algorithm": {
+        "title": "Account for one model charge",
+        "kind": "From a signed charge to policy regret",
+        "steps": [
+          {
+            "title": "Keep its sign",
+            "detail": "Use D for the empirical expectation minus the true expectation at one row.",
+            "math": "m_j=b_j+D\\widehat V_{j+1}",
+            "fallback": "The empirical error can have either sign."
+          },
+          {
+            "title": "Separate the cost",
+            "detail": "Apply the fixed and uniform estimates. On capped rows the remaining value range bounds the fixed error.",
+            "math": "m_j\\le\\alpha_j+P_j\\Delta_{j+1}/H",
+            "fallback": "The remaining mean uses the true transition."
+          },
+          {
+            "title": "Average and sum",
+            "detail": "Average over state and action pairs under the policy.",
+            "math": "\\sum_j\\mathbb E_{\\rho_j} m_j\\le T+R",
+            "fallback": "Only the second term needs a geometric estimate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.charge_total",
+        "BanditRLProof.RL.TabularExploration.charge_budget",
+        "BanditRLProof.RL.TabularExploration.optimal_charge",
+        "BanditRLProof.RL.TabularExploration.refined_episode"
+      ],
+      "source_theorems": [
+        {
+          "label": "Sum the signed charges",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "\\sum_j\\mathbb E_{\\rho_j} m_j\\le T+R",
+          "fallback": "Expected charges sum to at most the sum of mean costs plus the average of the next values.",
+          "plain": "Expected charges sum to at most the sum of mean costs plus the average of the next values.",
+          "relationship": "Average the pointwise charge comparison and convert the true transition mean to the next state mean.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one episode fix the initial state and the policy maximizing the raw planning scores. The optimal return and the return of that policy are both evaluated in the true model. The planner uses observed rows and bonuses. Write u for one plus the reciprocal of H and w at date j for the jth power of u minus one.",
+            "assumptions": "At every valid date and pair the charge is at most the cost plus the true next value mean divided by H.",
+            "parameters": "Choose a model, initial state, policy and horizon.",
+            "guarantee": "Expected charges sum to at most the sum of mean costs plus the average of the next values.",
+            "evaluation": "Which value is subtracted in policy regret and which value is subtracted in the optimistic gap?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This allows any comparison costs and continuation values. With an empty horizon both T and R are zero."
+          }
+        },
+        {
+          "label": "Combine the two terms",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "\\sum_j\\mathbb E_{\\rho_j}m_j\\le eT",
+          "fallback": "The sum of expected charges is at most e times the sum of expected costs.",
+          "plain": "The sum of expected charges is at most e times the sum of expected costs.",
+          "relationship": "Apply the future mean estimate and collect the direct and extra costs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one episode fix the initial state and the policy maximizing the raw planning scores. The optimal return and the return of that policy are both evaluated in the true model. The planner uses observed rows and bonuses. Write u for one plus the reciprocal of H and w at date j for the jth power of u minus one.",
+            "assumptions": "Over a positive horizon assume the local charge bound, the one-step recursion, nonnegative costs and zero terminal value.",
+            "parameters": "Keep one initial state and one policy throughout.",
+            "guarantee": "The sum of expected charges is at most e times the sum of expected costs.",
+            "evaluation": "Which value is subtracted in policy regret and which value is subtracted in the optimistic gap?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison costs are nonnegative. The continuation values may have either sign."
+          }
+        },
+        {
+          "label": "Control the policy loss",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "V^\\star_0-V^\\pi_0\\le\\sum_j\\mathbb E_{\\rho_j}m_j",
+          "fallback": "The true policy loss is at most the sum of mean signed model charges.",
+          "plain": "The true policy loss is at most the sum of mean signed model charges.",
+          "relationship": "Use optimism, subtract the policy return and apply the one-episode decomposition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one episode fix the initial state and the policy maximizing the raw planning scores. The optimal return and the return of that policy are both evaluated in the true model. The planner uses observed rows and bonuses. Write u for one plus the reciprocal of H and w at date j for the jth power of u minus one.",
+            "assumptions": "The fixed optimal estimate holds at positive counts. Fallback rows are probability distributions and the policy maximizes the raw scores.",
+            "parameters": "Take a positive horizon, k below K and a confidence parameter strictly between zero and one.",
+            "guarantee": "The true policy loss is at most the sum of mean signed model charges.",
+            "evaluation": "Which value is subtracted in policy regret and which value is subtracted in the optimistic gap?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The fixed target bound suffices for this step."
+          }
+        },
+        {
+          "label": "Use two bonuses and a remainder",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "V^\\star_0-V^\\pi_0\\le e\\sum_j\\mathbb E_{\\rho_j}\\alpha_j",
+          "fallback": "Under the two error estimates the policy loss is bounded by e times the expected local cost total.",
+          "plain": "Under the two error estimates the policy loss is bounded by e times the expected local cost total.",
+          "relationship": "Use the gap recursion and the charge estimate with the result for signed charges.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one episode fix the initial state and the policy maximizing the raw planning scores. The optimal return and the return of that policy are both evaluated in the true model. The planner uses observed rows and bonuses. Write u for one plus the reciprocal of H and w at date j for the jth power of u minus one.",
+            "assumptions": "Assume valid fallback distributions, raw score greediness and the fixed optimal estimate at positive counts. At all rows require the function bound on the interval from zero to H with a nonnegative remainder.",
+            "parameters": "Choose a positive horizon, an episode before K and a confidence parameter strictly between zero and one.",
+            "guarantee": "Under the two error estimates the policy loss is bounded by e times the expected local cost total.",
+            "evaluation": "Which value is subtracted in policy regret and which value is subtracted in the optimistic gap?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The nonnegative remainder may vary with the date and the state and action pair."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Reconcile two totals over three dates",
+        "intro": "Continue with mean costs one, six and thirty-nine quarters. In the example the general recursion holds with equality.",
+        "steps": [
+          {
+            "title": "Total the direct costs",
+            "detail": "Take each mean cost once.",
+            "math": "T=1+6+39/4=67/4",
+            "fallback": "No extra weights are included."
+          },
+          {
+            "title": "Compute the additional cost",
+            "detail": "Use the last two weights of one third and seven ninths.",
+            "math": "6/3+(7/9)(39/4)=115/12",
+            "fallback": "The first weight is zero."
+          },
+          {
+            "title": "Add the two amounts",
+            "detail": "The sum agrees with the starting value of the recursion.",
+            "math": "67/4+115/12=79/3",
+            "fallback": "The calculation checks the accounting identity for this example."
+          }
+        ],
+        "takeaway": "One copy of the direct cost and at most e minus one further copies give the factor e.",
+        "boundary": "The signed model charge is allowed to be negative. Nonnegativity is imposed on the comparison cost when applying the bound on the weights."
+      },
+      "proof_bridge": {
+        "title": "Compare three values at the starting state",
+        "summary": "Policy regret subtracts the true return of the chosen policy from the true optimum. Optimism compares the optimum with the plan.",
+        "steps": [
+          {
+            "title": "Compare with the plan",
+            "detail": "Use the fixed optimal estimate and stochastic fallback rows.",
+            "math": "V^\\star_0\\le\\widehat V_0",
+            "fallback": "Both values are evaluated at the same initial state."
+          },
+          {
+            "title": "Subtract the policy return",
+            "detail": "Apply Lemma 6.5 to the right side.",
+            "math": "V^\\star_0-V^\\pi_0\\le\\widehat V_0-V^\\pi_0",
+            "fallback": "The raw scores select the policy."
+          },
+          {
+            "title": "Use the mean gap bound",
+            "detail": "Insert the estimate for R.",
+            "math": "T+R\\le T+(e-1)T=eT",
+            "fallback": "The same occupancy laws appear in both terms."
+          }
+        ],
+        "boundary": "At every date and pair, including those with no visits, the uniform bound controls every function with values between zero and H. Its absolute transition error is at most its true mean divided by H plus the remainder. The fixed optimal estimate is needed only at positive counts."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "The episode decomposition"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 82 / PDF p. 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "sections": "The two error estimates"
+        }
+      ]
+    },
+    {
+      "slug": "rl-refined-episode",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 83 / PDF p. 95",
+        "pdf_page": 95,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 6.11 on printed page 83"
+      },
+      "notation": [
+        {
+          "term": "L=\\ln(2SAHK/\\delta)",
+          "meaning": "Logarithm in the planning bonus."
+        },
+        {
+          "term": "L_2=\\ln(2S^2AHK/\\delta)",
+          "meaning": "Logarithm in the remainder."
+        },
+        {
+          "term": "\\rho_j",
+          "meaning": "True occupancy distribution for this episode's policy."
+        },
+        {
+          "term": "|(\\widehat P-P)f|\\le Pf/H+c",
+          "meaning": "For every function taking values from zero to H at every row, including a row whose prior visit count N is zero. P denotes the true transition."
+        }
+      ],
+      "algorithm": {
+        "title": "Set the remainder for a row",
+        "kind": "A regret bound for one episode",
+        "steps": [
+          {
+            "title": "Fix the count",
+            "detail": "Read the history available before episode k.",
+            "math": "N=N^k_j(s,a)",
+            "fallback": "A row can have no previous visits."
+          },
+          {
+            "title": "Use the refined logarithm",
+            "detail": "The numerator contains a second factor of the state count.",
+            "math": "L_2=L+\\ln S",
+            "fallback": "The state count is positive."
+          },
+          {
+            "title": "Divide by the shifted count",
+            "detail": "Use the constant from the function inequality.",
+            "math": "c=CH^2 S L_2/(N+1)",
+            "fallback": "The expression is finite at zero visits."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.greedy_episode_cost",
+        "BanditRLProof.RL.TabularExploration.penalty_nonnegative",
+        "BanditRLProof.RL.TabularExploration.lemma_6_11"
+      ],
+      "source_theorems": [
+        {
+          "label": "Use any valid fallback witness",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "V^\\star_0-V^\\pi_0\\le e\\sum_j\\mathbb E_{\\rho_j}[2b_j+c_j]",
+          "fallback": "A policy that is greedy for some valid fallback rows has the same episode bound if the error estimate works for every such row.",
+          "plain": "A policy that is greedy for some valid fallback rows has the same episode bound if the error estimate works for every such row.",
+          "relationship": "Extract the rows witnessing greediness and use the uniform bound with these rows.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite model with known deterministic rewards and a fixed starting state. The planning policy maximizes its raw action score at every state. Evaluate its performance under the true transition model.",
+            "assumptions": "Require the fixed optimal estimate, nonnegative remainders and the functional bound for every fallback probability distribution. Use a policy greedy in the raw scores for some such choice.",
+            "parameters": "Take a positive H, k below K and a confidence parameter strictly between zero and one.",
+            "guarantee": "A policy that is greedy for some valid fallback rows has the same episode bound if the error estimate works for every such row.",
+            "evaluation": "When the policy only promises that some fallback distribution works, how can the function estimate be used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The cost does not depend on which fallback was selected."
+          }
+        },
+        {
+          "label": "Check the logarithmic remainder",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "CH^2SL_2/(N+1)\\ge0",
+          "fallback": "The specified remainder is nonnegative for every natural visit count.",
+          "plain": "The specified remainder is nonnegative for every natural visit count.",
+          "relationship": "Use the lower bound on the smaller logarithm and the ordering of the logarithms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite model with known deterministic rewards and a fixed starting state. The planning policy maximizes its raw action score at every state. Evaluate its performance under the true transition model.",
+            "assumptions": "The state and action counts, horizon and episode count are positive. The confidence parameter lies strictly between zero and one.",
+            "parameters": "Choose a nonnegative C and any count N.",
+            "guarantee": "The specified remainder is nonnegative for every natural visit count.",
+            "evaluation": "When the policy only promises that some fallback distribution works, how can the function estimate be used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This verifies a sign condition only."
+          }
+        },
+        {
+          "label": "Lemma 6.11",
+          "pages": "printed 83 / PDF 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "math": "V^\\star_0-V^\\pi_0\\le e\\sum_j\\mathbb E_{\\rho_j}[2b_j+c_j]",
+          "fallback": "The loss in expected return for a single episode is bounded by e times the sum of true occupancy means of the two bonuses and the specified remainder.",
+          "plain": "The loss in expected return for a single episode is bounded by e times the sum of true occupancy means of the two bonuses and the specified remainder.",
+          "relationship": "Take the fixed target part of the model event and apply the episode estimate after checking the remainder.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite model with known deterministic rewards and a fixed starting state. The planning policy maximizes its raw action score at every state. Evaluate its performance under the true transition model.",
+            "assumptions": "Assume the model event, stochastic fallback rows and maximization of raw scores. Require the uniform estimate for every function into the interval from zero to H at every date and pair, including unvisited rows.",
+            "parameters": "Take a positive horizon, an episode before K, a confidence parameter strictly between zero and one and a nonnegative C satisfying the function bound.",
+            "guarantee": "The loss in expected return for a single episode is bounded by e times the sum of true occupancy means of the two bonuses and the specified remainder.",
+            "evaluation": "When the policy only promises that some fallback distribution works, how can the function estimate be used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sum runs over the H decision dates. The expectations use the given initial state and the same chosen policy."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One row with two possible counts",
+        "intro": "Take two states, one action, two dates and four episodes. Set the confidence parameter to one half. Compare the same remainder formula at counts zero and three.",
+        "steps": [
+          {
+            "title": "Compute the logarithms",
+            "detail": "The second numerator contains one extra factor of two.",
+            "math": "L=\\ln 64,\\quad L_2=\\ln 128",
+            "fallback": "The planning bonus still uses the smaller logarithm."
+          },
+          {
+            "title": "Use the empty row",
+            "detail": "There is no previous visit.",
+            "math": "c(0)=8C\\ln 128",
+            "fallback": "The shifted denominator equals one."
+          },
+          {
+            "title": "Use three visits",
+            "detail": "Keep all parameters fixed.",
+            "math": "c(3)=2C\\ln 128",
+            "fallback": "This compares terms only. It does not establish a probability event."
+          }
+        ],
+        "takeaway": "Every date and pair must satisfy the function bound, even at zero visits. A bound uniform in the fallback distribution permits whichever valid rows witness greediness.",
+        "boundary": "The constant C must satisfy the assumed function bound. Its nonnegativity alone cannot establish that estimate."
+      },
+      "proof_bridge": {
+        "title": "Specialize the general episode comparison",
+        "summary": "The model event supplies the fixed optimal estimate at every positive count. The function bound also covers unvisited rows.",
+        "steps": [
+          {
+            "title": "Restrict the model event",
+            "detail": "Use its optimal value estimate for episode k.",
+            "math": "|(\\widehat P-P)V^\\star_{j+1}|\\le H\\sqrt{L/N}",
+            "fallback": "This line is for a positive count."
+          },
+          {
+            "title": "Verify the sign",
+            "detail": "The logarithm is positive and C is nonnegative.",
+            "math": "c\\ge0",
+            "fallback": "Thus the total comparison costs are nonnegative."
+          },
+          {
+            "title": "Apply the episode estimate",
+            "detail": "Use the same policy to form each pair law.",
+            "math": "V^\\star_0-V^\\pi_0\\le e\\sum_j\\mathbb E_{\\rho_j}[2b_j+c_j]",
+            "fallback": "This compares expected returns from the fixed start."
+          }
+        ],
+        "boundary": "This conditional guarantee still requires a joint probability calculation and a summation over episodes for Theorem 6.7."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 81 / PDF p. 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "sections": "The function bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 82 / PDF p. 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "sections": "The recursive gap estimate"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "sections": "Combining episodes"
+        }
+      ]
     }
   ]
 }

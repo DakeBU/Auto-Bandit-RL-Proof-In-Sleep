@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Averaging and summing the next gap on printed page 83, printed p. 83 / PDF p. 95",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix the initial state, the policy and the true transition law. The state law at date j and the joint law of the state and its chosen action come from this same process.",
+    "Keep one initial state and one policy."
+  ],
+  "representation": [
+    "The cost example checks a general recursion. Its chosen costs do not assert that a particular fitted model realizes them.",
+    "Average next values with the true kernel."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.transfer_mean": {
+      "header": "theorem transfer_mean {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (v : ℕ → Fin S → ℝ) (j : ℕ) :\n    (∫ p, tailTransfer M v j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j) =\n      ∫ z, v (j+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (j+1)",
+      "sha256": "77f6d9efbdb4bc855dc7e75363274ac2ca8484a06c95252a4a4650650b971f5d"
+    },
+    "BanditRLProof.RL.TabularExploration.transfer_step": {
+      "header": "theorem transfer_step {S A : ℕ} (M : Model (Fin S) (Fin A)) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (j : ℕ) (hj : j < H) (s : Fin S)\n    (hs : v j s ≤ c j (s,π j s) + (1 + (H:ℝ)⁻¹) * tailTransfer M v j (s,π j s)) :\n    excessPower H j * v j s ≤\n      (excessPower H j * c j (s,π j s) - (H:ℝ)⁻¹ * tailTransfer M v j (s,π j s)) +\n      ∫ z, excessPower H (j+1) * v (j+1) z ∂M.P j (s,π j s)",
+      "sha256": "3bad2748a1de8a9dbcadb22a59c543302ce10aba62c7ee3dbc148b2b9de8376b"
+    },
+    "BanditRLProof.RL.TabularExploration.gap_transfers": {
+      "header": "theorem gap_transfers {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (hH : 0 < H) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (ht : ∀ s, v H s = 0)\n    (hs : ∀ j < H, ∀ s, v j s ≤ c j (s,π j s) +\n      (1 + (H:ℝ)⁻¹) * tailTransfer M v j (s,π j s)) :\n    (H:ℝ)⁻¹ * ∑ j ∈ range H, ∫ z, v (j+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (j+1) ≤\n      ∑ j ∈ range H, excessPower H j * ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j",
+      "sha256": "cc0cc6feca88c56a747dc4e77d59b10b893909219a6fcd92ee82be4e1afc03ef"
+    },
+    "BanditRLProof.RL.TabularExploration.future_average": {
+      "header": "theorem future_average {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (hH : 0 < H) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (hc : ∀ j < H, ∀ p, 0 ≤ c j p)\n    (ht : ∀ s, v H s = 0)\n    (hs : ∀ j < H, ∀ s, v j s ≤ c j (s,π j s) +\n      (1 + (H:ℝ)⁻¹) * tailTransfer M v j (s,π j s)) :\n    (H:ℝ)⁻¹ * ∑ j ∈ range H, ∫ z, v (j+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (j+1) ≤\n      (Real.exp 1 - 1) * ∑ j ∈ range H, ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j",
+      "sha256": "2b4655962c85ceb59509825dd98eb651f4d93850d544b1de60d0afe4dc15e6b7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GapTransfer.lean": "501e7f40000fee3d1224c3d39bc63a6c6cbbec658e04c5c53f81fb95bbf4d3ce"
+  },
+  "blind_packet_sha256": "3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649",
+  "packet_digests": [
+    "3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649"
+  ],
+  "reviewed_statement": "theorem transfer_mean {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (v : ℕ → Fin S → ℝ) (j : ℕ) :\n    (∫ p, tailTransfer M v j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j) =\n      ∫ z, v (j+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (j+1)\n\ntheorem transfer_step {S A : ℕ} (M : Model (Fin S) (Fin A)) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (j : ℕ) (hj : j < H) (s : Fin S)\n    (hs : v j s ≤ c j (s,π j s) + (1 + (H:ℝ)⁻¹) * tailTransfer M v j (s,π j s)) :\n    excessPower H j * v j s ≤\n      (excessPower H j * c j (s,π j s) - (H:ℝ)⁻¹ * tailTransfer M v j (s,π j s)) +\n      ∫ z, excessPower H (j+1) * v (j+1) z ∂M.P j (s,π j s)\n\ntheorem gap_transfers {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (hH : 0 < H) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (ht : ∀ s, v H s = 0)\n    (hs : ∀ j < H, ∀ s, v j s ≤ c j (s,π j s) +\n      (1 + (H:ℝ)⁻¹) * tailTransfer M v j (s,π j s)) :\n    (H:ℝ)⁻¹ * ∑ j ∈ range H, ∫ z, v (j+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (j+1) ≤\n      ∑ j ∈ range H, excessPower H j * ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j\n\ntheorem future_average {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (hH : 0 < H) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (hc : ∀ j < H, ∀ p, 0 ≤ c j p)\n    (ht : ∀ s, v H s = 0)\n    (hs : ∀ j < H, ∀ s, v j s ≤ c j (s,π j s) +\n      (1 + (H:ℝ)⁻¹) * tailTransfer M v j (s,π j s)) :\n    (H:ℝ)⁻¹ * ∑ j ∈ range H, ∫ z, v (j+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (j+1) ≤\n      (Real.exp 1 - 1) * ∑ j ∈ range H, ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j",
+  "correspondence": "The signed calculation precedes the nonnegativity argument."
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-GAP-TRANSFER-20261230",
+  "route": "reinforcement-learning/chapter-6/gap-transfer",
+  "frontier_cell": "rl-gap-transfer",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Averaging and summing the next gap on printed page 83, printed p. 83 / PDF p. 95",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95"
+  },
+  "target": "Average the next gap under the true transition and sum over dates using the original policy.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/GapTransfer.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.transfer_mean",
+    "BanditRLProof.RL.TabularExploration.transfer_step",
+    "BanditRLProof.RL.TabularExploration.gap_transfers",
+    "BanditRLProof.RL.TabularExploration.future_average"
+  ],
+  "source_assumptions": [
+    "Fix the initial state, the policy and the true transition law. The state law at date j and the joint law of the state and its chosen action come from this same process.",
+    "Keep one initial state and one policy."
+  ],
+  "representation": [
+    "The cost example checks a general recursion. Its chosen costs do not assert that a particular fitted model realizes them.",
+    "Average next values with the true kernel."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the one-step gap recursion with the geometric coefficient from page 83. Average under the same policy and true transitions, sum the differences and add back the direct costs."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.excess_increment",
+      "BanditRLProof.RL.TabularExploration.transfer_mean",
+      "BanditRLProof.RL.TabularExploration.gap_transfers"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.transfer_mean",
+      "BanditRLProof.RL.TabularExploration.transfer_step",
+      "BanditRLProof.RL.TabularExploration.gap_transfers",
+      "BanditRLProof.RL.TabularExploration.future_average",
+      "BanditRLProof.RL.TabularExploration.tailTransfer"
+    ],
+    "known_consumers": [
+      "Tests.GapTransferCanary.pair_mean_initial",
+      "Tests.GapTransferCanary.pair_mean_interior",
+      "Tests.GapTransferCanary.step_initial",
+      "Tests.GapTransferCanary.step_interior",
+      "Tests.GapTransferCanary.transferred_initial",
+      "Tests.GapTransferCanary.transferred_interior",
+      "Tests.GapTransferCanary.future_initial",
+      "Tests.GapTransferCanary.future_interior"
+    ],
+    "planned_consumers": [
+      "Combine the extra terms with the direct charges."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The resulting weights equal those from exchanging the sums."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-gap-transfer",
+    "blind_decoder": "The independent reading distinguished the state law from the state and action law, retained the signed model charge and recovered the quantifiers on the fallback rows. Packet SHA256 values 3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649",
+    "source_reviewer": "The geometric series gives exactly the coefficient obtained by exchanging sums in the book. The endpoint cancellations and the bound by e require no extra independence assumption.",
+    "remaining_semantic_delta": "The cost example checks a general recursion. Its chosen costs do not assert that a particular fitted model realizes them. Average next values with the true kernel."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A later cost enters the expected gap at several earlier dates. Counting its full contribution keeps the constant independent of the horizon.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.transfer_mean",
+      "BanditRLProof.RL.TabularExploration.transfer_step",
+      "BanditRLProof.RL.TabularExploration.gap_transfers",
+      "BanditRLProof.RL.TabularExploration.future_average"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which distribution averages the next gap?",
+    "banditrlwiki": "no-change-with-reason: Prove the geometric coefficient after reversing the order of summation and telescope along the same policy. This gives the true occupancy bound with the printed factor e under both events.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The signed calculation precedes the nonnegativity argument.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.GapTransfer",
+      "python -B -m unittest tools.test_book_registry",
+      "Why must the distribution of the next state use the same policy as the distribution of the current pair?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/GapTransfer.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-gap-transfer:3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649"
+      ],
+      "expected_information_gain": "Average the next gap under the true transition and sum over dates using the original policy.",
+      "shared_verified_context_digest": "3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Move one reciprocal of H to the other side.",
+      "selection_reason": "The resulting weights equal those from exchanging the sums."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Averaging and summing the next gap on printed page 83",
+        "The optimistic gap"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.transfer_mean",
+        "BanditRLProof.RL.TabularExploration.transfer_step",
+        "BanditRLProof.RL.TabularExploration.gap_transfers",
+        "BanditRLProof.RL.TabularExploration.future_average"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1752,3 +1752,7 @@ import BanditRLProof.RL.WeightedEpisode
 import BanditRLProof.RL.RestartedRollout
 import BanditRLProof.RL.OptimismGap
 import BanditRLProof.RL.GapRecursion
+import BanditRLProof.RL.ExcessWeight
+import BanditRLProof.RL.GapTransfer
+import BanditRLProof.RL.EpisodeCharges
+import BanditRLProof.RL.RefinedEpisode
