@@ -1127,3 +1127,7 @@ import Tests.ProductSelection
 import Tests.VisitAddress
 import Tests.TableHistory
 import Tests.TableTransition
+import Tests.EmpiricalPolicy
+import Tests.EpisodeLog
+import Tests.GeneratedExecution
+import Tests.TabularUCBVI

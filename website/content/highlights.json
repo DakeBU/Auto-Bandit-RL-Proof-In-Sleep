@@ -65402,6 +65402,287 @@
         "BanditRLProof.RL.TabularExploration.stage_visits_le",
         "BanditRLProof.RL.TabularExploration.readsRows"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.counts_agree",
+      "title": "Match both counters",
+      "chapter": "rl-empirical-policy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An earlier record determines both visit counts and successor counts at this date.",
+      "math": "N^k=N'^k,\\quad C^k=C'^k",
+      "intuition": "Match the inputs to each count at every index below k. Use the third entry of each triple for the successor.",
+      "why": "The state, action and successor at each earlier date determine every empirical row. Two records that agree there give the same planning problem. Fixing a choice among tied maximizers gives the same policy at every state.",
+      "position": "Match both counters",
+      "proof_idea": "Match the inputs to each count at every index below k. Use the third entry of each triple for the successor.",
+      "lean_notes": "The equality of transition counts holds for every successor z.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.pastAgrees",
+        "BanditRLProof.RL.TabularExploration.stageVisits",
+        "BanditRLProof.RL.TabularExploration.stageTransitions"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.empirical_agrees",
+      "title": "Match a fitted row",
+      "chapter": "rl-empirical-policy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Records with the same earlier triples produce the same row for a shared fallback.",
+      "math": "\\widehat P(p)=\\widehat P'(p)",
+      "intuition": "Use equality of both counters in the two branches of the row definition.",
+      "why": "The state, action and successor at each earlier date determine every empirical row. Two records that agree there give the same planning problem. Fixing a choice among tied maximizers gives the same policy at every state.",
+      "position": "Match a fitted row",
+      "proof_idea": "Use equality of both counters in the two branches of the row definition.",
+      "lean_notes": "This is an equality of functions. The fallback can be any shared real function for this identity.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.counts_agree",
+        "BanditRLProof.RL.TabularExploration.stageModel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.empirical_policy_causal",
+      "title": "Recover the whole decision rule",
+      "chapter": "rl-empirical-policy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At a valid date, the action functions on all states agree.",
+      "math": "\\pi_{k,h}=\\pi'_{k,h}",
+      "intuition": "Match each visit count and fitted row used in backward planning. The bonuses and maximizing selector are then the same.",
+      "why": "The state, action and successor at each earlier date determine every empirical row. Two records that agree there give the same planning problem. Fixing a choice among tied maximizers gives the same policy at every state.",
+      "position": "Recover the whole decision rule",
+      "proof_idea": "Match each visit count and fitted row used in backward planning. The bonuses and maximizing selector are then the same.",
+      "lean_notes": "The statement compares two records for a single planner with shared inputs.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.counts_agree",
+        "BanditRLProof.RL.TabularExploration.empirical_agrees",
+        "BanditRLProof.RL.TabularExploration.empiricalPolicy"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.empirical_policy_greedy",
+      "title": "Verify greedy planning",
+      "chapter": "rl-empirical-policy",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The fitted planner satisfies the full greedy episode condition.",
+      "math": "\\pi_{k,h}(s)\\in\\arg\\max_a\\widehat Q_h(s,a)",
+      "intuition": "Apply the existing selection result to the fallback rows for this episode.",
+      "why": "The state, action and successor at each earlier date determine every empirical row. Two records that agree there give the same planning problem. Fixing a choice among tied maximizers gives the same policy at every state.",
+      "position": "Verify greedy planning",
+      "proof_idea": "Apply the existing selection result to the fallback rows for this episode.",
+      "lean_notes": "The condition includes the fitted planning data and their validity. The maximization uses raw scores.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.empiricalPolicy",
+        "BanditRLProof.RL.TabularExploration.selected_episode",
+        "BanditRLProof.RL.TabularExploration.greedyEpisode"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.record_path_step",
+      "title": "Read a valid column",
+      "chapter": "rl-episode-log",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The next state is the entry at the current date, current pair and previous visit count.",
+      "math": "y_{h+1}=w(h,p,N_h^k(p))",
+      "intuition": "Unfold the step and bound the count by the episode index.",
+      "why": "At each valid date the current state and chosen action specify a row. Its column is the number of earlier visits to that pair at that date. The count is at most the episode index, so the next entry exists.",
+      "position": "Read a valid column",
+      "proof_idea": "Unfold the step and bound the count by the episode index.",
+      "lean_notes": "The fallback outside the valid index range is unreachable here.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.recordPath",
+        "BanditRLProof.RL.TabularExploration.stageVisits",
+        "BanditRLProof.RL.TabularExploration.stage_visits_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.earlier_log",
+      "title": "Keep an earlier slot",
+      "chapter": "rl-episode-log",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Both the state path and the action path in a written slot persist through later writes.",
+      "math": "j<n\\le t\\Rightarrow r_t[j]=r_n[j]",
+      "intuition": "Induct from n to t. Each new assignment changes a slot different from j.",
+      "why": "At each valid date the current state and chosen action specify a row. Its column is the number of earlier visits to that pair at that date. The count is at most the episode index, so the next entry exists.",
+      "position": "Keep an earlier slot",
+      "proof_idea": "Induct from n to t. Each new assignment changes a slot different from j.",
+      "lean_notes": "The equality covers entire functions of the date. Only valid dates represent decisions.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.recordEpisodes"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.written_episode",
+      "title": "Find the written path",
+      "chapter": "rl-episode-log",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "In the final record the kth state and action paths are exactly the ones generated at the kth write.",
+      "math": "r_K[k]=(y,h\\mapsto\\pi_h(y_h))",
+      "intuition": "Use persistence from k plus one to K and read back the value at the updated slot.",
+      "why": "At each valid date the current state and chosen action specify a row. Its column is the number of earlier visits to that pair at that date. The count is at most the episode index, so the next entry exists.",
+      "position": "Find the written path",
+      "proof_idea": "Use persistence from k plus one to K and read back the value at the updated slot.",
+      "lean_notes": "The policy here is selected on the record after k writes.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.earlier_log",
+        "BanditRLProof.RL.TabularExploration.recordEpisodes",
+        "BanditRLProof.RL.TabularExploration.recordPath"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.earlier_record",
+      "title": "Match the observed prefix",
+      "chapter": "rl-generated-execution",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The saved prefix agrees with the final record on every earlier triple.",
+      "math": "r_k\\equiv_{<k}r_K",
+      "intuition": "Read each old path from both records, including the successor of the final action.",
+      "why": "Two claims need different information. Computing the address again requires only older counts and the stored pair. Computing the policy again also requires a rule that ignores every unwritten slot.",
+      "position": "Match the observed prefix",
+      "proof_idea": "Read each old path from both records, including the successor of the final action.",
+      "lean_notes": "The relation compares all earlier episodes and valid dates. It says nothing about later entries.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.earlier_log",
+        "BanditRLProof.RL.TabularExploration.pastAgrees",
+        "BanditRLProof.RL.TabularExploration.recordEpisodes"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.generated_pair",
+      "title": "Recover the action",
+      "chapter": "rl-generated-execution",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The path starts at the prescribed state and its action agrees with the policy recomputed on the final record.",
+      "math": "a_{k,h}=D(r_K,k)_h(x_{k,h})",
+      "intuition": "Read the written episode and use agreement on the observed past to identify both decision rules.",
+      "why": "Two claims need different information. Computing the address again requires only older counts and the stored pair. Computing the policy again also requires a rule that ignores every unwritten slot.",
+      "position": "Recover the action",
+      "proof_idea": "Read the written episode and use agreement on the observed past to identify both decision rules.",
+      "lean_notes": "Agreement of policy functions must hold at each valid date and at every state.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.earlier_record",
+        "BanditRLProof.RL.TabularExploration.written_episode"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.generated_read",
+      "title": "Recover the sample",
+      "chapter": "rl-generated-execution",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Computing the address from the final record recovers the successor actually used.",
+      "math": "x_{k,h+1}=w(J_{k,h}(r_K))",
+      "intuition": "Identify the pair from the written episode. Match the earlier counts and apply the single-step path identity.",
+      "why": "Two claims need different information. Computing the address again requires only older counts and the stored pair. Computing the policy again also requires a rule that ignores every unwritten slot.",
+      "position": "Recover the sample",
+      "proof_idea": "Identify the pair from the written episode. Match the earlier counts and apply the single-step path identity.",
+      "lean_notes": "The address uses the stored action. No policy recomputation is needed for this statement.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.counts_agree",
+        "BanditRLProof.RL.TabularExploration.record_path_step",
+        "BanditRLProof.RL.TabularExploration.written_episode",
+        "BanditRLProof.RL.TabularExploration.earlier_record",
+        "BanditRLProof.RL.TabularExploration.rowAddress"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.generated_table",
+      "title": "Construct the table execution",
+      "chapter": "rl-generated-execution",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The recursive construction produces paths, actions and policies that satisfy the fixed start, historical policy, action and sampling requirements.",
+      "math": "\\mathrm{tableExecution}(s_0,x,a,\\pi)",
+      "intuition": "Combine the two recovery facts with the start of the written path. Apply the selector assumption across histories.",
+      "why": "Two claims need different information. Computing the address again requires only older counts and the stored pair. Computing the policy again also requires a rule that ignores every unwritten slot.",
+      "position": "Construct the table execution",
+      "proof_idea": "Combine the two recovery facts with the start of the written path. Apply the selector assumption across histories.",
+      "lean_notes": "The initial-state condition follows from the path definition, even if there are no decision dates.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.generated_pair",
+        "BanditRLProof.RL.TabularExploration.generated_read",
+        "BanditRLProof.RL.TabularExploration.written_episode",
+        "BanditRLProof.RL.TabularExploration.tableExecution"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.generated_ucbvi",
+      "title": "Generate the learning experiment",
+      "chapter": "rl-tabular-ucbvi",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The generated run satisfies the table rule, the one-step sampling identity and the greedy episode condition.",
+      "math": "w\\mapsto(r_K(w),\\pi(w))",
+      "intuition": "Use the causal selector to construct the execution. Apply the product transition result and the planner guarantee.",
+      "why": "The generated run has the conditional transition identity and the greedy property. Each visit reads the next unused entry of its row. These facts give the expected cumulative difference between the optimal value and the value of each selected policy.",
+      "position": "Generate the learning experiment",
+      "proof_idea": "Use the causal selector to construct the execution. Apply the product transition result and the planner guarantee.",
+      "lean_notes": "The fallback distributions can vary by episode, planning position and pair. Their values are fixed in advance.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.generated_table",
+        "BanditRLProof.RL.TabularExploration.empirical_policy_causal",
+        "BanditRLProof.RL.TabularExploration.empirical_policy_greedy",
+        "BanditRLProof.RL.TabularExploration.product_follows_model"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.greedy_table_regret",
+      "title": "Price a greedy table execution",
+      "chapter": "rl-tabular-ucbvi",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Any supplied greedy execution on this table satisfying the execution rules has expected regret at most B.",
+      "math": "R_K\\le cH^2S\\sqrt{AKL}+\\delta KH",
+      "intuition": "Obtain mutually independent draws within each fixed row and the one-step law from a common product experiment. Apply the estimate for preassigned rows.",
+      "why": "The generated run has the conditional transition identity and the greedy property. Each visit reads the next unused entry of its row. These facts give the expected cumulative difference between the optimal value and the value of each selected policy.",
+      "position": "Price a greedy table execution",
+      "proof_idea": "Obtain mutually independent draws within each fixed row and the one-step law from a common product experiment. Apply the estimate for preassigned rows.",
+      "lean_notes": "The table execution and greedy choices remain explicit hypotheses in this intermediate theorem.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.product_experiment",
+        "BanditRLProof.RL.TabularExploration.regret_on_rows",
+        "BanditRLProof.RL.TabularExploration.tableExecution"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.ucbvi_from_empty",
+      "title": "Start with zero counts",
+      "chapter": "rl-tabular-ucbvi",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For the generated learner, the expected cumulative value gap is at most B.",
+      "math": "R_K\\le cH^2S\\sqrt{AKL}+\\delta KH",
+      "intuition": "Supply the generated execution and its greedy property to the preceding comparison.",
+      "why": "The generated run has the conditional transition identity and the greedy property. Each visit reads the next unused entry of its row. These facts give the expected cumulative difference between the optimal value and the value of each selected policy.",
+      "position": "Start with zero counts",
+      "proof_idea": "Supply the generated execution and its greedy property to the preceding comparison.",
+      "lean_notes": "This implements the bound in Theorem 6.1 for a fixed choice among raw maximizers. The main estimate holds for every allowed failure parameter.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.generated_ucbvi",
+        "BanditRLProof.RL.TabularExploration.greedy_table_regret",
+        "BanditRLProof.RL.TabularExploration.empiricalPolicy",
+        "BanditRLProof.RL.TabularExploration.recordEpisodes"
+      ]
     }
   ]
 }

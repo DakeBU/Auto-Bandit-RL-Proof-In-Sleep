@@ -191511,6 +191511,890 @@
           "sections": "The expected comparison"
         }
       ]
+    },
+    {
+      "slug": "rl-empirical-policy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Planning in Algorithm 6 on printed page 75"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "Date of an action in the episode."
+        },
+        {
+          "term": "i",
+          "meaning": "Position in a backward planning pass, starting at zero."
+        },
+        {
+          "term": "p",
+          "meaning": "A pair consisting of a state and an action."
+        },
+        {
+          "term": "q_{k,i,p}",
+          "meaning": "A probability distribution chosen in advance for an unseen row."
+        }
+      ],
+      "algorithm": {
+        "title": "Build one policy before acting",
+        "kind": "Planning from earlier episodes",
+        "steps": [
+          {
+            "title": "Look back",
+            "detail": "At each date count the visits to the pair in earlier episodes.",
+            "math": "N_h^k(p)=\\sum_{j<k}1_{p_{j,h}=p}",
+            "fallback": "Each episode contributes at most once."
+          },
+          {
+            "title": "Fill empty rows",
+            "detail": "Use the chosen distribution when the count is zero.",
+            "math": "N_h^k(p)=0\\Rightarrow\\widehat P=q_{k,i,p}",
+            "fallback": "A positive count calls for the empirical frequencies."
+          },
+          {
+            "title": "Plan backward",
+            "detail": "Use the known reward, the exploration bonus and the expected continuation.",
+            "math": "h=H-1-i",
+            "fallback": "Maximize the raw scores before clipping the state value."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.counts_agree",
+        "BanditRLProof.RL.TabularExploration.empirical_agrees",
+        "BanditRLProof.RL.TabularExploration.empirical_policy_causal",
+        "BanditRLProof.RL.TabularExploration.empirical_policy_greedy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Match both counters",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "N^k=N'^k,\\quad C^k=C'^k",
+          "fallback": "An earlier record determines both visit counts and successor counts at this date.",
+          "plain": "An earlier record determines both visit counts and successor counts at this date.",
+          "relationship": "Match the inputs to each count at every index below k. Use the third entry of each triple for the successor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A record contains a state and an action for every date of every episode, including slots that have yet to be filled. In episode k the planner counts only observations from episodes with index below k.",
+            "assumptions": "Both records agree on all earlier triples and the date is below the horizon.",
+            "parameters": "Fix the date, episode and pair. C counts visits that lead to z.",
+            "guarantee": "An earlier record determines both visit counts and successor counts at this date.",
+            "evaluation": "Could changing an unwritten action change a decision in the current episode?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality of transition counts holds for every successor z."
+          }
+        },
+        {
+          "label": "Match a fitted row",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\widehat P(p)=\\widehat P'(p)",
+          "fallback": "Records with the same earlier triples produce the same row for a shared fallback.",
+          "plain": "Records with the same earlier triples produce the same row for a shared fallback.",
+          "relationship": "Use equality of both counters in the two branches of the row definition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A record contains a state and an action for every date of every episode, including slots that have yet to be filled. In episode k the planner counts only observations from episodes with index below k.",
+            "assumptions": "Assume agreement on the earlier episodes at all valid dates.",
+            "parameters": "Fix one valid date, a pair and a common fallback.",
+            "guarantee": "Records with the same earlier triples produce the same row for a shared fallback.",
+            "evaluation": "Could changing an unwritten action change a decision in the current episode?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an equality of functions. The fallback can be any shared real function for this identity."
+          }
+        },
+        {
+          "label": "Recover the whole decision rule",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\pi_{k,h}=\\pi'_{k,h}",
+          "fallback": "At a valid date, the action functions on all states agree.",
+          "plain": "At a valid date, the action functions on all states agree.",
+          "relationship": "Match each visit count and fitted row used in backward planning. The bonuses and maximizing selector are then the same.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A record contains a state and an action for every date of every episode, including slots that have yet to be filled. In episode k the planner counts only observations from episodes with index below k.",
+            "assumptions": "Use a nonempty action set, the same planner inputs and agreement on the past.",
+            "parameters": "Fix the episode and a date below the horizon.",
+            "guarantee": "At a valid date, the action functions on all states agree.",
+            "evaluation": "Could changing an unwritten action change a decision in the current episode?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement compares two records for a single planner with shared inputs."
+          }
+        },
+        {
+          "label": "Verify greedy planning",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\pi_{k,h}(s)\\in\\arg\\max_a\\widehat Q_h(s,a)",
+          "fallback": "The fitted planner satisfies the full greedy episode condition.",
+          "plain": "The fitted planner satisfies the full greedy episode condition.",
+          "relationship": "Apply the existing selection result to the fallback rows for this episode.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A record contains a state and an action for every date of every episode, including slots that have yet to be filled. In episode k the planner counts only observations from episodes with index below k.",
+            "assumptions": "The action set is nonempty. The fallback rows on the valid dates and episodes are nonnegative and sum to one.",
+            "parameters": "Choose a valid episode and a record of states and actions.",
+            "guarantee": "The fitted planner satisfies the full greedy episode condition.",
+            "evaluation": "Could changing an unwritten action change a decision in the current episode?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The condition includes the fitted planning data and their validity. The maximization uses raw scores."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An unwritten entry cannot vote",
+        "intro": "Take two dates per episode and suppose that episode zero is over. At date zero the observed pair p led to state one. Leave the slots for later episodes filled with arbitrary values.",
+        "steps": [
+          {
+            "title": "Count the one visit",
+            "detail": "Only episode zero has finished.",
+            "math": "N_0^1(p)=1",
+            "fallback": "No value in episode one contributes."
+          },
+          {
+            "title": "Reconstruct the row",
+            "detail": "The observed successor has the full empirical mass.",
+            "math": "\\widehat P_0^1(1\\mid p)=1",
+            "fallback": "This row no longer uses its fallback."
+          },
+          {
+            "title": "Change the remaining slots",
+            "detail": "Write different tentative states in every later slot.",
+            "math": "\\pi_1=\\pi'_1",
+            "fallback": "Both plans still use the same earlier triples and the same fixed choices."
+          }
+        ],
+        "takeaway": "The policy for episode k uses only records from earlier episodes. Its actions still depend on the current state.",
+        "boundary": "When k is zero, agreement on earlier episodes is vacuous. Every row starts with its predetermined fallback."
+      },
+      "proof_bridge": {
+        "title": "Recover a policy from a prefix",
+        "summary": "Match the triples at each relevant date and compare the two planning problems.",
+        "steps": [
+          {
+            "title": "Match the inputs",
+            "detail": "The counter reads only pairs at the chosen date.",
+            "math": "j<k",
+            "fallback": "The transition counter also reads the next state."
+          },
+          {
+            "title": "Match the empirical rows",
+            "detail": "Equal counts select the same branch of the estimator.",
+            "math": "\\widehat P=\\widehat P'",
+            "fallback": "The two records use the same fallback."
+          },
+          {
+            "title": "Match the choices",
+            "detail": "Both computations have identical scores.",
+            "math": "\\pi_{k,h}=\\pi'_{k,h}",
+            "fallback": "The fixed selector chooses the same action at each state."
+          }
+        ],
+        "boundary": "An independently randomized choice among ties would require its own source of randomness. The construction uses the existing deterministic selection function."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "Interaction protocol"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Expected regret"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "The regret theorem"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-log",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Executing and recording an episode on printed pages 75 and 76"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "A table indexed by date, pair and column."
+        },
+        {
+          "term": "y_h",
+          "meaning": "State of the path at date h."
+        },
+        {
+          "term": "r_k",
+          "meaning": "Record after writing exactly k episodes."
+        },
+        {
+          "term": "D",
+          "meaning": "A function that chooses a policy from a record and an episode index."
+        }
+      ],
+      "algorithm": {
+        "title": "Run one policy and save the result",
+        "kind": "Writing one episode",
+        "steps": [
+          {
+            "title": "Start the path",
+            "detail": "Choose the policy for the episode from the old record.",
+            "math": "y_0=s_0",
+            "fallback": "The start is the same in every episode."
+          },
+          {
+            "title": "Read one entry",
+            "detail": "Let p be the current state and action.",
+            "math": "y_{h+1}=w(h,p,N_h^k(p))",
+            "fallback": "The count uses the old record."
+          },
+          {
+            "title": "Write the episode",
+            "detail": "Store the new path in slot k.",
+            "math": "r_{k+1}[k]=(y,a)",
+            "fallback": "The actions are the values of the chosen policy along the path."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.record_path_step",
+        "BanditRLProof.RL.TabularExploration.earlier_log",
+        "BanditRLProof.RL.TabularExploration.written_episode"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read a valid column",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "y_{h+1}=w(h,p,N_h^k(p))",
+          "fallback": "The next state is the entry at the current date, current pair and previous visit count.",
+          "plain": "The next state is the entry at the current date, current pair and previous visit count.",
+          "relationship": "Unfold the step and bound the count by the episode index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Before the first episode every slot holds a placeholder. A date recursion starts at the prescribed state and generates successors. An episode recursion writes the resulting trajectory and actions into one slot.",
+            "assumptions": "The episode index is below K and the date is below H.",
+            "parameters": "Supply the start, table, old record and policy of this episode.",
+            "guarantee": "The next state is the entry at the current date, current pair and previous visit count.",
+            "evaluation": "Why are K entries in each row sufficient even if every episode visits the same pair?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The fallback outside the valid index range is unreachable here."
+          }
+        },
+        {
+          "label": "Keep an earlier slot",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "j<n\\le t\\Rightarrow r_t[j]=r_n[j]",
+          "fallback": "Both the state path and the action path in a written slot persist through later writes.",
+          "plain": "Both the state path and the action path in a written slot persist through later writes.",
+          "relationship": "Induct from n to t. Each new assignment changes a slot different from j.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Before the first episode every slot holds a placeholder. A date recursion starts at the prescribed state and generates successors. An episode recursion writes the resulting trajectory and actions into one slot.",
+            "assumptions": "The action type is nonempty. Slot j has been written by time n and n is at most t.",
+            "parameters": "Use the same policy selector, start and table in both records.",
+            "guarantee": "Both the state path and the action path in a written slot persist through later writes.",
+            "evaluation": "Why are K entries in each row sufficient even if every episode visits the same pair?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality covers entire functions of the date. Only valid dates represent decisions."
+          }
+        },
+        {
+          "label": "Find the written path",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "r_K[k]=(y,h\\mapsto\\pi_h(y_h))",
+          "fallback": "In the final record the kth state and action paths are exactly the ones generated at the kth write.",
+          "plain": "In the final record the kth state and action paths are exactly the ones generated at the kth write.",
+          "relationship": "Use persistence from k plus one to K and read back the value at the updated slot.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Before the first episode every slot holds a placeholder. A date recursion starts at the prescribed state and generates successors. An episode recursion writes the resulting trajectory and actions into one slot.",
+            "assumptions": "The action set is nonempty and the chosen episode precedes K.",
+            "parameters": "Take the start state, selector and table. Generate y using the selected policy.",
+            "guarantee": "In the final record the kth state and action paths are exactly the ones generated at the kth write.",
+            "evaluation": "Why are K entries in each row sufficient even if every episode visits the same pair?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy here is selected on the record after k writes."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A first visit changes one row",
+        "intro": "Start at state zero and take action a. Give each unseen row a uniform distribution on two states. Suppose the first observed successor is z.",
+        "steps": [
+          {
+            "title": "Before observing z",
+            "detail": "The pair p consists of state zero and action a.",
+            "math": "\\widehat P_0^0(z\\mid p)=1/2",
+            "fallback": "Its count is zero."
+          },
+          {
+            "title": "After observing z",
+            "detail": "The first episode contributes one visit and one transition to z.",
+            "math": "N_0^1(p)=C_0^1(p,z)=1",
+            "fallback": "The empirical mass on z is now one."
+          },
+          {
+            "title": "Check another pair",
+            "detail": "No other pair was visited at date zero.",
+            "math": "\\widehat P_0^1(z\\mid p')=1/2",
+            "fallback": "For a different pair the uniform fallback remains in use."
+          }
+        ],
+        "takeaway": "The record grows one episode at a time. Each observation is available for the next planning pass, and a later write leaves earlier observations intact.",
+        "boundary": "At date H minus one a sample produces the terminal state at H. Values supplied for later dates are unused by the sampling rule."
+      },
+      "proof_bridge": {
+        "title": "Keep the prefix intact",
+        "summary": "Separate the bound on a column from the proof about which episode gets overwritten.",
+        "steps": [
+          {
+            "title": "Bound the column",
+            "detail": "Each earlier episode supplies at most one visit at this date.",
+            "math": "N_h^k(p)\\le k<K",
+            "fallback": "The selected column is valid."
+          },
+          {
+            "title": "Leave old slots alone",
+            "detail": "When slot n is written, the earlier index j differs from n.",
+            "math": "j<n\\Rightarrow j\\ne n",
+            "fallback": "Updating slot n leaves slot j unchanged."
+          },
+          {
+            "title": "Read the new slot",
+            "detail": "Compare the final record with the prefix that ends just after the write.",
+            "math": "r_K[k]=r_{k+1}[k]",
+            "fallback": "The right side contains the newly generated episode."
+          }
+        ],
+        "boundary": "The two recursions work for any policy function of the record. A separate causality property permits recalculating a policy from the final record."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "The fixed start"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Sampling in order of visits"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "sections": "Counting repeated visits"
+        }
+      ]
+    },
+    {
+      "slug": "rl-generated-execution",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The execution instruction on printed page 75"
+      },
+      "notation": [
+        {
+          "term": "r_k",
+          "meaning": "Record after k writes."
+        },
+        {
+          "term": "r_K",
+          "meaning": "Final record."
+        },
+        {
+          "term": "D(r,k)",
+          "meaning": "Policy chosen from record r for episode k."
+        },
+        {
+          "term": "J_{k,h}",
+          "meaning": "Address formed from the date, pair and prior visit count."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the two records",
+        "kind": "Checking the recorded run",
+        "steps": [
+          {
+            "title": "Match old triples",
+            "detail": "Consider an earlier episode and a valid date.",
+            "math": "j<k,\\quad h<H",
+            "fallback": "The saved state, action and successor agree."
+          },
+          {
+            "title": "Compare policies",
+            "detail": "The selector uses only these triples.",
+            "math": "D(r_k,k)_h=D(r_K,k)_h",
+            "fallback": "This equality holds at all states."
+          },
+          {
+            "title": "Locate the same cell",
+            "detail": "The current pair is stored, and both records give the same prior count.",
+            "math": "x_{k,h+1}=w(J_{k,h})",
+            "fallback": "The next state is the recorded observation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.earlier_record",
+        "BanditRLProof.RL.TabularExploration.generated_pair",
+        "BanditRLProof.RL.TabularExploration.generated_read",
+        "BanditRLProof.RL.TabularExploration.generated_table"
+      ],
+      "source_theorems": [
+        {
+          "label": "Match the observed prefix",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "r_k\\equiv_{<k}r_K",
+          "fallback": "The saved prefix agrees with the final record on every earlier triple.",
+          "plain": "The saved prefix agrees with the final record on every earlier triple.",
+          "relationship": "Read each old path from both records, including the successor of the final action.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one finite table. Compare the record that was present when a decision was planned with the record after the last episode. Earlier paths agree, and the planner uses only their observed triples.",
+            "assumptions": "Use a nonempty action set and compare a number k of writes at most K with the final record.",
+            "parameters": "Take one start state, selector and table.",
+            "guarantee": "The saved prefix agrees with the final record on every earlier triple.",
+            "evaluation": "Which part of the argument would fail if the selector inspected later slots while choosing the current policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The relation compares all earlier episodes and valid dates. It says nothing about later entries."
+          }
+        },
+        {
+          "label": "Recover the action",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "a_{k,h}=D(r_K,k)_h(x_{k,h})",
+          "fallback": "The path starts at the prescribed state and its action agrees with the policy recomputed on the final record.",
+          "plain": "The path starts at the prescribed state and its action agrees with the policy recomputed on the final record.",
+          "relationship": "Read the written episode and use agreement on the observed past to identify both decision rules.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one finite table. Compare the record that was present when a decision was planned with the record after the last episode. Earlier paths agree, and the planner uses only their observed triples.",
+            "assumptions": "Assume a nonempty action set and a selector that agrees on matching observed pasts.",
+            "parameters": "Choose an episode and a date within the specified ranges.",
+            "guarantee": "The path starts at the prescribed state and its action agrees with the policy recomputed on the final record.",
+            "evaluation": "Which part of the argument would fail if the selector inspected later slots while choosing the current policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Agreement of policy functions must hold at each valid date and at every state."
+          }
+        },
+        {
+          "label": "Recover the sample",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "x_{k,h+1}=w(J_{k,h}(r_K))",
+          "fallback": "Computing the address from the final record recovers the successor actually used.",
+          "plain": "Computing the address from the final record recovers the successor actually used.",
+          "relationship": "Identify the pair from the written episode. Match the earlier counts and apply the single-step path identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one finite table. Compare the record that was present when a decision was planned with the record after the last episode. Earlier paths agree, and the planner uses only their observed triples.",
+            "assumptions": "Give a nonempty action set and a valid episode and date.",
+            "parameters": "Fix the start, the selector and one table.",
+            "guarantee": "Computing the address from the final record recovers the successor actually used.",
+            "evaluation": "Which part of the argument would fail if the selector inspected later slots while choosing the current policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The address uses the stored action. No policy recomputation is needed for this statement."
+          }
+        },
+        {
+          "label": "Construct the table execution",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\mathrm{tableExecution}(s_0,x,a,\\pi)",
+          "fallback": "The recursive construction produces paths, actions and policies that satisfy the fixed start, historical policy, action and sampling requirements.",
+          "plain": "The recursive construction produces paths, actions and policies that satisfy the fixed start, historical policy, action and sampling requirements.",
+          "relationship": "Combine the two recovery facts with the start of the written path. Apply the selector assumption across histories.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one finite table. Compare the record that was present when a decision was planned with the record after the last episode. Earlier paths agree, and the planner uses only their observed triples.",
+            "assumptions": "Use a nonempty action set and one selector that depends on observed triples from earlier episodes.",
+            "parameters": "Form the final record separately on each possible table.",
+            "guarantee": "The recursive construction produces paths, actions and policies that satisfy the fixed start, historical policy, action and sampling requirements.",
+            "evaluation": "Which part of the argument would fail if the selector inspected later slots while choosing the current policy?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The initial-state condition follows from the path definition, even if there are no decision dates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two possible columns in the second episode",
+        "intro": "Take two episodes from a common starting state. Consider date zero and call the first action a. The second action determines which row is read next.",
+        "steps": [
+          {
+            "title": "Make the first decision",
+            "detail": "The count before the first episode is zero.",
+            "math": "J_{0,0}=(0,(s_0,a),0)",
+            "fallback": "Column numbering starts at zero."
+          },
+          {
+            "title": "Consider the same action",
+            "detail": "If the second action is a, the pair has one previous visit.",
+            "math": "J_{1,0}=(0,(s_0,a),1)",
+            "fallback": "The execution reads the second entry."
+          },
+          {
+            "title": "Consider a different action",
+            "detail": "If the second action is b with b different from a, its row has no prior visit.",
+            "math": "J_{1,0}=(0,(s_0,b),0)",
+            "fallback": "The execution reads the first entry in that row."
+          }
+        ],
+        "takeaway": "The two possibilities describe how the address depends on the action. They do not predict which action the planner chooses.",
+        "boundary": "A later write may change a policy chosen by a selector that reads an unwritten slot. The counts of earlier visits still agree in that case."
+      },
+      "proof_bridge": {
+        "title": "Assemble the execution properties",
+        "summary": "For each table use the written path and the saved prefix. Then compare policies across two tables that agree on the same observed past.",
+        "steps": [
+          {
+            "title": "Keep the prefix",
+            "detail": "Apply persistence to the states and actions at dates h and h plus one as needed.",
+            "math": "r_k[j]=r_K[j]\\quad(j<k)",
+            "fallback": "The successor is included."
+          },
+          {
+            "title": "Use causality",
+            "detail": "Evaluate the equal policy functions at the recorded state.",
+            "math": "a_{k,h}=D(r_K,k)_h(x_{k,h})",
+            "fallback": "This recovers the actual action."
+          },
+          {
+            "title": "Use the address",
+            "detail": "Transfer the prior visit count to the final record.",
+            "math": "N_h^k(p,r_k)=N_h^k(p,r_K)",
+            "fallback": "The recorded successor still comes from the same entry."
+          }
+        ],
+        "boundary": "This step constructs a run for each table. The distributional result uses the product law of the table in a separate argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "Start and episode policies"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Observed returns"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Sampling by visits"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-ucbvi",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 76 / PDF p. 88",
+        "pdf_page": 88,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 6.1 on printed page 76"
+      },
+      "notation": [
+        {
+          "term": "S,A,K,H",
+          "meaning": "Numbers of states, actions, episodes and dates per episode, respectively."
+        },
+        {
+          "term": "L=\\ln(2SAHK/\\delta)",
+          "meaning": "Logarithmic confidence factor."
+        },
+        {
+          "term": "c=4+4\\sqrt{2}",
+          "meaning": "A sufficient constant for the leading term."
+        },
+        {
+          "term": "B=cH^2S\\sqrt{AKL}+\\delta KH",
+          "meaning": "The bound used below."
+        }
+      ],
+      "algorithm": {
+        "title": "Put a probability law on the constructed run",
+        "kind": "Regret from an empty record",
+        "steps": [
+          {
+            "title": "Set the table law",
+            "detail": "Each entry uses the true row at the indicated date and pair.",
+            "math": "w_{h,p,i}\\sim P_h(\\cdot\\mid p)",
+            "fallback": "All entries are independent."
+          },
+          {
+            "title": "Generate the record",
+            "detail": "Start with zero counts and use the policy built from earlier observations.",
+            "math": "r_0\\longrightarrow r_K",
+            "fallback": "The decisions use known rewards and fitted transitions."
+          },
+          {
+            "title": "Average the value gaps",
+            "detail": "Evaluate the chosen policies in the true model.",
+            "math": "R_K=\\mathbb E\\sum_{k<K}(V_0^*-V_0^{\\pi_k})(s_0)",
+            "fallback": "The resulting expectation is at most B."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.generated_ucbvi",
+        "BanditRLProof.RL.TabularExploration.greedy_table_regret",
+        "BanditRLProof.RL.TabularExploration.ucbvi_from_empty"
+      ],
+      "source_theorems": [
+        {
+          "label": "Generate the learning experiment",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "w\\mapsto(r_K(w),\\pi(w))",
+          "fallback": "The generated run satisfies the table rule, the one-step sampling identity and the greedy episode condition.",
+          "plain": "The generated run satisfies the table rule, the one-step sampling identity and the greedy episode condition.",
+          "relationship": "Use the causal selector to construct the execution. Apply the product transition result and the planner guarantee.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give every table entry its true transition law and take their independent product. From an empty record, the learner plans one policy from each earlier history, executes it and saves the observations.",
+            "assumptions": "Take a model with a nonempty action set, a fixed start and legal fallback distributions.",
+            "parameters": "Use the finite product of the true transition rows.",
+            "guarantee": "The generated run satisfies the table rule, the one-step sampling identity and the greedy episode condition.",
+            "evaluation": "Why does the regret bound apply without assuming that a completed trajectory or a greedy execution was supplied?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The fallback distributions can vary by episode, planning position and pair. Their values are fixed in advance."
+          }
+        },
+        {
+          "label": "Price a greedy table execution",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "math": "R_K\\le cH^2S\\sqrt{AKL}+\\delta KH",
+          "fallback": "Any supplied greedy execution on this table satisfying the execution rules has expected regret at most B.",
+          "plain": "Any supplied greedy execution on this table satisfying the execution rules has expected regret at most B.",
+          "relationship": "Obtain mutually independent draws within each fixed row and the one-step law from a common product experiment. Apply the estimate for preassigned rows.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give every table entry its true transition law and take their independent product. From an empty record, the learner plans one policy from each earlier history, executes it and saves the observations.",
+            "assumptions": "Use a model with known deterministic rewards in [0,1], a nonempty action set, a positive horizon and episode count, and a failure parameter strictly between zero and one.",
+            "parameters": "Give the state paths, actions and policies of a greedy table execution with fixed start.",
+            "guarantee": "Any supplied greedy execution on this table satisfying the execution rules has expected regret at most B.",
+            "evaluation": "Why does the regret bound apply without assuming that a completed trajectory or a greedy execution was supplied?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The table execution and greedy choices remain explicit hypotheses in this intermediate theorem."
+          }
+        },
+        {
+          "label": "Start with zero counts",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "math": "R_K\\le cH^2S\\sqrt{AKL}+\\delta KH",
+          "fallback": "For the generated learner, the expected cumulative value gap is at most B.",
+          "plain": "For the generated learner, the expected cumulative value gap is at most B.",
+          "relationship": "Supply the generated execution and its greedy property to the preceding comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Give every table entry its true transition law and take their independent product. From an empty record, the learner plans one policy from each earlier history, executes it and saves the observations.",
+            "assumptions": "Use a finite model with known deterministic rewards in [0,1], a positive horizon and episode count, a nonempty action set and a fixed start.",
+            "parameters": "Choose valid fallback rows in advance and a failure parameter strictly between zero and one.",
+            "guarantee": "For the generated learner, the expected cumulative value gap is at most B.",
+            "evaluation": "Why does the regret bound apply without assuming that a completed trajectory or a greedy execution was supplied?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This implements the bound in Theorem 6.1 for a fixed choice among raw maximizers. The main estimate holds for every allowed failure parameter."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "How much does the failure term cost?",
+        "intro": "Take the two-state example with two actions, two episodes and two dates per episode. The guarantee holds for every failure parameter strictly between zero and one.",
+        "steps": [
+          {
+            "title": "Choose the parameter",
+            "detail": "Use the reciprocal of the total number of decisions.",
+            "math": "\\delta=1/(2\\cdot2)=1/4",
+            "fallback": "The parameter lies inside the permitted interval."
+          },
+          {
+            "title": "Include the logarithm",
+            "detail": "Substitute the four sizes and the failure parameter.",
+            "math": "L=\\ln 128",
+            "fallback": "L occurs inside the square root of the leading term."
+          },
+          {
+            "title": "Price the failure event",
+            "detail": "The general bound KH gives an upper bound of four on the total gap.",
+            "math": "\\delta KH=1",
+            "fallback": "One is the additive cost in the estimate. The general bound can be loose for this model."
+          }
+        ],
+        "takeaway": "The bound concerns the expected value gaps of policies produced by the learner. No trajectory, fitted plan or conditional transition identity needs to be provided by the caller of the final theorem.",
+        "boundary": "If KH equals one, its reciprocal is outside the open interval for the failure parameter. The main estimate still accepts choices such as one half."
+      },
+      "proof_bridge": {
+        "title": "Discharge the sampling and planning assumptions",
+        "summary": "Combine the deterministic recursion with the finite product construction. The regret comparison uses these two pieces on a single experiment.",
+        "steps": [
+          {
+            "title": "Produce the policies",
+            "detail": "Historical agreement yields a valid execution, and each selected rule maximizes the planned scores.",
+            "math": "\\pi_{k,h}(s)\\in\\arg\\max_a\\widehat Q_h^k(s,a)",
+            "fallback": "A fixed rule resolves ties."
+          },
+          {
+            "title": "Recover the row assumptions",
+            "detail": "An entry is fresh at the moment of its selection.",
+            "math": "X_{h,p,i}(w)=w_{h,p,i}",
+            "fallback": "Draws in each fixed row are mutually independent. The one-step transition identity also holds."
+          },
+          {
+            "title": "Apply the comparison",
+            "detail": "Insert the generated policies into the row bound.",
+            "math": "R_K\\le B",
+            "fallback": "This gives an explicit sufficient constant in the estimate on page 76."
+          }
+        ],
+        "boundary": "The construction fixes the start, the fallback distributions and a choice among maximizing actions. It does not compare the full path laws of other randomized implementations."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "The regret definition"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Algorithm 6"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Independent samples"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "The end of the proof"
+        }
+      ]
     }
   ]
 }

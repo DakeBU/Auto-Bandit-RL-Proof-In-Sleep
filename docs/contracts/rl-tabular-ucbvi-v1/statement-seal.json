@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 6.1 on printed page 76, printed p. 76 / PDF p. 88",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Give every table entry its true transition law and take their independent product. From an empty record, the learner plans one policy from each earlier history, executes it and saves the observations.",
+    "Use the true independent product table and a fixed selector of maximizing actions."
+  ],
+  "representation": [
+    "The construction fixes the start, the fallback distributions and a choice among maximizing actions. It does not compare the full path laws of other randomized implementations.",
+    "Generate the policy and its data together, then pass them to the expected regret estimate."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.generated_ucbvi": {
+      "header": "theorem generated_ucbvi {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (s₀ : Fin S)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1) :\n    let D := empiricalPolicy M H K δ q\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    tableExecution s₀ (fun ω => (r ω).1) (fun ω => (r ω).2) (fun ω => D (r ω).1 (r ω).2) ∧\n    followsModel μ M s₀ H K (fun ω => (r ω).1) (fun ω => (r ω).2) (fun ω => D (r ω).1 (r ω).2) ∧\n    (∀ ω, ∀ k < K, greedyEpisode H K δ M (r ω).1 (r ω).2 k (D (r ω).1 (r ω).2 k))",
+      "sha256": "5c7108bd986704e2fb8af76517c51a52246ff277c53b720aa7f3385c0d3dad6e"
+    },
+    "BanditRLProof.RL.TabularExploration.greedy_table_regret": {
+      "header": "theorem greedy_table_regret {S A H K : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (δ : ℝ) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π)\n    (hg : ∀ ω, ∀ k < K, greedyEpisode H K δ M (x ω) (a ω) k (π ω k)) :\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K π ≤\n      (4 + 4 * Real.sqrt 2) * (H:ℝ)^2 * S * Real.sqrt (A * (K:ℝ) * tabularLog S A H K δ) + δ * ((K:ℝ)*H)",
+      "sha256": "2de89cfd8f43c74ab77d62cabc3424d20186c6135ad42177fb9b132aba3a05b9"
+    },
+    "BanditRLProof.RL.TabularExploration.ucbvi_from_empty": {
+      "header": "theorem ucbvi_from_empty {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (s₀ : Fin S)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1)\n    (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    let D := empiricalPolicy M H K δ q\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K (fun ω => D (r ω).1 (r ω).2) ≤\n      (4 + 4 * Real.sqrt 2) * (H:ℝ)^2 * S * Real.sqrt (A * (K:ℝ) * tabularLog S A H K δ) + δ * ((K:ℝ)*H)",
+      "sha256": "4ae03f6949c601d1aa46eda5cea790a1e739fa68f99fd4ad7ffaa11335a10e4e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularUCBVI.lean": "db6d9669a6f8e4db0f3074e6996aeb6744cbeb271e0480156c526d7ed51a922a"
+  },
+  "blind_packet_sha256": "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0",
+  "packet_digests": [
+    "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0"
+  ],
+  "reviewed_statement": "theorem generated_ucbvi {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (s₀ : Fin S)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1) :\n    let D := empiricalPolicy M H K δ q\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    tableExecution s₀ (fun ω => (r ω).1) (fun ω => (r ω).2) (fun ω => D (r ω).1 (r ω).2) ∧\n    followsModel μ M s₀ H K (fun ω => (r ω).1) (fun ω => (r ω).2) (fun ω => D (r ω).1 (r ω).2) ∧\n    (∀ ω, ∀ k < K, greedyEpisode H K δ M (r ω).1 (r ω).2 k (D (r ω).1 (r ω).2 k))\n\ntheorem greedy_table_regret {S A H K : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (δ : ℝ) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π)\n    (hg : ∀ ω, ∀ k < K, greedyEpisode H K δ M (x ω) (a ω) k (π ω k)) :\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K π ≤\n      (4 + 4 * Real.sqrt 2) * (H:ℝ)^2 * S * Real.sqrt (A * (K:ℝ) * tabularLog S A H K δ) + δ * ((K:ℝ)*H)\n\ntheorem ucbvi_from_empty {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (s₀ : Fin S)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1)\n    (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    let D := empiricalPolicy M H K δ q\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K (fun ω => D (r ω).1 (r ω).2) ≤\n      (4 + 4 * Real.sqrt 2) * (H:ℝ)^2 * S * Real.sqrt (A * (K:ℝ) * tabularLog S A H K δ) + δ * ((K:ℝ)*H)",
+  "correspondence": "The reciprocal choice is valid only when the total number of decisions exceeds one."
+}

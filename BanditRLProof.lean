@@ -1740,3 +1740,7 @@ import BanditRLProof.RL.ProductSelection
 import BanditRLProof.RL.VisitAddress
 import BanditRLProof.RL.TableHistory
 import BanditRLProof.RL.TableTransition
+import BanditRLProof.RL.EmpiricalPolicy
+import BanditRLProof.RL.EpisodeLog
+import BanditRLProof.RL.GeneratedExecution
+import BanditRLProof.RL.TabularUCBVI

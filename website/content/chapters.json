@@ -20934,6 +20934,90 @@
         "The product identity presupposes a history-based execution. A policy recursion and its greedy property remain separate obligations."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-empirical-policy",
+      "title": "What can a planner learn before episode k?",
+      "short_title": "Planning from earlier episodes",
+      "summary": "The state, action and successor at each earlier date determine every empirical row. Two records that agree there give the same planning problem. Fixing a choice among tied maximizers gives the same policy at every state.",
+      "audience": "Readers checking the information available to the planner on page 75.",
+      "completion_definition": "Show that the raw-score planning rule depends only on earlier observations and is greedy.",
+      "learning_goals": [
+        "Recover both kinds of counts from earlier triples.",
+        "Verify that the policy uses only the observed past.",
+        "Identify what the greedy condition requires."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EmpiricalPolicy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The planning rule still needs a record of its own observations."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-episode-log",
+      "title": "How does an empty record become a run?",
+      "short_title": "Writing one episode",
+      "summary": "At each valid date the current state and chosen action specify a row. Its column is the number of earlier visits to that pair at that date. The count is at most the episode index, so the next entry exists.",
+      "audience": "Readers who want to follow the execution from its initial state to its last observed successor.",
+      "completion_definition": "Generate an episode and append it to a growing record without changing earlier entries.",
+      "learning_goals": [
+        "Locate each observation in the table.",
+        "Bound its column by the episode index.",
+        "Read the original path back from the final record."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/EpisodeLog.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A planner that uses unwritten slots could behave differently when recomputed later."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-generated-execution",
+      "title": "Can a finished log explain a decision made earlier?",
+      "short_title": "Checking the recorded run",
+      "summary": "Two claims need different information. Computing the address again requires only older counts and the stored pair. Computing the policy again also requires a rule that ignores every unwritten slot.",
+      "audience": "Readers checking which uses of a complete log are compatible with online decisions.",
+      "completion_definition": "Recover the required state, policy, action and next-cell identities for the generated record.",
+      "learning_goals": [
+        "Prove agreement on earlier triples.",
+        "Separate recovering an address from recomputing a decision.",
+        "Verify the four properties of the table execution."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/GeneratedExecution.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The table still has to be given its probability law."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-ucbvi",
+      "title": "Which run does the regret bound describe?",
+      "short_title": "Regret from an empty record",
+      "summary": "The generated run has the conditional transition identity and the greedy property. Each visit reads the next unused entry of its row. These facts give the expected cumulative difference between the optimal value and the value of each selected policy.",
+      "audience": "Readers tracing the hypotheses of the regret estimate back to Algorithm 6.",
+      "completion_definition": "Start from an empty record and bound the expected regret of the constructed planner.",
+      "learning_goals": [
+        "See how the algorithm supplies the hypotheses of the row comparison.",
+        "Interpret the constant and the position of the logarithm.",
+        "Check the endpoint of the reciprocal parameter choice."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularUCBVI.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Randomized tie breaking and arbitrary auxiliary randomness are outside this construction."
+      ],
+      "status": "compiled"
     }
   ]
 }
