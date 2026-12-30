@@ -1131,3 +1131,7 @@ import Tests.EmpiricalPolicy
 import Tests.EpisodeLog
 import Tests.GeneratedExecution
 import Tests.TabularUCBVI
+import Tests.HitDeviation
+import Tests.CoordinateEvent
+import Tests.TransitionCharge
+import Tests.UniformCharge

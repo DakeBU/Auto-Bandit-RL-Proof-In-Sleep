@@ -1744,3 +1744,7 @@ import BanditRLProof.RL.EmpiricalPolicy
 import BanditRLProof.RL.EpisodeLog
 import BanditRLProof.RL.GeneratedExecution
 import BanditRLProof.RL.TabularUCBVI
+import BanditRLProof.RL.HitDeviation
+import BanditRLProof.RL.CoordinateEvent
+import BanditRLProof.RL.TransitionCharge
+import BanditRLProof.RL.UniformCharge

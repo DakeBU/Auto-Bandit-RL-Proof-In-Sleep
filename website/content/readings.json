@@ -192395,6 +192395,866 @@
           "sections": "The end of the proof"
         }
       ]
+    },
+    {
+      "slug": "rl-hit-deviation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 81 / PDF p. 93",
+        "pdf_page": 93,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Fixed positive counts for Lemma 6.8 on printed page 81"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "True probability of the specified successor."
+        },
+        {
+          "term": "n",
+          "meaning": "Positive number of draws, fixed before considering the event."
+        },
+        {
+          "term": "L=\\ln(2/d)",
+          "meaning": "Logarithm for a two-sided failure budget d."
+        },
+        {
+          "term": "B(p,L,n)",
+          "meaning": "Radius on page 81, with n plus one in the denominator."
+        }
+      ],
+      "algorithm": {
+        "title": "Count hits of one successor",
+        "kind": "One successor, one sample size",
+        "steps": [
+          {
+            "title": "Encode one draw",
+            "detail": "Write one when the sample equals z and zero otherwise.",
+            "math": "Y_i=1_{\\{X_i=z\\}}",
+            "fallback": "The mean is p."
+          },
+          {
+            "title": "Average the observations",
+            "detail": "Take exactly n samples from this row.",
+            "math": "F_n=\\frac{1}{n}\\sum_{i<n}Y_i",
+            "fallback": "Their average is the empirical mass on z."
+          },
+          {
+            "title": "Set the threshold",
+            "detail": "Retain the square root and linear terms.",
+            "math": "B=2\\sqrt{\\frac{pL}{n+1}}+\\frac{4L}{n+1}",
+            "fallback": "The linear term stays outside the root."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.hit_stats",
+        "BanditRLProof.RL.TabularExploration.hit_tail",
+        "BanditRLProof.RL.TabularExploration.coordinate_loosen",
+        "BanditRLProof.RL.TabularExploration.coordinate_prefix"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compute the indicator moments",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "\\mathbb E Y=p,\\quad\\operatorname{Var}(Y)\\le p",
+          "fallback": "The indicator is measurable, has mean p, has variance at most p and stays within one of its mean.",
+          "plain": "The indicator is measurable, has mean p, has variance at most p and stays within one of its mean.",
+          "relationship": "Transfer the mean to the finite distribution of the sample and use the indicator square identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a date, a state and an action. Each draw from that row either hits a specified successor or misses it. The observed frequency is the average of these zero or one observations.",
+            "assumptions": "The sample is measurable on a probability space and its distribution is the given finite law.",
+            "parameters": "Choose a successor z and let p be its singleton mass.",
+            "guarantee": "The indicator is measurable, has mean p, has variance at most p and stays within one of its mean.",
+            "evaluation": "Which part of the radius becomes smaller when the successor is rare?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The centered magnitude bound holds at every outcome. A single draw needs no independence assumption."
+          }
+        },
+        {
+          "label": "Use the two-sided estimate",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "|F_n-p|\\le\\sqrt{2pL/n}+2L/(3n)",
+          "fallback": "A measurable event with probability at least one minus d gives this bound.",
+          "plain": "A measurable event with probability at least one minus d gives this bound.",
+          "relationship": "Compose the independent draws with the hit function and apply Appendix A.6 to their average.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a date, a state and an action. Each draw from that row either hits a specified successor or misses it. The observed frequency is the average of these zero or one observations.",
+            "assumptions": "The first n samples are measurable, independent and identically distributed.",
+            "parameters": "Fix n positive, a successor and a failure budget strictly between zero and one.",
+            "guarantee": "A measurable event with probability at least one minus d gives this bound.",
+            "evaluation": "Which part of the radius becomes smaller when the successor is rare?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same finite distribution is used for every draw in this prefix. Later samples are unrestricted."
+          }
+        },
+        {
+          "label": "Keep the printed coefficients",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "\\sqrt{2pL/n}+2L/(3n)\\le B(p,L,n)",
+          "fallback": "The original radius is at most the radius with denominator n plus one.",
+          "plain": "The original radius is at most the radius with denominator n plus one.",
+          "relationship": "Compare the squared root terms using positivity. Then compare the two linear terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a date, a state and an action. Each draw from that row either hits a specified successor or misses it. The observed frequency is the average of these zero or one observations.",
+            "assumptions": "The sample count is a positive integer.",
+            "parameters": "Fix nonnegative p and L.",
+            "guarantee": "The original radius is at most the radius with denominator n plus one.",
+            "evaluation": "Which part of the radius becomes smaller when the successor is rare?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here p and L can be arbitrary nonnegative reals."
+          }
+        },
+        {
+          "label": "Bound one empirical coordinate",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "|F_n-p|\\le B(p,\\ln(2/d),n)",
+          "fallback": "The empirical mass satisfies the printed bound on an event of probability at least one minus d.",
+          "plain": "The empirical mass satisfies the printed bound on an event of probability at least one minus d.",
+          "relationship": "Use the two-sided event and enlarge the deterministic radius.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a date, a state and an action. Each draw from that row either hits a specified successor or misses it. The observed frequency is the average of these zero or one observations.",
+            "assumptions": "Fix a positive integer n. Take n measurable, independent draws with a common law.",
+            "parameters": "Specify the successor and a failure budget in the open unit interval.",
+            "guarantee": "The empirical mass satisfies the printed bound on an event of probability at least one minus d.",
+            "evaluation": "Which part of the radius becomes smaller when the successor is rare?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The event is for this prefix, before the choice of a realized visit count."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Ten hits in twenty draws",
+        "intro": "Suppose the successor has probability one half. Twenty independent draws produce ten hits. Separate the realized frequency from the bound on possible deviations.",
+        "steps": [
+          {
+            "title": "Count the hits",
+            "detail": "Ten of the twenty indicators equal one.",
+            "math": "F_{20}=10/20",
+            "fallback": "The observed mass is one half."
+          },
+          {
+            "title": "Compare with the row",
+            "detail": "The observed mass matches the true probability.",
+            "math": "|F_{20}-p|=0",
+            "fallback": "A confidence bound can be positive even at an exact match."
+          },
+          {
+            "title": "Check the variance",
+            "detail": "The square of a hit indicator equals itself.",
+            "math": "\\operatorname{Var}(Y)=1/4\\le 1/2",
+            "fallback": "The upper bound by the mean suffices."
+          }
+        ],
+        "takeaway": "The indicator turns a question about a successor probability into a scalar concentration problem.",
+        "boundary": "A fixed positive sample size is essential here. A learner can visit a row a random number of times, and some rows may have no visits at all."
+      },
+      "proof_bridge": {
+        "title": "From Appendix A.6 to the displayed radius",
+        "summary": "Apply the two-sided bound with a centered magnitude of at most one and variance at most p.",
+        "steps": [
+          {
+            "title": "Use the probability as a variance bound",
+            "detail": "The indicator is its own square.",
+            "math": "\\operatorname{Var}(Y)\\le\\mathbb E[Y^2]=p",
+            "fallback": "Use the square root of p as a standard deviation bound."
+          },
+          {
+            "title": "Compare the root terms",
+            "detail": "Multiply by the nonnegative factor pL.",
+            "math": "\\frac{2}{n}\\le\\frac{4}{n+1}",
+            "fallback": "This uses n at least one."
+          },
+          {
+            "title": "Compare the remainders",
+            "detail": "The same range of n also controls the linear part.",
+            "math": "\\frac{2}{3n}\\le\\frac{4}{n+1}",
+            "fallback": "Both comparisons hold on the original event."
+          }
+        ],
+        "boundary": "One application covers a fixed successor and a fixed count. To use the estimate after learning, first cover all possible positive counts."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Independent samples in a row"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 190 / PDF p. 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "sections": "Two-sided Bernstein inequality"
+        }
+      ]
+    },
+    {
+      "slug": "rl-coordinate-event",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 81 / PDF p. 93",
+        "pdf_page": 93,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The simultaneous coordinate estimate in Lemma 6.8 on printed page 81"
+      },
+      "notation": [
+        {
+          "term": "S,A",
+          "meaning": "Numbers of possible states and actions."
+        },
+        {
+          "term": "H,K",
+          "meaning": "Dates per episode and number of episodes."
+        },
+        {
+          "term": "d=\\delta/(S^2AHK)",
+          "meaning": "Failure allowance for one row, prefix and successor."
+        },
+        {
+          "term": "L=\\ln(2S^2AHK/\\delta)",
+          "meaning": "Logarithm for the refined analysis."
+        }
+      ],
+      "algorithm": {
+        "title": "Protect every possible count",
+        "kind": "One event for all visit counts",
+        "steps": [
+          {
+            "title": "Choose an index",
+            "detail": "Fix the date, current pair, successor and prefix length.",
+            "math": "H\\cdot SA\\cdot S\\cdot K=S^2AHK",
+            "fallback": "The successor contributes the second state factor."
+          },
+          {
+            "title": "Intersect the events",
+            "detail": "Bound the failure probability of a union by the sum of its probabilities.",
+            "math": "S^2AHK\\,d=\\delta",
+            "fallback": "Overlapping prefixes need no independence from one another."
+          },
+          {
+            "title": "Insert the actual count",
+            "detail": "Use the number of visits before this episode.",
+            "math": "0\\le N_h^k(s,a)\\le k",
+            "fallback": "At zero use the range of the fallback probabilities."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.refined_budget",
+        "BanditRLProof.RL.TabularExploration.all_coordinates",
+        "BanditRLProof.RL.TabularExploration.empty_coordinate",
+        "BanditRLProof.RL.TabularExploration.lemma_6_8"
+      ],
+      "source_theorems": [
+        {
+          "label": "Allocate the failure probability",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "\\ln(2/d)=L\\ge\\ln 2",
+          "fallback": "The allowance per index lies strictly between zero and one and gives the refined logarithm.",
+          "plain": "The allowance per index lies strictly between zero and one and gives the refined logarithm.",
+          "relationship": "Count the possible indices and compare the refined logarithm with the one used for planning.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Imagine a list of K independent draws for each date and pair. A visit takes the next unused draw in its own list. The list prefix that has been seen by an episode depends on the learner and on the observations.",
+            "assumptions": "All four sizes are positive integers and the overall failure parameter is strictly between zero and one.",
+            "parameters": "Use one share for each date, state, action, successor and positive prefix length.",
+            "guarantee": "The allowance per index lies strictly between zero and one and gives the refined logarithm.",
+            "evaluation": "Why is it risky to use the realized visit indicator in a variance calculation conditioned only on the start of the episode?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bonus still uses the logarithm from page 75."
+          }
+        },
+        {
+          "label": "Cover all positive prefixes",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "\\Pr(E)\\ge 1-\\delta",
+          "fallback": "On one event every date, pair, positive prefix up to K and successor satisfies the coordinate estimate.",
+          "plain": "On one event every date, pair, positive prefix up to K and successor satisfies the coordinate estimate.",
+          "relationship": "Apply the fixed prefix estimate at each index and intersect the good events.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Imagine a list of K independent draws for each date and pair. A visit takes the next unused draw in its own list. The list prefix that has been seen by an episode depends on the learner and on the observations.",
+            "assumptions": "Use positive sizes and a failure parameter in the open unit interval. Each row supplies measurable independent samples with the true law.",
+            "parameters": "Use the same table of draws throughout.",
+            "guarantee": "On one event every date, pair, positive prefix up to K and successor satisfies the coordinate estimate.",
+            "evaluation": "Why is it risky to use the realized visit indicator in a variance calculation conditioned only on the start of the episode?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Rows need no mutual independence. The index set includes the full length K."
+          }
+        },
+        {
+          "label": "Handle the first visit",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "|q(z)-p|\\le B(p,L,0)",
+          "fallback": "Every legal fallback satisfies the estimate before a row has been seen.",
+          "plain": "Every legal fallback satisfies the estimate before a row has been seen.",
+          "relationship": "The true mass and the fallback mass both lie between zero and one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Imagine a list of K independent draws for each date and pair. A visit takes the next unused draw in its own list. The list prefix that has been seen by an episode depends on the learner and on the observations.",
+            "assumptions": "Take a finite probability law, a nonnegative row summing to one and L at least the logarithm of two.",
+            "parameters": "Choose any successor. Write p for its true probability.",
+            "guarantee": "Every legal fallback satisfies the estimate before a row has been seen.",
+            "evaluation": "Why is it risky to use the realized visit indicator in a variance calculation conditioned only on the start of the episode?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No data or independence is needed in this branch."
+          }
+        },
+        {
+          "label": "Substitute a random count",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "|\\widehat P_h^k(z\\mid u)-p|\\le B(p,L,N_h^k(u))",
+          "fallback": "With probability at least one minus delta the bound holds for every compatible record, date, episode, pair and successor.",
+          "plain": "With probability at least one minus delta the bound holds for every compatible record, date, episode, pair and successor.",
+          "relationship": "Insert the count into the common event for positive prefixes and use the fallback estimate at zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Imagine a list of K independent draws for each date and pair. A visit takes the next unused draw in its own list. The list prefix that has been seen by an episode depends on the learner and on the observations.",
+            "assumptions": "Use measurable draws, independent within each row, with true marginals, positive sizes and a failure budget strictly between zero and one.",
+            "parameters": "Let u range over all pairs. The record reads successive samples and every fallback is a probability distribution.",
+            "guarantee": "With probability at least one minus delta the bound holds for every compatible record, date, episode, pair and successor.",
+            "evaluation": "Why is it risky to use the realized visit indicator in a variance calculation conditioned only on the start of the episode?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This proves the coordinate conclusion of Lemma 6.8 by fixed sample sizes. It avoids the conditional variance step in the printed proof."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A visit that has yet to happen",
+        "intro": "In the first episode let a fair bit decide whether a particular pair is visited at date one. If it is visited, an independent fair bit decides whether the next state is the chosen successor.",
+        "steps": [
+          {
+            "title": "Define the increment",
+            "detail": "Write I for the visit indicator and Y for the second fair bit.",
+            "math": "X=I(Y-1/2)",
+            "fallback": "On a missed visit X vanishes."
+          },
+          {
+            "title": "Condition at the episode start",
+            "detail": "The visit still has probability one half.",
+            "math": "\\mathbb E[X^2]=\\tfrac12\\cdot\\tfrac14=\\tfrac18",
+            "fallback": "The initial history is fixed in this example."
+          },
+          {
+            "title": "Condition just before the draw",
+            "detail": "The current pair is now observed.",
+            "math": "\\mathbb E[X^2\\mid I]=I/4",
+            "fallback": "The result is zero or one quarter, depending on the visit."
+          }
+        ],
+        "takeaway": "The displayed conditional variance in the source proof uses a realized visit that the episode-start history may not reveal. A union over fixed prefixes avoids that step and retains the stated coordinate estimate.",
+        "boundary": "Rows can share randomness for this probability estimate. The samples within each fixed row must have the prescribed marginal law and be mutually independent over the required prefix."
+      },
+      "proof_bridge": {
+        "title": "Move from prefix frequencies to the empirical model",
+        "summary": "The empirical row uses all earlier visits at that date. Prove the row formula pointwise on the common event.",
+        "steps": [
+          {
+            "title": "Fix the event",
+            "detail": "Each positive prefix and each successor already has its own estimate.",
+            "math": "1\\le n\\le K",
+            "fallback": "Take their intersection."
+          },
+          {
+            "title": "Use a nonempty prefix",
+            "detail": "At a positive count the empirical mass is a frequency.",
+            "math": "\\widehat P_h^k(z\\mid u)=F_{N_h^k(u)}(z)",
+            "fallback": "The address rule gives the identity for any compatible record."
+          },
+          {
+            "title": "Cover an empty row",
+            "detail": "The difference of two probabilities is at most one.",
+            "math": "1\\le 4\\ln 2\\le 4L",
+            "fallback": "At zero visits the linear part alone suffices."
+          }
+        ],
+        "boundary": "The estimate covers trajectories that use samples in order for each row. It does not require an independent choice of the count or a separate probability budget per policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Counts before an episode"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Coupling by successive visits"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "The refined logarithm"
+        }
+      ]
+    },
+    {
+      "slug": "rl-transition-charge",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 81 / PDF p. 93",
+        "pdf_page": 93,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 6.9 on printed pages 81 and 82"
+      },
+      "notation": [
+        {
+          "term": "p_z,q_z",
+          "meaning": "True and estimated mass for successor z."
+        },
+        {
+          "term": "Pf",
+          "meaning": "Mean of f under the true row."
+        },
+        {
+          "term": "r=L/(n+1)",
+          "meaning": "The logarithmic factor divided by one plus the count."
+        },
+        {
+          "term": "C=5H^2Sr",
+          "meaning": "Remainder with an explicit sufficient constant."
+        }
+      ],
+      "algorithm": {
+        "title": "Balance each coordinate",
+        "kind": "A bound for fitted values",
+        "steps": [
+          {
+            "title": "Bound its contribution",
+            "detail": "Multiply the probability error by the nonnegative value y at this successor.",
+            "math": "|q_z-p_z|y\\le (2\\sqrt{p_zr}+4r)y",
+            "fallback": "The estimate holds before summing."
+          },
+          {
+            "title": "Split the root",
+            "detail": "Use H as the balancing factor.",
+            "math": "2\\sqrt{p_zr}\\le p_z/H+Hr",
+            "fallback": "The first term will sum to part of the true mean."
+          },
+          {
+            "title": "Sum the remainders",
+            "detail": "Use the value bound and the fact that H is at least one.",
+            "math": "(H+4)ry\\le 5H^2r",
+            "fallback": "There is one such remainder per successor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.root_charge",
+        "BanditRLProof.RL.TabularExploration.bounded_charge",
+        "BanditRLProof.RL.TabularExploration.coordinate_sum",
+        "BanditRLProof.RL.TabularExploration.lemma_6_9"
+      ],
+      "source_theorems": [
+        {
+          "label": "Balance the square root",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "2\\sqrt{pr}\\le p/H+Hr",
+          "fallback": "A positive scale splits the root term into a probability contribution and a remainder.",
+          "plain": "A positive scale splits the root term into a probability contribution and a remainder.",
+          "relationship": "For positive r expand a nonnegative square and cancel a positive factor. Handle r equal to zero directly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One row has true probabilities p and estimates q. A nonnegative function f of the successor is bounded by H. Every coordinate error is already controlled on the same event.",
+            "assumptions": "Use nonnegative real inputs p and r.",
+            "parameters": "Choose a positive real scale H.",
+            "guarantee": "A positive scale splits the root term into a probability contribution and a remainder.",
+            "evaluation": "Where are nonnegativity and the upper bound on f each used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This scalar statement allows every strictly positive real scale."
+          }
+        },
+        {
+          "label": "Multiply by a bounded value",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "B(p,L,n)y\\le py/H+5H^2r",
+          "fallback": "One coordinate costs at most its scaled mean contribution plus a fixed remainder.",
+          "plain": "One coordinate costs at most its scaled mean contribution plus a fixed remainder.",
+          "relationship": "Multiply by the nonnegative y, then use y at most H and H at least one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One row has true probabilities p and estimates q. A nonnegative function f of the successor is bounded by H. Every coordinate error is already controlled on the same event.",
+            "assumptions": "Use a positive integer horizon, nonnegative p and L, and a value in the interval from zero to H.",
+            "parameters": "Choose any natural count n.",
+            "guarantee": "One coordinate costs at most its scaled mean contribution plus a fixed remainder.",
+            "evaluation": "Where are nonnegativity and the upper bound on f each used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate also applies at count zero because r uses n plus one."
+          }
+        },
+        {
+          "label": "Sum the coordinate costs",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "\\sum_z B(p_z,L,n)f_z\\le p\\cdot f/H+C",
+          "fallback": "The sum of the weighted radii is bounded by the scaled dot product and C.",
+          "plain": "The sum of the weighted radii is bounded by the scaled dot product and C.",
+          "relationship": "Sum the scalar inequality and count one identical remainder per successor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One row has true probabilities p and estimates q. A nonnegative function f of the successor is bounded by H. Every coordinate error is already controlled on the same event.",
+            "assumptions": "All test values lie between zero and a positive integer H. The weights and L are nonnegative.",
+            "parameters": "Fix the number of states and a count n.",
+            "guarantee": "The sum of the weighted radii is bounded by the scaled dot product and C.",
+            "evaluation": "Where are nonnegativity and the upper bound on f each used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step requires only nonnegative weights p. They need not sum to one."
+          }
+        },
+        {
+          "label": "Estimate the mean error",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "|qf-Pf|\\le Pf/H+5H^2Sr",
+          "fallback": "For every test in the allowed range, the bound follows from the coordinate errors.",
+          "plain": "For every test in the allowed range, the bound follows from the coordinate errors.",
+          "relationship": "Express the true integral as a finite sum. Move the absolute value inside the sum, then use the weighted radii.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "One row has true probabilities p and estimates q. A nonnegative function f of the successor is bounded by H. Every coordinate error is already controlled on the same event.",
+            "assumptions": "The true row is a probability law. Each coordinate error is at most its radius. Use a positive integer horizon and nonnegative L.",
+            "parameters": "Take a natural count and any function with values from zero to H.",
+            "guarantee": "For every test in the allowed range, the bound follows from the coordinate errors.",
+            "evaluation": "Where are nonnegativity and the upper bound on f each used?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Once the pointwise premise holds, even a real vector q without a normalization hypothesis satisfies this estimate."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A row with two successors",
+        "intro": "Let the horizon be two and let f take values two and zero on the two possible successors. The true probability of the first successor is one quarter. Suppose the estimated first probability is three tenths.",
+        "steps": [
+          {
+            "title": "Compute the true mean",
+            "detail": "Only the first state contributes.",
+            "math": "Pf=2/4=1/2",
+            "fallback": "The part charged to the mean is one quarter."
+          },
+          {
+            "title": "Compute the estimated mean",
+            "detail": "The first probability increased by one twentieth.",
+            "math": "qf=2(3/10)=3/5",
+            "fallback": "The absolute mean error is one tenth."
+          },
+          {
+            "title": "Check a sufficient radius",
+            "detail": "Take r equal to one four-hundredth. Both coordinate errors are one twentieth.",
+            "math": "2\\sqrt{(1/4)r}+4r=3/50",
+            "fallback": "Even the smaller true mass gives enough radius. The remainder C is one tenth."
+          }
+        ],
+        "takeaway": "The bound is one quarter plus one tenth in this example. Only the remainder uses the number of possible successors.",
+        "boundary": "A test with negative values can have a negative true mean. The proof uses the range from zero to H when it multiplies and sums the scalar inequalities."
+      },
+      "proof_bridge": {
+        "title": "Derive a sufficient constant of five",
+        "summary": "Estimate the root part and the linear part for each state. This route avoids a separate inequality for the sum of square roots.",
+        "steps": [
+          {
+            "title": "Allocate the root term",
+            "detail": "Multiply the scalar bound by the test value.",
+            "math": "2y\\sqrt{p_zr}\\le p_zy/H+H^2r",
+            "fallback": "The value bound is used on the second term."
+          },
+          {
+            "title": "Allocate the linear term",
+            "detail": "Use H at least one.",
+            "math": "4ry\\le 4H^2r",
+            "fallback": "The two remainders add up to five times the common scale."
+          },
+          {
+            "title": "Sum over states",
+            "detail": "Apply the triangle inequality to the difference of expectations.",
+            "math": "|qf-Pf|\\le Pf/H+C",
+            "fallback": "The first terms sum to the true mean divided by H."
+          }
+        ],
+        "boundary": "The constant five is sufficient. The theorem does not claim optimality of this constant."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 82 / PDF p. 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "sections": "Finishing the inequality"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "sections": "The next-state error in regret"
+        }
+      ]
+    },
+    {
+      "slug": "rl-uniform-charge",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 81 / PDF p. 93",
+        "pdf_page": 93,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "One event for the tests of Lemma 6.9 on printed page 81"
+      },
+      "notation": [
+        {
+          "term": "E",
+          "meaning": "One measurable event of simultaneous coordinate control."
+        },
+        {
+          "term": "f",
+          "meaning": "Any function on successors with values from zero to H."
+        },
+        {
+          "term": "Pf",
+          "meaning": "The true mean of the chosen function under the particular row."
+        },
+        {
+          "term": "C=5H^2SL/(n+1)",
+          "meaning": "Only the remainder of the bound."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the event after seeing the run",
+        "kind": "Data-dependent tests",
+        "steps": [
+          {
+            "title": "Fix the event",
+            "detail": "Take the intersection over finitely many coordinates and counts.",
+            "math": "\\Pr(E)\\ge1-\\delta",
+            "fallback": "The construction of E makes no reference to a test function."
+          },
+          {
+            "title": "Read the fitted row",
+            "detail": "Look at any table in the event and any compatible record.",
+            "math": "0\\le f(z)\\le H",
+            "fallback": "The function can use these observations."
+          },
+          {
+            "title": "Apply the deterministic estimate",
+            "detail": "Use the true mass at the selected date and pair.",
+            "math": "|\\widehat Pf-Pf|\\le Pf/H+C",
+            "fallback": "Every test in the range satisfies the same comparison."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.uniform_charges",
+        "BanditRLProof.RL.TabularExploration.table_charges"
+      ],
+      "source_theorems": [
+        {
+          "label": "Keep the same good event",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "\\forall f,\\ |\\widehat Pf-Pf|\\le Pf/H+C",
+          "fallback": "A single event with probability at least one minus delta controls all fitted rows and all tests in the stated range.",
+          "plain": "A single event with probability at least one minus delta controls all fitted rows and all tests in the stated range.",
+          "relationship": "Use the event from the coordinate result. At each outcome apply the mean inequality to each fitted row.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a single outcome of the experiment the learner has many fitted rows. Later it may choose a different test function for each row. A common coordinate event already controls every possible choice in the allowed range.",
+            "assumptions": "Each fixed row supplies measurable independent draws from its true law. All sizes are positive and the failure parameter is in the open unit interval.",
+            "parameters": "Use any compatible record, date, episode, pair and legal fallback row.",
+            "guarantee": "A single event with probability at least one minus delta controls all fitted rows and all tests in the stated range.",
+            "evaluation": "Why is there no union bound over all functions on the state space?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The event is constructed before the compatible record, fallback distribution and test are chosen."
+          }
+        },
+        {
+          "label": "Apply the bound to a causal execution",
+          "pages": "printed 81 / PDF 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "math": "\\Pr(E)\\ge1-\\delta",
+          "fallback": "For a given execution on the finite product, all row and test comparisons hold on one event with the stated probability.",
+          "plain": "For a given execution on the finite product, all row and test comparisons hold on one event with the stated probability.",
+          "relationship": "Obtain the row assumptions and ordered reads from the product experiment. Then insert the actual record.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a single outcome of the experiment the learner has many fitted rows. Later it may choose a different test function for each row. A common coordinate event already controls every possible choice in the allowed range.",
+            "assumptions": "Start at a fixed state, choose each policy from earlier triples, act under that policy and use fresh entries of the independent table.",
+            "parameters": "Use positive episode count and horizon, a failure parameter in the open unit interval and any legal fallback distribution.",
+            "guarantee": "For a given execution on the finite product, all row and test comparisons hold on one event with the stated probability.",
+            "evaluation": "Why is there no union bound over all functions on the state space?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The execution is fixed before the event is chosen. This result does not identify the path laws of arbitrary other implementations."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A concrete radius after 4,095 visits",
+        "intro": "Take two states, one action, one date and 4,096 episodes. Every true row is a fair bit. All rows reuse the same list of independent bits. This example tests the version with independence inside each row.",
+        "steps": [
+          {
+            "title": "Set the budget",
+            "detail": "Set delta to one half. Before the last episode there are 4,095 observations from the starting pair.",
+            "math": "L=\\ln(65536)=16\\ln 2",
+            "fallback": "The common event has probability at least one half."
+          },
+          {
+            "title": "Check the coordinate",
+            "detail": "The true probability is one half and the denominator is 4,096.",
+            "math": "B(1/2,L,4095)<0.09",
+            "fallback": "A sequence consisting entirely of ones misses this interval."
+          },
+          {
+            "title": "Check the remainder",
+            "detail": "Here the true mean is multiplied by one.",
+            "math": "C=10L/4096<0.03",
+            "fallback": "The full functional bound is the true mean plus this remainder."
+          }
+        ],
+        "takeaway": "The coordinate bound excludes an all-ones sequence. For this fair binary example the functional estimate alone cannot exclude it, since the error of any nonnegative test is already at most its true mean.",
+        "boundary": "The example shares samples across rows. The separate application to a causal execution uses a full product of independent cells."
+      },
+      "proof_bridge": {
+        "title": "Preserve the event when choosing a function",
+        "summary": "The coordinate theorem yields a set with a probability bound. Keep that set unchanged throughout the deterministic comparisons.",
+        "steps": [
+          {
+            "title": "Fix one outcome",
+            "detail": "The event covers every successor at the same time.",
+            "math": "\\forall z,\\quad |q_z-p_z|\\le B(p_z,L,n)",
+            "fallback": "The bound applies to the entire estimated row."
+          },
+          {
+            "title": "Allow a fitted test",
+            "detail": "On this outcome the test is just a function on a finite set.",
+            "math": "\\forall f\\in [0,H]^S",
+            "fallback": "The deterministic estimate needs no probability argument about f."
+          },
+          {
+            "title": "Supply a run",
+            "detail": "For a given causal execution, recover the rows from the product experiment.",
+            "math": "X_{h,u,i}(w)=w(h,u,i)",
+            "fallback": "All valid accesses have the required row law and prefix independence."
+          }
+        ],
+        "boundary": "This step bounds a one-step error. An improved regret theorem also needs a recursion for the optimistic gap and a sum over all dates and episodes."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Sample lists"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 82 / PDF p. 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "sections": "Controlling the optimistic gap"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "sections": "The episode bound"
+        }
+      ]
     }
   ]
 }

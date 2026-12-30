@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 6.9 on printed pages 81 and 82, printed p. 81 / PDF p. 93",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "One row has true probabilities p and estimates q. A nonnegative function f of the successor is bounded by H. Every coordinate error is already controlled on the same event.",
+    "Every coordinate is controlled and the test is nonnegative and bounded by H."
+  ],
+  "representation": [
+    "The constant five is sufficient. The theorem does not claim optimality of this constant.",
+    "Apply a scaled arithmetic and geometric mean inequality separately to each successor."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.root_charge": {
+      "header": "theorem root_charge (p r H : ℝ) (hp : 0 ≤ p) (hr : 0 ≤ r) (hh : 0 < H) :\n    2 * Real.sqrt (p*r) ≤ p/H + H*r",
+      "sha256": "f72e6b084e4df39d214bee1250da49e5889fe04cda5500a54a919ae6e0332204"
+    },
+    "BanditRLProof.RL.TabularExploration.bounded_charge": {
+      "header": "theorem bounded_charge (p L y : ℝ) (H n : ℕ) (hp : 0 ≤ p) (hl : 0 ≤ L)\n    (hH : 0 < H) (hy : y ∈ Set.Icc 0 (H:ℝ)) :\n    coordinateRadius p L n * y ≤ p*y/H + 5 * (H:ℝ)^2 * L / ((n:ℝ)+1)",
+      "sha256": "e8c37d655b2a58513f75de1951a44133fc39296b39a430249b57485859a29f99"
+    },
+    "BanditRLProof.RL.TabularExploration.coordinate_sum": {
+      "header": "theorem coordinate_sum {S : ℕ} (p f : Fin S → ℝ) (L : ℝ) (H n : ℕ)\n    (hp : ∀ z, 0 ≤ p z) (hl : 0 ≤ L) (hH : 0 < H) (hf : ∀ z, f z ∈ Set.Icc 0 (H:ℝ)) :\n    (∑ z, coordinateRadius (p z) L n * f z) ≤\n      (∑ z, p z * f z) / H + rowCorrection H S L n",
+      "sha256": "186325fe1c089edac4ecc38256bd21dad5cc5d2b6f66343a95b068af69691925"
+    },
+    "BanditRLProof.RL.TabularExploration.lemma_6_9": {
+      "header": "theorem lemma_6_9 {S : ℕ} (ν : Measure (Fin S)) [IsProbabilityMeasure ν]\n    (q f : Fin S → ℝ) (L : ℝ) (H n : ℕ) (hl : 0 ≤ L) (hH : 0 < H)\n    (he : ∀ z, |q z - ν.real {z}| ≤ coordinateRadius (ν.real {z}) L n)\n    (hf : ∀ z, f z ∈ Set.Icc 0 (H:ℝ)) :\n    |(∑ z, q z * f z) - ∫ z, f z ∂ν| ≤ (∫ z, f z ∂ν) / H + rowCorrection H S L n",
+      "sha256": "9e48a4a7b6ac6a6ddbab270be26a8c6c3ba9c0469c6bc462da8353ec64d6bfd0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TransitionCharge.lean": "dce6a4dabca40666570e84336c9bba100b2715c2b5dd6028f631c0e99db0c737"
+  },
+  "blind_packet_sha256": "11c0219d01fd1108eda0506cabb6adeaf11b39f3e2c417515f99dfabe37c7e80",
+  "packet_digests": [
+    "11c0219d01fd1108eda0506cabb6adeaf11b39f3e2c417515f99dfabe37c7e80"
+  ],
+  "reviewed_statement": "theorem root_charge (p r H : ℝ) (hp : 0 ≤ p) (hr : 0 ≤ r) (hh : 0 < H) :\n    2 * Real.sqrt (p*r) ≤ p/H + H*r\n\ntheorem bounded_charge (p L y : ℝ) (H n : ℕ) (hp : 0 ≤ p) (hl : 0 ≤ L)\n    (hH : 0 < H) (hy : y ∈ Set.Icc 0 (H:ℝ)) :\n    coordinateRadius p L n * y ≤ p*y/H + 5 * (H:ℝ)^2 * L / ((n:ℝ)+1)\n\ntheorem coordinate_sum {S : ℕ} (p f : Fin S → ℝ) (L : ℝ) (H n : ℕ)\n    (hp : ∀ z, 0 ≤ p z) (hl : 0 ≤ L) (hH : 0 < H) (hf : ∀ z, f z ∈ Set.Icc 0 (H:ℝ)) :\n    (∑ z, coordinateRadius (p z) L n * f z) ≤\n      (∑ z, p z * f z) / H + rowCorrection H S L n\n\ntheorem lemma_6_9 {S : ℕ} (ν : Measure (Fin S)) [IsProbabilityMeasure ν]\n    (q f : Fin S → ℝ) (L : ℝ) (H n : ℕ) (hl : 0 ≤ L) (hH : 0 < H)\n    (he : ∀ z, |q z - ν.real {z}| ≤ coordinateRadius (ν.real {z}) L n)\n    (hf : ∀ z, f z ∈ Set.Icc 0 (H:ℝ)) :\n    |(∑ z, q z * f z) - ∫ z, f z ∂ν| ≤ (∫ z, f z ∂ν) / H + rowCorrection H S L n",
+  "correspondence": "The two scalar remainders give a sufficient constant of five."
+}

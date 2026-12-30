@@ -21018,6 +21018,90 @@
         "Randomized tie breaking and arbitrary auxiliary randomness are outside this construction."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-hit-deviation",
+      "title": "How accurately can a count estimate one probability?",
+      "short_title": "One successor, one sample size",
+      "summary": "For a fixed number of independent draws, the variance of the hit indicator is at most its mean. The two-sided inequality in Appendix A.6 gives a radius that depends on the true probability. Elementary comparisons put it in the form used on page 81.",
+      "audience": "Readers who want to check the two constants in the coordinate bound.",
+      "completion_definition": "Bound the error in one estimated successor probability at a fixed positive visit count.",
+      "learning_goals": [
+        "Find the indicator mean and variance bound.",
+        "Track the two-sided probability budget.",
+        "Justify replacing n by n plus one in the denominator."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/HitDeviation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The realized count still depends on the run."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-coordinate-event",
+      "title": "What if the learner decides when to visit?",
+      "short_title": "One event for all visit counts",
+      "summary": "The proof covers every prefix length from one to K in advance. On that event the learner can use the realized count, even if it depends on the data. Unseen rows satisfy the bound for a different reason. Their probabilities are between zero and one.",
+      "audience": "Readers checking the change to the concentration argument on page 81.",
+      "completion_definition": "Cover all successor coordinates, positive sample sizes and unseen rows on one event.",
+      "learning_goals": [
+        "Count all the indices in the union bound.",
+        "Check the proof for a completely unvisited pair.",
+        "Recover the pointwise estimate after the run."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/CoordinateEvent.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Controlling a fitted continuation function still requires summing the weighted coordinate errors."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-transition-charge",
+      "title": "How can the true mean pay for part of the error?",
+      "short_title": "A bound for fitted values",
+      "summary": "Balance the square-root term against a fraction of the true mean. The rest is proportional to the number of states and decreases as the inverse visit count. This gives a useful bound for a continuation function that depends on the observed data.",
+      "audience": "Readers deriving the constant in the linear functional bound on page 81.",
+      "completion_definition": "Control a nonnegative test by its true row mean divided by the horizon and an explicit remainder.",
+      "learning_goals": [
+        "Track the contribution of each successor.",
+        "Derive a concrete value of the universal constant.",
+        "Identify the needed range of the test function."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TransitionCharge.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The probability estimate must cover all these functions on the same good event."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-uniform-charge",
+      "title": "May the test function use the observed samples?",
+      "short_title": "Data-dependent tests",
+      "summary": "Choose the event before looking at a record or a test. On this event the remaining argument is deterministic. The same estimate therefore applies to a function chosen after seeing the data, including a nonnegative optimistic gap bounded by the horizon.",
+      "audience": "Readers checking the order of the probability statement and the choice of a fitted continuation.",
+      "completion_definition": "Apply the same event to all fitted rows and all bounded nonnegative tests during a run.",
+      "learning_goals": [
+        "Check that the function quantifier is inside the good event.",
+        "Separate the mean term from the remainder.",
+        "Apply both bounds to an execution on the independent table."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/UniformCharge.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The gap recursion and the improved cumulative regret bound still require separate proofs."
+      ],
+      "status": "compiled"
     }
   ]
 }

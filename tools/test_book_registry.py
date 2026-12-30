@@ -6783,6 +6783,34 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_tabular_coordinate_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-hit-deviation", (
+                "hit_stats", "hit_tail", "coordinate_loosen",
+                "coordinate_prefix", "coordinateRadius",
+            )),
+            ("rl-coordinate-event", (
+                "refined_budget", "all_coordinates", "empty_coordinate",
+                "lemma_6_8", "refinedLog",
+            )),
+            ("rl-transition-charge", (
+                "root_charge", "bounded_charge", "coordinate_sum",
+                "lemma_6_9", "rowCorrection",
+            )),
+            ("rl-uniform-charge", (
+                "uniform_charges", "table_charges",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)

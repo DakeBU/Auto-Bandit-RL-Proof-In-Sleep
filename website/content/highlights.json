@@ -65683,6 +65683,273 @@
         "BanditRLProof.RL.TabularExploration.empiricalPolicy",
         "BanditRLProof.RL.TabularExploration.recordEpisodes"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.hit_stats",
+      "title": "Compute the indicator moments",
+      "chapter": "rl-hit-deviation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The indicator is measurable, has mean p, has variance at most p and stays within one of its mean.",
+      "math": "\\mathbb E Y=p,\\quad\\operatorname{Var}(Y)\\le p",
+      "intuition": "Transfer the mean to the finite distribution of the sample and use the indicator square identity.",
+      "why": "For a fixed number of independent draws, the variance of the hit indicator is at most its mean. The two-sided inequality in Appendix A.6 gives a radius that depends on the true probability. Elementary comparisons put it in the form used on page 81.",
+      "position": "Compute the indicator moments",
+      "proof_idea": "Transfer the mean to the finite distribution of the sample and use the indicator square identity.",
+      "lean_notes": "The centered magnitude bound holds at every outcome. A single draw needs no independence assumption.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.hit_tail",
+      "title": "Use the two-sided estimate",
+      "chapter": "rl-hit-deviation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A measurable event with probability at least one minus d gives this bound.",
+      "math": "|F_n-p|\\le\\sqrt{2pL/n}+2L/(3n)",
+      "intuition": "Compose the independent draws with the hit function and apply Appendix A.6 to their average.",
+      "why": "For a fixed number of independent draws, the variance of the hit indicator is at most its mean. The two-sided inequality in Appendix A.6 gives a radius that depends on the true probability. Elementary comparisons put it in the form used on page 81.",
+      "position": "Use the two-sided estimate",
+      "proof_idea": "Compose the independent draws with the hit function and apply Appendix A.6 to their average.",
+      "lean_notes": "The same finite distribution is used for every draw in this prefix. Later samples are unrestricted.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.hit_stats",
+        "BanditRLProof.RL.TabularExploration.streamWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.coordinate_loosen",
+      "title": "Keep the printed coefficients",
+      "chapter": "rl-hit-deviation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The original radius is at most the radius with denominator n plus one.",
+      "math": "\\sqrt{2pL/n}+2L/(3n)\\le B(p,L,n)",
+      "intuition": "Compare the squared root terms using positivity. Then compare the two linear terms.",
+      "why": "For a fixed number of independent draws, the variance of the hit indicator is at most its mean. The two-sided inequality in Appendix A.6 gives a radius that depends on the true probability. Elementary comparisons put it in the form used on page 81.",
+      "position": "Keep the printed coefficients",
+      "proof_idea": "Compare the squared root terms using positivity. Then compare the two linear terms.",
+      "lean_notes": "Here p and L can be arbitrary nonnegative reals.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.coordinateRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.coordinate_prefix",
+      "title": "Bound one empirical coordinate",
+      "chapter": "rl-hit-deviation",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The empirical mass satisfies the printed bound on an event of probability at least one minus d.",
+      "math": "|F_n-p|\\le B(p,\\ln(2/d),n)",
+      "intuition": "Use the two-sided event and enlarge the deterministic radius.",
+      "why": "For a fixed number of independent draws, the variance of the hit indicator is at most its mean. The two-sided inequality in Appendix A.6 gives a radius that depends on the true probability. Elementary comparisons put it in the form used on page 81.",
+      "position": "Bound one empirical coordinate",
+      "proof_idea": "Use the two-sided event and enlarge the deterministic radius.",
+      "lean_notes": "The event is for this prefix, before the choice of a realized visit count.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.hit_tail",
+        "BanditRLProof.RL.TabularExploration.coordinate_loosen",
+        "BanditRLProof.RL.TabularExploration.coordinateRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_budget",
+      "title": "Allocate the failure probability",
+      "chapter": "rl-coordinate-event",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The allowance per index lies strictly between zero and one and gives the refined logarithm.",
+      "math": "\\ln(2/d)=L\\ge\\ln 2",
+      "intuition": "Count the possible indices and compare the refined logarithm with the one used for planning.",
+      "why": "The proof covers every prefix length from one to K in advance. On that event the learner can use the realized count, even if it depends on the data. Unseen rows satisfy the bound for a different reason. Their probabilities are between zero and one.",
+      "position": "Allocate the failure probability",
+      "proof_idea": "Count the possible indices and compare the refined logarithm with the one used for planning.",
+      "lean_notes": "The bonus still uses the logarithm from page 75.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.refinedLog",
+        "BanditRLProof.RL.TabularExploration.tabular_log_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.all_coordinates",
+      "title": "Cover all positive prefixes",
+      "chapter": "rl-coordinate-event",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "On one event every date, pair, positive prefix up to K and successor satisfies the coordinate estimate.",
+      "math": "\\Pr(E)\\ge 1-\\delta",
+      "intuition": "Apply the fixed prefix estimate at each index and intersect the good events.",
+      "why": "The proof covers every prefix length from one to K in advance. On that event the learner can use the realized count, even if it depends on the data. Unseen rows satisfy the bound for a different reason. Their probabilities are between zero and one.",
+      "position": "Cover all positive prefixes",
+      "proof_idea": "Apply the fixed prefix estimate at each index and intersect the good events.",
+      "lean_notes": "Rows need no mutual independence. The index set includes the full length K.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.coordinate_prefix",
+        "BanditRLProof.RL.TabularExploration.refined_budget",
+        "BanditRLProof.RL.TabularExploration.simultaneous_events"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.empty_coordinate",
+      "title": "Handle the first visit",
+      "chapter": "rl-coordinate-event",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every legal fallback satisfies the estimate before a row has been seen.",
+      "math": "|q(z)-p|\\le B(p,L,0)",
+      "intuition": "The true mass and the fallback mass both lie between zero and one.",
+      "why": "The proof covers every prefix length from one to K in advance. On that event the learner can use the realized count, even if it depends on the data. Unseen rows satisfy the bound for a different reason. Their probabilities are between zero and one.",
+      "position": "Handle the first visit",
+      "proof_idea": "The true mass and the fallback mass both lie between zero and one.",
+      "lean_notes": "No data or independence is needed in this branch.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.coordinateRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_8",
+      "title": "Substitute a random count",
+      "chapter": "rl-coordinate-event",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "With probability at least one minus delta the bound holds for every compatible record, date, episode, pair and successor.",
+      "math": "|\\widehat P_h^k(z\\mid u)-p|\\le B(p,L,N_h^k(u))",
+      "intuition": "Insert the count into the common event for positive prefixes and use the fallback estimate at zero.",
+      "why": "The proof covers every prefix length from one to K in advance. On that event the learner can use the realized count, even if it depends on the data. Unseen rows satisfy the bound for a different reason. Their probabilities are between zero and one.",
+      "position": "Substitute a random count",
+      "proof_idea": "Insert the count into the common event for positive prefixes and use the fallback estimate at zero.",
+      "lean_notes": "This proves the coordinate conclusion of Lemma 6.8 by fixed sample sizes. It avoids the conditional variance step in the printed proof.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.all_coordinates",
+        "BanditRLProof.RL.TabularExploration.empty_coordinate",
+        "BanditRLProof.RL.TabularExploration.prefix_rows",
+        "BanditRLProof.RL.TabularExploration.refined_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.root_charge",
+      "title": "Balance the square root",
+      "chapter": "rl-transition-charge",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A positive scale splits the root term into a probability contribution and a remainder.",
+      "math": "2\\sqrt{pr}\\le p/H+Hr",
+      "intuition": "For positive r expand a nonnegative square and cancel a positive factor. Handle r equal to zero directly.",
+      "why": "Balance the square-root term against a fraction of the true mean. The rest is proportional to the number of states and decreases as the inverse visit count. This gives a useful bound for a continuation function that depends on the observed data.",
+      "position": "Balance the square root",
+      "proof_idea": "For positive r expand a nonnegative square and cancel a positive factor. Handle r equal to zero directly.",
+      "lean_notes": "This scalar statement allows every strictly positive real scale.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.bounded_charge",
+      "title": "Multiply by a bounded value",
+      "chapter": "rl-transition-charge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "One coordinate costs at most its scaled mean contribution plus a fixed remainder.",
+      "math": "B(p,L,n)y\\le py/H+5H^2r",
+      "intuition": "Multiply by the nonnegative y, then use y at most H and H at least one.",
+      "why": "Balance the square-root term against a fraction of the true mean. The rest is proportional to the number of states and decreases as the inverse visit count. This gives a useful bound for a continuation function that depends on the observed data.",
+      "position": "Multiply by a bounded value",
+      "proof_idea": "Multiply by the nonnegative y, then use y at most H and H at least one.",
+      "lean_notes": "The estimate also applies at count zero because r uses n plus one.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.root_charge",
+        "BanditRLProof.RL.TabularExploration.coordinateRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.coordinate_sum",
+      "title": "Sum the coordinate costs",
+      "chapter": "rl-transition-charge",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sum of the weighted radii is bounded by the scaled dot product and C.",
+      "math": "\\sum_z B(p_z,L,n)f_z\\le p\\cdot f/H+C",
+      "intuition": "Sum the scalar inequality and count one identical remainder per successor.",
+      "why": "Balance the square-root term against a fraction of the true mean. The rest is proportional to the number of states and decreases as the inverse visit count. This gives a useful bound for a continuation function that depends on the observed data.",
+      "position": "Sum the coordinate costs",
+      "proof_idea": "Sum the scalar inequality and count one identical remainder per successor.",
+      "lean_notes": "This step requires only nonnegative weights p. They need not sum to one.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.bounded_charge",
+        "BanditRLProof.RL.TabularExploration.coordinateRadius",
+        "BanditRLProof.RL.TabularExploration.rowCorrection"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_9",
+      "title": "Estimate the mean error",
+      "chapter": "rl-transition-charge",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For every test in the allowed range, the bound follows from the coordinate errors.",
+      "math": "|qf-Pf|\\le Pf/H+5H^2Sr",
+      "intuition": "Express the true integral as a finite sum. Move the absolute value inside the sum, then use the weighted radii.",
+      "why": "Balance the square-root term against a fraction of the true mean. The rest is proportional to the number of states and decreases as the inverse visit count. This gives a useful bound for a continuation function that depends on the observed data.",
+      "position": "Estimate the mean error",
+      "proof_idea": "Express the true integral as a finite sum. Move the absolute value inside the sum, then use the weighted radii.",
+      "lean_notes": "Once the pointwise premise holds, even a real vector q without a normalization hypothesis satisfies this estimate.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.coordinate_sum",
+        "BanditRLProof.RL.TabularExploration.rowCorrection",
+        "BanditRLProof.RL.TabularExploration.coordinateRadius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.uniform_charges",
+      "title": "Keep the same good event",
+      "chapter": "rl-uniform-charge",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A single event with probability at least one minus delta controls all fitted rows and all tests in the stated range.",
+      "math": "\\forall f,\\ |\\widehat Pf-Pf|\\le Pf/H+C",
+      "intuition": "Use the event from the coordinate result. At each outcome apply the mean inequality to each fitted row.",
+      "why": "Choose the event before looking at a record or a test. On this event the remaining argument is deterministic. The same estimate therefore applies to a function chosen after seeing the data, including a nonnegative optimistic gap bounded by the horizon.",
+      "position": "Keep the same good event",
+      "proof_idea": "Use the event from the coordinate result. At each outcome apply the mean inequality to each fitted row.",
+      "lean_notes": "The event is constructed before the compatible record, fallback distribution and test are chosen.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.lemma_6_8",
+        "BanditRLProof.RL.TabularExploration.lemma_6_9",
+        "BanditRLProof.RL.TabularExploration.refined_budget",
+        "BanditRLProof.RL.TabularExploration.rowCorrection"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.table_charges",
+      "title": "Apply the bound to a causal execution",
+      "chapter": "rl-uniform-charge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a given execution on the finite product, all row and test comparisons hold on one event with the stated probability.",
+      "math": "\\Pr(E)\\ge1-\\delta",
+      "intuition": "Obtain the row assumptions and ordered reads from the product experiment. Then insert the actual record.",
+      "why": "Choose the event before looking at a record or a test. On this event the remaining argument is deterministic. The same estimate therefore applies to a function chosen after seeing the data, including a nonnegative optimistic gap bounded by the horizon.",
+      "position": "Apply the bound to a causal execution",
+      "proof_idea": "Obtain the row assumptions and ordered reads from the product experiment. Then insert the actual record.",
+      "lean_notes": "The execution is fixed before the event is chosen. This result does not identify the path laws of arbitrary other implementations.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.product_experiment",
+        "BanditRLProof.RL.TabularExploration.uniform_charges",
+        "BanditRLProof.RL.TabularExploration.tableExecution"
+      ]
     }
   ]
 }
