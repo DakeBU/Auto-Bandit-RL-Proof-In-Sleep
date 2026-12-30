@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.29 on printed pages 122 and 123, printed p. 123 / PDF p. 135",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=135"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Form S by summing the outer products of the observed real vectors. Keep every eigenvalue of S with its multiplicity. Let H be the regularized matrix after T observations. For the logarithmic identity, take ρ and μ positive.",
+    "A sum of outer products is symmetric and positive semidefinite. Its quadratic form is a sum of squares."
+  ],
+  "representation": [
+    "This formula gives the exact log determinant ratio. The bound on the quadratic costs also uses a scalar inequality.",
+    "Repeated eigenvalues give repeated factors in the determinant. Each zero eigenvalue gives a factor of one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.prefix_gram_psd": {
+      "header": "theorem prefix_gram_psd {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (g : ℕ → ι → ℝ) (T : ℕ) : (prefixFeatureGram g T).PosSemidef",
+      "sha256": "37943c2f09b908b626bc2824be9b21ece62ecdc9e8bd1df60e39c5da6ec51812"
+    },
+    "BanditRL.OnlineLearning.Leader.shifted_spectrum_det": {
+      "header": "theorem shifted_spectrum_det {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ μ : ℝ) (M : Matrix ι ι ℝ) (hm : M.IsHermitian) :\n    (ρ • (1 : Matrix ι ι ℝ) + μ • M).det = ∏ j, (ρ + μ * hm.eigenvalues j)",
+      "sha256": "cb467375565a3e2ad91ee6d578a9ef65bc2964d206dd5bf932ab2e2fc5322642"
+    },
+    "BanditRL.OnlineLearning.Leader.slope_det_ratio": {
+      "header": "theorem slope_det_ratio {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (μ : ℝ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (slopeMatrix ρ μ g T).det / (slopeMatrix ρ μ g 0).det =\n      ∏ j, (1 + μ * (prefixFeatureGram_isHermitian g T).eigenvalues j / ρ)",
+      "sha256": "23ec3f84a751149ba99a7c72731ad11b1fdac871efa47eaf868618fe3f99275a"
+    },
+    "BanditRL.OnlineLearning.Leader.slope_log_spectrum": {
+      "header": "theorem slope_log_spectrum {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    Real.log ((slopeMatrix ρ μ g T).det / (slopeMatrix ρ μ g 0).det) =\n      ∑ j, Real.log (1 + μ * (prefixFeatureGram_isHermitian g T).eigenvalues j / ρ)",
+      "sha256": "83f8c0af3d7e5a3f6db1c1df60aea1db2cd789020475967218cbef6cc7c09575"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGramSpectrum.lean": "38f93316e21af27d59a285f2dc1394ce577ed4510d4fabd196b9eb7af917d050"
+  },
+  "blind_packet_sha256": "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba",
+  "packet_digests": [
+    "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba"
+  ],
+  "reviewed_statement": "theorem prefix_gram_psd {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (g : ℕ → ι → ℝ) (T : ℕ) : (prefixFeatureGram g T).PosSemidef\n\ntheorem shifted_spectrum_det {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ μ : ℝ) (M : Matrix ι ι ℝ) (hm : M.IsHermitian) :\n    (ρ • (1 : Matrix ι ι ℝ) + μ • M).det = ∏ j, (ρ + μ * hm.eigenvalues j)\n\ntheorem slope_det_ratio {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (μ : ℝ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (slopeMatrix ρ μ g T).det / (slopeMatrix ρ μ g 0).det =\n      ∏ j, (1 + μ * (prefixFeatureGram_isHermitian g T).eigenvalues j / ρ)\n\ntheorem slope_log_spectrum {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    Real.log ((slopeMatrix ρ μ g T).det / (slopeMatrix ρ μ g 0).det) =\n      ∑ j, Real.log (1 + μ * (prefixFeatureGram_isHermitian g T).eigenvalues j / ρ)",
+  "correspondence": "A singular Gram matrix is allowed. A positive initial term keeps the normalized factors positive for positive μ."
+}

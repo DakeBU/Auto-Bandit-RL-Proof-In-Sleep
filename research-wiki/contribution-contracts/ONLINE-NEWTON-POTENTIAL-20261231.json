@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-NEWTON-POTENTIAL-20261231",
+  "route": "online-learning/chapter-7/newton-potential",
+  "frontier_cell": "online-newton-potential",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.29 on printed pages 122 and 123, printed p. 122 / PDF p. 134",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=134"
+  },
+  "target": "Sum the charges at the updated inverses and recover the spectral bound for any vector sequence.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineNewtonPotential.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.updated_cost_sum",
+    "BanditRL.OnlineLearning.Leader.updated_log_bound",
+    "BanditRL.OnlineLearning.Leader.lemma_7_29",
+    "BanditRL.OnlineLearning.Leader.updated_norm_bound"
+  ],
+  "source_assumptions": [
+    "Take any finite sequence of real vectors with finitely many coordinates and positive parameters ρ and μ. Start from ρI and add μ times the current outer product at each step.",
+    "Subtracting a rank-one update identifies each cost. A scalar logarithm inequality gives the only inequality in the determinant calculation."
+  ],
+  "representation": [
+    "This lemma needs no loss assumptions or bound on the vectors. A bound for regret uses a separate comparison with the losses.",
+    "The bound can use the observed directions even when many eigenvalues vanish."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the existing positive regularized matrix and Gram matrix sums. Track the sign when removing an update, then express the final determinant through the eigenvalues of the unscaled sum."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.updated_cost_sum",
+      "BanditRL.OnlineLearning.Leader.updated_log_bound",
+      "BanditRL.OnlineLearning.Leader.lemma_7_29",
+      "BanditRL.OnlineLearning.Leader.updated_norm_bound"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.updated_cost_sum",
+      "BanditRL.OnlineLearning.Leader.updated_log_bound",
+      "BanditRL.OnlineLearning.Leader.lemma_7_29",
+      "BanditRL.OnlineLearning.Leader.updated_norm_bound"
+    ],
+    "known_consumers": [
+      "Tests.OnlineNewtonPotentialCanary.exact_sum_empty",
+      "Tests.OnlineNewtonPotentialCanary.exact_sum_plane",
+      "Tests.OnlineNewtonPotentialCanary.telescoping_cost_empty",
+      "Tests.OnlineNewtonPotentialCanary.telescoping_cost_plane",
+      "Tests.OnlineNewtonPotentialCanary.spectrum_bound_empty",
+      "Tests.OnlineNewtonPotentialCanary.spectrum_bound_plane",
+      "Tests.OnlineNewtonPotentialCanary.inverse_norm_empty",
+      "Tests.OnlineNewtonPotentialCanary.inverse_norm_plane"
+    ],
+    "planned_consumers": [
+      "Combine the squared norm bound with the loss comparison and estimate the spectral sum using the trace."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Treat the quadratic form inequality and the squared norm version separately so the exact source statement is visible."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-newton-potential",
+    "blind_decoder": "The independent reconstruction recovered unrestricted real vectors, a finite coordinate set, positive parameters and the inverse after each observation. The spectrum includes repeated eigenvalues. Packet SHA256 values 72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba",
+    "source_reviewer": "The source argument yields a bound on the sum of quadratic forms for any sequence. The squared matrix norm gives the same quantity. A dimension bound on regret requires further reasoning about the chosen slopes.",
+    "remaining_semantic_delta": "This lemma needs no loss assumptions or bound on the vectors. A bound for regret uses a separate comparison with the losses. The bound can use the observed directions even when many eigenvalues vanish."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The matrix in the inverse already contains the latest observation. Subtracting its outer product recovers the previous matrix and converts a quadratic form to a ratio of determinants.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.updated_cost_sum",
+      "BanditRL.OnlineLearning.Leader.updated_log_bound",
+      "BanditRL.OnlineLearning.Leader.lemma_7_29",
+      "BanditRL.OnlineLearning.Leader.updated_norm_bound"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does a sum of inverse costs reduce to one spectrum?",
+    "banditrlwiki": "no-change-with-reason: Start with a positive scalar identity and include the latest outer product before forming the inverse. The eigenvalues come from the unscaled Gram sum and are counted with multiplicity. No uniform bound on the vectors is needed.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "With no observations, the Gram sum is zero, the determinant ratio is one and both sides are zero.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineNewtonPotential",
+      "python -B -m unittest tools.test_book_registry",
+      "Why does the bound involve only the final Gram matrix when the inverse changes every round?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineNewtonPotential.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-newton-potential:72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba"
+      ],
+      "expected_information_gain": "Sum the charges at the updated inverses and recover the spectral bound for any vector sequence.",
+      "shared_verified_context_digest": "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Rearrange the determinant formula for one observation.",
+      "selection_reason": "Treat the quadratic form inequality and the squared norm version separately so the exact source statement is visible."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 7.29 on printed pages 122 and 123",
+        "Determinant ratios and the spectral sum",
+        "Quadratic models and their regret"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.updated_cost_sum",
+        "BanditRL.OnlineLearning.Leader.updated_log_bound",
+        "BanditRL.OnlineLearning.Leader.lemma_7_29",
+        "BanditRL.OnlineLearning.Leader.updated_norm_bound"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

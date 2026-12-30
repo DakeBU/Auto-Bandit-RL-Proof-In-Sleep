@@ -1183,3 +1183,7 @@ import Tests.OnlineONSMatrix
 import Tests.OnlineONSCurvature
 import Tests.OnlineONSDecisions
 import Tests.OnlineONSGuarantee
+import Tests.OnlineRankUpdate
+import Tests.OnlineUpdatedCharge
+import Tests.OnlineGramSpectrum
+import Tests.OnlineNewtonPotential

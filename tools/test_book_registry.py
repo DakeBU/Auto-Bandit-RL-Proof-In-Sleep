@@ -50,6 +50,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-newton-choice", "online-newton-path", "online-newton-stability", "online-newton-regret",
     "online-quartic-remainder", "online-quartic-witness", "online-direct-path", "online-direct-charge",
     "online-ons-matrix", "online-ons-curvature", "online-ons-decisions", "online-ons-guarantee",
+    "online-rank-update", "online-updated-charge", "online-gram-spectrum", "online-newton-potential",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7155,6 +7156,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-ons-guarantee", (
                 "ons_generate", "algorithm_7_6", "ons_matrix",
                 "ons_regret",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_onsspectrum_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-rank-update", (
+                "outer_identity_det", "det_add_outer", "det_remove_gram",
+                "slope_matrix_positive", "slopeMatrix",
+            )),
+            ("online-updated-charge", (
+                "slope_det_step", "updated_charge_identity", "updated_charge_range",
+                "updated_charge_log",
+            )),
+            ("online-gram-spectrum", (
+                "prefix_gram_psd", "shifted_spectrum_det", "slope_det_ratio",
+                "slope_log_spectrum",
+            )),
+            ("online-newton-potential", (
+                "updated_cost_sum", "updated_log_bound", "lemma_7_29",
+                "updated_norm_bound",
             )),
         ):
             chapter = "teaching:" + slug

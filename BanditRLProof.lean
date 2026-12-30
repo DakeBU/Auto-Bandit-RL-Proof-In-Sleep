@@ -1796,3 +1796,7 @@ import BanditRLProof.OnlineONSMatrix
 import BanditRLProof.OnlineONSCurvature
 import BanditRLProof.OnlineONSDecisions
 import BanditRLProof.OnlineONSGuarantee
+import BanditRLProof.OnlineRankUpdate
+import BanditRLProof.OnlineUpdatedCharge
+import BanditRLProof.OnlineGramSpectrum
+import BanditRLProof.OnlineNewtonPotential

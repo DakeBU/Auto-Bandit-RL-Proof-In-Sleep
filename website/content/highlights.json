@@ -69473,6 +69473,314 @@
         "BanditRL.OnlineLearning.Leader.ons_play",
         "BanditRL.OnlineLearning.Leader.equation_7_11"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.outer_identity_det",
+      "title": "Identity plus an outer product",
+      "chapter": "online-rank-update",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The determinant of the identity plus the outer product is one plus the inner product in reverse order.",
+      "math": "\\det(I+uv^\\top)=1+v^\\top u",
+      "intuition": "Exchange the row and column in the determinant identity for products.",
+      "why": "The determinant of the base matrix is multiplied by one plus a scalar. Choosing u = −μg and v = g subtracts a scaled outer product.",
+      "position": "Identity plus an outer product",
+      "proof_idea": "Exchange the row and column in the determinant identity for products.",
+      "lean_notes": "The vectors may be perpendicular.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.det_add_outer",
+      "title": "A general invertible base",
+      "chapter": "online-rank-update",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The determinant multiplier uses the inverse of B applied to the first vector.",
+      "math": "\\frac{\\det(B+uv^\\top)}{\\det B}=1+v^\\top B^{-1}u",
+      "intuition": "Factor out B and apply the identity case.",
+      "why": "The determinant of the base matrix is multiplied by one plus a scalar. Choosing u = −μg and v = g subtracts a scaled outer product.",
+      "position": "A general invertible base",
+      "proof_idea": "Factor out B and apply the identity case.",
+      "lean_notes": "The changed matrix need not have an inverse.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.outer_identity_det"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.det_remove_gram",
+      "title": "Subtract a scaled observation",
+      "chapter": "online-rank-update",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Removing a scaled outer product changes the plus sign in the determinant multiplier to a minus sign.",
+      "math": "\\frac{\\det(B-\\mu gg^\\top)}{\\det B}=1-\\mu g^\\top B^{-1}g",
+      "intuition": "Set u = −μg and v = g.",
+      "why": "The determinant of the base matrix is multiplied by one plus a scalar. Choosing u = −μg and v = g subtracts a scaled outer product.",
+      "position": "Subtract a scaled observation",
+      "proof_idea": "Set u = −μg and v = g.",
+      "lean_notes": "This algebraic identity allows either sign of the scale.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.det_add_outer",
+        "BanditRLProof.OFUL.rankOneGram"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.slope_matrix_positive",
+      "title": "Positive prefixes",
+      "chapter": "online-rank-update",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Each regularized prefix is positive definite.",
+      "math": "H_t=\\rho I+\\mu\\sum_{i<t}g_i g_i^\\top\\succ0",
+      "intuition": "Use the positive initial matrix and add positive semidefinite outer products.",
+      "why": "The determinant of the base matrix is multiplied by one plus a scalar. Choosing u = −μg and v = g subtracts a scaled outer product.",
+      "position": "Positive prefixes",
+      "proof_idea": "Use the positive initial matrix and add positive semidefinite outer products.",
+      "lean_notes": "The empty prefix gives the initial matrix.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.newton_positive",
+        "BanditRLProof.OFUL.rankOneGram_posSemidef"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.slope_det_step",
+      "title": "Remove the last observation",
+      "chapter": "online-updated-charge",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The previous determinant is the current determinant times one minus the scaled charge.",
+      "math": "D_t=D_{t+1}(1-\\mu q_t)",
+      "intuition": "Expand the new prefix and apply the formula for subtraction.",
+      "why": "The quadratic cost in the new inverse, multiplied by μ, equals one minus the ratio of the previous determinant to the new determinant. It is bounded by the increase in log determinant.",
+      "position": "Remove the last observation",
+      "proof_idea": "Expand the new prefix and apply the formula for subtraction.",
+      "lean_notes": "The base of the determinant formula includes the newest observation.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.det_remove_gram",
+        "BanditRL.OnlineLearning.Leader.slope_matrix_positive",
+        "BanditRL.OnlineLearning.Leader.newton_matrix_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.updated_charge_identity",
+      "title": "Solve for the charge",
+      "chapter": "online-updated-charge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The scaled charge is a difference from one given by the ratio of consecutive determinants.",
+      "math": "\\mu q_t=1-\\frac{D_t}{D_{t+1}}",
+      "intuition": "Divide by the new determinant and rearrange.",
+      "why": "The quadratic cost in the new inverse, multiplied by μ, equals one minus the ratio of the previous determinant to the new determinant. It is bounded by the increase in log determinant.",
+      "position": "Solve for the charge",
+      "proof_idea": "Divide by the new determinant and rearrange.",
+      "lean_notes": "Positivity justifies the division.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.slope_matrix_positive",
+        "BanditRL.OnlineLearning.Leader.slope_det_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.updated_charge_range",
+      "title": "A strict upper endpoint",
+      "chapter": "online-updated-charge",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The scaled charge is nonnegative and strictly less than one.",
+      "math": "0\\le\\mu q_t<1",
+      "intuition": "Use the positive inverse for the lower endpoint and the positive determinant ratio for the upper one.",
+      "why": "The quadratic cost in the new inverse, multiplied by μ, equals one minus the ratio of the previous determinant to the new determinant. It is bounded by the increase in log determinant.",
+      "position": "A strict upper endpoint",
+      "proof_idea": "Use the positive inverse for the lower endpoint and the positive determinant ratio for the upper one.",
+      "lean_notes": "The lower endpoint is attained for a zero vector.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.slope_matrix_positive",
+        "BanditRL.OnlineLearning.Leader.updated_charge_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.updated_charge_log",
+      "title": "One logarithmic increment",
+      "chapter": "online-updated-charge",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The scaled charge is at most the increase in the natural logarithm of the determinant.",
+      "math": "\\mu q_t\\le\\log D_{t+1}-\\log D_t",
+      "intuition": "Apply the tangent inequality to the positive ratio of the two determinants.",
+      "why": "The quadratic cost in the new inverse, multiplied by μ, equals one minus the ratio of the previous determinant to the new determinant. It is bounded by the increase in log determinant.",
+      "position": "One logarithmic increment",
+      "proof_idea": "Apply the tangent inequality to the positive ratio of the two determinants.",
+      "lean_notes": "Summing these differences cancels intermediate terms.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.slope_matrix_positive",
+        "BanditRL.OnlineLearning.Leader.updated_charge_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.prefix_gram_psd",
+      "title": "Nonnegative spectrum",
+      "chapter": "online-gram-spectrum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The unscaled sum of outer products is positive semidefinite.",
+      "math": "S=\\sum_{i<T}g_i g_i^\\top\\succeq0",
+      "intuition": "Use symmetry and nonnegativity of the quadratic form in every direction.",
+      "why": "The determinant ratio has one factor per eigenvalue σ of S. Each factor is 1 + μσ/ρ. Its logarithm contributes one term to the total.",
+      "position": "Nonnegative spectrum",
+      "proof_idea": "Use symmetry and nonnegativity of the quadratic form in every direction.",
+      "lean_notes": "A zero eigenvalue is allowed.",
+      "dependencies": [
+        "BanditRLProof.OFUL.prefixFeatureGram_isHermitian",
+        "BanditRLProof.OFUL.prefixFeatureGram_quadraticForm_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.shifted_spectrum_det",
+      "title": "Shifted determinant",
+      "chapter": "online-gram-spectrum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a symmetric matrix, scaling and adding a scalar identity changes every eigenvalue by the same affine map.",
+      "math": "\\det(\\rho I+\\mu M)=\\prod_j(\\rho+\\mu\\lambda_j(M))",
+      "intuition": "Conjugate a diagonal matrix by the orthogonal eigenvector matrix and evaluate its determinant.",
+      "why": "The determinant ratio has one factor per eigenvalue σ of S. Each factor is 1 + μσ/ρ. Its logarithm contributes one term to the total.",
+      "position": "Shifted determinant",
+      "proof_idea": "Conjugate a diagonal matrix by the orthogonal eigenvector matrix and evaluate its determinant.",
+      "lean_notes": "The eigenvalues may have any sign.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.slope_det_ratio",
+      "title": "Normalize the product",
+      "chapter": "online-gram-spectrum",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The determinant ratio splits into a product indexed by the original Gram eigenvalues.",
+      "math": "\\frac{D_T}{D_0}=\\prod_j(1+\\mu\\sigma_j/\\rho)",
+      "intuition": "Write the initial determinant as a product of identical factors and divide term by term.",
+      "why": "The determinant ratio has one factor per eigenvalue σ of S. Each factor is 1 + μσ/ρ. Its logarithm contributes one term to the total.",
+      "position": "Normalize the product",
+      "proof_idea": "Write the initial determinant as a product of identical factors and divide term by term.",
+      "lean_notes": "The scale μ may have either sign in this identity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.shifted_spectrum_det",
+        "BanditRLProof.OFUL.prefixFeatureGram_isHermitian"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.slope_log_spectrum",
+      "title": "Logarithm of the ratio",
+      "chapter": "online-gram-spectrum",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The logarithm of the determinant ratio equals the sum of the logarithms of the positive normalized factors.",
+      "math": "\\log\\frac{D_T}{D_0}=\\sum_j\\log(1+\\mu\\sigma_j/\\rho)",
+      "intuition": "Combine the product formula with nonnegative eigenvalues.",
+      "why": "The determinant ratio has one factor per eigenvalue σ of S. Each factor is 1 + μσ/ρ. Its logarithm contributes one term to the total.",
+      "position": "Logarithm of the ratio",
+      "proof_idea": "Combine the product formula with nonnegative eigenvalues.",
+      "lean_notes": "The same eigenvalue may occur several times.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.prefix_gram_psd",
+        "BanditRL.OnlineLearning.Leader.slope_det_ratio"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.updated_cost_sum",
+      "title": "Exact cost over a prefix",
+      "chapter": "online-newton-potential",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The sum of the quadratic forms equals the sum of the determinant corrections divided by μ.",
+      "math": "Q=\\frac1\\mu\\sum_{i<T}(1-D_i/D_{i+1})",
+      "intuition": "Apply the ratio identity to each index and divide by μ.",
+      "why": "The sum of the quadratic forms in the updated inverses is bounded by a sum of logarithms divided by μ. Each logarithm uses one eigenvalue of the unscaled sum of outer products.",
+      "position": "Exact cost over a prefix",
+      "proof_idea": "Apply the ratio identity to each index and divide by μ.",
+      "lean_notes": "No logarithm is used in this equality.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.updated_charge_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.updated_log_bound",
+      "title": "Cancel the intermediate logarithms",
+      "chapter": "online-newton-potential",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The sum is bounded by the logarithm of the final to initial determinant ratio divided by μ.",
+      "math": "Q\\le\\frac1\\mu\\log(D_T/D_0)",
+      "intuition": "Sum the single-round inequalities and cancel the internal logarithms.",
+      "why": "The sum of the quadratic forms in the updated inverses is bounded by a sum of logarithms divided by μ. Each logarithm uses one eigenvalue of the unscaled sum of outer products.",
+      "position": "Cancel the intermediate logarithms",
+      "proof_idea": "Sum the single-round inequalities and cancel the internal logarithms.",
+      "lean_notes": "The initial determinant accounts for every coordinate.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.slope_matrix_positive",
+        "BanditRL.OnlineLearning.Leader.updated_charge_log"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.lemma_7_29",
+      "title": "Lemma 7.29 for arbitrary vectors",
+      "chapter": "online-newton-potential",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The total cost in the updated inverses is at most the sum of the spectral logarithms divided by μ.",
+      "math": "Q\\le\\frac1\\mu\\sum_j\\log(1+\\mu\\sigma_j/\\rho)",
+      "intuition": "Replace the logarithm of the determinant ratio by its exact spectral expression.",
+      "why": "The sum of the quadratic forms in the updated inverses is bounded by a sum of logarithms divided by μ. Each logarithm uses one eigenvalue of the unscaled sum of outer products.",
+      "position": "Lemma 7.29 for arbitrary vectors",
+      "proof_idea": "Replace the logarithm of the determinant ratio by its exact spectral expression.",
+      "lean_notes": "Count repeated eigenvalues and use the unscaled Gram sum.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.slope_log_spectrum",
+        "BanditRL.OnlineLearning.Leader.updated_log_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.updated_norm_bound",
+      "title": "Squared norm form",
+      "chapter": "online-newton-potential",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The same spectral bound holds for the sum of the squared matrix norms of the observations.",
+      "math": "\\sum_{i<T}\\lVert g_i\\rVert_{H_{i+1}^{-1}}^2\\le\\frac1\\mu\\sum_j\\log(1+\\mu\\sigma_j/\\rho)",
+      "intuition": "Square the matrix norm using positivity of the inverse and apply the quadratic form bound.",
+      "why": "The sum of the quadratic forms in the updated inverses is bounded by a sum of logarithms divided by μ. Each logarithm uses one eigenvalue of the unscaled sum of outer products.",
+      "position": "Squared norm form",
+      "proof_idea": "Square the matrix norm using positivity of the inverse and apply the quadratic form bound.",
+      "lean_notes": "This is the expression needed for the online Newton step.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeMatrix",
+        "BanditRL.OnlineLearning.Leader.slope_matrix_positive",
+        "BanditRL.OnlineLearning.Leader.lemma_7_29"
+      ]
     }
   ]
 }

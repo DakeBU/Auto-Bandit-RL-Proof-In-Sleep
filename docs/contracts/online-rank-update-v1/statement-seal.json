@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.29 on printed pages 122 and 123, printed p. 122 / PDF p. 134",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=134"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Work with finite real square matrices. For the general formula, assume the starting matrix B is invertible. The two vectors u and v may differ.",
+    "First interchange a column and a row in the identity for the determinant of the identity plus a product. This reduces the calculation to dimension one."
+  ],
+  "representation": [
+    "A positive initial term ensures that the accumulated matrix is invertible for nonnegative update weights.",
+    "The determinant identity works even when the outer product has no basis of eigenvectors."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.outer_identity_det": {
+      "header": "theorem outer_identity_det {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (u v : ι → ℝ) : ((1 : Matrix ι ι ℝ) + vecMulVec u v).det = 1 + v ⬝ᵥ u",
+      "sha256": "1b23b075f722e2d081f09b7cfbf563efcbe7262eb4fffe89497be90b29aa3dd5"
+    },
+    "BanditRL.OnlineLearning.Leader.det_add_outer": {
+      "header": "theorem det_add_outer {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (B : Matrix ι ι ℝ) (hB : IsUnit B.det) (u v : ι → ℝ) :\n    (B + vecMulVec u v).det = B.det * (1 + v ⬝ᵥ B⁻¹.mulVec u)",
+      "sha256": "9d341b000420087f5bd61549d0671c992f0e495291dd1ba40c250e35629574be"
+    },
+    "BanditRL.OnlineLearning.Leader.det_remove_gram": {
+      "header": "theorem det_remove_gram {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (B : Matrix ι ι ℝ) (hB : IsUnit B.det) (μ : ℝ) (u : ι → ℝ) :\n    (B - μ • rankOneGram u).det = B.det * (1 - μ * (u ⬝ᵥ B⁻¹.mulVec u))",
+      "sha256": "d77595cd29a6d467832872bb6b639ca5eb77f6ae49fd15615f4c173ed0411f83"
+    },
+    "BanditRL.OnlineLearning.Leader.slope_matrix_positive": {
+      "header": "theorem slope_matrix_positive {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 ≤ μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    (slopeMatrix ρ μ g t).PosDef",
+      "sha256": "eebfe8459f3b8f59760a4efe0767a4250a534d4379b4841918d38dbf45dcd446"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRankUpdate.lean": "33b3a4198774df142a350a2af7df51ceacf4e64d534e9e179d1de97abc31a0c8"
+  },
+  "blind_packet_sha256": "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba",
+  "packet_digests": [
+    "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba"
+  ],
+  "reviewed_statement": "theorem outer_identity_det {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (u v : ι → ℝ) : ((1 : Matrix ι ι ℝ) + vecMulVec u v).det = 1 + v ⬝ᵥ u\n\ntheorem det_add_outer {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (B : Matrix ι ι ℝ) (hB : IsUnit B.det) (u v : ι → ℝ) :\n    (B + vecMulVec u v).det = B.det * (1 + v ⬝ᵥ B⁻¹.mulVec u)\n\ntheorem det_remove_gram {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (B : Matrix ι ι ℝ) (hB : IsUnit B.det) (μ : ℝ) (u : ι → ℝ) :\n    (B - μ • rankOneGram u).det = B.det * (1 - μ * (u ⬝ᵥ B⁻¹.mulVec u))\n\ntheorem slope_matrix_positive {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 ≤ μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    (slopeMatrix ρ μ g t).PosDef",
+  "correspondence": "The base matrix must be invertible in the general formula. The changed matrix may be singular."
+}
