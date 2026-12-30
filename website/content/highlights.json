@@ -69165,6 +69165,314 @@
         "BanditRL.OnlineLearning.Leader.quarticFeedback",
         "BanditRL.OnlineLearning.Leader.quarticLocal"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_psd",
+      "title": "A nonnegative quadratic form",
+      "chapter": "online-ons-matrix",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Scaling the outer product by a nonnegative parameter preserves positive semidefiniteness.",
+      "math": "\\mu gg^\\top\\succeq0",
+      "intuition": "Use positivity of the shared Gram matrix and then scale it.",
+      "why": "The squared size of a displacement under the update is μ times its squared inner product with g. The update can vanish along many directions.",
+      "position": "A nonnegative quadratic form",
+      "proof_idea": "Use positivity of the shared Gram matrix and then scale it.",
+      "lean_notes": "The slope may vanish.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.onsIncrement",
+        "BanditRLProof.OFUL.rankOneGram_posSemidef"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_square",
+      "title": "Projection identity",
+      "chapter": "online-ons-matrix",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The squared size is exactly the scaled squared projection.",
+      "math": "q_A(z)^2=\\mu\\langle g,z\\rangle^2",
+      "intuition": "Evaluate the Gram form and translate the coordinate sum to the inner product.",
+      "why": "The squared size of a displacement under the update is μ times its squared inner product with g. The update can vanish along many directions.",
+      "position": "Projection identity",
+      "proof_idea": "Evaluate the Gram form and translate the coordinate sum to the inner product.",
+      "lean_notes": "No dimension lower bound is needed.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ons_psd",
+        "BanditRL.OnlineLearning.Leader.semidefinite_square",
+        "BanditRLProof.OFUL.rankOneGram_quadraticForm_eq_sq"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_zero_direction",
+      "title": "Zero directions",
+      "chapter": "online-ons-matrix",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For positive μ, the zero directions are exactly the vectors orthogonal to g.",
+      "math": "q_A(z)=0\\iff\\langle g,z\\rangle=0",
+      "intuition": "Apply the projection identity and cancel the positive factor.",
+      "why": "The squared size of a displacement under the update is μ times its squared inner product with g. The update can vanish along many directions.",
+      "position": "Zero directions",
+      "proof_idea": "Apply the projection identity and cancel the positive factor.",
+      "lean_notes": "A zero slope makes every direction orthogonal.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ons_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_model",
+      "title": "The printed model",
+      "chapter": "online-ons-matrix",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The centered matrix model equals the linear score plus the directional quadratic.",
+      "math": "m(z)=\\langle g,z\\rangle+\\tfrac{\\mu}{2}\\langle g,z-x\\rangle^2",
+      "intuition": "Reverse the displacement inside the square and use the projection identity.",
+      "why": "The squared size of a displacement under the update is μ times its squared inner product with g. The update can vanish along many directions.",
+      "position": "The printed model",
+      "proof_idea": "Reverse the displacement inside the square and use the projection identity.",
+      "lean_notes": "The formula also holds at μ equal to zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ons_square",
+        "BanditRL.OnlineLearning.Leader.semidefinite_reverse"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_gap",
+      "title": "The right side as a model gap",
+      "chapter": "online-ons-curvature",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The difference of the two model values is exactly the linear score difference less the directional square cost.",
+      "math": "m(x)-m(u)=a-\\tfrac{\\mu}{2}a^2",
+      "intuition": "Expand the centered model at both points.",
+      "why": "The lower bound is tested at every feasible center, against every feasible target and for every supporting slope at the center. This is stronger than checking the observed trajectory.",
+      "position": "The right side as a model gap",
+      "proof_idea": "Expand the centered model at both points.",
+      "lean_notes": "This is an identity for arbitrary points and slopes.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ons_model"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.equation_7_12",
+      "title": "An equivalent matrix test",
+      "chapter": "online-ons-curvature",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Equation (7.12) is equivalent to the local bound L with matrix μggᵀ for each feasible center and every global support there.",
+      "math": "C(\\mu)\\iff\\forall(x,g)\\in P,\\ L(x,g)",
+      "intuition": "Apply the local equivalence for each support and substitute the gap identity.",
+      "why": "The lower bound is tested at every feasible center, against every feasible target and for every supporting slope at the center. This is stronger than checking the observed trajectory.",
+      "position": "An equivalent matrix test",
+      "proof_idea": "Apply the local equivalence for each support and substitute the gap identity.",
+      "lean_notes": "Properness and available supports make the loss values finite.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.directionalGrowth",
+        "BanditRL.OnlineLearning.Leader.ons_gap",
+        "BanditRL.OnlineLearning.Leader.ons_psd",
+        "BanditRL.OnlineLearning.Leader.equation_7_10"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.directional_smaller",
+      "title": "Decrease the coefficient",
+      "chapter": "online-ons-curvature",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any smaller coefficient preserves the real inequality.",
+      "math": "\\nu\\le\\mu\\ \\Longrightarrow\\ C(\\mu)\\Rightarrow C(\\nu)",
+      "intuition": "The projected square is nonnegative.",
+      "why": "The lower bound is tested at every feasible center, against every feasible target and for every supporting slope at the center. This is stronger than checking the observed trajectory.",
+      "position": "Decrease the coefficient",
+      "proof_idea": "The projected square is nonnegative.",
+      "lean_notes": "This algebraic implication also allows nonpositive parameters.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.directionalGrowth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.directional_pair",
+      "title": "Use both orientations",
+      "chapter": "online-ons-curvature",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The two squared projections are controlled by the support difference paired with the displacement.",
+      "math": "\\tfrac{\\mu}{2}(a^2+b^2)\\le a-b",
+      "intuition": "Add the two inequalities and reverse the displacement for the second one.",
+      "why": "The lower bound is tested at every feasible center, against every feasible target and for every supporting slope at the center. This is stronger than checking the observed trajectory.",
+      "position": "Use both orientations",
+      "proof_idea": "Add the two inequalities and reverse the displacement for the second one.",
+      "lean_notes": "The algebraic implication uses the real inequality directly.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.directionalGrowth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_objective",
+      "title": "Prefix identity",
+      "chapter": "online-ons-decisions",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The directional objective is the regularized matrix prefix as a function on the entire space.",
+      "math": "Q_t=F_t",
+      "intuition": "Replace each past model by its projection formula.",
+      "why": "Before predicting at time t, minimize the penalty plus the models built from indices strictly below t. The positive penalty makes the minimizer unique.",
+      "position": "Prefix identity",
+      "proof_idea": "Replace each past model by its projection formula.",
+      "lean_notes": "This identity does not need positive ρ.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.onsPrefix",
+        "BanditRL.OnlineLearning.Leader.ons_model",
+        "BanditRL.OnlineLearning.Leader.newtonPrefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_play",
+      "title": "Exactly the same choices",
+      "chapter": "online-ons-decisions",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The directional decisions agree exactly with the shared rule for the corresponding matrix models.",
+      "math": "\\forall t<T:\\ x_t\\in\\arg\\min_{V}Q_t",
+      "intuition": "Apply the prefix identity at each required time and translate the feasible minimizers.",
+      "why": "Before predicting at time t, minimize the penalty plus the models built from indices strictly below t. The positive penalty makes the minimizer unique.",
+      "position": "Exactly the same choices",
+      "proof_idea": "Apply the prefix identity at each required time and translate the feasible minimizers.",
+      "lean_notes": "This is an equivalence of decision rules.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.onsDecisions",
+        "BanditRL.OnlineLearning.Leader.ons_objective",
+        "BanditRL.OnlineLearning.Leader.newton_choices"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_argmin",
+      "title": "A unique decision",
+      "chapter": "online-ons-decisions",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For every fixed history there is exactly one feasible minimizer.",
+      "math": "\\exists!z\\in V:\\ Q_t(z)=\\min_V Q_t",
+      "intuition": "Combine positive semidefiniteness of the increments with the shared minimizer theorem.",
+      "why": "Before predicting at time t, minimize the penalty plus the models built from indices strictly below t. The positive penalty makes the minimizer unique.",
+      "position": "A unique decision",
+      "proof_idea": "Combine positive semidefiniteness of the increments with the shared minimizer theorem.",
+      "lean_notes": "No compactness assumption is required.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ons_objective",
+        "BanditRL.OnlineLearning.Leader.ons_psd",
+        "BanditRL.OnlineLearning.Leader.newton_argmin"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_causal",
+      "title": "Only the strict past matters",
+      "chapter": "online-ons-decisions",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Histories that agree at all earlier indices give identical objective functions.",
+      "math": "Q_t^{x,g}=Q_t^{y,k}",
+      "intuition": "Equal past slopes give the same outer products. Apply the history identity.",
+      "why": "Before predicting at time t, minimize the penalty plus the models built from indices strictly below t. The positive penalty makes the minimizer unique.",
+      "position": "Only the strict past matters",
+      "proof_idea": "Equal past slopes give the same outer products. Apply the history identity.",
+      "lean_notes": "Uniqueness of the prediction uses the preceding minimizer theorem.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ons_objective",
+        "BanditRL.OnlineLearning.Leader.newton_causal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_generate",
+      "title": "Generate decisions",
+      "chapter": "online-ons-guarantee",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any given pointwise feedback maps there is a decision path whose slopes are the maps evaluated at its own predictions.",
+      "math": "g_i=G_i(x_i)\\quad(i<T)",
+      "intuition": "Apply the existing generation theorem with the outer product of the supplied slope.",
+      "why": "A legal trajectory exists before imposing a curvature condition on the losses. If Equation (7.12) holds, every legal trajectory satisfies the inverse bound above Lemma 7.29.",
+      "position": "Generate decisions",
+      "proof_idea": "Apply the existing generation theorem with the outer product of the supplied slope.",
+      "lean_notes": "Arbitrary feedback need not support a loss.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ons_play",
+        "BanditRL.OnlineLearning.Leader.ons_psd",
+        "BanditRL.OnlineLearning.Leader.newton_generate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.algorithm_7_6",
+      "title": "Existence for Algorithm 7.6",
+      "chapter": "online-ons-guarantee",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A legal trajectory exists. Its realized losses are finite and its chosen slopes support the respective losses.",
+      "math": "f_i(x_i)\\in\\mathbb R,\\quad g_i\\in\\partial f_i(x_i)",
+      "intuition": "Choose a support at every feasible input before applying the trajectory theorem.",
+      "why": "A legal trajectory exists before imposing a curvature condition on the losses. If Equation (7.12) holds, every legal trajectory satisfies the inverse bound above Lemma 7.29.",
+      "position": "Existence for Algorithm 7.6",
+      "proof_idea": "Choose a support at every feasible input before applying the trajectory theorem.",
+      "lean_notes": "This proves existence without a numerical optimization method or a curvature requirement on the losses.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.ons_generate",
+        "BanditRL.OnlineLearning.Leader.onsDecisions"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_matrix",
+      "title": "The cumulative matrix",
+      "chapter": "online-ons-guarantee",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The matrix before round t is a regularized sum of slope outer products.",
+      "math": "S_t=\\rho I+\\mu\\sum_{i<t}g_i g_i^\\top",
+      "intuition": "Move the common parameter out of the sum.",
+      "why": "A legal trajectory exists before imposing a curvature condition on the losses. If Equation (7.12) holds, every legal trajectory satisfies the inverse bound above Lemma 7.29.",
+      "position": "The cumulative matrix",
+      "proof_idea": "Move the common parameter out of the sum.",
+      "lean_notes": "The identity itself is algebraic. Positivity is needed for the guarantee.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newtonMatrix",
+        "BanditRL.OnlineLearning.Leader.onsIncrement"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_regret",
+      "title": "The bound above Lemma 7.29",
+      "chapter": "online-ons-guarantee",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "For every legal run, the true regret against each feasible comparator is bounded by its excess penalty plus all updated inverse charges.",
+      "math": "R_T(f;u)\\le\\psi(u)-b+\\sum_{i<T}c_i",
+      "intuition": "Use the directional equivalence at the observed supports and apply Equation (7.11).",
+      "why": "A legal trajectory exists before imposing a curvature condition on the losses. If Equation (7.12) holds, every legal trajectory satisfies the inverse bound above Lemma 7.29.",
+      "position": "The bound above Lemma 7.29",
+      "proof_idea": "Use the directional equivalence at the observed supports and apply Equation (7.11).",
+      "lean_notes": "The same attained minimum works for all comparators, including at horizon zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.equation_7_12",
+        "BanditRL.OnlineLearning.Leader.ons_play",
+        "BanditRL.OnlineLearning.Leader.equation_7_11"
+      ]
     }
   ]
 }

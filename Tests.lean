@@ -1179,3 +1179,7 @@ import Tests.OnlineQuarticRemainder
 import Tests.OnlineQuarticWitness
 import Tests.OnlineDirectPath
 import Tests.OnlineDirectCharge
+import Tests.OnlineONSMatrix
+import Tests.OnlineONSCurvature
+import Tests.OnlineONSDecisions
+import Tests.OnlineONSGuarantee

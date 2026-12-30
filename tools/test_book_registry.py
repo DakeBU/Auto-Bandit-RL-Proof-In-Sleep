@@ -49,6 +49,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-local-matrix", "online-matrix-surrogate", "online-newton-geometry", "online-newton-prefix",
     "online-newton-choice", "online-newton-path", "online-newton-stability", "online-newton-regret",
     "online-quartic-remainder", "online-quartic-witness", "online-direct-path", "online-direct-charge",
+    "online-ons-matrix", "online-ons-curvature", "online-ons-decisions", "online-ons-guarantee",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7125,6 +7126,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-direct-charge", (
                 "direct_pair_regret", "direct_pair_charge", "direct_pair_obstruction",
                 "model_pair_check", "scalarInverseCharge",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_onsdirection_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-ons-matrix", (
+                "ons_psd", "ons_square", "ons_zero_direction",
+                "ons_model", "onsIncrement",
+            )),
+            ("online-ons-curvature", (
+                "ons_gap", "equation_7_12", "directional_smaller",
+                "directional_pair", "directionalGrowth",
+            )),
+            ("online-ons-decisions", (
+                "ons_objective", "ons_play", "ons_argmin",
+                "ons_causal", "onsPrefix", "onsDecisions",
+            )),
+            ("online-ons-guarantee", (
+                "ons_generate", "algorithm_7_6", "ons_matrix",
+                "ons_regret",
             )),
         ):
             chapter = "teaching:" + slug

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.6 and Equation (7.12) on printed page 122, printed p. 122 / PDF p. 134",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=134"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On a nonempty closed convex set, regularize by ρ times half the squared Euclidean norm and use the directional models with μ positive. Each loss is proper and has a global support at every feasible point.",
+    "First generate predictions from arbitrary pointwise feedback rules. Existence of supports allows such rules to be chosen for the actual losses."
+  ],
+  "representation": [
+    "This estimate ends at the sum of inverse charges. A separate determinant argument is required for the logarithmic bound.",
+    "When the origin is infeasible the minimum penalty can be positive. It must be subtracted to recover the printed estimate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.ons_generate": {
+      "header": "theorem ons_generate {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (G : ℕ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (T : ℕ) :\n    ∃ x, onsDecisions V ρ μ x (fun i => G i (x i)) T",
+      "sha256": "8c681e9a6310fd4cfe4b973111ae65324f84c389790722f5f13f440766d67206"
+    },
+    "BanditRL.OnlineLearning.Leader.algorithm_7_6": {
+      "header": "theorem algorithm_7_6 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty) :\n    ∃ x g, onsDecisions V ρ μ x g T ∧ ∀ i < T,\n      (∃ r : ℝ, f i (x i) = r) ∧ g i ∈ SourceSubdifferential (f i) (x i)",
+      "sha256": "6454002d5fe65b09ce5545448367bf4bf61c880aa0f4237b11331ec2312c06fa"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_matrix": {
+      "header": "theorem ons_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ μ : ℝ) (g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) :\n    newtonMatrix ρ (fun i => onsIncrement μ (g i)) t =\n      ρ • (1 : Matrix ι ι ℝ) + μ • ∑ i ∈ range t, rankOneGram (g i).ofLp",
+      "sha256": "f44c453e2f0eef48b73d1771b8c1b7b44f26486b30c425a388af242b2170439c"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_regret": {
+      "header": "theorem ons_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hx : onsDecisions V ρ μ x g T) (hg : ∀ i < T, g i ∈ SourceSubdifferential (f i) (x i)) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        newtonPenalty ρ u - b + 1/2 * ∑ i ∈ range T,\n          matrixNorm (newtonMatrix ρ (fun i => onsIncrement μ (g i)) (i+1))⁻¹ (g i)^2",
+      "sha256": "757f061d30830fb5da1fd0dea7de7b7b61c947cd471a23202261d342ac884eba"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineONSGuarantee.lean": "99310e75bf8a97c186aff9f58f3f5e06d6bd5b48632fe9bf0e834c0513ac3bdb"
+  },
+  "blind_packet_sha256": "e40185ad42ae3a8c4f9752dd5cb2c13391d4d44b09223a4727eb5f6a06756d6f",
+  "packet_digests": [
+    "e40185ad42ae3a8c4f9752dd5cb2c13391d4d44b09223a4727eb5f6a06756d6f"
+  ],
+  "reviewed_statement": "theorem ons_generate {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (G : ℕ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (T : ℕ) :\n    ∃ x, onsDecisions V ρ μ x (fun i => G i (x i)) T\n\ntheorem algorithm_7_6 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty) :\n    ∃ x g, onsDecisions V ρ μ x g T ∧ ∀ i < T,\n      (∃ r : ℝ, f i (x i) = r) ∧ g i ∈ SourceSubdifferential (f i) (x i)\n\ntheorem ons_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ μ : ℝ) (g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) :\n    newtonMatrix ρ (fun i => onsIncrement μ (g i)) t =\n      ρ • (1 : Matrix ι ι ℝ) + μ • ∑ i ∈ range t, rankOneGram (g i).ofLp\n\ntheorem ons_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hx : onsDecisions V ρ μ x g T) (hg : ∀ i < T, g i ∈ SourceSubdifferential (f i) (x i)) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        newtonPenalty ρ u - b + 1/2 * ∑ i ∈ range T,\n          matrixNorm (newtonMatrix ρ (fun i => onsIncrement μ (g i)) (i+1))⁻¹ (g i)^2",
+  "correspondence": "Changing the comparator changes the initial penalty difference. At four thirds the regret is 5/18 and the upper bound is 587/1044."
+}

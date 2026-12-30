@@ -1792,3 +1792,7 @@ import BanditRLProof.OnlineQuarticRemainder
 import BanditRLProof.OnlineQuarticWitness
 import BanditRLProof.OnlineDirectPath
 import BanditRLProof.OnlineDirectCharge
+import BanditRLProof.OnlineONSMatrix
+import BanditRLProof.OnlineONSCurvature
+import BanditRLProof.OnlineONSDecisions
+import BanditRLProof.OnlineONSGuarantee

@@ -202851,6 +202851,898 @@
           "sections": "Curvature and the stability estimate"
         }
       ]
+    },
+    {
+      "slug": "online-ons-matrix",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.6 and Equation (7.12) on printed page 122"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Observed slope, including the possibility of zero."
+        },
+        {
+          "term": "A",
+          "meaning": "Scaled outer product μggᵀ."
+        },
+        {
+          "term": "q_A(z)",
+          "meaning": "Square root of the quadratic form of A at z."
+        },
+        {
+          "term": "m(z)",
+          "meaning": "Linear score at z plus half the squared size of z−x."
+        }
+      ],
+      "algorithm": {
+        "title": "Measure a displacement using one projection",
+        "kind": "A rank-one quadratic",
+        "steps": [
+          {
+            "title": "Form the matrix",
+            "detail": "Multiply the outer product by the curvature parameter.",
+            "math": "A=\\mu gg^\\top",
+            "fallback": "This operation uses only the observed slope."
+          },
+          {
+            "title": "Project the displacement",
+            "detail": "Take the inner product before squaring.",
+            "math": "s=\\langle g,z-x\\rangle",
+            "fallback": "Its sign will disappear from the quadratic term."
+          },
+          {
+            "title": "Add the linear score",
+            "detail": "Keep the linear score at the candidate point.",
+            "math": "m(z)=\\langle g,z\\rangle+\\tfrac{\\mu}{2}s^2",
+            "fallback": "Only the quadratic term is centered at the prediction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.ons_psd",
+        "BanditRL.OnlineLearning.Leader.ons_square",
+        "BanditRL.OnlineLearning.Leader.ons_zero_direction",
+        "BanditRL.OnlineLearning.Leader.ons_model"
+      ],
+      "source_theorems": [
+        {
+          "label": "A nonnegative quadratic form",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "\\mu gg^\\top\\succeq0",
+          "fallback": "Scaling the outer product by a nonnegative parameter preserves positive semidefiniteness.",
+          "plain": "Scaling the outer product by a nonnegative parameter preserves positive semidefiniteness.",
+          "relationship": "Use positivity of the shared Gram matrix and then scale it.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a real Euclidean space with finitely many coordinates. Let g be a slope at the current prediction x, and multiply its outer product by a nonnegative scalar μ.",
+            "assumptions": "Take an arbitrary real Euclidean slope.",
+            "parameters": "Require μ to be nonnegative.",
+            "guarantee": "Scaling the outer product by a nonnegative parameter preserves positive semidefiniteness.",
+            "evaluation": "When can a nonzero displacement have zero quadratic cost?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The slope may vanish."
+          }
+        },
+        {
+          "label": "Projection identity",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "q_A(z)^2=\\mu\\langle g,z\\rangle^2",
+          "fallback": "The squared size is exactly the scaled squared projection.",
+          "plain": "The squared size is exactly the scaled squared projection.",
+          "relationship": "Evaluate the Gram form and translate the coordinate sum to the inner product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a real Euclidean space with finitely many coordinates. Let g be a slope at the current prediction x, and multiply its outer product by a nonnegative scalar μ.",
+            "assumptions": "Use any slope and displacement.",
+            "parameters": "Require μ to be nonnegative.",
+            "guarantee": "The squared size is exactly the scaled squared projection.",
+            "evaluation": "When can a nonzero displacement have zero quadratic cost?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No dimension lower bound is needed."
+          }
+        },
+        {
+          "label": "Zero directions",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "q_A(z)=0\\iff\\langle g,z\\rangle=0",
+          "fallback": "For positive μ, the zero directions are exactly the vectors orthogonal to g.",
+          "plain": "For positive μ, the zero directions are exactly the vectors orthogonal to g.",
+          "relationship": "Apply the projection identity and cancel the positive factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a real Euclidean space with finitely many coordinates. Let g be a slope at the current prediction x, and multiply its outer product by a nonnegative scalar μ.",
+            "assumptions": "Use any slope and displacement.",
+            "parameters": "Require positive μ.",
+            "guarantee": "For positive μ, the zero directions are exactly the vectors orthogonal to g.",
+            "evaluation": "When can a nonzero displacement have zero quadratic cost?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero slope makes every direction orthogonal."
+          }
+        },
+        {
+          "label": "The printed model",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "m(z)=\\langle g,z\\rangle+\\tfrac{\\mu}{2}\\langle g,z-x\\rangle^2",
+          "fallback": "The centered matrix model equals the linear score plus the directional quadratic.",
+          "plain": "The centered matrix model equals the linear score plus the directional quadratic.",
+          "relationship": "Reverse the displacement inside the square and use the projection identity.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a real Euclidean space with finitely many coordinates. Let g be a slope at the current prediction x, and multiply its outer product by a nonnegative scalar μ.",
+            "assumptions": "Fix a center, slope and evaluation point.",
+            "parameters": "Use nonnegative μ, positive in Algorithm 7.6.",
+            "guarantee": "The centered matrix model equals the linear score plus the directional quadratic.",
+            "evaluation": "When can a nonzero displacement have zero quadratic cost?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula also holds at μ equal to zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A slope and its perpendicular",
+        "intro": "In two dimensions use g=(1,2) and μ=3. Compare the two displacements (2,−1) and (1,0).",
+        "steps": [
+          {
+            "title": "Compute the update",
+            "detail": "Multiply the four entries of the outer product by three.",
+            "math": "A=\\begin{pmatrix}3&6\\\\6&12\\end{pmatrix}",
+            "fallback": "The second row is twice the first."
+          },
+          {
+            "title": "Move across the slope",
+            "detail": "The signed projection is zero.",
+            "math": "q_A(2,-1)^2=3(2-2)^2=0",
+            "fallback": "The displacement is nonzero."
+          },
+          {
+            "title": "Move along the first coordinate",
+            "detail": "The inner product with the slope is one.",
+            "math": "q_A(1,0)^2=3",
+            "fallback": "The cost depends on alignment with the slope."
+          }
+        ],
+        "takeaway": "A single observation can leave part of the space completely unmeasured.",
+        "boundary": "When μ is zero the update vanishes in every direction. The equivalence with orthogonality needs positive μ."
+      },
+      "proof_bridge": {
+        "title": "From the outer product to the model",
+        "summary": "The shared Gram matrix identity gives the quadratic form as a square. Multiplication by μ preserves nonnegativity.",
+        "steps": [
+          {
+            "title": "Expand the product",
+            "detail": "The two scalar factors agree.",
+            "math": "z^\\top Az=\\mu(g^\\top z)^2",
+            "fallback": "Both sides use the ordinary real inner product."
+          },
+          {
+            "title": "Remove the square root",
+            "detail": "Nonnegativity allows the norm expression to be squared.",
+            "math": "q_A(z)^2=z^\\top Az",
+            "fallback": "The argument needs no inverse of A."
+          },
+          {
+            "title": "Reverse the displacement",
+            "detail": "The projection changes sign only.",
+            "math": "(g^\\top(x-z))^2=(g^\\top(z-x))^2",
+            "fallback": "This matches the orientation used in the printed update."
+          }
+        ],
+        "boundary": "The outer product alone can be singular. A positive initial term guarantees invertibility at every prefix, including the empty one."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "The local quadratic lower bound and the model estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "Stability for the regularized leader"
+        }
+      ]
+    },
+    {
+      "slug": "online-ons-curvature",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.6 and Equation (7.12) on printed page 122"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Inner product of a support g at x with x−u."
+        },
+        {
+          "term": "C(μ)",
+          "meaning": "The condition f(x)−f(u) ≤ a−μa²/2 for all feasible pairs and all supports at x."
+        },
+        {
+          "term": "m",
+          "meaning": "The model centered at x for the selected g."
+        },
+        {
+          "term": "b",
+          "meaning": "Inner product of a support at u with the same displacement x−u."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the quantifiers in order",
+        "kind": "Every feasible pair and every slope",
+        "steps": [
+          {
+            "title": "Select a center and target",
+            "detail": "Allow any two members of the feasible set.",
+            "math": "x,u\\in V",
+            "fallback": "Equal points are allowed."
+          },
+          {
+            "title": "Range over the supports",
+            "detail": "Choose any full-space supporting slope at x.",
+            "math": "g\\in\\partial f(x)",
+            "fallback": "The set of slopes can contain multiple elements."
+          },
+          {
+            "title": "Compare the values",
+            "detail": "Compute a using this slope and this displacement.",
+            "math": "f(x)-f(u)\\le a-\\tfrac{\\mu}{2}a^2",
+            "fallback": "The values are finite under the loss assumptions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.ons_gap",
+        "BanditRL.OnlineLearning.Leader.equation_7_12",
+        "BanditRL.OnlineLearning.Leader.directional_smaller",
+        "BanditRL.OnlineLearning.Leader.directional_pair"
+      ],
+      "source_theorems": [
+        {
+          "label": "The right side as a model gap",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "m(x)-m(u)=a-\\tfrac{\\mu}{2}a^2",
+          "fallback": "The difference of the two model values is exactly the linear score difference less the directional square cost.",
+          "plain": "The difference of the two model values is exactly the linear score difference less the directional square cost.",
+          "relationship": "Expand the centered model at both points.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For Equation (7.12), use a proper extended real loss f with a global supporting slope at every feasible point. Fix μ positive. A slope at x must support the loss against every point of the whole space.",
+            "assumptions": "Take arbitrary x, g and u.",
+            "parameters": "Use a nonnegative parameter.",
+            "guarantee": "The difference of the two model values is exactly the linear score difference less the directional square cost.",
+            "evaluation": "Why does checking the observed slope at one prediction leave some of the assumption untested?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an identity for arbitrary points and slopes."
+          }
+        },
+        {
+          "label": "An equivalent matrix test",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "C(\\mu)\\iff\\forall(x,g)\\in P,\\ L(x,g)",
+          "fallback": "Equation (7.12) is equivalent to the local bound L with matrix μggᵀ for each feasible center and every global support there.",
+          "plain": "Equation (7.12) is equivalent to the local bound L with matrix μggᵀ for each feasible center and every global support there.",
+          "relationship": "Apply the local equivalence for each support and substitute the gap identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For Equation (7.12), use a proper extended real loss f with a global supporting slope at every feasible point. Fix μ positive. A slope at x must support the loss against every point of the whole space.",
+            "assumptions": "Use a proper loss with supports at every feasible point.",
+            "parameters": "Require positive μ. P is the set of all feasible x paired with every global support g at x.",
+            "guarantee": "Equation (7.12) is equivalent to the local bound L with matrix μggᵀ for each feasible center and every global support there.",
+            "evaluation": "Why does checking the observed slope at one prediction leave some of the assumption untested?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Properness and available supports make the loss values finite."
+          }
+        },
+        {
+          "label": "Decrease the coefficient",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "\\nu\\le\\mu\\ \\Longrightarrow\\ C(\\mu)\\Rightarrow C(\\nu)",
+          "fallback": "Any smaller coefficient preserves the real inequality.",
+          "plain": "Any smaller coefficient preserves the real inequality.",
+          "relationship": "The projected square is nonnegative.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For Equation (7.12), use a proper extended real loss f with a global supporting slope at every feasible point. Fix μ positive. A slope at x must support the loss against every point of the whole space.",
+            "assumptions": "Assume the real inequality for the larger coefficient.",
+            "parameters": "Order the two coefficients as shown.",
+            "guarantee": "Any smaller coefficient preserves the real inequality.",
+            "evaluation": "Why does checking the observed slope at one prediction leave some of the assumption untested?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This algebraic implication also allows nonpositive parameters."
+          }
+        },
+        {
+          "label": "Use both orientations",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "\\tfrac{\\mu}{2}(a^2+b^2)\\le a-b",
+          "fallback": "The two squared projections are controlled by the support difference paired with the displacement.",
+          "plain": "The two squared projections are controlled by the support difference paired with the displacement.",
+          "relationship": "Add the two inequalities and reverse the displacement for the second one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For Equation (7.12), use a proper extended real loss f with a global supporting slope at every feasible point. Fix μ positive. A slope at x must support the loss against every point of the whole space.",
+            "assumptions": "Assume C(μ) and take a feasible pair with a global support at each point.",
+            "parameters": "Use the same coefficient in both directions.",
+            "guarantee": "The two squared projections are controlled by the support difference paired with the displacement.",
+            "evaluation": "Why does checking the observed slope at one prediction leave some of the assumption untested?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebraic implication uses the real inequality directly."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Squared loss on a unit interval",
+        "intro": "Let f(z)=(z−c)²/2 with c in the interval from one to two. The slope is x−c. Keep μ equal to one.",
+        "steps": [
+          {
+            "title": "Compute the remainder",
+            "detail": "The tangent underestimates by exactly half a squared distance.",
+            "math": "f(u)-f(x)-g(u-x)=\\tfrac12(u-x)^2",
+            "fallback": "This identity holds on the entire line."
+          },
+          {
+            "title": "Bound the slope",
+            "detail": "Both the center and the target c of the square are in the interval.",
+            "math": "(x-c)^2\\le1",
+            "fallback": "The projected square is no larger than the displacement square."
+          },
+          {
+            "title": "Try a larger parameter",
+            "detail": "With c=2, x=1 and u=2 the choice μ=2 fails.",
+            "math": "f(1)-f(2)=\\tfrac12>1-\\tfrac22",
+            "fallback": "The right side for the larger parameter is zero."
+          }
+        ],
+        "takeaway": "A restriction on the feasible centers can be essential even when the supporting line is valid globally.",
+        "boundary": "Without properness and available supports, the real conversion of an infinite value cannot be used as the original loss."
+      },
+      "proof_bridge": {
+        "title": "Read the condition through the local matrix test",
+        "summary": "For each fixed center and support the model difference is the right side of the displayed inequality. The matrix lower bound tests the same targets.",
+        "steps": [
+          {
+            "title": "Evaluate at the center",
+            "detail": "The directional square vanishes there.",
+            "math": "m(x)=\\langle g,x\\rangle",
+            "fallback": "The slope and the center remain fixed."
+          },
+          {
+            "title": "Subtract the value at the target",
+            "detail": "The displacement sign is irrelevant in the square.",
+            "math": "m(x)-m(u)=a-\\tfrac{\\mu}{2}a^2",
+            "fallback": "The model difference retains the signed linear term."
+          },
+          {
+            "title": "Apply the local equivalence",
+            "detail": "Compare the actual loss gap with the model gap.",
+            "math": "f(x)-f(u)\\le m(x)-m(u)",
+            "fallback": "The local test is required for every support at every feasible center."
+          }
+        ],
+        "boundary": "The raw real inequality alone does not assert that supports exist. Existence is a separate hypothesis in the source interpretation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "The local quadratic lower bound and the model estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "Stability for the regularized leader"
+        }
+      ]
+    },
+    {
+      "slug": "online-ons-decisions",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.6 and Equation (7.12) on printed page 122"
+      },
+      "notation": [
+        {
+          "term": "Qₜ",
+          "meaning": "Penalty plus all directional models with indices less than t."
+        },
+        {
+          "term": "mᵢ",
+          "meaning": "Linear score with slope gᵢ and half μ times the squared projection of z−xᵢ."
+        },
+        {
+          "term": "Sₜ",
+          "meaning": "The initial ρI plus the scaled outer products already observed."
+        },
+        {
+          "term": "bₜ",
+          "meaning": "Coefficient of the linear term in the scalar prefix example."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the past before querying the next slope",
+        "kind": "The objective in Algorithm 7.6",
+        "steps": [
+          {
+            "title": "Build the current objective",
+            "detail": "The past models are already fixed.",
+            "math": "Q_t(z)=\\tfrac{\\rho}{2}\\lVert z\\rVert^2+\\sum_{i<t}m_i(z)",
+            "fallback": "The model at t is absent."
+          },
+          {
+            "title": "Predict",
+            "detail": "Choose the minimizer on the feasible set.",
+            "math": "x_t\\in\\arg\\min_{z\\in V}Q_t(z)",
+            "fallback": "Closedness and positive regularization allow an unbounded feasible set."
+          },
+          {
+            "title": "Receive feedback",
+            "detail": "Pay the loss at the selected point. Then choose a supporting slope.",
+            "math": "g_t\\in\\partial f_t(x_t)",
+            "fallback": "Its model first contributes to the next prediction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.ons_objective",
+        "BanditRL.OnlineLearning.Leader.ons_play",
+        "BanditRL.OnlineLearning.Leader.ons_argmin",
+        "BanditRL.OnlineLearning.Leader.ons_causal"
+      ],
+      "source_theorems": [
+        {
+          "label": "Prefix identity",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "Q_t=F_t",
+          "fallback": "The directional objective is the regularized matrix prefix as a function on the entire space.",
+          "plain": "The directional objective is the regularized matrix prefix as a function on the entire space.",
+          "relationship": "Replace each past model by its projection formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set V and positive parameters ρ and μ. The initial penalty is ρ times the squared Euclidean norm divided by two. Index predictions from zero. Here ρ denotes the book’s λ.",
+            "assumptions": "Take any history of centers and slopes.",
+            "parameters": "Use positive μ and arbitrary real ρ.",
+            "guarantee": "The directional objective is the regularized matrix prefix as a function on the entire space.",
+            "evaluation": "Could a change to the slope observed at time t alter the objective used to choose the point at time t?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity does not need positive ρ."
+          }
+        },
+        {
+          "label": "Exactly the same choices",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "\\forall t<T:\\ x_t\\in\\arg\\min_{V}Q_t",
+          "fallback": "The directional decisions agree exactly with the shared rule for the corresponding matrix models.",
+          "plain": "The directional decisions agree exactly with the shared rule for the corresponding matrix models.",
+          "relationship": "Apply the prefix identity at each required time and translate the feasible minimizers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set V and positive parameters ρ and μ. The initial penalty is ρ times the squared Euclidean norm divided by two. Index predictions from zero. Here ρ denotes the book’s λ.",
+            "assumptions": "Use the same feasible set and inputs for both rules.",
+            "parameters": "Any horizon is allowed and μ is positive.",
+            "guarantee": "The directional decisions agree exactly with the shared rule for the corresponding matrix models.",
+            "evaluation": "Could a change to the slope observed at time t alter the objective used to choose the point at time t?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an equivalence of decision rules."
+          }
+        },
+        {
+          "label": "A unique decision",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "\\exists!z\\in V:\\ Q_t(z)=\\min_V Q_t",
+          "fallback": "For every fixed history there is exactly one feasible minimizer.",
+          "plain": "For every fixed history there is exactly one feasible minimizer.",
+          "relationship": "Combine positive semidefiniteness of the increments with the shared minimizer theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set V and positive parameters ρ and μ. The initial penalty is ρ times the squared Euclidean norm divided by two. Index predictions from zero. Here ρ denotes the book’s λ.",
+            "assumptions": "Use a nonempty closed convex set.",
+            "parameters": "Both parameters are positive.",
+            "guarantee": "For every fixed history there is exactly one feasible minimizer.",
+            "evaluation": "Could a change to the slope observed at time t alter the objective used to choose the point at time t?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No compactness assumption is required."
+          }
+        },
+        {
+          "label": "Only the strict past matters",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "Q_t^{x,g}=Q_t^{y,k}",
+          "fallback": "Histories that agree at all earlier indices give identical objective functions.",
+          "plain": "Histories that agree at all earlier indices give identical objective functions.",
+          "relationship": "Equal past slopes give the same outer products. Apply the history identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set V and positive parameters ρ and μ. The initial penalty is ρ times the squared Euclidean norm divided by two. Index predictions from zero. Here ρ denotes the book’s λ.",
+            "assumptions": "Match both points and slopes strictly before t.",
+            "parameters": "Use the same ρ and the same positive μ.",
+            "guarantee": "Histories that agree at all earlier indices give identical objective functions.",
+            "evaluation": "Could a change to the slope observed at time t alter the objective used to choose the point at time t?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Uniqueness of the prediction uses the preceding minimizer theorem."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three decisions on the interval from one to two",
+        "intro": "Take ρ=1/2 and μ=1. The losses are the half squared distances to two and to one, followed by zero.",
+        "steps": [
+          {
+            "title": "Start with the penalty",
+            "detail": "The unconstrained minimizer lies outside the interval.",
+            "math": "Q_0(z)=z^2/4,\\qquad x_0=1",
+            "fallback": "The first slope is minus one."
+          },
+          {
+            "title": "Use only the first slope",
+            "detail": "The next objective has quadratic coefficient three quarters and linear coefficient minus two.",
+            "math": "Q_1(z)=\\tfrac34 z^2-2z+\\tfrac12",
+            "fallback": "Its minimizer is four thirds and the next slope is one third."
+          },
+          {
+            "title": "Add the second model",
+            "detail": "The new slope of the prefix as a function of z is affine.",
+            "math": "Q'_2(z)=\\tfrac{29}{18}z-\\tfrac{49}{27}",
+            "fallback": "The third prediction is 98/87. The third observation has zero slope."
+          }
+        ],
+        "takeaway": "The matrix changes with feedback. Reconstructing each objective in order prevents a one-round shift.",
+        "boundary": "An empty history still requires minimizing the penalty on V. The origin can be infeasible."
+      },
+      "proof_bridge": {
+        "title": "Transfer the shared minimization theorem",
+        "summary": "Equality of the directional models and the matrix models gives equality of the finite prefix objectives.",
+        "steps": [
+          {
+            "title": "Identify the objectives",
+            "detail": "Use the same centers and slopes for each term.",
+            "math": "Q_t=F_t",
+            "fallback": "Here F is the regularized prefix built from the outer products."
+          },
+          {
+            "title": "Apply uniqueness",
+            "detail": "Let z and w both minimize the same prefix on V.",
+            "math": "z=w",
+            "fallback": "The initial positive quadratic supplies uniform curvature."
+          },
+          {
+            "title": "Change the unseen observations",
+            "detail": "Keep all the previous pairs fixed.",
+            "math": "(x_i,g_i)_{i<t}=(y_i,k_i)_{i<t}",
+            "fallback": "The entire objective agrees. Uniqueness makes the current predictions agree."
+          }
+        ],
+        "boundary": "These identities establish the prediction rule. A regret bound needs the separate directional condition on the losses."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "The local quadratic lower bound and the model estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "Stability for the regularized leader"
+        }
+      ]
+    },
+    {
+      "slug": "online-ons-guarantee",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 122 / PDF p. 134",
+        "pdf_page": 134,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Algorithm 7.6 and Equation (7.12) on printed page 122"
+      },
+      "notation": [
+        {
+          "term": "ψ",
+          "meaning": "Initial penalty with coefficient ρ positive."
+        },
+        {
+          "term": "b",
+          "meaning": "Minimum of the penalty on the feasible set."
+        },
+        {
+          "term": "Sᵢ₊₁",
+          "meaning": "Initial matrix ρI plus all scaled slope outer products up to and including i. With indices starting at zero this is the book’s matrix for round i+1."
+        },
+        {
+          "term": "cᵢ",
+          "meaning": "Half the squared size of the observed slope in the inverse of Sᵢ₊₁."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate prediction from accounting",
+        "kind": "The inverse bound for online Newton steps",
+        "steps": [
+          {
+            "title": "Choose the next slope",
+            "detail": "The decision is fixed before its supporting slope is observed.",
+            "math": "g_i\\in\\partial f_i(x_i)",
+            "fallback": "Availability of supports suffices here."
+          },
+          {
+            "title": "Update the matrix",
+            "detail": "Use the actual observed slope in the outer product.",
+            "math": "S_{i+1}=S_i+\\mu g_i g_i^\\top",
+            "fallback": "The initial matrix is ρI."
+          },
+          {
+            "title": "Compute the charge",
+            "detail": "Use the new inverse at this same index.",
+            "math": "c_i=\\tfrac12 g_i^\\top S_{i+1}^{-1}g_i",
+            "fallback": "This is half the squared norm in the updated inverse metric."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.ons_generate",
+        "BanditRL.OnlineLearning.Leader.algorithm_7_6",
+        "BanditRL.OnlineLearning.Leader.ons_matrix",
+        "BanditRL.OnlineLearning.Leader.ons_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Generate decisions",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "g_i=G_i(x_i)\\quad(i<T)",
+          "fallback": "For any given pointwise feedback maps there is a decision path whose slopes are the maps evaluated at its own predictions.",
+          "plain": "For any given pointwise feedback maps there is a decision path whose slopes are the maps evaluated at its own predictions.",
+          "relationship": "Apply the existing generation theorem with the outer product of the supplied slope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a nonempty closed convex set, regularize by ρ times half the squared Euclidean norm and use the directional models with μ positive. Each loss is proper and has a global support at every feasible point.",
+            "assumptions": "Take a nonempty closed convex set and arbitrary pointwise maps.",
+            "parameters": "Use positive ρ and μ and a finite horizon.",
+            "guarantee": "For any given pointwise feedback maps there is a decision path whose slopes are the maps evaluated at its own predictions.",
+            "evaluation": "Which step uses Equation (7.12), and which step only requires the ability to choose supporting slopes?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Arbitrary feedback need not support a loss."
+          }
+        },
+        {
+          "label": "Existence for Algorithm 7.6",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "f_i(x_i)\\in\\mathbb R,\\quad g_i\\in\\partial f_i(x_i)",
+          "fallback": "A legal trajectory exists. Its realized losses are finite and its chosen slopes support the respective losses.",
+          "plain": "A legal trajectory exists. Its realized losses are finite and its chosen slopes support the respective losses.",
+          "relationship": "Choose a support at every feasible input before applying the trajectory theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a nonempty closed convex set, regularize by ρ times half the squared Euclidean norm and use the directional models with μ positive. Each loss is proper and has a global support at every feasible point.",
+            "assumptions": "Use the stated domain and proper losses with global supports at all feasible points.",
+            "parameters": "Both parameters are positive and the horizon is finite.",
+            "guarantee": "A legal trajectory exists. Its realized losses are finite and its chosen slopes support the respective losses.",
+            "evaluation": "Which step uses Equation (7.12), and which step only requires the ability to choose supporting slopes?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This proves existence without a numerical optimization method or a curvature requirement on the losses."
+          }
+        },
+        {
+          "label": "The cumulative matrix",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "S_t=\\rho I+\\mu\\sum_{i<t}g_i g_i^\\top",
+          "fallback": "The matrix before round t is a regularized sum of slope outer products.",
+          "plain": "The matrix before round t is a regularized sum of slope outer products.",
+          "relationship": "Move the common parameter out of the sum.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On a nonempty closed convex set, regularize by ρ times half the squared Euclidean norm and use the directional models with μ positive. Each loss is proper and has a global support at every feasible point.",
+            "assumptions": "Take any finite history of slopes.",
+            "parameters": "Both coefficients may be arbitrary reals in this identity.",
+            "guarantee": "The matrix before round t is a regularized sum of slope outer products.",
+            "evaluation": "Which step uses Equation (7.12), and which step only requires the ability to choose supporting slopes?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity itself is algebraic. Positivity is needed for the guarantee."
+          }
+        },
+        {
+          "label": "The bound above Lemma 7.29",
+          "pages": "printed 122 / PDF 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "math": "R_T(f;u)\\le\\psi(u)-b+\\sum_{i<T}c_i",
+          "fallback": "For every legal run, the true regret against each feasible comparator is bounded by its excess penalty plus all updated inverse charges.",
+          "plain": "For every legal run, the true regret against each feasible comparator is bounded by its excess penalty plus all updated inverse charges.",
+          "relationship": "Use the directional equivalence at the observed supports and apply Equation (7.11).",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On a nonempty closed convex set, regularize by ρ times half the squared Euclidean norm and use the directional models with μ positive. Each loss is proper and has a global support at every feasible point.",
+            "assumptions": "In addition to the model assumptions use Equation (7.12) at every round and a legal run.",
+            "parameters": "Use positive μ and ρ. Include the current increment in every inverse.",
+            "guarantee": "For every legal run, the true regret against each feasible comparator is bounded by its excess penalty plus all updated inverse charges.",
+            "evaluation": "Which step uses Equation (7.12), and which step only requires the ability to choose supporting slopes?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same attained minimum works for all comparators, including at horizon zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A positive minimum and a free third observation",
+        "intro": "On the interval from one to two let ρ=1/2 and μ=1. Take half the squared distances to two and one in order, then zero. The slopes are −1, 1/3 and zero.",
+        "steps": [
+          {
+            "title": "Retain the initial minimum",
+            "detail": "The initial prediction is one.",
+            "math": "b=\\psi(1)=\\tfrac14",
+            "fallback": "For comparator one the penalty difference is zero."
+          },
+          {
+            "title": "Add all three charges",
+            "detail": "The updated matrices are 3/2, 29/18 and 29/18.",
+            "math": "c_0+c_1+c_2=\\tfrac13+\\tfrac1{29}+0=\\tfrac{32}{87}",
+            "fallback": "A zero slope adds no charge."
+          },
+          {
+            "title": "Check comparator one",
+            "detail": "Use the decisions one, four thirds and 98/87.",
+            "math": "R_3(1)=\\tfrac1{18}\\le\\tfrac{32}{87}",
+            "fallback": "Only the second loss contributes to this regret."
+          }
+        ],
+        "takeaway": "When the origin is infeasible the minimum penalty can be positive. It must be subtracted to recover the printed estimate.",
+        "boundary": "Changing the comparator changes the initial penalty difference. At four thirds the regret is 5/18 and the upper bound is 587/1044."
+      },
+      "proof_bridge": {
+        "title": "Use a loss condition only when comparing regrets",
+        "summary": "First generate predictions from arbitrary pointwise feedback rules. Existence of supports allows such rules to be chosen for the actual losses.",
+        "steps": [
+          {
+            "title": "Guarantee finite observations",
+            "detail": "A proper loss with a supporting slope at a point is finite there.",
+            "math": "f_i(x_i)\\in\\mathbb R",
+            "fallback": "The same argument works at the comparator."
+          },
+          {
+            "title": "Transfer to the models",
+            "detail": "Equation (7.12) gives the quadratic lower bound for the slope that actually occurred.",
+            "math": "R_T(f;u)\\le R_T(m;u)",
+            "fallback": "The decisions are shared on the two sides."
+          },
+          {
+            "title": "Charge the model regret",
+            "detail": "Use the general matrix comparison with the updated inverse.",
+            "math": "R_T(m;u)\\le\\psi(u)-b+\\sum_{i<T}c_i",
+            "fallback": "The same minimum b works for every feasible comparator."
+          }
+        ],
+        "boundary": "This estimate ends at the sum of inverse charges. A separate determinant argument is required for the logarithmic bound."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "The local quadratic lower bound and the model estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "Stability for the regularized leader"
+        }
+      ]
     }
   ]
 }
