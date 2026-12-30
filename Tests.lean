@@ -1135,3 +1135,7 @@ import Tests.HitDeviation
 import Tests.CoordinateEvent
 import Tests.TransitionCharge
 import Tests.UniformCharge
+import Tests.WeightedEpisode
+import Tests.RestartedRollout
+import Tests.OptimismGap
+import Tests.GapRecursion

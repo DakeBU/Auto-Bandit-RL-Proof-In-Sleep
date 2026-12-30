@@ -65950,6 +65950,273 @@
         "BanditRLProof.RL.TabularExploration.uniform_charges",
         "BanditRLProof.RL.TabularExploration.tableExecution"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.horizon_power",
+      "title": "Control a finite power",
+      "chapter": "rl-weighted-episode",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each power up to and including the horizon is at most e.",
+      "math": "(1+1/H)^m\\le e",
+      "intuition": "Compare first with the Hth power and then with the exponential.",
+      "why": "After i steps the multiplier has appeared i times. The number of remaining steps never exceeds H, so the familiar upper bound on the Hth power suffices. Scaling the value at each date also makes consecutive expectations cancel.",
+      "position": "Control a finite power",
+      "proof_idea": "Compare first with the Hth power and then with the exponential.",
+      "lean_notes": "The printed proof only uses this range of exponents.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.power_cost_sum",
+      "title": "Bound a weighted sum",
+      "chapter": "rl-weighted-episode",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The weighted total is at most e times the total of the nonnegative costs.",
+      "math": "\\sum_{i<T}u^i a_i\\le e\\sum_{i<T}a_i",
+      "intuition": "Multiply each power bound by its cost, then sum.",
+      "why": "After i steps the multiplier has appeared i times. The number of remaining steps never exceeds H, so the familiar upper bound on the Hth power suffices. Scaling the value at each date also makes consecutive expectations cancel.",
+      "position": "Bound a weighted sum",
+      "proof_idea": "Multiply each power bound by its cost, then sum.",
+      "lean_notes": "The statement includes the empty sum.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.horizon_power"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.scaled_step",
+      "title": "Scale one step",
+      "chapter": "rl-weighted-episode",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A one-step upper bound remains valid when the current value and cost take weight u to the power i and the continuation takes the next power.",
+      "math": "u^i v_i\\le u^i c_i+P_i(u^{i+1}v_{i+1})",
+      "intuition": "Move the extra factor u inside the true transition integral.",
+      "why": "After i steps the multiplier has appeared i times. The number of remaining steps never exceeds H, so the familiar upper bound on the Hth power suffices. Scaling the value at each date also makes consecutive expectations cancel.",
+      "position": "Scale one step",
+      "proof_idea": "Move the extra factor u inside the true transition integral.",
+      "lean_notes": "This step allows any nonnegative multiplier.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.weighted_episode",
+      "title": "Sum the weighted steps",
+      "chapter": "rl-restarted-rollout",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The initial value is at most the weighted sum of expected costs under the policy.",
+      "math": "v_0(s)\\le\\sum_{i<T}u^i a_i",
+      "intuition": "Apply the ordinary episode decomposition to the scaled values and costs.",
+      "why": "The expectation in the lemma is defined from every state. A point mass at s provides an initial distribution even when s was unreachable in the original experiment. The terminal value is zero and the cost at the starting state has weight one.",
+      "position": "Sum the weighted steps",
+      "proof_idea": "Apply the ordinary episode decomposition to the scaled values and costs.",
+      "lean_notes": "Here u is any nonnegative multiplier. The step bound is required at every state.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.scaled_step",
+        "BanditRLProof.RL.TabularExploration.episode_unroll"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.weighted_tail",
+      "title": "Restart the weighted bound",
+      "chapter": "rl-restarted-rollout",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "From any specified state and date, the value is bounded by the weighted remaining costs and hence by e times the ordinary remaining costs.",
+      "math": "v_h(s)\\le\\sum_{i<T}u^i a_i\\le e\\sum_{i<T}a_i",
+      "intuition": "Shift the model and policy by h, unroll the remaining steps and compare the weights.",
+      "why": "The expectation in the lemma is defined from every state. A point mass at s provides an initial distribution even when s was unreachable in the original experiment. The terminal value is zero and the cost at the starting state has weight one.",
+      "position": "Restart the weighted bound",
+      "proof_idea": "Shift the model and policy by h, unroll the remaining steps and compare the weights.",
+      "lean_notes": "This uses nonnegative costs for the last comparison. The state need not have positive probability at h.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.restartModel",
+        "BanditRLProof.RL.TabularExploration.weighted_episode",
+        "BanditRLProof.RL.TabularExploration.power_cost_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.terminal_gap",
+      "title": "Check the terminal gap",
+      "chapter": "rl-restarted-rollout",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At the terminal date both planned and optimal values vanish, whatever the empirical rows and bonuses.",
+      "math": "\\Delta_H(s)=0",
+      "intuition": "Evaluate both recursions with zero steps remaining.",
+      "why": "The expectation in the lemma is defined from every state. A point mass at s provides an initial distribution even when s was unreachable in the original experiment. The terminal value is zero and the cost at the starting state has weight one.",
+      "position": "Check the terminal gap",
+      "proof_idea": "Evaluate both recursions with zero steps remaining.",
+      "lean_notes": "This identity uses no probability event.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.optimismGap",
+        "BanditRLProof.RL.TabularExploration.calendar_end"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.target_optimism",
+      "title": "Obtain optimism for this episode",
+      "chapter": "rl-optimism-gap",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The planned value dominates the true optimal value at every date and state in the chosen episode.",
+      "math": "V_j^\\star\\le\\widehat V_j",
+      "intuition": "Reverse the time index in the fixed optimal continuation estimate and apply the tabular optimism argument.",
+      "why": "The planning rule adds one bonus. A second copy bounds the error on the fixed optimal continuation. For the remaining gap, the uniform estimate in Lemma 6.9 contributes a fraction of its true mean plus a remainder. Here H is positive, k is less than K and the confidence parameter is strictly between zero and one.",
+      "position": "Obtain optimism for this episode",
+      "proof_idea": "Reverse the time index in the fixed optimal continuation estimate and apply the tabular optimism argument.",
+      "lean_notes": "Only the fixed target part of the model event for this episode is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.targetAccuracy",
+        "BanditRLProof.RL.TabularExploration.lemma_6_4"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.true_value_bonus",
+      "title": "Pay for the fixed continuation",
+      "chapter": "rl-optimism-gap",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The absolute transition error on the true optimal next value is at most one bonus, including at an unseen row.",
+      "math": "|D V^\\star_{j+1}|\\le b_j",
+      "intuition": "When the cap applies, both expectations are in the remaining return range. Otherwise use the positive-count estimate.",
+      "why": "The planning rule adds one bonus. A second copy bounds the error on the fixed optimal continuation. For the remaining gap, the uniform estimate in Lemma 6.9 contributes a fraction of its true mean plus a remainder. Here H is positive, k is less than K and the confidence parameter is strictly between zero and one.",
+      "position": "Pay for the fixed continuation",
+      "proof_idea": "When the cap applies, both expectations are in the remaining return range. Otherwise use the positive-count estimate.",
+      "lean_notes": "The next value is at most H minus j minus one. This is small enough for the cap H minus j.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.targetAccuracy",
+        "BanditRLProof.RL.TabularExploration.capped_radius",
+        "BanditRLProof.RL.TabularExploration.probability_span",
+        "BanditRLProof.RL.TabularExploration.stage_stochastic"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.gap_box",
+      "title": "Check the admissible range",
+      "chapter": "rl-optimism-gap",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The gap is an admissible test at every state through the terminal date.",
+      "math": "0\\le\\Delta_j(s)\\le H",
+      "intuition": "Combine optimism, nonnegativity of the true value and the upper bound on the planned value.",
+      "why": "The planning rule adds one bonus. A second copy bounds the error on the fixed optimal continuation. For the remaining gap, the uniform estimate in Lemma 6.9 contributes a fraction of its true mean plus a remainder. Here H is positive, k is less than K and the confidence parameter is strictly between zero and one.",
+      "position": "Check the admissible range",
+      "proof_idea": "Combine optimism, nonnegativity of the true value and the upper bound on the planned value.",
+      "lean_notes": "The upper bound is also valid for a fitted continuation.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.optimismGap",
+        "BanditRLProof.RL.TabularExploration.target_optimism",
+        "BanditRLProof.RL.TabularExploration.planned_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_charge",
+      "title": "Bound the signed charge",
+      "chapter": "rl-optimism-gap",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The model charge is at most two bonuses plus the remainder and the true mean of the next gap divided by H.",
+      "math": "m_j\\le 2b_j+c_j+P\\Delta_{j+1}/H",
+      "intuition": "Split both expectations and apply the two estimates in the upper direction.",
+      "why": "The planning rule adds one bonus. A second copy bounds the error on the fixed optimal continuation. For the remaining gap, the uniform estimate in Lemma 6.9 contributes a fraction of its true mean plus a remainder. Here H is positive, k is less than K and the confidence parameter is strictly between zero and one.",
+      "position": "Bound the signed charge",
+      "proof_idea": "Split both expectations and apply the two estimates in the upper direction.",
+      "lean_notes": "The uniform bound is used with the observed gap, without requiring independence of that gap.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.modelCharge",
+        "BanditRLProof.RL.TabularExploration.gap_box",
+        "BanditRLProof.RL.TabularExploration.true_value_bonus"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.gap_step",
+      "title": "Compare at a common action",
+      "chapter": "rl-gap-recursion",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The gap is at most the signed model charge plus the true expected next gap.",
+      "math": "\\Delta_j\\le m_j+P\\Delta_{j+1}",
+      "intuition": "Subtract the true Bellman lower bound for the chosen action from the planned score bound.",
+      "why": "Comparing both values at the chosen action cancels the known reward. The error on the next gap contributes its true mean divided by H. Together with the original continuation this gives the multiplier one plus the reciprocal of H. Iteration gives both cost bounds in Lemma 6.10.",
+      "position": "Compare at a common action",
+      "proof_idea": "Subtract the true Bellman lower bound for the chosen action from the planned score bound.",
+      "lean_notes": "This comparison needs no statistical event.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.optimismGap",
+        "BanditRLProof.RL.TabularExploration.charge_gap"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.gap_iteration",
+      "title": "Obtain the recursion",
+      "chapter": "rl-gap-recursion",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The local cost plus the scaled true mean next gap bounds the current gap.",
+      "math": "\\Delta_j\\le\\alpha_j+u P\\Delta_{j+1}",
+      "intuition": "Combine the common action comparison with the refined model charge and collect the mean terms.",
+      "why": "Comparing both values at the chosen action cancels the known reward. The error on the next gap contributes its true mean divided by H. Together with the original continuation this gives the multiplier one plus the reciprocal of H. Iteration gives both cost bounds in Lemma 6.10.",
+      "position": "Obtain the recursion",
+      "proof_idea": "Combine the common action comparison with the refined model charge and collect the mean terms.",
+      "lean_notes": "Any remainder satisfying the assumed functional bound works here.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.gap_step",
+        "BanditRLProof.RL.TabularExploration.refined_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.gap_estimate",
+      "title": "Sum from any state",
+      "chapter": "rl-gap-recursion",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The gap at any starting date and state is bounded by the weighted expected costs and then by e times their ordinary sum.",
+      "math": "\\Delta_h(s)\\le\\sum_i u^i a_i\\le e\\sum_i a_i",
+      "intuition": "Apply the restarted inequality to the gap recursion, using the zero terminal gap.",
+      "why": "Comparing both values at the chosen action cancels the known reward. The error on the next gap contributes its true mean divided by H. Together with the original continuation this gives the multiplier one plus the reciprocal of H. Iteration gives both cost bounds in Lemma 6.10.",
+      "position": "Sum from any state",
+      "proof_idea": "Apply the restarted inequality to the gap recursion, using the zero terminal gap.",
+      "lean_notes": "The sums have H minus h terms. The expectation is taken after starting at the specified state.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.weighted_tail",
+        "BanditRLProof.RL.TabularExploration.terminal_gap",
+        "BanditRLProof.RL.TabularExploration.gap_iteration"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_10",
+      "title": "Lemma 6.10",
+      "chapter": "rl-gap-recursion",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Both the one-step recursion and the two bounds by remaining expected costs hold under the stated events.",
+      "math": "\\Delta_j\\le\\alpha_j+uP\\Delta_{j+1}",
+      "intuition": "Extract the fixed optimal estimate from the model event and use the uniform function bound with its logarithmic remainder.",
+      "why": "Comparing both values at the chosen action cancels the known reward. The error on the next gap contributes its true mean divided by H. Together with the original continuation this gives the multiplier one plus the reciprocal of H. Iteration gives both cost bounds in Lemma 6.10.",
+      "position": "Lemma 6.10",
+      "proof_idea": "Extract the fixed optimal estimate from the model event and use the uniform function bound with its logarithmic remainder.",
+      "lean_notes": "The proof uses the power comparison only through H. The displayed formula is the one-step part.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.gap_iteration",
+        "BanditRLProof.RL.TabularExploration.gap_estimate",
+        "BanditRLProof.RL.TabularExploration.modelAccuracy",
+        "BanditRLProof.RL.TabularExploration.tabularPenalty"
+      ]
     }
   ]
 }

@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-WEIGHTED-EPISODE-20261230",
+  "route": "reinforcement-learning/chapter-6/weighted-episode",
+  "frontier_cell": "rl-weighted-episode",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Finite powers in the proof of Lemma 6.10 on printed page 82, printed p. 82 / PDF p. 94",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94"
+  },
+  "target": "Bound finite powers and their sums, then scale one step of the recursion.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/WeightedEpisode.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.horizon_power",
+    "BanditRLProof.RL.TabularExploration.power_cost_sum",
+    "BanditRLProof.RL.TabularExploration.scaled_step"
+  ],
+  "source_assumptions": [
+    "A process has a positive integer horizon H. One step multiplies the next value by one plus the reciprocal of H. Each remaining date has a nonnegative mean cost.",
+    "Bound the powers only up to the horizon."
+  ],
+  "representation": [
+    "A negative cost reverses the direction of the comparison when multiplied by a larger weight.",
+    "Use weights that depend on the number of elapsed transitions."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Keep the date of the transition fixed. Split the empirical continuation into an optimal part and a gap. Bound the gap under the true law and sum along the original policy after a restart."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.horizon_power",
+      "BanditRLProof.RL.TabularExploration.power_cost_sum",
+      "BanditRLProof.RL.TabularExploration.scaled_step"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.horizon_power",
+      "BanditRLProof.RL.TabularExploration.power_cost_sum",
+      "BanditRLProof.RL.TabularExploration.scaled_step"
+    ],
+    "known_consumers": [
+      "Tests.WeightedEpisodeCanary.unit_horizon_case",
+      "Tests.WeightedEpisodeCanary.full_horizon_case",
+      "Tests.WeightedEpisodeCanary.no_remaining_cost",
+      "Tests.WeightedEpisodeCanary.two_remaining_costs",
+      "Tests.WeightedEpisodeCanary.zero_multiplier",
+      "Tests.WeightedEpisodeCanary.later_multiplier"
+    ],
+    "planned_consumers": [
+      "Start the weighted process at an arbitrary state."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "No power after the horizon is needed."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-weighted-episode",
+    "blind_decoder": "The independent reading recovered the time reversal in the empirical rows, the direction of the error, the policy used after restarting and the range of exponents. Packet SHA256 values 1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd",
+    "source_reviewer": "The last line on page 82 needs the finite horizon restriction on the exponent. The recursion and both expected cost bounds retain their printed coefficients.",
+    "remaining_semantic_delta": "A negative cost reverses the direction of the comparison when multiplied by a larger weight. Use weights that depend on the number of elapsed transitions."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The model estimate is applied twice, first to a fixed optimal value and then to a gap chosen from observations. The second use creates the factor on the next gap.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.horizon_power",
+      "BanditRLProof.RL.TabularExploration.power_cost_sum",
+      "BanditRLProof.RL.TabularExploration.scaled_step"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why do the weights stay below e?",
+    "banditrlwiki": "no-change-with-reason: Prove the second bonus exactly using the remaining value span on capped and empty rows. Restart the true dynamics from any state. Restrict the exponential comparison to indices within the horizon.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The comparison with e uses nonnegative costs.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.WeightedEpisode",
+      "python -B -m unittest tools.test_book_registry",
+      "Which assumption lets us replace each weight by the same upper bound?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/WeightedEpisode.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-weighted-episode:1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd"
+      ],
+      "expected_information_gain": "Bound finite powers and their sums, then scale one step of the recursion.",
+      "shared_verified_context_digest": "1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the tangent bound for the exponential function.",
+      "selection_reason": "No power after the horizon is needed."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Finite powers in the proof of Lemma 6.10 on printed page 82",
+        "How the weights enter the regret bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.horizon_power",
+        "BanditRLProof.RL.TabularExploration.power_cost_sum",
+        "BanditRLProof.RL.TabularExploration.scaled_step"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

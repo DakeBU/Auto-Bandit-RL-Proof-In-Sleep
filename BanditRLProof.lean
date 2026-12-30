@@ -1748,3 +1748,7 @@ import BanditRLProof.RL.HitDeviation
 import BanditRLProof.RL.CoordinateEvent
 import BanditRLProof.RL.TransitionCharge
 import BanditRLProof.RL.UniformCharge
+import BanditRLProof.RL.WeightedEpisode
+import BanditRLProof.RL.RestartedRollout
+import BanditRLProof.RL.OptimismGap
+import BanditRLProof.RL.GapRecursion

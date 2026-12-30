@@ -193255,6 +193255,842 @@
           "sections": "The episode bound"
         }
       ]
+    },
+    {
+      "slug": "rl-weighted-episode",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 82 / PDF p. 94",
+        "pdf_page": 94,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Finite powers in the proof of Lemma 6.10 on printed page 82"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "Positive horizon."
+        },
+        {
+          "term": "u=1+1/H",
+          "meaning": "One step multiplier."
+        },
+        {
+          "term": "T",
+          "meaning": "Number of remaining dates, at most H."
+        },
+        {
+          "term": "a_i",
+          "meaning": "Mean cost at the ith date after starting."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the multiplier",
+        "kind": "Weights over a finite horizon",
+        "steps": [
+          {
+            "title": "Start at the current date",
+            "detail": "The current cost is paid immediately.",
+            "math": "w_0=1",
+            "fallback": "No transition precedes this cost."
+          },
+          {
+            "title": "Advance one date",
+            "detail": "Multiply the last weight by u.",
+            "math": "w_{i+1}=u w_i",
+            "fallback": "The next cost has one more factor."
+          },
+          {
+            "title": "Stop within the horizon",
+            "detail": "A positive base at least one has increasing powers.",
+            "math": "w_i=u^i\\le u^H",
+            "fallback": "Only indices up to the horizon are needed."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.horizon_power",
+        "BanditRLProof.RL.TabularExploration.power_cost_sum",
+        "BanditRLProof.RL.TabularExploration.scaled_step"
+      ],
+      "source_theorems": [
+        {
+          "label": "Control a finite power",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "(1+1/H)^m\\le e",
+          "fallback": "Each power up to and including the horizon is at most e.",
+          "plain": "Each power up to and including the horizon is at most e.",
+          "relationship": "Compare first with the Hth power and then with the exponential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A process has a positive integer horizon H. One step multiplies the next value by one plus the reciprocal of H. Each remaining date has a nonnegative mean cost.",
+            "assumptions": "The horizon is a positive integer.",
+            "parameters": "Choose an integer m from zero to H.",
+            "guarantee": "Each power up to and including the horizon is at most e.",
+            "evaluation": "Which assumption lets us replace each weight by the same upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The printed proof only uses this range of exponents."
+          }
+        },
+        {
+          "label": "Bound a weighted sum",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "\\sum_{i<T}u^i a_i\\le e\\sum_{i<T}a_i",
+          "fallback": "The weighted total is at most e times the total of the nonnegative costs.",
+          "plain": "The weighted total is at most e times the total of the nonnegative costs.",
+          "relationship": "Multiply each power bound by its cost, then sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A process has a positive integer horizon H. One step multiplies the next value by one plus the reciprocal of H. Each remaining date has a nonnegative mean cost.",
+            "assumptions": "Every cost before the stopping date is nonnegative.",
+            "parameters": "Fix a positive H and a length T at most H.",
+            "guarantee": "The weighted total is at most e times the total of the nonnegative costs.",
+            "evaluation": "Which assumption lets us replace each weight by the same upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement includes the empty sum."
+          }
+        },
+        {
+          "label": "Scale one step",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "u^i v_i\\le u^i c_i+P_i(u^{i+1}v_{i+1})",
+          "fallback": "A one-step upper bound remains valid when the current value and cost take weight u to the power i and the continuation takes the next power.",
+          "plain": "A one-step upper bound remains valid when the current value and cost take weight u to the power i and the continuation takes the next power.",
+          "relationship": "Move the extra factor u inside the true transition integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A process has a positive integer horizon H. One step multiplies the next value by one plus the reciprocal of H. Each remaining date has a nonnegative mean cost.",
+            "assumptions": "The current value is at most the cost plus u times the expected next value under the policy.",
+            "parameters": "Choose a date, a state, a policy and a nonnegative u.",
+            "guarantee": "A one-step upper bound remains valid when the current value and cost take weight u to the power i and the continuation takes the next power.",
+            "evaluation": "Which assumption lets us replace each weight by the same upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step allows any nonnegative multiplier."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two costs over a horizon of three",
+        "intro": "There are two remaining dates. Take mean costs three and six, with a common multiplier of four thirds.",
+        "steps": [
+          {
+            "title": "Read the weights",
+            "detail": "The first cost is paid before the next transition.",
+            "math": "w_0=1,\\quad w_1=4/3",
+            "fallback": "The multiplier acts on the second cost."
+          },
+          {
+            "title": "Add the two costs",
+            "detail": "Scale six by four thirds.",
+            "math": "3+(4/3)\\cdot 6=11",
+            "fallback": "Without weights the total would be nine."
+          },
+          {
+            "title": "Compare totals",
+            "detail": "Each weight is at most e.",
+            "math": "11\\le 9e",
+            "fallback": "Both costs are nonnegative."
+          }
+        ],
+        "takeaway": "The largest power needed is set by the number of remaining transitions.",
+        "boundary": "For H equal to one the square of the multiplier is four. It exceeds e. The assertion about all nonnegative integers in the final sentence of the proof on page 82 needs a finite range."
+      },
+      "proof_bridge": {
+        "title": "Two ways to use a power",
+        "summary": "First compare powers with the exponential. Then move one factor into the continuation value.",
+        "steps": [
+          {
+            "title": "Compare the bases",
+            "detail": "Use the tangent bound for the exponential function.",
+            "math": "1+1/H\\le \\exp(1/H)",
+            "fallback": "The horizon is positive."
+          },
+          {
+            "title": "Raise to the horizon",
+            "detail": "Multiply the exponent by H.",
+            "math": "u^H\\le\\exp(1)",
+            "fallback": "All smaller nonnegative exponents also work."
+          },
+          {
+            "title": "Scale the continuation",
+            "detail": "The current weight is a constant inside the integral.",
+            "math": "u^i\\cdot u=u^{i+1}",
+            "fallback": "This is the weight at the following date."
+          }
+        ],
+        "boundary": "A negative cost reverses the direction of the comparison when multiplied by a larger weight."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "sections": "How the weights enter the regret bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-restarted-rollout",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 82 / PDF p. 94",
+        "pdf_page": 94,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Expectations after a restart in Lemma 6.10 on printed page 82"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "Starting date in the original episode."
+        },
+        {
+          "term": "i",
+          "meaning": "Number of transitions after the restart."
+        },
+        {
+          "term": "\\pi_{h+i}",
+          "meaning": "Original decision rule at that date."
+        },
+        {
+          "term": "a_i",
+          "meaning": "Expected cost at the pair reached after i transitions."
+        }
+      ],
+      "algorithm": {
+        "title": "Shift the clock",
+        "kind": "Restart at the specified date",
+        "steps": [
+          {
+            "title": "Specify the initial law",
+            "detail": "Place all probability on the chosen state.",
+            "math": "\\mu_0=\\delta_s",
+            "fallback": "The state can lie outside the original support."
+          },
+          {
+            "title": "Use the original decision",
+            "detail": "Apply the rule for the correct calendar date.",
+            "math": "a=\\pi_{h+i}(z)",
+            "fallback": "An action here is determined by the current state."
+          },
+          {
+            "title": "Use the true transition",
+            "detail": "Average over the successor states under that action.",
+            "math": "Y\\sim P_{h+i}(\\cdot\\mid z,a)",
+            "fallback": "Continue only until the original horizon."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.weighted_episode",
+        "BanditRLProof.RL.TabularExploration.weighted_tail",
+        "BanditRLProof.RL.TabularExploration.terminal_gap"
+      ],
+      "source_theorems": [
+        {
+          "label": "Sum the weighted steps",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "v_0(s)\\le\\sum_{i<T}u^i a_i",
+          "fallback": "The initial value is at most the weighted sum of expected costs under the policy.",
+          "plain": "The initial value is at most the weighted sum of expected costs under the policy.",
+          "relationship": "Apply the ordinary episode decomposition to the scaled values and costs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start the true process at state s and date h. At local time i use the original transition law and the original policy for date h plus i. The pair distribution records both the visited state and the action chosen there.",
+            "assumptions": "At each step the value is at most the cost plus u times the mean next value. The terminal value vanishes.",
+            "parameters": "Choose a finite model, a state, a policy and a length T.",
+            "guarantee": "The initial value is at most the weighted sum of expected costs under the policy.",
+            "evaluation": "When restarting at date one, which policy chooses the first action?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here u is any nonnegative multiplier. The step bound is required at every state."
+          }
+        },
+        {
+          "label": "Restart the weighted bound",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "v_h(s)\\le\\sum_{i<T}u^i a_i\\le e\\sum_{i<T}a_i",
+          "fallback": "From any specified state and date, the value is bounded by the weighted remaining costs and hence by e times the ordinary remaining costs.",
+          "plain": "From any specified state and date, the value is bounded by the weighted remaining costs and hence by e times the ordinary remaining costs.",
+          "relationship": "Shift the model and policy by h, unroll the remaining steps and compare the weights.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start the true process at state s and date h. At local time i use the original transition law and the original policy for date h plus i. The pair distribution records both the visited state and the action chosen there.",
+            "assumptions": "The one-step inequality holds at every state. All costs are nonnegative and the terminal value is zero.",
+            "parameters": "Take a positive H, a starting date between zero and H, a state and the multiplier one plus the reciprocal of H.",
+            "guarantee": "From any specified state and date, the value is bounded by the weighted remaining costs and hence by e times the ordinary remaining costs.",
+            "evaluation": "When restarting at date one, which policy chooses the first action?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This uses nonnegative costs for the last comparison. The state need not have positive probability at h."
+          }
+        },
+        {
+          "label": "Check the terminal gap",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "\\Delta_H(s)=0",
+          "fallback": "At the terminal date both planned and optimal values vanish, whatever the empirical rows and bonuses.",
+          "plain": "At the terminal date both planned and optimal values vanish, whatever the empirical rows and bonuses.",
+          "relationship": "Evaluate both recursions with zero steps remaining.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start the true process at state s and date h. At local time i use the original transition law and the original policy for date h plus i. The pair distribution records both the visited state and the action chosen there.",
+            "assumptions": "The finite action set is nonempty.",
+            "parameters": "Specify the horizon, a state, bonuses and planning rows.",
+            "guarantee": "At the terminal date both planned and optimal values vanish, whatever the empirical rows and bonuses.",
+            "evaluation": "When restarting at date one, which policy chooses the first action?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity uses no probability event."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A state with zero original probability",
+        "intro": "There are three dates. From date zero the process always moves to state zero. Consider a restart at date one in state one, with cost seven and probability three quarters of moving to state one.",
+        "steps": [
+          {
+            "title": "Locate the restart",
+            "detail": "The new process begins at state one.",
+            "math": "h=1,\\quad a_0=7",
+            "fallback": "Reaching this state from date zero was unnecessary."
+          },
+          {
+            "title": "Price the last date",
+            "detail": "Costs at states zero and one are nine and twelve.",
+            "math": "a_1=(9+3\\cdot12)/4=45/4",
+            "fallback": "This transition uses the original rule at date one."
+          },
+          {
+            "title": "Compute the weighted sum",
+            "detail": "There is just one future cost.",
+            "math": "7+(4/3)(45/4)=22",
+            "fallback": "The original law assigned probability zero to this starting state."
+          }
+        ],
+        "takeaway": "A restart specifies both a state and a date. Keeping the original calendar matters when the dynamics change over time.",
+        "boundary": "At the terminal date the restarted sum is empty. The recursion supplies no step past that date."
+      },
+      "proof_bridge": {
+        "title": "Cancel consecutive values",
+        "summary": "Apply the scaled one-step bound under the true dynamics. The next value at one date becomes the current value at the following date.",
+        "steps": [
+          {
+            "title": "Shift the remaining length",
+            "detail": "Only the unused part of the horizon remains.",
+            "math": "T=H-h",
+            "fallback": "The first local time is zero."
+          },
+          {
+            "title": "Average each step",
+            "detail": "Match the expected next value to the next state law.",
+            "math": "w_i=u^i,\\quad w_{i+1}=u w_i",
+            "fallback": "The initial weight is one."
+          },
+          {
+            "title": "Remove the endpoint",
+            "detail": "The final value vanishes.",
+            "math": "w_T v_H=0",
+            "fallback": "Only the initial value and the costs remain."
+          }
+        ],
+        "boundary": "The weighted recursion requires the chosen policy and the true transitions throughout the restarted episode."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "One episode under the chosen policy"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "sections": "Averaging later gaps"
+        }
+      ]
+    },
+    {
+      "slug": "rl-optimism-gap",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 82 / PDF p. 94",
+        "pdf_page": 94,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Model errors in the proof of Lemma 6.10 on printed page 82"
+      },
+      "notation": [
+        {
+          "term": "\\Delta_j=\\widehat V_j-V_j^\\star",
+          "meaning": "Gap between the planned and true optimal values."
+        },
+        {
+          "term": "L=\\ln(2SAHK/\\delta)",
+          "meaning": "Logarithm in the planning bonus b at the selected row."
+        },
+        {
+          "term": "c_j",
+          "meaning": "Remainder in the uniform function bound."
+        },
+        {
+          "term": "D=\\widehat P-P",
+          "meaning": "Empirical expectation minus true expectation at this row."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate the two continuations",
+        "kind": "Two uses of the transition estimate",
+        "steps": [
+          {
+            "title": "Extract the fixed part",
+            "detail": "Split the planned value at the next date.",
+            "math": "\\widehat V_{j+1}=V^\\star_{j+1}+\\Delta_{j+1}",
+            "fallback": "Only the gap depends on the fitted model."
+          },
+          {
+            "title": "Use the fixed target bound",
+            "detail": "For a positive count N the model event gives this estimate.",
+            "math": "|D V^\\star_{j+1}|\\le H\\sqrt{L/N}",
+            "fallback": "Compare with the bonus unless it reaches the cap. At the cap use the remaining value range, including at zero visits."
+          },
+          {
+            "title": "Control the gap",
+            "detail": "Apply the uniform bound to the fitted function.",
+            "math": "|D\\Delta_{j+1}|\\le P\\Delta_{j+1}/H+c_j",
+            "fallback": "Optimism makes the gap nonnegative."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.target_optimism",
+        "BanditRLProof.RL.TabularExploration.true_value_bonus",
+        "BanditRLProof.RL.TabularExploration.gap_box",
+        "BanditRLProof.RL.TabularExploration.refined_charge"
+      ],
+      "source_theorems": [
+        {
+          "label": "Obtain optimism for this episode",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "V_j^\\star\\le\\widehat V_j",
+          "fallback": "The planned value dominates the true optimal value at every date and state in the chosen episode.",
+          "plain": "The planned value dominates the true optimal value at every date and state in the chosen episode.",
+          "relationship": "Reverse the time index in the fixed optimal continuation estimate and apply the tabular optimism argument.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At date j compare the empirical and true transition rows for the same state and action. The optimal continuation is fixed in advance. With a fixed fallback rule, the planned continuation in Algorithm 6 uses observations from episodes before k.",
+            "assumptions": "For every row with positive count N the absolute error on the true optimal next value is at most H times the square root of the ratio of the bonus logarithm to N. Fallback rows are probability distributions.",
+            "parameters": "Fix a positive horizon, an episode before K and a confidence parameter between zero and one.",
+            "guarantee": "The planned value dominates the true optimal value at every date and state in the chosen episode.",
+            "evaluation": "Which next value can depend on the samples used to fit the row?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the fixed target part of the model event for this episode is needed."
+          }
+        },
+        {
+          "label": "Pay for the fixed continuation",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "|D V^\\star_{j+1}|\\le b_j",
+          "fallback": "The absolute transition error on the true optimal next value is at most one bonus, including at an unseen row.",
+          "plain": "The absolute transition error on the true optimal next value is at most one bonus, including at an unseen row.",
+          "relationship": "When the cap applies, both expectations are in the remaining return range. Otherwise use the positive-count estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At date j compare the empirical and true transition rows for the same state and action. The optimal continuation is fixed in advance. With a fixed fallback rule, the planned continuation in Algorithm 6 uses observations from episodes before k.",
+            "assumptions": "The fixed target estimate holds on visited rows and the fallback is a probability distribution.",
+            "parameters": "Fix the episode and a valid date, state and action.",
+            "guarantee": "The absolute transition error on the true optimal next value is at most one bonus, including at an unseen row.",
+            "evaluation": "Which next value can depend on the samples used to fit the row?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The next value is at most H minus j minus one. This is small enough for the cap H minus j."
+          }
+        },
+        {
+          "label": "Check the admissible range",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "0\\le\\Delta_j(s)\\le H",
+          "fallback": "The gap is an admissible test at every state through the terminal date.",
+          "plain": "The gap is an admissible test at every state through the terminal date.",
+          "relationship": "Combine optimism, nonnegativity of the true value and the upper bound on the planned value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At date j compare the empirical and true transition rows for the same state and action. The optimal continuation is fixed in advance. With a fixed fallback rule, the planned continuation in Algorithm 6 uses observations from episodes before k.",
+            "assumptions": "The fixed optimal continuation estimates hold. Every fallback row is a probability distribution.",
+            "parameters": "Choose the episode and a state at any date through H.",
+            "guarantee": "The gap is an admissible test at every state through the terminal date.",
+            "evaluation": "Which next value can depend on the samples used to fit the row?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The upper bound is also valid for a fitted continuation."
+          }
+        },
+        {
+          "label": "Bound the signed charge",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "m_j\\le 2b_j+c_j+P\\Delta_{j+1}/H",
+          "fallback": "The model charge is at most two bonuses plus the remainder and the true mean of the next gap divided by H.",
+          "plain": "The model charge is at most two bonuses plus the remainder and the true mean of the next gap divided by H.",
+          "relationship": "Split both expectations and apply the two estimates in the upper direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At date j compare the empirical and true transition rows for the same state and action. The optimal continuation is fixed in advance. With a fixed fallback rule, the planned continuation in Algorithm 6 uses observations from episodes before k.",
+            "assumptions": "The fixed target bound holds and the uniform error bound applies to all functions into the interval from zero to H. Fallback rows are probability distributions.",
+            "parameters": "Use the same episode, planning rows and remainder throughout.",
+            "guarantee": "The model charge is at most two bonuses plus the remainder and the true mean of the next gap divided by H.",
+            "evaluation": "Which next value can depend on the samples used to fit the row?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The uniform bound is used with the observed gap, without requiring independence of that gap."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The first visit with one date left",
+        "intro": "Take a single state and action, one date and one episode. The known reward is one half and the confidence parameter is one half. There are no earlier visits.",
+        "steps": [
+          {
+            "title": "Read the cap",
+            "detail": "With no observations the bonus reaches the remaining horizon.",
+            "math": "N=0,\\quad b_0=1",
+            "fallback": "The next value is zero."
+          },
+          {
+            "title": "Clip the raw score",
+            "detail": "Add the reward and bonus, then apply the cap.",
+            "math": "\\widehat V_0=\\min(1,3/2)=1",
+            "fallback": "The true optimum is one half."
+          },
+          {
+            "title": "Subtract the true value",
+            "detail": "The gap stays inside the required range.",
+            "math": "\\Delta_0=1-1/2=1/2",
+            "fallback": "The terminal gap is zero."
+          }
+        ],
+        "takeaway": "The fixed optimal continuation and the data dependent gap need different guarantees.",
+        "boundary": "At an unseen row the estimate can be any probability distribution. A global bound H can exceed the bonus cap late in the episode. The remaining horizon gives the necessary shorter bound."
+      },
+      "proof_bridge": {
+        "title": "Control the model charge",
+        "summary": "At the row in question the model charge is the bonus plus the error on the planned next value. Let V and the gap in the next three lines refer to the next date.",
+        "steps": [
+          {
+            "title": "Keep the error direction",
+            "detail": "Subtract the true mean from the empirical one.",
+            "math": "m=b+D V^\\star+D\\Delta",
+            "fallback": "This is an identity before upper bounds."
+          },
+          {
+            "title": "Use the two estimates",
+            "detail": "The two copies of b cover the original bonus and the fixed error.",
+            "math": "m\\le 2b+c+P\\Delta/H",
+            "fallback": "The remaining term contains the true mean."
+          },
+          {
+            "title": "Collect the local costs",
+            "detail": "Keep the continuation term separate.",
+            "math": "\\alpha=2b+c",
+            "fallback": "This is the cost that will be summed along the policy."
+          }
+        ],
+        "boundary": "The argument assumes the fixed optimal estimate at each positively visited row and a bound that holds for every admissible test function."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "Optimism and the one-step decomposition"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 81 / PDF p. 93",
+          "pdf_page": 93,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93",
+          "sections": "The uniform bound for fitted functions"
+        }
+      ]
+    },
+    {
+      "slug": "rl-gap-recursion",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 82 / PDF p. 94",
+        "pdf_page": 94,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The recursion and its two consequences in Lemma 6.10 on printed page 82"
+      },
+      "notation": [
+        {
+          "term": "\\Delta_j",
+          "meaning": "Planned value minus the true optimum at date j."
+        },
+        {
+          "term": "\\alpha_j=2b_j+c_j",
+          "meaning": "Cost at the selected state and action."
+        },
+        {
+          "term": "u=1+1/H",
+          "meaning": "Multiplier on the mean next gap."
+        },
+        {
+          "term": "a_i",
+          "meaning": "Mean cost i dates after the restart."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare at the greedy action",
+        "kind": "The optimistic gap recursion",
+        "steps": [
+          {
+            "title": "Keep the maximizing score",
+            "detail": "The capped planned value cannot exceed the selected raw score.",
+            "math": "\\widehat V_j(s)\\le\\widehat Q_j(s,a)",
+            "fallback": "Here a is chosen before clipping."
+          },
+          {
+            "title": "Use the same action",
+            "detail": "The true optimum dominates that action's true value.",
+            "math": "Q^\\star_j(s,a)\\le V^\\star_j(s)",
+            "fallback": "The known immediate reward cancels."
+          },
+          {
+            "title": "Add the continuation",
+            "detail": "Combine the charge bound with the true mean next gap.",
+            "math": "\\Delta_j\\le\\alpha_j+uP\\Delta_{j+1}",
+            "fallback": "The true model carries the remaining expectation."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.gap_step",
+        "BanditRLProof.RL.TabularExploration.gap_iteration",
+        "BanditRLProof.RL.TabularExploration.gap_estimate",
+        "BanditRLProof.RL.TabularExploration.lemma_6_10"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare at a common action",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "\\Delta_j\\le m_j+P\\Delta_{j+1}",
+          "fallback": "The gap is at most the signed model charge plus the true expected next gap.",
+          "plain": "The gap is at most the signed model charge plus the true expected next gap.",
+          "relationship": "Subtract the true Bellman lower bound for the chosen action from the planned score bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one episode on the model event and assume the uniform function estimate. At each state the policy maximizes the raw optimistic action score. Expectations after a restart follow the same policy under the true transitions.",
+            "assumptions": "The selected action maximizes the raw optimistic score.",
+            "parameters": "Fix a date strictly before H and a state.",
+            "guarantee": "The gap is at most the signed model charge plus the true expected next gap.",
+            "evaluation": "Which action does Algorithm 6 select when clipping creates a tie?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This comparison needs no statistical event."
+          }
+        },
+        {
+          "label": "Obtain the recursion",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "\\Delta_j\\le\\alpha_j+u P\\Delta_{j+1}",
+          "fallback": "The local cost plus the scaled true mean next gap bounds the current gap.",
+          "plain": "The local cost plus the scaled true mean next gap bounds the current gap.",
+          "relationship": "Combine the common action comparison with the refined model charge and collect the mean terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one episode on the model event and assume the uniform function estimate. At each state the policy maximizes the raw optimistic action score. Expectations after a restart follow the same policy under the true transitions.",
+            "assumptions": "The fixed and uniform estimates hold for this episode, and the policy is greedy in the raw scores.",
+            "parameters": "Use probability distributions for unobserved rows and the original confidence parameter.",
+            "guarantee": "The local cost plus the scaled true mean next gap bounds the current gap.",
+            "evaluation": "Which action does Algorithm 6 select when clipping creates a tie?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Any remainder satisfying the assumed functional bound works here."
+          }
+        },
+        {
+          "label": "Sum from any state",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "\\Delta_h(s)\\le\\sum_i u^i a_i\\le e\\sum_i a_i",
+          "fallback": "The gap at any starting date and state is bounded by the weighted expected costs and then by e times their ordinary sum.",
+          "plain": "The gap at any starting date and state is bounded by the weighted expected costs and then by e times their ordinary sum.",
+          "relationship": "Apply the restarted inequality to the gap recursion, using the zero terminal gap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one episode on the model event and assume the uniform function estimate. At each state the policy maximizes the raw optimistic action score. Expectations after a restart follow the same policy under the true transitions.",
+            "assumptions": "Assume the recursion hypotheses and nonnegative remainders at all rows.",
+            "parameters": "Choose any state and any starting date from zero to H.",
+            "guarantee": "The gap at any starting date and state is bounded by the weighted expected costs and then by e times their ordinary sum.",
+            "evaluation": "Which action does Algorithm 6 select when clipping creates a tie?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The sums have H minus h terms. The expectation is taken after starting at the specified state."
+          }
+        },
+        {
+          "label": "Lemma 6.10",
+          "pages": "printed 82 / PDF 94",
+          "pdf_page": 94,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94",
+          "math": "\\Delta_j\\le\\alpha_j+uP\\Delta_{j+1}",
+          "fallback": "Both the one-step recursion and the two bounds by remaining expected costs hold under the stated events.",
+          "plain": "Both the one-step recursion and the two bounds by remaining expected costs hold under the stated events.",
+          "relationship": "Extract the fixed optimal estimate from the model event and use the uniform function bound with its logarithmic remainder.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one episode on the model event and assume the uniform function estimate. At each state the policy maximizes the raw optimistic action score. Expectations after a restart follow the same policy under the true transitions.",
+            "assumptions": "Assume the model event and the estimate of Lemma 6.9 with a nonnegative constant C. Use the policy greedy in the raw scores and stochastic fallback rows.",
+            "parameters": "Fix H positive, k below K and a confidence parameter strictly between zero and one. The remainder is C times H squared times S times the logarithm of twice S squared A H K over the confidence parameter, divided by the visit count plus one.",
+            "guarantee": "Both the one-step recursion and the two bounds by remaining expected costs hold under the stated events.",
+            "evaluation": "Which action does Algorithm 6 select when clipping creates a tie?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof uses the power comparison only through H. The displayed formula is the one-step part."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Why clipping can create a tie",
+        "intro": "Consider an action comparison with one date left. The two raw scores are one and three halves. The stage cap is one.",
+        "steps": [
+          {
+            "title": "Compare the raw scores",
+            "detail": "The second action has the larger raw score.",
+            "math": "1<3/2",
+            "fallback": "The raw maximizer is unique."
+          },
+          {
+            "title": "Apply the cap",
+            "detail": "Both displayed values are now one.",
+            "math": "\\min(1,1)=\\min(1,3/2)",
+            "fallback": "The capped values no longer distinguish the actions."
+          },
+          {
+            "title": "Keep the chosen action",
+            "detail": "Maximize first and clip the state value afterward.",
+            "math": "\\widehat V=\\min(1,3/2)=1",
+            "fallback": "The chosen action still has raw score three halves."
+          }
+        ],
+        "takeaway": "The recursion uses the same policy for the local action, the next state and every later cost.",
+        "boundary": "This is a conditional result. A nonnegative constant in the remainder must also satisfy the uniform function estimate. Proving a joint probability for both events is a separate step."
+      },
+      "proof_bridge": {
+        "title": "From one action to all remaining costs",
+        "summary": "Let m denote the signed model charge for the chosen action. Sum the one-step upper bounds with weights starting at one.",
+        "steps": [
+          {
+            "title": "Compare at the current date",
+            "detail": "Use the same action on both sides.",
+            "math": "\\Delta_j\\le m_j+P\\Delta_{j+1}",
+            "fallback": "The difference of the continuation values is the next gap."
+          },
+          {
+            "title": "Identify the multiplier",
+            "detail": "The charge adds one more fraction of the same mean.",
+            "math": "P\\Delta+P\\Delta/H=uP\\Delta",
+            "fallback": "The local cost contains two bonuses and one remainder."
+          },
+          {
+            "title": "Sum from the chosen date",
+            "detail": "The terminal gap vanishes.",
+            "math": "\\Delta_h(s)\\le\\sum_{i<H-h}u^i a_i",
+            "fallback": "All these weights are at most e."
+          }
+        ],
+        "boundary": "The bonus logarithm uses S and the remainder logarithm uses the square of S. Neither logarithm is changed when restarting at a later date."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The empirical rule in Algorithm 6"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "sections": "Single episode regret in Lemma 6.11"
+        }
+      ]
     }
   ]
 }

@@ -21102,6 +21102,90 @@
         "The gap recursion and the improved cumulative regret bound still require separate proofs."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-weighted-episode",
+      "title": "Why do the weights stay below e?",
+      "short_title": "Weights over a finite horizon",
+      "summary": "After i steps the multiplier has appeared i times. The number of remaining steps never exceeds H, so the familiar upper bound on the Hth power suffices. Scaling the value at each date also makes consecutive expectations cancel.",
+      "audience": "Readers tracing the constant e in the last display of Lemma 6.10.",
+      "completion_definition": "Bound finite powers and their sums, then scale one step of the recursion.",
+      "learning_goals": [
+        "Identify the exponent on an immediate cost.",
+        "Explain the finite range of the power bound.",
+        "Scale a transition integral."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/WeightedEpisode.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Turning the scaled steps into an expected cost requires the true transition law."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-restarted-rollout",
+      "title": "What does starting at a state mean?",
+      "short_title": "Restart at the specified date",
+      "summary": "The expectation in the lemma is defined from every state. A point mass at s provides an initial distribution even when s was unreachable in the original experiment. The terminal value is zero and the cost at the starting state has weight one.",
+      "audience": "Readers interpreting a conditional expectation at an unreachable state.",
+      "completion_definition": "Start a weighted rollout at any date and state, including a state outside the original support.",
+      "learning_goals": [
+        "Match original and local dates.",
+        "Compute the expectation after a restart.",
+        "Identify the term that vanishes at the endpoint."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RestartedRollout.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The recursion for the actual optimistic gap still needs a transition error estimate."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-optimism-gap",
+      "title": "Why is the same bonus counted twice?",
+      "short_title": "Two uses of the transition estimate",
+      "summary": "The planning rule adds one bonus. A second copy bounds the error on the fixed optimal continuation. For the remaining gap, the uniform estimate in Lemma 6.9 contributes a fraction of its true mean plus a remainder. Here H is positive, k is less than K and the confidence parameter is strictly between zero and one.",
+      "audience": "Readers checking when an estimated continuation may be substituted into a concentration inequality.",
+      "completion_definition": "Protect the true continuation, bound the optimistic gap and control the resulting model charge.",
+      "learning_goals": [
+        "Separate the two continuation functions.",
+        "Check the cap at an unseen row.",
+        "Locate both copies of the bonus."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/OptimismGap.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The remaining step is to compare the model charge with the gap at the current state."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-gap-recursion",
+      "title": "How does a local error affect earlier decisions?",
+      "short_title": "The optimistic gap recursion",
+      "summary": "Comparing both values at the chosen action cancels the known reward. The error on the next gap contributes its true mean divided by H. Together with the original continuation this gives the multiplier one plus the reciprocal of H. Iteration gives both cost bounds in Lemma 6.10.",
+      "audience": "Readers following the move from a fitted row to a bound along the entire remaining episode.",
+      "completion_definition": "Compare greedy and optimal values, iterate the inequality and obtain both bounds in Lemma 6.10.",
+      "learning_goals": [
+        "Compare both values at a common action.",
+        "Recover the factor on the next gap.",
+        "Check the logarithms and expectation after restarting."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/GapRecursion.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A bound on the optimistic gap alone does not estimate policy regret."
+      ],
+      "status": "compiled"
     }
   ]
 }
