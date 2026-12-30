@@ -44,6 +44,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-known-penalty", "online-shrinkage", "online-threshold-minimum", "online-sparse-leader",
     "online-loss-curvature", "online-exact-decisions", "online-exact-stability", "online-exact-bounds",
     "online-quadratic-trace", "online-quadratic-transfer", "online-weighted-projection", "online-quadratic-leader",
+    "online-guessing-dual", "online-mean-leader", "online-guessing-leader", "online-residual-identity",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6975,6 +6976,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-quadratic-leader", (
                 "quad_generate", "quad_family", "quad_regret",
                 "quad_empty_penalty",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_meanleader_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-guessing-dual", (
+                "guess_support", "guess_norm", "guess_dual_bound",
+                "guess_losses", "guessDual",
+            )),
+            ("online-mean-leader", (
+                "guess_objective", "guess_choices", "guess_trace",
+                "guess_descent",
+            )),
+            ("online-guessing-leader", (
+                "guess_charge", "guess_adaptive", "guess_log",
+                "example_7_26",
+            )),
+            ("online-residual-identity", (
+                "residual_step", "residual_sum", "residual_best",
+                "residual_comparator",
             )),
         ):
             chapter = "teaching:" + slug

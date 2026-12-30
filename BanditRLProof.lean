@@ -1772,3 +1772,7 @@ import BanditRLProof.OnlineQuadraticTrace
 import BanditRLProof.OnlineQuadraticTransfer
 import BanditRLProof.OnlineWeightedProjection
 import BanditRLProof.OnlineQuadraticLeader
+import BanditRLProof.OnlineGuessingDual
+import BanditRLProof.OnlineMeanLeader
+import BanditRLProof.OnlineGuessingLeader
+import BanditRLProof.OnlineResidualIdentity

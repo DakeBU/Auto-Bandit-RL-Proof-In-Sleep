@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Additional calculation for Example 7.26, printed page 120, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a real first guess and then use the empirical mean of previous targets. The algebra works for arbitrary real observations. To interpret this rule as a strategy in the guessing game, take a feasible start and feasible observations.",
+    "The fitted cost is evaluated at the mean for that exact prefix."
+  ],
+  "representation": [
+    "These are additional identities. At horizon zero the sums, fitted cost and comparator correction all vanish. No average of an empty list is needed.",
+    "The first point is a separate parameter."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.residual_step": {
+      "header": "theorem residual_step (y : ℕ → ℝ) (i : ℕ) (p : ℝ) :\n    (∑ j ∈ range (i+1), (empiricalMean y (i+1)-y j)^2) =\n      (∑ j ∈ range i, (empiricalMean y i-y j)^2) +\n        (i:ℝ) / ((i:ℝ)+1) * (ftlPredict p y i-y i)^2",
+      "sha256": "5db61c920d50d2faa5db7fa69e696275e7edda3973802d3f87b3261381461ded"
+    },
+    "BanditRL.OnlineLearning.Leader.residual_sum": {
+      "header": "theorem residual_sum (y : ℕ → ℝ) (T : ℕ) (p : ℝ) :\n    (∑ i ∈ range T, (ftlPredict p y i-y i)^2) -\n      (∑ i ∈ range T, (empiricalMean y T-y i)^2) =\n        ∑ i ∈ range T, (ftlPredict p y i-y i)^2 / ((i:ℝ)+1)",
+      "sha256": "7d688523077cac1c7e0901642dfdf93831b7cbc45331c7562581276dc1b21f26"
+    },
+    "BanditRL.OnlineLearning.Leader.residual_best": {
+      "header": "theorem residual_best (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1)) (p : ℝ) :\n    squaredBestRegret y (ftlPredict p y) T =\n      ∑ i ∈ range T, (ftlPredict p y i-y i)^2 / ((i:ℝ)+1)",
+      "sha256": "39349cb9cca59f1b2174a490ab265badedb832087b0d1ddb9bba905dc431405b"
+    },
+    "BanditRL.OnlineLearning.Leader.residual_comparator": {
+      "header": "theorem residual_comparator (y : ℕ → ℝ) (T : ℕ) (p u : ℝ) :\n    comparatorRegret (fun i z => (z-y i)^2) (ftlPredict p y) u T =\n      (∑ i ∈ range T, (ftlPredict p y i-y i)^2 / ((i:ℝ)+1)) -\n        (T:ℝ) * (u-empiricalMean y T)^2",
+      "sha256": "b045ae0267c3a42f6cf8dbe2145fef8c15251e4c57bf2c664a73309435bd323d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineResidualIdentity.lean": "b7f3c3679017c0b90100cbc460e4b2c0c809acc068b23222078e2351ebe22455"
+  },
+  "blind_packet_sha256": "7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f",
+  "packet_digests": [
+    "7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f"
+  ],
+  "reviewed_statement": "theorem residual_step (y : ℕ → ℝ) (i : ℕ) (p : ℝ) :\n    (∑ j ∈ range (i+1), (empiricalMean y (i+1)-y j)^2) =\n      (∑ j ∈ range i, (empiricalMean y i-y j)^2) +\n        (i:ℝ) / ((i:ℝ)+1) * (ftlPredict p y i-y i)^2\n\ntheorem residual_sum (y : ℕ → ℝ) (T : ℕ) (p : ℝ) :\n    (∑ i ∈ range T, (ftlPredict p y i-y i)^2) -\n      (∑ i ∈ range T, (empiricalMean y T-y i)^2) =\n        ∑ i ∈ range T, (ftlPredict p y i-y i)^2 / ((i:ℝ)+1)\n\ntheorem residual_best (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1)) (p : ℝ) :\n    squaredBestRegret y (ftlPredict p y) T =\n      ∑ i ∈ range T, (ftlPredict p y i-y i)^2 / ((i:ℝ)+1)\n\ntheorem residual_comparator (y : ℕ → ℝ) (T : ℕ) (p u : ℝ) :\n    comparatorRegret (fun i z => (z-y i)^2) (ftlPredict p y) u T =\n      (∑ i ∈ range T, (ftlPredict p y i-y i)^2 / ((i:ℝ)+1)) -\n        (T:ℝ) * (u-empiricalMean y T)^2",
+  "correspondence": "This is a derived equality for the running mean."
+}

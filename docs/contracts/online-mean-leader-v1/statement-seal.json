@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 7.26 and the strategy on printed page 3, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Every observation belongs to the unit interval. Use no penalty. A decision minimizes the sum of squared errors against all earlier observations.",
+    "Positive prefixes have a unique average in the feasible interval."
+  ],
+  "representation": [
+    "Agreement with the projected method uses squared loss and its specific step size of one over twice the round number.",
+    "The decision indexed by zero has no observed target."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.guess_objective": {
+      "header": "theorem guess_objective (y : ℕ → ℝ) (i : ℕ) (z : ℝ) :\n    obj 0 (squareStream y) i z = ((∑ j ∈ range i, (z-y j)^2 : ℝ) : EReal)",
+      "sha256": "dfbc91aa9d010b44ca92e3ab59f691b35f76d6abbda9e95437f06baa57a6db03"
+    },
+    "BanditRL.OnlineLearning.Leader.guess_choices": {
+      "header": "theorem guess_choices (y : ℕ → ℝ) (i : ℕ) (hi : 0 < i)\n    (hy : ∀ j < i, y j ∈ (Icc (0:ℝ) 1)) :\n    choices (Icc (0:ℝ) 1) 0 (squareStream y) i = {empiricalMean y i}",
+      "sha256": "4fafefbece28beb5e528d898130884f2ff7b6d11a7d12af05e720a69a2b920ee"
+    },
+    "BanditRL.OnlineLearning.Leader.guess_trace": {
+      "header": "theorem guess_trace (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1))\n    {p : ℝ} (hp : p ∈ (Icc (0:ℝ) 1)) :\n    play (Icc (0:ℝ) 1) 0 (squareStream y) (ftlPredict p y) (T+1)",
+      "sha256": "75dd8a9507a2427c1927bb45a94fbccb05eaa4e4596c921a26cb6ac6080ab174"
+    },
+    "BanditRL.OnlineLearning.Leader.guess_descent": {
+      "header": "theorem guess_descent (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1))\n    {p : ℝ} (hp : p ∈ (Icc (0:ℝ) 1)) :\n    play (Icc (0:ℝ) 1) 0 (squareStream y)\n      (output unitInterval guessSchedule (squareStream y) p observedSlope) (T+1)",
+      "sha256": "dc341262de866829d0d1ab5f8b92438073ed697609d1b663c06282af0a9c1125"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMeanLeader.lean": "87c165824950960810e42f6506ecd840960cc0bd1346b39c1d50baae7d2dab84"
+  },
+  "blind_packet_sha256": "7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f",
+  "packet_digests": [
+    "7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f"
+  ],
+  "reviewed_statement": "theorem guess_objective (y : ℕ → ℝ) (i : ℕ) (z : ℝ) :\n    obj 0 (squareStream y) i z = ((∑ j ∈ range i, (z-y j)^2 : ℝ) : EReal)\n\ntheorem guess_choices (y : ℕ → ℝ) (i : ℕ) (hi : 0 < i)\n    (hy : ∀ j < i, y j ∈ (Icc (0:ℝ) 1)) :\n    choices (Icc (0:ℝ) 1) 0 (squareStream y) i = {empiricalMean y i}\n\ntheorem guess_trace (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1))\n    {p : ℝ} (hp : p ∈ (Icc (0:ℝ) 1)) :\n    play (Icc (0:ℝ) 1) 0 (squareStream y) (ftlPredict p y) (T+1)\n\ntheorem guess_descent (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1))\n    {p : ℝ} (hp : p ∈ (Icc (0:ℝ) 1)) :\n    play (Icc (0:ℝ) 1) 0 (squareStream y)\n      (output unitInterval guessSchedule (squareStream y) p observedSlope) (T+1)",
+  "correspondence": "The first decision is the only possible tie here."
+}

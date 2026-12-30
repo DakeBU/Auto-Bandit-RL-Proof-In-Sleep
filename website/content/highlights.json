@@ -67612,6 +67612,317 @@
         "BanditRL.OnlineLearning.Leader.choices",
         "BanditRL.OnlineLearning.Leader.quadLoss"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_support",
+      "title": "Use the square support",
+      "chapter": "online-guessing-dual",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The continuous functional from the scalar slope supports the loss everywhere.",
+      "math": "\\ell_t(p)+g(z-p)\\le\\ell_t(z)",
+      "intuition": "Transport the existing real subgradient along the inner product representation.",
+      "why": "Each loss adds two units of curvature. Its supporting slope at the point played has absolute value at most two.",
+      "position": "Use the square support",
+      "proof_idea": "Transport the existing real subgradient along the inner product representation.",
+      "lean_notes": "No interval restriction is needed here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guessDual",
+        "BanditRL.OnlineSubgradientPolicy.square_support"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_norm",
+      "title": "Compute the dual norm",
+      "chapter": "online-guessing-dual",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The operator norm is twice the absolute prediction error.",
+      "math": "\\|g\\|_*=2|p-y_t|",
+      "intuition": "Apply the isometry between a real vector and its dual functional.",
+      "why": "Each loss adds two units of curvature. Its supporting slope at the point played has absolute value at most two.",
+      "position": "Compute the dual norm",
+      "proof_idea": "Apply the isometry between a real vector and its dual functional.",
+      "lean_notes": "The error may have either sign.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guessDual"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_dual_bound",
+      "title": "Bound the slope",
+      "chapter": "online-guessing-dual",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At a feasible prediction against a feasible target the support has norm at most two.",
+      "math": "\\|g\\|_*\\le 2",
+      "intuition": "Use the existing gradient bound on the unit interval.",
+      "why": "Each loss adds two units of curvature. Its supporting slope at the point played has absolute value at most two.",
+      "position": "Bound the slope",
+      "proof_idea": "Use the existing gradient bound on the unit interval.",
+      "lean_notes": "This check requires only the current target and point.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guess_norm",
+        "BanditRL.OnlineGradientDescent.gradient_square_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_losses",
+      "title": "Certify the loss family",
+      "chapter": "online-guessing-dual",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The square losses are proper and closed, have modulus two on the interval and admit global supports there.",
+      "math": "\\mu_t=2,\\quad t=1,\\ldots,T",
+      "intuition": "Combine the existing curvature calculation with continuity and the support formula.",
+      "why": "Each loss adds two units of curvature. Its supporting slope at the point played has absolute value at most two.",
+      "position": "Certify the loss family",
+      "proof_idea": "Combine the existing curvature calculation with continuity and the support formula.",
+      "lean_notes": "This family property holds for all real target sequences.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guess_support",
+        "BanditRL.OnlineSubgradientPolicy.square_modulus",
+        "BanditRL.OnlineConvex.curvature_ambient_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_objective",
+      "title": "Recover the prefix objective",
+      "chapter": "online-mean-leader",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The zero-penalty objective is the real sum of past squares embedded in the extended reals.",
+      "math": "F_n(z)=\\sum_{j=1}^n(z-y_j)^2",
+      "intuition": "Move the embedding through the sum.",
+      "why": "Every feasible point minimizes the empty sum. For the same realized targets, all later decisions equal the mean of the preceding observations.",
+      "position": "Recover the prefix objective",
+      "proof_idea": "Move the embedding through the sum.",
+      "lean_notes": "An empty history contributes zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.obj",
+        "BanditRL.OnlineLearning.Leader.sum_cast",
+        "BanditRL.OnlineSubgradientPolicy.squareStream"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_choices",
+      "title": "Find every minimizer",
+      "chapter": "online-mean-leader",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a positive history of feasible observations the mean is the only minimizing point.",
+      "math": "\\arg\\min_{[0,1]} F_n=\\{m_n\\}\\quad(n>0)",
+      "intuition": "Use feasibility, optimality and the equality case of the empirical mean decomposition.",
+      "why": "Every feasible point minimizes the empty sum. For the same realized targets, all later decisions equal the mean of the preceding observations.",
+      "position": "Find every minimizer",
+      "proof_idea": "Use feasibility, optimality and the equality case of the empirical mean decomposition.",
+      "lean_notes": "The strict positivity condition ensures uniqueness.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guess_objective",
+        "BanditRL.OnlineLearning.empiricalMean_minimizes",
+        "BanditRL.OnlineLearning.empiricalMean_unique"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_trace",
+      "title": "Include the empty prefix",
+      "chapter": "online-mean-leader",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any prescribed feasible first guess followed by running means is an exact leader trajectory.",
+      "math": "x_1=p,\\qquad x_{n+1}=m_n\\quad(n>0)",
+      "intuition": "Use the full interval at the first step and the unique mean thereafter.",
+      "why": "Every feasible point minimizes the empty sum. For the same realized targets, all later decisions equal the mean of the preceding observations.",
+      "position": "Include the empty prefix",
+      "proof_idea": "Use the full interval at the first step and the unique mean thereafter.",
+      "lean_notes": "T observations specify T plus one decisions. Only T losses have been observed.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.empty_choices",
+        "BanditRL.OnlineLearning.Leader.guess_choices",
+        "BanditRL.OnlineLearning.ftlPredict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_descent",
+      "title": "Identify a projected trajectory",
+      "chapter": "online-mean-leader",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The trajectory of the specified projected subgradient method also minimizes actual past square losses.",
+      "math": "\\eta_t=1/(2t),\\qquad x_{t+1}=m_t",
+      "intuition": "Apply the known running mean formula for positive histories and check the starting point.",
+      "why": "Every feasible point minimizes the empty sum. For the same realized targets, all later decisions equal the mean of the preceding observations.",
+      "position": "Identify a projected trajectory",
+      "proof_idea": "Apply the known running mean formula for positive histories and check the starting point.",
+      "lean_notes": "The selected feedback is the gradient of the observed square.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guess_trace",
+        "BanditRL.OnlineSubgradientPolicy.guess_is_mean",
+        "BanditRL.OnlineSubgradientPolicy.guessSchedule"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_charge",
+      "title": "Simplify one charge",
+      "chapter": "online-guessing-leader",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The per-round estimate is exactly the squared prediction error divided by the round number.",
+      "math": "\\frac{\\|g_t\\|_*^2}{2(2t)}=\\frac{e_t^2}t",
+      "intuition": "Count the moduli and square the dual norm.",
+      "why": "The contribution of a round is its squared prediction error divided by the round number. The total is at most one plus the natural logarithm of the positive horizon.",
+      "position": "Simplify one charge",
+      "proof_idea": "Count the moduli and square the dual norm.",
+      "lean_notes": "The first code index is zero and the first mathematical round is one.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guess_norm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_adaptive",
+      "title": "Keep the actual errors",
+      "chapter": "online-guessing-leader",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "On an exact leader trajectory the actual errors control regret against any feasible comparator.",
+      "math": "R_T(u)\\le\\sum_{t=1}^T e_t^2/t",
+      "intuition": "Apply the exact leader inequality and simplify each term.",
+      "why": "The contribution of a round is its squared prediction error divided by the round number. The total is at most one plus the natural logarithm of the positive horizon.",
+      "position": "Keep the actual errors",
+      "proof_idea": "Apply the exact leader inequality and simplify each term.",
+      "lean_notes": "This conditional result allows real targets outside the interval.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guess_charge",
+        "BanditRL.OnlineLearning.Leader.guess_losses",
+        "BanditRL.OnlineLearning.Leader.guess_support",
+        "BanditRL.OnlineLearning.Leader.exact_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.guess_log",
+      "title": "Bound the harmonic sum",
+      "chapter": "online-guessing-leader",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For positive T the worst-case error bound gives a logarithmic guarantee.",
+      "math": "R_T(u)\\le 1+\\ln T",
+      "intuition": "Use the uniform bound of two on the dual norm with modulus two.",
+      "why": "The contribution of a round is its squared prediction error divided by the round number. The total is at most one plus the natural logarithm of the positive horizon.",
+      "position": "Bound the harmonic sum",
+      "proof_idea": "Use the uniform bound of two on the dual norm with modulus two.",
+      "lean_notes": "The formal lemma also covers the empty sum using the total real logarithm convention.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guess_dual_bound",
+        "BanditRL.OnlineLearning.Leader.guess_losses",
+        "BanditRL.OnlineLearning.Leader.guess_support",
+        "BanditRL.OnlineLearning.Leader.exact_logarithm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.example_7_26",
+      "title": "Derive the rate in Example 7.26",
+      "chapter": "online-guessing-leader",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Any feasible start followed by the running mean gives an exact leader strategy with the displayed bound. Every legal leader trajectory satisfies it.",
+      "math": "B_T\\le 1+\\ln T\\quad(T\\ge1)",
+      "intuition": "Substitute the best constant and verify the specified path by its prefix sums.",
+      "why": "The contribution of a round is its squared prediction error divided by the round number. The total is at most one plus the natural logarithm of the positive horizon.",
+      "position": "Derive the rate in Example 7.26",
+      "proof_idea": "Substitute the best constant and verify the specified path by its prefix sums.",
+      "lean_notes": "The explicit coefficient is derived here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.guess_trace",
+        "BanditRL.OnlineLearning.Leader.guess_log",
+        "BanditRL.OnlineLearning.squaredBestRegret_eq_comparatorRegret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.residual_step",
+      "title": "Update the fitted cost",
+      "chapter": "online-residual-identity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The best unconstrained fitted cost increases by a precise fraction of the current squared error.",
+      "math": "C_t=C_{t-1}+\\tfrac{t-1}{t}e_t^2",
+      "intuition": "Evaluate the old cost at the new mean and add the new squared residual.",
+      "why": "For the best constant in the game, the sum of the error charges is the exact regret. For any specified comparator a squared distance term gives the correction.",
+      "position": "Update the fitted cost",
+      "proof_idea": "Evaluate the old cost at the new mean and add the new squared residual.",
+      "lean_notes": "Handle the first round separately since the earlier mean was never used.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.empiricalMean_decomposition",
+        "BanditRL.OnlineLearning.empiricalMean_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.residual_sum",
+      "title": "Sum the changes",
+      "chapter": "online-residual-identity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Subtracting the fitted cost from the learner's total gives the sum of error charges.",
+      "math": "\\sum_{t=1}^T e_t^2-C_T=L_T",
+      "intuition": "Telescope the previous equality.",
+      "why": "For the best constant in the game, the sum of the error charges is the exact regret. For any specified comparator a squared distance term gives the correction.",
+      "position": "Sum the changes",
+      "proof_idea": "Telescope the previous equality.",
+      "lean_notes": "For zero observations both sides are empty sums.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.residual_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.residual_best",
+      "title": "Identify the best constant",
+      "chapter": "online-residual-identity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Regret against the best constant in the unit interval equals the exact sum of the charges.",
+      "math": "B_T=L_T=\\sum_{t=1}^T e_t^2/t",
+      "intuition": "Use feasibility of the final empirical mean to replace the infimum.",
+      "why": "For the best constant in the game, the sum of the error charges is the exact regret. For any specified comparator a squared distance term gives the correction.",
+      "position": "Identify the best constant",
+      "proof_idea": "Use feasibility of the final empirical mean to replace the infimum.",
+      "lean_notes": "The identity permits any real starting value. A legal player must start in the interval.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.residual_sum",
+        "BanditRL.OnlineLearning.squaredBestRegret_eq_comparatorRegret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.residual_comparator",
+      "title": "Compare with any real number",
+      "chapter": "online-residual-identity",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A comparator away from the mean subtracts a further nonnegative term.",
+      "math": "R_T(u)=L_T-T(u-m_T)^2",
+      "intuition": "Apply the variance decomposition to its total cost.",
+      "why": "For the best constant in the game, the sum of the error charges is the exact regret. For any specified comparator a squared distance term gives the correction.",
+      "position": "Compare with any real number",
+      "proof_idea": "Apply the variance decomposition to its total cost.",
+      "lean_notes": "The mean is interpreted for positive horizons. At horizon zero the correction vanishes independently of the value used for the empty prefix.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.residual_sum",
+        "BanditRL.OnlineLearning.empiricalMean_decomposition"
+      ]
     }
   ]
 }

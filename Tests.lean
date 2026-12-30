@@ -1159,3 +1159,7 @@ import Tests.OnlineQuadraticTrace
 import Tests.OnlineQuadraticTransfer
 import Tests.OnlineWeightedProjection
 import Tests.OnlineQuadraticLeader
+import Tests.OnlineGuessingDual
+import Tests.OnlineMeanLeader
+import Tests.OnlineGuessingLeader
+import Tests.OnlineResidualIdentity

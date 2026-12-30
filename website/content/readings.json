@@ -198309,11 +198309,11 @@
           "relationship": "For each proposed point subtract one.",
           "statement_provenance": "derived-support",
           "contract": {
-            "model": "Use a finite dimensional real inner product space and zero penalties. Actual losses have the stated curvature on V. The learner uses the supporting functionals it selected at the points it played.",
+            "model": "Before any losses arrive, the objective on the real line consists only of the penalty. Here the penalty maps each point to itself.",
             "assumptions": "Use the whole real line and the identity penalty.",
             "parameters": "Take the empty history.",
             "guarantee": "A real penalty alone need not admit even the first decision.",
-            "evaluation": "Can one lower the bound by replacing an earlier support after the decisions are fixed?"
+            "evaluation": "Does this objective have a minimizer for the first decision?"
           },
           "local_status": {
             "status": "compiled",
@@ -198389,6 +198389,898 @@
           "pdf_page": 46,
           "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
           "sections": "Definition of strong convexity"
+        }
+      ]
+    },
+    {
+      "slug": "online-guessing-dual",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 7.26 and the game on printed page 1"
+      },
+      "notation": [
+        {
+          "term": "y_t",
+          "meaning": "Target revealed after the prediction."
+        },
+        {
+          "term": "p",
+          "meaning": "A candidate prediction."
+        },
+        {
+          "term": "\\ell_t(z)",
+          "meaning": "Squared distance from z to the target."
+        },
+        {
+          "term": "g",
+          "meaning": "Continuous linear functional representing the slope."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the feedback after predicting",
+        "kind": "Curvature and feedback in the guessing game",
+        "steps": [
+          {
+            "title": "Evaluate the loss",
+            "detail": "Keep the point fixed as the target arrives.",
+            "math": "\\ell_t(p)=(p-y_t)^2",
+            "fallback": "The incurred loss lies between zero and one."
+          },
+          {
+            "title": "Form the support",
+            "detail": "Apply the slope to a displacement h.",
+            "math": "g(h)=2(p-y_t)h",
+            "fallback": "This is used to analyze the loss after play."
+          },
+          {
+            "title": "Read the curvature",
+            "detail": "Subtract the tangent at p.",
+            "math": "\\ell_t(z)-\\ell_t(p)-g(z-p)=(z-p)^2",
+            "fallback": "The coefficient of the half squared distance is two."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.guess_support",
+        "BanditRL.OnlineLearning.Leader.guess_norm",
+        "BanditRL.OnlineLearning.Leader.guess_dual_bound",
+        "BanditRL.OnlineLearning.Leader.guess_losses"
+      ],
+      "source_theorems": [
+        {
+          "label": "Use the square support",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\ell_t(p)+g(z-p)\\le\\ell_t(z)",
+          "fallback": "The continuous functional from the scalar slope supports the loss everywhere.",
+          "plain": "The continuous functional from the scalar slope supports the loss everywhere.",
+          "relationship": "Transport the existing real subgradient along the inner product representation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In the guessing game one predicts a point in the unit interval before seeing the next target in that interval. Loss is the squared distance to the target. The loss function itself is defined on the whole real line.",
+            "assumptions": "Use squared loss on the real line.",
+            "parameters": "Take any prediction and any test point.",
+            "guarantee": "The continuous functional from the scalar slope supports the loss everywhere.",
+            "evaluation": "Where does the unit interval enter the analysis?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No interval restriction is needed here."
+          }
+        },
+        {
+          "label": "Compute the dual norm",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\|g\\|_*=2|p-y_t|",
+          "fallback": "The operator norm is twice the absolute prediction error.",
+          "plain": "The operator norm is twice the absolute prediction error.",
+          "relationship": "Apply the isometry between a real vector and its dual functional.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In the guessing game one predicts a point in the unit interval before seeing the next target in that interval. Loss is the squared distance to the target. The loss function itself is defined on the whole real line.",
+            "assumptions": "Use the real dual norm.",
+            "parameters": "Evaluate the supporting functional at a given prediction.",
+            "guarantee": "The operator norm is twice the absolute prediction error.",
+            "evaluation": "Where does the unit interval enter the analysis?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The error may have either sign."
+          }
+        },
+        {
+          "label": "Bound the slope",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\|g\\|_*\\le 2",
+          "fallback": "At a feasible prediction against a feasible target the support has norm at most two.",
+          "plain": "At a feasible prediction against a feasible target the support has norm at most two.",
+          "relationship": "Use the existing gradient bound on the unit interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In the guessing game one predicts a point in the unit interval before seeing the next target in that interval. Loss is the squared distance to the target. The loss function itself is defined on the whole real line.",
+            "assumptions": "Both numbers belong to the unit interval.",
+            "parameters": "Fix one round.",
+            "guarantee": "At a feasible prediction against a feasible target the support has norm at most two.",
+            "evaluation": "Where does the unit interval enter the analysis?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This check requires only the current target and point."
+          }
+        },
+        {
+          "label": "Certify the loss family",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\mu_t=2,\\quad t=1,\\ldots,T",
+          "fallback": "The square losses are proper and closed, have modulus two on the interval and admit global supports there.",
+          "plain": "The square losses are proper and closed, have modulus two on the interval and admit global supports there.",
+          "relationship": "Combine the existing curvature calculation with continuity and the support formula.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "In the guessing game one predicts a point in the unit interval before seeing the next target in that interval. Loss is the squared distance to the target. The loss function itself is defined on the whole real line.",
+            "assumptions": "Use the ambient real norm and the unit interval as feasible set.",
+            "parameters": "Take any finite list of real targets.",
+            "guarantee": "The square losses are proper and closed, have modulus two on the interval and admit global supports there.",
+            "evaluation": "Where does the unit interval enter the analysis?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This family property holds for all real target sequences."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A slope at an endpoint",
+        "intro": "Predict one when the revealed target is zero.",
+        "steps": [
+          {
+            "title": "Measure the error",
+            "detail": "The incurred loss is one.",
+            "math": "p-y_t=1",
+            "fallback": "The slope is positive."
+          },
+          {
+            "title": "Evaluate the support",
+            "detail": "The corresponding functional doubles a displacement.",
+            "math": "g(h)=2h",
+            "fallback": "Its operator norm is two."
+          },
+          {
+            "title": "Test the other endpoint",
+            "detail": "Use zero as the comparison point.",
+            "math": "\\ell_t(0)-\\ell_t(1)-g(-1)=1",
+            "fallback": "The tangent remainder equals the squared distance."
+          }
+        ],
+        "takeaway": "The norm estimate is attained at opposite endpoints.",
+        "boundary": "The support inequality is global. The uniform norm bound uses both interval constraints."
+      },
+      "proof_bridge": {
+        "title": "Identify the hypotheses of Corollary 7.25",
+        "summary": "A continuous real square has closed sublevel sets. The only conversions needed are the representation of its support and the ambient norm.",
+        "steps": [
+          {
+            "title": "Represent the slope",
+            "detail": "The real inner product is multiplication.",
+            "math": "\\langle 2(p-y_t),h\\rangle=2(p-y_t)h",
+            "fallback": "The dual representation preserves the norm."
+          },
+          {
+            "title": "Bound its size",
+            "detail": "Use the diameter of the interval.",
+            "math": "|p-y_t|\\le 1",
+            "fallback": "This yields the uniform bound of two."
+          },
+          {
+            "title": "Check each loss",
+            "detail": "Every square has the same positive modulus.",
+            "math": "\\mu_t=2",
+            "fallback": "All nonempty cumulative moduli are positive."
+          }
+        ],
+        "boundary": "A target outside the interval still defines a closed square with modulus two. Its supporting slope on the interval can have larger norm."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 1 / PDF p. 13",
+          "pdf_page": 13,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=13",
+          "sections": "The guessing game"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "sections": "Exact leader guarantee"
+        }
+      ]
+    },
+    {
+      "slug": "online-mean-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 7.26 and the strategy on printed page 3"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of completed rounds."
+        },
+        {
+          "term": "m_n",
+          "meaning": "Average of the first n targets for positive n."
+        },
+        {
+          "term": "F_n",
+          "meaning": "Cumulative loss after n observations."
+        },
+        {
+          "term": "p",
+          "meaning": "A feasible initial guess."
+        }
+      ],
+      "algorithm": {
+        "title": "Recover the sequence of leaders",
+        "kind": "Exact leaders for a square loss",
+        "steps": [
+          {
+            "title": "Choose an initial guess",
+            "detail": "The empty sum is constant.",
+            "math": "x_1=p\\in[0,1]",
+            "fallback": "A prescribed starting point fixes this choice."
+          },
+          {
+            "title": "Read the first target",
+            "detail": "A single square has one minimizer.",
+            "math": "x_2=y_1",
+            "fallback": "The initial guess drops out."
+          },
+          {
+            "title": "Use the running mean",
+            "detail": "Read only the completed observations.",
+            "math": "x_{n+1}=m_n=\\tfrac1n\\sum_{j=1}^n y_j",
+            "fallback": "The mean stays feasible."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.guess_objective",
+        "BanditRL.OnlineLearning.Leader.guess_choices",
+        "BanditRL.OnlineLearning.Leader.guess_trace",
+        "BanditRL.OnlineLearning.Leader.guess_descent"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recover the prefix objective",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "F_n(z)=\\sum_{j=1}^n(z-y_j)^2",
+          "fallback": "The zero-penalty objective is the real sum of past squares embedded in the extended reals.",
+          "plain": "The zero-penalty objective is the real sum of past squares embedded in the extended reals.",
+          "relationship": "Move the embedding through the sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Every observation belongs to the unit interval. Use no penalty. A decision minimizes the sum of squared errors against all earlier observations.",
+            "assumptions": "Use the given square stream with zero penalties.",
+            "parameters": "Evaluate at any real point after any number of observations.",
+            "guarantee": "The zero-penalty objective is the real sum of past squares embedded in the extended reals.",
+            "evaluation": "Does the initial guess continue to affect the later decisions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An empty history contributes zero."
+          }
+        },
+        {
+          "label": "Find every minimizer",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\arg\\min_{[0,1]} F_n=\\{m_n\\}\\quad(n>0)",
+          "fallback": "For a positive history of feasible observations the mean is the only minimizing point.",
+          "plain": "For a positive history of feasible observations the mean is the only minimizing point.",
+          "relationship": "Use feasibility, optimality and the equality case of the empirical mean decomposition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Every observation belongs to the unit interval. Use no penalty. A decision minimizes the sum of squared errors against all earlier observations.",
+            "assumptions": "All observations in the prefix lie in the unit interval.",
+            "parameters": "Use a nonempty prefix.",
+            "guarantee": "For a positive history of feasible observations the mean is the only minimizing point.",
+            "evaluation": "Does the initial guess continue to affect the later decisions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The strict positivity condition ensures uniqueness."
+          }
+        },
+        {
+          "label": "Include the empty prefix",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "x_1=p,\\qquad x_{n+1}=m_n\\quad(n>0)",
+          "fallback": "Any prescribed feasible first guess followed by running means is an exact leader trajectory.",
+          "plain": "Any prescribed feasible first guess followed by running means is an exact leader trajectory.",
+          "relationship": "Use the full interval at the first step and the unique mean thereafter.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Every observation belongs to the unit interval. Use no penalty. A decision minimizes the sum of squared errors against all earlier observations.",
+            "assumptions": "Fix a feasible initial point and feasible observations.",
+            "parameters": "Use a finite horizon including zero.",
+            "guarantee": "Any prescribed feasible first guess followed by running means is an exact leader trajectory.",
+            "evaluation": "Does the initial guess continue to affect the later decisions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "T observations specify T plus one decisions. Only T losses have been observed."
+          }
+        },
+        {
+          "label": "Identify a projected trajectory",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\eta_t=1/(2t),\\qquad x_{t+1}=m_t",
+          "fallback": "The trajectory of the specified projected subgradient method also minimizes actual past square losses.",
+          "plain": "The trajectory of the specified projected subgradient method also minimizes actual past square losses.",
+          "relationship": "Apply the known running mean formula for positive histories and check the starting point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Every observation belongs to the unit interval. Use no penalty. A decision minimizes the sum of squared errors against all earlier observations.",
+            "assumptions": "Use the same feasible observations and initial point with the stated step size.",
+            "parameters": "Include the decision following the last observed loss.",
+            "guarantee": "The trajectory of the specified projected subgradient method also minimizes actual past square losses.",
+            "evaluation": "Does the initial guess continue to affect the later decisions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selected feedback is the gradient of the observed square."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two starts, one later path",
+        "intro": "Take the observations one, zero and one. Start one learner at zero and another at one half.",
+        "steps": [
+          {
+            "title": "Compare first decisions",
+            "detail": "Both are valid.",
+            "math": "x_1=0,\\qquad x'_1=1/2",
+            "fallback": "Their first losses differ."
+          },
+          {
+            "title": "Observe one",
+            "detail": "The unique minimizer of the single square is one.",
+            "math": "x_2=x'_2=1",
+            "fallback": "Now their decisions agree."
+          },
+          {
+            "title": "Observe zero",
+            "detail": "Minimize the sum of the first two squares.",
+            "math": "x_3=x'_3=1/2",
+            "fallback": "The third target is still unknown at the time of this decision."
+          }
+        ],
+        "takeaway": "For this same sequence of targets both learners would next choose two thirds. If an adversary changes later targets in response to the first guess, the two histories can differ.",
+        "boundary": "With a fixed initial guess the rule uses only the past. Membership in the first minimizing set alone puts no constraint on how that tie was resolved."
+      },
+      "proof_bridge": {
+        "title": "The sum of squares separates at the mean",
+        "summary": "For a positive history expand the objective around the empirical mean.",
+        "steps": [
+          {
+            "title": "Center the targets",
+            "detail": "The centered observations sum to zero.",
+            "math": "\\sum_{j=1}^n(y_j-m_n)=0",
+            "fallback": "All cross terms cancel."
+          },
+          {
+            "title": "Measure the excess cost",
+            "detail": "Moving the candidate from the mean adds a square.",
+            "math": "F_n(z)-F_n(m_n)=n(z-m_n)^2",
+            "fallback": "This excess vanishes exactly at the mean."
+          },
+          {
+            "title": "Recognize the projected step",
+            "detail": "The prescribed gradient step stays in the interval.",
+            "math": "x_{t+1}=x_t+(y_t-x_t)/t",
+            "fallback": "It gives the same running mean from round two on."
+          }
+        ],
+        "boundary": "Agreement with the projected method uses squared loss and its specific step size of one over twice the round number."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 3 / PDF p. 15",
+          "pdf_page": 15,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=15",
+          "sections": "A feasible starting point"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16",
+          "sections": "The half start in Theorem 1.3"
+        }
+      ]
+    },
+    {
+      "slug": "online-guessing-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 7.26, with Corollary 7.25 on the preceding page"
+      },
+      "notation": [
+        {
+          "term": "e_t",
+          "meaning": "Prediction minus target on round t."
+        },
+        {
+          "term": "g_t",
+          "meaning": "The support with slope twice the error."
+        },
+        {
+          "term": "R_T(u)",
+          "meaning": "Cumulative loss difference against a fixed point."
+        },
+        {
+          "term": "B_T",
+          "meaning": "Regret against the best feasible constant."
+        }
+      ],
+      "algorithm": {
+        "title": "Apply Corollary 7.25",
+        "kind": "The logarithmic estimate",
+        "steps": [
+          {
+            "title": "Sum the moduli",
+            "detail": "The current square counts in this total.",
+            "math": "\\sum_{i=1}^t\\mu_i=2t",
+            "fallback": "Each modulus equals two."
+          },
+          {
+            "title": "Calculate the charge",
+            "detail": "Use the actual prediction error.",
+            "math": "\\frac12\\,\\frac{4e_t^2}{2t}=\\frac{e_t^2}{t}",
+            "fallback": "One round contributes at most one over t."
+          },
+          {
+            "title": "Bound the total",
+            "detail": "Use the harmonic sum estimate for positive T.",
+            "math": "\\sum_{t=1}^T\\frac1t\\le 1+\\ln T",
+            "fallback": "This estimate holds for every legal initial guess."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.guess_charge",
+        "BanditRL.OnlineLearning.Leader.guess_adaptive",
+        "BanditRL.OnlineLearning.Leader.guess_log",
+        "BanditRL.OnlineLearning.Leader.example_7_26"
+      ],
+      "source_theorems": [
+        {
+          "label": "Simplify one charge",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\frac{\\|g_t\\|_*^2}{2(2t)}=\\frac{e_t^2}t",
+          "fallback": "The per-round estimate is exactly the squared prediction error divided by the round number.",
+          "plain": "The per-round estimate is exactly the squared prediction error divided by the round number.",
+          "relationship": "Count the moduli and square the dual norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Predict in the unit interval by minimizing earlier square losses. The targets also lie in the interval. Each actual loss has modulus two and the learner uses no regularization.",
+            "assumptions": "Use the scalar square and modulus two.",
+            "parameters": "Fix any point and target on a particular round.",
+            "guarantee": "The per-round estimate is exactly the squared prediction error divided by the round number.",
+            "evaluation": "Which step uses bounded targets and which step only needs a legal trajectory?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first code index is zero and the first mathematical round is one."
+          }
+        },
+        {
+          "label": "Keep the actual errors",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "R_T(u)\\le\\sum_{t=1}^T e_t^2/t",
+          "fallback": "On an exact leader trajectory the actual errors control regret against any feasible comparator.",
+          "plain": "On an exact leader trajectory the actual errors control regret against any feasible comparator.",
+          "relationship": "Apply the exact leader inequality and simplify each term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Predict in the unit interval by minimizing earlier square losses. The targets also lie in the interval. Each actual loss has modulus two and the learner uses no regularization.",
+            "assumptions": "Assume a legal zero-penalty trajectory for square losses.",
+            "parameters": "Take any comparator in the unit interval.",
+            "guarantee": "On an exact leader trajectory the actual errors control regret against any feasible comparator.",
+            "evaluation": "Which step uses bounded targets and which step only needs a legal trajectory?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conditional result allows real targets outside the interval."
+          }
+        },
+        {
+          "label": "Bound the harmonic sum",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "R_T(u)\\le 1+\\ln T",
+          "fallback": "For positive T the worst-case error bound gives a logarithmic guarantee.",
+          "plain": "For positive T the worst-case error bound gives a logarithmic guarantee.",
+          "relationship": "Use the uniform bound of two on the dual norm with modulus two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Predict in the unit interval by minimizing earlier square losses. The targets also lie in the interval. Each actual loss has modulus two and the learner uses no regularization.",
+            "assumptions": "Use feasible targets and an exact leader trajectory.",
+            "parameters": "Take any feasible fixed comparator.",
+            "guarantee": "For positive T the worst-case error bound gives a logarithmic guarantee.",
+            "evaluation": "Which step uses bounded targets and which step only needs a legal trajectory?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal lemma also covers the empty sum using the total real logarithm convention."
+          }
+        },
+        {
+          "label": "Derive the rate in Example 7.26",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "B_T\\le 1+\\ln T\\quad(T\\ge1)",
+          "fallback": "Any feasible start followed by the running mean gives an exact leader strategy with the displayed bound. Every legal leader trajectory satisfies it.",
+          "plain": "Any feasible start followed by the running mean gives an exact leader strategy with the displayed bound. Every legal leader trajectory satisfies it.",
+          "relationship": "Substitute the best constant and verify the specified path by its prefix sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Predict in the unit interval by minimizing earlier square losses. The targets also lie in the interval. Each actual loss has modulus two and the learner uses no regularization.",
+            "assumptions": "The horizon is positive, the targets and first point are in the unit interval, and the learner uses actual losses with zero penalty.",
+            "parameters": "Allow an arbitrary sequence of feasible targets.",
+            "guarantee": "Any feasible start followed by the running mean gives an exact leader strategy with the displayed bound. Every legal leader trajectory satisfies it.",
+            "evaluation": "Which step uses bounded targets and which step only needs a legal trajectory?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The explicit coefficient is derived here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three rounds from zero",
+        "intro": "Take targets one, zero and one, in order. The three predictions are zero, one and one half.",
+        "steps": [
+          {
+            "title": "First error",
+            "detail": "The magnitude is one.",
+            "math": "e_1^2/1=1",
+            "fallback": "There is no discount on the first error."
+          },
+          {
+            "title": "Second error",
+            "detail": "The magnitude is again one.",
+            "math": "e_2^2/2=1/2",
+            "fallback": "The second charge is half the first."
+          },
+          {
+            "title": "Third error",
+            "detail": "The squared error is one quarter.",
+            "math": "e_3^2/3=1/12",
+            "fallback": "The charges total nineteen twelfths."
+          }
+        ],
+        "takeaway": "Keeping the actual errors can improve the estimate over replacing each squared error by one.",
+        "boundary": "The first chapter proves four plus four times the natural logarithm for the prescribed half start. The present constant follows from applying Corollary 7.25."
+      },
+      "proof_bridge": {
+        "title": "Select the best comparator after the analysis",
+        "summary": "The same bound holds for every feasible comparator. The final empirical mean is feasible for the given observations.",
+        "steps": [
+          {
+            "title": "Fix a comparator",
+            "detail": "First bound the signed difference.",
+            "math": "R_T(u)\\le\\sum_{t=1}^T e_t^2/t",
+            "fallback": "Upper bounds do not require a positive signed difference."
+          },
+          {
+            "title": "Choose the final mean",
+            "detail": "It minimizes the total cost in hindsight.",
+            "math": "B_T=R_T(m_T)",
+            "fallback": "This comparison point need not be known to the learner."
+          },
+          {
+            "title": "Use the uniform slope bound",
+            "detail": "Substitute the norm bound and the common modulus.",
+            "math": "2^2/(2\\cdot 2)=1",
+            "fallback": "This gives the coefficient of the logarithmic estimate."
+          }
+        ],
+        "boundary": "Example 7.26 states the logarithmic order. The explicit bound below is a consequence of the preceding corollary. Theorem 1.3 uses its own initialization and constant."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "sections": "The exact leader estimate"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 4 / PDF p. 16",
+          "pdf_page": 16,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=16",
+          "sections": "Theorem 1.3"
+        }
+      ]
+    },
+    {
+      "slug": "online-residual-identity",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 120 / PDF p. 132",
+        "pdf_page": 132,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Additional calculation for Example 7.26, printed page 120"
+      },
+      "notation": [
+        {
+          "term": "m_t",
+          "meaning": "Average of the first t observations when t is positive."
+        },
+        {
+          "term": "C_t",
+          "meaning": "Total cost of fitting those observations by their mean for positive t. The empty cost is zero."
+        },
+        {
+          "term": "e_t",
+          "meaning": "Current prediction minus current target."
+        },
+        {
+          "term": "L_T",
+          "meaning": "Sum of the squared errors divided by their round numbers."
+        }
+      ],
+      "algorithm": {
+        "title": "Recompute the fitted cost",
+        "kind": "A pathwise identity for squared errors",
+        "steps": [
+          {
+            "title": "Refit after one observation",
+            "detail": "The mean moves by one fraction of the error.",
+            "math": "m_t=x_t-e_t/t",
+            "fallback": "This also gives the right first mean."
+          },
+          {
+            "title": "Measure the change",
+            "detail": "For each earlier observation the fitted point has moved.",
+            "math": "C_t-C_{t-1}=\\tfrac{t-1}{t}e_t^2",
+            "fallback": "At the first round this change is zero."
+          },
+          {
+            "title": "Subtract the fitted increase",
+            "detail": "Keep the part of the loss unexplained by the fit.",
+            "math": "e_t^2-(C_t-C_{t-1})=e_t^2/t",
+            "fallback": "Sum these equalities across the path."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.residual_step",
+        "BanditRL.OnlineLearning.Leader.residual_sum",
+        "BanditRL.OnlineLearning.Leader.residual_best",
+        "BanditRL.OnlineLearning.Leader.residual_comparator"
+      ],
+      "source_theorems": [
+        {
+          "label": "Update the fitted cost",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "C_t=C_{t-1}+\\tfrac{t-1}{t}e_t^2",
+          "fallback": "The best unconstrained fitted cost increases by a precise fraction of the current squared error.",
+          "plain": "The best unconstrained fitted cost increases by a precise fraction of the current squared error.",
+          "relationship": "Evaluate the old cost at the new mean and add the new squared residual.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a real first guess and then use the empirical mean of previous targets. The algebra works for arbitrary real observations. To interpret this rule as a strategy in the guessing game, take a feasible start and feasible observations.",
+            "assumptions": "Use the running mean strategy after any real first guess.",
+            "parameters": "Allow arbitrary real targets.",
+            "guarantee": "The best unconstrained fitted cost increases by a precise fraction of the current squared error.",
+            "evaluation": "How much smaller is the regret against a given constant than against the empirical mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Handle the first round separately since the earlier mean was never used."
+          }
+        },
+        {
+          "label": "Sum the changes",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "\\sum_{t=1}^T e_t^2-C_T=L_T",
+          "fallback": "Subtracting the fitted cost from the learner's total gives the sum of error charges.",
+          "plain": "Subtracting the fitted cost from the learner's total gives the sum of error charges.",
+          "relationship": "Telescope the previous equality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a real first guess and then use the empirical mean of previous targets. The algebra works for arbitrary real observations. To interpret this rule as a strategy in the guessing game, take a feasible start and feasible observations.",
+            "assumptions": "Use the same real sequence and the given mean rule.",
+            "parameters": "Allow every finite horizon.",
+            "guarantee": "Subtracting the fitted cost from the learner's total gives the sum of error charges.",
+            "evaluation": "How much smaller is the regret against a given constant than against the empirical mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For zero observations both sides are empty sums."
+          }
+        },
+        {
+          "label": "Identify the best constant",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "B_T=L_T=\\sum_{t=1}^T e_t^2/t",
+          "fallback": "Regret against the best constant in the unit interval equals the exact sum of the charges.",
+          "plain": "Regret against the best constant in the unit interval equals the exact sum of the charges.",
+          "relationship": "Use feasibility of the final empirical mean to replace the infimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a real first guess and then use the empirical mean of previous targets. The algebra works for arbitrary real observations. To interpret this rule as a strategy in the guessing game, take a feasible start and feasible observations.",
+            "assumptions": "All observations in the prefix lie in the unit interval.",
+            "parameters": "Take the infimum over feasible constants.",
+            "guarantee": "Regret against the best constant in the unit interval equals the exact sum of the charges.",
+            "evaluation": "How much smaller is the regret against a given constant than against the empirical mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity permits any real starting value. A legal player must start in the interval."
+          }
+        },
+        {
+          "label": "Compare with any real number",
+          "pages": "printed 120 / PDF 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "math": "R_T(u)=L_T-T(u-m_T)^2",
+          "fallback": "A comparator away from the mean subtracts a further nonnegative term.",
+          "plain": "A comparator away from the mean subtracts a further nonnegative term.",
+          "relationship": "Apply the variance decomposition to its total cost.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a real first guess and then use the empirical mean of previous targets. The algebra works for arbitrary real observations. To interpret this rule as a strategy in the guessing game, take a feasible start and feasible observations.",
+            "assumptions": "Use any real target sequence, real initial value and real comparator.",
+            "parameters": "The correction is zero for an empty sequence.",
+            "guarantee": "A comparator away from the mean subtracts a further nonnegative term.",
+            "evaluation": "How much smaller is the regret against a given constant than against the empirical mean?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The mean is interpreted for positive horizons. At horizon zero the correction vanishes independently of the value used for the empty prefix."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Nineteen twelfths or one quarter?",
+        "intro": "Use targets one, zero, one with first prediction zero. Compare the same run with two fixed constants.",
+        "steps": [
+          {
+            "title": "Add the incurred squares",
+            "detail": "The first two costs are one and the last is one quarter.",
+            "math": "\\sum_{t=1}^3 e_t^2=9/4",
+            "fallback": "The final mean is two thirds."
+          },
+          {
+            "title": "Use the empirical mean",
+            "detail": "It costs two thirds over the three observations.",
+            "math": "9/4-2/3=19/12",
+            "fallback": "This equals the sum of the error charges."
+          },
+          {
+            "title": "Use zero instead",
+            "detail": "The constant zero pays two.",
+            "math": "9/4-2=1/4",
+            "fallback": "The difference between the regrets is four thirds."
+          }
+        ],
+        "takeaway": "Three times the squared distance from zero to two thirds is precisely four thirds.",
+        "boundary": "Regret against a particular comparator can be negative. The equality for the best constant uses feasibility of the empirical mean."
+      },
+      "proof_bridge": {
+        "title": "Why the correction has a minus sign",
+        "summary": "The cost of the learner is fixed. Moving the comparator away from the mean increases the cost being subtracted.",
+        "steps": [
+          {
+            "title": "Separate the final fit",
+            "detail": "Expand the squares around the final mean.",
+            "math": "F_T(u)=C_T+T(u-m_T)^2",
+            "fallback": "The linear terms have zero sum."
+          },
+          {
+            "title": "Identify the residual sum",
+            "detail": "Telescope the fitted increases starting at zero.",
+            "math": "L_T=\\sum_{t=1}^T e_t^2-C_T",
+            "fallback": "This is a pathwise equality."
+          },
+          {
+            "title": "Subtract the larger cost",
+            "detail": "The additional squared distance enters negatively.",
+            "math": "R_T(u)=L_T-T(u-m_T)^2",
+            "fallback": "The correction vanishes at the final mean."
+          }
+        ],
+        "boundary": "These are additional identities. At horizon zero the sums, fitted cost and comparator correction all vanish. No average of an empty list is needed."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 3 / PDF p. 15",
+          "pdf_page": 15,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=15",
+          "sections": "The empirical mean as a comparator"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "sections": "Leader analysis"
         }
       ]
     }
