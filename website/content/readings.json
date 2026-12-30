@@ -190635,6 +190635,882 @@
           "sections": "End of the proof"
         }
       ]
+    },
+    {
+      "slug": "rl-product-selection",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Deferred sampling in the proof on printed page 77"
+      },
+      "notation": [
+        {
+          "term": "w",
+          "meaning": "A table of values indexed by a finite set."
+        },
+        {
+          "term": "w^{i:z}",
+          "meaning": "The table with entry i replaced by z."
+        },
+        {
+          "term": "J(w)",
+          "meaning": "The index chosen from table w."
+        },
+        {
+          "term": "q_i",
+          "meaning": "The probability law at index i."
+        }
+      ],
+      "algorithm": {
+        "title": "Replace just one value",
+        "kind": "Selecting a fresh sample",
+        "steps": [
+          {
+            "title": "Choose the cell",
+            "detail": "Evaluate the selection rule once.",
+            "math": "i=J(w)",
+            "fallback": "Record the chosen position."
+          },
+          {
+            "title": "Change the value",
+            "detail": "Try every possible replacement at that position.",
+            "math": "J(w^{i:z})=i",
+            "fallback": "Check that the index stays fixed."
+          },
+          {
+            "title": "Preserve the test",
+            "detail": "Check the entire function of the candidate outcome.",
+            "math": "f_{w^{i:z}}=f_w",
+            "fallback": "The test may use other entries."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.cell_exchange_mass",
+        "BanditRLProof.RL.TabularExploration.refresh_integral",
+        "BanditRLProof.RL.TabularExploration.branch_preserved",
+        "BanditRLProof.RL.TabularExploration.selected_integral"
+      ],
+      "source_theorems": [
+        {
+          "label": "Balance singleton masses",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "Q(w^{i:z})q_i(w_i)=Q(w)q_i(z)",
+          "fallback": "Exchanging the old value with a fresh draw preserves their joint mass.",
+          "plain": "Exchanging the old value with a fresh draw preserves their joint mass.",
+          "relationship": "Factor the product into the selected term and all remaining terms. The latter stay unchanged.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A table has independent entries, each with its own distribution. A rule chooses a position. The proof asks a concrete question. Would changing the chosen value change the position or the test we use to read the result?",
+            "assumptions": "Use a finite index type with decidable equality and a finite discrete value space. Each coordinate law is a probability measure.",
+            "parameters": "Choose any fixed coordinate, table and replacement.",
+            "guarantee": "Exchanging the old value with a fresh draw preserves their joint mass.",
+            "evaluation": "Why does a pair of independent coins fail to justify every possible way of choosing one coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity includes zero masses. Here a law at a point means its singleton mass."
+          }
+        },
+        {
+          "label": "Replace a fixed cell",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\mathbb E g(W)=\\mathbb E g(W^{i:Z})",
+          "fallback": "Refreshing a fixed cell with an independent draw from its law keeps the mean of every real table function.",
+          "plain": "Refreshing a fixed cell with an independent draw from its law keeps the mean of every real table function.",
+          "relationship": "Pair each table and draw with the exchanged pair. Sum the mass identity over this permutation.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A table has independent entries, each with its own distribution. A rule chooses a position. The proof asks a concrete question. Would changing the chosen value change the position or the test we use to read the result?",
+            "assumptions": "Use a finite product of probability measures on a finite discrete value space.",
+            "parameters": "The test can be any real function of the whole table.",
+            "guarantee": "Refreshing a fixed cell with an independent draw from its law keeps the mean of every real table function.",
+            "evaluation": "Why does a pair of independent coins fail to justify every possible way of choosing one coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The new draw is integrated under the law at the fixed index."
+          }
+        },
+        {
+          "label": "Keep branch membership",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "J(w^{i:z})=i\\iff J(w)=i",
+          "fallback": "A replacement at a fixed position preserves whether that position is selected.",
+          "plain": "A replacement at a fixed position preserves whether that position is selected.",
+          "relationship": "When the altered table selects the position, restore the old value and apply the invariance assumption there.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A table has independent entries, each with its own distribution. A rule chooses a position. The proof asks a concrete question. Would changing the chosen value change the position or the test we use to read the result?",
+            "assumptions": "Assume decidable equality on indices. Replacing the selected value must preserve the selection for every table and replacement.",
+            "parameters": "The value and index types can be infinite for this statement.",
+            "guarantee": "A replacement at a fixed position preserves whether that position is selected.",
+            "evaluation": "Why does a pair of independent coins fail to justify every possible way of choosing one coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "On the complementary branch the chosen index may change to another index distinct from i."
+          }
+        },
+        {
+          "label": "Average a selected cell",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\mathbb E f_W(W_J)=\\mathbb E\\int f_W\\,dq_J",
+          "fallback": "Averaging the actual selected value gives the same result as integrating the test under the selected coordinate law and then averaging over tables.",
+          "plain": "Averaging the actual selected value gives the same result as integrating the test under the selected coordinate law and then averaging over tables.",
+          "relationship": "Split by the index, refresh each fixed coordinate and use invariance of its branch and test.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A table has independent entries, each with its own distribution. A rule chooses a position. The proof asks a concrete question. Would changing the chosen value change the position or the test we use to read the result?",
+            "assumptions": "Use a finite product of probability measures on a finite discrete space. Changing the selected value must preserve both the selected index and the whole test function.",
+            "parameters": "Both requirements hold for every table and replacement.",
+            "guarantee": "Averaging the actual selected value gives the same result as integrating the test under the selected coordinate law and then averaging over tables.",
+            "evaluation": "Why does a pair of independent coins fail to justify every possible way of choosing one coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The expectation on the right keeps the random index and test."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "What goes wrong if we look first?",
+        "intro": "Take two independent fair bits. Choose the first if it equals one and otherwise take the second. The rule has access to the value it might select.",
+        "steps": [
+          {
+            "title": "Count the outcomes",
+            "detail": "Only the table 00 produces zero.",
+            "math": "\\Pr(Y=1)=3/4",
+            "fallback": "The actual selected bit has mean three quarters."
+          },
+          {
+            "title": "Draw again",
+            "detail": "Both candidate laws are fair.",
+            "math": "q_0(1)=q_1(1)=1/2",
+            "fallback": "An independent redraw would give one half."
+          },
+          {
+            "title": "Locate the broken condition",
+            "detail": "On table 11 the first bit is selected. Change that bit to zero.",
+            "math": "J(11)=0,\\quad J(01)=1",
+            "fallback": "Replacing the chosen value changes the chosen index."
+          }
+        ],
+        "takeaway": "Independence gives a redraw identity at a fixed coordinate. Invariance of the selection and the test under replacement suffices for the same identity at a random coordinate.",
+        "boundary": "The equalities must hold on every table. Exchange of masses uses multiplication, so zero-probability entries require no division."
+      },
+      "proof_bridge": {
+        "title": "From exchange to selection",
+        "summary": "Let Q be the product law. Split the selected observation into branches indexed by the location of the chosen entry.",
+        "steps": [
+          {
+            "title": "Pair the weights",
+            "detail": "Exchange the chosen cell and an auxiliary draw.",
+            "math": "(w,z)\\mapsto(w^{i:z},w_i)",
+            "fallback": "Exchanging twice returns the same pair."
+          },
+          {
+            "title": "Stay on the branch",
+            "detail": "Replacement preserves membership in the branch for fixed i.",
+            "math": "\\{J=i\\}",
+            "fallback": "The reverse implication restores the original value."
+          },
+          {
+            "title": "Sum the branches",
+            "detail": "Exactly one branch contributes for each table.",
+            "math": "\\sum_i 1_{J=i}=1",
+            "fallback": "Take the inner average under the selected law."
+          }
+        ],
+        "boundary": "This result concerns a finite product and a rule satisfying two invariance conditions. The history argument checks them for a learning process."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The execution step"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "Empirical rows and the confidence event"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "The sampling model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-visit-address",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Locating a sample in the proof on printed page 77"
+      },
+      "notation": [
+        {
+          "term": "k,h",
+          "meaning": "Episode and date, each starting at zero."
+        },
+        {
+          "term": "p_{kh}",
+          "meaning": "The pair of state and action at the decision."
+        },
+        {
+          "term": "N_{hk}(p)",
+          "meaning": "Visits to p at date h before episode k."
+        },
+        {
+          "term": "D_{kh}",
+          "meaning": "The address of the table cell read at this decision."
+        }
+      ],
+      "algorithm": {
+        "title": "Index by earlier visits",
+        "kind": "One entry for each visit",
+        "steps": [
+          {
+            "title": "Pick a row",
+            "detail": "Use the current date and selected pair.",
+            "math": "(h,p_{kh})",
+            "fallback": "A pair at a different date uses a different row."
+          },
+          {
+            "title": "Pick a column",
+            "detail": "Count appearances in earlier episodes at this date.",
+            "math": "i=N_{hk}(p_{kh})",
+            "fallback": "The current visit is excluded."
+          },
+          {
+            "title": "Check the bound",
+            "detail": "There are only k earlier episodes.",
+            "math": "0\\le i\\le k<K",
+            "fallback": "The finite table has enough columns."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.later_visit_strict",
+        "BanditRLProof.RL.TabularExploration.address_agrees",
+        "BanditRLProof.RL.TabularExploration.address_injective"
+      ],
+      "source_theorems": [
+        {
+          "label": "A strict increase",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "N_{hj}(p)<N_{hk}(p)",
+          "fallback": "For the pair used in episode j, its count before any later episode k is strictly larger than its count before j.",
+          "plain": "For the pair used in episode j, its count before any later episode k is strictly larger than its count before j.",
+          "relationship": "Include the visit at j and use monotonicity through k.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For each date and state-action pair, lay out K successor states in a row. At any date an episode uses one pair. Even a pair visited in every episode needs at most K entries.",
+            "assumptions": "Fix a state and action trace and a date h. Take j less than k and p equal to the pair at date h of episode j.",
+            "parameters": "The statement applies to any date with natural index.",
+            "guarantee": "For the pair used in episode j, its count before any later episode k is strictly larger than its count before j.",
+            "evaluation": "When two episodes use the same pair at the same date, what distinguishes their locations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the two episode indices are ordered."
+          }
+        },
+        {
+          "label": "Agreement through the present",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "D_{kh}(x,a)=D_{kh}(y,b)",
+          "fallback": "Two records agreeing on the pair at this date through episode k choose the same location.",
+          "plain": "Two records agreeing on the pair at this date through episode k choose the same location.",
+          "relationship": "Earlier pairs determine the count. The current pair determines the row.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For each date and state-action pair, lay out K successor states in a row. At any date an episode uses one pair. Even a pair visited in every episode needs at most K entries.",
+            "assumptions": "Assume the same state and action pair at this fixed date in each episode through k, including k.",
+            "parameters": "Use any valid episode k and date h.",
+            "guarantee": "Two records agreeing on the pair at this date through episode k choose the same location.",
+            "evaluation": "When two episodes use the same pair at the same date, what distinguishes their locations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No successor at the current decision is used."
+          }
+        },
+        {
+          "label": "Distinct visits use distinct entries",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "D_{kh}=D_{jl}\\Rightarrow(k,h)=(j,l)",
+          "fallback": "Within one execution every step has its own location in the finite table.",
+          "plain": "Within one execution every step has its own location in the finite table.",
+          "relationship": "Equal addresses imply equal dates and pairs. A later appearance of the same pair at this date must have a larger count.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For each date and state-action pair, lay out K successor states in a row. At any date an episode uses one pair. Even a pair visited in every episode needs at most K entries.",
+            "assumptions": "The state and action arrays are arbitrary. The table uses one column for each possible episode index.",
+            "parameters": "Compare valid dates and episodes.",
+            "guarantee": "Within one execution every step has its own location in the finite table.",
+            "evaluation": "When two episodes use the same pair at the same date, what distinguishes their locations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an injectivity statement for a fixed trace."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An intervening visit to a different row",
+        "intro": "At a fixed date the first three episodes use pairs p, q and p. The pairs p and q are distinct.",
+        "steps": [
+          {
+            "title": "Episode zero",
+            "detail": "The row for p is new.",
+            "math": "D_{0h}=(h,p,0)",
+            "fallback": "Read column zero of p."
+          },
+          {
+            "title": "Episode one",
+            "detail": "The first visit to q uses its own column zero.",
+            "math": "D_{1h}=(h,q,0)",
+            "fallback": "A column number can recur on a different row."
+          },
+          {
+            "title": "Episode two",
+            "detail": "The row for p has one previous visit.",
+            "math": "D_{2h}=(h,p,1)",
+            "fallback": "A return to the same row uses the next column."
+          }
+        ],
+        "takeaway": "Each row advances on its own visits. A global episode number would skip entries in a row that was visited only occasionally.",
+        "boundary": "If H or K is zero, there are no valid decision times. The map out of the empty set is injective."
+      },
+      "proof_bridge": {
+        "title": "Rule out a repeated entry",
+        "summary": "Suppose two decisions have the same location. The date and pair already agree. Compare the counts before their episodes.",
+        "steps": [
+          {
+            "title": "Record a visit",
+            "detail": "The count rises immediately after the earlier episode.",
+            "math": "N_{h,j+1}(p)=N_{hj}(p)+1",
+            "fallback": "Use the increment on the visited pair."
+          },
+          {
+            "title": "Keep the increase",
+            "detail": "Future increments are nonnegative.",
+            "math": "N_{h,j+1}(p)\\le N_{hk}(p)",
+            "fallback": "Every later count includes that visit."
+          },
+          {
+            "title": "Compare locations",
+            "detail": "Equal columns are impossible for distinct episodes at the same row.",
+            "math": "D_{jh}=D_{kh}\\Rightarrow j=k",
+            "fallback": "Combining this with equality of dates gives injectivity."
+          }
+        ],
+        "boundary": "The argument is deterministic. To average over a choice of location, we still need to show that changing its contents leaves the choice unchanged."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Visit counts"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "Confidence bounds"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "What a policy observes"
+        }
+      ]
+    },
+    {
+      "slug": "rl-table-history",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The execution order on printed page 75"
+      },
+      "notation": [
+        {
+          "term": "W",
+          "meaning": "The original table."
+        },
+        {
+          "term": "D_{kh}",
+          "meaning": "The location selected before the draw at date h."
+        },
+        {
+          "term": "W'",
+          "meaning": "A table differing at most in that location."
+        },
+        {
+          "term": "u_{jt}",
+          "meaning": "The observed state, action and successor in one step."
+        }
+      ],
+      "algorithm": {
+        "title": "Replay the observed prefix",
+        "kind": "History before the draw",
+        "steps": [
+          {
+            "title": "Earlier episodes",
+            "detail": "Replay complete episodes until the target episode starts.",
+            "math": "j<k",
+            "fallback": "The current cell has not been used."
+          },
+          {
+            "title": "Current policy",
+            "detail": "The same earlier record yields the same policy functions.",
+            "math": "\\pi_{kl}=\\pi'_{kl},\\quad l<H",
+            "fallback": "This includes all valid dates of this episode."
+          },
+          {
+            "title": "Current episode",
+            "detail": "Compare the two executions until the current state and action are fixed.",
+            "math": "t<h",
+            "fallback": "Earlier transitions also use other cells."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.prefix_agrees",
+        "BanditRLProof.RL.TabularExploration.past_preserved",
+        "BanditRLProof.RL.TabularExploration.decision_preserved",
+        "BanditRLProof.RL.TabularExploration.address_preserved"
+      ],
+      "source_theorems": [
+        {
+          "label": "Transfer a prefix",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "x_{kj}=x'_{kj}\\quad(j\\le t)",
+          "fallback": "Agreement of the two tables on the first run's selected cells before t gives equal states through t and equal actions before t.",
+          "plain": "Agreement of the two tables on the first run's selected cells before t gives equal states through t and equal actions before t.",
+          "relationship": "Induct on the date. Use the equal policy and the address comparison at the next decision.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start each episode at the fixed state. The complete record of earlier episodes determines a policy for every date in the new episode. The agent observes its current state, applies the policy and reads the selected cell for the successor.",
+            "assumptions": "Use two tables in the same execution with identical earlier episode records. The two tables agree on the locations selected by the first run before t in episode k.",
+            "parameters": "The endpoint t can be anywhere from zero to the horizon.",
+            "guarantee": "Agreement of the two tables on the first run's selected cells before t gives equal states through t and equal actions before t.",
+            "evaluation": "Why do we compare the policies on all states even when the paths visit only one state at each date?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The states include the endpoint. The actions stop one step earlier."
+          }
+        },
+        {
+          "label": "Earlier records survive",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "u_{jl}=u'_{jl}\\quad(j<k,\\ l<H)",
+          "fallback": "Changing the entry selected at the current decision leaves every earlier episode record unchanged.",
+          "plain": "Changing the entry selected at the current decision leaves every earlier episode record unchanged.",
+          "relationship": "Induct on episodes. Within each earlier episode, transfer the entire prefix using distinctness of the addresses.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start each episode at the fixed state. The complete record of earlier episodes determines a policy for every date in the new episode. The agent observes its current state, applies the policy and reads the selected cell for the successor.",
+            "assumptions": "Use an execution determined by past records. Change only the currently selected entry to any state.",
+            "parameters": "The decision lies in the finite episode and date range.",
+            "guarantee": "Changing the entry selected at the current decision leaves every earlier episode record unchanged.",
+            "evaluation": "Why do we compare the policies on all states even when the paths visit only one state at each date?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The changed coordinate is computed in the original run."
+          }
+        },
+        {
+          "label": "Preserve the current decision",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "p'_{kh}=p_{kh}",
+          "fallback": "Past episodes, the current policy, the earlier steps of this episode and the current pair all survive the replacement.",
+          "plain": "Past episodes, the current policy, the earlier steps of this episode and the current pair all survive the replacement.",
+          "relationship": "Replay the earlier episodes, then transfer the current episode up to the chosen date. Apply the common policy at its endpoint.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start each episode at the fixed state. The complete record of earlier episodes determines a policy for every date in the new episode. The agent observes its current state, applies the policy and reads the selected cell for the successor.",
+            "assumptions": "Use the same history-based execution on an arbitrary table and after replacement of the selected value.",
+            "parameters": "Both policy functions agree for all states at every valid date of this episode.",
+            "guarantee": "Past episodes, the current policy, the earlier steps of this episode and the current pair all survive the replacement.",
+            "evaluation": "Why do we compare the policies on all states even when the paths visit only one state at each date?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current successor is allowed to change."
+          }
+        },
+        {
+          "label": "Recompute the location",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "D_{kh}(W')=D_{kh}(W)",
+          "fallback": "Recomputing the address after replacing the selected value gives exactly the same address.",
+          "plain": "Recomputing the address after replacing the selected value gives exactly the same address.",
+          "relationship": "Apply agreement of the earlier pairs and current decision at the fixed date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start each episode at the fixed state. The complete record of earlier episodes determines a policy for every date in the new episode. The agent observes its current state, applies the policy and reads the selected cell for the successor.",
+            "assumptions": "Use a fixed initial state and a policy determined by the recorded past. The next state is read at the visit address.",
+            "parameters": "The replacement state is arbitrary.",
+            "guarantee": "Recomputing the address after replacing the selected value gives exactly the same address.",
+            "evaluation": "Why do we compare the policies on all states even when the paths visit only one state at each date?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The count only needs the earlier episodes. The row needs the current decision."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Changing a return visit",
+        "intro": "There is one decision per episode. The first episode takes action zero. If its successor is zero the next episode repeats action zero. If the successor is one it switches to action one.",
+        "steps": [
+          {
+            "title": "Read the first cell",
+            "detail": "Suppose the first outcome is zero.",
+            "math": "W(0,(0,0),0)=0",
+            "fallback": "The policy for the second episode repeats the first action."
+          },
+          {
+            "title": "Change the next cell",
+            "detail": "Alter the second outcome in that same row.",
+            "math": "W'(0,(0,0),1)=1",
+            "fallback": "The first cell stays untouched."
+          },
+          {
+            "title": "Recompute the decision",
+            "detail": "Both histories still have one earlier visit to that row.",
+            "math": "D'_{1,0}=D_{1,0}",
+            "fallback": "The second outcome can change even though the action stays fixed."
+          }
+        ],
+        "takeaway": "The comparison goes only as far as the decision preceding the changed outcome. A later policy can use that outcome.",
+        "boundary": "The consistency of the policy is required on every pair of tables with equal histories. External randomization would need its own representation."
+      },
+      "proof_bridge": {
+        "title": "Compare before revealing",
+        "summary": "The earlier history determines the action rule. At a given date it suffices to match the states and the previously observed pairs.",
+        "steps": [
+          {
+            "title": "Same start",
+            "detail": "Every episode starts at the given state.",
+            "math": "x_{k0}=x'_{k0}=s_0",
+            "fallback": "The policies agree whenever earlier records agree."
+          },
+          {
+            "title": "Same location",
+            "detail": "The current pair and earlier pairs determine the address.",
+            "math": "D_{kt}=D'_{kt}",
+            "fallback": "The induction uses equality of current states and actions."
+          },
+          {
+            "title": "Same earlier successor",
+            "detail": "A different step cannot read the altered cell.",
+            "math": "t<h\\Rightarrow u_{kt}=u'_{kt}",
+            "fallback": "Reuse this argument for every prior episode."
+          }
+        ],
+        "boundary": "A given execution must start correctly, act according to a policy determined by the past and read the next unused cell. Constructing an execution is a separate step."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Finite sampling representation"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "Policy and value"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Expected regret"
+        }
+      ]
+    },
+    {
+      "slug": "rl-table-transition",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A finite-table version of the coupling on printed page 77"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "Current state and action."
+        },
+        {
+          "term": "Y",
+          "meaning": "Successor after this decision."
+        },
+        {
+          "term": "f_W",
+          "meaning": "A real test chosen using the observed history."
+        },
+        {
+          "term": "P_{hp}",
+          "meaning": "The true transition law at the current pair."
+        }
+      ],
+      "algorithm": {
+        "title": "Apply the law at the selected row",
+        "kind": "Conditional sampling from a table",
+        "steps": [
+          {
+            "title": "Fix a test",
+            "detail": "Fix the decision time. The test may depend on observations through this action.",
+            "math": "z\\mapsto f_W(z)",
+            "fallback": "Require histories that agree up to the decision to give identical functions."
+          },
+          {
+            "title": "Average the selected outcome",
+            "detail": "Use the sample law at that address.",
+            "math": "\\int f_W(z)\\,dP_{hp}(z)",
+            "fallback": "The address and the test stay fixed in this inner integral."
+          },
+          {
+            "title": "Average the histories",
+            "detail": "Now take the expectation over the original product law.",
+            "math": "\\mathbb E_W\\int f_W\\,dP_{hp}",
+            "fallback": "This recovers the mean evaluated on the actual successor."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.history_transition",
+        "BanditRLProof.RL.TabularExploration.product_follows_model",
+        "BanditRLProof.RL.TabularExploration.product_experiment"
+      ],
+      "source_theorems": [
+        {
+          "label": "Tests of the complete history",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\mathbb E f_W(Y)=\\mathbb E\\int f_W\\,dP_{hp}",
+          "fallback": "Any test fixed by observations through the current action has the same mean on the observed successor and under the true row followed by an outer average.",
+          "plain": "Any test fixed by observations through the current action has the same mean on the observed successor and under the true row followed by an outer average.",
+          "relationship": "Use the unchanged location and unchanged function in the selection theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Make all cells independent, with each cell drawn from its own transition row. Run a given history-based policy on the table. An observer may choose a test of the next state using all observations through the current action.",
+            "assumptions": "Use a finite independent product table with the prescribed transition law at each entry. Take a given execution with fixed start and policies determined by earlier episodes. Histories agreeing through this action must give identical tests.",
+            "parameters": "Use arbitrary valid k and h. Past steps and the current policy may enter the test.",
+            "guarantee": "Any test fixed by observations through the current action has the same mean on the observed successor and under the true row followed by an outer average.",
+            "evaluation": "How can the next outcome have probability three quarters of success if the first row is a fair coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality is for averages. The location can depend on every earlier observation."
+          }
+        },
+        {
+          "label": "The one-step rule for returns",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "math": "\\mathbb E g_W(p,Y)=\\mathbb E\\int g_W(p,z)\\,dP_{hp}(z)",
+          "fallback": "A test fixed at the start of the episode may be evaluated at the current pair and the next state using the same transition law.",
+          "plain": "A test fixed at the start of the episode may be evaluated at the current pair and the next state using the same transition law.",
+          "relationship": "Fix the current pair as an argument to the test. History agreement preserves both this argument and the function.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Make all cells independent, with each cell drawn from its own transition row. Run a given history-based policy on the table. An observer may choose a test of the next state using all observations through the current action.",
+            "assumptions": "Use the same finite product and execution determined by earlier records. The start-of-episode function may use the selected policy.",
+            "parameters": "The identity holds at every valid decision time.",
+            "guarantee": "A test fixed at the start of the episode may be evaluated at the current pair and the next state using the same transition law.",
+            "evaluation": "How can the next outcome have probability three quarters of success if the first row is a fair coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This gives the weaker test class used by the expected reward argument."
+          }
+        },
+        {
+          "label": "One space for both arguments",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "X_{hpi}\\sim P_{hp}\\quad(h<H,\\ i<K)",
+          "fallback": "In this experiment the one-step rule holds, the given execution on every table reads the next row entry, and the first n samples within any fixed row are independent with that row's true law.",
+          "plain": "In this experiment the one-step rule holds, the given execution on every table reads the next row entry, and the first n samples within any fixed row are independent with that row's true law.",
+          "relationship": "Use the coordinate projections of the product, restrict to distinct columns and check that the visit count is in range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Make all cells independent, with each cell drawn from its own transition row. Run a given history-based policy on the table. An observer may choose a test of the next state using all observations through the current action.",
+            "assumptions": "Use the independent product over all dates, pairs and columns. The given deterministic execution uses its past records to select a policy for the whole episode.",
+            "parameters": "Use positive n at most K. An out-of-range argument to the extended sample function returns the start state.",
+            "guarantee": "In this experiment the one-step rule holds, the given execution on every table reads the next row entry, and the first n samples within any fixed row are independent with that row's true law.",
+            "evaluation": "How can the next outcome have probability three quarters of success if the first row is a fair coin?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each prefix contains independent entries. Overlapping prefixes can share entries."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One adaptive rule, two different rows",
+        "intro": "There is one date in each of two episodes. Starting at zero, action zero gives a fair bit and action one always gives one. Use action zero first and take the previous successor as the second action.",
+        "steps": [
+          {
+            "title": "Return to row zero",
+            "detail": "With probability one half the first successor was zero. Read the next bit of the same row.",
+            "math": "\\Pr(Y=1\\mid X=0)=1/2",
+            "fallback": "X denotes the first successor and Y the second."
+          },
+          {
+            "title": "Switch to row one",
+            "detail": "With probability one half the first successor was one. The new row is deterministic.",
+            "math": "\\Pr(Y=1\\mid X=1)=1",
+            "fallback": "Read the first entry of the new row."
+          },
+          {
+            "title": "Average the two possibilities",
+            "detail": "The mean of the indicator of state one is the success probability.",
+            "math": "\\tfrac12\\cdot\\tfrac12+\\tfrac12\\cdot1=\\tfrac34",
+            "fallback": "The change of row is allowed because the first outcome is already known."
+          }
+        ],
+        "takeaway": "Each next state is integrated against the row selected by the observed history. The unconditional probability combines the different rows that might be selected.",
+        "boundary": "The test may depend on the full prefix, but it must be fixed before this successor is revealed. The rule is stated as an integral identity and does not divide by the probability of a history."
+      },
+      "proof_bridge": {
+        "title": "Combine sampling and concentration",
+        "summary": "The current cell is selected without revealing it. The same preassigned table also lets us refer to the first n entries of a row even when there were fewer visits.",
+        "steps": [
+          {
+            "title": "Check the information",
+            "detail": "The decision history, selected address and test agree under replacement.",
+            "math": "J(W')=J(W),\\quad f_{W'}=f_W",
+            "fallback": "The history argument supplies both equalities."
+          },
+          {
+            "title": "Use the chosen law",
+            "detail": "The product marginal at the location is the true row.",
+            "math": "q_{J(W)}=P_{hp}",
+            "fallback": "Only the date and pair determine this law."
+          },
+          {
+            "title": "Recover fixed samples",
+            "detail": "For a fixed row select the first n distinct indices.",
+            "math": "0<n\\le K",
+            "fallback": "Coordinate projections in the product have the required independence."
+          }
+        ],
+        "boundary": "The theorem starts with an execution satisfying the stated rules. A construction for a planner, a proof of greedy choice and a regret bound require additional arguments."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "A single online transition"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Policy values and regret"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "The expected comparison"
+        }
+      ]
     }
   ]
 }

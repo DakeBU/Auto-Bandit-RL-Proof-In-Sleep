@@ -1736,3 +1736,7 @@ import BanditRLProof.RL.ExplorationPrice
 import BanditRLProof.RL.GreedyEpisode
 import BanditRLProof.RL.RegretComparison
 import BanditRLProof.RL.RegretOnRows
+import BanditRLProof.RL.ProductSelection
+import BanditRLProof.RL.VisitAddress
+import BanditRLProof.RL.TableHistory
+import BanditRLProof.RL.TableTransition

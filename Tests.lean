@@ -1123,3 +1123,7 @@ import Tests.ExplorationPrice
 import Tests.GreedyEpisode
 import Tests.RegretComparison
 import Tests.RegretOnRows
+import Tests.ProductSelection
+import Tests.VisitAddress
+import Tests.TableHistory
+import Tests.TableTransition

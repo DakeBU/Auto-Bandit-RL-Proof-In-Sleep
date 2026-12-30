@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Locating a sample in the proof on printed page 77, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For each date and state-action pair, lay out K successor states in a row. At any date an episode uses one pair. Even a pair visited in every episode needs at most K entries.",
+    "Counters use visits in strictly earlier episodes at the same date."
+  ],
+  "representation": [
+    "The argument is deterministic. To average over a choice of location, we still need to show that changing its contents leaves the choice unchanged.",
+    "Index each location by its date, pair and prior count."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.later_visit_strict": {
+      "header": "theorem later_visit_strict {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h j k : ℕ) (hj : j < k) :\n    stageVisits x a h j (x j h,a j h) < stageVisits x a h k (x j h,a j h)",
+      "sha256": "cad5c07732945ddef8e9ed268a6cd7f5f0f0ca18fc9e1dc3d981b29dd702fdf9"
+    },
+    "BanditRLProof.RL.TabularExploration.address_agrees": {
+      "header": "theorem address_agrees {S A H K : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (y : ℕ → ℕ → Fin S) (b : ℕ → ℕ → Fin A) (k : Fin K) (h : Fin H)\n    (hs : ∀ j ≤ k.val, (x j h.val,a j h.val) = (y j h.val,b j h.val)) :\n    rowAddress x a k h = rowAddress y b k h",
+      "sha256": "a295fa2982075657cb58bc58d2baa85d65bece2612932b77327870cef4a8a9d6"
+    },
+    "BanditRLProof.RL.TabularExploration.address_injective": {
+      "header": "theorem address_injective {S A H K : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) :\n    Function.Injective (fun t : Fin K × Fin H => rowAddress x a t.1 t.2)",
+      "sha256": "7ffa61003f07381a72790bceaa50efa6bc72c8dc4c9fcdec4d9bd5204c29a202"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VisitAddress.lean": "b4800e106f1848c8ead3b1b7278d9d208ab9ea14b197b4b977557a913820cd24"
+  },
+  "blind_packet_sha256": "b79aed399fa3b6af330c76f34a39ecb2a28ddaec8b8b2c9a86bfc937279dd12a",
+  "packet_digests": [
+    "b79aed399fa3b6af330c76f34a39ecb2a28ddaec8b8b2c9a86bfc937279dd12a"
+  ],
+  "reviewed_statement": "theorem later_visit_strict {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h j k : ℕ) (hj : j < k) :\n    stageVisits x a h j (x j h,a j h) < stageVisits x a h k (x j h,a j h)\n\ntheorem address_agrees {S A H K : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (y : ℕ → ℕ → Fin S) (b : ℕ → ℕ → Fin A) (k : Fin K) (h : Fin H)\n    (hs : ∀ j ≤ k.val, (x j h.val,a j h.val) = (y j h.val,b j h.val)) :\n    rowAddress x a k h = rowAddress y b k h\n\ntheorem address_injective {S A H K : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) :\n    Function.Injective (fun t : Fin K × Fin H => rowAddress x a t.1 t.2)",
+  "correspondence": "Using the same column number in distinct rows causes no conflict."
+}

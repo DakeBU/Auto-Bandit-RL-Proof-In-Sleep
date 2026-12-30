@@ -65140,6 +65140,268 @@
         "BanditRLProof.RL.TabularExploration.inverse_failure_budget",
         "BanditRLProof.RL.TabularExploration.regret_on_rows"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.cell_exchange_mass",
+      "title": "Balance singleton masses",
+      "chapter": "rl-product-selection",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Exchanging the old value with a fresh draw preserves their joint mass.",
+      "math": "Q(w^{i:z})q_i(w_i)=Q(w)q_i(z)",
+      "intuition": "Factor the product into the selected term and all remaining terms. The latter stay unchanged.",
+      "why": "Fix one position and exchange its contents with a fresh draw from the same law. Both the original table and the altered table get the correct weights. A rule that stays on the same branch lets us repeat the argument at a random position.",
+      "position": "Balance singleton masses",
+      "proof_idea": "Factor the product into the selected term and all remaining terms. The latter stay unchanged.",
+      "lean_notes": "The identity includes zero masses. Here a law at a point means its singleton mass.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refresh_integral",
+      "title": "Replace a fixed cell",
+      "chapter": "rl-product-selection",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Refreshing a fixed cell with an independent draw from its law keeps the mean of every real table function.",
+      "math": "\\mathbb E g(W)=\\mathbb E g(W^{i:Z})",
+      "intuition": "Pair each table and draw with the exchanged pair. Sum the mass identity over this permutation.",
+      "why": "Fix one position and exchange its contents with a fresh draw from the same law. Both the original table and the altered table get the correct weights. A rule that stays on the same branch lets us repeat the argument at a random position.",
+      "position": "Replace a fixed cell",
+      "proof_idea": "Pair each table and draw with the exchanged pair. Sum the mass identity over this permutation.",
+      "lean_notes": "The new draw is integrated under the law at the fixed index.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.cell_exchange_mass"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.branch_preserved",
+      "title": "Keep branch membership",
+      "chapter": "rl-product-selection",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A replacement at a fixed position preserves whether that position is selected.",
+      "math": "J(w^{i:z})=i\\iff J(w)=i",
+      "intuition": "When the altered table selects the position, restore the old value and apply the invariance assumption there.",
+      "why": "Fix one position and exchange its contents with a fresh draw from the same law. Both the original table and the altered table get the correct weights. A rule that stays on the same branch lets us repeat the argument at a random position.",
+      "position": "Keep branch membership",
+      "proof_idea": "When the altered table selects the position, restore the old value and apply the invariance assumption there.",
+      "lean_notes": "On the complementary branch the chosen index may change to another index distinct from i.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.selected_integral",
+      "title": "Average a selected cell",
+      "chapter": "rl-product-selection",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Averaging the actual selected value gives the same result as integrating the test under the selected coordinate law and then averaging over tables.",
+      "math": "\\mathbb E f_W(W_J)=\\mathbb E\\int f_W\\,dq_J",
+      "intuition": "Split by the index, refresh each fixed coordinate and use invariance of its branch and test.",
+      "why": "Fix one position and exchange its contents with a fresh draw from the same law. Both the original table and the altered table get the correct weights. A rule that stays on the same branch lets us repeat the argument at a random position.",
+      "position": "Average a selected cell",
+      "proof_idea": "Split by the index, refresh each fixed coordinate and use invariance of its branch and test.",
+      "lean_notes": "The expectation on the right keeps the random index and test.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.branch_preserved",
+        "BanditRLProof.RL.TabularExploration.refresh_integral"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.later_visit_strict",
+      "title": "A strict increase",
+      "chapter": "rl-visit-address",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For the pair used in episode j, its count before any later episode k is strictly larger than its count before j.",
+      "math": "N_{hj}(p)<N_{hk}(p)",
+      "intuition": "Include the visit at j and use monotonicity through k.",
+      "why": "The location has three parts. The date and the pair choose a row. The number of earlier visits chooses a column. The proof shows that two distinct steps cannot use a common location.",
+      "position": "A strict increase",
+      "proof_idea": "Include the visit at j and use monotonicity through k.",
+      "lean_notes": "Only the two episode indices are ordered.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stageVisits"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.address_agrees",
+      "title": "Agreement through the present",
+      "chapter": "rl-visit-address",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Two records agreeing on the pair at this date through episode k choose the same location.",
+      "math": "D_{kh}(x,a)=D_{kh}(y,b)",
+      "intuition": "Earlier pairs determine the count. The current pair determines the row.",
+      "why": "The location has three parts. The date and the pair choose a row. The number of earlier visits chooses a column. The proof shows that two distinct steps cannot use a common location.",
+      "position": "Agreement through the present",
+      "proof_idea": "Earlier pairs determine the count. The current pair determines the row.",
+      "lean_notes": "No successor at the current decision is used.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.rowAddress",
+        "BanditRLProof.RL.TabularExploration.stageVisits"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.address_injective",
+      "title": "Distinct visits use distinct entries",
+      "chapter": "rl-visit-address",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Within one execution every step has its own location in the finite table.",
+      "math": "D_{kh}=D_{jl}\\Rightarrow(k,h)=(j,l)",
+      "intuition": "Equal addresses imply equal dates and pairs. A later appearance of the same pair at this date must have a larger count.",
+      "why": "The location has three parts. The date and the pair choose a row. The number of earlier visits chooses a column. The proof shows that two distinct steps cannot use a common location.",
+      "position": "Distinct visits use distinct entries",
+      "proof_idea": "Equal addresses imply equal dates and pairs. A later appearance of the same pair at this date must have a larger count.",
+      "lean_notes": "This is an injectivity statement for a fixed trace.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.rowAddress",
+        "BanditRLProof.RL.TabularExploration.later_visit_strict"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.prefix_agrees",
+      "title": "Transfer a prefix",
+      "chapter": "rl-table-history",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Agreement of the two tables on the first run's selected cells before t gives equal states through t and equal actions before t.",
+      "math": "x_{kj}=x'_{kj}\\quad(j\\le t)",
+      "intuition": "Induct on the date. Use the equal policy and the address comparison at the next decision.",
+      "why": "Compare the original table with a second table in which only the entry about to be read has changed. Follow both runs from the start. Up to the current action they make the same observations and use the same addresses.",
+      "position": "Transfer a prefix",
+      "proof_idea": "Induct on the date. Use the equal policy and the address comparison at the next decision.",
+      "lean_notes": "The states include the endpoint. The actions stop one step earlier.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.address_agrees",
+        "BanditRLProof.RL.TabularExploration.tableExecution",
+        "BanditRLProof.RL.TabularExploration.pastAgrees"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.past_preserved",
+      "title": "Earlier records survive",
+      "chapter": "rl-table-history",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Changing the entry selected at the current decision leaves every earlier episode record unchanged.",
+      "math": "u_{jl}=u'_{jl}\\quad(j<k,\\ l<H)",
+      "intuition": "Induct on episodes. Within each earlier episode, transfer the entire prefix using distinctness of the addresses.",
+      "why": "Compare the original table with a second table in which only the entry about to be read has changed. Follow both runs from the start. Up to the current action they make the same observations and use the same addresses.",
+      "position": "Earlier records survive",
+      "proof_idea": "Induct on episodes. Within each earlier episode, transfer the entire prefix using distinctness of the addresses.",
+      "lean_notes": "The changed coordinate is computed in the original run.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.address_injective",
+        "BanditRLProof.RL.TabularExploration.prefix_agrees"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.decision_preserved",
+      "title": "Preserve the current decision",
+      "chapter": "rl-table-history",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Past episodes, the current policy, the earlier steps of this episode and the current pair all survive the replacement.",
+      "math": "p'_{kh}=p_{kh}",
+      "intuition": "Replay the earlier episodes, then transfer the current episode up to the chosen date. Apply the common policy at its endpoint.",
+      "why": "Compare the original table with a second table in which only the entry about to be read has changed. Follow both runs from the start. Up to the current action they make the same observations and use the same addresses.",
+      "position": "Preserve the current decision",
+      "proof_idea": "Replay the earlier episodes, then transfer the current episode up to the chosen date. Apply the common policy at its endpoint.",
+      "lean_notes": "The current successor is allowed to change.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.past_preserved",
+        "BanditRLProof.RL.TabularExploration.prefix_agrees"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.address_preserved",
+      "title": "Recompute the location",
+      "chapter": "rl-table-history",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Recomputing the address after replacing the selected value gives exactly the same address.",
+      "math": "D_{kh}(W')=D_{kh}(W)",
+      "intuition": "Apply agreement of the earlier pairs and current decision at the fixed date.",
+      "why": "Compare the original table with a second table in which only the entry about to be read has changed. Follow both runs from the start. Up to the current action they make the same observations and use the same addresses.",
+      "position": "Recompute the location",
+      "proof_idea": "Apply agreement of the earlier pairs and current decision at the fixed date.",
+      "lean_notes": "The count only needs the earlier episodes. The row needs the current decision.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.decision_preserved",
+        "BanditRLProof.RL.TabularExploration.address_agrees"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.history_transition",
+      "title": "Tests of the complete history",
+      "chapter": "rl-table-transition",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Any test fixed by observations through the current action has the same mean on the observed successor and under the true row followed by an outer average.",
+      "math": "\\mathbb E f_W(Y)=\\mathbb E\\int f_W\\,dP_{hp}",
+      "intuition": "Use the unchanged location and unchanged function in the selection theorem.",
+      "why": "The address and the test survive a change to the selected entry. The product selection identity therefore integrates the next state against the true transition law. The same experiment supplies the independent row samples used for concentration.",
+      "position": "Tests of the complete history",
+      "proof_idea": "Use the unchanged location and unchanged function in the selection theorem.",
+      "lean_notes": "Equality is for averages. The location can depend on every earlier observation.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.selected_integral",
+        "BanditRLProof.RL.TabularExploration.decision_preserved",
+        "BanditRLProof.RL.TabularExploration.address_preserved"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.product_follows_model",
+      "title": "The one-step rule for returns",
+      "chapter": "rl-table-transition",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A test fixed at the start of the episode may be evaluated at the current pair and the next state using the same transition law.",
+      "math": "\\mathbb E g_W(p,Y)=\\mathbb E\\int g_W(p,z)\\,dP_{hp}(z)",
+      "intuition": "Fix the current pair as an argument to the test. History agreement preserves both this argument and the function.",
+      "why": "The address and the test survive a change to the selected entry. The product selection identity therefore integrates the next state against the true transition law. The same experiment supplies the independent row samples used for concentration.",
+      "position": "The one-step rule for returns",
+      "proof_idea": "Fix the current pair as an argument to the test. History agreement preserves both this argument and the function.",
+      "lean_notes": "This gives the weaker test class used by the expected reward argument.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.history_transition",
+        "BanditRLProof.RL.TabularExploration.knownBefore",
+        "BanditRLProof.RL.TabularExploration.followsModel"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.product_experiment",
+      "title": "One space for both arguments",
+      "chapter": "rl-table-transition",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "In this experiment the one-step rule holds, the given execution on every table reads the next row entry, and the first n samples within any fixed row are independent with that row's true law.",
+      "math": "X_{hpi}\\sim P_{hp}\\quad(h<H,\\ i<K)",
+      "intuition": "Use the coordinate projections of the product, restrict to distinct columns and check that the visit count is in range.",
+      "why": "The address and the test survive a change to the selected entry. The product selection identity therefore integrates the next state against the true transition law. The same experiment supplies the independent row samples used for concentration.",
+      "position": "One space for both arguments",
+      "proof_idea": "Use the coordinate projections of the product, restrict to distinct columns and check that the visit count is in range.",
+      "lean_notes": "Each prefix contains independent entries. Overlapping prefixes can share entries.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.product_follows_model",
+        "BanditRLProof.RL.TabularExploration.stage_visits_le",
+        "BanditRLProof.RL.TabularExploration.readsRows"
+      ]
     }
   ]
 }
