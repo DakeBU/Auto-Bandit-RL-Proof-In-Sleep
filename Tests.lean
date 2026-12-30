@@ -1187,3 +1187,7 @@ import Tests.OnlineRankUpdate
 import Tests.OnlineUpdatedCharge
 import Tests.OnlineGramSpectrum
 import Tests.OnlineNewtonPotential
+import Tests.OnlineSlopeTrace
+import Tests.OnlineSpectralMean
+import Tests.OnlineSlopeDimension
+import Tests.OnlineONSRegret

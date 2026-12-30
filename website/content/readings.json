@@ -204635,6 +204635,898 @@
           "sections": "Quadratic models and their regret"
         }
       ]
+    },
+    {
+      "slug": "online-slope-trace",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The unnumbered regret inequalities after Lemma 7.29 on printed page 123"
+      },
+      "notation": [
+        {
+          "term": "gᵢ",
+          "meaning": "Observation with index i, starting at zero."
+        },
+        {
+          "term": "G",
+          "meaning": "Sum of the outer products of the observations."
+        },
+        {
+          "term": "σⱼ",
+          "meaning": "Eigenvalues of G with multiplicities."
+        },
+        {
+          "term": "E",
+          "meaning": "Sum of the squared Euclidean lengths of the observations."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the trace from the data",
+        "kind": "The sum of squared lengths",
+        "steps": [
+          {
+            "title": "Record one vector",
+            "detail": "The diagonal of one outer product contains the squared coordinates.",
+            "math": "\\operatorname{tr}(g_i g_i^\\top)=\\lVert g_i\\rVert^2",
+            "fallback": "This holds for a zero vector too."
+          },
+          {
+            "title": "Sum the squared lengths",
+            "detail": "Add the squared norms for the whole prefix.",
+            "math": "E=\\sum_{i<T}\\lVert g_i\\rVert^2",
+            "fallback": "There are T terms."
+          },
+          {
+            "title": "Compare with the spectrum",
+            "detail": "The trace is unchanged in an eigenvector basis.",
+            "math": "\\sum_j\\sigma_j=E",
+            "fallback": "Each eigenvalue occurs with its multiplicity."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_le",
+        "BanditRL.OnlineLearning.Leader.slope_trace_zero"
+      ],
+      "source_theorems": [
+        {
+          "label": "Each eigenvalue is nonnegative",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "\\sigma_j\\ge0",
+          "fallback": "All eigenvalues of the sum of outer products are nonnegative.",
+          "plain": "All eigenvalues of the sum of outer products are nonnegative.",
+          "relationship": "Apply the spectral consequence of positive semidefiniteness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a finite sequence of real Euclidean vectors. Form the sum of their outer products without any regularization or scale factor.",
+            "assumptions": "Use any real Euclidean vector sequence.",
+            "parameters": "Choose any prefix and any eigenvalue index.",
+            "guarantee": "All eigenvalues of the sum of outer products are nonnegative.",
+            "evaluation": "Can a positive and a negative eigenvalue cancel in this trace?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The Gram sum may be singular."
+          }
+        },
+        {
+          "label": "The trace identity",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "\\sum_j\\sigma_j=\\sum_{i<T}\\lVert g_i\\rVert^2",
+          "fallback": "The sum of the eigenvalues equals the observed sum of squared lengths.",
+          "plain": "The sum of the eigenvalues equals the observed sum of squared lengths.",
+          "relationship": "Express the trace using the eigenvalues and again using the diagonal.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a finite sequence of real Euclidean vectors. Form the sum of their outer products without any regularization or scale factor.",
+            "assumptions": "Use real vectors with a finite coordinate set.",
+            "parameters": "The time horizon may be zero.",
+            "guarantee": "The sum of the eigenvalues equals the observed sum of squared lengths.",
+            "evaluation": "Can a positive and a negative eigenvalue cancel in this trace?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The regularization parameter does not enter this matrix."
+          }
+        },
+        {
+          "label": "Bound the trace by the horizon",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "\\sum_j\\sigma_j\\le TL^2",
+          "fallback": "The eigenvalues sum to at most the number of observations times the squared length bound.",
+          "plain": "The eigenvalues sum to at most the number of observations times the squared length bound.",
+          "relationship": "Use the trace identity and bound each squared length individually.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Consider a finite sequence of real Euclidean vectors. Form the sum of their outer products without any regularization or scale factor.",
+            "assumptions": "Each observation before T has Euclidean length at most L.",
+            "parameters": "Use one common real bound L.",
+            "guarantee": "The eigenvalues sum to at most the number of observations times the squared length bound.",
+            "evaluation": "Can a positive and a negative eigenvalue cancel in this trace?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the observed vectors need to obey this condition."
+          }
+        },
+        {
+          "label": "Exactly when the trace vanishes",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "\\sum_j\\sigma_j=0\\iff\\forall i<T,\\ g_i=0",
+          "fallback": "The sum of eigenvalues is zero exactly when every vector in the prefix is zero.",
+          "plain": "The sum of eigenvalues is zero exactly when every vector in the prefix is zero.",
+          "relationship": "Use the trace identity and nonnegativity of each squared norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a finite sequence of real Euclidean vectors. Form the sum of their outer products without any regularization or scale factor.",
+            "assumptions": "Take an arbitrary finite list of real vectors.",
+            "parameters": "No positive lower bound on the dimension is needed.",
+            "guarantee": "The sum of eigenvalues is zero exactly when every vector in the prefix is zero.",
+            "evaluation": "Can a positive and a negative eigenvalue cancel in this trace?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "With an empty prefix the condition holds vacuously."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two observations in one direction",
+        "intro": "Use the vectors (1,1) and (2,2). Their outer products have entries one and four, respectively.",
+        "steps": [
+          {
+            "title": "Add the outer products",
+            "detail": "All four entries of the sum are equal.",
+            "math": "G=\\begin{pmatrix}5&5\\\\5&5\\end{pmatrix}",
+            "fallback": "The trace is ten."
+          },
+          {
+            "title": "Calculate the lengths",
+            "detail": "Their squared lengths are two and eight.",
+            "math": "E=2+8=10",
+            "fallback": "The eigenvalues are zero and ten."
+          },
+          {
+            "title": "Use a common bound",
+            "detail": "Both squared lengths are at most eight.",
+            "math": "10\\le2\\cdot8=16",
+            "fallback": "The upper bound exceeds the sum of the squared lengths by six."
+          }
+        ],
+        "takeaway": "The trace can be computed without finding eigenvectors. A uniform length bound may be less informative than the observed trace.",
+        "boundary": "If the trace vanishes, every observed vector is zero. This includes the empty sequence."
+      },
+      "proof_bridge": {
+        "title": "Two ways to sum the diagonal",
+        "summary": "The Gram matrix is positive semidefinite. The spectral theorem and the coordinate formula for its diagonal give two expressions for the same trace.",
+        "steps": [
+          {
+            "title": "Check nonnegativity",
+            "detail": "Evaluate the quadratic form on any direction.",
+            "math": "z^\\top Gz=\\sum_{i<T}(g_i^\\top z)^2",
+            "fallback": "Every eigenvalue is nonnegative."
+          },
+          {
+            "title": "Exchange the finite sums",
+            "detail": "First sum over coordinates and then over time.",
+            "math": "\\sum_j G_{jj}=\\sum_{i<T}\\sum_j g_{ij}^2",
+            "fallback": "The inner sum is a squared length."
+          },
+          {
+            "title": "Bound each term",
+            "detail": "Square the length bound on each observation.",
+            "math": "\\lVert g_i\\rVert^2\\le L^2",
+            "fallback": "For a nonempty sequence the length condition forces L to be nonnegative."
+          }
+        ],
+        "boundary": "The trace does not determine the individual eigenvalues. The next estimate uses a mean to handle many possible spectra."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "sections": "The online Newton step and its spectral lemma"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "Regret for quadratic models"
+        }
+      ]
+    },
+    {
+      "slug": "online-spectral-mean",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The unnumbered regret inequalities after Lemma 7.29 on printed page 123"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Number of indices used in the average."
+        },
+        {
+          "term": "E",
+          "meaning": "Total squared length of the observed vectors."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of the logarithms of the normalized factors over all coordinates."
+        },
+        {
+          "term": "J(m,E)",
+          "meaning": "The quantity m log(1 + μE/(mρ)) for m positive."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound a product before taking its logarithm",
+        "kind": "Average the positive factors",
+        "steps": [
+          {
+            "title": "Choose the indices",
+            "detail": "Keep a nonempty set containing every index with a nonzero eigenvalue.",
+            "math": "m=\\# I>0",
+            "fallback": "A zero eigenvalue contributes the factor one."
+          },
+          {
+            "title": "Find the mean",
+            "detail": "The eigenvalues in the chosen set still sum to E.",
+            "math": "\\bar y=1+\\frac{\\mu E}{m\\rho}",
+            "fallback": "The denominator includes both the number of indices and the initial scale."
+          },
+          {
+            "title": "Use the geometric mean",
+            "detail": "Raise the arithmetic mean to the number of factors.",
+            "math": "\\prod_{j\\in I}y_j\\le\\bar y^m",
+            "fallback": "The logarithm preserves the inequality because both sides are positive."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.log_arithmetic_mean",
+        "BanditRL.OnlineLearning.Leader.log_shift_mean",
+        "BanditRL.OnlineLearning.Leader.spectral_subset_bound",
+        "BanditRL.OnlineLearning.Leader.spectral_linear_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "A logarithmic mean inequality",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "\\sum_{j\\in I}\\log y_j\\le m\\log\\bar y",
+          "fallback": "The sum of the logarithms is at most the set size times the logarithm of the arithmetic mean.",
+          "plain": "The sum of the logarithms is at most the set size times the logarithm of the arithmetic mean.",
+          "relationship": "Take logs of the finite product bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a nonempty finite index set I of size m, use positive factors yⱼ. In the spectral application each factor is 1 + μσⱼ/ρ with positive μ and ρ and a nonnegative eigenvalue σⱼ.",
+            "assumptions": "Take a finite nonempty set I and positive y on I.",
+            "parameters": "Use its cardinality m and its arithmetic mean.",
+            "guarantee": "The sum of the logarithms is at most the set size times the logarithm of the arithmetic mean.",
+            "evaluation": "What information is lost when the positive factors are replaced by their average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The factors must be positive on the chosen set."
+          }
+        },
+        {
+          "label": "Apply the shift and scale",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "\\sum_{j\\in I}\\log(1+\\mu a_j/\\rho)\\le J(m,A)",
+          "fallback": "For nonnegative entries the shifted factors obey the mean bound with the sum of the entries.",
+          "plain": "For nonnegative entries the shifted factors obey the mean bound with the sum of the entries.",
+          "relationship": "Calculate the mean of the shifted values explicitly.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a nonempty finite index set I of size m, use positive factors yⱼ. In the spectral application each factor is 1 + μσⱼ/ρ with positive μ and ρ and a nonnegative eigenvalue σⱼ.",
+            "assumptions": "Take nonnegative entries a on a finite nonempty set I.",
+            "parameters": "Take ρ and μ positive.",
+            "guarantee": "For nonnegative entries the shifted factors obey the mean bound with the sum of the entries.",
+            "evaluation": "What information is lost when the positive factors are replaced by their average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A denotes the sum of the entries on I. No matrix is required for this step."
+          }
+        },
+        {
+          "label": "Average a sufficient set of indices",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "S\\le J(m,E)",
+          "fallback": "Any nonempty index set containing every nonzero eigenvalue gives an upper bound using its own size.",
+          "plain": "Any nonempty index set containing every nonzero eigenvalue gives an upper bound using its own size.",
+          "relationship": "The omitted terms vanish in both the trace and the sum of logarithms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a nonempty finite index set I of size m, use positive factors yⱼ. In the spectral application each factor is 1 + μσⱼ/ρ with positive μ and ρ and a nonnegative eigenvalue σⱼ.",
+            "assumptions": "Assume all eigenvalues outside the chosen nonempty set vanish.",
+            "parameters": "Take ρ and μ positive.",
+            "guarantee": "Any nonempty index set containing every nonzero eigenvalue gives an upper bound using its own size.",
+            "evaluation": "What information is lost when the positive factors are replaced by their average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The chosen set may also contain zero eigenvalues."
+          }
+        },
+        {
+          "label": "A bound with no dimension factor",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "S\\le\\mu E/\\rho",
+          "fallback": "The sum of logarithms is at most the scaled total squared length.",
+          "plain": "The sum of logarithms is at most the scaled total squared length.",
+          "relationship": "Apply the tangent bound to each factor and use the trace identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For a nonempty finite index set I of size m, use positive factors yⱼ. In the spectral application each factor is 1 + μσⱼ/ρ with positive μ and ρ and a nonnegative eigenvalue σⱼ.",
+            "assumptions": "Use any finite real vector sequence.",
+            "parameters": "Both parameters are positive.",
+            "guarantee": "The sum of logarithms is at most the scaled total squared length.",
+            "evaluation": "What information is lost when the positive factors are replaced by their average?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This remains meaningful with no coordinates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One large factor and one unit factor",
+        "intro": "Take the eigenvalues zero and ten, with ρ equal to two and μ equal to three. The normalized factors are one and sixteen.",
+        "steps": [
+          {
+            "title": "Keep both original factors",
+            "detail": "The unit factor contributes zero to the logarithm.",
+            "math": "S=\\log1+\\log16=\\log16",
+            "fallback": "The sum depends on a single positive eigenvalue."
+          },
+          {
+            "title": "Average over two indices",
+            "detail": "The mean of one and sixteen is seventeen halves.",
+            "math": "S\\le2\\log(17/2)",
+            "fallback": "The bound is strict because the factors differ."
+          },
+          {
+            "title": "Keep only the positive eigenvalue",
+            "detail": "The product is still sixteen.",
+            "math": "J(1,10)=\\log16",
+            "fallback": "Here the smaller set gives equality."
+          }
+        ],
+        "takeaway": "Removing unit factors preserves the product and can change the mean. The remaining set must be nonempty.",
+        "boundary": "A direct linear upper bound on the logarithm still applies when the coordinate set is empty."
+      },
+      "proof_bridge": {
+        "title": "Pass from products to logs",
+        "summary": "Apply the finite arithmetic and geometric mean inequality to positive numbers. Then use the logarithm of a product and of an integer power.",
+        "steps": [
+          {
+            "title": "Take logarithms",
+            "detail": "Expand the left side as a sum.",
+            "math": "\\log\\prod_{j\\in I}y_j=\\sum_{j\\in I}\\log y_j",
+            "fallback": "Positivity holds separately for each factor."
+          },
+          {
+            "title": "Collect the shift",
+            "detail": "The unit terms sum to m.",
+            "math": "\\sum_{j\\in I}y_j=m+\\mu E/\\rho",
+            "fallback": "All nonzero eigenvalues have been included."
+          },
+          {
+            "title": "Use the tangent bound if needed",
+            "detail": "For nonnegative x compare the logarithm with x.",
+            "math": "\\log(1+x)\\le x",
+            "fallback": "This estimate uses no division by the number of coordinates."
+          }
+        ],
+        "boundary": "Choosing the subset requires knowing that every omitted eigenvalue vanishes. Keeping only a sample of positive eigenvalues need not work."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "sections": "The online Newton step and its spectral lemma"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "Regret for quadratic models"
+        }
+      ]
+    },
+    {
+      "slug": "online-slope-dimension",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The unnumbered regret inequalities after Lemma 7.29 on printed page 123"
+      },
+      "notation": [
+        {
+          "term": "E",
+          "meaning": "Observed sum of squared lengths."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of log(1 + μσⱼ/ρ) over the full spectrum."
+        },
+        {
+          "term": "J(m,a)",
+          "meaning": "The function m log(1 + μa/(mρ)) for positive m."
+        },
+        {
+          "term": "L",
+          "meaning": "An upper bound on the lengths of the selected observations."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate direction count from length information",
+        "kind": "Counting the positive eigenvalues",
+        "steps": [
+          {
+            "title": "Average the full spectrum",
+            "detail": "When d is positive use every coordinate.",
+            "math": "S\\le J(d,E)",
+            "fallback": "This retains the observed total length squared."
+          },
+          {
+            "title": "Count positive eigenvalues",
+            "detail": "If E is positive, at least one eigenvalue is positive.",
+            "math": "S\\le J(k,E)",
+            "fallback": "Each zero eigenvalue contributes zero to the sum."
+          },
+          {
+            "title": "Use a uniform bound",
+            "detail": "Return to the full dimension and bound E by the horizon times the squared length limit.",
+            "math": "S\\le J(d,TL^2)",
+            "fallback": "Now only the dimension, horizon and scalar parameters remain."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.spectral_energy_bound",
+        "BanditRL.OnlineLearning.Leader.spectral_positive_count",
+        "BanditRL.OnlineLearning.Leader.spectral_dimension_bound",
+        "BanditRL.OnlineLearning.Leader.spectrum_cost_zero"
+      ],
+      "source_theorems": [
+        {
+          "label": "Use all coordinates",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "S\\le d\\log(1+\\mu E/(d\\rho))",
+          "fallback": "The full dimension and the observed total squared length control the spectral sum.",
+          "plain": "The full dimension and the observed total squared length control the spectral sum.",
+          "relationship": "Apply the subset estimate to the full coordinate set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the eigenvalues of the unscaled sum of outer products. Let d count all coordinates and k count the positive eigenvalues with multiplicity. The parameters ρ and μ are positive.",
+            "assumptions": "Take any vector sequence with positive dimension d.",
+            "parameters": "Take ρ and μ positive.",
+            "guarantee": "The full dimension and the observed total squared length control the spectral sum.",
+            "evaluation": "How are equal positive eigenvalues, zero eigenvalues and an empty sequence treated?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This form uses no uniform bound on the observations."
+          }
+        },
+        {
+          "label": "Use the positive eigenvalues",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "S\\le k\\log(1+\\mu E/(k\\rho))",
+          "fallback": "When an observation is nonzero, the number of positive eigenvalues can replace d in the mean bound.",
+          "plain": "When an observation is nonzero, the number of positive eigenvalues can replace d in the mean bound.",
+          "relationship": "Use the zero trace criterion to prove that the positive set is nonempty.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the eigenvalues of the unscaled sum of outer products. Let d count all coordinates and k count the positive eigenvalues with multiplicity. The parameters ρ and μ are positive.",
+            "assumptions": "Require at least one nonzero observed vector.",
+            "parameters": "Use positive ρ and μ and let k count the positive eigenvalues.",
+            "guarantee": "When an observation is nonzero, the number of positive eigenvalues can replace d in the mean bound.",
+            "evaluation": "How are equal positive eigenvalues, zero eigenvalues and an empty sequence treated?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All repeated positive eigenvalues are counted."
+          }
+        },
+        {
+          "label": "Replace the observed trace",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "S\\le J(d,TL^2)",
+          "fallback": "With a common length bound L, the logarithmic sum is at most the dimension times the logarithm of one plus μTL² divided by dρ.",
+          "plain": "With a common length bound L, the logarithmic sum is at most the dimension times the logarithm of one plus μTL² divided by dρ.",
+          "relationship": "Use monotonicity of the logarithm after the trace bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the eigenvalues of the unscaled sum of outer products. Let d count all coordinates and k count the positive eigenvalues with multiplicity. The parameters ρ and μ are positive.",
+            "assumptions": "Use positive dimension and lengths at most L for the observed sequence.",
+            "parameters": "Take positive ρ and μ.",
+            "guarantee": "With a common length bound L, the logarithmic sum is at most the dimension times the logarithm of one plus μTL² divided by dρ.",
+            "evaluation": "How are equal positive eigenvalues, zero eigenvalues and an empty sequence treated?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only observations before T enter the estimate."
+          }
+        },
+        {
+          "label": "Zero logarithmic cost",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "S=0\\iff\\forall i<T,\\ g_i=0",
+          "fallback": "The logarithmic sum vanishes exactly for an all-zero prefix.",
+          "plain": "The logarithmic sum vanishes exactly for an all-zero prefix.",
+          "relationship": "Each positive eigenvalue gives a positive term. Conversely the linear bound gives zero for a zero trace.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the eigenvalues of the unscaled sum of outer products. Let d count all coordinates and k count the positive eigenvalues with multiplicity. The parameters ρ and μ are positive.",
+            "assumptions": "Use arbitrary real observations in a finite coordinate space.",
+            "parameters": "Require ρ and μ positive.",
+            "guarantee": "The logarithmic sum vanishes exactly for an all-zero prefix.",
+            "evaluation": "How are equal positive eigenvalues, zero eigenvalues and an empty sequence treated?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This covers an empty horizon and an empty coordinate set."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "When averaging is exact",
+        "intro": "Take observations (1,1) and (1,−1). Use ρ equal to one and μ equal to two. Each length is the square root of two.",
+        "steps": [
+          {
+            "title": "Find the two eigenvalues",
+            "detail": "The Gram sum is twice the identity.",
+            "math": "\\sigma_1=\\sigma_2=2",
+            "fallback": "Both coordinates count, so d and k are two."
+          },
+          {
+            "title": "Add the logarithms",
+            "detail": "Each factor equals five.",
+            "math": "S=2\\log5",
+            "fallback": "Averaging equal factors preserves their product."
+          },
+          {
+            "title": "Check the uniform bound",
+            "detail": "Choose L equal to the square root of two.",
+            "math": "TL^2=4=E",
+            "fallback": "The replacement of E by its upper bound also preserves equality."
+          }
+        ],
+        "takeaway": "A positive eigenvalue of multiplicity two contributes two indices. Using the number of distinct values would give the wrong count.",
+        "boundary": "With no nonzero observation, k is zero. Evaluate the logarithmic sum directly instead of dividing by k."
+      },
+      "proof_bridge": {
+        "title": "Why the positive set is nonempty",
+        "summary": "A nonzero observation gives a strictly positive sum of squared lengths. The eigenvalues are nonnegative and have that same sum.",
+        "steps": [
+          {
+            "title": "Use the trace",
+            "detail": "A nonzero term in the squared lengths forces a positive trace.",
+            "math": "E>0\\implies\\sum_j\\sigma_j>0",
+            "fallback": "At least one eigenvalue is positive."
+          },
+          {
+            "title": "Discard exactly the zeros",
+            "detail": "An index outside the positive set has eigenvalue zero.",
+            "math": "\\log(1+\\mu\\cdot0/\\rho)=0",
+            "fallback": "The spectral sum and trace are unchanged."
+          },
+          {
+            "title": "Handle a zero sum",
+            "detail": "Every logarithm is nonnegative and positive for a positive eigenvalue.",
+            "math": "S=0\\iff E=0",
+            "fallback": "The trace criterion now forces every vector to vanish."
+          }
+        ],
+        "boundary": "The bound using d in the denominator assumes d is positive. The spectral expression itself makes sense in dimension zero."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "sections": "The online Newton step and its spectral lemma"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "Regret for quadratic models"
+        }
+      ]
+    },
+    {
+      "slug": "online-ons-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The unnumbered regret inequalities after Lemma 7.29 on printed page 123"
+      },
+      "notation": [
+        {
+          "term": "R(u)",
+          "meaning": "Cumulative loss of the learner minus cumulative loss at a fixed feasible u."
+        },
+        {
+          "term": "D(u)",
+          "meaning": "Write ψ(u) = ρ‖u‖²/2 and let b be its attained minimum on V. The excess is D(u) = ψ(u) − b."
+        },
+        {
+          "term": "S",
+          "meaning": "Sum of log(1 + μσⱼ/ρ) for the unscaled Gram eigenvalues."
+        },
+        {
+          "term": "J",
+          "meaning": "The quantity d log(1 + μTL²/(dρ)) in positive dimension."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow one legal trajectory",
+        "kind": "Regret of the online Newton step",
+        "steps": [
+          {
+            "title": "Choose the point",
+            "detail": "Minimize the initial penalty plus the earlier quadratic models.",
+            "math": "x_t\\in\\arg\\min_{z\\in V}Q_t(z)",
+            "fallback": "Only observations with indices below t enter the objective."
+          },
+          {
+            "title": "Observe the loss",
+            "detail": "Pay the loss and select a supporting slope.",
+            "math": "g_t\\in\\partial f_t(x_t)",
+            "fallback": "Use this same slope in the next objective and the current inverse."
+          },
+          {
+            "title": "Compare with every feasible point",
+            "detail": "The spectral comparison retains the actual trajectory.",
+            "math": "R(u)\\le D(u)+S/(2\\mu)",
+            "fallback": "A bound on the lengths is needed only for the next estimate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.ons_spectral_regret",
+        "BanditRL.OnlineLearning.Leader.ons_energy_regret",
+        "BanditRL.OnlineLearning.Leader.ons_dimension_regret",
+        "BanditRL.OnlineLearning.Leader.ons_bounded_run"
+      ],
+      "source_theorems": [
+        {
+          "label": "Keep the observed spectrum",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "R(u)\\le D(u)+S/(2\\mu)",
+          "fallback": "For any legal run one minimum of the initial penalty works for all feasible comparators in the spectral bound.",
+          "plain": "For any legal run one minimum of the initial penalty works for all feasible comparators in the spectral bound.",
+          "relationship": "Use the online Newton comparison and the squared norm form of Lemma 7.29.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set V in a finite real Euclidean space. Assume positive ρ and μ. Each loss is proper, has a global subgradient at every feasible point and satisfies the directional inequality of Equation (7.12) for all feasible pairs and all such subgradients.",
+            "assumptions": "Use the stated loss conditions, the prescribed minimizers and a selected support at each decision.",
+            "parameters": "Take positive ρ and μ. No bound on the selected slopes is required.",
+            "guarantee": "For any legal run one minimum of the initial penalty works for all feasible comparators in the spectral bound.",
+            "evaluation": "Which steps require a bound on every available slope and which use just the selected ones?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This consequence drops the uniform length assumption from the first line."
+          }
+        },
+        {
+          "label": "A direct squared length estimate",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "R(u)\\le D(u)+\\frac1{2\\rho}\\sum_{i<T}\\lVert g_i\\rVert^2",
+          "fallback": "The excess penalty plus the sum of squared lengths divided by twice the initial scale also bounds regret.",
+          "plain": "The excess penalty plus the sum of squared lengths divided by twice the initial scale also bounds regret.",
+          "relationship": "Use the linear upper bound on the logarithmic sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set V in a finite real Euclidean space. Assume positive ρ and μ. Each loss is proper, has a global subgradient at every feasible point and satisfies the directional inequality of Equation (7.12) for all feasible pairs and all such subgradients.",
+            "assumptions": "Use the stated loss conditions and any legal run.",
+            "parameters": "Take ρ and μ positive.",
+            "guarantee": "The excess penalty plus the sum of squared lengths divided by twice the initial scale also bounds regret.",
+            "evaluation": "Which steps require a bound on every available slope and which use just the selected ones?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No dimension occurs in the denominator."
+          }
+        },
+        {
+          "label": "The two bounds on page 123",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "R(u)\\le D(u)+\\frac S{2\\mu}\\le D(u)+\\frac J{2\\mu}",
+          "fallback": "Every feasible comparator satisfies both inequalities with the same attained minimum of the initial penalty.",
+          "plain": "Every feasible comparator satisfies both inequalities with the same attained minimum of the initial penalty.",
+          "relationship": "Use the actual spectral estimate first. Then use the trace and the common length bound.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a nonempty closed convex set V in a finite real Euclidean space. Assume positive ρ and μ. Each loss is proper, has a global subgradient at every feasible point and satisfies the directional inequality of Equation (7.12) for all feasible pairs and all such subgradients.",
+            "assumptions": "Use the stated loss conditions and a legal run with all selected slope lengths at most L.",
+            "parameters": "Take d, ρ and μ positive.",
+            "guarantee": "Every feasible comparator satisfies both inequalities with the same attained minimum of the initial penalty.",
+            "evaluation": "Which steps require a bound on every available slope and which use just the selected ones?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here J equals d log(1 + μTL²/(dρ)). Only the chosen slopes require the bound."
+          }
+        },
+        {
+          "label": "Existence under a uniform condition",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "\\begin{gathered}\\exists\\, x,g,b,\\quad b=\\min_V\\psi\\\\\\forall u\\in V,\\ R(u)\\le D(u)+\\frac{J}{2\\mu}\\end{gathered}",
+          "fallback": "There exists a legal run and an attained minimum b giving the dimension bound for every comparator.",
+          "plain": "There exists a legal run and an attained minimum b giving the dimension bound for every comparator.",
+          "relationship": "Choose a run with supported slopes and apply the two bounds to the resulting sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a nonempty closed convex set V in a finite real Euclidean space. Assume positive ρ and μ. Each loss is proper, has a global subgradient at every feasible point and satisfies the directional inequality of Equation (7.12) for all feasible pairs and all such subgradients.",
+            "assumptions": "Require the length bound for all global subgradients at all feasible points in every round as well as the stated loss conditions.",
+            "parameters": "Take positive d, ρ and μ and a common bound L.",
+            "guarantee": "There exists a legal run and an attained minimum b giving the dimension bound for every comparator.",
+            "evaluation": "Which steps require a bound on every available slope and which use just the selected ones?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The extra condition makes the selected slopes bounded for this construction."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A feasible set that excludes zero",
+        "intro": "Use the interval [1,2] with ρ equal to one half and μ equal to one. The losses are half the squared distance to two, half the squared distance to one, then zero.",
+        "steps": [
+          {
+            "title": "Follow the decisions",
+            "detail": "The first three points are 1, 4/3 and 98/87.",
+            "math": "(g_0,g_1,g_2)=(-1,1/3,0)",
+            "fallback": "The observed slopes have absolute value at most one."
+          },
+          {
+            "title": "Keep the actual spectrum",
+            "detail": "Its single eigenvalue is ten ninths.",
+            "math": "S=\\log(29/9)",
+            "fallback": "The attained minimum of the initial penalty is one quarter."
+          },
+          {
+            "title": "Use the length bound",
+            "detail": "Take T equal to three and L equal to one.",
+            "math": "S=\\log(29/9)<\\log7=J",
+            "fallback": "Both bounds add the same excess penalty and multiply the logarithm by one half."
+          }
+        ],
+        "takeaway": "The log term grows at most logarithmically in time for fixed dimension, fixed positive parameters and a fixed length bound.",
+        "boundary": "The initial minimum is taken over the feasible set. It may be positive when zero is infeasible."
+      },
+      "proof_bridge": {
+        "title": "Preserve the same minimum and comparator",
+        "summary": "The comparison for the online Newton step bounds regret by the excess penalty plus half the sum of squared norms in the updated inverses. Let C denote that sum.",
+        "steps": [
+          {
+            "title": "Bound the inverse costs",
+            "detail": "Apply Lemma 7.29 to the selected slopes.",
+            "math": "C\\le S/\\mu",
+            "fallback": "The matrix used for each cost includes the latest outer product."
+          },
+          {
+            "title": "Preserve the factor one half",
+            "detail": "Combine the two estimates for the same comparator.",
+            "math": "R(u)\\le D(u)+C/2\\le D(u)+S/(2\\mu)",
+            "fallback": "The penalty has the same attained minimum throughout."
+          },
+          {
+            "title": "Average and use the length bound",
+            "detail": "Take positive dimension and the realized slopes bounded by L.",
+            "math": "S\\le J",
+            "fallback": "This gives the second line of the printed bound."
+          }
+        ],
+        "boundary": "To guarantee a run with bounded feedback without specifying its slope choices, the existence result assumes the bound for all feasible supports."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "sections": "The online Newton step and its spectral lemma"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "Regret for quadratic models"
+        }
+      ]
     }
   ]
 }

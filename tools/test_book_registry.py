@@ -51,6 +51,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-quartic-remainder", "online-quartic-witness", "online-direct-path", "online-direct-charge",
     "online-ons-matrix", "online-ons-curvature", "online-ons-decisions", "online-ons-guarantee",
     "online-rank-update", "online-updated-charge", "online-gram-spectrum", "online-newton-potential",
+    "online-slope-trace", "online-spectral-mean", "online-slope-dimension", "online-ons-regret",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7185,6 +7186,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-newton-potential", (
                 "updated_cost_sum", "updated_log_bound", "lemma_7_29",
                 "updated_norm_bound",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_onsdimension_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-slope-trace", (
+                "slope_spectrum_nonneg", "slope_spectrum_trace", "slope_spectrum_le",
+                "slope_trace_zero", "slopeSpectrum",
+            )),
+            ("online-spectral-mean", (
+                "log_arithmetic_mean", "log_shift_mean", "spectral_subset_bound",
+                "spectral_linear_bound", "slopeLogSum",
+            )),
+            ("online-slope-dimension", (
+                "spectral_energy_bound", "spectral_positive_count", "spectral_dimension_bound",
+                "spectrum_cost_zero", "positiveModes",
+            )),
+            ("online-ons-regret", (
+                "ons_spectral_regret", "ons_energy_regret", "ons_dimension_regret",
+                "ons_bounded_run",
             )),
         ):
             chapter = "teaching:" + slug

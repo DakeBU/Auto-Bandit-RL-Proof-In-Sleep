@@ -69781,6 +69781,322 @@
         "BanditRL.OnlineLearning.Leader.slope_matrix_positive",
         "BanditRL.OnlineLearning.Leader.lemma_7_29"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+      "title": "Each eigenvalue is nonnegative",
+      "chapter": "online-slope-trace",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "All eigenvalues of the sum of outer products are nonnegative.",
+      "math": "\\sigma_j\\ge0",
+      "intuition": "Apply the spectral consequence of positive semidefiniteness.",
+      "why": "The eigenvalues add to the sum of the squared lengths. A length bound L therefore limits their sum to the number of observations times L squared.",
+      "position": "Each eigenvalue is nonnegative",
+      "proof_idea": "Apply the spectral consequence of positive semidefiniteness.",
+      "lean_notes": "The Gram sum may be singular.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeSpectrum",
+        "BanditRL.OnlineLearning.Leader.prefix_gram_psd"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+      "title": "The trace identity",
+      "chapter": "online-slope-trace",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The sum of the eigenvalues equals the observed sum of squared lengths.",
+      "math": "\\sum_j\\sigma_j=\\sum_{i<T}\\lVert g_i\\rVert^2",
+      "intuition": "Express the trace using the eigenvalues and again using the diagonal.",
+      "why": "The eigenvalues add to the sum of the squared lengths. A length bound L therefore limits their sum to the number of observations times L squared.",
+      "position": "The trace identity",
+      "proof_idea": "Express the trace using the eigenvalues and again using the diagonal.",
+      "lean_notes": "The regularization parameter does not enter this matrix.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeSpectrum",
+        "BanditRLProof.OFUL.trace_prefixFeatureGram"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.slope_spectrum_le",
+      "title": "Bound the trace by the horizon",
+      "chapter": "online-slope-trace",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The eigenvalues sum to at most the number of observations times the squared length bound.",
+      "math": "\\sum_j\\sigma_j\\le TL^2",
+      "intuition": "Use the trace identity and bound each squared length individually.",
+      "why": "The eigenvalues add to the sum of the squared lengths. A length bound L therefore limits their sum to the number of observations times L squared.",
+      "position": "Bound the trace by the horizon",
+      "proof_idea": "Use the trace identity and bound each squared length individually.",
+      "lean_notes": "Only the observed vectors need to obey this condition.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeSpectrum",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_trace"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.slope_trace_zero",
+      "title": "Exactly when the trace vanishes",
+      "chapter": "online-slope-trace",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The sum of eigenvalues is zero exactly when every vector in the prefix is zero.",
+      "math": "\\sum_j\\sigma_j=0\\iff\\forall i<T,\\ g_i=0",
+      "intuition": "Use the trace identity and nonnegativity of each squared norm.",
+      "why": "The eigenvalues add to the sum of the squared lengths. A length bound L therefore limits their sum to the number of observations times L squared.",
+      "position": "Exactly when the trace vanishes",
+      "proof_idea": "Use the trace identity and nonnegativity of each squared norm.",
+      "lean_notes": "With an empty prefix the condition holds vacuously.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeSpectrum",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_trace"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.log_arithmetic_mean",
+      "title": "A logarithmic mean inequality",
+      "chapter": "online-spectral-mean",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sum of the logarithms is at most the set size times the logarithm of the arithmetic mean.",
+      "math": "\\sum_{j\\in I}\\log y_j\\le m\\log\\bar y",
+      "intuition": "Take logs of the finite product bound.",
+      "why": "The sum of the logarithms is at most m times the logarithm of the arithmetic mean. Zero eigenvalues can be omitted from the average if at least one index remains.",
+      "position": "A logarithmic mean inequality",
+      "proof_idea": "Take logs of the finite product bound.",
+      "lean_notes": "The factors must be positive on the chosen set.",
+      "dependencies": [
+        "BanditRLProof.OFUL.finset_prod_le_pow_sum_div_card_of_nonneg"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.log_shift_mean",
+      "title": "Apply the shift and scale",
+      "chapter": "online-spectral-mean",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For nonnegative entries the shifted factors obey the mean bound with the sum of the entries.",
+      "math": "\\sum_{j\\in I}\\log(1+\\mu a_j/\\rho)\\le J(m,A)",
+      "intuition": "Calculate the mean of the shifted values explicitly.",
+      "why": "The sum of the logarithms is at most m times the logarithm of the arithmetic mean. Zero eigenvalues can be omitted from the average if at least one index remains.",
+      "position": "Apply the shift and scale",
+      "proof_idea": "Calculate the mean of the shifted values explicitly.",
+      "lean_notes": "A denotes the sum of the entries on I. No matrix is required for this step.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.log_arithmetic_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.spectral_subset_bound",
+      "title": "Average a sufficient set of indices",
+      "chapter": "online-spectral-mean",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any nonempty index set containing every nonzero eigenvalue gives an upper bound using its own size.",
+      "math": "S\\le J(m,E)",
+      "intuition": "The omitted terms vanish in both the trace and the sum of logarithms.",
+      "why": "The sum of the logarithms is at most m times the logarithm of the arithmetic mean. Zero eigenvalues can be omitted from the average if at least one index remains.",
+      "position": "Average a sufficient set of indices",
+      "proof_idea": "The omitted terms vanish in both the trace and the sum of logarithms.",
+      "lean_notes": "The chosen set may also contain zero eigenvalues.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeLogSum",
+        "BanditRL.OnlineLearning.Leader.slopeSpectrum",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+        "BanditRL.OnlineLearning.Leader.log_shift_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.spectral_linear_bound",
+      "title": "A bound with no dimension factor",
+      "chapter": "online-spectral-mean",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The sum of logarithms is at most the scaled total squared length.",
+      "math": "S\\le\\mu E/\\rho",
+      "intuition": "Apply the tangent bound to each factor and use the trace identity.",
+      "why": "The sum of the logarithms is at most m times the logarithm of the arithmetic mean. Zero eigenvalues can be omitted from the average if at least one index remains.",
+      "position": "A bound with no dimension factor",
+      "proof_idea": "Apply the tangent bound to each factor and use the trace identity.",
+      "lean_notes": "This remains meaningful with no coordinates.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeLogSum",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_trace"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.spectral_energy_bound",
+      "title": "Use all coordinates",
+      "chapter": "online-slope-dimension",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The full dimension and the observed total squared length control the spectral sum.",
+      "math": "S\\le d\\log(1+\\mu E/(d\\rho))",
+      "intuition": "Apply the subset estimate to the full coordinate set.",
+      "why": "Averaging over all d coordinates gives the dimension bound. When some observation is nonzero, averaging only over k positive eigenvalues gives a second bound. All zero observations give a logarithmic sum of zero.",
+      "position": "Use all coordinates",
+      "proof_idea": "Apply the subset estimate to the full coordinate set.",
+      "lean_notes": "This form uses no uniform bound on the observations.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeLogSum",
+        "BanditRL.OnlineLearning.Leader.spectral_subset_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.spectral_positive_count",
+      "title": "Use the positive eigenvalues",
+      "chapter": "online-slope-dimension",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "When an observation is nonzero, the number of positive eigenvalues can replace d in the mean bound.",
+      "math": "S\\le k\\log(1+\\mu E/(k\\rho))",
+      "intuition": "Use the zero trace criterion to prove that the positive set is nonempty.",
+      "why": "Averaging over all d coordinates gives the dimension bound. When some observation is nonzero, averaging only over k positive eigenvalues gives a second bound. All zero observations give a logarithmic sum of zero.",
+      "position": "Use the positive eigenvalues",
+      "proof_idea": "Use the zero trace criterion to prove that the positive set is nonempty.",
+      "lean_notes": "All repeated positive eigenvalues are counted.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeLogSum",
+        "BanditRL.OnlineLearning.Leader.positiveModes",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+        "BanditRL.OnlineLearning.Leader.slope_trace_zero",
+        "BanditRL.OnlineLearning.Leader.spectral_subset_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.spectral_dimension_bound",
+      "title": "Replace the observed trace",
+      "chapter": "online-slope-dimension",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With a common length bound L, the logarithmic sum is at most the dimension times the logarithm of one plus μTL² divided by dρ.",
+      "math": "S\\le J(d,TL^2)",
+      "intuition": "Use monotonicity of the logarithm after the trace bound.",
+      "why": "Averaging over all d coordinates gives the dimension bound. When some observation is nonzero, averaging only over k positive eigenvalues gives a second bound. All zero observations give a logarithmic sum of zero.",
+      "position": "Replace the observed trace",
+      "proof_idea": "Use monotonicity of the logarithm after the trace bound.",
+      "lean_notes": "Only observations before T enter the estimate.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeLogSum",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_le",
+        "BanditRL.OnlineLearning.Leader.spectral_energy_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.spectrum_cost_zero",
+      "title": "Zero logarithmic cost",
+      "chapter": "online-slope-dimension",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The logarithmic sum vanishes exactly for an all-zero prefix.",
+      "math": "S=0\\iff\\forall i<T,\\ g_i=0",
+      "intuition": "Each positive eigenvalue gives a positive term. Conversely the linear bound gives zero for a zero trace.",
+      "why": "Averaging over all d coordinates gives the dimension bound. When some observation is nonzero, averaging only over k positive eigenvalues gives a second bound. All zero observations give a logarithmic sum of zero.",
+      "position": "Zero logarithmic cost",
+      "proof_idea": "Each positive eigenvalue gives a positive term. Conversely the linear bound gives zero for a zero trace.",
+      "lean_notes": "This covers an empty horizon and an empty coordinate set.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeLogSum",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+        "BanditRL.OnlineLearning.Leader.slope_trace_zero",
+        "BanditRL.OnlineLearning.Leader.spectral_linear_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_spectral_regret",
+      "title": "Keep the observed spectrum",
+      "chapter": "online-ons-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any legal run one minimum of the initial penalty works for all feasible comparators in the spectral bound.",
+      "math": "R(u)\\le D(u)+S/(2\\mu)",
+      "intuition": "Use the online Newton comparison and the squared norm form of Lemma 7.29.",
+      "why": "Regret against any feasible comparator is at most the excess initial penalty plus the spectral sum divided by 2μ. With positive dimension and selected slopes bounded by L, the second term is at most d log(1 + μTL²/(dρ)) divided by 2μ.",
+      "position": "Keep the observed spectrum",
+      "proof_idea": "Use the online Newton comparison and the squared norm form of Lemma 7.29.",
+      "lean_notes": "This consequence drops the uniform length assumption from the first line.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeLogSum",
+        "BanditRL.OnlineLearning.Leader.ons_regret",
+        "BanditRL.OnlineLearning.Leader.updated_norm_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_energy_regret",
+      "title": "A direct squared length estimate",
+      "chapter": "online-ons-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The excess penalty plus the sum of squared lengths divided by twice the initial scale also bounds regret.",
+      "math": "R(u)\\le D(u)+\\frac1{2\\rho}\\sum_{i<T}\\lVert g_i\\rVert^2",
+      "intuition": "Use the linear upper bound on the logarithmic sum.",
+      "why": "Regret against any feasible comparator is at most the excess initial penalty plus the spectral sum divided by 2μ. With positive dimension and selected slopes bounded by L, the second term is at most d log(1 + μTL²/(dρ)) divided by 2μ.",
+      "position": "A direct squared length estimate",
+      "proof_idea": "Use the linear upper bound on the logarithmic sum.",
+      "lean_notes": "No dimension occurs in the denominator.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.spectral_linear_bound",
+        "BanditRL.OnlineLearning.Leader.ons_spectral_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_dimension_regret",
+      "title": "The two bounds on page 123",
+      "chapter": "online-ons-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "Every feasible comparator satisfies both inequalities with the same attained minimum of the initial penalty.",
+      "math": "R(u)\\le D(u)+\\frac S{2\\mu}\\le D(u)+\\frac J{2\\mu}",
+      "intuition": "Use the actual spectral estimate first. Then use the trace and the common length bound.",
+      "why": "Regret against any feasible comparator is at most the excess initial penalty plus the spectral sum divided by 2μ. With positive dimension and selected slopes bounded by L, the second term is at most d log(1 + μTL²/(dρ)) divided by 2μ.",
+      "position": "The two bounds on page 123",
+      "proof_idea": "Use the actual spectral estimate first. Then use the trace and the common length bound.",
+      "lean_notes": "Here J equals d log(1 + μTL²/(dρ)). Only the chosen slopes require the bound.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.slopeLogSum",
+        "BanditRL.OnlineLearning.Leader.spectral_dimension_bound",
+        "BanditRL.OnlineLearning.Leader.ons_spectral_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.ons_bounded_run",
+      "title": "Existence under a uniform condition",
+      "chapter": "online-ons-regret",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "There exists a legal run and an attained minimum b giving the dimension bound for every comparator.",
+      "math": "\\begin{gathered}\\exists\\, x,g,b,\\quad b=\\min_V\\psi\\\\\\forall u\\in V,\\ R(u)\\le D(u)+\\frac{J}{2\\mu}\\end{gathered}",
+      "intuition": "Choose a run with supported slopes and apply the two bounds to the resulting sequence.",
+      "why": "Regret against any feasible comparator is at most the excess initial penalty plus the spectral sum divided by 2μ. With positive dimension and selected slopes bounded by L, the second term is at most d log(1 + μTL²/(dρ)) divided by 2μ.",
+      "position": "Existence under a uniform condition",
+      "proof_idea": "Choose a run with supported slopes and apply the two bounds to the resulting sequence.",
+      "lean_notes": "The extra condition makes the selected slopes bounded for this construction.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.algorithm_7_6",
+        "BanditRL.OnlineLearning.Leader.ons_dimension_regret"
+      ]
     }
   ]
 }

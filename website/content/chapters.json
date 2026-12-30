@@ -22194,6 +22194,90 @@
         "This lemma needs no loss assumptions or bound on the vectors. A bound for regret uses a separate comparison with the losses."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-slope-trace",
+      "title": "What does the trace remember about the observations?",
+      "short_title": "The sum of squared lengths",
+      "summary": "The eigenvalues add to the sum of the squared lengths. A length bound L therefore limits their sum to the number of observations times L squared.",
+      "audience": "Readers who want to replace a list of eigenvalues with a single observable quantity.",
+      "completion_definition": "Relate the eigenvalues of the unscaled Gram sum to the squared Euclidean lengths of the observations.",
+      "learning_goals": [
+        "Record one vector.",
+        "Sum the squared lengths.",
+        "Compare with the spectrum."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSlopeTrace.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The trace does not determine the individual eigenvalues. The next estimate uses a mean to handle many possible spectra."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-spectral-mean",
+      "title": "How can the trace control a sum of logarithms?",
+      "short_title": "Average the positive factors",
+      "summary": "The sum of the logarithms is at most m times the logarithm of the arithmetic mean. Zero eigenvalues can be omitted from the average if at least one index remains.",
+      "audience": "Readers following the step from the spectral expression to a trace bound.",
+      "completion_definition": "Use the arithmetic and geometric means to bound a sum of logarithms on any set of coordinates containing the nonzero spectrum.",
+      "learning_goals": [
+        "Choose the indices.",
+        "Find the mean.",
+        "Use the geometric mean."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSpectralMean.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Choosing the subset requires knowing that every omitted eigenvalue vanishes. Keeping only a sample of positive eigenvalues need not work."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-slope-dimension",
+      "title": "Which dimension should enter the average?",
+      "short_title": "Counting the positive eigenvalues",
+      "summary": "Averaging over all d coordinates gives the dimension bound. When some observation is nonzero, averaging only over k positive eigenvalues gives a second bound. All zero observations give a logarithmic sum of zero.",
+      "audience": "Readers tracking exactly where the size of the coordinate set and the length bound enter the calculation.",
+      "completion_definition": "Estimate the spectral sum using the ambient dimension or the number of positive eigenvalues, including the all-zero case.",
+      "learning_goals": [
+        "Average the full spectrum.",
+        "Count positive eigenvalues.",
+        "Use a uniform bound."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSlopeDimension.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The bound using d in the denominator assumes d is positive. The spectral expression itself makes sense in dimension zero."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-ons-regret",
+      "title": "Where does logarithmic regret come from?",
+      "short_title": "Regret of the online Newton step",
+      "summary": "Regret against any feasible comparator is at most the excess initial penalty plus the spectral sum divided by 2μ. With positive dimension and selected slopes bounded by L, the second term is at most d log(1 + μTL²/(dρ)) divided by 2μ.",
+      "audience": "Readers who want to recover both inequalities immediately following Lemma 7.29.",
+      "completion_definition": "Prove the spectral and dimension bounds for the online Newton step and construct a run satisfying the bound under uniformly bounded feedback.",
+      "learning_goals": [
+        "Choose the point.",
+        "Observe the loss.",
+        "Compare with every feasible point."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineONSRegret.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "To guarantee a run with bounded feedback without specifying its slope choices, the existence result assumes the bound for all feasible supports."
+      ],
+      "status": "compiled"
     }
   ]
 }

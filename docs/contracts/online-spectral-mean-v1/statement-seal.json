@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The unnumbered regret inequalities after Lemma 7.29 on printed page 123, printed p. 123 / PDF p. 135",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=135"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For a nonempty finite index set I of size m, use positive factors yⱼ. In the spectral application each factor is 1 + μσⱼ/ρ with positive μ and ρ and a nonnegative eigenvalue σⱼ.",
+    "Apply the finite arithmetic and geometric mean inequality to positive numbers. Then use the logarithm of a product and of an integer power."
+  ],
+  "representation": [
+    "Choosing the subset requires knowing that every omitted eigenvalue vanishes. Keeping only a sample of positive eigenvalues need not work.",
+    "Removing unit factors preserves the product and can change the mean. The remaining set must be nonempty."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.log_arithmetic_mean": {
+      "header": "theorem log_arithmetic_mean {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (s : Finset ι) (hs : s.Nonempty) (y : ι → ℝ) (hy : ∀ j ∈ s, 0 < y j) :\n    ∑ j ∈ s, Real.log (y j) ≤ (s.card : ℝ) * Real.log ((∑ j ∈ s, y j) / s.card)",
+      "sha256": "48aced0fdf214a2350a7434e4654d300d36993e2e430f6eef4abdb5055c5d100"
+    },
+    "BanditRL.OnlineLearning.Leader.log_shift_mean": {
+      "header": "theorem log_shift_mean {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (s : Finset ι) (hs : s.Nonempty) (a : ι → ℝ) (ha : ∀ j ∈ s, 0 ≤ a j) :\n    ∑ j ∈ s, Real.log (1 + μ * a j / ρ) ≤\n      (s.card : ℝ) * Real.log (1 + μ * (∑ j ∈ s, a j) / ((s.card : ℝ) * ρ))",
+      "sha256": "aedfc090b5c1808c6b4c19668e10b37bc062fe763de542dd0df9a30f0fa3644e"
+    },
+    "BanditRL.OnlineLearning.Leader.spectral_subset_bound": {
+      "header": "theorem spectral_subset_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) (s : Finset ι) (hs : s.Nonempty)\n    (hz : ∀ j, j ∉ s → slopeSpectrum g T j = 0) :\n    slopeLogSum ρ μ g T ≤\n      (s.card : ℝ) * Real.log (1 + μ * (∑ i ∈ range T, ‖g i‖^2) / ((s.card : ℝ) * ρ))",
+      "sha256": "4b42574fdc8309c4ed6ecd74aee639e75f9abdb28594a906ddfa8625a48294d0"
+    },
+    "BanditRL.OnlineLearning.Leader.spectral_linear_bound": {
+      "header": "theorem spectral_linear_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    slopeLogSum ρ μ g T ≤ μ * (∑ i ∈ range T, ‖g i‖^2) / ρ",
+      "sha256": "8ace50f15ad02b70426118dc342479afa3c5cc1de3a488ce5af484c8f6161e72"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSpectralMean.lean": "abb18636742e84fec50ca374eb3b28f6dbddb689cd52e9cdfc37bf45f7aee719"
+  },
+  "blind_packet_sha256": "f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea",
+  "packet_digests": [
+    "f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea"
+  ],
+  "reviewed_statement": "theorem log_arithmetic_mean {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (s : Finset ι) (hs : s.Nonempty) (y : ι → ℝ) (hy : ∀ j ∈ s, 0 < y j) :\n    ∑ j ∈ s, Real.log (y j) ≤ (s.card : ℝ) * Real.log ((∑ j ∈ s, y j) / s.card)\n\ntheorem log_shift_mean {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (s : Finset ι) (hs : s.Nonempty) (a : ι → ℝ) (ha : ∀ j ∈ s, 0 ≤ a j) :\n    ∑ j ∈ s, Real.log (1 + μ * a j / ρ) ≤\n      (s.card : ℝ) * Real.log (1 + μ * (∑ j ∈ s, a j) / ((s.card : ℝ) * ρ))\n\ntheorem spectral_subset_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) (s : Finset ι) (hs : s.Nonempty)\n    (hz : ∀ j, j ∉ s → slopeSpectrum g T j = 0) :\n    slopeLogSum ρ μ g T ≤\n      (s.card : ℝ) * Real.log (1 + μ * (∑ i ∈ range T, ‖g i‖^2) / ((s.card : ℝ) * ρ))\n\ntheorem spectral_linear_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    slopeLogSum ρ μ g T ≤ μ * (∑ i ∈ range T, ‖g i‖^2) / ρ",
+  "correspondence": "A direct linear upper bound on the logarithm still applies when the coordinate set is empty."
+}

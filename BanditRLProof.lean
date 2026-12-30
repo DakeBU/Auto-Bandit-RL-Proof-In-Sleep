@@ -1800,3 +1800,7 @@ import BanditRLProof.OnlineRankUpdate
 import BanditRLProof.OnlineUpdatedCharge
 import BanditRLProof.OnlineGramSpectrum
 import BanditRLProof.OnlineNewtonPotential
+import BanditRLProof.OnlineSlopeTrace
+import BanditRLProof.OnlineSpectralMean
+import BanditRLProof.OnlineSlopeDimension
+import BanditRLProof.OnlineONSRegret

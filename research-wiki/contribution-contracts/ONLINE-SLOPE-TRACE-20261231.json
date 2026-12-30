@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SLOPE-TRACE-20261231",
+  "route": "online-learning/chapter-7/slope-trace",
+  "frontier_cell": "online-slope-trace",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The unnumbered regret inequalities after Lemma 7.29 on printed page 123, printed p. 123 / PDF p. 135",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=135"
+  },
+  "target": "Relate the eigenvalues of the unscaled Gram sum to the squared Euclidean lengths of the observations.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineSlopeTrace.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+    "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+    "BanditRL.OnlineLearning.Leader.slope_spectrum_le",
+    "BanditRL.OnlineLearning.Leader.slope_trace_zero"
+  ],
+  "source_assumptions": [
+    "Consider a finite sequence of real Euclidean vectors. Form the sum of their outer products without any regularization or scale factor.",
+    "The Gram matrix is positive semidefinite. The spectral theorem and the coordinate formula for its diagonal give two expressions for the same trace."
+  ],
+  "representation": [
+    "The trace does not determine the individual eigenvalues. The next estimate uses a mean to handle many possible spectra.",
+    "The trace can be computed without finding eigenvectors. A uniform length bound may be less informative than the observed trace."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the trace of the existing Gram sum, the finite arithmetic and geometric mean inequality, the regularized model estimate and the bound for the updated inverse."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_le",
+      "BanditRL.OnlineLearning.Leader.slope_trace_zero"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_le",
+      "BanditRL.OnlineLearning.Leader.slope_trace_zero",
+      "BanditRL.OnlineLearning.Leader.slopeSpectrum"
+    ],
+    "known_consumers": [
+      "Tests.OnlineSlopeTraceCanary.verify_slope_spectrum_nonneg_line",
+      "Tests.OnlineSlopeTraceCanary.verify_slope_spectrum_nonneg_plane",
+      "Tests.OnlineSlopeTraceCanary.verify_slope_spectrum_trace_line",
+      "Tests.OnlineSlopeTraceCanary.verify_slope_spectrum_trace_plane",
+      "Tests.OnlineSlopeTraceCanary.verify_slope_spectrum_le_line",
+      "Tests.OnlineSlopeTraceCanary.verify_slope_spectrum_le_plane",
+      "Tests.OnlineSlopeTraceCanary.verify_slope_trace_zero_line",
+      "Tests.OnlineSlopeTraceCanary.verify_slope_trace_zero_plane"
+    ],
+    "planned_consumers": [
+      "Bound the logarithmic sum in terms of the trace."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the trace of the unscaled Gram matrix so its value is the actual sum of squared lengths."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-slope-trace",
+    "blind_decoder": "The reconstruction distinguishes the realized slopes from all available supports. The two inequalities use one minimum over the feasible set and apply to every feasible comparator. A positive dimension is needed when it occurs in a denominator. Packet SHA256 values f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea",
+    "source_reviewer": "The two lines after Lemma 7.29 form one unnumbered result. A separate consequence gives the first line without a uniform bound on the slopes. Existence with the final guarantee uses an extra uniform condition on all available supports.",
+    "remaining_semantic_delta": "The trace does not determine the individual eigenvalues. The next estimate uses a mean to handle many possible spectra. The trace can be computed without finding eigenvectors. A uniform length bound may be less informative than the observed trace."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The logarithmic regret bound keeps the actual spectrum until the last step. The trace gives the observed sum of squared lengths. A uniform bound on the chosen slopes turns that quantity into an explicit function of time.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+      "BanditRL.OnlineLearning.Leader.slope_spectrum_le",
+      "BanditRL.OnlineLearning.Leader.slope_trace_zero"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does the trace remember about the observations?",
+    "banditrlwiki": "no-change-with-reason: The unnumbered comparison uses the same attained penalty minimum throughout. The length bound is needed only for the selected slopes. The existence result separately assumes uniformly bounded supports.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "If the trace vanishes, every observed vector is zero. This includes the empty sequence.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineSlopeTrace",
+      "python -B -m unittest tools.test_book_registry",
+      "Can a positive and a negative eigenvalue cancel in this trace?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineSlopeTrace.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-slope-trace:f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea"
+      ],
+      "expected_information_gain": "Relate the eigenvalues of the unscaled Gram sum to the squared Euclidean lengths of the observations.",
+      "shared_verified_context_digest": "f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Evaluate the quadratic form on any direction.",
+      "selection_reason": "Use the trace of the unscaled Gram matrix so its value is the actual sum of squared lengths."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The unnumbered regret inequalities after Lemma 7.29 on printed page 123",
+        "The online Newton step and its spectral lemma",
+        "Regret for quadratic models"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_nonneg",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_trace",
+        "BanditRL.OnlineLearning.Leader.slope_spectrum_le",
+        "BanditRL.OnlineLearning.Leader.slope_trace_zero"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
