@@ -1756,3 +1756,7 @@ import BanditRLProof.RL.ExcessWeight
 import BanditRLProof.RL.GapTransfer
 import BanditRLProof.RL.EpisodeCharges
 import BanditRLProof.RL.RefinedEpisode
+import BanditRLProof.RL.RefinedEvent
+import BanditRLProof.RL.RefinedCounting
+import BanditRLProof.RL.RefinedOccupancy
+import BanditRLProof.RL.RefinedUCBVI

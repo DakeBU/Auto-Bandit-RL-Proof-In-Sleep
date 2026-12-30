@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-REFINED-UCBVI-20261230",
+  "route": "reinforcement-learning/chapter-6/refined-ucbvi",
+  "frontier_cell": "rl-refined-ucbvi",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 6.7 on printed page 80, printed p. 80 / PDF p. 92",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92"
+  },
+  "target": "Prove Theorem 6.7 with an explicit universal constant for the generated learner and give the tuned bound.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/RefinedUCBVI.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.refined_regret_on_rows",
+    "BanditRLProof.RL.TabularExploration.refined_table_regret",
+    "BanditRLProof.RL.TabularExploration.theorem_6_7",
+    "BanditRLProof.RL.TabularExploration.tuned_ucbvi"
+  ],
+  "source_assumptions": [
+    "Start every episode in the same state of a finite model with S states, A actions and H dates. Rewards are known deterministic numbers in the unit interval. Run K episodes from an empty record using independent successor samples on a finite table.",
+    "Keep the extra state factor in the correction logarithm."
+  ],
+  "representation": [
+    "This proof gives an expectation for the specified learner. A tail bound for realized returns would require a different argument.",
+    "Separate row concentration, causal execution and the generated run."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the fixed value bound with its spare half of the failure probability. Apply the uniform estimate with the remaining half. Sum on the true paths after removing the indicator from the nonnegative upper bound."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.refined_event",
+      "BanditRLProof.RL.TabularExploration.refined_comparison",
+      "BanditRLProof.RL.TabularExploration.product_experiment",
+      "BanditRLProof.RL.TabularExploration.generated_ucbvi"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.refined_regret_on_rows",
+      "BanditRLProof.RL.TabularExploration.refined_table_regret",
+      "BanditRLProof.RL.TabularExploration.theorem_6_7",
+      "BanditRLProof.RL.TabularExploration.tuned_ucbvi"
+    ],
+    "known_consumers": [
+      "Tests.RefinedUCBVICanary.rows_unit",
+      "Tests.RefinedUCBVICanary.rows_larger",
+      "Tests.RefinedUCBVICanary.table_unit",
+      "Tests.RefinedUCBVICanary.table_larger",
+      "Tests.RefinedUCBVICanary.generated_unit",
+      "Tests.RefinedUCBVICanary.generated_larger",
+      "Tests.RefinedUCBVICanary.tuned_two",
+      "Tests.RefinedUCBVICanary.tuned_larger"
+    ],
+    "planned_consumers": [
+      "Check the boundary for the tuning parameter."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The overall constant is independent of every dimension."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-refined-ucbvi",
+    "blind_decoder": "The independent reading recovered the order of quantifiers over paths and policies, the separate true transition condition and the finite table used to generate the run. Packet SHA256 values 52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5",
+    "source_reviewer": "The corrected harmonic comparison gives a uniform constant even for one episode. The inverse budget requires more than one step in total.",
+    "remaining_semantic_delta": "This proof gives an expectation for the specified learner. A tail bound for realized returns would require a different argument. Separate row concentration, causal execution and the generated run."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A concentration estimate for the optimal value keeps the original bonus. A second estimate controls the random continuation used in planning.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.refined_regret_on_rows",
+      "BanditRLProof.RL.TabularExploration.refined_table_regret",
+      "BanditRLProof.RL.TabularExploration.theorem_6_7",
+      "BanditRLProof.RL.TabularExploration.tuned_ucbvi"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How much expected regret does the actual learner incur?",
+    "banditrlwiki": "no-change-with-reason: Keep the planning confidence parameter unchanged. Allocate half the failure probability to each estimate, remove the event indicator before applying the occupancy identity, and use the harmonic estimate with the factor one over ln 2. The explicit universal constant is 16e.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "With one step in total the main theorem still applies.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.RefinedUCBVI",
+      "python -B -m unittest tools.test_book_registry",
+      "Which additional assumptions disappear when we generate the policy and its history together?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/RefinedUCBVI.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-refined-ucbvi:52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5"
+      ],
+      "expected_information_gain": "Prove Theorem 6.7 with an explicit universal constant for the generated learner and give the tuned bound.",
+      "shared_verified_context_digest": "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "On that event each episode gap is at most e times the corresponding occupancy cost.",
+      "selection_reason": "The overall constant is independent of every dimension."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 6.7 on printed page 80",
+        "Algorithm 6",
+        "The single episode bound",
+        "The proof of the theorem"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.refined_regret_on_rows",
+        "BanditRLProof.RL.TabularExploration.refined_table_regret",
+        "BanditRLProof.RL.TabularExploration.theorem_6_7",
+        "BanditRLProof.RL.TabularExploration.tuned_ucbvi"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

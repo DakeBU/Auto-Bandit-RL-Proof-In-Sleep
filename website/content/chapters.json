@@ -21270,6 +21270,90 @@
         "The probability and the cumulative comparison are separate arguments."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-refined-event",
+      "title": "How can two estimates share one failure budget?",
+      "short_title": "One event for every episode",
+      "summary": "The estimate for the fixed optimal value already fails with probability at most half of delta at the original bonus. Reserve the other half for the estimate that covers every function with values between zero and H. Both estimates then apply to the policy chosen from the data.",
+      "audience": "Readers comparing the planner in Algorithm 6 with the probability argument on page 84.",
+      "completion_definition": "Split the failure budget while keeping the planning bonus at its original confidence level.",
+      "learning_goals": [
+        "Identify the two events.",
+        "Keep the three logarithms separate.",
+        "Check the order of policy selection."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RefinedEvent.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "True transition identities for the adaptive run enter the expectation argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-refined-counting",
+      "title": "What does the first visit cost?",
+      "short_title": "Sum the two parts of the cost",
+      "summary": "Two bonuses per visit give the square root term. The correction decays as the reciprocal of the visit number within the row. The first visit shows why the harmonic comparison on page 84 needs an extra constant.",
+      "audience": "Readers checking the numerical constant and the endpoint of the harmonic estimate.",
+      "completion_definition": "Sum bonuses and remainders on every realized path using the corrected harmonic estimate.",
+      "learning_goals": [
+        "Recover the first reciprocal.",
+        "Explain the state factor in each term.",
+        "Verify the common constant."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RefinedCounting.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Policy values use true transition averages."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-refined-occupancy",
+      "title": "When may we average over the states we actually visited?",
+      "short_title": "An unconditional occupancy identity",
+      "summary": "The event can inspect the same successors that determine the visited states. First extend the nonnegative upper bound to every outcome and charge the bad event separately. Then replace the expected sum of occupancy averages by the expected sum of realized costs.",
+      "audience": "Readers checking the passage from policy values to a sum of observed costs.",
+      "completion_definition": "Average the costs along the actual run and pay for the complement of the common event.",
+      "learning_goals": [
+        "Interpret an occupancy average.",
+        "Compute a conditional counterexample.",
+        "Account for the exceptional event."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RefinedOccupancy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Construct the required joint law of the adaptive run."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-refined-ucbvi",
+      "title": "How much expected regret does the actual learner incur?",
+      "short_title": "The refined guarantee for Algorithm 6",
+      "summary": "Use the original bonus with failure parameter delta. Before the run fix a probability distribution for each empty row at each planning step and episode. Maximize the raw score with a fixed tie rule, then cap the value. Expected regret is at most sixteen times e times the sum of the scales U and V, plus delta times KH.",
+      "audience": "Readers tracing the expected value guarantee all the way back to the planning and sampling rules.",
+      "completion_definition": "Prove Theorem 6.7 with an explicit universal constant for the generated learner and give the tuned bound.",
+      "learning_goals": [
+        "Distinguish the two logarithms.",
+        "Trace the law of the generated learner.",
+        "Check the tuning condition."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/RefinedUCBVI.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This calculation uses a fixed starting state and known deterministic rewards."
+      ],
+      "status": "compiled"
     }
   ]
 }

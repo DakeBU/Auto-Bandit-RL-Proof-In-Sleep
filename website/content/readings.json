@@ -194927,6 +194927,866 @@
           "sections": "Combining episodes"
         }
       ]
+    },
+    {
+      "slug": "rl-refined-event",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 84 / PDF p. 96",
+        "pdf_page": 96,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The event in the proof of Theorem 6.7 on printed page 84"
+      },
+      "notation": [
+        {
+          "term": "\\delta",
+          "meaning": "Allowed failure probability, strictly between zero and one."
+        },
+        {
+          "term": "L=\\ln(2SAHK/\\delta)",
+          "meaning": "Logarithm in the planning bonus."
+        },
+        {
+          "term": "J=\\ln(2S^2AHK/\\delta)",
+          "meaning": "Logarithm for the correction."
+        },
+        {
+          "term": "n",
+          "meaning": "Earlier visits to the same row."
+        }
+      ],
+      "algorithm": {
+        "title": "Divide the probability of failure",
+        "kind": "One event for every episode",
+        "steps": [
+          {
+            "title": "Keep the original bonus",
+            "detail": "The optimal continuation is a fixed target. Call its event F.",
+            "math": "\\Pr(F^c)\\le\\delta/2",
+            "fallback": "Use Lemma 6.3 with the original parameter on visited rows. The clipped bonus covers unseen rows."
+          },
+          {
+            "title": "Cover the functions",
+            "detail": "Call the simultaneous event U. Use half the original parameter for this estimate.",
+            "math": "\\Pr(U^c)\\le\\delta/2",
+            "fallback": "The continuation can depend on the observations."
+          },
+          {
+            "title": "Intersect the events",
+            "detail": "Every failure belongs to the union of the two failure events.",
+            "math": "\\Pr(F\\cap U)\\ge1-\\delta",
+            "fallback": "The two estimates can use the same samples."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.half_refined_log",
+        "BanditRLProof.RL.TabularExploration.split_remainder",
+        "BanditRLProof.RL.TabularExploration.refined_event"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare the two logarithms",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "J(\\delta/2)\\le 2J(\\delta)",
+          "fallback": "Halving the budget increases the logarithm by at most its original size.",
+          "plain": "Halving the budget increases the logarithm by at most its original size.",
+          "relationship": "Extract a factor of two from the argument and use the lower bound on J.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite model with positive horizon H and K episodes. A row consists of a date, state and action. Each fixed prefix of length at most K in a row contains independent successors drawn from the true law of that row.",
+            "assumptions": "All dimensions are positive and delta lies strictly between zero and one.",
+            "parameters": "Specify the dimensions and failure probability.",
+            "guarantee": "Halving the budget increases the logarithm by at most its original size.",
+            "evaluation": "Which estimate needs its confidence parameter halved?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here J uses the squared number of states."
+          }
+        },
+        {
+          "label": "Scale the remainder",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "5H^2SJ'/(n+1)\\le10H^2SJ/(n+1)",
+          "fallback": "The correction at half the budget fits inside the larger coefficient at the original budget.",
+          "plain": "The correction at half the budget fits inside the larger coefficient at the original budget.",
+          "relationship": "Preserve the inequality through the nonnegative factors.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite model with positive horizon H and K episodes. A row consists of a date, state and action. Each fixed prefix of length at most K in a row contains independent successors drawn from the true law of that row.",
+            "assumptions": "The same dimension and probability assumptions hold.",
+            "parameters": "Choose a nonnegative visit count.",
+            "guarantee": "The correction at half the budget fits inside the larger coefficient at the original budget.",
+            "evaluation": "Which estimate needs its confidence parameter halved?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The denominator is positive even on a first visit."
+          }
+        },
+        {
+          "label": "Control all compatible runs",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\Pr(F\\cap U)\\ge1-\\delta",
+          "fallback": "On one event each compatible greedy episode has value gap at most e times its sum of mean row costs under true transitions.",
+          "plain": "On one event each compatible greedy episode has value gap at most e times its sum of mean row costs under true transitions.",
+          "relationship": "Intersect the events and use the fixed value version of the single episode estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a finite model with positive horizon H and K episodes. A row consists of a date, state and action. Each fixed prefix of length at most K in a row contains independent successors drawn from the true law of that row.",
+            "assumptions": "Each fixed row prefix of length at most K consists of measurable independent samples with the specified law. Use a fixed start, positive dimensions and a failure probability in the open unit interval.",
+            "parameters": "Choose any path reading each row in order and any greedy policy for an episode.",
+            "guarantee": "On one event each compatible greedy episode has value gap at most e times its sum of mean row costs under true transitions.",
+            "evaluation": "Which estimate needs its confidence parameter halved?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each policy maximizes the raw planning score before the value is capped."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two states and two actions",
+        "intro": "Take two dates, two episodes and a failure budget of one quarter. The three logarithms play different roles.",
+        "steps": [
+          {
+            "title": "Compute the bonus",
+            "detail": "Use the original argument with a single state factor.",
+            "math": "L=\\ln128",
+            "fallback": "Keep the same exploration rule."
+          },
+          {
+            "title": "Allow for every successor",
+            "detail": "The extra state factor doubles the argument.",
+            "math": "J=\\ln256",
+            "fallback": "This logarithm appears in the final bound."
+          },
+          {
+            "title": "Pay for the split",
+            "detail": "The estimate for all functions has half the budget.",
+            "math": "\\ln512=J+\\ln2",
+            "fallback": "Since J is at least the logarithm of two, this costs at most a factor of two."
+          }
+        ],
+        "takeaway": "Halving the budget for the uniform estimate changes the correction coefficient from five to ten. The planner still uses its original bonus.",
+        "boundary": "The simultaneous event concerns every compatible reading of the rows. By itself this concentration statement does not give the law of an adaptive run."
+      },
+      "proof_bridge": {
+        "title": "A common event for data dependent policies",
+        "summary": "Write b for the planning bonus at the row. Bound the remainder for every visit count before choosing a policy.",
+        "steps": [
+          {
+            "title": "Compare logarithms",
+            "detail": "Let J prime denote the logarithm at half the budget.",
+            "math": "J'\\le 2J",
+            "fallback": "Both logarithms use the squared state factor."
+          },
+          {
+            "title": "Increase the coefficient",
+            "detail": "Multiply by the nonnegative factors and divide by the positive denominator.",
+            "math": "5J'\\le10J",
+            "fallback": "The comparison also holds with no earlier visits."
+          },
+          {
+            "title": "Price each visit",
+            "detail": "Write alpha for the total cost, including both bonuses and the remainder.",
+            "math": "\\alpha=2b+10H^2SJ/(n+1)",
+            "fallback": "Average under the chosen policy and true transitions, then multiply by e."
+          }
+        ],
+        "boundary": "The probability bound controls the event on which each policy value gap is bounded. Averaging the complete adaptive run requires further work."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "The regret bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "sections": "The single episode estimate"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The original bonus"
+        }
+      ]
+    },
+    {
+      "slug": "rl-refined-counting",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 84 / PDF p. 96",
+        "pdf_page": 96,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The counting argument on printed page 84"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Number of previous visits to this row."
+        },
+        {
+          "term": "U=H^2\\sqrt{SAKJ}",
+          "meaning": "Scale from the bonuses."
+        },
+        {
+          "term": "V=H^3S^2AJ\\ln(1+K)",
+          "meaning": "Scale from the corrections."
+        },
+        {
+          "term": "\\alpha",
+          "meaning": "Twice the bonus plus the correction."
+        }
+      ],
+      "algorithm": {
+        "title": "Count each row on the actual path",
+        "kind": "Sum the two parts of the cost",
+        "steps": [
+          {
+            "title": "Restart each counter",
+            "detail": "A row is a date, state and action. For m visits the previous counts start at zero.",
+            "math": "n=0,\\ldots,m-1",
+            "fallback": "At a fixed date a row can appear at most once per episode."
+          },
+          {
+            "title": "Sum the bonuses",
+            "detail": "Use the square root comparison for the clipped bonuses b.",
+            "math": "\\sum 2b\\le 8U",
+            "fallback": "This estimate already sums across all dates and rows."
+          },
+          {
+            "title": "Count the remaining terms",
+            "detail": "There are HSA rows, each with at most K visits.",
+            "math": "\\sum(\\alpha-2b)\\le10V/\\ln2",
+            "fallback": "The correction on a row is proportional to one over its visit number."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.refined_price_nonneg",
+        "BanditRLProof.RL.TabularExploration.refined_coefficient",
+        "BanditRLProof.RL.TabularExploration.refined_path_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Check the cost sign",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\alpha\\ge0",
+          "fallback": "Every row has a nonnegative cost at each decision date.",
+          "plain": "Every row has a nonnegative cost at each decision date.",
+          "relationship": "Use the signs of the clipped bonus and the penalty.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider any sequence of K episodes of length H. At each date group the visits by state and action. Write J for the natural logarithm of twice the product of S squared, A, H and K divided by delta.",
+            "assumptions": "The horizon and episode count are positive, with failure probability in the open unit interval.",
+            "parameters": "Choose a valid date, a row and a count history.",
+            "guarantee": "Every row has a nonnegative cost at each decision date.",
+            "evaluation": "Can the sum of the first m reciprocals always be bounded by the natural logarithm of one plus m?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The visit count can be zero."
+          }
+        },
+        {
+          "label": "Use a single constant",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "8U+10V/\\ln2\\le16(U+V)",
+          "fallback": "The constant sixteen suffices for both nonnegative scales.",
+          "plain": "The constant sixteen suffices for both nonnegative scales.",
+          "relationship": "Use a lower bound on the natural logarithm of two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider any sequence of K episodes of length H. At each date group the visits by state and action. Write J for the natural logarithm of twice the product of S squared, A, H and K divided by delta.",
+            "assumptions": "Both inputs are nonnegative real numbers.",
+            "parameters": "Supply the two scales.",
+            "guarantee": "The constant sixteen suffices for both nonnegative scales.",
+            "evaluation": "Can the sum of the first m reciprocals always be bounded by the natural logarithm of one plus m?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inequality is purely numerical."
+          }
+        },
+        {
+          "label": "Sum along every path",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\sum_{k,h}\\alpha_{k,h}\\le16(U+V)",
+          "fallback": "Total cost on any realized path is bounded by sixteen times the sum of the scales.",
+          "plain": "Total cost on any realized path is bounded by sixteen times the sum of the scales.",
+          "relationship": "Combine the visit count bounds and compare coefficients.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider any sequence of K episodes of length H. At each date group the visits by state and action. Write J for the natural logarithm of twice the product of S squared, A, H and K divided by delta.",
+            "assumptions": "There are positive numbers of dates and episodes and a failure probability strictly between zero and one.",
+            "parameters": "Give a state and an action for each date of each episode.",
+            "guarantee": "Total cost on any realized path is bounded by sixteen times the sum of the scales.",
+            "evaluation": "Can the sum of the first m reciprocals always be bounded by the natural logarithm of one plus m?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A probability model is unnecessary for this step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One row visited twice",
+        "intro": "Keep only the reciprocal factor of the correction. It has a finite first term.",
+        "steps": [
+          {
+            "title": "First visit",
+            "detail": "There is no earlier visit.",
+            "math": "1/(0+1)=1",
+            "fallback": "The natural logarithm of two is smaller than one."
+          },
+          {
+            "title": "Second visit",
+            "detail": "The previous count is now one.",
+            "math": "1+1/2=3/2",
+            "fallback": "Both visits contribute to the sum."
+          },
+          {
+            "title": "Check the repaired estimate",
+            "detail": "Normalize the logarithm by its first increment.",
+            "math": "3/2\\le\\ln3/\\ln2",
+            "fallback": "For a single visit the repaired upper bound is exactly one."
+          }
+        ],
+        "takeaway": "The extra factor one over the natural logarithm of two fits in the universal constant. It leaves both terms of the rate unchanged.",
+        "boundary": "When a row has no visits its sum is zero. With K equal to one the unscaled natural logarithm already fails for a visited row."
+      },
+      "proof_bridge": {
+        "title": "From a harmonic comparison to one constant",
+        "summary": "Concavity of the logarithm bounds each reciprocal by a scaled log difference. Those differences telescope within each row.",
+        "steps": [
+          {
+            "title": "Compare a single visit",
+            "detail": "Use the chord of the logarithm between one and two.",
+            "math": "\\ln2/(n+1)\\le\\ln(1+1/(n+1))",
+            "fallback": "The logarithms on the right telescope when summed."
+          },
+          {
+            "title": "Choose a common coefficient",
+            "detail": "The reciprocal correction has the larger coefficient.",
+            "math": "10/\\ln2\\le16",
+            "fallback": "The coefficient eight on the bonuses is smaller."
+          },
+          {
+            "title": "Combine both bounds",
+            "detail": "The two scales are nonnegative.",
+            "math": "\\sum \\alpha\\le16(U+V)",
+            "fallback": "The sum is over the visited rows, with repetitions."
+          }
+        ],
+        "boundary": "This counting argument applies along a path. Its use for policy values requires an expectation identity."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "The two terms of the bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "sections": "Counting bonuses"
+        }
+      ]
+    },
+    {
+      "slug": "rl-refined-occupancy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 84 / PDF p. 96",
+        "pdf_page": 96,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The expectation argument on printed page 84"
+      },
+      "notation": [
+        {
+          "term": "G",
+          "meaning": "Sum of the policy value gaps on a run."
+        },
+        {
+          "term": "C",
+          "meaning": "Sum of row costs on the visited path."
+        },
+        {
+          "term": "B",
+          "meaning": "Sum of the corresponding occupancy means."
+        },
+        {
+          "term": "E",
+          "meaning": "Event on which the episode inequalities hold."
+        }
+      ],
+      "algorithm": {
+        "title": "Remove the restriction before taking averages",
+        "kind": "An unconditional occupancy identity",
+        "steps": [
+          {
+            "title": "Control the gap on the event",
+            "detail": "Sum the episode inequalities over the chosen policies.",
+            "math": "G\\le eB\\quad\\text{on }E",
+            "fallback": "The occupancy averages use the true model."
+          },
+          {
+            "title": "Cover the other outcomes",
+            "detail": "The total gap never exceeds KH and every price is nonnegative.",
+            "math": "G\\le eB+KH\\mathbf1_{E^c}",
+            "fallback": "The first term now applies on the full space."
+          },
+          {
+            "title": "Average over the entire run",
+            "detail": "Given the earlier history, the cost as a function of the current row is fixed.",
+            "math": "\\mathbb E B=\\mathbb E C",
+            "fallback": "Use the transition identity for the actual policy."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.refined_occupancy",
+        "BanditRLProof.RL.TabularExploration.mean_refined_charge",
+        "BanditRLProof.RL.TabularExploration.charged_expectation",
+        "BanditRLProof.RL.TabularExploration.refined_comparison"
+      ],
+      "source_theorems": [
+        {
+          "label": "Use an earlier count",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\mathbb E B_{k,h}=\\mathbb E C_{k,h}",
+          "fallback": "For one date of one episode the mean occupancy cost equals the mean realized cost.",
+          "plain": "For one date of one episode the mean occupancy cost equals the mean realized cost.",
+          "relationship": "Equal earlier histories give equal visit counts, so the row cost can be used in the occupancy identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy for each episode and the row costs use the history available at its start. The occupancy law is the distribution of the state and action at a given date under that policy, the fixed start and the true transitions.",
+            "assumptions": "The finite experiment follows the model and uses the specified policy.",
+            "parameters": "Select an episode and a date in range.",
+            "guarantee": "For one date of one episode the mean occupancy cost equals the mean realized cost.",
+            "evaluation": "Why could restricting the sample space to the good event change the occupancy calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality holds after averaging over the run."
+          }
+        },
+        {
+          "label": "Sum the mean costs",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\mathbb E B\\le16D",
+          "fallback": "The expected sum of occupancy costs is bounded by the same expression as the path cost.",
+          "plain": "The expected sum of occupancy costs is bounded by the same expression as the path cost.",
+          "relationship": "Move the finite sums through expectation and evaluate the cost on the visited pairs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy for each episode and the row costs use the history available at its start. The occupancy law is the distribution of the state and action at a given date under that policy, the fixed start and the true transitions.",
+            "assumptions": "Use a finite run following the model, positive horizon and episode count, and a failure budget in the open unit interval.",
+            "parameters": "Use the costs computed with the earlier history.",
+            "guarantee": "The expected sum of occupancy costs is bounded by the same expression as the path cost.",
+            "evaluation": "Why could restricting the sample space to the good event change the occupancy calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This step takes the full probability space."
+          }
+        },
+        {
+          "label": "Pay for the complement",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\mathbb E G\\le\\mathbb E W+\\delta T",
+          "fallback": "A nonnegative upper bound W on the event can be used unconditionally with an extra allowance for failures.",
+          "plain": "A nonnegative upper bound W on the event can be used unconditionally with an extra allowance for failures.",
+          "relationship": "Use W plus T times the indicator of the complement as a pointwise upper bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy for each episode and the row costs use the history available at its start. The occupancy law is the distribution of the state and action at a given date under that policy, the fixed start and the true transitions.",
+            "assumptions": "G is at most a nonnegative T everywhere and at most W on the event. W is nonnegative everywhere.",
+            "parameters": "Supply a measurable event of probability at least one minus delta.",
+            "guarantee": "A nonnegative upper bound W on the event can be used unconditionally with an extra allowance for failures.",
+            "evaluation": "Why could restricting the sample space to the good event change the occupancy calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This estimate applies to a finite probability space."
+          }
+        },
+        {
+          "label": "Average the value gaps",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\mathbb E G\\le16eD+\\delta KH",
+          "fallback": "The simultaneous episode estimates imply the expected regret bound for a run following the model.",
+          "plain": "The simultaneous episode estimates imply the expected regret bound for a run following the model.",
+          "relationship": "Take W equal to e times B and take T equal to KH.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The policy for each episode and the row costs use the history available at its start. The occupancy law is the distribution of the state and action at a given date under that policy, the fixed start and the true transitions.",
+            "assumptions": "A finite run follows the model and satisfies all the single episode bounds on one event of the required probability. Use positive dimensions and a failure budget in the open unit interval.",
+            "parameters": "Use the same policy for the return and the occupancy law.",
+            "guarantee": "The simultaneous episode estimates imply the expected regret bound for a run following the model.",
+            "evaluation": "Why could restricting the sample space to the good event change the occupancy calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy can vary between episodes."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A restriction that changes the answer",
+        "intro": "In each of two independent episodes the state at date one equals one with probability one quarter and zero otherwise. The policy always takes action zero there. Consider the reciprocal of one plus the previous visit count at that date in the second episode.",
+        "steps": [
+          {
+            "title": "Repeat a row",
+            "detail": "The two states agree with probability five eighths. A repeat contributes one half and a change contributes one.",
+            "math": "(5/8)/2+3/8=11/16",
+            "fallback": "Averaging the occupancy mean over the first draw gives the same result."
+          },
+          {
+            "title": "Restrict the second draw",
+            "detail": "For this illustration condition on the second draw being zero. The first draw then matches with probability three quarters.",
+            "math": "(3/4)/2+1/4=5/8",
+            "fallback": "The observed reciprocal has conditional mean five eighths."
+          },
+          {
+            "title": "Hold the occupancy calculation fixed",
+            "detail": "Given the first draw, the original occupancy mean is five eighths if that draw was zero and seven eighths otherwise.",
+            "math": "(3/4)(5/8)+(1/4)(7/8)=11/16",
+            "fallback": "Conditioning on a zero second draw leaves the mean of this function of the first draw at eleven sixteenths."
+          }
+        ],
+        "takeaway": "The conditional means differ in the example. Removing the event restriction from the cost term allows the proof to use the unconditional identity.",
+        "boundary": "The condition in this example was chosen to expose selection by a later draw. The theorem uses a simultaneous concentration event."
+      },
+      "proof_bridge": {
+        "title": "Account for the complement separately",
+        "summary": "The bound on the costs of a path is sixteen times the sum of the bonus and correction scales, denoted by D here.",
+        "steps": [
+          {
+            "title": "Sum over dates and episodes",
+            "detail": "Move the finite sums through the integral.",
+            "math": "\\mathbb E B\\le16D",
+            "fallback": "Every realized path satisfies the counting bound."
+          },
+          {
+            "title": "Average the exception",
+            "detail": "A run outside the common event can lose at most KH.",
+            "math": "KH\\Pr(E^c)\\le\\delta KH",
+            "fallback": "No independence between E and the costs is needed."
+          },
+          {
+            "title": "Combine the terms",
+            "detail": "The desired regret is the expectation of G.",
+            "math": "\\mathbb E G\\le16eD+\\delta KH",
+            "fallback": "The exponential factor comes from the single episode inequality."
+          }
+        ],
+        "boundary": "The run must satisfy the true conditional transition identities. Marginal frequencies alone cannot justify the occupancy replacement."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "sections": "The policy value gap"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Execution in the real model"
+        }
+      ]
+    },
+    {
+      "slug": "rl-refined-ucbvi",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 80 / PDF p. 92",
+        "pdf_page": 92,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Theorem 6.7 on printed page 80"
+      },
+      "notation": [
+        {
+          "term": "J=\\ln(2S^2AHK/\\delta)",
+          "meaning": "Logarithm in the refined bound."
+        },
+        {
+          "term": "U=H^2\\sqrt{SAKJ}",
+          "meaning": "Contribution growing with the square root of K, apart from logs."
+        },
+        {
+          "term": "V=H^3S^2AJ\\ln(1+K)",
+          "meaning": "Correction from repeated visits to each row."
+        },
+        {
+          "term": "R_K",
+          "meaning": "Expected sum of the gaps between optimal value and the chosen policies' true values."
+        }
+      ],
+      "algorithm": {
+        "title": "Generate the policies whose values are compared",
+        "kind": "The refined guarantee for Algorithm 6",
+        "steps": [
+          {
+            "title": "Count earlier visits",
+            "detail": "Read only the episodes already completed. Estimate each observed row by its empirical law.",
+            "math": "0\\le n\\le k<K",
+            "fallback": "The zero based episode index k counts completed episodes."
+          },
+          {
+            "title": "Plan before the next episode",
+            "detail": "For an unobserved row use its prescribed fallback distribution. Compute the bonus with the original logarithm.",
+            "math": "L=\\ln(2SAHK/\\delta)",
+            "fallback": "Keep the action selected before capping the value."
+          },
+          {
+            "title": "Read fresh successors",
+            "detail": "Use the next entry of the independent table for that date, state and action.",
+            "math": "X_{h,s,a,n}",
+            "fallback": "After execution append the episode to the history."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.refined_regret_on_rows",
+        "BanditRLProof.RL.TabularExploration.refined_table_regret",
+        "BanditRLProof.RL.TabularExploration.theorem_6_7",
+        "BanditRLProof.RL.TabularExploration.tuned_ucbvi"
+      ],
+      "source_theorems": [
+        {
+          "label": "Start with a coupled run",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "R_K\\le16e(U+V)+\\delta KH",
+          "fallback": "The bound holds for a finite run obeying the model and using greedy policies on successive row samples.",
+          "plain": "The bound holds for a finite run obeying the model and using greedy policies on successive row samples.",
+          "relationship": "Apply the common event to the actual read order and then use the expectation comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start every episode in the same state of a finite model with S states, A actions and H dates. Rewards are known deterministic numbers in the unit interval. Run K episodes from an empty record using independent successor samples on a finite table.",
+            "assumptions": "The run satisfies the true model identities. Each fixed row prefix has independent samples with the correct law. Dimensions are positive and delta lies strictly between zero and one.",
+            "parameters": "Provide the read order and the greedy policy for every episode.",
+            "guarantee": "The bound holds for a finite run obeying the model and using greedy policies on successive row samples.",
+            "evaluation": "Which additional assumptions disappear when we generate the policy and its history together?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The transition identity is a distinct hypothesis here."
+          }
+        },
+        {
+          "label": "Use the product table",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\mu=\\bigotimes_{h,s,a,n}P_h(\\cdot\\mid s,a)",
+          "fallback": "The same bound holds for a causal execution of the product table with greedy policies.",
+          "plain": "The same bound holds for a causal execution of the product table with greedy policies.",
+          "relationship": "The table construction gives the required conditional transition law and the row sample properties.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start every episode in the same state of a finite model with S states, A actions and H dates. Rewards are known deterministic numbers in the unit interval. Run K episodes from an empty record using independent successor samples on a finite table.",
+            "assumptions": "The policy and records form a causal execution starting at the fixed state with positive dimensions and an admissible delta.",
+            "parameters": "Check greediness in every episode.",
+            "guarantee": "The same bound holds for a causal execution of the product table with greedy policies.",
+            "evaluation": "Which additional assumptions disappear when we generate the policy and its history together?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There are K available entries per row."
+          }
+        },
+        {
+          "label": "Generate Algorithm 6",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "R_K\\le16e(U+V)+\\delta KH",
+          "fallback": "The policies obtained by planning and recording from an empty history satisfy the refined expected regret bound.",
+          "plain": "The policies obtained by planning and recording from an empty history satisfy the refined expected regret bound.",
+          "relationship": "Use the construction that produces a causal execution and proves raw score greediness.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start every episode in the same state of a finite model with S states, A actions and H dates. Rewards are known deterministic numbers in the unit interval. Run K episodes from an empty record using independent successor samples on a finite table.",
+            "assumptions": "Use the finite model with known deterministic rewards in the unit interval, a fixed initial state, positive dimensions and delta in the open unit interval.",
+            "parameters": "Fix the legal fallback distributions before execution and use the fixed tie rule.",
+            "guarantee": "The policies obtained by planning and recording from an empty history satisfy the refined expected regret bound.",
+            "evaluation": "Which additional assumptions disappear when we generate the policy and its history together?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The universal constant here is sixteen times e."
+          }
+        },
+        {
+          "label": "Tune the failure budget",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "R_K\\le16e(U+V)+1",
+          "fallback": "At the reciprocal of KH the additional term is one. Both scales are evaluated at this parameter.",
+          "plain": "At the reciprocal of KH the additional term is one. Both scales are evaluated at this parameter.",
+          "relationship": "Prove admissibility, then specialize the generated learner theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start every episode in the same state of a finite model with S states, A actions and H dates. Rewards are known deterministic numbers in the unit interval. Run K episodes from an empty record using independent successor samples on a finite table.",
+            "assumptions": "The generated learner has the same model and fallback conditions and more than one step in total.",
+            "parameters": "Use the reciprocal of KH in the planner and in J.",
+            "guarantee": "At the reciprocal of KH the additional term is one. Both scales are evaluated at this parameter.",
+            "evaluation": "Which additional assumptions disappear when we generate the policy and its history together?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The product KH must exceed one."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A two episode run",
+        "intro": "Take two states, two dates, two actions and two episodes. Use a failure parameter of one quarter and default to state zero on an unseen row. Start each episode in state zero. There action zero earns one quarter then reaches state one with probability one quarter. The other earns zero and always reaches state one.",
+        "steps": [
+          {
+            "title": "Work back from the last date",
+            "detail": "In state zero the two rewards are one eighth and zero. In state one, action zero earns 1 and action one earns 1/2. The bonus reaches its cap at both dates in both episodes.",
+            "math": "\\widehat V_1(0)=\\widehat V_1(1)=1",
+            "fallback": "All earlier visit counts are at most one. At the first date both actions see the same continuation in the planner."
+          },
+          {
+            "title": "Evaluate the chosen action",
+            "detail": "The raw score favors action zero. Evaluate that action under the true transition law.",
+            "math": "1/4+3/32+1/4=19/32",
+            "fallback": "The other action gives true value one with the best continuation."
+          },
+          {
+            "title": "Add the two gaps",
+            "detail": "The chosen action stays the same after the first episode.",
+            "math": "R_2=2(1-19/32)=13/16",
+            "fallback": "This is a comparison of policy values averaged over the table."
+          }
+        ],
+        "takeaway": "The proof gives the same explicit constant for every positive horizon and episode count. Tuning the permitted failure probability makes the extra term one when KH exceeds one.",
+        "boundary": "If K and H both equal one, choosing their reciprocal product gives delta equal to one. Choose a parameter strictly between zero and one for the main theorem."
+      },
+      "proof_bridge": {
+        "title": "Discharge the assumptions in stages",
+        "summary": "The argument first treats a run that follows the model and reads each row in order. The product experiment supplies the required laws, and the planner supplies the greedy policies.",
+        "steps": [
+          {
+            "title": "Use the common event",
+            "detail": "On that event each episode gap is at most e times the corresponding occupancy cost.",
+            "math": "\\Pr(E^c)\\le\\delta",
+            "fallback": "Averaging costs on the full space bounds the sum."
+          },
+          {
+            "title": "Substitute the generated run",
+            "detail": "Generate both actions and state records from the same finite table.",
+            "math": "R_K\\le16e(U+V)+\\delta KH",
+            "fallback": "The bound concerns expected cumulative policy value gaps."
+          },
+          {
+            "title": "Choose a parameter",
+            "detail": "When KH exceeds one, use its reciprocal in the algorithm and in both terms of the estimate.",
+            "math": "\\delta KH=1",
+            "fallback": "Both U and V use the resulting logarithm."
+          }
+        ],
+        "boundary": "This proof gives an expectation for the specified learner. A tail bound for realized returns would require a different argument."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Algorithm 6"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 83 / PDF p. 95",
+          "pdf_page": 95,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95",
+          "sections": "The single episode bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "sections": "The proof of the theorem"
+        }
+      ]
     }
   ]
 }

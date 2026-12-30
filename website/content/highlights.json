@@ -66490,6 +66490,269 @@
         "BanditRLProof.RL.TabularExploration.modelAccuracy",
         "BanditRLProof.RL.TabularExploration.refinedCost"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.half_refined_log",
+      "title": "Compare the two logarithms",
+      "chapter": "rl-refined-event",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Halving the budget increases the logarithm by at most its original size.",
+      "math": "J(\\delta/2)\\le 2J(\\delta)",
+      "intuition": "Extract a factor of two from the argument and use the lower bound on J.",
+      "why": "The estimate for the fixed optimal value already fails with probability at most half of delta at the original bonus. Reserve the other half for the estimate that covers every function with values between zero and H. Both estimates then apply to the policy chosen from the data.",
+      "position": "Compare the two logarithms",
+      "proof_idea": "Extract a factor of two from the argument and use the lower bound on J.",
+      "lean_notes": "Here J uses the squared number of states.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.refined_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.split_remainder",
+      "title": "Scale the remainder",
+      "chapter": "rl-refined-event",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The correction at half the budget fits inside the larger coefficient at the original budget.",
+      "math": "5H^2SJ'/(n+1)\\le10H^2SJ/(n+1)",
+      "intuition": "Preserve the inequality through the nonnegative factors.",
+      "why": "The estimate for the fixed optimal value already fails with probability at most half of delta at the original bonus. Reserve the other half for the estimate that covers every function with values between zero and H. Both estimates then apply to the policy chosen from the data.",
+      "position": "Scale the remainder",
+      "proof_idea": "Preserve the inequality through the nonnegative factors.",
+      "lean_notes": "The denominator is positive even on a first visit.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.half_refined_log"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_event",
+      "title": "Control all compatible runs",
+      "chapter": "rl-refined-event",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "On one event each compatible greedy episode has value gap at most e times its sum of mean row costs under true transitions.",
+      "math": "\\Pr(F\\cap U)\\ge1-\\delta",
+      "intuition": "Intersect the events and use the fixed value version of the single episode estimate.",
+      "why": "The estimate for the fixed optimal value already fails with probability at most half of delta at the original bonus. Reserve the other half for the estimate that covers every function with values between zero and H. Both estimates then apply to the policy chosen from the data.",
+      "position": "Control all compatible runs",
+      "proof_idea": "Intersect the events and use the fixed value version of the single episode estimate.",
+      "lean_notes": "Each policy maximizes the raw planning score before the value is capped.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.lemma_6_3",
+        "BanditRLProof.RL.TabularExploration.uniform_charges",
+        "BanditRLProof.RL.TabularExploration.split_remainder",
+        "BanditRLProof.RL.TabularExploration.greedy_episode_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_price_nonneg",
+      "title": "Check the cost sign",
+      "chapter": "rl-refined-counting",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every row has a nonnegative cost at each decision date.",
+      "math": "\\alpha\\ge0",
+      "intuition": "Use the signs of the clipped bonus and the penalty.",
+      "why": "Two bonuses per visit give the square root term. The correction decays as the reciprocal of the visit number within the row. The first visit shows why the harmonic comparison on page 84 needs an extra constant.",
+      "position": "Check the cost sign",
+      "proof_idea": "Use the signs of the clipped bonus and the penalty.",
+      "lean_notes": "The visit count can be zero.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_bonus_range",
+        "BanditRLProof.RL.TabularExploration.penalty_nonnegative"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_coefficient",
+      "title": "Use a single constant",
+      "chapter": "rl-refined-counting",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The constant sixteen suffices for both nonnegative scales.",
+      "math": "8U+10V/\\ln2\\le16(U+V)",
+      "intuition": "Use a lower bound on the natural logarithm of two.",
+      "why": "Two bonuses per visit give the square root term. The correction decays as the reciprocal of the visit number within the row. The first visit shows why the harmonic comparison on page 84 needs an extra constant.",
+      "position": "Use a single constant",
+      "proof_idea": "Use a lower bound on the natural logarithm of two.",
+      "lean_notes": "The inequality is purely numerical.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_path_cost",
+      "title": "Sum along every path",
+      "chapter": "rl-refined-counting",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Total cost on any realized path is bounded by sixteen times the sum of the scales.",
+      "math": "\\sum_{k,h}\\alpha_{k,h}\\le16(U+V)",
+      "intuition": "Combine the visit count bounds and compare coefficients.",
+      "why": "Two bonuses per visit give the square root term. The correction decays as the reciprocal of the visit number within the row. The first visit shows why the harmonic comparison on page 84 needs an extra constant.",
+      "position": "Sum along every path",
+      "proof_idea": "Combine the visit count bounds and compare coefficients.",
+      "lean_notes": "A probability model is unnecessary for this step.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.refined_bonus_sum",
+        "BanditRLProof.RL.TabularExploration.tabular_penalty_sum",
+        "BanditRLProof.RL.TabularExploration.refined_coefficient"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_occupancy",
+      "title": "Use an earlier count",
+      "chapter": "rl-refined-occupancy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For one date of one episode the mean occupancy cost equals the mean realized cost.",
+      "math": "\\mathbb E B_{k,h}=\\mathbb E C_{k,h}",
+      "intuition": "Equal earlier histories give equal visit counts, so the row cost can be used in the occupancy identity.",
+      "why": "The event can inspect the same successors that determine the visited states. First extend the nonnegative upper bound to every outcome and charge the bad event separately. Then replace the expected sum of occupancy averages by the expected sum of realized costs.",
+      "position": "Use an earlier count",
+      "proof_idea": "Equal earlier histories give equal visit counts, so the row cost can be used in the occupancy identity.",
+      "lean_notes": "The equality holds after averaging over the run.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.pair_occupancy",
+        "BanditRLProof.RL.TabularExploration.visits_known"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.mean_refined_charge",
+      "title": "Sum the mean costs",
+      "chapter": "rl-refined-occupancy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected sum of occupancy costs is bounded by the same expression as the path cost.",
+      "math": "\\mathbb E B\\le16D",
+      "intuition": "Move the finite sums through expectation and evaluate the cost on the visited pairs.",
+      "why": "The event can inspect the same successors that determine the visited states. First extend the nonnegative upper bound to every outcome and charge the bad event separately. Then replace the expected sum of occupancy averages by the expected sum of realized costs.",
+      "position": "Sum the mean costs",
+      "proof_idea": "Move the finite sums through expectation and evaluate the cost on the visited pairs.",
+      "lean_notes": "This step takes the full probability space.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.refined_occupancy",
+        "BanditRLProof.RL.TabularExploration.refined_path_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.charged_expectation",
+      "title": "Pay for the complement",
+      "chapter": "rl-refined-occupancy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A nonnegative upper bound W on the event can be used unconditionally with an extra allowance for failures.",
+      "math": "\\mathbb E G\\le\\mathbb E W+\\delta T",
+      "intuition": "Use W plus T times the indicator of the complement as a pointwise upper bound.",
+      "why": "The event can inspect the same successors that determine the visited states. First extend the nonnegative upper bound to every outcome and charge the bad event separately. Then replace the expected sum of occupancy averages by the expected sum of realized costs.",
+      "position": "Pay for the complement",
+      "proof_idea": "Use W plus T times the indicator of the complement as a pointwise upper bound.",
+      "lean_notes": "This estimate applies to a finite probability space.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_comparison",
+      "title": "Average the value gaps",
+      "chapter": "rl-refined-occupancy",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The simultaneous episode estimates imply the expected regret bound for a run following the model.",
+      "math": "\\mathbb E G\\le16eD+\\delta KH",
+      "intuition": "Take W equal to e times B and take T equal to KH.",
+      "why": "The event can inspect the same successors that determine the visited states. First extend the nonnegative upper bound to every outcome and charge the bad event separately. Then replace the expected sum of occupancy averages by the expected sum of realized costs.",
+      "position": "Average the value gaps",
+      "proof_idea": "Take W equal to e times B and take T equal to KH.",
+      "lean_notes": "The policy can vary between episodes.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.charged_expectation",
+        "BanditRLProof.RL.TabularExploration.refined_price_nonneg",
+        "BanditRLProof.RL.TabularExploration.mean_refined_charge",
+        "BanditRLProof.RL.TabularExploration.episode_gap_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_regret_on_rows",
+      "title": "Start with a coupled run",
+      "chapter": "rl-refined-ucbvi",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The bound holds for a finite run obeying the model and using greedy policies on successive row samples.",
+      "math": "R_K\\le16e(U+V)+\\delta KH",
+      "intuition": "Apply the common event to the actual read order and then use the expectation comparison.",
+      "why": "Use the original bonus with failure parameter delta. Before the run fix a probability distribution for each empty row at each planning step and episode. Maximize the raw score with a fixed tie rule, then cap the value. Expected regret is at most sixteen times e times the sum of the scales U and V, plus delta times KH.",
+      "position": "Start with a coupled run",
+      "proof_idea": "Apply the common event to the actual read order and then use the expectation comparison.",
+      "lean_notes": "The transition identity is a distinct hypothesis here.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.refined_event",
+        "BanditRLProof.RL.TabularExploration.refined_comparison"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_table_regret",
+      "title": "Use the product table",
+      "chapter": "rl-refined-ucbvi",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The same bound holds for a causal execution of the product table with greedy policies.",
+      "math": "\\mu=\\bigotimes_{h,s,a,n}P_h(\\cdot\\mid s,a)",
+      "intuition": "The table construction gives the required conditional transition law and the row sample properties.",
+      "why": "Use the original bonus with failure parameter delta. Before the run fix a probability distribution for each empty row at each planning step and episode. Maximize the raw score with a fixed tie rule, then cap the value. Expected regret is at most sixteen times e times the sum of the scales U and V, plus delta times KH.",
+      "position": "Use the product table",
+      "proof_idea": "The table construction gives the required conditional transition law and the row sample properties.",
+      "lean_notes": "There are K available entries per row.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.product_experiment",
+        "BanditRLProof.RL.TabularExploration.refined_regret_on_rows"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.theorem_6_7",
+      "title": "Generate Algorithm 6",
+      "chapter": "rl-refined-ucbvi",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The policies obtained by planning and recording from an empty history satisfy the refined expected regret bound.",
+      "math": "R_K\\le16e(U+V)+\\delta KH",
+      "intuition": "Use the construction that produces a causal execution and proves raw score greediness.",
+      "why": "Use the original bonus with failure parameter delta. Before the run fix a probability distribution for each empty row at each planning step and episode. Maximize the raw score with a fixed tie rule, then cap the value. Expected regret is at most sixteen times e times the sum of the scales U and V, plus delta times KH.",
+      "position": "Generate Algorithm 6",
+      "proof_idea": "Use the construction that produces a causal execution and proves raw score greediness.",
+      "lean_notes": "The universal constant here is sixteen times e.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.generated_ucbvi",
+        "BanditRLProof.RL.TabularExploration.refined_table_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tuned_ucbvi",
+      "title": "Tune the failure budget",
+      "chapter": "rl-refined-ucbvi",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "At the reciprocal of KH the additional term is one. Both scales are evaluated at this parameter.",
+      "math": "R_K\\le16e(U+V)+1",
+      "intuition": "Prove admissibility, then specialize the generated learner theorem.",
+      "why": "Use the original bonus with failure parameter delta. Before the run fix a probability distribution for each empty row at each planning step and episode. Maximize the raw score with a fixed tie rule, then cap the value. Expected regret is at most sixteen times e times the sum of the scales U and V, plus delta times KH.",
+      "position": "Tune the failure budget",
+      "proof_idea": "Prove admissibility, then specialize the generated learner theorem.",
+      "lean_notes": "The product KH must exceed one.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.theorem_6_7",
+        "BanditRLProof.RL.TabularExploration.inverse_failure_budget"
+      ]
     }
   ]
 }

@@ -1143,3 +1143,7 @@ import Tests.ExcessWeight
 import Tests.GapTransfer
 import Tests.EpisodeCharges
 import Tests.RefinedEpisode
+import Tests.RefinedEvent
+import Tests.RefinedCounting
+import Tests.RefinedOccupancy
+import Tests.RefinedUCBVI

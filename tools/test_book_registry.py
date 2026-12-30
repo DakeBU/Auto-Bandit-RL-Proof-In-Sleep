@@ -6867,6 +6867,35 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_refined_ucbvi_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-refined-event", (
+                "half_refined_log", "split_remainder", "refined_event",
+                "refinedPrice",
+            )),
+            ("rl-refined-counting", (
+                "refined_price_nonneg", "refined_coefficient", "refined_path_cost",
+                "refinedScale",
+            )),
+            ("rl-refined-occupancy", (
+                "refined_occupancy", "mean_refined_charge", "charged_expectation",
+                "refined_comparison", "occupiedCosts",
+            )),
+            ("rl-refined-ucbvi", (
+                "refined_regret_on_rows", "refined_table_regret", "theorem_6_7",
+                "tuned_ucbvi",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
