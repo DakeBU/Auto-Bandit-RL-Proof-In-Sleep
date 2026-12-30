@@ -70620,6 +70620,308 @@
         "BanditRL.OnlineLearning.ExpConcavity.vertical_exp_concave",
         "BanditRL.OnlineLearning.ExpConcavity.vertical_failure"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.weight_path_mem",
+      "title": "Feasible interpolation",
+      "chapter": "online-weight-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every point on the closed chord is feasible.",
+      "math": "0\\le t\\le1\\implies z(t)\\in V",
+      "intuition": "Use the weights one minus t and t.",
+      "why": "Concavity on a convex set can be read from all its chords. On each chord the directional slope is a scalar function, and differentiating it evaluates a Hessian quadratic form.",
+      "position": "Feasible interpolation",
+      "proof_idea": "Use the weights one minus t and t.",
+      "lean_notes": "No interior assumption is needed.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.weightPath"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.concave_on_paths",
+      "title": "The chord inequality",
+      "chapter": "online-weight-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A real function is concave on the convex domain exactly when its restriction to every chord is concave on the closed unit interval.",
+      "math": "g(z(t))\\ge (1-t)g(x)+tg(y)",
+      "intuition": "Prove the affine parameter identity, then substitute the two extreme parameters for the reverse direction.",
+      "why": "Concavity on a convex set can be read from all its chords. On each chord the directional slope is a scalar function, and differentiating it evaluates a Hessian quadratic form.",
+      "position": "The chord inequality",
+      "proof_idea": "Prove the affine parameter identity, then substitute the two extreme parameters for the reverse direction.",
+      "lean_notes": "Here z ranges over all feasible chords, including the constant ones. This test uses no derivatives.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.weight_path_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.weight_slope_deriv",
+      "title": "A scalar derivative",
+      "chapter": "online-weight-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The ordinary derivative along the line equals the gradient paired with its velocity.",
+      "math": "(f\\circ z)'(t)=p(t)",
+      "intuition": "Compose the derivative of the loss with the affine path.",
+      "why": "Concavity on a convex set can be read from all its chords. On each chord the directional slope is a scalar function, and differentiating it evaluates a Hessian quadratic form.",
+      "position": "A scalar derivative",
+      "proof_idea": "Compose the derivative of the loss with the affine path.",
+      "lean_notes": "The claim is local at the chosen parameter.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.weightSlope",
+        "BanditRL.OnlineLearning.ExpConcavity.weightPath"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.weight_bend_deriv",
+      "title": "A directional quadratic form",
+      "chapter": "online-weight-path",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The derivative of the directional slope is the derivative of the gradient applied to the direction and paired with it.",
+      "math": "p'(t)=q(t)",
+      "intuition": "Differentiate the inner product with a constant vector.",
+      "why": "Concavity on a convex set can be read from all its chords. On each chord the directional slope is a scalar function, and differentiating it evaluates a Hessian quadratic form.",
+      "position": "A directional quadratic form",
+      "proof_idea": "Differentiate the inner product with a constant vector.",
+      "lean_notes": "This claim only needs differentiability of the gradient at the point.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.weightSlope",
+        "BanditRL.OnlineLearning.ExpConcavity.weightBend"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.weight_rate_deriv",
+      "title": "Exponential derivative",
+      "chapter": "online-weight-curvature",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative of the finite exponential score along the line equals its value times the derivative of the exponent.",
+      "math": "A'(t)=-aA(t)p(t)",
+      "intuition": "Differentiate the restricted loss and apply the exponential chain rule.",
+      "why": "Two terms compete in the second derivative. For a positive parameter the square of the slope raises the derivative, while the curvature of the loss lowers it.",
+      "position": "Exponential derivative",
+      "proof_idea": "Differentiate the restricted loss and apply the exponential chain rule.",
+      "lean_notes": "The derivative formula even holds at a zero or negative parameter.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.weight_slope_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.weightRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.weight_second_deriv",
+      "title": "Two terms from the product rule",
+      "chapter": "online-weight-curvature",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The derivative of the stated rate is the difference between a squared-slope term and a curvature term, scaled by the parameter and score.",
+      "math": "(-aAp)'=aA(ap^2-q)",
+      "intuition": "Substitute the derivatives of the score and the slope into the product rule.",
+      "why": "Two terms compete in the second derivative. For a positive parameter the square of the slope raises the derivative, while the curvature of the loss lowers it.",
+      "position": "Two terms from the product rule",
+      "proof_idea": "Substitute the derivatives of the score and the slope into the product rule.",
+      "lean_notes": "With differentiability along the line this gives the second derivative in the source calculation.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.weight_rate_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_bend_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.weightRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.concave_on_unit_iff",
+      "title": "From a sign to concavity",
+      "chapter": "online-weight-curvature",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A scalar function is concave on the closed unit interval exactly when the derivative of its given first derivative is nonpositive throughout the open interval.",
+      "math": "G\\text{ concave}\\iff G''\\le0\\text{ on }(0,1)",
+      "intuition": "Use the derivative of an antitone function in one direction and the second derivative test in the other.",
+      "why": "Two terms compete in the second derivative. For a positive parameter the square of the slope raises the derivative, while the curvature of the loss lowers it.",
+      "position": "From a sign to concavity",
+      "proof_idea": "Use the derivative of an antitone function in one direction and the second derivative test in the other.",
+      "lean_notes": "First derivatives at zero and one are two-sided in this result.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.weight_path_criterion",
+      "title": "Test every feasible chord",
+      "chapter": "online-weight-curvature",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The finite exponential score is concave on the domain exactly when every chord satisfies the directional lower bound at all open parameter values.",
+      "math": "A''(t)\\le0\\iff ap(t)^2\\le q(t)",
+      "intuition": "Apply the scalar equivalence on each chord and cancel the positive factor.",
+      "why": "Two terms compete in the second derivative. For a positive parameter the square of the slope raises the derivative, while the curvature of the loss lowers it.",
+      "position": "Test every feasible chord",
+      "proof_idea": "Apply the scalar equivalence on each chord and cancel the positive factor.",
+      "lean_notes": "The comparison uses the direction of this chord only.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.concave_on_paths",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_path_mem",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_rate_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_second_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.concave_on_unit_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_chords",
+      "title": "Transfer the chord criterion",
+      "chapter": "online-exp-hessian",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For an extended loss with a real representative differentiable together with its gradient on the feasible set, exponential concavity is equivalent to the bound along each open chord.",
+      "math": "F|_V=f|_V,\\qquad ap^2\\le q",
+      "intuition": "The transformed functions agree on the whole feasible set. Transfer concavity in both directions.",
+      "why": "A bound in every ambient direction includes every chord direction. It therefore implies exponential concavity on the feasible set. The equivalence with the chord test is kept separate.",
+      "position": "Transfer the chord criterion",
+      "proof_idea": "The transformed functions agree on the whole feasible set. Transfer concavity in both directions.",
+      "lean_notes": "This corrected equivalence uses the chord direction at each internal parameter value.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.weight_path_criterion",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_real",
+        "BanditRL.OnlineLearning.ExpConcavity.IsExpConcaveOn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_of_hessian",
+      "title": "Sufficiency in Theorem 7.35",
+      "chapter": "online-exp-hessian",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "If the ambient Hessian bound holds at each feasible point, the extended loss is exponentially concave on the convex domain.",
+      "math": "H\\succeq a\\nabla f\\nabla f^\\top",
+      "intuition": "Insert the chord displacement in the bound and use the equivalence along chords.",
+      "why": "A bound in every ambient direction includes every chord direction. It therefore implies exponential concavity on the feasible set. The equivalence with the chord test is kept separate.",
+      "position": "Sufficiency in Theorem 7.35",
+      "proof_idea": "Insert the chord displacement in the bound and use the equivalence along chords.",
+      "lean_notes": "The source assumes finiteness and twice differentiability on an open neighborhood. The proof uses ambient differentiability of a real representative and its gradient on the set.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_chords",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_path_mem"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.square_loss_gradient",
+      "title": "Gradient of squared distance",
+      "chapter": "online-exp-hessian",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For any fixed target the gradient of the squared distance is twice the displacement.",
+      "math": "\\nabla\\|x-y\\|^2=2(x-y)",
+      "intuition": "Compose the derivative of squared norm with translation and identify its gradient.",
+      "why": "A bound in every ambient direction includes every chord direction. It therefore implies exponential concavity on the feasible set. The equivalence with the chord test is kept separate.",
+      "position": "Gradient of squared distance",
+      "proof_idea": "Compose the derivative of squared norm with translation and identify its gradient.",
+      "lean_notes": "The norm is induced by the real inner product.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.square_loss_hessian",
+      "title": "Hessian of squared distance",
+      "chapter": "online-exp-hessian",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The derivative of the gradient of squared distance is twice the identity at every point.",
+      "math": "D\\nabla f_y(x)=2I",
+      "intuition": "Use the gradient formula as a function identity, then differentiate the affine expression.",
+      "why": "A bound in every ambient direction includes every chord direction. It therefore implies exponential concavity on the feasible set. The equivalence with the chord test is kept separate.",
+      "position": "Hessian of squared distance",
+      "proof_idea": "Use the gradient formula as a function identity, then differentiate the affine expression.",
+      "lean_notes": "No factor of one half appears in this loss.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord",
+      "title": "Necessity along the target chord",
+      "chapter": "online-square-exp",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If squared distance is exponentially concave and its target lies in the convex domain, every feasible point satisfies the distance bound.",
+      "math": "2a\\|x-y\\|^2\\le1",
+      "intuition": "Let the open chord parameter tend to zero in the specialized curvature inequality.",
+      "why": "The displacement to the target is a feasible direction. Looking along that chord recovers the necessary distance bound, even on a lower-dimensional set. The diameter then gives a single parameter for all targets in a ball.",
+      "position": "Necessity along the target chord",
+      "proof_idea": "Let the open chord parameter tend to zero in the specialized curvature inequality.",
+      "lean_notes": "Take the zero distance case before dividing.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_chords",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_gradient",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_hessian",
+        "BanditRL.OnlineLearning.ExpConcavity.weightPath"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one",
+      "title": "Rank-one reduction",
+      "chapter": "online-square-exp",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The quadratic form bound in every direction is equivalent to a single norm bound.",
+      "math": "2avv^\\top\\preceq I\\iff 2a\\|v\\|^2\\le1",
+      "intuition": "Test the displacement itself and use Cauchy–Schwarz for the converse.",
+      "why": "The displacement to the target is a feasible direction. Looking along that chord recovers the necessary distance bound, even on a lower-dimensional set. The diameter then gives a single parameter for all targets in a ball.",
+      "position": "Rank-one reduction",
+      "proof_idea": "Test the displacement itself and use Cauchy–Schwarz for the converse.",
+      "lean_notes": "The zero vector satisfies both sides.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
+      "title": "The fixed-target equivalence",
+      "chapter": "online-square-exp",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For a fixed feasible target, squared distance is exponentially concave exactly when this bound holds at every feasible point in every direction.",
+      "math": "2a\\langle x-y,u\\rangle^2\\le\\|u\\|^2",
+      "intuition": "Use the chord argument for necessity. For sufficiency substitute the gradient and Hessian of squared distance.",
+      "why": "The displacement to the target is a feasible direction. Looking along that chord recovers the necessary distance bound, even on a lower-dimensional set. The diameter then gives a single parameter for all targets in a ball.",
+      "position": "The fixed-target equivalence",
+      "proof_idea": "Use the chord argument for necessity. For sufficiency substitute the gradient and Hessian of squared distance.",
+      "lean_notes": "Applying this statement to each eligible target gives the uniform interpretation.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_of_hessian",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_gradient",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_hessian"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_ball",
+      "title": "A parameter for the whole ball",
+      "chapter": "online-square-exp",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The same parameter works for squared distance to every target in the closed ball of positive radius.",
+      "math": "a=\\frac1{8R^2}",
+      "intuition": "Apply the triangle inequality and use the resulting diameter bound in the scalar condition.",
+      "why": "The displacement to the target is a feasible direction. Looking along that chord recovers the necessary distance bound, even on a lower-dimensional set. The diameter then gives a single parameter for all targets in a ball.",
+      "position": "A parameter for the whole ball",
+      "proof_idea": "Apply the triangle inequality and use the resulting diameter bound in the scalar condition.",
+      "lean_notes": "Both prediction and target are in the ball centered at zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one"
+      ]
     }
   ]
 }

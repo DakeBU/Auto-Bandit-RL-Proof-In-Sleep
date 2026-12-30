@@ -1811,3 +1811,7 @@ import BanditRLProof.OnlineExpConvexity
 import BanditRLProof.OnlineNormalSegment
 import BanditRLProof.OnlineNormalLoss
 import BanditRLProof.OnlineNormalObstruction
+import BanditRLProof.OnlineWeightPath
+import BanditRLProof.OnlineWeightCurvature
+import BanditRLProof.OnlineExpHessian
+import BanditRLProof.OnlineSquareExp

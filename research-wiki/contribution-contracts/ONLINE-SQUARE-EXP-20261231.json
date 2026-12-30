@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SQUARE-EXP-20261231",
+  "route": "online-learning/chapter-7/square-exp",
+  "frontier_cell": "online-square-exp",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 7.36 on printed page 125, printed p. 125 / PDF p. 137",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=137"
+  },
+  "target": "Recover the exact rank-one condition for squared distance and the common parameter on a ball.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineSquareExp.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord",
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one",
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_ball"
+  ],
+  "source_assumptions": [
+    "Fix a target y in the convex feasible set. Use the full squared distance to that target as the loss. For a common parameter on a ball let both the prediction and the target lie in that ball.",
+    "The chord toward the target gives the distance estimate. Cauchy–Schwarz then gives all other directions. Conversely, the matrix bound suffices by the Hessian calculation."
+  ],
+  "representation": [
+    "The common parameter is proved valid for positive radius. No optimality claim is part of the result. The fixed-target equivalence uses membership of the target in the convex domain.",
+    "The bound depends on the distance to a fixed target. The diameter gives a single choice that covers every allowed target."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Apply the derivative of a real function and of its gradient along a line. Combine the one-dimensional sign test with the earlier extended score and the squared norm derivative."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_ball"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_ball"
+    ],
+    "known_consumers": [
+      "Tests.OnlineSquareExpCanary.verify_square_loss_chord_diagonal",
+      "Tests.OnlineSquareExpCanary.verify_square_loss_chord_exclude",
+      "Tests.OnlineSquareExpCanary.verify_square_loss_rank_one_zero",
+      "Tests.OnlineSquareExpCanary.verify_square_loss_rank_one_half",
+      "Tests.OnlineSquareExpCanary.verify_square_loss_exp_iff_unit",
+      "Tests.OnlineSquareExpCanary.verify_square_loss_exp_iff_converse",
+      "Tests.OnlineSquareExpCanary.verify_square_loss_exp_ball_unit",
+      "Tests.OnlineSquareExpCanary.verify_square_loss_exp_ball_edge"
+    ],
+    "planned_consumers": [
+      "Compare this squared loss with the exponential concavity of a logistic loss."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Fix y before the equivalence and quantify over eligible targets when using the ball estimate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-square-exp",
+    "blind_decoder": "The independent reconstruction recovered the quantifiers over feasible endpoints and open parameters, the requirement that the squared loss target belongs to the domain, and the positive radius for the common parameter. Packet SHA256 values d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9",
+    "source_reviewer": "The ambient sufficient condition in Theorem 7.35 survives. The open-chord equivalence is a separate correction. The proof for squared distance uses continuity at a chord endpoint and separates the zero distance before division. The common parameter in Example 7.36 is proved valid.",
+    "remaining_semantic_delta": "The common parameter is proved valid for positive radius. No optimality claim is part of the result. The fixed-target equivalence uses membership of the target in the convex domain. The bound depends on the distance to a fixed target. The diameter gives a single choice that covers every allowed target."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A lower-dimensional domain can miss curvature in the normal direction. Testing the chords in the domain keeps exactly the comparisons available from the definition of concavity.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
+      "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_ball"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How far can the target be?",
+    "banditrlwiki": "no-change-with-reason: The chord criterion is a separate repair. The ambient Hessian bound is sufficient on convex sets. With the center of the loss in the domain, the rank-one bound for squared distance is also necessary. The ball parameter is uniform for positive radius. No optimality claim is made.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "For zero radius the displayed reciprocal is undefined in ordinary arithmetic. The positive radius hypothesis avoids using it.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineSquareExp",
+      "python -B -m unittest tools.test_book_registry",
+      "Why must the target be feasible for the necessity argument used here?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineSquareExp.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-square-exp:d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9"
+      ],
+      "expected_information_gain": "Recover the exact rank-one condition for squared distance and the common parameter on a ball.",
+      "shared_verified_context_digest": "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use v itself as the direction.",
+      "selection_reason": "Fix y before the equivalence and quantify over eligible targets when using the ball estimate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Example 7.36 on printed page 125",
+        "The ambient sufficient condition",
+        "The definition of exponential concavity"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_ball"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

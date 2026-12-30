@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The second derivative on printed pages 124 and 125, printed p. 125 / PDF p. 137",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=137"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On a chord let the loss have directional slope p and directional curvature q. Multiply the loss by a negative constant and exponentiate. The score is strictly positive at each finite value.",
+    "A differentiable concave score has a nonincreasing derivative. In the other direction, nonpositive second derivative on the open interval and continuity at the endpoints give concavity on the closed interval."
+  ],
+  "representation": [
+    "The equivalence for open chords is a separate correction to the ambient test. It does not imply a lower bound in a direction missing from the domain.",
+    "For this example the sign is controlled by twice the square of the input minus two."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.weight_rate_deriv": {
+      "header": "theorem weight_rate_deriv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (a : ℝ) {f : E → ℝ} {x y : E} {t : ℝ}\n    (hd : DifferentiableAt ℝ f (weightPath x y t)) :\n    HasDerivAt (fun s => Real.exp (-a * f (weightPath x y s))) (weightRate a f x y t) t",
+      "sha256": "375adb094ed8ce2c7b7c08a0ee0c5541fcb47b5e3a9496073253c29475e035ea"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.weight_second_deriv": {
+      "header": "theorem weight_second_deriv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (a : ℝ) {f : E → ℝ} {x y : E} {t : ℝ}\n    (hd : DifferentiableAt ℝ f (weightPath x y t))\n    (hg : DifferentiableAt ℝ (gradient f) (weightPath x y t)) :\n    HasDerivAt (weightRate a f x y)\n      (a * Real.exp (-a * f (weightPath x y t)) *\n        (a * (weightSlope f x y t)^2 - weightBend f x y t)) t",
+      "sha256": "d4abedb812cdd6e89d3f2247ac81c5c9efdda17044516a0c0486665174e6f1f4"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.concave_on_unit_iff": {
+      "header": "theorem concave_on_unit_iff {g p q : ℝ → ℝ}\n    (hp : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt g (p t) t)\n    (hq : ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt p (q t) t) :\n    ConcaveOn ℝ (Icc (0:ℝ) 1) g ↔ ∀ t ∈ Ioo (0:ℝ) 1, q t ≤ 0",
+      "sha256": "d8b70fcddabe482cba10d1f2559360bcd38dc85c303ac6ffb8e824f720fa3d81"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.weight_path_criterion": {
+      "header": "theorem weight_path_criterion {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {f : E → ℝ} (hd : ∀ z ∈ V, DifferentiableAt ℝ f z)\n    (hg : ∀ z ∈ V, DifferentiableAt ℝ (gradient f) z) :\n    ConcaveOn ℝ V (fun z => Real.exp (-a * f z)) ↔\n    ∀ x ∈ V, ∀ y ∈ V, ∀ t ∈ Ioo (0 : ℝ) 1,\n      a * (weightSlope f x y t)^2 ≤ weightBend f x y t",
+      "sha256": "5fc6f06015f87431b09d813b8fa031b290fb76af6a14e5434ec26d65e703cdee"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWeightCurvature.lean": "1cd975537127203e570d42514cd16c23974d8822b44532ee42ff94098a5d08f1"
+  },
+  "blind_packet_sha256": "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9",
+  "packet_digests": [
+    "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9"
+  ],
+  "reviewed_statement": "theorem weight_rate_deriv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (a : ℝ) {f : E → ℝ} {x y : E} {t : ℝ}\n    (hd : DifferentiableAt ℝ f (weightPath x y t)) :\n    HasDerivAt (fun s => Real.exp (-a * f (weightPath x y s))) (weightRate a f x y t) t\n\ntheorem weight_second_deriv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (a : ℝ) {f : E → ℝ} {x y : E} {t : ℝ}\n    (hd : DifferentiableAt ℝ f (weightPath x y t))\n    (hg : DifferentiableAt ℝ (gradient f) (weightPath x y t)) :\n    HasDerivAt (weightRate a f x y)\n      (a * Real.exp (-a * f (weightPath x y t)) *\n        (a * (weightSlope f x y t)^2 - weightBend f x y t)) t\n\ntheorem concave_on_unit_iff {g p q : ℝ → ℝ}\n    (hp : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt g (p t) t)\n    (hq : ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt p (q t) t) :\n    ConcaveOn ℝ (Icc (0:ℝ) 1) g ↔ ∀ t ∈ Ioo (0:ℝ) 1, q t ≤ 0\n\ntheorem weight_path_criterion {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {f : E → ℝ} (hd : ∀ z ∈ V, DifferentiableAt ℝ f z)\n    (hg : ∀ z ∈ V, DifferentiableAt ℝ (gradient f) z) :\n    ConcaveOn ℝ V (fun z => Real.exp (-a * f z)) ↔\n    ∀ x ∈ V, ∀ y ∈ V, ∀ t ∈ Ioo (0 : ℝ) 1,\n      a * (weightSlope f x y t)^2 ≤ weightBend f x y t",
+  "correspondence": "When a = 0 the score is constant. Cancelling the factor a would lose this case."
+}

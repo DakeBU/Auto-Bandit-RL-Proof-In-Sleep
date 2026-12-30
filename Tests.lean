@@ -1198,3 +1198,7 @@ import Tests.OnlineExpConvexity
 import Tests.OnlineNormalSegment
 import Tests.OnlineNormalLoss
 import Tests.OnlineNormalObstruction
+import Tests.OnlineWeightPath
+import Tests.OnlineWeightCurvature
+import Tests.OnlineExpHessian
+import Tests.OnlineSquareExp

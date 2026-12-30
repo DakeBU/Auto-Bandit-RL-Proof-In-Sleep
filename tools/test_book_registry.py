@@ -54,6 +54,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-slope-trace", "online-spectral-mean", "online-slope-dimension", "online-ons-regret",
     "online-newton-comparison", "online-exp-concavity", "online-exp-concavity-rules", "online-exp-convexity",
     "online-normal-segment", "online-normal-loss", "online-normal-obstruction",
+    "online-weight-path", "online-weight-curvature", "online-exp-hessian", "online-square-exp",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7272,6 +7273,36 @@ class BookRegistryTests(unittest.TestCase):
             ("online-normal-obstruction", (
                 "vertical_hessian", "vertical_strict", "vertical_failure",
                 "exp_hessian_counterexample",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.ExpConcavity." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exp_square_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-weight-path", (
+                "weight_path_mem", "concave_on_paths", "weight_slope_deriv",
+                "weight_bend_deriv", "weightPath", "weightSlope",
+                "weightBend",
+            )),
+            ("online-weight-curvature", (
+                "weight_rate_deriv", "weight_second_deriv", "concave_on_unit_iff",
+                "weight_path_criterion", "weightRate",
+            )),
+            ("online-exp-hessian", (
+                "exp_concave_chords", "exp_concave_of_hessian", "square_loss_gradient",
+                "square_loss_hessian",
+            )),
+            ("online-square-exp", (
+                "square_loss_chord", "square_loss_rank_one", "square_loss_exp_iff",
+                "square_loss_exp_ball",
             )),
         ):
             chapter = "teaching:" + slug

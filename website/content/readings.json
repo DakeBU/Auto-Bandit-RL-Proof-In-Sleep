@@ -207104,6 +207104,898 @@
           "sections": "The definition of exponential concavity"
         }
       ]
+    },
+    {
+      "slug": "online-weight-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A line test for the proof on printed page 124"
+      },
+      "notation": [
+        {
+          "term": "x, y",
+          "meaning": "Two feasible endpoints."
+        },
+        {
+          "term": "d",
+          "meaning": "Displacement from x to y."
+        },
+        {
+          "term": "z(t)",
+          "meaning": "Point on the affine line through the endpoints."
+        },
+        {
+          "term": "p, q",
+          "meaning": "Directional slope and directional curvature."
+        }
+      ],
+      "algorithm": {
+        "title": "Reduce to one variable",
+        "kind": "Concavity along chords",
+        "steps": [
+          {
+            "title": "Fix a chord",
+            "detail": "Subtract the endpoints in order.",
+            "math": "d=y-x",
+            "fallback": "The direction can be zero."
+          },
+          {
+            "title": "Move along the chord",
+            "detail": "Use an affine parameter.",
+            "math": "z(t)=x+td",
+            "fallback": "The closed unit interval stays feasible."
+          },
+          {
+            "title": "Read the slope",
+            "detail": "Pair the gradient with the fixed direction.",
+            "math": "p(t)=\\langle\\nabla f(z(t)),d\\rangle",
+            "fallback": "This is a real number."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.weight_path_mem",
+        "BanditRL.OnlineLearning.ExpConcavity.concave_on_paths",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_slope_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_bend_deriv"
+      ],
+      "source_theorems": [
+        {
+          "label": "Feasible interpolation",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "0\\le t\\le1\\implies z(t)\\in V",
+          "fallback": "Every point on the closed chord is feasible.",
+          "plain": "Every point on the closed chord is feasible.",
+          "relationship": "Use the weights one minus t and t.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose two feasible points in a real finite-dimensional inner product space. Keep the direction from the first point to the second fixed while the parameter runs from zero to one.",
+            "assumptions": "Take both endpoints in a convex set.",
+            "parameters": "Use any parameter in the closed unit interval.",
+            "guarantee": "Every point on the closed chord is feasible.",
+            "evaluation": "If the two endpoints coincide, what do the slope and its derivative become?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No interior assumption is needed."
+          }
+        },
+        {
+          "label": "The chord inequality",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "g(z(t))\\ge (1-t)g(x)+tg(y)",
+          "fallback": "A real function is concave on the convex domain exactly when its restriction to every chord is concave on the closed unit interval.",
+          "plain": "A real function is concave on the convex domain exactly when its restriction to every chord is concave on the closed unit interval.",
+          "relationship": "Prove the affine parameter identity, then substitute the two extreme parameters for the reverse direction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose two feasible points in a real finite-dimensional inner product space. Keep the direction from the first point to the second fixed while the parameter runs from zero to one.",
+            "assumptions": "Work on a convex domain with a real score.",
+            "parameters": "Take all ordered pairs of endpoints.",
+            "guarantee": "A real function is concave on the convex domain exactly when its restriction to every chord is concave on the closed unit interval.",
+            "evaluation": "If the two endpoints coincide, what do the slope and its derivative become?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here z ranges over all feasible chords, including the constant ones. This test uses no derivatives."
+          }
+        },
+        {
+          "label": "A scalar derivative",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "(f\\circ z)'(t)=p(t)",
+          "fallback": "The ordinary derivative along the line equals the gradient paired with its velocity.",
+          "plain": "The ordinary derivative along the line equals the gradient paired with its velocity.",
+          "relationship": "Compose the derivative of the loss with the affine path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose two feasible points in a real finite-dimensional inner product space. Keep the direction from the first point to the second fixed while the parameter runs from zero to one.",
+            "assumptions": "Require differentiability of the loss at the line point.",
+            "parameters": "The parameter may be any real number.",
+            "guarantee": "The ordinary derivative along the line equals the gradient paired with its velocity.",
+            "evaluation": "If the two endpoints coincide, what do the slope and its derivative become?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The claim is local at the chosen parameter."
+          }
+        },
+        {
+          "label": "A directional quadratic form",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "p'(t)=q(t)",
+          "fallback": "The derivative of the directional slope is the derivative of the gradient applied to the direction and paired with it.",
+          "plain": "The derivative of the directional slope is the derivative of the gradient applied to the direction and paired with it.",
+          "relationship": "Differentiate the inner product with a constant vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose two feasible points in a real finite-dimensional inner product space. Keep the direction from the first point to the second fixed while the parameter runs from zero to one.",
+            "assumptions": "Require the gradient to be differentiable at the line point.",
+            "parameters": "Use the same displacement for both slots.",
+            "guarantee": "The derivative of the directional slope is the derivative of the gradient applied to the direction and paired with it.",
+            "evaluation": "If the two endpoints coincide, what do the slope and its derivative become?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This claim only needs differentiability of the gradient at the point."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Squared distance on a horizontal line",
+        "intro": "Start at the origin, move two units to the right, and measure squared distance to the origin.",
+        "steps": [
+          {
+            "title": "Choose the path",
+            "detail": "Only the first coordinate moves.",
+            "math": "z(t)=(2t,0)",
+            "fallback": "The velocity is constant."
+          },
+          {
+            "title": "Restrict the loss",
+            "detail": "Square the distance to the origin.",
+            "math": "f(z(t))=4t^2",
+            "fallback": "At the midpoint this equals one."
+          },
+          {
+            "title": "Differentiate twice",
+            "detail": "Keep the displacement of length two.",
+            "math": "p(t)=8t,\\quad q(t)=8",
+            "fallback": "The factor four comes from squaring the speed."
+          }
+        ],
+        "takeaway": "A Hessian quadratic form depends on the length of the chosen displacement.",
+        "boundary": "A chord with identical endpoints has zero velocity. Both directional quantities then vanish."
+      },
+      "proof_bridge": {
+        "title": "The line test works both ways",
+        "summary": "Combining two points of one chord gives the point at the combined parameter. The converse uses the endpoints of the parameter interval.",
+        "steps": [
+          {
+            "title": "Combine parameters",
+            "detail": "Use nonnegative weights with sum one.",
+            "math": "z(bu+cv)=bz(u)+cz(v)",
+            "fallback": "Apply the original concavity inequality at these two points."
+          },
+          {
+            "title": "Recover the endpoints",
+            "detail": "Take parameters zero and one.",
+            "math": "z(0)=x,\\quad z(1)=y",
+            "fallback": "Every feasible pair is recovered."
+          },
+          {
+            "title": "Differentiate the slope",
+            "detail": "Only the gradient varies.",
+            "math": "q(t)=\\langle D\\nabla f(z(t))d,d\\rangle",
+            "fallback": "The derivative of the fixed displacement vanishes."
+          }
+        ],
+        "boundary": "Differentiation is in the ambient space. A chord supplies just one direction at each of its points."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "Exponential concavity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "sections": "The squared distance example"
+        }
+      ]
+    },
+    {
+      "slug": "online-weight-curvature",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The second derivative on printed pages 124 and 125"
+      },
+      "notation": [
+        {
+          "term": "a",
+          "meaning": "Positive parameter for the curvature test."
+        },
+        {
+          "term": "A",
+          "meaning": "Exponential score on the line."
+        },
+        {
+          "term": "p",
+          "meaning": "First derivative of the loss on the line."
+        },
+        {
+          "term": "q",
+          "meaning": "Derivative of the directional slope."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the sign",
+        "kind": "The second derivative",
+        "steps": [
+          {
+            "title": "Compute the score",
+            "detail": "Evaluate at a finite loss.",
+            "math": "A(t)=e^{-a f(z(t))}",
+            "fallback": "The score stays strictly positive."
+          },
+          {
+            "title": "Differentiate once",
+            "detail": "Multiply by the derivative of the exponent.",
+            "math": "A'=-aAp",
+            "fallback": "A positive slope lowers the score when a is positive."
+          },
+          {
+            "title": "Differentiate again",
+            "detail": "Use both terms of the product rule.",
+            "math": "A''=aA(ap^2-q)",
+            "fallback": "The leading factor is positive for positive a."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.weight_rate_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_second_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.concave_on_unit_iff",
+        "BanditRL.OnlineLearning.ExpConcavity.weight_path_criterion"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exponential derivative",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "A'(t)=-aA(t)p(t)",
+          "fallback": "The derivative of the finite exponential score along the line equals its value times the derivative of the exponent.",
+          "plain": "The derivative of the finite exponential score along the line equals its value times the derivative of the exponent.",
+          "relationship": "Differentiate the restricted loss and apply the exponential chain rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a chord let the loss have directional slope p and directional curvature q. Multiply the loss by a negative constant and exponentiate. The score is strictly positive at each finite value.",
+            "assumptions": "Assume the loss is differentiable at the line point.",
+            "parameters": "Use any real parameter a.",
+            "guarantee": "The derivative of the finite exponential score along the line equals its value times the derivative of the exponent.",
+            "evaluation": "Why can the exponential factor be cancelled when testing the sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The derivative formula even holds at a zero or negative parameter."
+          }
+        },
+        {
+          "label": "Two terms from the product rule",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "(-aAp)'=aA(ap^2-q)",
+          "fallback": "The derivative of the stated rate is the difference between a squared-slope term and a curvature term, scaled by the parameter and score.",
+          "plain": "The derivative of the stated rate is the difference between a squared-slope term and a curvature term, scaled by the parameter and score.",
+          "relationship": "Substitute the derivatives of the score and the slope into the product rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a chord let the loss have directional slope p and directional curvature q. Multiply the loss by a negative constant and exponentiate. The score is strictly positive at each finite value.",
+            "assumptions": "Assume differentiability of both the loss and its gradient at the line point.",
+            "parameters": "Use any real a for this identity.",
+            "guarantee": "The derivative of the stated rate is the difference between a squared-slope term and a curvature term, scaled by the parameter and score.",
+            "evaluation": "Why can the exponential factor be cancelled when testing the sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "With differentiability along the line this gives the second derivative in the source calculation."
+          }
+        },
+        {
+          "label": "From a sign to concavity",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "G\\text{ concave}\\iff G''\\le0\\text{ on }(0,1)",
+          "fallback": "A scalar function is concave on the closed unit interval exactly when the derivative of its given first derivative is nonpositive throughout the open interval.",
+          "plain": "A scalar function is concave on the closed unit interval exactly when the derivative of its given first derivative is nonpositive throughout the open interval.",
+          "relationship": "Use the derivative of an antitone function in one direction and the second derivative test in the other.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a chord let the loss have directional slope p and directional curvature q. Multiply the loss by a negative constant and exponentiate. The score is strictly positive at each finite value.",
+            "assumptions": "Assume the specified first derivative on the closed interval and its derivative in the interior.",
+            "parameters": "No continuity of the second derivative is required.",
+            "guarantee": "A scalar function is concave on the closed unit interval exactly when the derivative of its given first derivative is nonpositive throughout the open interval.",
+            "evaluation": "Why can the exponential factor be cancelled when testing the sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "First derivatives at zero and one are two-sided in this result."
+          }
+        },
+        {
+          "label": "Test every feasible chord",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "A''(t)\\le0\\iff ap(t)^2\\le q(t)",
+          "fallback": "The finite exponential score is concave on the domain exactly when every chord satisfies the directional lower bound at all open parameter values.",
+          "plain": "The finite exponential score is concave on the domain exactly when every chord satisfies the directional lower bound at all open parameter values.",
+          "relationship": "Apply the scalar equivalence on each chord and cancel the positive factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a chord let the loss have directional slope p and directional curvature q. Multiply the loss by a negative constant and exponentiate. The score is strictly positive at each finite value.",
+            "assumptions": "Take a convex domain and a real loss with the loss and gradient differentiable at every feasible point.",
+            "parameters": "Use positive a and all parameters strictly between zero and one.",
+            "guarantee": "The finite exponential score is concave on the domain exactly when every chord satisfies the directional lower bound at all open parameter values.",
+            "evaluation": "Why can the exponential factor be cancelled when testing the sign?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison uses the direction of this chord only."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A squared loss on the unit interval",
+        "intro": "Use the real loss equal to the square of the input, on the chord from zero to one. Choose a equal to one half.",
+        "steps": [
+          {
+            "title": "Evaluate at the left endpoint",
+            "detail": "The slope there vanishes.",
+            "math": "p(0)=0,\\quad q(0)=2",
+            "fallback": "The score is locally curved down."
+          },
+          {
+            "title": "Move to the midpoint",
+            "detail": "The loss has slope one.",
+            "math": "ap(1/2)^2-q(1/2)=-3/2",
+            "fallback": "The second derivative is still negative."
+          },
+          {
+            "title": "Reach the right endpoint",
+            "detail": "The loss now has slope two.",
+            "math": "ap(1)^2-q(1)=0",
+            "fallback": "Equality can occur at the boundary."
+          }
+        ],
+        "takeaway": "For this example the sign is controlled by twice the square of the input minus two.",
+        "boundary": "When a = 0 the score is constant. Cancelling the factor a would lose this case."
+      },
+      "proof_bridge": {
+        "title": "Reduce concavity to the open interval",
+        "summary": "A differentiable concave score has a nonincreasing derivative. In the other direction, nonpositive second derivative on the open interval and continuity at the endpoints give concavity on the closed interval.",
+        "steps": [
+          {
+            "title": "Check monotonicity",
+            "detail": "For increasing parameters under concavity, slopes decrease weakly.",
+            "math": "u\\le v\\implies A'(v)\\le A'(u)",
+            "fallback": "Use derivatives at the endpoints too."
+          },
+          {
+            "title": "Move to the interior",
+            "detail": "An interior point has a full neighborhood in the interval.",
+            "math": "0<t<1\\implies A''(t)\\le0",
+            "fallback": "Here the derivative within the interval agrees with the ambient derivative."
+          },
+          {
+            "title": "Cancel the positive factor",
+            "detail": "Compare the remaining two terms.",
+            "math": "ap(t)^2\\le q(t)",
+            "fallback": "This is a test for each chord separately."
+          }
+        ],
+        "boundary": "The equivalence for open chords is a separate correction to the ambient test. It does not imply a lower bound in a direction missing from the domain."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "sections": "The Hessian calculation begins"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "The exponential transformation"
+        }
+      ]
+    },
+    {
+      "slug": "online-exp-hessian",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The sufficient direction of Theorem 7.35 on printed page 124"
+      },
+      "notation": [
+        {
+          "term": "F",
+          "meaning": "Extended loss, with negative infinity excluded everywhere."
+        },
+        {
+          "term": "f",
+          "meaning": "Real function agreeing with F on the feasible set."
+        },
+        {
+          "term": "u",
+          "meaning": "An arbitrary ambient direction."
+        },
+        {
+          "term": "H",
+          "meaning": "Derivative of the gradient."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the directional bound",
+        "kind": "Ambient sufficiency",
+        "steps": [
+          {
+            "title": "Choose a feasible displacement",
+            "detail": "Take the difference of two feasible points.",
+            "math": "u=y-x",
+            "fallback": "The all-direction bound includes this choice."
+          },
+          {
+            "title": "Select a point on the chord",
+            "detail": "Move by a fraction of the displacement.",
+            "math": "z=x+tu",
+            "fallback": "Convexity keeps this point in the set."
+          },
+          {
+            "title": "Apply the bound there",
+            "detail": "Pair the derivative of the gradient with u.",
+            "math": "a\\langle\\nabla f(z),u\\rangle^2\\le\\langle Hu,u\\rangle",
+            "fallback": "The sign criterion on this chord follows."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_chords",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_of_hessian",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_gradient",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_hessian"
+      ],
+      "source_theorems": [
+        {
+          "label": "Transfer the chord criterion",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "F|_V=f|_V,\\qquad ap^2\\le q",
+          "fallback": "For an extended loss with a real representative differentiable together with its gradient on the feasible set, exponential concavity is equivalent to the bound along each open chord.",
+          "plain": "For an extended loss with a real representative differentiable together with its gradient on the feasible set, exponential concavity is equivalent to the bound along each open chord.",
+          "relationship": "The transformed functions agree on the whole feasible set. Transfer concavity in both directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a convex feasible set and a positive parameter. On that set let the extended loss agree with a real function. Assume that the function and its gradient are differentiable there in the ambient space.",
+            "assumptions": "The domain is convex. The real function and its gradient are differentiable at every feasible point. Exclude negative infinity globally.",
+            "parameters": "Use a positive parameter and a representative agreeing at all feasible points.",
+            "guarantee": "For an extended loss with a real representative differentiable together with its gradient on the feasible set, exponential concavity is equivalent to the bound along each open chord.",
+            "evaluation": "Where can the extended loss take positive infinity in this argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This corrected equivalence uses the chord direction at each internal parameter value."
+          }
+        },
+        {
+          "label": "Sufficiency in Theorem 7.35",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "H\\succeq a\\nabla f\\nabla f^\\top",
+          "fallback": "If the ambient Hessian bound holds at each feasible point, the extended loss is exponentially concave on the convex domain.",
+          "plain": "If the ambient Hessian bound holds at each feasible point, the extended loss is exponentially concave on the convex domain.",
+          "relationship": "Insert the chord displacement in the bound and use the equivalence along chords.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a convex feasible set and a positive parameter. On that set let the extended loss agree with a real function. Assume that the function and its gradient are differentiable there in the ambient space.",
+            "assumptions": "Require the bound in every ambient direction and a finite representative on the set. Exclude negative infinity everywhere.",
+            "parameters": "Take a positive parameter. Only the sufficient direction is used.",
+            "guarantee": "If the ambient Hessian bound holds at each feasible point, the extended loss is exponentially concave on the convex domain.",
+            "evaluation": "Where can the extended loss take positive infinity in this argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The source assumes finiteness and twice differentiability on an open neighborhood. The proof uses ambient differentiability of a real representative and its gradient on the set."
+          }
+        },
+        {
+          "label": "Gradient of squared distance",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "\\nabla\\|x-y\\|^2=2(x-y)",
+          "fallback": "For any fixed target the gradient of the squared distance is twice the displacement.",
+          "plain": "For any fixed target the gradient of the squared distance is twice the displacement.",
+          "relationship": "Compose the derivative of squared norm with translation and identify its gradient.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a convex feasible set and a positive parameter. On that set let the extended loss agree with a real function. Assume that the function and its gradient are differentiable there in the ambient space.",
+            "assumptions": "Work in a finite-dimensional real inner product space.",
+            "parameters": "Choose any target and evaluation point.",
+            "guarantee": "For any fixed target the gradient of the squared distance is twice the displacement.",
+            "evaluation": "Where can the extended loss take positive infinity in this argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The norm is induced by the real inner product."
+          }
+        },
+        {
+          "label": "Hessian of squared distance",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "D\\nabla f_y(x)=2I",
+          "fallback": "The derivative of the gradient of squared distance is twice the identity at every point.",
+          "plain": "The derivative of the gradient of squared distance is twice the identity at every point.",
+          "relationship": "Use the gradient formula as a function identity, then differentiate the affine expression.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a convex feasible set and a positive parameter. On that set let the extended loss agree with a real function. Assume that the function and its gradient are differentiable there in the ambient space.",
+            "assumptions": "Fix a target in a finite-dimensional real inner product space.",
+            "parameters": "The derivative acts on every ambient direction.",
+            "guarantee": "The derivative of the gradient of squared distance is twice the identity at every point.",
+            "evaluation": "Where can the extended loss take positive infinity in this argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No factor of one half appears in this loss."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A loss that is infinite outside the domain",
+        "intro": "Take a function that vanishes on the unit interval and is positive infinity elsewhere. Use the constant zero real representative.",
+        "steps": [
+          {
+            "title": "Compare values",
+            "detail": "Within the interval both functions vanish.",
+            "math": "F(x)=f(x)=0",
+            "fallback": "The real representative is defined on the whole line."
+          },
+          {
+            "title": "Check the derivatives",
+            "detail": "The representative is constant.",
+            "math": "f'(x)=f''(x)=0",
+            "fallback": "All directional bounds hold with equality."
+          },
+          {
+            "title": "Compute the feasible score",
+            "detail": "Exponentiating zero gives one.",
+            "math": "e^{-af(x)}=1",
+            "fallback": "The values outside the interval do not enter the concavity inequality."
+          }
+        ],
+        "takeaway": "Only the feasible values of the extended loss enter the score comparison. Differentiation is applied to the real representative.",
+        "boundary": "An extension by positive infinity just outside the interval illustrates the more general transfer lemma. The printed theorem assumes finiteness in an open neighborhood."
+      },
+      "proof_bridge": {
+        "title": "From all directions to a concrete loss",
+        "summary": "Replace the extended score by the real one on the domain. Then use the chord criterion. Squared distance provides explicit derivatives for the next example.",
+        "steps": [
+          {
+            "title": "Transfer concavity",
+            "detail": "Equal scores on the domain give the same inequalities.",
+            "math": "F|_V=f|_V",
+            "fallback": "The exponential score at positive infinity remains defined."
+          },
+          {
+            "title": "Differentiate squared distance",
+            "detail": "Fix the target y before differentiating.",
+            "math": "\\nabla f_y(x)=2(x-y)",
+            "fallback": "The displacement points away from the target."
+          },
+          {
+            "title": "Differentiate the gradient",
+            "detail": "The translation disappears.",
+            "math": "D\\nabla f_y(x)=2I",
+            "fallback": "Every unit direction has curvature two."
+          }
+        ],
+        "boundary": "The ambient Hessian test is sufficient. The converse fails in general on a segment in the plane. The open-chord equivalence is a separate correction."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "Finite and infinite exponential scores"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "sections": "Squared distance on a ball"
+        }
+      ]
+    },
+    {
+      "slug": "online-square-exp",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 7.36 on printed page 125"
+      },
+      "notation": [
+        {
+          "term": "y",
+          "meaning": "Fixed target for one loss."
+        },
+        {
+          "term": "v",
+          "meaning": "Prediction minus target."
+        },
+        {
+          "term": "a",
+          "meaning": "Positive parameter of exponential concavity."
+        },
+        {
+          "term": "R",
+          "meaning": "Positive radius for the uniform estimate."
+        }
+      ],
+      "algorithm": {
+        "title": "From a chord to a uniform bound",
+        "kind": "Squared distance on a ball",
+        "steps": [
+          {
+            "title": "Aim at the target",
+            "detail": "This chord lies in the feasible domain.",
+            "math": "d=y-x",
+            "fallback": "Its sign disappears when the inner product is squared."
+          },
+          {
+            "title": "Approach the endpoint",
+            "detail": "Let the open parameter decrease to zero.",
+            "math": "2a\\|x-y\\|^4\\le\\|x-y\\|^2",
+            "fallback": "Continuity gives the limiting scalar inequality."
+          },
+          {
+            "title": "Separate equal points",
+            "detail": "For positive distance divide by its square.",
+            "math": "2a\\|x-y\\|^2\\le1",
+            "fallback": "When the distance is zero the conclusion is immediate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
+        "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_ball"
+      ],
+      "source_theorems": [
+        {
+          "label": "Necessity along the target chord",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "2a\\|x-y\\|^2\\le1",
+          "fallback": "If squared distance is exponentially concave and its target lies in the convex domain, every feasible point satisfies the distance bound.",
+          "plain": "If squared distance is exponentially concave and its target lies in the convex domain, every feasible point satisfies the distance bound.",
+          "relationship": "Let the open chord parameter tend to zero in the specialized curvature inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a target y in the convex feasible set. Use the full squared distance to that target as the loss. For a common parameter on a ball let both the prediction and the target lie in that ball.",
+            "assumptions": "Assume exponential concavity, a feasible target and a convex domain.",
+            "parameters": "Use positive a and any feasible prediction.",
+            "guarantee": "If squared distance is exponentially concave and its target lies in the convex domain, every feasible point satisfies the distance bound.",
+            "evaluation": "Why must the target be feasible for the necessity argument used here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Take the zero distance case before dividing."
+          }
+        },
+        {
+          "label": "Rank-one reduction",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "2avv^\\top\\preceq I\\iff 2a\\|v\\|^2\\le1",
+          "fallback": "The quadratic form bound in every direction is equivalent to a single norm bound.",
+          "plain": "The quadratic form bound in every direction is equivalent to a single norm bound.",
+          "relationship": "Test the displacement itself and use Cauchy–Schwarz for the converse.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a target y in the convex feasible set. Use the full squared distance to that target as the loss. For a common parameter on a ball let both the prediction and the target lie in that ball.",
+            "assumptions": "Use a real inner product and quantify over all ambient directions.",
+            "parameters": "Choose any vector and positive a.",
+            "guarantee": "The quadratic form bound in every direction is equivalent to a single norm bound.",
+            "evaluation": "Why must the target be feasible for the necessity argument used here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The zero vector satisfies both sides."
+          }
+        },
+        {
+          "label": "The fixed-target equivalence",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "2a\\langle x-y,u\\rangle^2\\le\\|u\\|^2",
+          "fallback": "For a fixed feasible target, squared distance is exponentially concave exactly when this bound holds at every feasible point in every direction.",
+          "plain": "For a fixed feasible target, squared distance is exponentially concave exactly when this bound holds at every feasible point in every direction.",
+          "relationship": "Use the chord argument for necessity. For sufficiency substitute the gradient and Hessian of squared distance.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a target y in the convex feasible set. Use the full squared distance to that target as the loss. For a common parameter on a ball let both the prediction and the target lie in that ball.",
+            "assumptions": "Take any convex domain containing the target.",
+            "parameters": "Use a positive parameter for the full squared distance.",
+            "guarantee": "For a fixed feasible target, squared distance is exponentially concave exactly when this bound holds at every feasible point in every direction.",
+            "evaluation": "Why must the target be feasible for the necessity argument used here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Applying this statement to each eligible target gives the uniform interpretation."
+          }
+        },
+        {
+          "label": "A parameter for the whole ball",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "a=\\frac1{8R^2}",
+          "fallback": "The same parameter works for squared distance to every target in the closed ball of positive radius.",
+          "plain": "The same parameter works for squared distance to every target in the closed ball of positive radius.",
+          "relationship": "Apply the triangle inequality and use the resulting diameter bound in the scalar condition.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix a target y in the convex feasible set. Use the full squared distance to that target as the loss. For a common parameter on a ball let both the prediction and the target lie in that ball.",
+            "assumptions": "Take a positive radius in a finite-dimensional real inner product space.",
+            "parameters": "Use the reciprocal of eight times the squared radius.",
+            "guarantee": "The same parameter works for squared distance to every target in the closed ball of positive radius.",
+            "evaluation": "Why must the target be feasible for the necessity argument used here?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both prediction and target are in the ball centered at zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Opposite points of a unit ball",
+        "intro": "Take the real interval from minus one to one. Put the target at the right endpoint and test at the left endpoint.",
+        "steps": [
+          {
+            "title": "Measure distance",
+            "detail": "The endpoints are two units apart.",
+            "math": "\\lvert -1-1\\rvert=2",
+            "fallback": "The squared distance is four."
+          },
+          {
+            "title": "Insert the common parameter",
+            "detail": "For a unit ball the formula gives one eighth.",
+            "math": "2\\cdot\\tfrac18\\cdot 4=1",
+            "fallback": "The bound is tight at this pair."
+          },
+          {
+            "title": "Move the target to zero",
+            "detail": "The new distance is one.",
+            "math": "2\\cdot\\tfrac18\\cdot 1=\\tfrac14",
+            "fallback": "The same parameter now has slack."
+          }
+        ],
+        "takeaway": "The bound depends on the distance to a fixed target. The diameter gives a single choice that covers every allowed target.",
+        "boundary": "For zero radius the displayed reciprocal is undefined in ordinary arithmetic. The positive radius hypothesis avoids using it."
+      },
+      "proof_bridge": {
+        "title": "Why the matrix condition is exact in this example",
+        "summary": "The chord toward the target gives the distance estimate. Cauchy–Schwarz then gives all other directions. Conversely, the matrix bound suffices by the Hessian calculation.",
+        "steps": [
+          {
+            "title": "Test a rank-one form",
+            "detail": "Use v itself as the direction.",
+            "math": "\\langle v,v\\rangle=\\|v\\|^2",
+            "fallback": "Treat the zero vector separately."
+          },
+          {
+            "title": "Control every direction",
+            "detail": "Square Cauchy–Schwarz.",
+            "math": "\\langle v,u\\rangle^2\\le\\|v\\|^2\\|u\\|^2",
+            "fallback": "Combine this with the scalar estimate."
+          },
+          {
+            "title": "Use the diameter",
+            "detail": "Any two eligible points are at most twice the radius apart.",
+            "math": "a=\\frac{1}{2(2R)^2}",
+            "fallback": "This value works simultaneously for all targets in the ball."
+          }
+        ],
+        "boundary": "The common parameter is proved valid for positive radius. No optimality claim is part of the result. The fixed-target equivalence uses membership of the target in the convex domain."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "sections": "The ambient sufficient condition"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "The definition of exponential concavity"
+        }
+      ]
     }
   ]
 }
