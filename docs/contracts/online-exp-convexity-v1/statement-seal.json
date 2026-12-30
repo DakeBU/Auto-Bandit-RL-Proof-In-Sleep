@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Proposition 7.34 on printed page 124, printed p. 124 / PDF p. 136",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=136"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "An extended loss on a real vector space is exponentially concave on a convex set. Use real heights over that set and allow the loss to take positive infinity.",
+    "The exponential of a negative multiple is decreasing and convex. The weight of the loss is concave. A real height lets us put the two comparisons together."
+  ],
+  "representation": [
+    "The argument gives convexity on the specified set. A separate specialization uses the entire space for the global conclusion.",
+    "A finite chord of the epigraph stays over points of finite loss, without a separate assumption on the effective domain."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.exp_weight_height_iff": {
+      "header": "theorem exp_weight_height_iff {a : ℝ} (ha : 0 < a) {z : EReal} (hb : z ≠ ⊥) (t : ℝ) :\n    z ≤ (t : EReal) ↔ Real.exp (-a*t) ≤ expWeight a z",
+      "sha256": "ecd5b0dd94a0e2f02de91f7418de54f69d42f61f4a74877d8fa4a2b551d1c3b4"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_epigraph": {
+      "header": "theorem exp_concave_epigraph {E : Type*} [AddCommGroup E] [Module ℝ E] {a : ℝ} {V : Set E} {f : E → EReal} (hf : IsExpConcaveOn V a f) :\n    Convex ℝ ((V ×ˢ (Set.univ : Set ℝ)) ∩ realEpigraph f)",
+      "sha256": "6547fb753acddc40564e2d38a456898bd098b6df5d62a2148be1bb71eb3c10a0"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_finite": {
+      "header": "theorem exp_concave_finite {E : Type*} [AddCommGroup E] [Module ℝ E] {a : ℝ} {V : Set E} {f : E → EReal} (hf : IsExpConcaveOn V a f) :\n    ConvexOn ℝ (V ∩ effectiveDomain f) (fun x => (f x).toReal)",
+      "sha256": "ed7ab3e14e2fa24861ce038af13ba223a3ebe02f40b0b7954f027a65a8fb3926"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_global": {
+      "header": "theorem exp_concave_global {E : Type*} [AddCommGroup E] [Module ℝ E] {a : ℝ} {f : E → EReal} (hf : IsExpConcaveOn Set.univ a f) :\n    IsConvexExtended f",
+      "sha256": "87b1c1a576e3581c2d4a349e596307a028db7627c787d933fbd9185dddcc4b7d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExpConvexity.lean": "98a358e5f0008cd71b3c29ec2923772cf2c52529e581d7b178c9980d05f05942"
+  },
+  "blind_packet_sha256": "ff4605a7541c6397901f0e346b21f4ff7ed1a02042369fc442379f3a78505999",
+  "packet_digests": [
+    "ff4605a7541c6397901f0e346b21f4ff7ed1a02042369fc442379f3a78505999"
+  ],
+  "reviewed_statement": "theorem exp_weight_height_iff {a : ℝ} (ha : 0 < a) {z : EReal} (hb : z ≠ ⊥) (t : ℝ) :\n    z ≤ (t : EReal) ↔ Real.exp (-a*t) ≤ expWeight a z\n\ntheorem exp_concave_epigraph {E : Type*} [AddCommGroup E] [Module ℝ E] {a : ℝ} {V : Set E} {f : E → EReal} (hf : IsExpConcaveOn V a f) :\n    Convex ℝ ((V ×ˢ (Set.univ : Set ℝ)) ∩ realEpigraph f)\n\ntheorem exp_concave_finite {E : Type*} [AddCommGroup E] [Module ℝ E] {a : ℝ} {V : Set E} {f : E → EReal} (hf : IsExpConcaveOn V a f) :\n    ConvexOn ℝ (V ∩ effectiveDomain f) (fun x => (f x).toReal)\n\ntheorem exp_concave_global {E : Type*} [AddCommGroup E] [Module ℝ E] {a : ℝ} {f : E → EReal} (hf : IsExpConcaveOn Set.univ a f) :\n    IsConvexExtended f",
+  "correspondence": "If the loss is infinite at every point of the set, the restricted epigraph is empty and convex."
+}

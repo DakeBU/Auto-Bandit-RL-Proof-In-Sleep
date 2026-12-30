@@ -205527,6 +205527,914 @@
           "sections": "Regret for quadratic models"
         }
       ]
+    },
+    {
+      "slug": "online-newton-comparison",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 7.30 on printed page 123, with Equation (7.12) on page 122"
+      },
+      "notation": [
+        {
+          "term": "q",
+          "meaning": "The loss that squares its input."
+        },
+        {
+          "term": "x",
+          "meaning": "Base point of the model."
+        },
+        {
+          "term": "y",
+          "meaning": "Comparison point."
+        },
+        {
+          "term": "s",
+          "meaning": "Slope times the signed displacement."
+        }
+      ],
+      "algorithm": {
+        "title": "Compute both quadratic coefficients",
+        "kind": "Two notions of curvature",
+        "steps": [
+          {
+            "title": "Differentiate the loss",
+            "detail": "One derivative gives the slope.",
+            "math": "q'(x)=2x",
+            "fallback": "The slope is zero at the origin."
+          },
+          {
+            "title": "Construct the increment",
+            "detail": "In one dimension the outer product is a square.",
+            "math": "A(x)=\\tfrac12(2x)^2",
+            "fallback": "The model coefficient is one half."
+          },
+          {
+            "title": "Differentiate again",
+            "detail": "The change in the slope is constant.",
+            "math": "q''(x)=2",
+            "fallback": "The second derivative remains positive at the minimizer."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.ons_square_slope",
+        "BanditRL.OnlineLearning.ExpConcavity.ons_square_model",
+        "BanditRL.OnlineLearning.ExpConcavity.ons_square_curvature",
+        "BanditRL.OnlineLearning.ExpConcavity.ons_increment_ne_hessian"
+      ],
+      "source_theorems": [
+        {
+          "label": "Slope of the square",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "q'(x)=2x",
+          "fallback": "The derivative of the square loss equals twice the base point.",
+          "plain": "The derivative of the square loss equals twice the base point.",
+          "relationship": "Differentiate the real power of degree two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider the square loss on the real line. Use its ordinary derivative at a point in the interval [-1,1], and set the model coefficient to one half.",
+            "assumptions": "Use the ordinary derivative on the real line.",
+            "parameters": "Choose any real x.",
+            "guarantee": "The derivative of the square loss equals twice the base point.",
+            "evaluation": "What happens to the quadratic correction at a point with zero slope?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The derivative is taken on the whole line."
+          }
+        },
+        {
+          "label": "Directional estimate",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "q(x)-q(y)\\le s-\\tfrac14s^2",
+          "fallback": "The directional inequality holds for every real comparator when the base point lies between minus one and one.",
+          "plain": "The directional inequality holds for every real comparator when the base point lies between minus one and one.",
+          "relationship": "Factor the difference and use the bound on the base point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider the square loss on the real line. Use its ordinary derivative at a point in the interval [-1,1], and set the model coefficient to one half.",
+            "assumptions": "Require the absolute value of x to be at most one.",
+            "parameters": "Take the coefficient one half and any real y.",
+            "guarantee": "The directional inequality holds for every real comparator when the base point lies between minus one and one.",
+            "evaluation": "What happens to the quadratic correction at a point with zero slope?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inequality uses the ordinary derivative."
+          }
+        },
+        {
+          "label": "Second derivative at zero",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "q''(0)=2",
+          "fallback": "At zero the square loss has second derivative two.",
+          "plain": "At zero the square loss has second derivative two.",
+          "relationship": "Differentiate the linear slope.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider the square loss on the real line. Use its ordinary derivative at a point in the interval [-1,1], and set the model coefficient to one half.",
+            "assumptions": "Use the ordinary second derivative of the square function.",
+            "parameters": "Evaluate at zero.",
+            "guarantee": "At zero the square loss has second derivative two.",
+            "evaluation": "What happens to the quadratic correction at a point with zero slope?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss is defined on the whole real line."
+          }
+        },
+        {
+          "label": "The two values differ",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "A(0)=0\\ne q''(0)",
+          "fallback": "The sole entry of the online Newton increment is zero at the origin, while the second derivative is two.",
+          "plain": "The sole entry of the online Newton increment is zero at the origin, while the second derivative is two.",
+          "relationship": "Use the entry of the gradient outer product and the computed curvature.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider the square loss on the real line. Use its ordinary derivative at a point in the interval [-1,1], and set the model coefficient to one half.",
+            "assumptions": "Use the derivative at zero as the only coordinate of the slope.",
+            "parameters": "Take the quadratic coefficient one half.",
+            "guarantee": "The sole entry of the online Newton increment is zero at the origin, while the second derivative is two.",
+            "evaluation": "What happens to the quadratic correction at a point with zero slope?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is one example of the distinction discussed in the remark."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A step from zero to one",
+        "intro": "Use zero as the base point and compare it with one. The loss increases by one.",
+        "steps": [
+          {
+            "title": "Read the slope",
+            "detail": "The loss has a minimum at the origin.",
+            "math": "s=2(0)(0-1)=0",
+            "fallback": "Both terms in the model vanish."
+          },
+          {
+            "title": "Compare the two sides",
+            "detail": "The directional estimate is valid.",
+            "math": "q(0)-q(1)=-1\\le 0",
+            "fallback": "It allows slack at this point."
+          },
+          {
+            "title": "Compare the curvatures",
+            "detail": "The matrix increment has just one entry.",
+            "math": "A(0)=0\\ne 2=q''(0)",
+            "fallback": "The example separates the two quantities."
+          }
+        ],
+        "takeaway": "A valid lower model can be flat at a point where the loss bends upward.",
+        "boundary": "At either endpoint the two coefficients agree. The example only rules out an identity that would hold everywhere."
+      },
+      "proof_bridge": {
+        "title": "Where the slack comes from",
+        "summary": "Subtract the loss difference from the directional bound. The remainder factors into two nonnegative terms.",
+        "steps": [
+          {
+            "title": "Use the derivative",
+            "detail": "Write the signed first-order term as a single number.",
+            "math": "s=2x(x-y)",
+            "fallback": "The correction equals one quarter of its square."
+          },
+          {
+            "title": "Expand the squares",
+            "detail": "Subtract the actual loss difference.",
+            "math": "s-\\tfrac14s^2-x^2+y^2=(1-x^2)(x-y)^2",
+            "fallback": "The comparator can be any real number."
+          },
+          {
+            "title": "Use the interval",
+            "detail": "Only the base point needs a bound.",
+            "math": "|x|\\le1\\implies 1-x^2\\ge0",
+            "fallback": "The remaining factor is a square."
+          }
+        ],
+        "boundary": "This example uses the ambient derivative. Equation (7.12) in the general algorithm quantifies over all admissible slopes."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 122 / PDF p. 134",
+          "pdf_page": 134,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=134",
+          "sections": "The online Newton step and its directional condition"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 121 / PDF p. 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "sections": "Matrix models of local curvature"
+        }
+      ]
+    },
+    {
+      "slug": "online-exp-concavity",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 123 / PDF p. 135",
+        "pdf_page": 135,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Definition 7.31 and the positive infinity convention on printed page 123"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Set on which the inequality is tested."
+        },
+        {
+          "term": "α",
+          "meaning": "Positive parameter."
+        },
+        {
+          "term": "f",
+          "meaning": "Extended loss with no value of negative infinity."
+        },
+        {
+          "term": "w",
+          "meaning": "Exponential weight of the loss."
+        }
+      ],
+      "algorithm": {
+        "title": "Test a chord of the transformed loss",
+        "kind": "Exponential concavity",
+        "steps": [
+          {
+            "title": "Evaluate each endpoint",
+            "detail": "Exponentiate a finite loss with a negative coefficient.",
+            "math": "w(x)=e^{-\\alpha f(x)}",
+            "fallback": "For infinite loss use zero directly."
+          },
+          {
+            "title": "Mix the endpoints",
+            "detail": "Use nonnegative weights whose sum is one.",
+            "math": "z=ux+vy",
+            "fallback": "Convexity places z in the set."
+          },
+          {
+            "title": "Compare the weights",
+            "detail": "The value at the mixture must dominate the chord.",
+            "math": "w(z)\\ge u w(x)+v w(y)",
+            "fallback": "Check this for all admissible chords."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_top",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_real",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_nonneg",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_iff"
+      ],
+      "source_theorems": [
+        {
+          "label": "Infinite loss",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "W_\\alpha(+\\infty)=0",
+          "fallback": "Positive infinity receives zero weight.",
+          "plain": "Positive infinity receives zero weight.",
+          "relationship": "Evaluate the exceptional branch first.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a loss on a real vector space with values in the reals or positive infinity. Fix a convex set and a positive parameter.",
+            "assumptions": "Take the extended input positive infinity.",
+            "parameters": "The convention holds for any real scale.",
+            "guarantee": "Positive infinity receives zero weight.",
+            "evaluation": "If one endpoint has positive weight and the other has weight zero, what does concavity require at the midpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This convention belongs to the definition."
+          }
+        },
+        {
+          "label": "Finite loss",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "W_\\alpha(r)=e^{-\\alpha r}",
+          "fallback": "Every real input has its usual exponential weight.",
+          "plain": "Every real input has its usual exponential weight.",
+          "relationship": "Recover the real number after embedding it into the extended reals.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a loss on a real vector space with values in the reals or positive infinity. Fix a convex set and a positive parameter.",
+            "assumptions": "Choose a finite real input r.",
+            "parameters": "The scale can be any real number.",
+            "guarantee": "Every real input has its usual exponential weight.",
+            "evaluation": "If one endpoint has positive weight and the other has weight zero, what does concavity require at the midpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula is for finite inputs."
+          }
+        },
+        {
+          "label": "Nonnegative weights",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "0\\le W_\\alpha(z)",
+          "fallback": "The transformed value is always nonnegative.",
+          "plain": "The transformed value is always nonnegative.",
+          "relationship": "Split off positive infinity and use positivity of the real exponential on the other branch.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a loss on a real vector space with values in the reals or positive infinity. Fix a convex set and a positive parameter.",
+            "assumptions": "Take any extended input to the helper function.",
+            "parameters": "Choose any real scale.",
+            "guarantee": "The transformed value is always nonnegative.",
+            "evaluation": "If one endpoint has positive weight and the other has weight zero, what does concavity require at the midpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The admissible loss itself never takes negative infinity."
+          }
+        },
+        {
+          "label": "The chord condition",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "w(ux+vy)\\ge u w(x)+v w(y)",
+          "fallback": "With a positive scale and no negative infinity, exponential concavity is equivalent to convexity of the testing set together with the chord condition.",
+          "plain": "With a positive scale and no negative infinity, exponential concavity is equivalent to convexity of the testing set together with the chord condition.",
+          "relationship": "Expand concavity into its set and inequality components.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a loss on a real vector space with values in the reals or positive infinity. Fix a convex set and a positive parameter.",
+            "assumptions": "Test every pair of points in the set. Exclude negative infinity globally.",
+            "parameters": "Use a positive scale and nonnegative weights summing to one.",
+            "guarantee": "With a positive scale and no negative infinity, exponential concavity is equivalent to convexity of the testing set together with the chord condition.",
+            "evaluation": "If one endpoint has positive weight and the other has weight zero, what does concavity require at the midpoint?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equivalence includes zero weights and permits the empty set."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A finite midpoint next to an infinite endpoint",
+        "intro": "On the interval from zero to one take the negative logarithm away from zero and assign positive infinity at zero. Use parameter one.",
+        "steps": [
+          {
+            "title": "Start at zero",
+            "detail": "The convention fixes the first weight.",
+            "math": "f(0)=+\\infty,\\quad w(0)=0",
+            "fallback": "The transformed function is defined here."
+          },
+          {
+            "title": "Evaluate the other endpoint",
+            "detail": "At one the loss is zero.",
+            "math": "f(1)=0,\\quad w(1)=1",
+            "fallback": "The average weight is one half."
+          },
+          {
+            "title": "Check the midpoint",
+            "detail": "Its loss is the logarithm of two.",
+            "math": "w(1/2)=e^{-\\log 2}=1/2",
+            "fallback": "Here the chord bound is exact."
+          }
+        ],
+        "takeaway": "In this example the transformed function is the identity on the closed interval, including the endpoint where the loss diverges.",
+        "boundary": "A loss that is infinite everywhere has zero weight everywhere. Its effective domain is empty and the definition still applies."
+      },
+      "proof_bridge": {
+        "title": "Keep the positive infinity branch separate",
+        "summary": "The Lean definition first tests for positive infinity. On any permitted finite value the real projection then recovers the original number.",
+        "steps": [
+          {
+            "title": "Separate the infinite value",
+            "detail": "Applying the real projection too early would lose information.",
+            "math": "W_\\alpha(+\\infty)=0",
+            "fallback": "This case is resolved before exponentiation."
+          },
+          {
+            "title": "Recover finite inputs",
+            "detail": "The real projection of an embedded real is the same real.",
+            "math": "W_\\alpha(r)=e^{-\\alpha r}",
+            "fallback": "This number is strictly positive."
+          },
+          {
+            "title": "Unpack concavity",
+            "detail": "Include convexity of the testing set and the chord inequality.",
+            "math": "u,v\\ge0,\\quad u+v=1",
+            "fallback": "Either coefficient can vanish."
+          }
+        ],
+        "boundary": "The helper weight is total on extended reals. The main definition excludes negative infinity everywhere, so that extra value has no role."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=21",
+          "sections": "Convex sets and the effective domain"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 10 / PDF p. 22",
+          "pdf_page": 22,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=22",
+          "sections": "The real-height epigraph"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "sections": "Parameter changes and affine maps"
+        }
+      ]
+    },
+    {
+      "slug": "online-exp-concavity-rules",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Propositions 7.32 and 7.33 on printed pages 123 and 124"
+      },
+      "notation": [
+        {
+          "term": "α",
+          "meaning": "Original positive scale."
+        },
+        {
+          "term": "β",
+          "meaning": "Smaller positive scale."
+        },
+        {
+          "term": "r",
+          "meaning": "Ratio of the two scales."
+        },
+        {
+          "term": "g",
+          "meaning": "Affine change of variables."
+        }
+      ],
+      "algorithm": {
+        "title": "Change the scale without taking a logarithm",
+        "kind": "Smaller parameters and affine maps",
+        "steps": [
+          {
+            "title": "Choose a power",
+            "detail": "Divide the new scale by the old one.",
+            "math": "r=\\beta/\\alpha\\in(0,1)",
+            "fallback": "Both scales are positive."
+          },
+          {
+            "title": "Raise the original weight",
+            "detail": "The power law includes the zero endpoint.",
+            "math": "W_\\beta(z)=W_\\alpha(z)^r",
+            "fallback": "No division by the weight occurs."
+          },
+          {
+            "title": "Transport a chord",
+            "detail": "An affine map respects weighted means.",
+            "math": "g(ux+vy)=u g(x)+v g(y)",
+            "fallback": "The weights must sum to one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_power",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_smaller",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_affine",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_linear_shift"
+      ],
+      "source_theorems": [
+        {
+          "label": "The power identity",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "W_\\beta(z)=W_\\alpha(z)^{\\beta/\\alpha}",
+          "fallback": "A change between positive parameters is a power of the original weight.",
+          "plain": "A change between positive parameters is a power of the original weight.",
+          "relationship": "Use the product rule for the exponential, and evaluate zero to a positive power separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A loss without negative infinity is exponentially concave on a convex set. The transformed weight may vanish.",
+            "assumptions": "Take any extended input to the weight function.",
+            "parameters": "Take two positive parameters.",
+            "guarantee": "A change between positive parameters is a power of the original weight.",
+            "evaluation": "Why does a point with zero weight cause no problem for a smaller positive parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity by itself allows either parameter to be larger."
+          }
+        },
+        {
+          "label": "A smaller parameter",
+          "pages": "printed 123 / PDF 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "math": "0<\\beta<\\alpha,\\quad w_\\beta=w_\\alpha^{\\beta/\\alpha}",
+          "fallback": "Every strictly smaller positive parameter also works on the original set.",
+          "plain": "Every strictly smaller positive parameter also works on the original set.",
+          "relationship": "Apply an increasing concave power to the nonnegative weight.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A loss without negative infinity is exponentially concave on a convex set. The transformed weight may vanish.",
+            "assumptions": "Assume exponential concavity at the original positive scale.",
+            "parameters": "Choose a positive scale strictly below the original one.",
+            "guarantee": "Every strictly smaller positive parameter also works on the original set.",
+            "evaluation": "Why does a point with zero weight cause no problem for a smaller positive parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An infinite loss has zero weight at both scales."
+          }
+        },
+        {
+          "label": "Affine pullback",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "g^{-1}(V)=\\{x:g(x)\\in V\\}",
+          "fallback": "Composition with any affine map preserves exponential concavity on the preimage.",
+          "plain": "Composition with any affine map preserves exponential concavity on the preimage.",
+          "relationship": "Use concavity under affine composition and the global exclusion of negative infinity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A loss without negative infinity is exponentially concave on a convex set. The transformed weight may vanish.",
+            "assumptions": "Use a real affine map into the domain of the loss.",
+            "parameters": "Keep the original positive scale.",
+            "guarantee": "Composition with any affine map preserves exponential concavity on the preimage.",
+            "evaluation": "Why does a point with zero weight cause no problem for a smaller positive parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This formulation allows general real vector spaces."
+          }
+        },
+        {
+          "label": "Linear map and translation",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "h(x)=f(Ax+u),\\quad Ax+u\\in V",
+          "fallback": "The shifted linear composition is exponentially concave on the full preimage with the same parameter.",
+          "plain": "The shifted linear composition is exponentially concave on the full preimage with the same parameter.",
+          "relationship": "Package the linear part and translation as an affine map.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A loss without negative infinity is exponentially concave on a convex set. The transformed weight may vanish.",
+            "assumptions": "Take a real linear map and a shift in its target space.",
+            "parameters": "Keep the same positive parameter.",
+            "guarantee": "The shifted linear composition is exponentially concave on the full preimage with the same parameter.",
+            "evaluation": "Why does a point with zero weight cause no problem for a smaller positive parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes rectangular matrices without any rank condition."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Taking the square root of a weight",
+        "intro": "Use a loss equal to minus one half of the logarithm on the unit interval away from zero, with infinite loss at zero.",
+        "steps": [
+          {
+            "title": "Evaluate at scale two",
+            "detail": "The original weight is linear.",
+            "math": "W_2(f(x))=x",
+            "fallback": "This includes zero by convention."
+          },
+          {
+            "title": "Reduce to scale one",
+            "detail": "The exponent is one half.",
+            "math": "W_1(f(x))=\\sqrt{x}",
+            "fallback": "The square root is concave on this interval."
+          },
+          {
+            "title": "Change coordinates",
+            "detail": "Use the map that takes a point to its complement.",
+            "math": "W_1(f(1-y))=\\sqrt{1-y}",
+            "fallback": "The preimage of the unit interval is itself."
+          }
+        ],
+        "takeaway": "A smaller scale changes the graph of the weight. An affine change of variables transports the set where its concavity was established.",
+        "boundary": "The preimage may be empty, and a rectangular matrix need not be injective or surjective."
+      },
+      "proof_bridge": {
+        "title": "One monotone function and two concave inequalities",
+        "summary": "The original weight is nonnegative and concave. The power with exponent between zero and one preserves order and is itself concave on the nonnegative axis.",
+        "steps": [
+          {
+            "title": "Start with the original chord",
+            "detail": "Write w for the original weight and z for the mixture.",
+            "math": "w(z)\\ge u w(x)+v w(y)",
+            "fallback": "Both weights on the right are nonnegative."
+          },
+          {
+            "title": "Apply monotonicity",
+            "detail": "Raise both sides to the power r.",
+            "math": "w(z)^r\\ge (u w(x)+v w(y))^r",
+            "fallback": "The base stays nonnegative."
+          },
+          {
+            "title": "Apply concavity of the power",
+            "detail": "Bound the last expression from below.",
+            "math": "(u p+v q)^r\\ge u p^r+v q^r",
+            "fallback": "Use the two endpoint weights for p and q."
+          }
+        ],
+        "boundary": "The scale argument gives a decrease. Increasing the scale can destroy concavity even for a linear weight."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "The definition and parameter comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=21",
+          "sections": "The convex set convention"
+        }
+      ]
+    },
+    {
+      "slug": "online-exp-convexity",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Proposition 7.34 on printed page 124"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "The original convex set."
+        },
+        {
+          "term": "r, s",
+          "meaning": "Two finite heights."
+        },
+        {
+          "term": "w",
+          "meaning": "Weight of the loss at a point."
+        },
+        {
+          "term": "D",
+          "meaning": "Points with loss strictly below positive infinity."
+        }
+      ],
+      "algorithm": {
+        "title": "Check an epigraph segment",
+        "kind": "From weights back to losses",
+        "steps": [
+          {
+            "title": "Select two points",
+            "detail": "Each real height bounds the corresponding loss.",
+            "math": "f(x)\\le r,\\qquad f(y)\\le s",
+            "fallback": "Both endpoint losses must be finite."
+          },
+          {
+            "title": "Mix positions and heights",
+            "detail": "Use nonnegative weights summing to one.",
+            "math": "z=ux+vy,\\qquad t=ur+vs",
+            "fallback": "The position z belongs to V."
+          },
+          {
+            "title": "Test the new height",
+            "detail": "A positive exponential threshold tests membership.",
+            "math": "e^{-\\alpha t}\\le w(z)",
+            "fallback": "This forces the new loss to be finite and at most t."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_height_iff",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_epigraph",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_finite",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_global"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite height test",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "z\\le t\\iff e^{-\\alpha t}\\le W_\\alpha(z)",
+          "fallback": "A real height dominates the extended input precisely when its exponential is at most the input weight.",
+          "plain": "A real height dominates the extended input precisely when its exponential is at most the input weight.",
+          "relationship": "At positive infinity the right side fails by strict positivity. For a finite input use the order of the exponential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An extended loss on a real vector space is exponentially concave on a convex set. Use real heights over that set and allow the loss to take positive infinity.",
+            "assumptions": "Use an extended input other than negative infinity and a finite height.",
+            "parameters": "Take a positive scale.",
+            "guarantee": "A real height dominates the extended input precisely when its exponential is at most the input weight.",
+            "evaluation": "Why can an infinite loss never occur beneath a finite epigraph height?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The input cannot be negative infinity."
+          }
+        },
+        {
+          "label": "Convexity on the given set",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "\\{(x,t):x\\in V,\\ f(x)\\le t\\}\\ \\text{is convex}",
+          "fallback": "The epigraph with real heights restricted to the original set is convex.",
+          "plain": "The epigraph with real heights restricted to the original set is convex.",
+          "relationship": "Mix two real heights and apply exponential convexity, then concavity of the weight.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "An extended loss on a real vector space is exponentially concave on a convex set. Use real heights over that set and allow the loss to take positive infinity.",
+            "assumptions": "Assume exponential concavity on the specified set.",
+            "parameters": "Use the same positive parameter throughout.",
+            "guarantee": "The epigraph with real heights restricted to the original set is convex.",
+            "evaluation": "Why can an infinite loss never occur beneath a finite epigraph height?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Real heights exclude points with infinite loss and handle an empty effective domain."
+          }
+        },
+        {
+          "label": "Real convexity on the finite part",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "D=\\{x:f(x)<+\\infty\\}",
+          "fallback": "The real projection of the loss is convex on the intersection of the given set with its effective domain.",
+          "plain": "The real projection of the loss is convex on the intersection of the given set with its effective domain.",
+          "relationship": "Rewrite the epigraph using real heights and apply the epigraph characterization of convexity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An extended loss on a real vector space is exponentially concave on a convex set. Use real heights over that set and allow the loss to take positive infinity.",
+            "assumptions": "Take the intersection with the effective domain.",
+            "parameters": "Keep the positive scale from the exponential concavity hypothesis.",
+            "guarantee": "The real projection of the loss is convex on the intersection of the given set with its effective domain.",
+            "evaluation": "Why can an infinite loss never occur beneath a finite epigraph height?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only project the loss to real numbers where it is finite."
+          }
+        },
+        {
+          "label": "Global extended convexity",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "V=E\\implies\\operatorname{epi}(f)\\ \\text{is convex}",
+          "fallback": "If exponential concavity holds on the whole space, the full real-height epigraph is convex.",
+          "plain": "If exponential concavity holds on the whole space, the full real-height epigraph is convex.",
+          "relationship": "Remove the restriction to the whole space from the epigraph result.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An extended loss on a real vector space is exponentially concave on a convex set. Use real heights over that set and allow the loss to take positive infinity.",
+            "assumptions": "Assume exponential concavity globally.",
+            "parameters": "Use any positive scale for which that assumption holds.",
+            "guarantee": "If exponential concavity holds on the whole space, the full real-height epigraph is convex.",
+            "evaluation": "Why can an infinite loss never occur beneath a finite epigraph height?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The conclusion does not require a point with finite loss."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A chord of the negative logarithm",
+        "intro": "On the unit interval take the negative logarithm with infinite loss at zero. At scale one its weight is the identity.",
+        "steps": [
+          {
+            "title": "Choose finite endpoints",
+            "detail": "Use one quarter and one as the two positions.",
+            "math": "r=\\log4,\\qquad s=0",
+            "fallback": "The heights equal the two endpoint losses."
+          },
+          {
+            "title": "Form the midpoint",
+            "detail": "Average the positions and their heights.",
+            "math": "z=5/8,\\qquad t=\\log2",
+            "fallback": "The exponential threshold equals one half."
+          },
+          {
+            "title": "Compare with the weight",
+            "detail": "At the midpoint the weight is five eighths.",
+            "math": "1/2\\le5/8\\implies f(z)\\le\\log2",
+            "fallback": "There is no finite epigraph height available at zero."
+          }
+        ],
+        "takeaway": "A finite chord of the epigraph stays over points of finite loss, without a separate assumption on the effective domain.",
+        "boundary": "If the loss is infinite at every point of the set, the restricted epigraph is empty and convex."
+      },
+      "proof_bridge": {
+        "title": "Two inequalities in opposite transformations",
+        "summary": "The exponential of a negative multiple is decreasing and convex. The weight of the loss is concave. A real height lets us put the two comparisons together.",
+        "steps": [
+          {
+            "title": "Use convexity of the exponential",
+            "detail": "The exponential of the mixed height lies below the chord.",
+            "math": "e^{-\\alpha t}\\le u e^{-\\alpha r}+v e^{-\\alpha s}",
+            "fallback": "This is the exponential form of the weighted arithmetic and geometric mean inequality."
+          },
+          {
+            "title": "Use the endpoint bounds",
+            "detail": "The transform is decreasing for a positive parameter.",
+            "math": "e^{-\\alpha r}\\le w(x),\\qquad e^{-\\alpha s}\\le w(y)",
+            "fallback": "Multiplication by either mixing coefficient preserves the inequalities."
+          },
+          {
+            "title": "Use concavity of the weight",
+            "detail": "Now compare with the mixed position.",
+            "math": "u w(x)+v w(y)\\le w(z)",
+            "fallback": "The threshold test yields the required upper bound on the loss."
+          }
+        ],
+        "boundary": "The argument gives convexity on the specified set. A separate specialization uses the entire space for the global conclusion."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=21",
+          "sections": "The effective domain"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 10 / PDF p. 22",
+          "pdf_page": 22,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=22",
+          "sections": "The real-height epigraph"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "The exponential transform"
+        }
+      ]
     }
   ]
 }

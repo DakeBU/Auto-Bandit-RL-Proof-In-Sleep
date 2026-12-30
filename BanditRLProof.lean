@@ -1804,3 +1804,7 @@ import BanditRLProof.OnlineSlopeTrace
 import BanditRLProof.OnlineSpectralMean
 import BanditRLProof.OnlineSlopeDimension
 import BanditRLProof.OnlineONSRegret
+import BanditRLProof.OnlineNewtonComparison
+import BanditRLProof.OnlineExpConcavity
+import BanditRLProof.OnlineExpConcavityRules
+import BanditRLProof.OnlineExpConvexity

@@ -70097,6 +70097,302 @@
         "BanditRL.OnlineLearning.Leader.algorithm_7_6",
         "BanditRL.OnlineLearning.Leader.ons_dimension_regret"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.ons_square_slope",
+      "title": "Slope of the square",
+      "chapter": "online-newton-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative of the square loss equals twice the base point.",
+      "math": "q'(x)=2x",
+      "intuition": "Differentiate the real power of degree two.",
+      "why": "The online Newton increment vanishes at zero. The second derivative of the same loss is two everywhere. The directional lower bound can hold even when these two quantities differ.",
+      "position": "Slope of the square",
+      "proof_idea": "Differentiate the real power of degree two.",
+      "lean_notes": "The derivative is taken on the whole line.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.ons_square_model",
+      "title": "Directional estimate",
+      "chapter": "online-newton-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The directional inequality holds for every real comparator when the base point lies between minus one and one.",
+      "math": "q(x)-q(y)\\le s-\\tfrac14s^2",
+      "intuition": "Factor the difference and use the bound on the base point.",
+      "why": "The online Newton increment vanishes at zero. The second derivative of the same loss is two everywhere. The directional lower bound can hold even when these two quantities differ.",
+      "position": "Directional estimate",
+      "proof_idea": "Factor the difference and use the bound on the base point.",
+      "lean_notes": "The inequality uses the ordinary derivative.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.ons_square_slope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.ons_square_curvature",
+      "title": "Second derivative at zero",
+      "chapter": "online-newton-comparison",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At zero the square loss has second derivative two.",
+      "math": "q''(0)=2",
+      "intuition": "Differentiate the linear slope.",
+      "why": "The online Newton increment vanishes at zero. The second derivative of the same loss is two everywhere. The directional lower bound can hold even when these two quantities differ.",
+      "position": "Second derivative at zero",
+      "proof_idea": "Differentiate the linear slope.",
+      "lean_notes": "The loss is defined on the whole real line.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.ons_square_slope"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.ons_increment_ne_hessian",
+      "title": "The two values differ",
+      "chapter": "online-newton-comparison",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The sole entry of the online Newton increment is zero at the origin, while the second derivative is two.",
+      "math": "A(0)=0\\ne q''(0)",
+      "intuition": "Use the entry of the gradient outer product and the computed curvature.",
+      "why": "The online Newton increment vanishes at zero. The second derivative of the same loss is two everywhere. The directional lower bound can hold even when these two quantities differ.",
+      "position": "The two values differ",
+      "proof_idea": "Use the entry of the gradient outer product and the computed curvature.",
+      "lean_notes": "This is one example of the distinction discussed in the remark.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.ons_square_curvature",
+        "BanditRL.OnlineLearning.Leader.onsIncrement"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_weight_top",
+      "title": "Infinite loss",
+      "chapter": "online-exp-concavity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Positive infinity receives zero weight.",
+      "math": "W_\\alpha(+\\infty)=0",
+      "intuition": "Evaluate the exceptional branch first.",
+      "why": "Exponential concavity means that the loss, after exponentiation with a negative scale, gives a concave function on the set. A loss of positive infinity receives weight zero.",
+      "position": "Infinite loss",
+      "proof_idea": "Evaluate the exceptional branch first.",
+      "lean_notes": "This convention belongs to the definition.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.expWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_weight_real",
+      "title": "Finite loss",
+      "chapter": "online-exp-concavity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every real input has its usual exponential weight.",
+      "math": "W_\\alpha(r)=e^{-\\alpha r}",
+      "intuition": "Recover the real number after embedding it into the extended reals.",
+      "why": "Exponential concavity means that the loss, after exponentiation with a negative scale, gives a concave function on the set. A loss of positive infinity receives weight zero.",
+      "position": "Finite loss",
+      "proof_idea": "Recover the real number after embedding it into the extended reals.",
+      "lean_notes": "The formula is for finite inputs.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.expWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_weight_nonneg",
+      "title": "Nonnegative weights",
+      "chapter": "online-exp-concavity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The transformed value is always nonnegative.",
+      "math": "0\\le W_\\alpha(z)",
+      "intuition": "Split off positive infinity and use positivity of the real exponential on the other branch.",
+      "why": "Exponential concavity means that the loss, after exponentiation with a negative scale, gives a concave function on the set. A loss of positive infinity receives weight zero.",
+      "position": "Nonnegative weights",
+      "proof_idea": "Split off positive infinity and use positivity of the real exponential on the other branch.",
+      "lean_notes": "The admissible loss itself never takes negative infinity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.expWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_iff",
+      "title": "The chord condition",
+      "chapter": "online-exp-concavity",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "With a positive scale and no negative infinity, exponential concavity is equivalent to convexity of the testing set together with the chord condition.",
+      "math": "w(ux+vy)\\ge u w(x)+v w(y)",
+      "intuition": "Expand concavity into its set and inequality components.",
+      "why": "Exponential concavity means that the loss, after exponentiation with a negative scale, gives a concave function on the set. A loss of positive infinity receives weight zero.",
+      "position": "The chord condition",
+      "proof_idea": "Expand concavity into its set and inequality components.",
+      "lean_notes": "The equivalence includes zero weights and permits the empty set.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.IsExpConcaveOn",
+        "BanditRL.OnlineLearning.ExpConcavity.expWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_weight_power",
+      "title": "The power identity",
+      "chapter": "online-exp-concavity-rules",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A change between positive parameters is a power of the original weight.",
+      "math": "W_\\beta(z)=W_\\alpha(z)^{\\beta/\\alpha}",
+      "intuition": "Use the product rule for the exponential, and evaluate zero to a positive power separately.",
+      "why": "Decreasing the positive parameter preserves exponential concavity. Composing the loss with an affine map preserves the same parameter on the preimage of the set.",
+      "position": "The power identity",
+      "proof_idea": "Use the product rule for the exponential, and evaluate zero to a positive power separately.",
+      "lean_notes": "This identity by itself allows either parameter to be larger.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.expWeight",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_top"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_smaller",
+      "title": "A smaller parameter",
+      "chapter": "online-exp-concavity-rules",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "Every strictly smaller positive parameter also works on the original set.",
+      "math": "0<\\beta<\\alpha,\\quad w_\\beta=w_\\alpha^{\\beta/\\alpha}",
+      "intuition": "Apply an increasing concave power to the nonnegative weight.",
+      "why": "Decreasing the positive parameter preserves exponential concavity. Composing the loss with an affine map preserves the same parameter on the preimage of the set.",
+      "position": "A smaller parameter",
+      "proof_idea": "Apply an increasing concave power to the nonnegative weight.",
+      "lean_notes": "An infinite loss has zero weight at both scales.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_nonneg",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_power",
+        "BanditRL.OnlineLearning.ExpConcavity.IsExpConcaveOn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_affine",
+      "title": "Affine pullback",
+      "chapter": "online-exp-concavity-rules",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Composition with any affine map preserves exponential concavity on the preimage.",
+      "math": "g^{-1}(V)=\\{x:g(x)\\in V\\}",
+      "intuition": "Use concavity under affine composition and the global exclusion of negative infinity.",
+      "why": "Decreasing the positive parameter preserves exponential concavity. Composing the loss with an affine map preserves the same parameter on the preimage of the set.",
+      "position": "Affine pullback",
+      "proof_idea": "Use concavity under affine composition and the global exclusion of negative infinity.",
+      "lean_notes": "This formulation allows general real vector spaces.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.IsExpConcaveOn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_linear_shift",
+      "title": "Linear map and translation",
+      "chapter": "online-exp-concavity-rules",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The shifted linear composition is exponentially concave on the full preimage with the same parameter.",
+      "math": "h(x)=f(Ax+u),\\quad Ax+u\\in V",
+      "intuition": "Package the linear part and translation as an affine map.",
+      "why": "Decreasing the positive parameter preserves exponential concavity. Composing the loss with an affine map preserves the same parameter on the preimage of the set.",
+      "position": "Linear map and translation",
+      "proof_idea": "Package the linear part and translation as an affine map.",
+      "lean_notes": "This includes rectangular matrices without any rank condition.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_affine",
+        "BanditRL.OnlineLearning.ExpConcavity.IsExpConcaveOn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_weight_height_iff",
+      "title": "A finite height test",
+      "chapter": "online-exp-convexity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A real height dominates the extended input precisely when its exponential is at most the input weight.",
+      "math": "z\\le t\\iff e^{-\\alpha t}\\le W_\\alpha(z)",
+      "intuition": "At positive infinity the right side fails by strict positivity. For a finite input use the order of the exponential.",
+      "why": "An exponential test for membership in the epigraph turns concavity of the weight into convexity of the loss on the given set.",
+      "position": "A finite height test",
+      "proof_idea": "At positive infinity the right side fails by strict positivity. For a finite input use the order of the exponential.",
+      "lean_notes": "The input cannot be negative infinity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_real",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_top"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_epigraph",
+      "title": "Convexity on the given set",
+      "chapter": "online-exp-convexity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The epigraph with real heights restricted to the original set is convex.",
+      "math": "\\{(x,t):x\\in V,\\ f(x)\\le t\\}\\ \\text{is convex}",
+      "intuition": "Mix two real heights and apply exponential convexity, then concavity of the weight.",
+      "why": "An exponential test for membership in the epigraph turns concavity of the weight into convexity of the loss on the given set.",
+      "position": "Convexity on the given set",
+      "proof_idea": "Mix two real heights and apply exponential convexity, then concavity of the weight.",
+      "lean_notes": "Real heights exclude points with infinite loss and handle an empty effective domain.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_height_iff",
+        "BanditRL.OnlineConvex.realEpigraph"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_finite",
+      "title": "Real convexity on the finite part",
+      "chapter": "online-exp-convexity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The real projection of the loss is convex on the intersection of the given set with its effective domain.",
+      "math": "D=\\{x:f(x)<+\\infty\\}",
+      "intuition": "Rewrite the epigraph using real heights and apply the epigraph characterization of convexity.",
+      "why": "An exponential test for membership in the epigraph turns concavity of the weight into convexity of the loss on the given set.",
+      "position": "Real convexity on the finite part",
+      "proof_idea": "Rewrite the epigraph using real heights and apply the epigraph characterization of convexity.",
+      "lean_notes": "Only project the loss to real numbers where it is finite.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_epigraph",
+        "BanditRL.OnlineConvex.realEpigraph_toReal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_global",
+      "title": "Global extended convexity",
+      "chapter": "online-exp-convexity",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "If exponential concavity holds on the whole space, the full real-height epigraph is convex.",
+      "math": "V=E\\implies\\operatorname{epi}(f)\\ \\text{is convex}",
+      "intuition": "Remove the restriction to the whole space from the epigraph result.",
+      "why": "An exponential test for membership in the epigraph turns concavity of the weight into convexity of the loss on the given set.",
+      "position": "Global extended convexity",
+      "proof_idea": "Remove the restriction to the whole space from the epigraph result.",
+      "lean_notes": "The conclusion does not require a point with finite loss.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_epigraph",
+        "BanditRL.OnlineConvex.IsConvexExtended"
+      ]
     }
   ]
 }

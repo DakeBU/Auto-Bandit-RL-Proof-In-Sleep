@@ -1191,3 +1191,7 @@ import Tests.OnlineSlopeTrace
 import Tests.OnlineSpectralMean
 import Tests.OnlineSlopeDimension
 import Tests.OnlineONSRegret
+import Tests.OnlineNewtonComparison
+import Tests.OnlineExpConcavity
+import Tests.OnlineExpConcavityRules
+import Tests.OnlineExpConvexity
