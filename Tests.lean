@@ -1163,3 +1163,7 @@ import Tests.OnlineGuessingDual
 import Tests.OnlineMeanLeader
 import Tests.OnlineGuessingLeader
 import Tests.OnlineResidualIdentity
+import Tests.OnlineProximalCost
+import Tests.OnlineProximalMinimum
+import Tests.OnlineProximalOperator
+import Tests.OnlineProximalGeometry

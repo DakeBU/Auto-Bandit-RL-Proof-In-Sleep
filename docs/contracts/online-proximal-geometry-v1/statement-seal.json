@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.8) on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Keep both fixed while changing the center. A hard constraint recovers ordinary nearest point projection. For a general convex loss the outputs also obey a two-point distance bound.",
+    "Write the cost centered at v as F with subscript v. Both outputs are finite points of the same loss, so each may serve as the other comparison point."
+  ],
+  "representation": [
+    "Projection appears on the source page. The estimate for two centers and the fixed point criterion are additional results for the same loss and scale.",
+    "A common multiplier makes the loss terms cancel."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.prox_indicator": {
+      "header": "theorem prox_indicator {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (V : Domain E) {η : ℝ} (hη : 0 < η) (v : E) :\n    prox (extendedIndicator V.carrier) η v = project V v",
+      "sha256": "ee6f0e025db3df2c292db3106f9ce7c0c4636e4e295d3174f54084ab98f0a64b"
+    },
+    "BanditRL.OnlineConvex.prox_firm": {
+      "header": "theorem prox_firm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (w : E) :\n    ‖prox f η v - prox f η w‖^2 ≤ inner ℝ (prox f η v - prox f η w) (v-w)",
+      "sha256": "4c6ef81c1ec44e903272a11bf5b53f36b2427bd17c98effe1d5ebdcf3191dfd7"
+    },
+    "BanditRL.OnlineConvex.prox_lipschitz": {
+      "header": "theorem prox_lipschitz {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (w : E) :\n    ‖prox f η v - prox f η w‖ ≤ ‖v-w‖",
+      "sha256": "caf537a38b85dcaf70201d060e4eab38bf45c9d4a897ec66993b7c51cb233139"
+    },
+    "BanditRL.OnlineConvex.prox_fixed": {
+      "header": "theorem prox_fixed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    prox f η v = v ↔ ∀ z, f v ≤ f z",
+      "sha256": "83629102dbf7f593e9d18592963a72a6d8040bfb892976726518f05488e469ef"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProximalGeometry.lean": "eb61e32c1af207078c23603b95fcf70f7b858df71f703dd5a6a7efc9fa8d7006"
+  },
+  "blind_packet_sha256": "a99a4265dad8d9c88bd012df494fb170b89ba42b5261ad28438f304b5ddc93c9",
+  "packet_digests": [
+    "a99a4265dad8d9c88bd012df494fb170b89ba42b5261ad28438f304b5ddc93c9"
+  ],
+  "reviewed_statement": "theorem prox_indicator {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (V : Domain E) {η : ℝ} (hη : 0 < η) (v : E) :\n    prox (extendedIndicator V.carrier) η v = project V v\n\ntheorem prox_firm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (w : E) :\n    ‖prox f η v - prox f η w‖^2 ≤ inner ℝ (prox f η v - prox f η w) (v-w)\n\ntheorem prox_lipschitz {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (w : E) :\n    ‖prox f η v - prox f η w‖ ≤ ‖v-w‖\n\ntheorem prox_fixed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    prox f η v = v ↔ ∀ z, f v ≤ f z",
+  "correspondence": "For a constant finite loss every point stays fixed, so the distance factor one is sharp."
+}

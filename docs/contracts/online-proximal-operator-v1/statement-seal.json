@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.8) on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. The update minimizes the entire loss together with a penalty for moving. Its displacement uses a subgradient evaluated at the point being solved for.",
+    "A selection function alone carries no guarantee of minimality. Existence supplies a witness, and uniqueness identifies every witness with the same value."
+  ],
+  "representation": [
+    "The text gives the forward implicit update. The converse is an additional deduction. A single step need not reach a minimizer of the loss alone.",
+    "The center has no movement charge when it is compared with itself."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.prox_spec": {
+      "header": "theorem prox_spec {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (p : E) :\n    p = prox f η v ↔ ∀ z, proxCost f η v p ≤ proxCost f η v z",
+      "sha256": "6826b335e1e54eb5e8637c30852cf7a67a8ad8e3f40ca31154cdd19f5c26d86d"
+    },
+    "BanditRL.OnlineConvex.equation_7_8": {
+      "header": "theorem equation_7_8 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) (v : E) :\n    {p | ∀ z, f p + ((‖p-v‖^2 / 2 : ℝ) : EReal) ≤ f z + ((‖z-v‖^2 / 2 : ℝ) : EReal)} =\n      {prox f 1 v}",
+      "sha256": "58002b2479b855cffa94bd6e91e411fd6fe5b53f36847cf10273d75c577060a6"
+    },
+    "BanditRL.OnlineConvex.prox_descent": {
+      "header": "theorem prox_descent {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    prox f η v ∈ effectiveDomain f ∧ f (prox f η v) ≤ f v",
+      "sha256": "718fcea29ed02af2265d2f9aef02b3e403e0819b4e9574261836c453e41ea611"
+    },
+    "BanditRL.OnlineConvex.prox_implicit": {
+      "header": "theorem prox_implicit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (p : E) :\n    p = prox f η v ↔ ∃ g ∈ SourceSubdifferential f p, p = v - η • g",
+      "sha256": "38537dec07a9b966432cf864dad7637c3c83b7e4dc0ea1a5933ffbb4281867b1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProximalOperator.lean": "d9055f67a60657a483c7244b678a8a796c4190b70c53ab387368630e57d5135d"
+  },
+  "blind_packet_sha256": "a99a4265dad8d9c88bd012df494fb170b89ba42b5261ad28438f304b5ddc93c9",
+  "packet_digests": [
+    "a99a4265dad8d9c88bd012df494fb170b89ba42b5261ad28438f304b5ddc93c9"
+  ],
+  "reviewed_statement": "theorem prox_spec {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (p : E) :\n    p = prox f η v ↔ ∀ z, proxCost f η v p ≤ proxCost f η v z\n\ntheorem equation_7_8 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) (v : E) :\n    {p | ∀ z, f p + ((‖p-v‖^2 / 2 : ℝ) : EReal) ≤ f z + ((‖z-v‖^2 / 2 : ℝ) : EReal)} =\n      {prox f 1 v}\n\ntheorem prox_descent {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    prox f η v ∈ effectiveDomain f ∧ f (prox f η v) ≤ f v\n\ntheorem prox_implicit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (p : E) :\n    p = prox f η v ↔ ∃ g ∈ SourceSubdifferential f p, p = v - η • g",
+  "correspondence": "The implicit equation asks for the existence of a compatible slope at the output."
+}

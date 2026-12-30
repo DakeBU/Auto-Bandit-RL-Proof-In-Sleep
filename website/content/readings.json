@@ -199283,6 +199283,898 @@
           "sections": "Leader analysis"
         }
       ]
+    },
+    {
+      "slug": "online-proximal-cost",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.8) on printed page 119"
+      },
+      "notation": [
+        {
+          "term": "v",
+          "meaning": "Center of the update."
+        },
+        {
+          "term": "\\eta",
+          "meaning": "Positive multiplier on the loss."
+        },
+        {
+          "term": "D",
+          "meaning": "Points at which the proper loss is finite."
+        },
+        {
+          "term": "F",
+          "meaning": "Total cost at this fixed center and scale."
+        }
+      ],
+      "algorithm": {
+        "title": "Build the cost without losing constraints",
+        "kind": "The cost of moving from a center",
+        "steps": [
+          {
+            "title": "Choose the center",
+            "detail": "The current point may be infeasible.",
+            "math": "v\\in E",
+            "fallback": "All distances from it are finite."
+          },
+          {
+            "title": "Scale the loss",
+            "detail": "Choose a strictly positive scale.",
+            "math": "\\eta\\cdot(+\\infty)=+\\infty",
+            "fallback": "Positive scaling preserves the effective domain."
+          },
+          {
+            "title": "Add the movement cost",
+            "detail": "Evaluate the squared distance in the original inner product.",
+            "math": "F(x)=\\eta f(x)+\\tfrac12\\|x-v\\|^2",
+            "fallback": "Setting the scale to one recovers the displayed objective."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.prox_finite",
+        "BanditRL.OnlineConvex.prox_domain",
+        "BanditRL.OnlineConvex.prox_closed",
+        "BanditRL.OnlineConvex.prox_shape"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compute a finite value",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "F(x)=\\eta f(x)+\\tfrac12\\|x-v\\|^2",
+          "fallback": "The extended cost at a finite point is the embedding of the real expression.",
+          "plain": "The extended cost at a finite point is the embedding of the real expression.",
+          "relationship": "Recover the original finite value before distributing the embedding.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss that may be infinite. A candidate pays the scaled loss and half the squared distance from the center. A finite movement cost leaves every forbidden point forbidden.",
+            "assumptions": "Use a proper extended loss and a finite point.",
+            "parameters": "Keep the center arbitrary.",
+            "guarantee": "The extended cost at a finite point is the embedding of the real expression.",
+            "evaluation": "Can the center be outside the finite domain?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only this local calculation allows any real multiplier."
+          }
+        },
+        {
+          "label": "Preserve the domain",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\operatorname{dom} F=D",
+          "fallback": "The total cost is proper and has the same finite points as the loss.",
+          "plain": "The total cost is proper and has the same finite points as the loss.",
+          "relationship": "Use a finite witness and check positive infinity separately.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss that may be infinite. A candidate pays the scaled loss and half the squared distance from the center. A finite movement cost leaves every forbidden point forbidden.",
+            "assumptions": "Use a proper loss and positive multiplier.",
+            "parameters": "Check every candidate in the ambient space.",
+            "guarantee": "The total cost is proper and has the same finite points as the loss.",
+            "evaluation": "Can the center be outside the finite domain?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No convexity or closedness is needed."
+          }
+        },
+        {
+          "label": "Preserve closed sublevels",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\{F\\le r\\}\\ \\text{is closed}",
+          "fallback": "Every real sublevel of the total cost is closed.",
+          "plain": "Every real sublevel of the total cost is closed.",
+          "relationship": "Pull back the original closed epigraph along the continuous height map.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss that may be infinite. A candidate pays the scaled loss and half the squared distance from the center. A finite movement cost leaves every forbidden point forbidden.",
+            "assumptions": "Use a proper closed loss and positive multiplier.",
+            "parameters": "Take an arbitrary real ceiling.",
+            "guarantee": "Every real sublevel of the total cost is closed.",
+            "evaluation": "Can the center be outside the finite domain?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The finite domain itself may fail to be closed."
+          }
+        },
+        {
+          "label": "Obtain unit curvature",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\mu_F\\ge 1",
+          "fallback": "The full cost is convex and satisfies the unit curvature inequality on the finite domain.",
+          "plain": "The full cost is convex and satisfies the unit curvature inequality on the finite domain.",
+          "relationship": "Add the finite convex chord bound and the translated square bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss that may be infinite. A candidate pays the scaled loss and half the squared distance from the center. A finite movement cost leaves every forbidden point forbidden.",
+            "assumptions": "Use a proper convex loss in a real inner product space.",
+            "parameters": "Take a positive multiplier and the ambient norm.",
+            "guarantee": "The full cost is convex and satisfies the unit curvature inequality on the finite domain.",
+            "evaluation": "Can the center be outside the finite domain?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This lower bound may be strict for a curved loss."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Start above an interval",
+        "intro": "The loss is zero on the closed unit interval and positive infinity elsewhere. Put the center at two.",
+        "steps": [
+          {
+            "title": "Try staying put",
+            "detail": "The movement would cost zero.",
+            "math": "F(2)=+\\infty",
+            "fallback": "The loss rules out this choice."
+          },
+          {
+            "title": "Try the far endpoint",
+            "detail": "At zero only the movement is charged.",
+            "math": "F(0)=2",
+            "fallback": "The total cost is finite."
+          },
+          {
+            "title": "Try the near endpoint",
+            "detail": "At one the distance is one.",
+            "math": "F(1)=\\tfrac12",
+            "fallback": "This endpoint is the closest feasible point."
+          }
+        ],
+        "takeaway": "A finite move can turn an infeasible starting point into a feasible output.",
+        "boundary": "The center need not belong to the finite domain. Properness supplies at least one candidate there."
+      },
+      "proof_bridge": {
+        "title": "Follow a sublevel through the epigraph",
+        "summary": "Fix a real cost ceiling. Express the remaining allowance for the loss as a continuous height above each point.",
+        "steps": [
+          {
+            "title": "Compute the allowance",
+            "detail": "Subtract the movement cost and divide by the positive scale.",
+            "math": "h(x)=\\frac{r-\\|x-v\\|^2/2}{\\eta}",
+            "fallback": "This height is continuous."
+          },
+          {
+            "title": "Pull back a closed set",
+            "detail": "Test the height against the original loss.",
+            "math": "F(x)\\le r\\iff f(x)\\le h(x)",
+            "fallback": "The sublevel is the inverse image of the closed epigraph."
+          },
+          {
+            "title": "Read the curvature",
+            "detail": "On the finite domain the scaled loss is convex.",
+            "math": "F(x)-\\tfrac12\\|x-v\\|^2=\\eta f(x)",
+            "fallback": "The translated square supplies the entire guaranteed curvature."
+          }
+        ],
+        "boundary": "Replacing an infinite value by its real conversion would make an infeasible point look cheap. All conversions here are restricted to finite values."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 16 / PDF p. 28",
+          "pdf_page": 28,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=28",
+          "sections": "Extended losses and convexity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=29",
+          "sections": "Closed and proper functions"
+        }
+      ]
+    },
+    {
+      "slug": "online-proximal-minimum",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.8) on printed page 119"
+      },
+      "notation": [
+        {
+          "term": "D",
+          "meaning": "Finite domain of the proper loss."
+        },
+        {
+          "term": "F",
+          "meaning": "Scaled loss plus half the squared distance from the center."
+        },
+        {
+          "term": "q",
+          "meaning": "One supported point in the relative interior of the domain."
+        },
+        {
+          "term": "p",
+          "meaning": "A global minimizer once existence is established."
+        }
+      ],
+      "algorithm": {
+        "title": "Trap the minimum inside a ball",
+        "kind": "A supporting plane and a growing square",
+        "steps": [
+          {
+            "title": "Find a support",
+            "detail": "Choose a relative interior point of the convex domain.",
+            "math": "F(z)\\ge F(q)+a(z-q)",
+            "fallback": "Here a is a continuous linear functional."
+          },
+          {
+            "title": "Use the curvature",
+            "detail": "Compare each candidate with the supported point.",
+            "math": "F(z)\\ge F(q)+a(z-q)+\\tfrac12\\|z-q\\|^2",
+            "fallback": "A quadratic eventually dominates a linear term."
+          },
+          {
+            "title": "Restrict the search",
+            "detail": "Any point no more costly than q obeys the radius bound.",
+            "math": "\\|z-q\\|\\le 2\\|a\\|",
+            "fallback": "The sublevel through q is closed and bounded, hence compact in finite dimension."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.prox_contact",
+        "BanditRL.OnlineConvex.prox_attained",
+        "BanditRL.OnlineConvex.prox_growth",
+        "BanditRL.OnlineConvex.prox_optimality"
+      ],
+      "source_theorems": [
+        {
+          "label": "Find one support",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "F(q)+a(z-q)\\le F(z)",
+          "fallback": "One finite point admits a supporting linear functional on the finite domain.",
+          "plain": "One finite point admits a supporting linear functional on the finite domain.",
+          "relationship": "Choose a relative interior point and subtract the touching affine value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Its finite domain may be a thin set. The center may have no finite loss, and boundary points can lack subgradients. One support in the relative interior suffices to start the existence proof.",
+            "assumptions": "Take a proper convex loss in finite dimension.",
+            "parameters": "Use a positive multiplier and any center.",
+            "guarantee": "One finite point admits a supporting linear functional on the finite domain.",
+            "evaluation": "Where does the proof need a supporting plane?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The supporting functional can be nonzero."
+          }
+        },
+        {
+          "label": "Attain the minimum",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\exists!\\,p\\ \\forall z,\\quad F(p)\\le F(z)",
+          "fallback": "Exactly one point minimizes the full extended cost.",
+          "plain": "Exactly one point minimizes the full extended cost.",
+          "relationship": "Apply the compact sublevel argument on the finite domain and then include all infinite points.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Its finite domain may be a thin set. The center may have no finite loss, and boundary points can lack subgradients. One support in the relative interior suffices to start the existence proof.",
+            "assumptions": "Take a proper closed convex loss in finite dimension.",
+            "parameters": "Use a positive multiplier and any center.",
+            "guarantee": "Exactly one point minimizes the full extended cost.",
+            "evaluation": "Where does the proof need a supporting plane?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Closed sublevels suffice even for a nonclosed domain."
+          }
+        },
+        {
+          "label": "Measure the gap",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "F(z)\\ge F(p)+\\tfrac12\\|z-p\\|^2",
+          "fallback": "Any minimizer is finite and the cost grows at least quadratically away from it.",
+          "plain": "Any minimizer is finite and the cost grows at least quadratically away from it.",
+          "relationship": "Use the unit curvature bound with minimality, then convert the two finite costs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Its finite domain may be a thin set. The center may have no finite loss, and boundary points can lack subgradients. One support in the relative interior suffices to start the existence proof.",
+            "assumptions": "Assume a proper convex loss and positive multiplier.",
+            "parameters": "Start with a global minimizer in a real inner product space.",
+            "guarantee": "Any minimizer is finite and the cost grows at least quadratically away from it.",
+            "evaluation": "Where does the proof need a supporting plane?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The displayed real comparison is for a finite test point."
+          }
+        },
+        {
+          "label": "Characterize the minimum",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "p\\in\\arg\\min F\\iff\\tfrac{v-p}{\\eta}\\in\\partial f(p)",
+          "fallback": "The displacement divided by the step supports the loss at the minimizing point, and the condition suffices.",
+          "plain": "The displacement divided by the step supports the loss at the minimizing point, and the condition suffices.",
+          "relationship": "Cancel the two squares for necessity. Add the movement cost back for sufficiency.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Its finite domain may be a thin set. The center may have no finite loss, and boundary points can lack subgradients. One support in the relative interior suffices to start the existence proof.",
+            "assumptions": "Take a proper convex loss and positive step.",
+            "parameters": "Test any point in a real inner product space.",
+            "guarantee": "The displacement divided by the step supports the loss at the minimizing point, and the condition suffices.",
+            "evaluation": "Where does the proof need a supporting plane?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equivalence can hold even when there is no minimizing point."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The slope can move the minimizer",
+        "intro": "On the line take the identity loss, unit scale and center three.",
+        "steps": [
+          {
+            "title": "Complete the square",
+            "detail": "Regroup the total cost.",
+            "math": "x+\\tfrac12(x-3)^2=\\tfrac12(x-2)^2+\\tfrac52",
+            "fallback": "The minimum occurs at two."
+          },
+          {
+            "title": "Check the growth",
+            "detail": "Moving to four adds two units of cost.",
+            "math": "F(4)-F(2)=2",
+            "fallback": "This is exactly half the squared displacement."
+          },
+          {
+            "title": "Read the slope",
+            "detail": "Compare the center with the minimizer.",
+            "math": "(3-2)/1=1",
+            "fallback": "The displacement recovers the slope of the original loss."
+          }
+        ],
+        "takeaway": "The initial support helps locate the minimum. The movement itself reveals a support at the final point.",
+        "boundary": "The relative interior can be nonempty even for a single feasible point."
+      },
+      "proof_bridge": {
+        "title": "Cancel the movement terms",
+        "summary": "Once a minimizer is given, the growth and support arguments work without finite dimension or closedness.",
+        "steps": [
+          {
+            "title": "Use growth",
+            "detail": "Compare the minimum with a finite test point.",
+            "math": "F(z)-F(p)\\ge\\tfrac12\\|z-p\\|^2",
+            "fallback": "The square on the right has the same coefficient as the movement cost."
+          },
+          {
+            "title": "Expand the distance",
+            "detail": "Separate the displacement from the endpoint.",
+            "math": "z-v=(z-p)-(v-p)",
+            "fallback": "The squared displacement cancels."
+          },
+          {
+            "title": "Keep the cross term",
+            "detail": "Divide by the positive multiplier.",
+            "math": "f(z)-f(p)\\ge\\langle (v-p)/\\eta,z-p\\rangle",
+            "fallback": "Outside the finite domain the support inequality holds automatically."
+          }
+        ],
+        "boundary": "For the indicator of the open positive ray at center zero the infimum is zero and is never attained. Any positive candidate improves when halved."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78",
+          "sections": "Strong convexity and attainment"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=29",
+          "sections": "Finite values and supports"
+        }
+      ]
+    },
+    {
+      "slug": "online-proximal-operator",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.8) on printed page 119"
+      },
+      "notation": [
+        {
+          "term": "v,p",
+          "meaning": "Current center and proposed output, respectively."
+        },
+        {
+          "term": "P_\\eta(v)",
+          "meaning": "Minimizer for the loss scaled by a positive step."
+        },
+        {
+          "term": "g",
+          "meaning": "A supporting slope chosen at the new point."
+        },
+        {
+          "term": "F_1(x)=f(x)+\\tfrac12\\|x-v\\|^2",
+          "meaning": "Total cost at unit scale."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a proposed update",
+        "kind": "The implicit step following equation (7.8)",
+        "steps": [
+          {
+            "title": "Take a candidate",
+            "detail": "Start with a point in the finite domain.",
+            "math": "p\\in\\operatorname{dom} f",
+            "fallback": "This candidate may be a corner of the loss."
+          },
+          {
+            "title": "Recover a slope",
+            "detail": "Use the displacement and the positive step.",
+            "math": "g=(v-p)/\\eta",
+            "fallback": "The displacement fixes the required slope."
+          },
+          {
+            "title": "Test the support",
+            "detail": "Compare the affine lower bound with the loss everywhere.",
+            "math": "f(p)+\\langle g,z-p\\rangle\\le f(z)",
+            "fallback": "If this holds for all z the candidate is the unique output."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.prox_spec",
+        "BanditRL.OnlineConvex.equation_7_8",
+        "BanditRL.OnlineConvex.prox_descent",
+        "BanditRL.OnlineConvex.prox_implicit"
+      ],
+      "source_theorems": [
+        {
+          "label": "Identify the selected point",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "p=P_\\eta(v)\\iff \\forall z,\\ F(p)\\le F(z)",
+          "fallback": "A candidate equals the selected value exactly when it minimizes the total cost.",
+          "plain": "A candidate equals the selected value exactly when it minimizes the total cost.",
+          "relationship": "Supply the unique minimum to the choice rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. The update minimizes the entire loss together with a penalty for moving. Its displacement uses a subgradient evaluated at the point being solved for.",
+            "assumptions": "Take a proper closed convex loss in finite dimension.",
+            "parameters": "Use a positive step with an arbitrary center.",
+            "guarantee": "A candidate equals the selected value exactly when it minimizes the total cost.",
+            "evaluation": "Does every subgradient at the new point give the same step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Selecting from a predicate without a witness would give no such guarantee."
+          }
+        },
+        {
+          "label": "Read equation (7.8)",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\arg\\min_x F_1(x)=\\{P_1(v)\\}",
+          "fallback": "With unit step the loss plus half the squared distance to v has exactly one minimizer, the proximal point.",
+          "plain": "With unit step the loss plus half the squared distance to v has exactly one minimizer, the proximal point.",
+          "relationship": "Specialize the characterization to scale one and compare membership pointwise.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. The update minimizes the entire loss together with a penalty for moving. Its displacement uses a subgradient evaluated at the point being solved for.",
+            "assumptions": "Use a proper closed convex extended loss on a finite dimensional real inner product space.",
+            "parameters": "Take any center and unit scale.",
+            "guarantee": "With unit step the loss plus half the squared distance to v has exactly one minimizer, the proximal point.",
+            "evaluation": "Does every subgradient at the new point give the same step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The center may lie outside the effective domain."
+          }
+        },
+        {
+          "label": "Compare old and new losses",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "p\\in\\operatorname{dom} f,\\quad f(p)\\le f(v)",
+          "fallback": "The output has finite loss and does no worse than the center.",
+          "plain": "The output has finite loss and does no worse than the center.",
+          "relationship": "For a finite center apply the growth bound and drop nonnegative squares. An infinite old loss already bounds the new value.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. The update minimizes the entire loss together with a penalty for moving. Its displacement uses a subgradient evaluated at the point being solved for.",
+            "assumptions": "Use the same proper closed convex loss in finite dimension.",
+            "parameters": "Allow any center and any positive step.",
+            "guarantee": "The output has finite loss and does no worse than the center.",
+            "evaluation": "Does every subgradient at the new point give the same step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The decrease need not be strict."
+          }
+        },
+        {
+          "label": "Recover the implicit update",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "p=P_\\eta(v)\\iff v-p\\in\\eta\\,\\partial f(p)",
+          "fallback": "An output is characterized by one compatible subgradient at the new point.",
+          "plain": "An output is characterized by one compatible subgradient at the new point.",
+          "relationship": "Solve for the slope from the displacement and use the support condition in both directions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. The update minimizes the entire loss together with a penalty for moving. Its displacement uses a subgradient evaluated at the point being solved for.",
+            "assumptions": "Take a proper closed convex loss in finite dimension.",
+            "parameters": "Fix a positive step and test any proposed output.",
+            "guarantee": "An output is characterized by one compatible subgradient at the new point.",
+            "evaluation": "Does every subgradient at the new point give the same step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Set membership means there exists a supporting slope g at p with v minus p equal to the step times g. The book gives the forward implication."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A step that lands on a corner",
+        "intro": "Take the absolute value on the line, center one half and unit step.",
+        "steps": [
+          {
+            "title": "Try the old slope",
+            "detail": "The slope at a positive point is one.",
+            "math": "\\tfrac12-1=-\\tfrac12",
+            "fallback": "This explicit step crosses zero."
+          },
+          {
+            "title": "Try zero as the output",
+            "detail": "The movement requires a slope of one half.",
+            "math": "g=\\tfrac12\\in[-1,1]=\\partial f(0)",
+            "fallback": "That slope is available at zero."
+          },
+          {
+            "title": "Check the cost",
+            "detail": "Evaluate the two candidates.",
+            "math": "F(0)=\\tfrac18,\\qquad F(-\\tfrac12)=1",
+            "fallback": "Zero wins and its supporting slope proves global optimality."
+          }
+        ],
+        "takeaway": "At zero there are many subgradients. Exactly one matches the prescribed movement from one half.",
+        "boundary": "The implicit equation asks for the existence of a compatible slope at the output."
+      },
+      "proof_bridge": {
+        "title": "Justify the choice before using it",
+        "summary": "A selection function alone carries no guarantee of minimality. Existence supplies a witness, and uniqueness identifies every witness with the same value.",
+        "steps": [
+          {
+            "title": "Identify the whole set",
+            "detail": "All minimizers equal the selected point.",
+            "math": "\\arg\\min F=\\{P_\\eta(v)\\}",
+            "fallback": "The source equation uses unit scale."
+          },
+          {
+            "title": "Compare with the center",
+            "detail": "The center incurs no movement cost.",
+            "math": "F(p)\\le F(v)=\\eta f(v)",
+            "fallback": "The squared distance is nonnegative, so the loss cannot increase."
+          },
+          {
+            "title": "Translate the support",
+            "detail": "Use the optimality condition at the output.",
+            "math": "p=v-\\eta g,\\quad g\\in\\partial f(p)",
+            "fallback": "The converse also follows by adding the quadratic to the support inequality."
+          }
+        ],
+        "boundary": "The text gives the forward implicit update. The converse is an additional deduction. A single step need not reach a minimizer of the loss alone."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86",
+          "sections": "Theorem 6.27"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30",
+          "sections": "The absolute value at zero"
+        }
+      ]
+    },
+    {
+      "slug": "online-proximal-geometry",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.8) on printed page 119"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Nonempty closed convex constraint set."
+        },
+        {
+          "term": "\\iota_V",
+          "meaning": "Zero on the set and positive infinity elsewhere."
+        },
+        {
+          "term": "p,q",
+          "meaning": "Outputs at the two centers v and w."
+        },
+        {
+          "term": "d",
+          "meaning": "Difference p minus q."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare two updates",
+        "kind": "Projection, distances and fixed points",
+        "steps": [
+          {
+            "title": "Hold the loss fixed",
+            "detail": "Use a common positive scale.",
+            "math": "p=P_\\eta(v),\\qquad q=P_\\eta(w)",
+            "fallback": "Only the centers vary."
+          },
+          {
+            "title": "Form the displacements",
+            "detail": "Subtract outputs in the same order as inputs.",
+            "math": "d=p-q,\\qquad h=v-w",
+            "fallback": "The order fixes the inner product sign."
+          },
+          {
+            "title": "Check the distance",
+            "detail": "Use the two growth inequalities.",
+            "math": "\\|d\\|^2\\le\\langle d,h\\rangle",
+            "fallback": "The inner product is at most the product of the two norms."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.prox_indicator",
+        "BanditRL.OnlineConvex.prox_firm",
+        "BanditRL.OnlineConvex.prox_lipschitz",
+        "BanditRL.OnlineConvex.prox_fixed"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recover projection",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "P_\\eta^{\\iota_V}(v)=\\Pi_V(v)",
+          "fallback": "The update for a set indicator is the Euclidean nearest point for any positive step.",
+          "plain": "The update for a set indicator is the Euclidean nearest point for any positive step.",
+          "relationship": "The indicator support gives the variational characterization of the projection.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Keep both fixed while changing the center. A hard constraint recovers ordinary nearest point projection. For a general convex loss the outputs also obey a two-point distance bound.",
+            "assumptions": "Take a nonempty closed convex set in finite dimension.",
+            "parameters": "Use the extended indicator and a positive multiplier.",
+            "guarantee": "The update for a set indicator is the Euclidean nearest point for any positive step.",
+            "evaluation": "What does the update do to an already optimal point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The set is required to be nonempty, closed and convex."
+          }
+        },
+        {
+          "label": "Compare two centers",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\|d\\|^2\\le\\langle d,v-w\\rangle",
+          "fallback": "The squared distance between the two outputs is bounded by their difference paired with the difference of centers.",
+          "plain": "The squared distance between the two outputs is bounded by their difference paired with the difference of centers.",
+          "relationship": "Add two quadratic growth bounds and expand the distances.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Keep both fixed while changing the center. A hard constraint recovers ordinary nearest point projection. For a general convex loss the outputs also obey a two-point distance bound.",
+            "assumptions": "Use a proper closed convex loss in finite dimension.",
+            "parameters": "Choose any two centers and one positive step.",
+            "guarantee": "The squared distance between the two outputs is bounded by their difference paired with the difference of centers.",
+            "evaluation": "What does the update do to an already optimal point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both calls use the same loss and step."
+          }
+        },
+        {
+          "label": "Bound the output distance",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\|p-q\\|\\le\\|v-w\\|",
+          "fallback": "The map has Lipschitz constant at most one.",
+          "plain": "The map has Lipschitz constant at most one.",
+          "relationship": "Bound the inner product by the product of norms. Strict expansion would force a positive output distance and a contradiction.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Keep both fixed while changing the center. A hard constraint recovers ordinary nearest point projection. For a general convex loss the outputs also obey a two-point distance bound.",
+            "assumptions": "Use a proper closed convex loss in finite dimension.",
+            "parameters": "Keep the scale positive and fixed.",
+            "guarantee": "The map has Lipschitz constant at most one.",
+            "evaluation": "What does the update do to an already optimal point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality can occur for distinct centers."
+          }
+        },
+        {
+          "label": "Recognize a fixed point",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "P_\\eta(v)=v\\iff \\forall z,\\ f(v)\\le f(z)",
+          "fallback": "An unchanged center is exactly a global minimizer of the original loss.",
+          "plain": "An unchanged center is exactly a global minimizer of the original loss.",
+          "relationship": "At a fixed point the displacement vanishes, so the optimality test becomes the zero subgradient condition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Keep both fixed while changing the center. A hard constraint recovers ordinary nearest point projection. For a general convex loss the outputs also obey a two-point distance bound.",
+            "assumptions": "Use a proper closed convex loss in finite dimension.",
+            "parameters": "Fix a positive step and test any center.",
+            "guarantee": "An unchanged center is exactly a global minimizer of the original loss.",
+            "evaluation": "What does the update do to an already optimal point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The original loss may have no minimizer."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Project two points onto a closed interval",
+        "intro": "Use the indicator of the unit interval. Start at 2 for the first update and at 1/2 for the second.",
+        "steps": [
+          {
+            "title": "Project the first center",
+            "detail": "Two is outside the interval.",
+            "math": "P_\\eta(2)=1",
+            "fallback": "The closest feasible point is the upper endpoint."
+          },
+          {
+            "title": "Project the second center",
+            "detail": "One half is already feasible.",
+            "math": "P_\\eta(1/2)=1/2",
+            "fallback": "This point is fixed."
+          },
+          {
+            "title": "Compare the two sides",
+            "detail": "The output difference is one half and the input difference is three halves.",
+            "math": "\\tfrac14\\le\\tfrac34",
+            "fallback": "The squared output distance is bounded by the inner product."
+          }
+        ],
+        "takeaway": "The feasible center stays fixed. The distance between the two outputs drops from the input distance of three halves to one half.",
+        "boundary": "For a constant finite loss every point stays fixed, so the distance factor one is sharp."
+      },
+      "proof_bridge": {
+        "title": "Use each output as a comparison for the other",
+        "summary": "Write the cost centered at v as F with subscript v. Both outputs are finite points of the same loss, so each may serve as the other comparison point.",
+        "steps": [
+          {
+            "title": "Compare at v",
+            "detail": "Use the minimum p with comparison q.",
+            "math": "F_v(q)-F_v(p)\\ge\\tfrac12\\|p-q\\|^2",
+            "fallback": "The difference includes the two loss values."
+          },
+          {
+            "title": "Compare at w",
+            "detail": "Reverse the two outputs.",
+            "math": "F_w(p)-F_w(q)\\ge\\tfrac12\\|p-q\\|^2",
+            "fallback": "The loss difference now has the opposite sign."
+          },
+          {
+            "title": "Add the bounds",
+            "detail": "The remaining squared distances give an inner product.",
+            "math": "\\|p-q\\|^2\\le\\langle p-q,v-w\\rangle",
+            "fallback": "The Cauchy–Schwarz inequality gives the distance estimate, including the zero case."
+          }
+        ],
+        "boundary": "Projection appears on the source page. The estimate for two centers and the fixed point criterion are additional results for the same loss and scale."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 17 / PDF p. 29",
+          "pdf_page": 29,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=29",
+          "sections": "Extended indicators"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=86",
+          "sections": "Theorem 6.27"
+        }
+      ]
     }
   ]
 }

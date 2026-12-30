@@ -67923,6 +67923,321 @@
         "BanditRL.OnlineLearning.Leader.residual_sum",
         "BanditRL.OnlineLearning.empiricalMean_decomposition"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_finite",
+      "title": "Compute a finite value",
+      "chapter": "online-proximal-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The extended cost at a finite point is the embedding of the real expression.",
+      "math": "F(x)=\\eta f(x)+\\tfrac12\\|x-v\\|^2",
+      "intuition": "Recover the original finite value before distributing the embedding.",
+      "why": "The new cost has exactly the old finite domain. It has closed sublevels and at least one unit of curvature.",
+      "position": "Compute a finite value",
+      "proof_idea": "Recover the original finite value before distributing the embedding.",
+      "lean_notes": "Only this local calculation allows any real multiplier.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.proxCost",
+        "BanditRL.OnlineConvex.effectiveDomain"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_domain",
+      "title": "Preserve the domain",
+      "chapter": "online-proximal-cost",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The total cost is proper and has the same finite points as the loss.",
+      "math": "\\operatorname{dom} F=D",
+      "intuition": "Use a finite witness and check positive infinity separately.",
+      "why": "The new cost has exactly the old finite domain. It has closed sublevels and at least one unit of curvature.",
+      "position": "Preserve the domain",
+      "proof_idea": "Use a finite witness and check positive infinity separately.",
+      "lean_notes": "No convexity or closedness is needed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.proxCost",
+        "BanditRL.OnlineConvex.prox_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_closed",
+      "title": "Preserve closed sublevels",
+      "chapter": "online-proximal-cost",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every real sublevel of the total cost is closed.",
+      "math": "\\{F\\le r\\}\\ \\text{is closed}",
+      "intuition": "Pull back the original closed epigraph along the continuous height map.",
+      "why": "The new cost has exactly the old finite domain. It has closed sublevels and at least one unit of curvature.",
+      "position": "Preserve closed sublevels",
+      "proof_idea": "Pull back the original closed epigraph along the continuous height map.",
+      "lean_notes": "The finite domain itself may fail to be closed.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.proxCost",
+        "BanditRL.OnlineConvex.prox_finite",
+        "BanditRL.OnlineConvex.sourceClosed_iff_lowerSemicontinuous"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_shape",
+      "title": "Obtain unit curvature",
+      "chapter": "online-proximal-cost",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The full cost is convex and satisfies the unit curvature inequality on the finite domain.",
+      "math": "\\mu_F\\ge 1",
+      "intuition": "Add the finite convex chord bound and the translated square bound.",
+      "why": "The new cost has exactly the old finite domain. It has closed sublevels and at least one unit of curvature.",
+      "position": "Obtain unit curvature",
+      "proof_idea": "Add the finite convex chord bound and the translated square bound.",
+      "lean_notes": "This lower bound may be strict for a curved loss.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_domain",
+        "BanditRL.OnlineConvex.prox_finite",
+        "BanditRL.OnlineLearning.Leader.distance_curvature"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_contact",
+      "title": "Find one support",
+      "chapter": "online-proximal-minimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "One finite point admits a supporting linear functional on the finite domain.",
+      "math": "F(q)+a(z-q)\\le F(z)",
+      "intuition": "Choose a relative interior point and subtract the touching affine value.",
+      "why": "A supporting plane locates a bounded sublevel. Closedness and finite dimension give attainment. Unit curvature then gives uniqueness and identifies one compatible subgradient of the loss at the minimizer.",
+      "position": "Find one support",
+      "proof_idea": "Choose a relative interior point and subtract the touching affine value.",
+      "lean_notes": "The supporting functional can be nonzero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_domain",
+        "BanditRL.OnlineConvex.prox_shape",
+        "BanditRL.OnlineConvex.affine_support_of_relative_domain_interior"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_attained",
+      "title": "Attain the minimum",
+      "chapter": "online-proximal-minimum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Exactly one point minimizes the full extended cost.",
+      "math": "\\exists!\\,p\\ \\forall z,\\quad F(p)\\le F(z)",
+      "intuition": "Apply the compact sublevel argument on the finite domain and then include all infinite points.",
+      "why": "A supporting plane locates a bounded sublevel. Closedness and finite dimension give attainment. Unit curvature then gives uniqueness and identifies one compatible subgradient of the loss at the minimizer.",
+      "position": "Attain the minimum",
+      "proof_idea": "Apply the compact sublevel argument on the finite domain and then include all infinite points.",
+      "lean_notes": "Closed sublevels suffice even for a nonclosed domain.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_contact",
+        "BanditRL.OnlineConvex.prox_closed",
+        "BanditRL.OnlineConvex.prox_shape",
+        "BanditRL.OnlineConvex.carrier_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_growth",
+      "title": "Measure the gap",
+      "chapter": "online-proximal-minimum",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any minimizer is finite and the cost grows at least quadratically away from it.",
+      "math": "F(z)\\ge F(p)+\\tfrac12\\|z-p\\|^2",
+      "intuition": "Use the unit curvature bound with minimality, then convert the two finite costs.",
+      "why": "A supporting plane locates a bounded sublevel. Closedness and finite dimension give attainment. Unit curvature then gives uniqueness and identifies one compatible subgradient of the loss at the minimizer.",
+      "position": "Measure the gap",
+      "proof_idea": "Use the unit curvature bound with minimality, then convert the two finite costs.",
+      "lean_notes": "The displayed real comparison is for a finite test point.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_shape",
+        "BanditRL.OnlineConvex.prox_finite",
+        "BanditRL.OnlineConvex.stronglyConvex_minimum_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_optimality",
+      "title": "Characterize the minimum",
+      "chapter": "online-proximal-minimum",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The displacement divided by the step supports the loss at the minimizing point, and the condition suffices.",
+      "math": "p\\in\\arg\\min F\\iff\\tfrac{v-p}{\\eta}\\in\\partial f(p)",
+      "intuition": "Cancel the two squares for necessity. Add the movement cost back for sufficiency.",
+      "why": "A supporting plane locates a bounded sublevel. Closedness and finite dimension give attainment. Unit curvature then gives uniqueness and identifies one compatible subgradient of the loss at the minimizer.",
+      "position": "Characterize the minimum",
+      "proof_idea": "Cancel the two squares for necessity. Add the movement cost back for sufficiency.",
+      "lean_notes": "This equivalence can hold even when there is no minimizing point.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_growth",
+        "BanditRL.OnlineConvex.prox_finite",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_spec",
+      "title": "Identify the selected point",
+      "chapter": "online-proximal-operator",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A candidate equals the selected value exactly when it minimizes the total cost.",
+      "math": "p=P_\\eta(v)\\iff \\forall z,\\ F(p)\\le F(z)",
+      "intuition": "Supply the unique minimum to the choice rule.",
+      "why": "At unit scale the minimizing set in equation (7.8) is a singleton. Every positive step gives a finite output, decreases the loss weakly and solves an implicit subgradient equation.",
+      "position": "Identify the selected point",
+      "proof_idea": "Supply the unique minimum to the choice rule.",
+      "lean_notes": "Selecting from a predicate without a witness would give no such guarantee.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_attained",
+        "BanditRL.OnlineConvex.prox",
+        "BanditRL.OnlineConvex.proxCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.equation_7_8",
+      "title": "Read equation (7.8)",
+      "chapter": "online-proximal-operator",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "With unit step the loss plus half the squared distance to v has exactly one minimizer, the proximal point.",
+      "math": "\\arg\\min_x F_1(x)=\\{P_1(v)\\}",
+      "intuition": "Specialize the characterization to scale one and compare membership pointwise.",
+      "why": "At unit scale the minimizing set in equation (7.8) is a singleton. Every positive step gives a finite output, decreases the loss weakly and solves an implicit subgradient equation.",
+      "position": "Read equation (7.8)",
+      "proof_idea": "Specialize the characterization to scale one and compare membership pointwise.",
+      "lean_notes": "The center may lie outside the effective domain.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_spec",
+        "BanditRL.OnlineConvex.prox"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_descent",
+      "title": "Compare old and new losses",
+      "chapter": "online-proximal-operator",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The output has finite loss and does no worse than the center.",
+      "math": "p\\in\\operatorname{dom} f,\\quad f(p)\\le f(v)",
+      "intuition": "For a finite center apply the growth bound and drop nonnegative squares. An infinite old loss already bounds the new value.",
+      "why": "At unit scale the minimizing set in equation (7.8) is a singleton. Every positive step gives a finite output, decreases the loss weakly and solves an implicit subgradient equation.",
+      "position": "Compare old and new losses",
+      "proof_idea": "For a finite center apply the growth bound and drop nonnegative squares. An infinite old loss already bounds the new value.",
+      "lean_notes": "The decrease need not be strict.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_spec",
+        "BanditRL.OnlineConvex.prox_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_implicit",
+      "title": "Recover the implicit update",
+      "chapter": "online-proximal-operator",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "An output is characterized by one compatible subgradient at the new point.",
+      "math": "p=P_\\eta(v)\\iff v-p\\in\\eta\\,\\partial f(p)",
+      "intuition": "Solve for the slope from the displacement and use the support condition in both directions.",
+      "why": "At unit scale the minimizing set in equation (7.8) is a singleton. Every positive step gives a finite output, decreases the loss weakly and solves an implicit subgradient equation.",
+      "position": "Recover the implicit update",
+      "proof_idea": "Solve for the slope from the displacement and use the support condition in both directions.",
+      "lean_notes": "Set membership means there exists a supporting slope g at p with v minus p equal to the step times g. The book gives the forward implication.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_spec",
+        "BanditRL.OnlineConvex.prox_optimality"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_indicator",
+      "title": "Recover projection",
+      "chapter": "online-proximal-geometry",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The update for a set indicator is the Euclidean nearest point for any positive step.",
+      "math": "P_\\eta^{\\iota_V}(v)=\\Pi_V(v)",
+      "intuition": "The indicator support gives the variational characterization of the projection.",
+      "why": "The output distance never exceeds the input distance. The update leaves a point unchanged exactly when that point already minimizes the original loss.",
+      "position": "Recover projection",
+      "proof_idea": "The indicator support gives the variational characterization of the projection.",
+      "lean_notes": "The set is required to be nonempty, closed and convex.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_spec",
+        "BanditRL.OnlineConvex.prox_optimality",
+        "BanditRL.OnlineConvex.indicator_subdifferential_eq_normalCone",
+        "BanditRL.OnlineGradientDescent.project_eq_of_variational"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_firm",
+      "title": "Compare two centers",
+      "chapter": "online-proximal-geometry",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The squared distance between the two outputs is bounded by their difference paired with the difference of centers.",
+      "math": "\\|d\\|^2\\le\\langle d,v-w\\rangle",
+      "intuition": "Add two quadratic growth bounds and expand the distances.",
+      "why": "The output distance never exceeds the input distance. The update leaves a point unchanged exactly when that point already minimizes the original loss.",
+      "position": "Compare two centers",
+      "proof_idea": "Add two quadratic growth bounds and expand the distances.",
+      "lean_notes": "Both calls use the same loss and step.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_spec",
+        "BanditRL.OnlineConvex.prox_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_lipschitz",
+      "title": "Bound the output distance",
+      "chapter": "online-proximal-geometry",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The map has Lipschitz constant at most one.",
+      "math": "\\|p-q\\|\\le\\|v-w\\|",
+      "intuition": "Bound the inner product by the product of norms. Strict expansion would force a positive output distance and a contradiction.",
+      "why": "The output distance never exceeds the input distance. The update leaves a point unchanged exactly when that point already minimizes the original loss.",
+      "position": "Bound the output distance",
+      "proof_idea": "Bound the inner product by the product of norms. Strict expansion would force a positive output distance and a contradiction.",
+      "lean_notes": "Equality can occur for distinct centers.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_firm",
+        "BanditRL.OnlineConvex.prox"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.prox_fixed",
+      "title": "Recognize a fixed point",
+      "chapter": "online-proximal-geometry",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "An unchanged center is exactly a global minimizer of the original loss.",
+      "math": "P_\\eta(v)=v\\iff \\forall z,\\ f(v)\\le f(z)",
+      "intuition": "At a fixed point the displacement vanishes, so the optimality test becomes the zero subgradient condition.",
+      "why": "The output distance never exceeds the input distance. The update leaves a point unchanged exactly when that point already minimizes the original loss.",
+      "position": "Recognize a fixed point",
+      "proof_idea": "At a fixed point the displacement vanishes, so the optimality test becomes the zero subgradient condition.",
+      "lean_notes": "The original loss may have no minimizer.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.prox_spec",
+        "BanditRL.OnlineConvex.prox_optimality",
+        "BanditRL.OnlineConvex.minimum_support"
+      ]
     }
   ]
 }

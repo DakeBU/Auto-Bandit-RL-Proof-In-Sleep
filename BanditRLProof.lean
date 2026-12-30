@@ -1776,3 +1776,7 @@ import BanditRLProof.OnlineGuessingDual
 import BanditRLProof.OnlineMeanLeader
 import BanditRLProof.OnlineGuessingLeader
 import BanditRLProof.OnlineResidualIdentity
+import BanditRLProof.OnlineProximalCost
+import BanditRLProof.OnlineProximalMinimum
+import BanditRLProof.OnlineProximalOperator
+import BanditRLProof.OnlineProximalGeometry

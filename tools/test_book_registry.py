@@ -45,6 +45,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-loss-curvature", "online-exact-decisions", "online-exact-stability", "online-exact-bounds",
     "online-quadratic-trace", "online-quadratic-transfer", "online-weighted-projection", "online-quadratic-leader",
     "online-guessing-dual", "online-mean-leader", "online-guessing-leader", "online-residual-identity",
+    "online-proximal-cost", "online-proximal-minimum", "online-proximal-operator", "online-proximal-geometry",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7010,6 +7011,35 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_proximaloperator_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-proximal-cost", (
+                "prox_finite", "prox_domain", "prox_closed",
+                "prox_shape", "proxCost",
+            )),
+            ("online-proximal-minimum", (
+                "prox_contact", "prox_attained", "prox_growth",
+                "prox_optimality",
+            )),
+            ("online-proximal-operator", (
+                "prox_spec", "equation_7_8", "prox_descent",
+                "prox_implicit", "prox",
+            )),
+            ("online-proximal-geometry", (
+                "prox_indicator", "prox_firm", "prox_lipschitz",
+                "prox_fixed",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])
