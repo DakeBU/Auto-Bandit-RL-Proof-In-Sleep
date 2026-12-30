@@ -1732,3 +1732,7 @@ import BanditRLProof.RL.EpisodeHistory
 import BanditRLProof.RL.EpisodeOccupancy
 import BanditRLProof.RL.EpisodeReturn
 import BanditRLProof.RL.EpisodeRegret
+import BanditRLProof.RL.ExplorationPrice
+import BanditRLProof.RL.GreedyEpisode
+import BanditRLProof.RL.RegretComparison
+import BanditRLProof.RL.RegretOnRows

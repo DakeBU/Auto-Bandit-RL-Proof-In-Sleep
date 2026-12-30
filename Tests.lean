@@ -1119,3 +1119,7 @@ import Tests.EpisodeHistory
 import Tests.EpisodeOccupancy
 import Tests.EpisodeReturn
 import Tests.EpisodeRegret
+import Tests.ExplorationPrice
+import Tests.GreedyEpisode
+import Tests.RegretComparison
+import Tests.RegretOnRows

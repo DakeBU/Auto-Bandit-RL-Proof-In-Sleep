@@ -64876,6 +64876,270 @@
         "BanditRLProof.RL.TabularExploration.episode_gap_range",
         "BanditRLProof.RL.TabularExploration.expected_visit_cost"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.bonus_state_bound",
+      "title": "Enlarge the bonus radius",
+      "chapter": "rl-exploration-price",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Multiplying the radicand of the uncapped bonus by the number of states gives an upper bound.",
+      "math": "b\\le 2H\\sqrt{SL/(N+1)}",
+      "intuition": "Use the second argument of the minimum. Increasing the nonnegative numerator increases the square root.",
+      "why": "Use the number of prior visits to price both contributions. The bonus needs no state factor, but the error for a fitted continuation does. A common upper bound gives one coefficient times the same decreasing price.",
+      "position": "Enlarge the bonus radius",
+      "proof_idea": "Use the second argument of the minimum. Increasing the nonnegative numerator increases the square root.",
+      "lean_notes": "No positive count is needed.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularBonus"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.bonus_with_error",
+      "title": "One visit price",
+      "chapter": "rl-exploration-price",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "An absolute prediction estimate and the clipped bonus give a common upper bound on the signed charge.",
+      "math": "b+e\\le C w(N)",
+      "intuition": "Bound the signed error by its absolute value. Add the two estimates and separate the common denominator.",
+      "why": "Use the number of prior visits to price both contributions. The bonus needs no state factor, but the error for a fitted continuation does. A common upper bound gives one coefficient times the same decreasing price.",
+      "position": "One visit price",
+      "proof_idea": "Bound the signed error by its absolute value. Add the two estimates and separate the common denominator.",
+      "lean_notes": "The coefficient is two plus twice the square root of two, times H and the square root of SL.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.bonus_state_bound",
+        "BanditRLProof.RL.TabularExploration.visitCoefficient"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.planned_charge_bound",
+      "title": "The charge of the fitted plan",
+      "chapter": "rl-exploration-price",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For a record meeting both model estimates, the charge at each pair obeys the same price bound.",
+      "math": "c_h(p)\\le C w(N_h^k(p))",
+      "intuition": "Recover the date from its backward slot. Use the range of the planned next value in the adaptive error estimate, then add the clipped bonus.",
+      "why": "Use the number of prior visits to price both contributions. The bonus needs no state factor, but the error for a fitted continuation does. A common upper bound gives one coefficient times the same decreasing price.",
+      "position": "The charge of the fitted plan",
+      "proof_idea": "Recover the date from its backward slot. Use the range of the planned next value in the adaptive error estimate, then add the clipped bonus.",
+      "lean_notes": "The continuation depends on the same data as the empirical row.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.bonus_with_error",
+        "BanditRLProof.RL.TabularExploration.planned_range",
+        "BanditRLProof.RL.TabularExploration.adaptive_estimate"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.selected_episode",
+      "title": "A policy that maximizes the raw scores",
+      "chapter": "rl-greedy-episode",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The action chosen from each backward score table satisfies the simultaneous greedy requirement.",
+      "math": "\\pi_h(s)\\in\\arg\\max_a\\widehat Q_h(s,a)",
+      "intuition": "Use the given fallback arrays as witnesses and apply the maximizing property of the calendar action at each date and state.",
+      "why": "First compare the optimal value with the optimistic plan. Apply the policy decomposition to the plan and the selected policy. Then integrate the signed charge bound at every decision date.",
+      "position": "A policy that maximizes the raw scores",
+      "proof_idea": "Use the given fallback arrays as witnesses and apply the maximizing property of the calendar action at each date and state.",
+      "lean_notes": "The action score is compared before truncation.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.greedyEpisode",
+        "BanditRLProof.RL.TabularExploration.calendar_max"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.charge_average_le",
+      "title": "Average a pointwise charge",
+      "chapter": "rl-greedy-episode",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "If the charge at each pair is at most C times its price, the same comparison holds after averaging.",
+      "math": "d_h c\\le C d_h w",
+      "intuition": "Use monotonicity of the integral under the true pair law. Move the common factor outside the integral.",
+      "why": "First compare the optimal value with the optimistic plan. Apply the policy decomposition to the plan and the selected policy. Then integrate the signed charge bound at every decision date.",
+      "position": "Average a pointwise charge",
+      "proof_idea": "Use monotonicity of the integral under the true pair law. Move the common factor outside the integral.",
+      "lean_notes": "The factor can be any real number once the pointwise comparison is known.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.pairLaw"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.episode_charge_le",
+      "title": "Add the dates",
+      "chapter": "rl-greedy-episode",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sum of the mean charges is bounded by the coefficient times the episode price.",
+      "math": "\\sum_{h<H}d_h c_h\\le C Z_k",
+      "intuition": "Distribute the coefficient over the finite sum and use the single-date comparison at every date.",
+      "why": "First compare the optimal value with the optimistic plan. Apply the policy decomposition to the plan and the selected policy. Then integrate the signed charge bound at every decision date.",
+      "position": "Add the dates",
+      "proof_idea": "Distribute the coefficient over the finite sum and use the single-date comparison at every date.",
+      "lean_notes": "Each price uses only visits from previous episodes.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.episodePrice",
+        "BanditRLProof.RL.TabularExploration.charge_average_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.greedy_episode_regret",
+      "title": "The greedy policy gap",
+      "chapter": "rl-greedy-episode",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "In an accurate model record the chosen greedy policy loses at most the coefficient times its true episode price.",
+      "math": "V_0^*(s_0)-V_0^\\pi(s_0)\\le C Z_k",
+      "intuition": "Apply optimism at the start and Lemma 6.5 for the chosen raw maximizer. Sum the bounds on its charges.",
+      "why": "First compare the optimal value with the optimistic plan. Apply the policy decomposition to the plan and the selected policy. Then integrate the signed charge bound at every decision date.",
+      "position": "The greedy policy gap",
+      "proof_idea": "Apply optimism at the start and Lemma 6.5 for the chosen raw maximizer. Sum the bounds on its charges.",
+      "lean_notes": "This inequality is for a fixed episode and a given record.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.calendar_optimism",
+        "BanditRLProof.RL.TabularExploration.lemma_6_5",
+        "BanditRLProof.RL.TabularExploration.planned_charge_bound",
+        "BanditRLProof.RL.TabularExploration.episode_charge_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.simultaneous_comparison",
+      "title": "Simultaneous policy comparison",
+      "chapter": "rl-regret-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On a single measurable event every record reading the prescribed rows satisfies the episode bound for every policy maximizing the raw scores.",
+      "math": "\\Pr(E)\\ge 1-\\delta",
+      "intuition": "Choose the common model event. Fix an outcome in it and apply the greedy comparison to every compatible record, episode and policy.",
+      "why": "A common event protects the comparisons at all dates. The expected sum of prices is bounded by counting actual visits. The probability of failure contributes an additive term at most δKH.",
+      "position": "Simultaneous policy comparison",
+      "proof_idea": "Choose the common model event. Fix an outcome in it and apply the greedy comparison to every compatible record, episode and policy.",
+      "lean_notes": "The event is selected before the policy comparisons.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.model_event",
+        "BanditRLProof.RL.TabularExploration.greedy_episode_regret"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.price_rate_identity",
+      "title": "The exact coefficient",
+      "chapter": "rl-regret-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The product of the episode coefficient and the visit bound has a linear state factor and a square root of AKL.",
+      "math": "\\begin{aligned}&2CH\\sqrt{SAK}\\\\&=(4+4\\sqrt{2})H^2S\\sqrt{AKL}\\end{aligned}",
+      "intuition": "Combine the two nonnegative radicands. Extract the square of S and collect the two factors of H.",
+      "why": "A common event protects the comparisons at all dates. The expected sum of prices is bounded by counting actual visits. The probability of failure contributes an additive term at most δKH.",
+      "position": "The exact coefficient",
+      "proof_idea": "Combine the two nonnegative radicands. Extract the square of S and collect the two factors of H.",
+      "lean_notes": "The factor S is outside the square root.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.visitCoefficient"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.regret_from_comparison",
+      "title": "From a common comparison to regret",
+      "chapter": "rl-regret-comparison",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A common event supporting the episode comparisons yields the exact leading term and an additive failure cost.",
+      "math": "R_K\\le 2CH\\sqrt{SAK}+\\delta KH",
+      "intuition": "Use the expected visit bound with the nonnegative coefficient. Rewrite the leading product by the coefficient identity.",
+      "why": "A common event protects the comparisons at all dates. The expected sum of prices is bounded by counting actual visits. The probability of failure contributes an additive term at most δKH.",
+      "position": "From a common comparison to regret",
+      "proof_idea": "Use the expected visit bound with the nonnegative coefficient. Rewrite the leading product by the coefficient identity.",
+      "lean_notes": "The failure contribution uses only the probability of the complement.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.regret_by_visit_cost",
+        "BanditRLProof.RL.TabularExploration.price_rate_identity"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.regret_on_rows",
+      "title": "Conditional version of Theorem 6.1",
+      "chapter": "rl-regret-on-rows",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Under the row and one-step assumptions, the selected greedy policies have expected regret at most the explicit leading term plus the failure cost.",
+      "math": "R_K\\le B(\\delta)+\\delta KH",
+      "intuition": "Use the common event for the sampled rows. Apply it to the actual record and greedy policy in every episode. Insert the resulting comparison into the expectation estimate.",
+      "why": "If every selected policy maximizes its raw planning scores, the common event yields an explicit upper bound on expected regret. The log stays under a square root. Setting the failure parameter to one divided by KH makes the additive term one when KH exceeds one.",
+      "position": "Conditional version of Theorem 6.1",
+      "proof_idea": "Use the common event for the sampled rows. Apply it to the actual record and greedy policy in every episode. Insert the resulting comparison into the expectation estimate.",
+      "lean_notes": "The row representation and one-step identity must hold together. The leading term B is given in the calculation for the confidence parameter.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.simultaneous_comparison",
+        "BanditRLProof.RL.TabularExploration.regret_from_comparison"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.reward_shortfall_on_rows",
+      "title": "The reward formulation",
+      "chapter": "rl-regret-on-rows",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected shortfall in observed rewards from the optimal benchmark obeys both the horizon bound and the estimate from the sampled table.",
+      "math": "\\begin{aligned}&\\mathbb E[KV^*-\\sum_k G_k]\\\\&\\le\\min(KH,B+\\delta KH)\\end{aligned}",
+      "intuition": "First apply the reward identity. Use both the horizon bound and the bound for greedy policies on the sampled table.",
+      "why": "If every selected policy maximizes its raw planning scores, the common event yields an explicit upper bound on expected regret. The log stays under a square root. Setting the failure parameter to one divided by KH makes the additive term one when KH exceeds one.",
+      "position": "The reward formulation",
+      "proof_idea": "First apply the reward identity. Use both the horizon bound and the bound for greedy policies on the sampled table.",
+      "lean_notes": "Each G is the sum of the deterministic rewards along an observed episode.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.regret_reward_identity",
+        "BanditRLProof.RL.TabularExploration.expected_regret_range",
+        "BanditRLProof.RL.TabularExploration.regret_on_rows"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.inverse_failure_budget",
+      "title": "An admissible inverse budget",
+      "chapter": "rl-regret-on-rows",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The reciprocal of the total number of decisions gives a valid failure parameter with an additive cost of one.",
+      "math": "0<\\delta_*<1,\\qquad\\delta_*KH=1",
+      "intuition": "Cast the strict inequality on the decision count to real numbers and cancel the positive denominator.",
+      "why": "If every selected policy maximizes its raw planning scores, the common event yields an explicit upper bound on expected regret. The log stays under a square root. Setting the failure parameter to one divided by KH makes the additive term one when KH exceeds one.",
+      "position": "An admissible inverse budget",
+      "proof_idea": "Cast the strict inequality on the decision count to real numbers and cancel the positive denominator.",
+      "lean_notes": "One decision is excluded by the strict inequality.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tuned_regret_on_rows",
+      "title": "The tuned estimate",
+      "chapter": "rl-regret-on-rows",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "With the reciprocal budget used in planning, expected regret is at most the corresponding leading estimate plus one.",
+      "math": "R_K\\le B(1/(KH))+1",
+      "intuition": "The product condition implies positive horizon and episode count. Apply the table bound at this parameter and simplify the failure term.",
+      "why": "If every selected policy maximizes its raw planning scores, the common event yields an explicit upper bound on expected regret. The log stays under a square root. Setting the failure parameter to one divided by KH makes the additive term one when KH exceeds one.",
+      "position": "The tuned estimate",
+      "proof_idea": "The product condition implies positive horizon and episode count. Apply the table bound at this parameter and simplify the failure term.",
+      "lean_notes": "The policy must use the same confidence parameter as the bound.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.inverse_failure_budget",
+        "BanditRLProof.RL.TabularExploration.regret_on_rows"
+      ]
     }
   ]
 }

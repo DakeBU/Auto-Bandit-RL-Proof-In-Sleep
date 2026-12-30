@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-REGRET-COMPARISON-20261230",
+  "route": "reinforcement-learning/chapter-6/regret-comparison",
+  "frontier_cell": "rl-regret-comparison",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The expectation argument on printed page 80, printed p. 80 / PDF p. 92",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92"
+  },
+  "target": "Use a common event for every compatible history and simplify the expected sum of visit prices.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/RegretComparison.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.simultaneous_comparison",
+    "BanditRLProof.RL.TabularExploration.price_rate_identity",
+    "BanditRLProof.RL.TabularExploration.regret_from_comparison"
+  ],
+  "source_assumptions": [
+    "The planning estimates hold on a common event. Once the event holds, the comparison covers every compatible record, every episode in that record and every policy maximizing its raw scores.",
+    "Apply the uniform statement to all compatible records."
+  ],
+  "representation": [
+    "The uniform comparison is a statement about records on a sampled table. The final expectation step uses a finite experiment with its own one-step transition identity.",
+    "Average visit prices on the full space and bound failure separately."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the bounds at the end of page 79. Apply the greedy policy decomposition and optimism on one common event. The comparison on page 80 gives the cumulative estimate after averaging."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.model_event",
+      "BanditRLProof.RL.TabularExploration.greedy_episode_regret",
+      "BanditRLProof.RL.TabularExploration.price_rate_identity",
+      "BanditRLProof.RL.TabularExploration.regret_by_visit_cost"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.simultaneous_comparison",
+      "BanditRLProof.RL.TabularExploration.price_rate_identity",
+      "BanditRLProof.RL.TabularExploration.regret_from_comparison"
+    ],
+    "known_consumers": [
+      "Tests.RegretComparisonCanary.empty_common_comparison",
+      "Tests.RegretComparisonCanary.repeat_common_comparison",
+      "Tests.RegretComparisonCanary.empty_total_cost",
+      "Tests.RegretComparisonCanary.repeat_total_cost",
+      "Tests.RegretComparisonCanary.empty_event_regret",
+      "Tests.RegretComparisonCanary.repeat_event_regret"
+    ],
+    "planned_consumers": [
+      "Check whether the same experiment satisfies the sampling rule and the row representation."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "No assumption of independence between the success event and the policies is needed."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-regret-comparison",
+    "blind_decoder": "The independent reconstruction recovered the signed error, the quantifiers on the event and the greedy comparison, the factor under the square root and the restriction on inverse confidence. Packet SHA256 values 144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614",
+    "source_reviewer": "The source check distinguished the sampling table from the one-step transition rule. A separate two-episode experiment verifies both conditions and exhibits a positive expected loss when greedy actions tie.",
+    "remaining_semantic_delta": "The uniform comparison is a statement about records on a sampled table. The final expectation step uses a finite experiment with its own one-step transition identity. Average visit prices on the full space and bound failure separately."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The bonus and the error of a fitted continuation have different radii. Combining them into the same visit price makes it possible to use a single counting argument.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.simultaneous_comparison",
+      "BanditRLProof.RL.TabularExploration.price_rate_identity",
+      "BanditRLProof.RL.TabularExploration.regret_from_comparison"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When can we sum over episodes?",
+    "banditrlwiki": "no-change-with-reason: Use a single model event for all compatible histories, take expectations under the true policy occupancies and retain the failure penalty. On a finite experiment assume both the row representation and the one-step sampling rule. A general coupling of an online learner to the preassigned table remains open.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The explicit coefficient follows from the two displayed estimates.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.RegretComparison",
+      "python -B -m unittest tools.test_book_registry",
+      "Why does the failure probability appear once even though the learner makes K policy choices?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/RegretComparison.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-regret-comparison:144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614"
+      ],
+      "expected_information_gain": "Use a common event for every compatible history and simplify the expected sum of visit prices.",
+      "shared_verified_context_digest": "144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the bound in expectation over all records.",
+      "selection_reason": "No assumption of independence between the success event and the policies is needed."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The expectation argument on printed page 80",
+        "The sampling table",
+        "Counting across episodes",
+        "The simple regret bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.simultaneous_comparison",
+        "BanditRLProof.RL.TabularExploration.price_rate_identity",
+        "BanditRLProof.RL.TabularExploration.regret_from_comparison"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

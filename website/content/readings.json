@@ -189759,6 +189759,882 @@
           "sections": "The value range"
         }
       ]
+    },
+    {
+      "slug": "rl-exploration-price",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 79 / PDF p. 91",
+        "pdf_page": 91,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Two costs on printed page 79"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Prior visits to this state and action at this date."
+        },
+        {
+          "term": "L",
+          "meaning": "The natural log of twice SAHK divided by δ."
+        },
+        {
+          "term": "e",
+          "meaning": "Empirical mean minus true mean of the planned next value."
+        },
+        {
+          "term": "w",
+          "meaning": "For the visit price, add one to the count, take the square root and then the reciprocal."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep track of the two constants",
+        "kind": "One price for two sources of error",
+        "steps": [
+          {
+            "title": "Bound the bonus",
+            "detail": "Remove its upper cap to get a valid upper estimate.",
+            "math": "b\\le 2H\\sqrt{L/(N+1)}",
+            "fallback": "The cap can only make the bonus smaller."
+          },
+          {
+            "title": "Include the state factor",
+            "detail": "There is at least one state.",
+            "math": "b\\le 2H\\sqrt{SL/(N+1)}",
+            "fallback": "Now the radical matches the prediction bound."
+          },
+          {
+            "title": "Use the fitted value estimate",
+            "detail": "Its absolute error controls its signed error.",
+            "math": "e\\le 2\\sqrt{2}H\\sqrt{SL/(N+1)}",
+            "fallback": "This step covers an unvisited row too."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.bonus_state_bound",
+        "BanditRLProof.RL.TabularExploration.bonus_with_error",
+        "BanditRLProof.RL.TabularExploration.planned_charge_bound"
+      ],
+      "source_theorems": [
+        {
+          "label": "Enlarge the bonus radius",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "b\\le 2H\\sqrt{SL/(N+1)}",
+          "fallback": "Multiplying the radicand of the uncapped bonus by the number of states gives an upper bound.",
+          "plain": "Multiplying the radicand of the uncapped bonus by the number of states gives an upper bound.",
+          "relationship": "Use the second argument of the minimum. Increasing the nonnegative numerator increases the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An optimistic score adds a bonus to the empirical prediction. In the true environment the same continuation can have a different mean. The proof controls the sum of the bonus and the signed difference between the two predictions.",
+            "assumptions": "Assume at least one state and a nonnegative log factor.",
+            "parameters": "Any natural count is allowed, including zero.",
+            "guarantee": "Multiplying the radicand of the uncapped bonus by the number of states gives an upper bound.",
+            "evaluation": "If the empirical prediction is below the true mean, how does its signed error affect the charge?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No positive count is needed."
+          }
+        },
+        {
+          "label": "One visit price",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "b+e\\le C w(N)",
+          "fallback": "An absolute prediction estimate and the clipped bonus give a common upper bound on the signed charge.",
+          "plain": "An absolute prediction estimate and the clipped bonus give a common upper bound on the signed charge.",
+          "relationship": "Bound the signed error by its absolute value. Add the two estimates and separate the common denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An optimistic score adds a bonus to the empirical prediction. In the true environment the same continuation can have a different mean. The proof controls the sum of the bonus and the signed difference between the two predictions.",
+            "assumptions": "Assume at least one state, nonnegative L and absolute error at most twice the square root of two times H times the square root of SL over N plus one.",
+            "parameters": "Only an upper bound on the signed charge is asserted.",
+            "guarantee": "An absolute prediction estimate and the clipped bonus give a common upper bound on the signed charge.",
+            "evaluation": "If the empirical prediction is below the true mean, how does its signed error affect the charge?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The coefficient is two plus twice the square root of two, times H and the square root of SL."
+          }
+        },
+        {
+          "label": "The charge of the fitted plan",
+          "pages": "printed 79 / PDF 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "math": "c_h(p)\\le C w(N_h^k(p))",
+          "fallback": "For a record meeting both model estimates, the charge at each pair obeys the same price bound.",
+          "plain": "For a record meeting both model estimates, the charge at each pair obeys the same price bound.",
+          "relationship": "Recover the date from its backward slot. Use the range of the planned next value in the adaptive error estimate, then add the clipped bonus.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "An optimistic score adds a bonus to the empirical prediction. In the true environment the same continuation can have a different mean. The proof controls the sum of the bonus and the signed difference between the two predictions.",
+            "assumptions": "Use positive state, action, horizon and episode counts, a failure parameter strictly between zero and one, and the joint model estimates.",
+            "parameters": "Choose an episode below K and a date below H. Require probability vectors as fallback rows.",
+            "guarantee": "For a record meeting both model estimates, the charge at each pair obeys the same price bound.",
+            "evaluation": "If the empirical prediction is below the true mean, how does its signed error affect the charge?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The continuation depends on the same data as the empirical row."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The sign matters",
+        "intro": "Suppose the bonus is one and the true prediction is two. Compare two empirical models at a date with enough remaining reward.",
+        "steps": [
+          {
+            "title": "Lower estimate",
+            "detail": "The empirical prediction is one half below the true one.",
+            "math": "1+(1.5-2)=0.5",
+            "fallback": "The negative error pays for part of the bonus."
+          },
+          {
+            "title": "Higher estimate",
+            "detail": "Now it is one half above the true prediction.",
+            "math": "1+(2.5-2)=1.5",
+            "fallback": "The same absolute error increases the charge."
+          },
+          {
+            "title": "Common bound",
+            "detail": "Both cases are bounded by the bonus plus the error magnitude.",
+            "math": "1+|e|=1.5",
+            "fallback": "The proof uses this upper estimate for either sign."
+          }
+        ],
+        "takeaway": "The decomposition preserves the sign. An absolute error bound is enough when only an upper bound on the loss is needed.",
+        "boundary": "At zero visits the price is one. A fallback row must be a probability vector so its prediction of a bounded continuation remains in range."
+      },
+      "proof_bridge": {
+        "title": "Factor out the visit price",
+        "summary": "Write the bonus and the error against the same radical. Use the prior visit count at the date of the transition.",
+        "steps": [
+          {
+            "title": "Align the date",
+            "detail": "A decision at date h uses the following date for its continuation.",
+            "math": "i=H-1-h",
+            "fallback": "Look up the empirical row at date h."
+          },
+          {
+            "title": "Extract the price",
+            "detail": "Split the square root into two factors.",
+            "math": "\\sqrt{SL/(N+1)}=\\sqrt{SL}\\,w(N)",
+            "fallback": "Nonnegative L makes this split valid."
+          },
+          {
+            "title": "Add coefficients",
+            "detail": "Collect the bonus and prediction contributions.",
+            "math": "C=(2+2\\sqrt{2})H\\sqrt{SL}",
+            "fallback": "The charge is at most C times the price."
+          }
+        ],
+        "boundary": "This is a bound at a single pair. Its contribution to a policy depends on how often the true dynamics visit that pair."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The clipped bonus"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "The two error estimates"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "The episode comparison"
+        }
+      ]
+    },
+    {
+      "slug": "rl-greedy-episode",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 80 / PDF p. 92",
+        "pdf_page": 92,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The first inequality on printed page 80"
+      },
+      "notation": [
+        {
+          "term": "π",
+          "meaning": "A policy maximizing the raw scores at all dates and states."
+        },
+        {
+          "term": "d_h",
+          "meaning": "The true distribution of a state and action pair at date h under π."
+        },
+        {
+          "term": "Z_k",
+          "meaning": "The sum of visit price means for this episode."
+        },
+        {
+          "term": "Δ",
+          "meaning": "The optimal value minus the true return of this policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep planning and evaluation distinct",
+        "kind": "A price for a greedy episode",
+        "steps": [
+          {
+            "title": "Choose a policy",
+            "detail": "Read the scores before truncating their maximum.",
+            "math": "\\pi_h(s)\\in\\arg\\max_a \\widehat Q_h(s,a)",
+            "fallback": "Any action tied for the raw maximum is allowed."
+          },
+          {
+            "title": "Form the pair law",
+            "detail": "Use the chosen policy in the actual environment.",
+            "math": "p_h=(X_h,\\pi_h(X_h))",
+            "fallback": "Its distribution may differ from the model used to plan."
+          },
+          {
+            "title": "Add the price means",
+            "detail": "Price pairs by their earlier counts at this date.",
+            "math": "Z_k=\\sum_{h<H} d_h w_h^k",
+            "fallback": "Each distribution is for one decision date."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.selected_episode",
+        "BanditRLProof.RL.TabularExploration.charge_average_le",
+        "BanditRLProof.RL.TabularExploration.episode_charge_le",
+        "BanditRLProof.RL.TabularExploration.greedy_episode_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "A policy that maximizes the raw scores",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\pi_h(s)\\in\\arg\\max_a\\widehat Q_h(s,a)",
+          "fallback": "The action chosen from each backward score table satisfies the simultaneous greedy requirement.",
+          "plain": "The action chosen from each backward score table satisfies the simultaneous greedy requirement.",
+          "relationship": "Use the given fallback arrays as witnesses and apply the maximizing property of the calendar action at each date and state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A greedy policy maximizes each raw action score from the empirical calculation. Its true return depends on the states actually reached under the environment’s transition law. The upper bound uses that same law to average the visit prices.",
+            "assumptions": "Require a nonempty action set and valid fallback probability rows at every used backward slot.",
+            "parameters": "No accuracy estimate or concentration event is required for the choice itself.",
+            "guarantee": "The action chosen from each backward score table satisfies the simultaneous greedy requirement.",
+            "evaluation": "If two actions tie after clipping, must both of them maximize the original action scores?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action score is compared before truncation."
+          }
+        },
+        {
+          "label": "Average a pointwise charge",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "d_h c\\le C d_h w",
+          "fallback": "If the charge at each pair is at most C times its price, the same comparison holds after averaging.",
+          "plain": "If the charge at each pair is at most C times its price, the same comparison holds after averaging.",
+          "relationship": "Use monotonicity of the integral under the true pair law. Move the common factor outside the integral.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A greedy policy maximizes each raw action score from the empirical calculation. Its true return depends on the states actually reached under the environment’s transition law. The upper bound uses that same law to average the visit prices.",
+            "assumptions": "Use the pair distribution from a fixed start under a given policy. Assume a pointwise upper bound with a common coefficient.",
+            "parameters": "A separate count may be assigned to every pair.",
+            "guarantee": "If the charge at each pair is at most C times its price, the same comparison holds after averaging.",
+            "evaluation": "If two actions tie after clipping, must both of them maximize the original action scores?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The factor can be any real number once the pointwise comparison is known."
+          }
+        },
+        {
+          "label": "Add the dates",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "\\sum_{h<H}d_h c_h\\le C Z_k",
+          "fallback": "The sum of the mean charges is bounded by the coefficient times the episode price.",
+          "plain": "The sum of the mean charges is bounded by the coefficient times the episode price.",
+          "relationship": "Distribute the coefficient over the finite sum and use the single-date comparison at every date.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A greedy policy maximizes each raw action score from the empirical calculation. Its true return depends on the states actually reached under the environment’s transition law. The upper bound uses that same law to average the visit prices.",
+            "assumptions": "Assume the pointwise charge estimate for every pair and decision date.",
+            "parameters": "Fix the record, the episode index and the evaluated policy.",
+            "guarantee": "The sum of the mean charges is bounded by the coefficient times the episode price.",
+            "evaluation": "If two actions tie after clipping, must both of them maximize the original action scores?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each price uses only visits from previous episodes."
+          }
+        },
+        {
+          "label": "The greedy policy gap",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "V_0^*(s_0)-V_0^\\pi(s_0)\\le C Z_k",
+          "fallback": "In an accurate model record the chosen greedy policy loses at most the coefficient times its true episode price.",
+          "plain": "In an accurate model record the chosen greedy policy loses at most the coefficient times its true episode price.",
+          "relationship": "Apply optimism at the start and Lemma 6.5 for the chosen raw maximizer. Sum the bounds on its charges.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A greedy policy maximizes each raw action score from the empirical calculation. Its true return depends on the states actually reached under the environment’s transition law. The upper bound uses that same law to average the visit prices.",
+            "assumptions": "Use a fixed starting state, a nonempty action set, positive H and K, a failure parameter strictly between zero and one and both model estimates.",
+            "parameters": "Use an episode below K, legal fallback rows and any policy maximizing the raw planning scores.",
+            "guarantee": "In an accurate model record the chosen greedy policy loses at most the coefficient times its true episode price.",
+            "evaluation": "If two actions tie after clipping, must both of them maximize the original action scores?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This inequality is for a fixed episode and a given record."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tie created by clipping",
+        "intro": "Suppose two raw scores are three and four but the value at this date cannot exceed two.",
+        "steps": [
+          {
+            "title": "Compare raw scores",
+            "detail": "Only the second action attains the larger score.",
+            "math": "3<4",
+            "fallback": "The second action is greedy."
+          },
+          {
+            "title": "Cap the maximum",
+            "detail": "Store the value after choosing a maximizing action.",
+            "math": "\\min(2,4)=2",
+            "fallback": "The cap changes the stored value."
+          },
+          {
+            "title": "Check a different rule",
+            "detail": "Capping both individual scores first creates a tie.",
+            "math": "\\min(2,3)=\\min(2,4)",
+            "fallback": "Choosing the first action would now violate the raw maximum rule."
+          }
+        ],
+        "takeaway": "The order of maximization and truncation matters for the action even when the stored value is the same.",
+        "boundary": "With equal raw scores, any maximizing choice is admissible. The greedy property alone makes no claim about when a tie is resolved."
+      },
+      "proof_bridge": {
+        "title": "Put the three comparisons together",
+        "summary": "All quantities start at the same state. The optimistic value is an upper bound on the best possible return.",
+        "steps": [
+          {
+            "title": "Use optimism",
+            "detail": "Replace the optimal value by the larger optimistic one.",
+            "math": "\\Delta\\le\\widehat V_0-V_0^\\pi",
+            "fallback": "Only the start-state comparison is needed here."
+          },
+          {
+            "title": "Expand the difference",
+            "detail": "Lemma 6.5 bounds the gap by a sum of mean charges.",
+            "math": "\\widehat V_0-V_0^\\pi\\le\\sum_h d_h c_h",
+            "fallback": "The transition errors keep their signs."
+          },
+          {
+            "title": "Price every charge",
+            "detail": "Apply the pointwise bound before integrating.",
+            "math": "\\Delta\\le C Z_k",
+            "fallback": "This gives the input to the cumulative comparison."
+          }
+        ],
+        "boundary": "The means are under the true distribution for the specified policy. If policy choice uses extra randomness, the selected policy is part of the information used here."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Planning and action choice"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "The policy decomposition"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "sections": "Bounding a visit"
+        }
+      ]
+    },
+    {
+      "slug": "rl-regret-comparison",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 80 / PDF p. 92",
+        "pdf_page": 92,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The expectation argument on printed page 80"
+      },
+      "notation": [
+        {
+          "term": "E",
+          "meaning": "A single event controlling both model estimates."
+        },
+        {
+          "term": "C",
+          "meaning": "The coefficient for the bonus and prediction error."
+        },
+        {
+          "term": "Z_k",
+          "meaning": "The sum of occupancy price means in episode k."
+        },
+        {
+          "term": "R_K",
+          "meaning": "Expected cumulative policy loss from the common start."
+        }
+      ],
+      "algorithm": {
+        "title": "Keep the event outside the episode loop",
+        "kind": "One event and the total price",
+        "steps": [
+          {
+            "title": "Protect all records",
+            "detail": "First find an event of sufficient probability.",
+            "math": "\\Pr(E)\\ge 1-\\delta",
+            "fallback": "The same event works for every allowed prefix."
+          },
+          {
+            "title": "Read a record",
+            "detail": "Follow its visit counts in the preassigned table.",
+            "math": "i=N_h^k(p)",
+            "fallback": "Take the next unused sample for this row."
+          },
+          {
+            "title": "Compare the chosen policy",
+            "detail": "Apply the episode result on this event.",
+            "math": "\\Delta_k\\le C Z_k",
+            "fallback": "One event protects all K comparisons."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.simultaneous_comparison",
+        "BanditRLProof.RL.TabularExploration.price_rate_identity",
+        "BanditRLProof.RL.TabularExploration.regret_from_comparison"
+      ],
+      "source_theorems": [
+        {
+          "label": "Simultaneous policy comparison",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "\\Pr(E)\\ge 1-\\delta",
+          "fallback": "On a single measurable event every record reading the prescribed rows satisfies the episode bound for every policy maximizing the raw scores.",
+          "plain": "On a single measurable event every record reading the prescribed rows satisfies the episode bound for every policy maximizing the raw scores.",
+          "relationship": "Choose the common model event. Fix an outcome in it and apply the greedy comparison to every compatible record, episode and policy.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The planning estimates hold on a common event. Once the event holds, the comparison covers every compatible record, every episode in that record and every policy maximizing its raw scores.",
+            "assumptions": "Use a fixed starting state, a nonempty action set, positive H and K and a failure parameter strictly between zero and one. Within each row, the first K draws are measurable and mutually independent. Each draw has the true row law.",
+            "parameters": "The probability space can be arbitrary here. An actual online process is not constructed.",
+            "guarantee": "On a single measurable event every record reading the prescribed rows satisfies the episode bound for every policy maximizing the raw scores.",
+            "evaluation": "Why does the failure probability appear once even though the learner makes K policy choices?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The event is selected before the policy comparisons."
+          }
+        },
+        {
+          "label": "The exact coefficient",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "\\begin{aligned}&2CH\\sqrt{SAK}\\\\&=(4+4\\sqrt{2})H^2S\\sqrt{AKL}\\end{aligned}",
+          "fallback": "The product of the episode coefficient and the visit bound has a linear state factor and a square root of AKL.",
+          "plain": "The product of the episode coefficient and the visit bound has a linear state factor and a square root of AKL.",
+          "relationship": "Combine the two nonnegative radicands. Extract the square of S and collect the two factors of H.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The planning estimates hold on a common event. Once the event holds, the comparison covers every compatible record, every episode in that record and every policy maximizing its raw scores.",
+            "assumptions": "Use natural sizes and a nonnegative value of L.",
+            "parameters": "This is an algebraic identity without probability assumptions.",
+            "guarantee": "The product of the episode coefficient and the visit bound has a linear state factor and a square root of AKL.",
+            "evaluation": "Why does the failure probability appear once even though the learner makes K policy choices?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The factor S is outside the square root."
+          }
+        },
+        {
+          "label": "From a common comparison to regret",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "R_K\\le 2CH\\sqrt{SAK}+\\delta KH",
+          "fallback": "A common event supporting the episode comparisons yields the exact leading term and an additive failure cost.",
+          "plain": "A common event supporting the episode comparisons yields the exact leading term and an additive failure cost.",
+          "relationship": "Use the expected visit bound with the nonnegative coefficient. Rewrite the leading product by the coefficient identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The planning estimates hold on a common event. Once the event holds, the comparison covers every compatible record, every episode in that record and every policy maximizing its raw scores.",
+            "assumptions": "Use a finite discrete experiment satisfying the one-step rule. Assume a fixed start, a nonempty action set, positive H and K and a failure parameter strictly between zero and one.",
+            "parameters": "On one measurable event of probability at least one minus δ require the episode inequality for every selected policy in the run.",
+            "guarantee": "A common event supporting the episode comparisons yields the exact leading term and an additive failure cost.",
+            "evaluation": "Why does the failure probability appear once even though the learner makes K policy choices?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The failure contribution uses only the probability of the complement."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The failure term by itself",
+        "intro": "Consider ten episodes of four decisions each. Suppose the probability of leaving the common event is at most one twentieth.",
+        "steps": [
+          {
+            "title": "Maximum total gap",
+            "detail": "There are forty decisions with rewards between zero and one.",
+            "math": "KH=10\\cdot4=40",
+            "fallback": "The cumulative gap cannot exceed forty."
+          },
+          {
+            "title": "Failure probability",
+            "detail": "Use the common event’s budget.",
+            "math": "\\Pr(E^c)\\le1/20",
+            "fallback": "The event already covers all ten episodes."
+          },
+          {
+            "title": "Expected contribution",
+            "detail": "Multiply the maximum by the probability.",
+            "math": "40/20=2",
+            "fallback": "At most two units of expected loss come from failure."
+          }
+        ],
+        "takeaway": "The failure cost is bounded by the probability of one bad event times the maximum loss of the entire run.",
+        "boundary": "The concentration step needs independence within each sampled row. Correlation between different rows can still affect whether the resulting execution satisfies the one-step sampling rule."
+      },
+      "proof_bridge": {
+        "title": "Simplify the leading term",
+        "summary": "The episode comparison contains a square root of the number of states. A second square root appears in the counting estimate.",
+        "steps": [
+          {
+            "title": "Count visits",
+            "detail": "Use the bound in expectation over all records.",
+            "math": "\\mathbb E\\sum_k Z_k\\le 2H\\sqrt{SAK}",
+            "fallback": "This average is unconditional."
+          },
+          {
+            "title": "Combine the radicals",
+            "detail": "Separate the state factor from the remaining terms.",
+            "math": "\\sqrt{SL}\\sqrt{SAK}=S\\sqrt{AKL}",
+            "fallback": "The log factor stays inside a square root."
+          },
+          {
+            "title": "Track both constants",
+            "detail": "Multiply the two numerical coefficients.",
+            "math": "2(2+2\\sqrt{2})=4+4\\sqrt{2}",
+            "fallback": "The two occurrences of H also multiply."
+          }
+        ],
+        "boundary": "The uniform comparison is a statement about records on a sampled table. The final expectation step uses a finite experiment with its own one-step transition identity."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "The sampling table"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "sections": "Counting across episodes"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "The simple regret bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-regret-on-rows",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 76 / PDF p. 88",
+        "pdf_page": 88,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Conditional version of Theorem 6.1 on printed page 76"
+      },
+      "notation": [
+        {
+          "term": "L",
+          "meaning": "Take the natural logarithm of the ratio of 2SAHK to δ."
+        },
+        {
+          "term": "B",
+          "meaning": "The leading estimate with coefficient four plus four times the square root of two."
+        },
+        {
+          "term": "R_K",
+          "meaning": "The expectation of the sum of policy value gaps."
+        },
+        {
+          "term": "δ",
+          "meaning": "A failure parameter strictly between zero and one."
+        }
+      ],
+      "algorithm": {
+        "title": "Check the run before applying the estimate",
+        "kind": "The regret bound under a row representation",
+        "steps": [
+          {
+            "title": "Read the correct entry",
+            "detail": "Use the prior visit number of this row.",
+            "math": "X_{h,p,N_h^k(p)}",
+            "fallback": "The count starts at zero."
+          },
+          {
+            "title": "Check the sampling identity",
+            "detail": "Scores selected before the episode have the correct next-state mean.",
+            "math": "\\mathbb E f(p_h,X_{h+1})=\\mathbb E[P_h f(p_h,\\cdot)]",
+            "fallback": "This condition is separate from independence inside a row."
+          },
+          {
+            "title": "Use the chosen scores",
+            "detail": "Maximize the raw score for every state and date.",
+            "math": "\\pi_h^k(s)\\in\\arg\\max_a\\widehat Q_h^k(s,a)",
+            "fallback": "Allow any tie among actual maximizers."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.regret_on_rows",
+        "BanditRLProof.RL.TabularExploration.reward_shortfall_on_rows",
+        "BanditRLProof.RL.TabularExploration.inverse_failure_budget",
+        "BanditRLProof.RL.TabularExploration.tuned_regret_on_rows"
+      ],
+      "source_theorems": [
+        {
+          "label": "Conditional version of Theorem 6.1",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "math": "R_K\\le B(\\delta)+\\delta KH",
+          "fallback": "Under the row and one-step assumptions, the selected greedy policies have expected regret at most the explicit leading term plus the failure cost.",
+          "plain": "Under the row and one-step assumptions, the selected greedy policies have expected regret at most the explicit leading term plus the failure cost.",
+          "relationship": "Use the common event for the sampled rows. Apply it to the actual record and greedy policy in every episode. Insert the resulting comparison into the expectation estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a finite experiment. The learner uses the next sample of the correct row whenever it visits a state and action at a given date. Within each row, the first K draws are mutually independent and each has the true row law. The observations also satisfy the one-step averaging rule given the earlier records and the selected policy.",
+            "assumptions": "Use a finite discrete experiment with the one-step identity, a fixed start, a nonempty action set, positive H and K and a failure parameter strictly between zero and one. Within each row, the first K draws are measurable and mutually independent. Each draw has the true row law.",
+            "parameters": "Require the same run to read successive row entries and choose a raw maximizer in every episode. This is a conditional version of Theorem 6.1.",
+            "guarantee": "Under the row and one-step assumptions, the selected greedy policies have expected regret at most the explicit leading term plus the failure cost.",
+            "evaluation": "Does independence inside each row alone imply that an adaptively selected next sample has the required conditional law?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The row representation and one-step identity must hold together. The leading term B is given in the calculation for the confidence parameter."
+          }
+        },
+        {
+          "label": "The reward formulation",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "math": "\\begin{aligned}&\\mathbb E[KV^*-\\sum_k G_k]\\\\&\\le\\min(KH,B+\\delta KH)\\end{aligned}",
+          "fallback": "The expected shortfall in observed rewards from the optimal benchmark obeys both the horizon bound and the estimate from the sampled table.",
+          "plain": "The expected shortfall in observed rewards from the optimal benchmark obeys both the horizon bound and the estimate from the sampled table.",
+          "relationship": "First apply the reward identity. Use both the horizon bound and the bound for greedy policies on the sampled table.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a finite experiment. The learner uses the next sample of the correct row whenever it visits a state and action at a given date. Within each row, the first K draws are mutually independent and each has the true row law. The observations also satisfy the one-step averaging rule given the earlier records and the selected policy.",
+            "assumptions": "Use the same finite experiment, one-step law, greedy choice and row representation with the stated within-row independence.",
+            "parameters": "Take the expectation of the entire reward difference, with positive H and K and a failure parameter strictly between zero and one.",
+            "guarantee": "The expected shortfall in observed rewards from the optimal benchmark obeys both the horizon bound and the estimate from the sampled table.",
+            "evaluation": "Does independence inside each row alone imply that an adaptively selected next sample has the required conditional law?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each G is the sum of the deterministic rewards along an observed episode."
+          }
+        },
+        {
+          "label": "An admissible inverse budget",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "math": "0<\\delta_*<1,\\qquad\\delta_*KH=1",
+          "fallback": "The reciprocal of the total number of decisions gives a valid failure parameter with an additive cost of one.",
+          "plain": "The reciprocal of the total number of decisions gives a valid failure parameter with an additive cost of one.",
+          "relationship": "Cast the strict inequality on the decision count to real numbers and cancel the positive denominator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a finite experiment. The learner uses the next sample of the correct row whenever it visits a state and action at a given date. Within each row, the first K draws are mutually independent and each has the true row law. The observations also satisfy the one-step averaging rule given the earlier records and the selected policy.",
+            "assumptions": "Let the natural numbers K and H have product greater than one.",
+            "parameters": "This is a numerical condition independent of the learner.",
+            "guarantee": "The reciprocal of the total number of decisions gives a valid failure parameter with an additive cost of one.",
+            "evaluation": "Does independence inside each row alone imply that an adaptively selected next sample has the required conditional law?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "One decision is excluded by the strict inequality."
+          }
+        },
+        {
+          "label": "The tuned estimate",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "math": "R_K\\le B(1/(KH))+1",
+          "fallback": "With the reciprocal budget used in planning, expected regret is at most the corresponding leading estimate plus one.",
+          "plain": "With the reciprocal budget used in planning, expected regret is at most the corresponding leading estimate plus one.",
+          "relationship": "The product condition implies positive horizon and episode count. Apply the table bound at this parameter and simplify the failure term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Consider a finite experiment. The learner uses the next sample of the correct row whenever it visits a state and action at a given date. Within each row, the first K draws are mutually independent and each has the true row law. The observations also satisfy the one-step averaging rule given the earlier records and the selected policy.",
+            "assumptions": "Use the finite one-step experiment and the row assumptions above with KH greater than one.",
+            "parameters": "Require greediness for the plan using the reciprocal failure parameter. The bound concerns the expectation.",
+            "guarantee": "With the reciprocal budget used in planning, expected regret is at most the corresponding leading estimate plus one.",
+            "evaluation": "Does independence inside each row alone imply that an adaptively selected next sample has the required conditional law?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The policy must use the same confidence parameter as the bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two episodes with a genuine tie",
+        "intro": "At the first date both actions earn zero. Action zero leads to a fair random state in {0,1}. Action one always reaches state one. The final reward is the state. The two visits under action zero use independent fair draws.",
+        "steps": [
+          {
+            "title": "Plan",
+            "detail": "With two dates, two episodes and δ equal to one quarter, both bonuses hit their caps. The final planned value is one.",
+            "math": "\\widehat Q_0(s,0)=\\widehat Q_0(s,1)=3",
+            "fallback": "Choosing action zero in both episodes is greedy."
+          },
+          {
+            "title": "Evaluate the policy",
+            "detail": "The true optimal action reaches state one with certainty. The chosen action succeeds half the time.",
+            "math": "V^*=1,\\quad V^\\pi=1/2",
+            "fallback": "After one visit the empirical row already contains an observation."
+          },
+          {
+            "title": "Add the gaps",
+            "detail": "There are two equal policy gaps.",
+            "math": "R_2=2(1-1/2)=1",
+            "fallback": "All sampling conditions can hold together with a positive expected gap."
+          }
+        ],
+        "takeaway": "The estimate controls the expected policy loss. The actual shortfall in the example can be zero, one or two.",
+        "boundary": "When KH equals one, the inverse choice gives δ equal to one. The required strict inequality fails, while the elementary horizon bound still applies."
+      },
+      "proof_bridge": {
+        "title": "Choose a failure budget",
+        "summary": "For a fixed confidence parameter, call the leading quantity B. It comes from multiplying the visit bound by the per-episode coefficient.",
+        "steps": [
+          {
+            "title": "Read the leading term",
+            "detail": "Use the actual number of states, actions, dates and episodes.",
+            "math": "B=(4+4\\sqrt{2})H^2 S\\sqrt{AKL}",
+            "fallback": "The state factor is linear."
+          },
+          {
+            "title": "Choose the parameter",
+            "detail": "For more than one decision in total, use the reciprocal count.",
+            "math": "\\delta_*=1/(KH)",
+            "fallback": "The log factor must be evaluated at this same parameter."
+          },
+          {
+            "title": "Pay for failure",
+            "detail": "The additive term reduces to one.",
+            "math": "R_K\\le B(\\delta_*)+1",
+            "fallback": "This is an expected regret bound."
+          }
+        ],
+        "boundary": "The result assumes a jointly valid table and execution rule. A general construction of the online process from fresh samples remains separate. The guarantee does not bound the cumulative loss on every random path."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The planning rule"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Expected regret"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "End of the proof"
+        }
+      ]
     }
   ]
 }
