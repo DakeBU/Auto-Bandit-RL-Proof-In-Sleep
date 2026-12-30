@@ -1712,3 +1712,7 @@ import BanditRLProof.RL.TabularBonus
 import BanditRLProof.RL.TabularCharges
 import BanditRLProof.RL.HarmonicLogCost
 import BanditRLProof.RL.TabularHarmonic
+import BanditRLProof.RL.TabularBackup
+import BanditRLProof.RL.TabularGreedy
+import BanditRLProof.RL.TabularComparison
+import BanditRLProof.RL.TabularOptimism

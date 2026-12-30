@@ -20346,6 +20346,90 @@
         "The event and expectation steps in the theorem require independent verification."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-backup",
+      "title": "Which value goes into the preceding stage?",
+      "short_title": "Planning backwards",
+      "summary": "Start at the terminal state with zero value. A raw score adds reward, bonus and the weighted next value. Only the state value sent back to the preceding stage is clipped.",
+      "audience": "Readers implementing the backward recursion in Equation (6.2).",
+      "completion_definition": "Compute raw action values backwards and clip the maximum to the remaining horizon.",
+      "learning_goals": [
+        "Locate the appropriate array slot.",
+        "Compute the raw score.",
+        "Clip the state value."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularBackup.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This recursion does not by itself justify the model error estimate."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-greedy",
+      "title": "Can clipping change the greedy action?",
+      "short_title": "Raw scores and ties",
+      "summary": "Clipping all scores can create extra ties. These ties preserve the capped value and can introduce actions that do not maximize the original scores.",
+      "audience": "Readers translating a greedy rule into an implementation.",
+      "completion_definition": "Choose a maximizing action before clipping and check how clipping can introduce a tie.",
+      "learning_goals": [
+        "Select a raw maximizer.",
+        "Evaluate the clipped value.",
+        "Detect a new tie."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularGreedy.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This selector alone does not sample a trajectory."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-comparison",
+      "title": "When is a model error estimate needed?",
+      "short_title": "Two cases for the bonus",
+      "summary": "A bonus at the cap already covers the true score. When the bonus falls below the cap, the count must be positive and the bonus covers the model error radius.",
+      "audience": "Readers checking why the first visit needs no empirical accuracy bound.",
+      "completion_definition": "Compare the bonus to the positive-count error radius and use the cap on the other branch.",
+      "learning_goals": [
+        "Handle zero visits.",
+        "Bound the radius.",
+        "Transfer a comparison through the cap."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularComparison.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "A single score comparison still requires backward induction to cover every stage."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-tabular-optimism",
+      "title": "Why do the planned values stay optimistic?",
+      "short_title": "Optimism under a model error bound",
+      "summary": "Work backwards from the terminal value. At each stage nonnegative weights preserve the comparison for the next value. The bonus covers either the remaining horizon or the error against that true continuation.",
+      "audience": "Readers following the induction in Lemma 6.4.",
+      "completion_definition": "Prove optimism for the empirical recursion using the optimal-value error event in Lemma 6.3.",
+      "learning_goals": [
+        "Compare the continuations.",
+        "Pass the induction through the maximum.",
+        "Substitute the empirical model."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/TabularOptimism.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The uniform probability bound, sampling step and one-episode decomposition require further arguments."
+      ],
+      "status": "compiled"
     }
   ]
 }

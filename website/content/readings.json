@@ -185575,6 +185575,846 @@
           "sections": "Refined bound"
         }
       ]
+    },
+    {
+      "slug": "rl-tabular-backup",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (6.2) on printed page 75"
+      },
+      "notation": [
+        {
+          "term": "h",
+          "meaning": "The physical stage, starting at zero."
+        },
+        {
+          "term": "n",
+          "meaning": "The remaining steps H minus h."
+        },
+        {
+          "term": "i",
+          "meaning": "The array slot n minus one when n is positive."
+        },
+        {
+          "term": "p",
+          "meaning": "One state and action together."
+        }
+      ],
+      "algorithm": {
+        "title": "Fill one layer of the table",
+        "kind": "Planning backwards",
+        "steps": [
+          {
+            "title": "Read the next layer",
+            "detail": "Use a capped state value for each successor.",
+            "math": "V_i(z)=\\min\\{i,\\max_a Q_i(z,a)\\}",
+            "fallback": "At zero steps the terminal value is zero."
+          },
+          {
+            "title": "Compute each score",
+            "detail": "Add the continuation to the current reward and bonus.",
+            "math": "Q_{i+1}=r_i+b_i+P_i V_i",
+            "fallback": "The last term denotes a weighted sum over successor states."
+          },
+          {
+            "title": "Pass back a state value",
+            "detail": "Maximize the raw scores and apply the cap.",
+            "math": "V_{i+1}=\\min\\{i+1,\\max_a Q_{i+1}\\}",
+            "fallback": "Use this value in the next backward step."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.tabular_terminal",
+        "BanditRLProof.RL.TabularExploration.equation_6_2",
+        "BanditRLProof.RL.TabularExploration.tabular_value_rule",
+        "BanditRLProof.RL.TabularExploration.tabular_value_range"
+      ],
+      "source_theorems": [
+        {
+          "label": "Terminal value",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "V_0(s)=0",
+          "fallback": "The state value at zero remaining steps is zero for every state.",
+          "plain": "The state value at zero remaining steps is zero for every state.",
+          "relationship": "The initial raw table vanishes, so its action maximum vanishes too.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let n be the steps left and let i equal n minus one at a decision. Slot i holds the reward r, the bonus b and transition weights P for that decision. Compute a table of raw scores Q and a capped state value V.",
+            "assumptions": "The action set is nonempty.",
+            "parameters": "Allow any reward, bonus and weight arrays.",
+            "guarantee": "The state value at zero remaining steps is zero for every state.",
+            "evaluation": "If the last action has score two and only one step remains, which value should enter the preceding calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The zero raw table is a convenience for representing the terminal value."
+          }
+        },
+        {
+          "label": "Equation (6.2) for raw scores",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\begin{gathered}i=H-h-1\\\\Q_{i+1}(p)=r_i(p)+b_i(p)\\\\ {}+\\sum_z P_i(p,z)V_i(z)\\end{gathered}",
+          "fallback": "At each nonterminal stage the raw score adds reward, bonus and the weighted continuation value.",
+          "plain": "At each nonterminal stage the raw score adds reward, bonus and the weighted continuation value.",
+          "relationship": "Write the remaining horizon as one plus the next layer and unfold the recursion.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let n be the steps left and let i equal n minus one at a decision. Slot i holds the reward r, the bonus b and transition weights P for that decision. Compute a table of raw scores Q and a capped state value V.",
+            "assumptions": "The physical stage h is strictly below H.",
+            "parameters": "Choose a state and an action and read their entries at the matching slot.",
+            "guarantee": "At each nonterminal stage the raw score adds reward, bonus and the weighted continuation value.",
+            "evaluation": "If the last action has score two and only one step remains, which value should enter the preceding calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Slot zero is the last decision."
+          }
+        },
+        {
+          "label": "The state value cap",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "V_{H-h}(s)=\\min\\{H-h,\\sup_a Q(s,a)\\}",
+          "fallback": "For any supplied score table, take its action supremum at the state and cap it at the remaining horizon.",
+          "plain": "For any supplied score table, take its action supremum at the state and cap it at the remaining horizon.",
+          "relationship": "Convert the natural difference to a real difference on the allowed stage range.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Let n be the steps left and let i equal n minus one at a decision. Slot i holds the reward r, the bonus b and transition weights P for that decision. Compute a table of raw scores Q and a capped state value V.",
+            "assumptions": "The stage does not exceed H.",
+            "parameters": "Use the table corresponding to this stage.",
+            "guarantee": "For any supplied score table, take its action supremum at the state and cap it at the remaining horizon.",
+            "evaluation": "If the last action has score two and only one step remains, which value should enter the preceding calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The supremum is a maximum when the finite action set is nonempty."
+          }
+        },
+        {
+          "label": "The planned range",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "0\\le V_n(s)\\le n",
+          "fallback": "Nonnegative reward, bonus and weight inputs keep the planned state value between zero and the number of steps left.",
+          "plain": "Nonnegative reward, bonus and weight inputs keep the planned state value between zero and the number of steps left.",
+          "relationship": "Induct from zero, using nonnegative weighted sums and the value cap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let n be the steps left and let i equal n minus one at a decision. Slot i holds the reward r, the bonus b and transition weights P for that decision. Compute a table of raw scores Q and a capped state value V.",
+            "assumptions": "There is at least one action and all inputs below the current layer are nonnegative.",
+            "parameters": "Choose a layer n and any state.",
+            "guarantee": "Nonnegative reward, bonus and weight inputs keep the planned state value between zero and the number of steps left.",
+            "evaluation": "If the last action has score two and only one step remains, which value should enter the preceding calculation?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This range estimate alone needs no weight normalization."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two steps and one possible transition",
+        "intro": "Suppose there is only one state and one action. The reward and bonus are each one at both stages.",
+        "steps": [
+          {
+            "title": "Start from zero",
+            "detail": "There is no reward after the final action.",
+            "math": "V_0=0",
+            "fallback": "The last step reads this terminal value."
+          },
+          {
+            "title": "Fill the last stage",
+            "detail": "The action has raw score two.",
+            "math": "Q_1=2,\\quad V_1=1",
+            "fallback": "The remaining horizon caps the state value."
+          },
+          {
+            "title": "Return to the start",
+            "detail": "The continuation contributes one.",
+            "math": "Q_2=3,\\quad V_2=2",
+            "fallback": "Passing back the raw score would have produced four."
+          }
+        ],
+        "takeaway": "The cap changes the input to earlier stages while preserving the raw score for action selection.",
+        "boundary": "A negative arbitrary score can produce a negative capped value. Nonnegative inputs to the recursion guarantee a nonnegative result."
+      },
+      "proof_bridge": {
+        "title": "Relate the two time directions",
+        "summary": "The book counts stages forward and the shared library counts remaining steps.",
+        "steps": [
+          {
+            "title": "Locate the decision",
+            "detail": "At a nonterminal stage define the slot.",
+            "math": "i=H-h-1",
+            "fallback": "The current table is one layer higher."
+          },
+          {
+            "title": "Locate the successor",
+            "detail": "Increasing the physical stage decreases the layer.",
+            "math": "H-(h+1)=i",
+            "fallback": "This is the index of the continuation value."
+          },
+          {
+            "title": "Bound the new layer",
+            "detail": "Apply the induction hypothesis inside a nonnegative weighted sum.",
+            "math": "0\\le V_{i+1}\\le i+1",
+            "fallback": "The minimum supplies the upper bound."
+          }
+        ],
+        "boundary": "The table accepts weights and bonuses as inputs. It does not generate episode data."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Optimism"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "The induction step"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-greedy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The greedy action in Equation (6.2) on printed page 75"
+      },
+      "notation": [
+        {
+          "term": "Q",
+          "meaning": "The raw score table."
+        },
+        {
+          "term": "g",
+          "meaning": "One action maximizing the raw score at the state."
+        },
+        {
+          "term": "n",
+          "meaning": "The remaining horizon."
+        }
+      ],
+      "algorithm": {
+        "title": "Select an action from the raw table",
+        "kind": "Raw scores and ties",
+        "steps": [
+          {
+            "title": "Compare raw entries",
+            "detail": "Read the scores for this state.",
+            "math": "a\\mapsto Q(s,a)",
+            "fallback": "Do not cap individual entries before the comparison."
+          },
+          {
+            "title": "Select a maximizer",
+            "detail": "The finite nonempty set attains a maximum.",
+            "math": "Q(s,g)=\\max_a Q(s,a)",
+            "fallback": "Any raw maximizer is valid."
+          },
+          {
+            "title": "Cap the value",
+            "detail": "Use the score of the selected action.",
+            "math": "V=\\min\\{n,Q(s,g)\\}",
+            "fallback": "The selected action is unchanged."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.tabular_greedy_max",
+        "BanditRLProof.RL.TabularExploration.tabular_greedy_value",
+        "BanditRLProof.RL.TabularExploration.clipping_tie"
+      ],
+      "source_theorems": [
+        {
+          "label": "Raw greedy action",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\forall a,\\ Q(s,a)\\le Q(s,g)",
+          "fallback": "The selected action has a raw score at least as high as every other action.",
+          "plain": "The selected action has a raw score at least as high as every other action.",
+          "relationship": "Choose a maximizing index in the finite action set.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix one state and a finite nonempty action set. The greedy rule chooses any action that maximizes the original scores. The state value clips the maximum to the remaining horizon.",
+            "assumptions": "The finite action set has an element.",
+            "parameters": "Supply any real score table and state.",
+            "guarantee": "The selected action has a raw score at least as high as every other action.",
+            "evaluation": "Can a rule that breaks ties by taking the first action pick a smaller raw score after clipping?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The choice is made on the original scores."
+          }
+        },
+        {
+          "label": "Evaluate at the selected action",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "V_n(s)=\\min\\{n,Q(s,g)\\}",
+          "fallback": "The capped state value can be evaluated at the selected raw maximizer.",
+          "plain": "The capped state value can be evaluated at the selected raw maximizer.",
+          "relationship": "Identify the supremum with the chosen score and apply the cap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one state and a finite nonempty action set. The greedy rule chooses any action that maximizes the original scores. The state value clips the maximum to the remaining horizon.",
+            "assumptions": "The action set is finite and nonempty.",
+            "parameters": "Use the raw greedy selector and any natural cap.",
+            "guarantee": "The capped state value can be evaluated at the selected raw maximizer.",
+            "evaluation": "Can a rule that breaks ties by taking the first action pick a smaller raw score after clipping?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This property holds for every remaining horizon."
+          }
+        },
+        {
+          "label": "An extra tie",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\begin{gathered}\\exists Q,\\ Q_0<Q_1,\\quad g=1\\\\ \\min\\{1,Q_0\\}=\\min\\{1,Q_1\\}=V=1\\end{gathered}",
+          "fallback": "Some two-action table has a unique raw winner but equal clipped scores at a cap of one.",
+          "plain": "Some two-action table has a unique raw winner but equal clipped scores at a cap of one.",
+          "relationship": "Set the entries to one and two and exclude action zero by the greedy comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one state and a finite nonempty action set. The greedy rule chooses any action that maximizes the original scores. The state value clips the maximum to the remaining horizon.",
+            "assumptions": "There is one state and two actions.",
+            "parameters": "Cap each action score at one to test the alternative rule.",
+            "guarantee": "Some two-action table has a unique raw winner but equal clipped scores at a cap of one.",
+            "evaluation": "Can a rule that breaks ties by taking the first action pick a smaller raw score after clipping?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here the subscripts on Q label actions."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two actions and one step left",
+        "intro": "Two unseen actions have bonuses of one. Give the first action reward zero and the second reward one.",
+        "steps": [
+          {
+            "title": "Read the raw scores",
+            "detail": "There is no terminal continuation.",
+            "math": "Q(s,0)=1,\\quad Q(s,1)=2",
+            "fallback": "Only the second action maximizes the score."
+          },
+          {
+            "title": "Try clipping both",
+            "detail": "Both scores reach the cap.",
+            "math": "\\min\\{1,1\\}=\\min\\{1,2\\}=1",
+            "fallback": "The first action is now tied for the highest clipped score."
+          },
+          {
+            "title": "Follow the original rule",
+            "detail": "Retain the larger raw score.",
+            "math": "g=1,\\qquad V=1",
+            "fallback": "The two numbers refer to an action index and a value."
+          }
+        ],
+        "takeaway": "A correct capped value can coexist with a wrong greedy action if the comparisons use clipped entries.",
+        "boundary": "If several actions already maximize the raw scores, the rule allows any of them."
+      },
+      "proof_bridge": {
+        "title": "Evaluate the cap at a maximizer",
+        "summary": "An attained maximum can replace the supremum in the formula for V.",
+        "steps": [
+          {
+            "title": "Bound all entries",
+            "detail": "The chosen entry is at least every other entry.",
+            "math": "\\forall a,\\ Q(s,a)\\le Q(s,g)",
+            "fallback": "This bounds the supremum from above."
+          },
+          {
+            "title": "Include the chosen action",
+            "detail": "The chosen entry belongs to the same table.",
+            "math": "Q(s,g)\\le\\sup_a Q(s,a)",
+            "fallback": "The two bounds give equality."
+          },
+          {
+            "title": "Use the equality",
+            "detail": "Apply the same cap to either side.",
+            "math": "V=\\min\\{n,Q(s,g)\\}",
+            "fallback": "This says how to compute the value after selecting an action."
+          }
+        ],
+        "boundary": "The table example distinguishes decision rules. It does not claim a change in cumulative regret."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Optimism"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "The induction step"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-comparison",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 78 / PDF p. 90",
+        "pdf_page": 90,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The proof of Lemma 6.4 on printed page 78"
+      },
+      "notation": [
+        {
+          "term": "m",
+          "meaning": "Earlier visits to the pair at the current stage."
+        },
+        {
+          "term": "y",
+          "meaning": "The estimated continuation using true optimal values."
+        },
+        {
+          "term": "z",
+          "meaning": "The estimated continuation using planned values."
+        },
+        {
+          "term": "r",
+          "meaning": "The current reward."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare a single action",
+        "kind": "Two cases for the bonus",
+        "steps": [
+          {
+            "title": "Check the cap",
+            "detail": "See whether the bonus covers all remaining steps.",
+            "math": "b=H-h\\Rightarrow u\\le b",
+            "fallback": "Nonnegative reward and continuation only increase the planned score."
+          },
+          {
+            "title": "Otherwise use the count",
+            "detail": "At zero visits the bonus always reaches the cap.",
+            "math": "b<H-h\\Rightarrow m\\ge1",
+            "fallback": "The positive-count error estimate now applies."
+          },
+          {
+            "title": "Combine two comparisons",
+            "detail": "On the uncapped branch, use the positive-count error bound and the increase from y to z.",
+            "math": "u\\le r+y+b\\le r+z+b",
+            "fallback": "When the cap applies, compare u directly with the bonus."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.positive_radius",
+        "BanditRLProof.RL.TabularExploration.capped_radius",
+        "BanditRLProof.RL.TabularExploration.local_optimism",
+        "BanditRLProof.RL.TabularExploration.optimistic_max"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare the two radii",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "H\\sqrt{L/m}\\le 2H\\sqrt{L/(m+1)}",
+          "fallback": "At a positive count the radius using m is at most the uncapped bonus using m plus one.",
+          "plain": "At a positive count the radius using m is at most the uncapped bonus using m plus one.",
+          "relationship": "Square both nonnegative roots and compare denominators.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At one state and action let m be the earlier visit count and let b be the bonus at stage h. The true score u is at most the remaining horizon. Assume the log factor L is at least the natural log of two. Use the smaller of H minus h and twice H times the square root of L over (m + 1) as the bonus.",
+            "assumptions": "Assume m is a positive integer and L is nonnegative.",
+            "parameters": "Choose any natural horizon H.",
+            "guarantee": "At a positive count the radius using m is at most the uncapped bonus using m plus one.",
+            "evaluation": "What would go wrong if the radius with denominator m were used before checking whether the pair had ever been visited?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The count must be positive for this comparison with the statistical radius."
+          }
+        },
+        {
+          "label": "The bonus covers one of two quantities",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\begin{gathered}H-h\\le b\\quad\\text{or}\\\\m>0\\ \\text{and}\\ H\\sqrt{L/m}\\le b\\end{gathered}",
+          "fallback": "Either the bonus covers the remaining horizon or the count is positive and the bonus covers the error radius.",
+          "plain": "Either the bonus covers the remaining horizon or the count is positive and the bonus covers the error radius.",
+          "relationship": "Use the first visit result at zero. Otherwise check which input realizes the minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At one state and action let m be the earlier visit count and let b be the bonus at stage h. The true score u is at most the remaining horizon. Assume the log factor L is at least the natural log of two. Use the smaller of H minus h and twice H times the square root of L over (m + 1) as the bonus.",
+            "assumptions": "The stage is at most H and L is at least the natural logarithm of two.",
+            "parameters": "Use the earlier count m and the corresponding bonus.",
+            "guarantee": "Either the bonus covers the remaining horizon or the count is positive and the bonus covers the error radius.",
+            "evaluation": "What would go wrong if the radius with denominator m were used before checking whether the pair had ever been visited?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a statement about each action separately."
+          }
+        },
+        {
+          "label": "One score comparison",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "u\\le r+b+z",
+          "fallback": "The planned raw score covers the true score whenever the cap bound and the positive-count error comparison hold.",
+          "plain": "The planned raw score covers the true score whenever the cap bound and the positive-count error comparison hold.",
+          "relationship": "Use the cap or use the radius together with the increase from y to z.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At one state and action let m be the earlier visit count and let b be the bonus at stage h. The true score u is at most the remaining horizon. Assume the log factor L is at least the natural log of two. Use the smaller of H minus h and twice H times the square root of L over (m + 1) as the bonus.",
+            "assumptions": "The stage is at most H, L is at least ln 2, r and z are nonnegative, y is at most z and u is at most H minus h.",
+            "parameters": "For positive m assume u is at most r plus y plus H times the square root of the ratio L over m.",
+            "guarantee": "The planned raw score covers the true score whenever the cap bound and the positive-count error comparison hold.",
+            "evaluation": "What would go wrong if the radius with denominator m were used before checking whether the pair had ever been visited?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At zero there is no error premise."
+          }
+        },
+        {
+          "label": "Maximize and then clip",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\sup_a u(s,a)\\le\\min\\{n,\\sup_a Q(s,a)\\}",
+          "fallback": "An upper comparison for every action survives the cap when every true score also lies below the cap.",
+          "plain": "An upper comparison for every action survives the cap when every true score also lies below the cap.",
+          "relationship": "Bound the true supremum by each input of the minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At one state and action let m be the earlier visit count and let b be the bonus at stage h. The true score u is at most the remaining horizon. Assume the log factor L is at least the natural log of two. Use the smaller of H minus h and twice H times the square root of L over (m + 1) as the bonus.",
+            "assumptions": "The action set is nonempty. Each true score is at most n and at most its planned score.",
+            "parameters": "Use a natural cap n and evaluate at any state.",
+            "guarantee": "An upper comparison for every action survives the cap when every true score also lies below the cap.",
+            "evaluation": "What would go wrong if the radius with denominator m were used before checking whether the pair had ever been visited?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Equality with the cap is allowed."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A positive count below the cap",
+        "intro": "Use the scalar comparison at H equal to one, h equal to zero and scale L equal to one. Take fifteen earlier visits. This is an illustrative scale.",
+        "steps": [
+          {
+            "title": "Compute the bonus",
+            "detail": "Add one to the prior count.",
+            "math": "b=\\min\\{1,2\\sqrt{1/16}\\}=1/2",
+            "fallback": "The cap is inactive."
+          },
+          {
+            "title": "Use the error radius",
+            "detail": "The denominator here is fifteen.",
+            "math": "\\sqrt{1/15}<1/2",
+            "fallback": "The bonus covers the radius."
+          },
+          {
+            "title": "Compare the first visit",
+            "detail": "At zero earlier visits use the cap.",
+            "math": "b(0)=1",
+            "fallback": "There is no need to divide by zero."
+          }
+        ],
+        "takeaway": "At every visit one of the two arguments applies. A positive count can still have a capped bonus.",
+        "boundary": "A bonus can equal the cap at the boundary of the two cases. The proof only needs one valid inequality."
+      },
+      "proof_bridge": {
+        "title": "Why adding one to the count is harmless here",
+        "summary": "Work with a positive count and a nonnegative log scale.",
+        "steps": [
+          {
+            "title": "Compare denominators",
+            "detail": "Adding one at most doubles a positive integer.",
+            "math": "m+1\\le2m",
+            "fallback": "This implies the weaker bound by four times m."
+          },
+          {
+            "title": "Compare squared terms",
+            "detail": "Cross multiply using positive denominators.",
+            "math": "L/m\\le 4L/(m+1)",
+            "fallback": "The right coefficient becomes two after taking roots."
+          },
+          {
+            "title": "Take square roots",
+            "detail": "Both sides are nonnegative.",
+            "math": "H\\sqrt{L/m}\\le 2H\\sqrt{L/(m+1)}",
+            "fallback": "Use this estimate only in the branch where the bonus is not reduced by clipping."
+          }
+        ],
+        "boundary": "The numeric comparison assumes the relevant error estimate whenever the count is positive. It does not prove a concentration inequality."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Bonus and planning"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "Optimism"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-optimism",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 6.4 on printed pages 77 and 78"
+      },
+      "notation": [
+        {
+          "term": "V*",
+          "meaning": "The optimal state value in the true model."
+        },
+        {
+          "term": "V̂",
+          "meaning": "The clipped state value in the optimistic plan."
+        },
+        {
+          "term": "P̂",
+          "meaning": "A row of the empirical transition model."
+        },
+        {
+          "term": "i",
+          "meaning": "The number of steps left after this decision."
+        }
+      ],
+      "algorithm": {
+        "title": "Prove the comparison at the next layer",
+        "kind": "Optimism under a model error bound",
+        "steps": [
+          {
+            "title": "Start at the terminal layer",
+            "detail": "Both values vanish.",
+            "math": "V_H^*(s)=\\widehat V_H(s)=0",
+            "fallback": "Here subscripts are physical stages."
+          },
+          {
+            "title": "Compare continuations",
+            "detail": "Apply the same nonnegative empirical row to both values.",
+            "math": "\\widehat P V^*_{h+1}\\le\\widehat P\\widehat V_{h+1}",
+            "fallback": "The induction hypothesis holds at every successor."
+          },
+          {
+            "title": "Compare and clip",
+            "detail": "Use the bonus comparison for each action.",
+            "math": "V_h^*(s)\\le\\widehat V_h(s)",
+            "fallback": "The true value cannot exceed the remaining horizon."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.optimistic_backup",
+        "BanditRLProof.RL.TabularExploration.optimistic_table",
+        "BanditRLProof.RL.TabularExploration.lemma_6_4"
+      ],
+      "source_theorems": [
+        {
+          "label": "An optimistic backup",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\begin{gathered}W=\\sum_z w_zv_z\\\\ Q^*_{i+1}(p)\\le r_i(p)+b_i(p)+W\\end{gathered}",
+          "fallback": "A nonnegative row applied to any upper continuation gives an optimistic raw score under the positive-count error premise.",
+          "plain": "A nonnegative row applied to any upper continuation gives an optimistic raw score under the positive-count error premise.",
+          "relationship": "Use the true score and continuation bounds from the shared Bellman recursion, then apply the scalar comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one episode k. The true model has rewards in the unit interval and a probability kernel at each stage. Set L = ln(2SAHK/δ). Assume the error bound of Lemma 6.3 against the true optimal continuation for each stage and pair visited before episode k. Unseen empirical rows use supplied probability vectors.",
+            "assumptions": "The next layer i is below H and L is at least ln 2. The continuation v dominates the true optimal next value.",
+            "parameters": "When m is positive, bound the absolute error of w against the true optimal continuation by H times the square root of L over m.",
+            "guarantee": "A nonnegative row applied to any upper continuation gives an optimistic raw score under the positive-count error premise.",
+            "evaluation": "Which continuation value must appear in the model error assumption to use the induction step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The subscripts here count remaining steps and input slots. The weights need only be nonnegative."
+          }
+        },
+        {
+          "label": "Backward induction for a table",
+          "pages": "printed 78 / PDF 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "math": "\\forall n\\le H,\\quad V^*(n,s)\\le V(n,s)",
+          "fallback": "For each remaining horizon and state the clipped table dominates the true optimal value when every positive-count row satisfies the error bound.",
+          "plain": "For each remaining horizon and state the clipped table dominates the true optimal value when every positive-count row satisfies the error bound.",
+          "relationship": "Start from the terminal table, compare each action, then transfer the bound through the cap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix one episode k. The true model has rewards in the unit interval and a probability kernel at each stage. Set L = ln(2SAHK/δ). Assume the error bound of Lemma 6.3 against the true optimal continuation for each stage and pair visited before episode k. Unseen empirical rows use supplied probability vectors.",
+            "assumptions": "Use nonnegative weights and L at least ln 2. Every positive-count row satisfies the stated absolute error bound against the true optimal continuation.",
+            "parameters": "Choose a state and a remaining horizon at most H.",
+            "guarantee": "For each remaining horizon and state the clipped table dominates the true optimal value when every positive-count row satisfies the error bound.",
+            "evaluation": "Which continuation value must appear in the model error assumption to use the induction step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The count array can be arbitrary in this intermediate result."
+          }
+        },
+        {
+          "label": "Lemma 6.4 on the model event",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\begin{gathered}\\forall h\\le H,\\ \\forall s,\\\\V_h^*(s)\\le\\widehat V_h^k(s)\\end{gathered}",
+          "fallback": "For any episode satisfying the optimal-value error condition on all visited rows, the planned values dominate the true optimal values at every stage and state.",
+          "plain": "For any episode satisfying the optimal-value error condition on all visited rows, the planned values dominate the true optimal values at every stage and state.",
+          "relationship": "Use the original log, stage counts and empirical rows in the induction for tables.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix one episode k. The true model has rewards in the unit interval and a probability kernel at each stage. Set L = ln(2SAHK/δ). Assume the error bound of Lemma 6.3 against the true optimal continuation for each stage and pair visited before episode k. Unseen empirical rows use supplied probability vectors.",
+            "assumptions": "Use a positive horizon, k below K and a failure parameter strictly between zero and one. Every fallback row is a distribution.",
+            "parameters": "For every positive prior count m in this episode, assume the absolute model error against the true optimal continuation is at most H times the square root of L over m.",
+            "guarantee": "For any episode satisfying the optimal-value error condition on all visited rows, the planned values dominate the true optimal values at every stage and state.",
+            "evaluation": "Which continuation value must appear in the model error assumption to use the induction step?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The joint event in the book implies this premise. Its probability is a separate claim."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single state with a known successor",
+        "intro": "Take two stages with one action. The reward is one at each stage and the successor is always the unique state. Use first-visit bonuses.",
+        "steps": [
+          {
+            "title": "Last decision",
+            "detail": "The terminal continuation vanishes.",
+            "math": "Q^*=1,\\quad\\widehat Q=1+1=2",
+            "fallback": "The planned value clips to one."
+          },
+          {
+            "title": "Earlier decision",
+            "detail": "The continuation is one and the bonus is two.",
+            "math": "Q^*=2,\\quad\\widehat Q=1+2+1=4",
+            "fallback": "The planned value clips to two."
+          },
+          {
+            "title": "Read the initial value",
+            "detail": "Both state values reach the horizon.",
+            "math": "V_0^*=\\widehat V_0=2",
+            "fallback": "The state comparison can be an equality with strict raw score inequalities."
+          }
+        ],
+        "takeaway": "Optimism holds at every state on the stated error condition. It need not be strict.",
+        "boundary": "A zero-count row may use any probability vector. This branch uses no estimate of the distance to the true transition law."
+      },
+      "proof_bridge": {
+        "title": "Connect the array proof to the episode",
+        "summary": "Slot i of the arrays corresponds to the physical decision with i plus one steps left.",
+        "steps": [
+          {
+            "title": "Read the matching table",
+            "detail": "For each slot use the count from before episode k.",
+            "math": "h=H-(i+1)",
+            "fallback": "Every transition in that count comes from the same physical stage."
+          },
+          {
+            "title": "Use the error premise",
+            "detail": "At positive counts use the true optimal continuation.",
+            "math": "|(\\widehat P-P^*)V^*_{h+1}|\\le H\\sqrt{L/m}",
+            "fallback": "Here m is the earlier visit count."
+          },
+          {
+            "title": "Conclude for the episode",
+            "detail": "The episode index was arbitrary within the budget.",
+            "math": "V_h^*(s)\\le\\widehat V_h^k(s)",
+            "fallback": "Choose h equal to zero to recover the initial-state claim."
+          }
+        ],
+        "boundary": "The proof is conditional. It establishes neither the probability of the error event nor the regret of the executed policy."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Planning"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "Positive counts"
+        }
+      ]
     }
   ]
 }

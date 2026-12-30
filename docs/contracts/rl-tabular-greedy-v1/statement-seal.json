@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The greedy action in Equation (6.2) on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix one state and a finite nonempty action set. The greedy rule chooses any action that maximizes the original scores. The state value clips the maximum to the remaining horizon.",
+    "Maximize over a finite nonempty set."
+  ],
+  "representation": [
+    "The table example distinguishes decision rules. It does not claim a change in cumulative regret.",
+    "The table example is an existence statement."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.tabular_greedy_max": {
+      "header": "theorem tabular_greedy_max {S A : ℕ} [NeZero A] (q : Fin S × Fin A → ℝ) (s : Fin S) (a : Fin A) :\n    q (s,a) ≤ q (s,tabularGreedy q s)",
+      "sha256": "a7602c215ab4050c07e3f956e97019e6f68035597cc44714d85ec3db991ff961"
+    },
+    "BanditRLProof.RL.TabularExploration.tabular_greedy_value": {
+      "header": "theorem tabular_greedy_value {S A : ℕ} [NeZero A] (n : ℕ) (q : Fin S × Fin A → ℝ) (s : Fin S) :\n    tabularV n q s = min (n:ℝ) (q (s,tabularGreedy q s))",
+      "sha256": "33b5d0da1aff19216e4ce1c13373bc1ed998f4a787dee8eeec71bdf2826f5b8c"
+    },
+    "BanditRLProof.RL.TabularExploration.clipping_tie": {
+      "header": "theorem clipping_tie :\n    ∃ q : Fin 1 × Fin 2 → ℝ, tabularV 1 q 0 = 1 ∧\n      min (1:ℝ) (q (0,0)) = min (1:ℝ) (q (0,1)) ∧ q (0,0) < q (0,1) ∧\n      tabularGreedy q 0 = 1",
+      "sha256": "c2c3b3c91f0ef1f8a4414001077146b8ca6c0259705d8e6a35603628e73e5d09"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularGreedy.lean": "80be791d60fc747dd317e8c1c6e081821c50b26f07bb34e0adae34aa35d92233"
+  },
+  "blind_packet_sha256": "7fe8ad17a5c4ba955d1659b26670d8e1a5775c888577c815f32f421e01e6e16b",
+  "packet_digests": [
+    "7fe8ad17a5c4ba955d1659b26670d8e1a5775c888577c815f32f421e01e6e16b"
+  ],
+  "reviewed_statement": "theorem tabular_greedy_max {S A : ℕ} [NeZero A] (q : Fin S × Fin A → ℝ) (s : Fin S) (a : Fin A) :\n    q (s,a) ≤ q (s,tabularGreedy q s)\n\ntheorem tabular_greedy_value {S A : ℕ} [NeZero A] (n : ℕ) (q : Fin S × Fin A → ℝ) (s : Fin S) :\n    tabularV n q s = min (n:ℝ) (q (s,tabularGreedy q s))\n\ntheorem clipping_tie :\n    ∃ q : Fin 1 × Fin 2 → ℝ, tabularV 1 q 0 = 1 ∧\n      min (1:ℝ) (q (0,0)) = min (1:ℝ) (q (0,1)) ∧ q (0,0) < q (0,1) ∧\n      tabularGreedy q 0 = 1",
+  "correspondence": "The greedy rule is restated. The equality and tie example are derived."
+}

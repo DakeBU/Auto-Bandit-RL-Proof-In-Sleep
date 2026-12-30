@@ -63542,6 +63542,269 @@
         "BanditRLProof.RL.TabularExploration.tabular_penalty_identity",
         "BanditRLProof.RL.TabularExploration.stage_reciprocal_sum"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_terminal",
+      "title": "Terminal value",
+      "chapter": "rl-tabular-backup",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The state value at zero remaining steps is zero for every state.",
+      "math": "V_0(s)=0",
+      "intuition": "The initial raw table vanishes, so its action maximum vanishes too.",
+      "why": "Start at the terminal state with zero value. A raw score adds reward, bonus and the weighted next value. Only the state value sent back to the preceding stage is clipped.",
+      "position": "Terminal value",
+      "proof_idea": "The initial raw table vanishes, so its action maximum vanishes too.",
+      "lean_notes": "The zero raw table is a convenience for representing the terminal value.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularQ",
+        "BanditRLProof.RL.TabularExploration.tabularV"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.equation_6_2",
+      "title": "Equation (6.2) for raw scores",
+      "chapter": "rl-tabular-backup",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "At each nonterminal stage the raw score adds reward, bonus and the weighted continuation value.",
+      "math": "\\begin{gathered}i=H-h-1\\\\Q_{i+1}(p)=r_i(p)+b_i(p)\\\\ {}+\\sum_z P_i(p,z)V_i(z)\\end{gathered}",
+      "intuition": "Write the remaining horizon as one plus the next layer and unfold the recursion.",
+      "why": "Start at the terminal state with zero value. A raw score adds reward, bonus and the weighted next value. Only the state value sent back to the preceding stage is clipped.",
+      "position": "Equation (6.2) for raw scores",
+      "proof_idea": "Write the remaining horizon as one plus the next layer and unfold the recursion.",
+      "lean_notes": "Slot zero is the last decision.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularQ",
+        "BanditRLProof.RL.TabularExploration.tabularV"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_value_rule",
+      "title": "The state value cap",
+      "chapter": "rl-tabular-backup",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For any supplied score table, take its action supremum at the state and cap it at the remaining horizon.",
+      "math": "V_{H-h}(s)=\\min\\{H-h,\\sup_a Q(s,a)\\}",
+      "intuition": "Convert the natural difference to a real difference on the allowed stage range.",
+      "why": "Start at the terminal state with zero value. A raw score adds reward, bonus and the weighted next value. Only the state value sent back to the preceding stage is clipped.",
+      "position": "The state value cap",
+      "proof_idea": "Convert the natural difference to a real difference on the allowed stage range.",
+      "lean_notes": "The supremum is a maximum when the finite action set is nonempty.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularV"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_value_range",
+      "title": "The planned range",
+      "chapter": "rl-tabular-backup",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Nonnegative reward, bonus and weight inputs keep the planned state value between zero and the number of steps left.",
+      "math": "0\\le V_n(s)\\le n",
+      "intuition": "Induct from zero, using nonnegative weighted sums and the value cap.",
+      "why": "Start at the terminal state with zero value. A raw score adds reward, bonus and the weighted next value. Only the state value sent back to the preceding stage is clipped.",
+      "position": "The planned range",
+      "proof_idea": "Induct from zero, using nonnegative weighted sums and the value cap.",
+      "lean_notes": "This range estimate alone needs no weight normalization.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_terminal",
+        "BanditRLProof.RL.TabularExploration.tabularV"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_greedy_max",
+      "title": "Raw greedy action",
+      "chapter": "rl-tabular-greedy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The selected action has a raw score at least as high as every other action.",
+      "math": "\\forall a,\\ Q(s,a)\\le Q(s,g)",
+      "intuition": "Choose a maximizing index in the finite action set.",
+      "why": "Clipping all scores can create extra ties. These ties preserve the capped value and can introduce actions that do not maximize the original scores.",
+      "position": "Raw greedy action",
+      "proof_idea": "Choose a maximizing index in the finite action set.",
+      "lean_notes": "The choice is made on the original scores.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularGreedy"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_greedy_value",
+      "title": "Evaluate at the selected action",
+      "chapter": "rl-tabular-greedy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The capped state value can be evaluated at the selected raw maximizer.",
+      "math": "V_n(s)=\\min\\{n,Q(s,g)\\}",
+      "intuition": "Identify the supremum with the chosen score and apply the cap.",
+      "why": "Clipping all scores can create extra ties. These ties preserve the capped value and can introduce actions that do not maximize the original scores.",
+      "position": "Evaluate at the selected action",
+      "proof_idea": "Identify the supremum with the chosen score and apply the cap.",
+      "lean_notes": "This property holds for every remaining horizon.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_greedy_max",
+        "BanditRLProof.RL.TabularExploration.tabularV"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.clipping_tie",
+      "title": "An extra tie",
+      "chapter": "rl-tabular-greedy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Some two-action table has a unique raw winner but equal clipped scores at a cap of one.",
+      "math": "\\begin{gathered}\\exists Q,\\ Q_0<Q_1,\\quad g=1\\\\ \\min\\{1,Q_0\\}=\\min\\{1,Q_1\\}=V=1\\end{gathered}",
+      "intuition": "Set the entries to one and two and exclude action zero by the greedy comparison.",
+      "why": "Clipping all scores can create extra ties. These ties preserve the capped value and can introduce actions that do not maximize the original scores.",
+      "position": "An extra tie",
+      "proof_idea": "Set the entries to one and two and exclude action zero by the greedy comparison.",
+      "lean_notes": "Here the subscripts on Q label actions.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_greedy_max",
+        "BanditRLProof.RL.TabularExploration.tabular_greedy_value"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.positive_radius",
+      "title": "Compare the two radii",
+      "chapter": "rl-tabular-comparison",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At a positive count the radius using m is at most the uncapped bonus using m plus one.",
+      "math": "H\\sqrt{L/m}\\le 2H\\sqrt{L/(m+1)}",
+      "intuition": "Square both nonnegative roots and compare denominators.",
+      "why": "A bonus at the cap already covers the true score. When the bonus falls below the cap, the count must be positive and the bonus covers the model error radius.",
+      "position": "Compare the two radii",
+      "proof_idea": "Square both nonnegative roots and compare denominators.",
+      "lean_notes": "The count must be positive for this comparison with the statistical radius.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.capped_radius",
+      "title": "The bonus covers one of two quantities",
+      "chapter": "rl-tabular-comparison",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Either the bonus covers the remaining horizon or the count is positive and the bonus covers the error radius.",
+      "math": "\\begin{gathered}H-h\\le b\\quad\\text{or}\\\\m>0\\ \\text{and}\\ H\\sqrt{L/m}\\le b\\end{gathered}",
+      "intuition": "Use the first visit result at zero. Otherwise check which input realizes the minimum.",
+      "why": "A bonus at the cap already covers the true score. When the bonus falls below the cap, the count must be positive and the bonus covers the model error radius.",
+      "position": "The bonus covers one of two quantities",
+      "proof_idea": "Use the first visit result at zero. Otherwise check which input realizes the minimum.",
+      "lean_notes": "This is a statement about each action separately.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_first_bonus",
+        "BanditRLProof.RL.TabularExploration.positive_radius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.local_optimism",
+      "title": "One score comparison",
+      "chapter": "rl-tabular-comparison",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The planned raw score covers the true score whenever the cap bound and the positive-count error comparison hold.",
+      "math": "u\\le r+b+z",
+      "intuition": "Use the cap or use the radius together with the increase from y to z.",
+      "why": "A bonus at the cap already covers the true score. When the bonus falls below the cap, the count must be positive and the bonus covers the model error radius.",
+      "position": "One score comparison",
+      "proof_idea": "Use the cap or use the radius together with the increase from y to z.",
+      "lean_notes": "At zero there is no error premise.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.capped_radius"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.optimistic_max",
+      "title": "Maximize and then clip",
+      "chapter": "rl-tabular-comparison",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "An upper comparison for every action survives the cap when every true score also lies below the cap.",
+      "math": "\\sup_a u(s,a)\\le\\min\\{n,\\sup_a Q(s,a)\\}",
+      "intuition": "Bound the true supremum by each input of the minimum.",
+      "why": "A bonus at the cap already covers the true score. When the bonus falls below the cap, the count must be positive and the bonus covers the model error radius.",
+      "position": "Maximize and then clip",
+      "proof_idea": "Bound the true supremum by each input of the minimum.",
+      "lean_notes": "Equality with the cap is allowed.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularV",
+        "BanditRLProof.StageControl.envelope"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.optimistic_backup",
+      "title": "An optimistic backup",
+      "chapter": "rl-tabular-optimism",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A nonnegative row applied to any upper continuation gives an optimistic raw score under the positive-count error premise.",
+      "math": "\\begin{gathered}W=\\sum_z w_zv_z\\\\ Q^*_{i+1}(p)\\le r_i(p)+b_i(p)+W\\end{gathered}",
+      "intuition": "Use the true score and continuation bounds from the shared Bellman recursion, then apply the scalar comparison.",
+      "why": "Work backwards from the terminal value. At each stage nonnegative weights preserve the comparison for the next value. The bonus covers either the remaining horizon or the error against that true continuation.",
+      "position": "An optimistic backup",
+      "proof_idea": "Use the true score and continuation bounds from the shared Bellman recursion, then apply the scalar comparison.",
+      "lean_notes": "The subscripts here count remaining steps and input slots. The weights need only be nonnegative.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.local_optimism",
+        "BanditRLProof.StageControl.bell_bounds",
+        "BanditRLProof.StageControl.envelope_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.optimistic_table",
+      "title": "Backward induction for a table",
+      "chapter": "rl-tabular-optimism",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For each remaining horizon and state the clipped table dominates the true optimal value when every positive-count row satisfies the error bound.",
+      "math": "\\forall n\\le H,\\quad V^*(n,s)\\le V(n,s)",
+      "intuition": "Start from the terminal table, compare each action, then transfer the bound through the cap.",
+      "why": "Work backwards from the terminal value. At each stage nonnegative weights preserve the comparison for the next value. The bonus covers either the remaining horizon or the error against that true continuation.",
+      "position": "Backward induction for a table",
+      "proof_idea": "Start from the terminal table, compare each action, then transfer the bound through the cap.",
+      "lean_notes": "The count array can be arbitrary in this intermediate result.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_terminal",
+        "BanditRLProof.RL.TabularExploration.optimistic_backup",
+        "BanditRLProof.RL.TabularExploration.optimistic_max"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_4",
+      "title": "Lemma 6.4 on the model event",
+      "chapter": "rl-tabular-optimism",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "For any episode satisfying the optimal-value error condition on all visited rows, the planned values dominate the true optimal values at every stage and state.",
+      "math": "\\begin{gathered}\\forall h\\le H,\\ \\forall s,\\\\V_h^*(s)\\le\\widehat V_h^k(s)\\end{gathered}",
+      "intuition": "Use the original log, stage counts and empirical rows in the induction for tables.",
+      "why": "Work backwards from the terminal value. At each stage nonnegative weights preserve the comparison for the next value. The bonus covers either the remaining horizon or the error against that true continuation.",
+      "position": "Lemma 6.4 on the model event",
+      "proof_idea": "Use the original log, stage counts and empirical rows in the induction for tables.",
+      "lean_notes": "The joint event in the book implies this premise. Its probability is a separate claim.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.optimistic_table",
+        "BanditRLProof.RL.TabularExploration.stage_stochastic",
+        "BanditRLProof.RL.TabularExploration.tabular_log_range"
+      ]
     }
   ]
 }

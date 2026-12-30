@@ -1099,3 +1099,7 @@ import Tests.TabularBonus
 import Tests.TabularCharges
 import Tests.HarmonicLogCost
 import Tests.TabularHarmonic
+import Tests.TabularBackup
+import Tests.TabularGreedy
+import Tests.TabularComparison
+import Tests.TabularOptimism

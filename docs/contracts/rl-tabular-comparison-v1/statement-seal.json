@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The proof of Lemma 6.4 on printed page 78, printed p. 78 / PDF p. 90",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At one state and action let m be the earlier visit count and let b be the bonus at stage h. The true score u is at most the remaining horizon. Assume the log factor L is at least the natural log of two. Use the smaller of H minus h and twice H times the square root of L over (m + 1) as the bonus.",
+    "Nonnegative rewards and continuations are needed for the cap branch."
+  ],
+  "representation": [
+    "The numeric comparison assumes the relevant error estimate whenever the count is positive. It does not prove a concentration inequality.",
+    "Separate the radius comparison from the passage to action maxima."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.positive_radius": {
+      "header": "theorem positive_radius (H n : ℕ) (L : ℝ) (hn : 0 < n) (hl : 0 ≤ L) :\n    (H:ℝ) * Real.sqrt (L / (n:ℝ)) ≤ 2 * H * Real.sqrt (L / ((n:ℝ) + 1))",
+      "sha256": "96f58c5aa1834d6be44dce8db0b6800bb66e57401e6a1c73b0948c3bb15d50f7"
+    },
+    "BanditRLProof.RL.TabularExploration.capped_radius": {
+      "header": "theorem capped_radius (H h n : ℕ) (L : ℝ) (hh : h ≤ H) (hl : Real.log 2 ≤ L) :\n    (H:ℝ) - h ≤ tabularBonus H h L n ∨\n      (0 < n ∧ (H:ℝ) * Real.sqrt (L / (n:ℝ)) ≤ tabularBonus H h L n)",
+      "sha256": "4d1d01eee4e419322cdbbade496539606df64af3e3ba6d336b31d805b30c0fbb"
+    },
+    "BanditRLProof.RL.TabularExploration.local_optimism": {
+      "header": "theorem local_optimism (H h n : ℕ) (L r y z u : ℝ)\n    (hh : h ≤ H) (hl : Real.log 2 ≤ L) (hr : 0 ≤ r) (hz : 0 ≤ z)\n    (hu : u ≤ (H:ℝ) - h) (hy : y ≤ z)\n    (he : 0 < n → u ≤ r + y + H * Real.sqrt (L / (n:ℝ))) :\n    u ≤ r + tabularBonus H h L n + z",
+      "sha256": "4104fabeea30e6e2d17e14858e49da5b73ef6755b3b13cc2f04b7946a7501e31"
+    },
+    "BanditRLProof.RL.TabularExploration.optimistic_max": {
+      "header": "theorem optimistic_max {S A : ℕ} [NeZero A] (n : ℕ) (u q : Fin S × Fin A → ℝ)\n    (hu : ∀ p, u p ≤ (n:ℝ)) (hq : ∀ p, u p ≤ q p) (s : Fin S) :\n    envelope u s ≤ tabularV n q s",
+      "sha256": "6f99100f4d78a41c3d77e65bc2ed179b33d8fd4930bfbaf7533c0838ab173e68"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularComparison.lean": "e64383704b25f197e096b45907c3bd890c4774ba968401b07f63dbd142ec653e"
+  },
+  "blind_packet_sha256": "7fe8ad17a5c4ba955d1659b26670d8e1a5775c888577c815f32f421e01e6e16b",
+  "packet_digests": [
+    "7fe8ad17a5c4ba955d1659b26670d8e1a5775c888577c815f32f421e01e6e16b"
+  ],
+  "reviewed_statement": "theorem positive_radius (H n : ℕ) (L : ℝ) (hn : 0 < n) (hl : 0 ≤ L) :\n    (H:ℝ) * Real.sqrt (L / (n:ℝ)) ≤ 2 * H * Real.sqrt (L / ((n:ℝ) + 1))\n\ntheorem capped_radius (H h n : ℕ) (L : ℝ) (hh : h ≤ H) (hl : Real.log 2 ≤ L) :\n    (H:ℝ) - h ≤ tabularBonus H h L n ∨\n      (0 < n ∧ (H:ℝ) * Real.sqrt (L / (n:ℝ)) ≤ tabularBonus H h L n)\n\ntheorem local_optimism (H h n : ℕ) (L r y z u : ℝ)\n    (hh : h ≤ H) (hl : Real.log 2 ≤ L) (hr : 0 ≤ r) (hz : 0 ≤ z)\n    (hu : u ≤ (H:ℝ) - h) (hy : y ≤ z)\n    (he : 0 < n → u ≤ r + y + H * Real.sqrt (L / (n:ℝ))) :\n    u ≤ r + tabularBonus H h L n + z\n\ntheorem optimistic_max {S A : ℕ} [NeZero A] (n : ℕ) (u q : Fin S × Fin A → ℝ)\n    (hu : ∀ p, u p ≤ (n:ℝ)) (hq : ∀ p, u p ≤ q p) (s : Fin S) :\n    envelope u s ≤ tabularV n q s",
+  "correspondence": "These auxiliary inequalities isolate steps in the optimism argument."
+}

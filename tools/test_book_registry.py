@@ -6541,6 +6541,34 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
 
+    def test_tabular_greedy_and_optimism_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-tabular-backup", (
+                "tabular_terminal", "equation_6_2", "tabular_value_rule",
+                "tabular_value_range", "tabularV", "tabularQ",
+            )),
+            ("rl-tabular-greedy", (
+                "tabular_greedy_max", "tabular_greedy_value", "clipping_tie",
+                "tabularGreedy",
+            )),
+            ("rl-tabular-comparison", (
+                "positive_radius", "capped_radius", "local_optimism",
+                "optimistic_max",
+            )),
+            ("rl-tabular-optimism", (
+                "optimistic_backup", "optimistic_table", "lemma_6_4",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)
         nodes = membership_index(registry)
