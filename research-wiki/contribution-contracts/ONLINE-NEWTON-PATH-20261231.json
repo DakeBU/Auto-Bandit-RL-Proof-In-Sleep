@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-NEWTON-PATH-20261231",
+  "route": "online-learning/chapter-7/newton-path",
+  "frontier_cell": "online-newton-path",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.11) on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "target": "Construct a path under point-dependent feedback and identify the true minimum of the initial penalty.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineNewtonPath.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.newton_causal",
+    "BanditRL.OnlineLearning.Leader.newton_append",
+    "BanditRL.OnlineLearning.Leader.newton_generate",
+    "BanditRL.OnlineLearning.Leader.newton_initial"
+  ],
+  "source_assumptions": [
+    "A rule at each round returns a slope and a positive semidefinite matrix at a feasible point. A positive quadratic penalty starts the process on a nonempty closed convex set in finite dimensional Euclidean space.",
+    "Take two histories that agree strictly before t. Their penalties are identical and each term of the prefix sum agrees."
+  ],
+  "representation": [
+    "Trajectory existence for supplied rules does not certify a local quadratic lower bound for arbitrary original losses.",
+    "Only the finite prefix is constrained. The tail of the sequence plays no role."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reconcile the shared decision rule with each finite prefix. Use its curvature, restricted support growth and the inverse norm for the one-step bound. Telescope to the comparator."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.newton_causal",
+      "BanditRL.OnlineLearning.Leader.newton_append",
+      "BanditRL.OnlineLearning.Leader.newton_generate",
+      "BanditRL.OnlineLearning.Leader.newton_initial"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.newton_causal",
+      "BanditRL.OnlineLearning.Leader.newton_append",
+      "BanditRL.OnlineLearning.Leader.newton_generate",
+      "BanditRL.OnlineLearning.Leader.newton_initial"
+    ],
+    "known_consumers": [
+      "Tests.OnlineNewtonPathCanary.causal_update_empty",
+      "Tests.OnlineNewtonPathCanary.causal_update_plane",
+      "Tests.OnlineNewtonPathCanary.append_one_empty",
+      "Tests.OnlineNewtonPathCanary.append_one_plane",
+      "Tests.OnlineNewtonPathCanary.path_exists_empty",
+      "Tests.OnlineNewtonPathCanary.path_exists_plane",
+      "Tests.OnlineNewtonPathCanary.initial_charge_empty",
+      "Tests.OnlineNewtonPathCanary.initial_charge_plane"
+    ],
+    "planned_consumers": [
+      "Apply the selected support to the updated objective."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Assign a minimizer before asking for the next observation."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-newton-path",
+    "blind_decoder": "The blind reconstruction recovered the strictly earlier models, the inverse including the latest increment, and the same attained minimum for every comparator. A path of zero length imposes no constraint on its first entry. Packet SHA256 values 427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d",
+    "source_reviewer": "The complete comparison in Equation (7.11) holds for the selected witnesses and the model updates on a nonempty closed convex set. The proof of a finite trajectory for supplied rules establishes existence. The direct update on the actual losses requires separate analysis.",
+    "remaining_semantic_delta": "Trajectory existence for supplied rules does not certify a local quadratic lower bound for arbitrary original losses. Only the finite prefix is constrained. The tail of the sequence plays no role."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The next point depends on earlier models. The matrix that measures the cost of the decision already includes its latest observation.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.newton_causal",
+      "BanditRL.OnlineLearning.Leader.newton_append",
+      "BanditRL.OnlineLearning.Leader.newton_generate",
+      "BanditRL.OnlineLearning.Leader.newton_initial"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can feedback depend on the point just chosen?",
+    "banditrlwiki": "no-change-with-reason: A decision uses only prior models. Its charge uses the inverse matrix after adding the current increment. The comparator penalty is reduced by its attained minimum on the feasible set.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "When there are no decisions the minimum still exists. A sequence entry at index zero is then unconstrained.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineNewtonPath",
+      "python -B -m unittest tools.test_book_registry",
+      "Can changing a later decision affect the objective that chose an earlier point?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineNewtonPath.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-newton-path:427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d"
+      ],
+      "expected_information_gain": "Construct a path under point-dependent feedback and identify the true minimum of the initial penalty.",
+      "shared_verified_context_digest": "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the decisions and both feedback streams up to the cutoff.",
+      "selection_reason": "Assign a minimizer before asking for the next observation."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Equation (7.11) on printed page 121",
+        "The regret identity",
+        "The stability estimate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.newton_causal",
+        "BanditRL.OnlineLearning.Leader.newton_append",
+        "BanditRL.OnlineLearning.Leader.newton_generate",
+        "BanditRL.OnlineLearning.Leader.newton_initial"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

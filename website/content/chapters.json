@@ -21858,6 +21858,90 @@
         "The prefix statement supplies curvature for the next analysis. It does not construct a decision sequence or provide the last inequality of equation (7.11)."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-newton-choice",
+      "title": "Why does each prediction exist?",
+      "short_title": "A unique minimizer of every prefix",
+      "summary": "Each positive semidefinite increment preserves the curvature supplied by the initial penalty. This controls the objective even on an unbounded set.",
+      "audience": "Readers checking existence before using the regret calculation.",
+      "completion_definition": "Identify the objective at each decision and prove existence and uniqueness even on unbounded closed convex sets.",
+      "learning_goals": [
+        "Start from the penalty.",
+        "Include the history.",
+        "Minimize on the feasible set."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineNewtonChoice.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Existence and uniqueness concern each optimization problem. They give no running time for a numerical solver."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-newton-path",
+      "title": "Can feedback depend on the point just chosen?",
+      "short_title": "Build a finite sequence without looking ahead",
+      "summary": "The choice uses only past feedback. Once the learner has chosen the point, the two rules can be evaluated there.",
+      "audience": "Readers checking the order in which decisions and models are created.",
+      "completion_definition": "Construct a path under point-dependent feedback and identify the true minimum of the initial penalty.",
+      "learning_goals": [
+        "Minimize the old objective.",
+        "Assign the next decision.",
+        "Read the two rules."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineNewtonPath.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Trajectory existence for supplied rules does not certify a local quadratic lower bound for arbitrary original losses."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-newton-stability",
+      "title": "Which matrix pays for a single step?",
+      "short_title": "Stability after adding the new model",
+      "summary": "The new support inequality gains a squared displacement in the updated norm. The inverse of that same matrix controls the cost of the step.",
+      "audience": "Readers following the change from the old objective to the new one.",
+      "completion_definition": "Strengthen a support on the feasible set using the updated norm and charge the step to its inverse.",
+      "learning_goals": [
+        "Use optimality.",
+        "Add the new loss model.",
+        "Select the charging norm."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineNewtonStability.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The current feedback must support the model at the selected decision. Replacing that feedback after the update can invalidate the argument."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-newton-regret",
+      "title": "How do the charges add up?",
+      "short_title": "The comparison in Equation (7.11)",
+      "summary": "For every fixed feasible comparator, the regret on the actual losses is at most the regret on the models. The latter is controlled by the excess penalty and the accumulated charges in the updated inverse norms.",
+      "audience": "Readers checking the complete comparison and the role of the initial minimum.",
+      "completion_definition": "Telescope to a common comparator and retain the full three-part comparison in Equation (7.11).",
+      "learning_goals": [
+        "Choose a destination.",
+        "Use the comparator at the end.",
+        "Sum the step costs."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineNewtonRegret.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This derivation uses the regularized models. Running the update directly on the original losses, as discussed in Remark 7.28, needs its own argument."
+      ],
+      "status": "compiled"
     }
   ]
 }

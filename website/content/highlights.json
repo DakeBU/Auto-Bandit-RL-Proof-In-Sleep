@@ -68546,6 +68546,319 @@
         "BanditRL.OnlineLearning.Leader.remark_7_27",
         "BanditRL.OnlineConvex.curvature_real_iff"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_obj",
+      "title": "Read the finite objective",
+      "chapter": "online-newton-choice",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The extended objective equals the finite regularized sum viewed as an extended real.",
+      "math": "H_t(z)=F_t(z)",
+      "intuition": "Move the real sum through the coercion.",
+      "why": "Each positive semidefinite increment preserves the curvature supplied by the initial penalty. This controls the objective even on an unbounded set.",
+      "position": "Read the finite objective",
+      "proof_idea": "Move the real sum through the coercion.",
+      "lean_notes": "This identity requires no sign condition.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newtonLoss",
+        "BanditRL.OnlineLearning.Leader.newtonPenalty",
+        "BanditRL.OnlineLearning.Leader.sum_cast"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_choices",
+      "title": "Recognize the choice set",
+      "chapter": "online-newton-choice",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Membership means feasibility and comparison with every feasible value.",
+      "math": "z\\in C_t\\iff z\\in\\arg\\min_V F_t",
+      "intuition": "Use the identity of objectives at the candidate and the comparator.",
+      "why": "Each positive semidefinite increment preserves the curvature supplied by the initial penalty. This controls the objective even on an unbounded set.",
+      "position": "Recognize the choice set",
+      "proof_idea": "Use the identity of objectives at the candidate and the comparator.",
+      "lean_notes": "A point is in the argmin only when it is feasible.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_obj",
+        "BanditRL.OnlineLearning.Leader.choices"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_strong",
+      "title": "Lower bound the curvature",
+      "chapter": "online-newton-choice",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The prefix is strongly convex in the Euclidean norm with modulus rho.",
+      "math": "\\Delta F\\ge\\tfrac{\\rho ab}2\\|d\\|^2",
+      "intuition": "Drop the nonnegative contributions of the increments from the squared norm.",
+      "why": "Each positive semidefinite increment preserves the curvature supplied by the initial penalty. This controls the objective even on an unbounded set.",
+      "position": "Lower bound the curvature",
+      "proof_idea": "Drop the nonnegative contributions of the increments from the squared norm.",
+      "lean_notes": "Here d is the difference of two feasible endpoints.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+        "BanditRL.OnlineLearning.Leader.newton_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_argmin",
+      "title": "Obtain the unique point",
+      "chapter": "online-newton-choice",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A unique feasible minimizer exists for every fixed prefix.",
+      "math": "\\exists!\\,z\\in V:\\ F_T(z)=\\min_V F_T",
+      "intuition": "Use strong convexity on the whole space to obtain continuity and an affine support, then minimize on the closed set.",
+      "why": "Each positive semidefinite increment preserves the curvature supplied by the initial penalty. This controls the objective even on an unbounded set.",
+      "position": "Obtain the unique point",
+      "proof_idea": "Use strong convexity on the whole space to obtain continuity and an affine support, then minimize on the closed set.",
+      "lean_notes": "The feasible set may be unbounded.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_strong",
+        "BanditRL.OnlineConvex.real_minimum",
+        "BanditRL.OnlineConvex.affine_support_of_finite_neighborhood"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_causal",
+      "title": "Use a strict prefix",
+      "chapter": "online-newton-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Agreement of all past triples gives identical objective functions.",
+      "math": "F_t=F'_t",
+      "intuition": "Compare each summand at the same trial point.",
+      "why": "The choice uses only past feedback. Once the learner has chosen the point, the two rules can be evaluated there.",
+      "position": "Use a strict prefix",
+      "proof_idea": "Compare each summand at the same trial point.",
+      "lean_notes": "No condition is imposed on the triple at t.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newtonPrefix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_append",
+      "title": "Append one minimizer",
+      "chapter": "online-newton-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Updating the sequence at t with a feasible minimizer gives a valid trajectory through that decision.",
+      "math": "y=x[t\\mapsto p]",
+      "intuition": "Show the old objectives are unchanged and use the choice characterization at the new point.",
+      "why": "The choice uses only past feedback. Once the learner has chosen the point, the two rules can be evaluated there.",
+      "position": "Append one minimizer",
+      "proof_idea": "Show the old objectives are unchanged and use the choice characterization at the new point.",
+      "lean_notes": "The new observation can influence later decisions.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_causal",
+        "BanditRL.OnlineLearning.Leader.newton_choices",
+        "BanditRL.OnlineLearning.Leader.newtonPenalty"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_generate",
+      "title": "Generate a finite path",
+      "chapter": "online-newton-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Any such pair of feedback rules admits a trajectory of the requested finite length.",
+      "math": "\\exists x:\\ \\mathcal P_T(x)",
+      "intuition": "Induct on the length, selecting the next unique minimizer each time.",
+      "why": "The choice uses only past feedback. Once the learner has chosen the point, the two rules can be evaluated there.",
+      "position": "Generate a finite path",
+      "proof_idea": "Induct on the length, selecting the next unique minimizer each time.",
+      "lean_notes": "The rules may return different matrices at different points.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_argmin",
+        "BanditRL.OnlineLearning.Leader.newton_append",
+        "BanditRL.OnlineLearning.Leader.newtonPenalty"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_initial",
+      "title": "Identify the initial cost",
+      "chapter": "online-newton-path",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The minimum b of the penalty is attained. A nonempty trajectory pays b at its first point.",
+      "math": "T>0\\ \\Longrightarrow\\ \\psi(x_0)=b",
+      "intuition": "Apply attainment at length zero and compare the two minimizers.",
+      "why": "The choice uses only past feedback. Once the learner has chosen the point, the two rules can be evaluated there.",
+      "position": "Identify the initial cost",
+      "proof_idea": "Apply attainment at length zero and compare the two minimizers.",
+      "lean_notes": "An empty trajectory imposes no condition on the first sequence entry.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_argmin",
+        "BanditRL.OnlineLearning.Leader.newton_choices",
+        "BanditRL.OnlineLearning.Leader.newtonPenalty"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.norm_support_growth",
+      "title": "Improve a restricted support",
+      "chapter": "online-newton-stability",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Strong convexity improves a support valid on the feasible set.",
+      "math": "F(y)-F(x)\\ge\\langle g,d\\rangle+\\tfrac{\\mu}2p(d)^2",
+      "intuition": "If the claimed difference were too small, an interior point on the segment would contradict the chord inequality.",
+      "why": "The new support inequality gains a squared displacement in the updated norm. The inverse of that same matrix controls the cost of the step.",
+      "position": "Improve a restricted support",
+      "proof_idea": "If the claimed difference were too small, an interior point on the segment would contradict the chord inequality.",
+      "lean_notes": "Here d runs from x to y. No ambient support at x is required.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.normCurvature",
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_point_support",
+      "title": "Keep the current slope",
+      "chapter": "online-newton-stability",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The selected slope supports the updated objective at the previous minimizer on the feasible set.",
+      "math": "F(y)\\ge F(x_i)+\\langle g_i,d\\rangle",
+      "intuition": "Add the old minimum inequality and the centered model support.",
+      "why": "The new support inequality gains a squared displacement in the updated norm. The inverse of that same matrix controls the cost of the step.",
+      "position": "Keep the current slope",
+      "proof_idea": "Add the old minimum inequality and the centered model support.",
+      "lean_notes": "This part uses only the nonnegativity of a squared real size.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_choices",
+        "BanditRL.OnlineLearning.Leader.matrix_model_support",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_step_growth",
+      "title": "Add a quadratic remainder",
+      "chapter": "online-newton-stability",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The support gains half the squared distance in the updated norm.",
+      "math": "F(y)\\ge F(x_i)+\\langle g_i,d\\rangle+D^2/2",
+      "intuition": "Apply restricted support growth with unit curvature.",
+      "why": "The new support inequality gains a squared displacement in the updated norm. The inverse of that same matrix controls the cost of the step.",
+      "position": "Add a quadratic remainder",
+      "proof_idea": "Apply restricted support growth with unit curvature.",
+      "lean_notes": "The current increment belongs to the updated matrix.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.norm_support_growth",
+        "BanditRL.OnlineLearning.Leader.newton_point_support",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_curvature"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_stability",
+      "title": "Charge one step",
+      "chapter": "online-newton-stability",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The one-step cost is bounded by half the squared dual size of the observed slope.",
+      "math": "F_i(x_i)+m_i(x_i)-F_{i+1}(y)\\le r^2/2",
+      "intuition": "Use the dual norm from the inverse matrix and complete the square.",
+      "why": "The new support inequality gains a squared displacement in the updated norm. The inverse of that same matrix controls the cost of the step.",
+      "position": "Charge one step",
+      "proof_idea": "Use the dual norm from the inverse matrix and complete the square.",
+      "lean_notes": "The next point is arbitrary within the feasible set.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_step_growth",
+        "BanditRL.OnlineLearning.Leader.remark_7_27",
+        "BanditRL.OnlineConvex.dual_penalty"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_model_gap",
+      "title": "Expand the model difference",
+      "chapter": "online-newton-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The sum of these differences is the regret on the models against the same fixed comparator.",
+      "math": "h_i=\\langle g_i,x_i-u\\rangle-\\tfrac12\\|u-x_i\\|_{A_i}^2",
+      "intuition": "Expand the centered model and reverse the displacement in the quadratic term.",
+      "why": "For every fixed feasible comparator, the regret on the actual losses is at most the regret on the models. The latter is controlled by the excess penalty and the accumulated charges in the updated inverse norms.",
+      "position": "Expand the model difference",
+      "proof_idea": "Expand the centered model and reverse the displacement in the quadratic term.",
+      "lean_notes": "The equality is independent of how the decisions are made.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newtonLoss",
+        "BanditRL.OnlineLearning.Leader.semidefinite_reverse"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.regularized_chain",
+      "title": "Cancel intermediate objectives",
+      "chapter": "online-newton-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The total regret is bounded by the excess comparator penalty plus the sum of the charges.",
+      "math": "R_T(\\ell)\\le\\psi(u)-b+\\sum_{i<T}c_i",
+      "intuition": "Pair successive objective values and stop at u. At zero rounds compare the penalty to its minimum.",
+      "why": "For every fixed feasible comparator, the regret on the actual losses is at most the regret on the models. The latter is controlled by the excess penalty and the accumulated charges in the updated inverse norms.",
+      "position": "Cancel intermediate objectives",
+      "proof_idea": "Pair successive objective values and stop at u. At zero rounds compare the penalty to its minimum.",
+      "lean_notes": "No sign condition on the charges is needed.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.comparatorRegret"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_regret",
+      "title": "Sum the model charges",
+      "chapter": "online-newton-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "There is one attained minimum b for all feasible comparators. Each charge uses the updated inverse norm.",
+      "math": "R_T(m)\\le\\psi(u)-b+\\tfrac12\\sum_{i<T}r_i^2",
+      "intuition": "Combine the initial minimum, the stability estimate and the telescoping result.",
+      "why": "For every fixed feasible comparator, the regret on the actual losses is at most the regret on the models. The latter is controlled by the excess penalty and the accumulated charges in the updated inverse norms.",
+      "position": "Sum the model charges",
+      "proof_idea": "Combine the initial minimum, the stability estimate and the telescoping result.",
+      "lean_notes": "Only the T actual decisions are required.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_initial",
+        "BanditRL.OnlineLearning.Leader.newton_stability",
+        "BanditRL.OnlineLearning.Leader.regularized_chain"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.equation_7_11",
+      "title": "Recover the original regret",
+      "chapter": "online-newton-regret",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "Actual regret is bounded by the sum of the explicit model differences, equal to model regret, and hence by the excess penalty plus half the sum of squared inverse sizes.",
+      "math": "R_T(f)\\le\\sum_{i<T}h_i=R_T(m)\\le B",
+      "intuition": "Use the same recorded decisions, supports and matrices in the loss comparison and in the update.",
+      "why": "For every fixed feasible comparator, the regret on the actual losses is at most the regret on the models. The latter is controlled by the excess penalty and the accumulated charges in the updated inverse norms.",
+      "position": "Recover the original regret",
+      "proof_idea": "Use the same recorded decisions, supports and matrices in the loss comparison and in the update.",
+      "lean_notes": "Here B uses the true minimum over the set and the matrix through the current observation.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_model_gap",
+        "BanditRL.OnlineLearning.Leader.newton_regret",
+        "BanditRL.OnlineLearning.Leader.matrix_model_transfer",
+        "BanditRL.OnlineLearning.Leader.matrixLower"
+      ]
     }
   ]
 }

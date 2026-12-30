@@ -1171,3 +1171,7 @@ import Tests.OnlineLocalMatrix
 import Tests.OnlineMatrixSurrogate
 import Tests.OnlineNewtonGeometry
 import Tests.OnlineNewtonPrefix
+import Tests.OnlineNewtonChoice
+import Tests.OnlineNewtonPath
+import Tests.OnlineNewtonStability
+import Tests.OnlineNewtonRegret

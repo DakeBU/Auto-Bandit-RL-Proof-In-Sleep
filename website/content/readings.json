@@ -201067,6 +201067,898 @@
           "sections": "The matrix norm"
         }
       ]
+    },
+    {
+      "slug": "online-newton-choice",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.11) on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "The feasible set."
+        },
+        {
+          "term": "\\rho>0",
+          "meaning": "The initial coefficient, called lambda in the book."
+        },
+        {
+          "term": "m_i",
+          "meaning": "The centered model from observation i."
+        },
+        {
+          "term": "F_t",
+          "meaning": "Penalty plus the models with indices strictly below t."
+        }
+      ],
+      "algorithm": {
+        "title": "Find the objective at the decision",
+        "kind": "A unique minimizer of every prefix",
+        "steps": [
+          {
+            "title": "Start from the penalty",
+            "detail": "Use a fixed positive coefficient.",
+            "math": "\\psi(z)=\\tfrac{\\rho}{2}\\|z\\|^2",
+            "fallback": "The initial minimum can be positive."
+          },
+          {
+            "title": "Include the history",
+            "detail": "The first decision has index zero.",
+            "math": "F_t(z)=\\psi(z)+\\sum_{i<t}m_i(z)",
+            "fallback": "The model with index t is still absent."
+          },
+          {
+            "title": "Minimize on the feasible set",
+            "detail": "Choose a point attaining this minimum.",
+            "math": "x_t\\in\\arg\\min_{z\\in V}F_t(z)",
+            "fallback": "The choice is unique under the stated assumptions."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.newton_obj",
+        "BanditRL.OnlineLearning.Leader.newton_choices",
+        "BanditRL.OnlineLearning.Leader.newton_strong",
+        "BanditRL.OnlineLearning.Leader.newton_argmin"
+      ],
+      "source_theorems": [
+        {
+          "label": "Read the finite objective",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "H_t(z)=F_t(z)",
+          "fallback": "The extended objective equals the finite regularized sum viewed as an extended real.",
+          "plain": "The extended objective equals the finite regularized sum viewed as an extended real.",
+          "relationship": "Move the real sum through the coercion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive multiple of half the squared Euclidean norm. At time t add one centered quadratic model for each of the t earlier observations. The feasible set is nonempty, closed and convex in a finite dimensional Euclidean space.",
+            "assumptions": "Take any finite real inputs in Euclidean coordinates.",
+            "parameters": "The prefix excludes the current observation.",
+            "guarantee": "The extended objective equals the finite regularized sum viewed as an extended real.",
+            "evaluation": "What prevents a minimizing sequence from escaping to infinity?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity requires no sign condition."
+          }
+        },
+        {
+          "label": "Recognize the choice set",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "z\\in C_t\\iff z\\in\\arg\\min_V F_t",
+          "fallback": "Membership means feasibility and comparison with every feasible value.",
+          "plain": "Membership means feasibility and comparison with every feasible value.",
+          "relationship": "Use the identity of objectives at the candidate and the comparator.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive multiple of half the squared Euclidean norm. At time t add one centered quadratic model for each of the t earlier observations. The feasible set is nonempty, closed and convex in a finite dimensional Euclidean space.",
+            "assumptions": "Fix the feasible set and the prefix.",
+            "parameters": "The equivalence alone gives no minimizer.",
+            "guarantee": "Membership means feasibility and comparison with every feasible value.",
+            "evaluation": "What prevents a minimizing sequence from escaping to infinity?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A point is in the argmin only when it is feasible."
+          }
+        },
+        {
+          "label": "Lower bound the curvature",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "\\Delta F\\ge\\tfrac{\\rho ab}2\\|d\\|^2",
+          "fallback": "The prefix is strongly convex in the Euclidean norm with modulus rho.",
+          "plain": "The prefix is strongly convex in the Euclidean norm with modulus rho.",
+          "relationship": "Drop the nonnegative contributions of the increments from the squared norm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive multiple of half the squared Euclidean norm. At time t add one centered quadratic model for each of the t earlier observations. The feasible set is nonempty, closed and convex in a finite dimensional Euclidean space.",
+            "assumptions": "Use a convex set, positive rho and positive semidefinite increments.",
+            "parameters": "Take nonnegative chord weights adding to one.",
+            "guarantee": "The prefix is strongly convex in the Euclidean norm with modulus rho.",
+            "evaluation": "What prevents a minimizing sequence from escaping to infinity?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here d is the difference of two feasible endpoints."
+          }
+        },
+        {
+          "label": "Obtain the unique point",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "\\exists!\\,z\\in V:\\ F_T(z)=\\min_V F_T",
+          "fallback": "A unique feasible minimizer exists for every fixed prefix.",
+          "plain": "A unique feasible minimizer exists for every fixed prefix.",
+          "relationship": "Use strong convexity on the whole space to obtain continuity and an affine support, then minimize on the closed set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take a positive multiple of half the squared Euclidean norm. At time t add one centered quadratic model for each of the t earlier observations. The feasible set is nonempty, closed and convex in a finite dimensional Euclidean space.",
+            "assumptions": "Use a nonempty closed convex set in finite dimensional Euclidean space.",
+            "parameters": "Take positive rho and positive semidefinite increments.",
+            "guarantee": "A unique feasible minimizer exists for every fixed prefix.",
+            "evaluation": "What prevents a minimizing sequence from escaping to infinity?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The feasible set may be unbounded."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The origin is unavailable",
+        "intro": "Work on the affine line of points (1,y) in the plane. Set the initial coefficient to two and start with no models.",
+        "steps": [
+          {
+            "title": "Compute the penalty",
+            "detail": "The first coordinate is fixed.",
+            "math": "F_0(1,y)=1+y^2",
+            "fallback": "The set is closed, convex and unbounded."
+          },
+          {
+            "title": "Identify the minimizer",
+            "detail": "The free coordinate must be zero.",
+            "math": "x_0=(1,0)",
+            "fallback": "The origin of the plane is infeasible."
+          },
+          {
+            "title": "Keep the minimum",
+            "detail": "Evaluate at that first point.",
+            "math": "b=F_0(x_0)=1",
+            "fallback": "This value will be subtracted in the regret bound."
+          }
+        ],
+        "takeaway": "The initial choice matters even before the learner observes a loss.",
+        "boundary": "On an open ray the quadratic penalty can have an unattained infimum."
+      },
+      "proof_bridge": {
+        "title": "Use the initial penalty as a lower bound on curvature",
+        "summary": "Write d for a displacement. The square in the accumulated norm contains the original Euclidean term and one nonnegative contribution per model.",
+        "steps": [
+          {
+            "title": "Compare the squares",
+            "detail": "Write S for the matrix at this prefix.",
+            "math": "\\|d\\|_S^2\\ge\\rho\\|d\\|^2",
+            "fallback": "Every matrix increment is positive semidefinite."
+          },
+          {
+            "title": "Read the chord gap",
+            "detail": "For weights a and b summing to one, subtract the value at the mixture from the weighted endpoint values.",
+            "math": "\\Delta F=\\tfrac{ab}{2}\\|d\\|_S^2",
+            "fallback": "For nonnegative weights this gives Euclidean strong convexity."
+          },
+          {
+            "title": "Apply attainment",
+            "detail": "The objective is finite and convex on the whole space. Continuity and a supporting affine function allow the strong convexity theorem to apply.",
+            "math": "\\exists!\\,z\\in V:\\ F(z)=\\min_V F",
+            "fallback": "Use closedness of the feasible set here."
+          }
+        ],
+        "boundary": "Existence and uniqueness concern each optimization problem. They give no running time for a numerical solver."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "sections": "The regret identity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "The stability estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-newton-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.11) on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "G_i(z)",
+          "meaning": "Slope returned at z."
+        },
+        {
+          "term": "C_i(z)",
+          "meaning": "Matrix returned at z."
+        },
+        {
+          "term": "x_i",
+          "meaning": "Decision made before applying the rules at i."
+        },
+        {
+          "term": "b",
+          "meaning": "Attained minimum of the initial penalty."
+        }
+      ],
+      "algorithm": {
+        "title": "Extend a valid prefix",
+        "kind": "Build a finite sequence without looking ahead",
+        "steps": [
+          {
+            "title": "Minimize the old objective",
+            "detail": "No value from round t has been requested.",
+            "math": "p\\in\\arg\\min_V F_t",
+            "fallback": "The choice depends only on the previous models."
+          },
+          {
+            "title": "Assign the next decision",
+            "detail": "Keep every earlier point unchanged.",
+            "math": "x_t=p",
+            "fallback": "The old objectives do not change."
+          },
+          {
+            "title": "Read the two rules",
+            "detail": "Now the rules have a point at which to act.",
+            "math": "g_t=G_t(p),\\quad A_t=C_t(p)",
+            "fallback": "These inputs first affect the next objective."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.newton_causal",
+        "BanditRL.OnlineLearning.Leader.newton_append",
+        "BanditRL.OnlineLearning.Leader.newton_generate",
+        "BanditRL.OnlineLearning.Leader.newton_initial"
+      ],
+      "source_theorems": [
+        {
+          "label": "Use a strict prefix",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "F_t=F'_t",
+          "fallback": "Agreement of all past triples gives identical objective functions.",
+          "plain": "Agreement of all past triples gives identical objective functions.",
+          "relationship": "Compare each summand at the same trial point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A rule at each round returns a slope and a positive semidefinite matrix at a feasible point. A positive quadratic penalty starts the process on a nonempty closed convex set in finite dimensional Euclidean space.",
+            "assumptions": "Use the same initial coefficient.",
+            "parameters": "Require matching choices, slopes and matrices at indices below t.",
+            "guarantee": "Agreement of all past triples gives identical objective functions.",
+            "evaluation": "Can changing a later decision affect the objective that chose an earlier point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No condition is imposed on the triple at t."
+          }
+        },
+        {
+          "label": "Append one minimizer",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "y=x[t\\mapsto p]",
+          "fallback": "Updating the sequence at t with a feasible minimizer gives a valid trajectory through that decision.",
+          "plain": "Updating the sequence at t with a feasible minimizer gives a valid trajectory through that decision.",
+          "relationship": "Show the old objectives are unchanged and use the choice characterization at the new point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A rule at each round returns a slope and a positive semidefinite matrix at a feasible point. A positive quadratic penalty starts the process on a nonempty closed convex set in finite dimensional Euclidean space.",
+            "assumptions": "Use point-dependent feedback and a valid trajectory through t earlier decisions.",
+            "parameters": "Supply a feasible minimizer of its current prefix.",
+            "guarantee": "Updating the sequence at t with a feasible minimizer gives a valid trajectory through that decision.",
+            "evaluation": "Can changing a later decision affect the objective that chose an earlier point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The new observation can influence later decisions."
+          }
+        },
+        {
+          "label": "Generate a finite path",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "\\exists x:\\ \\mathcal P_T(x)",
+          "fallback": "Any such pair of feedback rules admits a trajectory of the requested finite length.",
+          "plain": "Any such pair of feedback rules admits a trajectory of the requested finite length.",
+          "relationship": "Induct on the length, selecting the next unique minimizer each time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A rule at each round returns a slope and a positive semidefinite matrix at a feasible point. A positive quadratic penalty starts the process on a nonempty closed convex set in finite dimensional Euclidean space.",
+            "assumptions": "Use a nonempty closed convex set in real Euclidean coordinates and a positive coefficient.",
+            "parameters": "Each matrix rule must return a positive semidefinite matrix at every feasible point on the given rounds.",
+            "guarantee": "Any such pair of feedback rules admits a trajectory of the requested finite length.",
+            "evaluation": "Can changing a later decision affect the objective that chose an earlier point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The rules may return different matrices at different points."
+          }
+        },
+        {
+          "label": "Identify the initial cost",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "T>0\\ \\Longrightarrow\\ \\psi(x_0)=b",
+          "fallback": "The minimum b of the penalty is attained. A nonempty trajectory pays b at its first point.",
+          "plain": "The minimum b of the penalty is attained. A nonempty trajectory pays b at its first point.",
+          "relationship": "Apply attainment at length zero and compare the two minimizers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A rule at each round returns a slope and a positive semidefinite matrix at a feasible point. A positive quadratic penalty starts the process on a nonempty closed convex set in finite dimensional Euclidean space.",
+            "assumptions": "Use a positive coefficient and a nonempty closed convex feasible set.",
+            "parameters": "Assume the prescribed trajectory condition through T decisions.",
+            "guarantee": "The minimum b of the penalty is attained. A nonempty trajectory pays b at its first point.",
+            "evaluation": "Can changing a later decision affect the objective that chose an earlier point?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "An empty trajectory imposes no condition on the first sequence entry."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A slope selected after the first decision",
+        "intro": "On the real line take rho equal to two. Use zero matrix increments and a slope rule G(z)=2z−4 on every round.",
+        "steps": [
+          {
+            "title": "Start at the minimum",
+            "detail": "Only the penalty is present.",
+            "math": "F_0(z)=z^2,\\quad x_0=0",
+            "fallback": "The first slope is minus four."
+          },
+          {
+            "title": "Add one model",
+            "detail": "The zero increment leaves a linear score.",
+            "math": "F_1(z)=z^2-4z",
+            "fallback": "The new minimizer is two."
+          },
+          {
+            "title": "Read the rule again",
+            "detail": "Use the point two now.",
+            "math": "G(2)=0,\\quad x_2=2",
+            "fallback": "The zero slope leaves the second objective unchanged."
+          }
+        ],
+        "takeaway": "The rule is evaluated at the point actually selected, so its later value cannot be substituted into the first update.",
+        "boundary": "When there are no decisions the minimum still exists. A sequence entry at index zero is then unconstrained."
+      },
+      "proof_bridge": {
+        "title": "Why assigning a new decision is safe",
+        "summary": "Take two histories that agree strictly before t. Their penalties are identical and each term of the prefix sum agrees.",
+        "steps": [
+          {
+            "title": "Match the old triples",
+            "detail": "Use the decisions and both feedback streams up to the cutoff.",
+            "math": "(x_i,g_i,A_i)=(x'_i,g'_i,A'_i)",
+            "fallback": "Require this only for i below t."
+          },
+          {
+            "title": "Compare the objectives",
+            "detail": "The equality holds at every trial point.",
+            "math": "F_t=F'_t",
+            "fallback": "An assignment at t preserves earlier minimizers."
+          },
+          {
+            "title": "Induct on the horizon",
+            "detail": "Begin with the vacuous condition and append one feasible minimizer.",
+            "math": "\\mathcal P_t\\Longrightarrow\\mathcal P_{t+1}",
+            "fallback": "The longer property is for the updated sequence."
+          }
+        ],
+        "boundary": "Trajectory existence for supplied rules does not certify a local quadratic lower bound for arbitrary original losses."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "sections": "The regret identity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "The stability estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-newton-stability",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.11) on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "F_i",
+          "meaning": "Objective before the current observation."
+        },
+        {
+          "term": "S_i=\\rho I+\\sum_{j<i}A_j",
+          "meaning": "The matrix before round i. Write S for the matrix after the update."
+        },
+        {
+          "term": "d",
+          "meaning": "Displacement from the decision to a feasible trial point."
+        },
+        {
+          "term": "r",
+          "meaning": "Size of the selected slope in the inverse matrix norm."
+        }
+      ],
+      "algorithm": {
+        "title": "Track the round in chronological order",
+        "kind": "Stability after adding the new model",
+        "steps": [
+          {
+            "title": "Use optimality",
+            "detail": "Compare the current choice to a feasible test point.",
+            "math": "F_i(x_i)\\le F_i(y)",
+            "fallback": "This uses the old objective."
+          },
+          {
+            "title": "Add the new loss model",
+            "detail": "Evaluate the new prefix at the same points.",
+            "math": "F_{i+1}=F_i+m_i",
+            "fallback": "The selected vector supports the updated objective at the old decision on the feasible set."
+          },
+          {
+            "title": "Select the charging norm",
+            "detail": "The old matrix is the initial multiple of the identity plus increments with index below i.",
+            "math": "S=S_{i+1}=S_i+A_i",
+            "fallback": "Its inverse appears when bounding the pairing."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.norm_support_growth",
+        "BanditRL.OnlineLearning.Leader.newton_point_support",
+        "BanditRL.OnlineLearning.Leader.newton_step_growth",
+        "BanditRL.OnlineLearning.Leader.newton_stability"
+      ],
+      "source_theorems": [
+        {
+          "label": "Improve a restricted support",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "F(y)-F(x)\\ge\\langle g,d\\rangle+\\tfrac{\\mu}2p(d)^2",
+          "fallback": "Strong convexity improves a support valid on the feasible set.",
+          "plain": "Strong convexity improves a support valid on the feasible set.",
+          "relationship": "If the claimed difference were too small, an interior point on the segment would contradict the chord inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the regularized quadratic models on a convex feasible set. At the current choice the old prefix is minimal and the new model has the selected support. The positive initial coefficient and positive semidefinite increments make the updated matrix positive definite.",
+            "assumptions": "Use a real objective in a real inner product space with the stated norm and curvature.",
+            "parameters": "Assume x and y feasible and the support valid at x against all feasible points.",
+            "guarantee": "Strong convexity improves a support valid on the feasible set.",
+            "evaluation": "Why can the calculation use a matrix that the learner did not know at prediction time?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here d runs from x to y. No ambient support at x is required."
+          }
+        },
+        {
+          "label": "Keep the current slope",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "F(y)\\ge F(x_i)+\\langle g_i,d\\rangle",
+          "fallback": "The selected slope supports the updated objective at the previous minimizer on the feasible set.",
+          "plain": "The selected slope supports the updated objective at the previous minimizer on the feasible set.",
+          "relationship": "Add the old minimum inequality and the centered model support.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the regularized quadratic models on a convex feasible set. At the current choice the old prefix is minimal and the new model has the selected support. The positive initial coefficient and positive semidefinite increments make the updated matrix positive definite.",
+            "assumptions": "Use a legal path of regularized decisions and any feasible test point.",
+            "parameters": "F here denotes the updated prefix.",
+            "guarantee": "The selected slope supports the updated objective at the previous minimizer on the feasible set.",
+            "evaluation": "Why can the calculation use a matrix that the learner did not know at prediction time?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This part uses only the nonnegativity of a squared real size."
+          }
+        },
+        {
+          "label": "Add a quadratic remainder",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "F(y)\\ge F(x_i)+\\langle g_i,d\\rangle+D^2/2",
+          "fallback": "The support gains half the squared distance in the updated norm.",
+          "plain": "The support gains half the squared distance in the updated norm.",
+          "relationship": "Apply restricted support growth with unit curvature.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the regularized quadratic models on a convex feasible set. At the current choice the old prefix is minimal and the new model has the selected support. The positive initial coefficient and positive semidefinite increments make the updated matrix positive definite.",
+            "assumptions": "Use a convex feasible set and a legal path with positive initial coefficient.",
+            "parameters": "Assume positive semidefinite increments and a feasible test point.",
+            "guarantee": "The support gains half the squared distance in the updated norm.",
+            "evaluation": "Why can the calculation use a matrix that the learner did not know at prediction time?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current increment belongs to the updated matrix."
+          }
+        },
+        {
+          "label": "Charge one step",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "F_i(x_i)+m_i(x_i)-F_{i+1}(y)\\le r^2/2",
+          "fallback": "The one-step cost is bounded by half the squared dual size of the observed slope.",
+          "plain": "The one-step cost is bounded by half the squared dual size of the observed slope.",
+          "relationship": "Use the dual norm from the inverse matrix and complete the square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the regularized quadratic models on a convex feasible set. At the current choice the old prefix is minimal and the new model has the selected support. The positive initial coefficient and positive semidefinite increments make the updated matrix positive definite.",
+            "assumptions": "Use a convex feasible set, positive initial coefficient and positive semidefinite increments.",
+            "parameters": "Evaluate at a legal current decision and a feasible trial point.",
+            "guarantee": "The one-step cost is bounded by half the squared dual size of the observed slope.",
+            "evaluation": "Why can the calculation use a matrix that the learner did not know at prediction time?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The next point is arbitrary within the feasible set."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A step with equality",
+        "intro": "On the real line take the initial coefficient two, a first decision at zero, slope minus three and increment one. Test the updated objective at one.",
+        "steps": [
+          {
+            "title": "Write the two objectives",
+            "detail": "The added loss has linear and quadratic parts.",
+            "math": "F_0(z)=z^2,\\quad F_1(z)=\\tfrac32z^2-3z",
+            "fallback": "The new minimizer is one."
+          },
+          {
+            "title": "Compute the difference",
+            "detail": "The current model vanishes at zero.",
+            "math": "F_0(0)-F_1(1)=\\tfrac32",
+            "fallback": "The step incurs this amount."
+          },
+          {
+            "title": "Compare inverse matrices",
+            "detail": "The updated scalar matrix is three. The earlier scalar matrix was two.",
+            "math": "\\tfrac{9}{2\\cdot3}=\\tfrac32<\\tfrac94",
+            "fallback": "Using the earlier matrix gives a larger number."
+          }
+        ],
+        "takeaway": "The current increment is available when analyzing the step and is essential for the stated value.",
+        "boundary": "The test point must belong to the feasible set. It need not minimize the next objective."
+      },
+      "proof_bridge": {
+        "title": "Upgrade a support to a bound on movement",
+        "summary": "Write F for the updated objective. Its curvature in the updated norm is one. Let D be the size of d in this norm.",
+        "steps": [
+          {
+            "title": "Extract the curvature term",
+            "detail": "Compare the support on the segment with the upper chord inequality.",
+            "math": "F(y)\\ge F(x_i)+\\langle g_i,d\\rangle+D^2/2",
+            "fallback": "Here d runs from the current point to the trial point."
+          },
+          {
+            "title": "Bound the pairing",
+            "detail": "The dual norm uses the inverse matrix.",
+            "math": "-\\langle g_i,d\\rangle\\le rD",
+            "fallback": "Both sizes use the same updated matrix."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "The dropped square is nonnegative.",
+            "math": "rD-D^2/2\\le r^2/2",
+            "fallback": "This bound holds also when the displacement is zero."
+          }
+        ],
+        "boundary": "The current feedback must support the model at the selected decision. Replacing that feedback after the update can invalidate the argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "sections": "The regret identity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "The stability estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-newton-regret",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.11) on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "R_T(f)",
+          "meaning": "Sum of actual losses at the decisions minus the sum at one chosen comparator u."
+        },
+        {
+          "term": "R_T(m)",
+          "meaning": "The same difference for the models with the same decisions and comparator."
+        },
+        {
+          "term": "b=\\min_V\\psi",
+          "meaning": "Minimum of the fixed penalty over the feasible set."
+        },
+        {
+          "term": "r_i=\\|g_i\\|_{S_{i+1}^{-1}}",
+          "meaning": "Size of the observed support in the updated inverse norm, indexing from zero."
+        }
+      ],
+      "algorithm": {
+        "title": "Close the chain at the comparator",
+        "kind": "The comparison in Equation (7.11)",
+        "steps": [
+          {
+            "title": "Choose a destination",
+            "detail": "Use the next decision until the last round.",
+            "math": "y_i=x_{i+1}\\quad(i+1<T)",
+            "fallback": "The next decision is feasible."
+          },
+          {
+            "title": "Use the comparator at the end",
+            "detail": "For a nonempty sequence choose u directly on the last round.",
+            "math": "y_{T-1}=u",
+            "fallback": "No terminal minimizer is needed."
+          },
+          {
+            "title": "Sum the step costs",
+            "detail": "Each internal prefix occurs twice with opposite signs.",
+            "math": "R_T(m)\\le\\psi(u)-b+\\tfrac12\\sum_{i<T}r_i^2",
+            "fallback": "The initial penalty minimum remains."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.newton_model_gap",
+        "BanditRL.OnlineLearning.Leader.regularized_chain",
+        "BanditRL.OnlineLearning.Leader.newton_regret",
+        "BanditRL.OnlineLearning.Leader.equation_7_11"
+      ],
+      "source_theorems": [
+        {
+          "label": "Expand the model difference",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "h_i=\\langle g_i,x_i-u\\rangle-\\tfrac12\\|u-x_i\\|_{A_i}^2",
+          "fallback": "The sum of these differences is the regret on the models against the same fixed comparator.",
+          "plain": "The sum of these differences is the regret on the models against the same fixed comparator.",
+          "relationship": "Expand the centered model and reverse the displacement in the quadratic term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner minimizes the fixed positive quadratic penalty plus all past centered models on a nonempty closed convex set in finite dimensional Euclidean space. Assume each actual loss is proper and admits a global subgradient at every feasible point. At each decision use the selected support and positive semidefinite matrix satisfying the local quadratic lower bound on the set.",
+            "assumptions": "Use finite Euclidean coordinates and the specified centered models.",
+            "parameters": "Keep one comparator throughout the sum.",
+            "guarantee": "The sum of these differences is the regret on the models against the same fixed comparator.",
+            "evaluation": "Where does the final objective go when there is no extra decision after the last round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality is independent of how the decisions are made."
+          }
+        },
+        {
+          "label": "Cancel intermediate objectives",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "R_T(\\ell)\\le\\psi(u)-b+\\sum_{i<T}c_i",
+          "fallback": "The total regret is bounded by the excess comparator penalty plus the sum of the charges.",
+          "plain": "The total regret is bounded by the excess comparator penalty plus the sum of the charges.",
+          "relationship": "Pair successive objective values and stop at u. At zero rounds compare the penalty to its minimum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner minimizes the fixed positive quadratic penalty plus all past centered models on a nonempty closed convex set in finite dimensional Euclidean space. Assume each actual loss is proper and admits a global subgradient at every feasible point. At each decision use the selected support and positive semidefinite matrix satisfying the local quadratic lower bound on the set.",
+            "assumptions": "Use feasible decisions and a fixed regularizer with attained minimum b, paid initially if T is positive.",
+            "parameters": "Fix a feasible comparator u. At each round, the same charge must bound the step for every feasible destination.",
+            "guarantee": "The total regret is bounded by the excess comparator penalty plus the sum of the charges.",
+            "evaluation": "Where does the final objective go when there is no extra decision after the last round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No sign condition on the charges is needed."
+          }
+        },
+        {
+          "label": "Sum the model charges",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "R_T(m)\\le\\psi(u)-b+\\tfrac12\\sum_{i<T}r_i^2",
+          "fallback": "There is one attained minimum b for all feasible comparators. Each charge uses the updated inverse norm.",
+          "plain": "There is one attained minimum b for all feasible comparators. Each charge uses the updated inverse norm.",
+          "relationship": "Combine the initial minimum, the stability estimate and the telescoping result.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The learner minimizes the fixed positive quadratic penalty plus all past centered models on a nonempty closed convex set in finite dimensional Euclidean space. Assume each actual loss is proper and admits a global subgradient at every feasible point. At each decision use the selected support and positive semidefinite matrix satisfying the local quadratic lower bound on the set.",
+            "assumptions": "Use the prescribed model decisions on a nonempty closed convex set.",
+            "parameters": "Take a positive penalty coefficient and positive semidefinite increments.",
+            "guarantee": "There is one attained minimum b for all feasible comparators. Each charge uses the updated inverse norm.",
+            "evaluation": "Where does the final objective go when there is no extra decision after the last round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the T actual decisions are required."
+          }
+        },
+        {
+          "label": "Recover the original regret",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "R_T(f)\\le\\sum_{i<T}h_i=R_T(m)\\le B",
+          "fallback": "Actual regret is bounded by the sum of the explicit model differences, equal to model regret, and hence by the excess penalty plus half the sum of squared inverse sizes.",
+          "plain": "Actual regret is bounded by the sum of the explicit model differences, equal to model regret, and hence by the excess penalty plus half the sum of squared inverse sizes.",
+          "relationship": "Use the same recorded decisions, supports and matrices in the loss comparison and in the update.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "The learner minimizes the fixed positive quadratic penalty plus all past centered models on a nonempty closed convex set in finite dimensional Euclidean space. Assume each actual loss is proper and admits a global subgradient at every feasible point. At each decision use the selected support and positive semidefinite matrix satisfying the local quadratic lower bound on the set.",
+            "assumptions": "Take a nonempty closed convex set, a positive penalty coefficient and the prescribed model decisions. Use proper losses with global supports at all feasible points.",
+            "parameters": "The selected support and positive semidefinite matrix must satisfy the local bound against every feasible point each round.",
+            "guarantee": "Actual regret is bounded by the sum of the explicit model differences, equal to model regret, and hence by the excess penalty plus half the sum of squared inverse sizes.",
+            "evaluation": "Where does the final objective go when there is no extra decision after the last round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here B uses the true minimum over the set and the matrix through the current observation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A tight comparison on an affine line",
+        "intro": "Take the line of points (1,y) and set rho to two. Use slope (0,−3) and the diagonal matrix with entries zero and one. The penalty is one plus y squared. For this single round take the loss equal to its model. Start at (1,0) and compare with (1,1).",
+        "steps": [
+          {
+            "title": "Evaluate the regret",
+            "detail": "Only the free coordinate changes.",
+            "math": "R_1(f)=R_1(m)=3-\\tfrac12=\\tfrac52",
+            "fallback": "The quadratic part reduces the difference by one half."
+          },
+          {
+            "title": "Compute the excess penalty",
+            "detail": "The minimum is attained at (1,0).",
+            "math": "\\psi(u)-b=2-1=1",
+            "fallback": "The origin is excluded from the line."
+          },
+          {
+            "title": "Add the charge",
+            "detail": "The updated matrix has entry three along the free coordinate.",
+            "math": "1+\\tfrac12\\cdot\\tfrac93=\\tfrac52",
+            "fallback": "All comparisons hold with equality."
+          }
+        ],
+        "takeaway": "Both the attained minimum and the current increment are visible when the bound is tight.",
+        "boundary": "With only the two points minus one and one the convexity assumption fails. A linear loss with slope one, zero increment and unit penalty coefficient allows an initial choice of one. Regret against minus one is two, above the putative charge of one half."
+      },
+      "proof_bridge": {
+        "title": "Keep the same comparator throughout",
+        "summary": "Write h for the explicit linear score difference less half the local squared displacement. Let B be the excess penalty plus half the sum of squared inverse sizes.",
+        "steps": [
+          {
+            "title": "Use the local lower bound",
+            "detail": "The local lower bound puts the actual loss difference below the following quantity at the same comparator each round.",
+            "math": "h_i=\\langle g_i,x_i-u\\rangle-\\tfrac12\\|u-x_i\\|_{A_i}^2",
+            "fallback": "Properness and available supports ensure these evaluations are finite."
+          },
+          {
+            "title": "Expand the model",
+            "detail": "The quadratic term vanishes at its center.",
+            "math": "h_i=m_i(x_i)-m_i(u)",
+            "fallback": "The original regret is therefore at most model regret."
+          },
+          {
+            "title": "Sum the charges",
+            "detail": "Telescope the regularized differences with the comparator at the end.",
+            "math": "R_T(f)\\le\\sum_{i<T}h_i=R_T(m)\\le B",
+            "fallback": "At zero rounds the excess penalty is nonnegative."
+          }
+        ],
+        "boundary": "This derivation uses the regularized models. Running the update directly on the original losses, as discussed in Remark 7.28, needs its own argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "sections": "The regret identity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "The stability estimate"
+        }
+      ]
     }
   ]
 }

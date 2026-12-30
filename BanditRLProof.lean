@@ -1784,3 +1784,7 @@ import BanditRLProof.OnlineLocalMatrix
 import BanditRLProof.OnlineMatrixSurrogate
 import BanditRLProof.OnlineNewtonGeometry
 import BanditRLProof.OnlineNewtonPrefix
+import BanditRLProof.OnlineNewtonChoice
+import BanditRLProof.OnlineNewtonPath
+import BanditRLProof.OnlineNewtonStability
+import BanditRLProof.OnlineNewtonRegret

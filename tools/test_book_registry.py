@@ -47,6 +47,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-guessing-dual", "online-mean-leader", "online-guessing-leader", "online-residual-identity",
     "online-proximal-cost", "online-proximal-minimum", "online-proximal-operator", "online-proximal-geometry",
     "online-local-matrix", "online-matrix-surrogate", "online-newton-geometry", "online-newton-prefix",
+    "online-newton-choice", "online-newton-path", "online-newton-stability", "online-newton-regret",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7065,6 +7066,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-newton-prefix", (
                 "newton_square", "newton_prefix_succ", "newton_prefix_chord",
                 "newton_prefix_curvature", "newtonPrefix",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_newtoncharge_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-newton-choice", (
+                "newton_obj", "newton_choices", "newton_strong",
+                "newton_argmin", "newtonPenalty", "newtonLoss",
+            )),
+            ("online-newton-path", (
+                "newton_causal", "newton_append", "newton_generate",
+                "newton_initial",
+            )),
+            ("online-newton-stability", (
+                "norm_support_growth", "newton_point_support", "newton_step_growth",
+                "newton_stability",
+            )),
+            ("online-newton-regret", (
+                "newton_model_gap", "regularized_chain", "newton_regret",
+                "equation_7_11",
             )),
         ):
             chapter = "teaching:" + slug
