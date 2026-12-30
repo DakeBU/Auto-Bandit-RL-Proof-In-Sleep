@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-RIDGE-LOSS-20261230",
+  "route": "online-learning/chapter-6/ridge-loss",
+  "frontier_cell": "online-ridge-loss",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 6.1 on printed page 60 and Figure 6.1 on printed page 61, printed p. 60 / PDF p. 72",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=72"
+  },
+  "target": "Verify the three affine pieces and locate every step that leaves the loss unchanged.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineRidgeLoss.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.ridge_convex",
+    "BanditRL.OnlineConvex.ridge_support",
+    "BanditRL.OnlineConvex.ridge_ray",
+    "BanditRL.OnlineConvex.example_6_1"
+  ],
+  "source_assumptions": [
+    "On the real plane take the maximum of three affine functions. At the point (1, 0) the last two pieces tie. Follow the negative of the slope of the last piece.",
+    "Both coordinates are real. Index zero represents the first coordinate."
+  ],
+  "representation": [
+    "This example concerns one selected supporting vector. It does not rule out descent along a different choice.",
+    "The slope of an affine lower bound that is exact at a is a support."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Rearrange the support inequality. Evaluate each active piece along the indicated ray. Translate the second loss to any observed prediction."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.ridgeLoss",
+      "BanditRL.OnlineConvex.ridge_support",
+      "BanditRL.OnlineConvex.ridge_ray"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.ridge_convex",
+      "BanditRL.OnlineConvex.ridge_support",
+      "BanditRL.OnlineConvex.ridge_ray",
+      "BanditRL.OnlineConvex.example_6_1",
+      "BanditRL.OnlineConvex.ridgeLoss"
+    ],
+    "known_consumers": [
+      "Tests.OnlineRidgeLossCanary.ridge_midpoint",
+      "Tests.OnlineRidgeLossCanary.ridge_tie",
+      "Tests.OnlineRidgeLossCanary.ridge_other_side",
+      "Tests.OnlineRidgeLossCanary.ridge_zero_cut",
+      "Tests.OnlineRidgeLossCanary.ridge_step_one",
+      "Tests.OnlineRidgeLossCanary.ridge_step_two",
+      "Tests.OnlineRidgeLossCanary.ridge_step_three",
+      "Tests.OnlineRidgeLossCanary.ridge_signed_step"
+    ],
+    "planned_consumers": [
+      "Replace the affine maximum with the maximum of two quadratic functions."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Find the piece that prevents descent."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-ridge-loss",
+    "blind_decoder": "The blind reconstruction identified finite values on the comparison set, the two supports, the exact ray values and the dependence of the last construction on the predictions. Packet SHA256 values 9cc7e4f546abd38d114359e14b3346c0d92ae2528518756a97246beedcb4a7cb",
+    "source_reviewer": "The source check distinguished the indicated directions from their drawn lengths and separated the pointwise counterexample from any claim about regret.",
+    "remaining_semantic_delta": "This example concerns one selected supporting vector. It does not rule out descent along a different choice. The slope of an affine lower bound that is exact at a is a support."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A subgradient rules out some directions for improvement. The two examples on these pages show why moving along the negative vector need not lower the loss.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.ridge_convex",
+      "BanditRL.OnlineConvex.ridge_support",
+      "BanditRL.OnlineConvex.ridge_ray",
+      "BanditRL.OnlineConvex.example_6_1"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why can a negative subgradient stay on a contour?",
+    "banditrlwiki": "no-change-with-reason: A supporting vector separates points with strictly smaller values. On the first example a specific negative direction keeps the value constant for steps from zero through two, and on the second a positive step gives a strict increase. An adversary who sees the current prediction can translate the second loss on every round. This gives no regret lower bound against a common comparator.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The indicated support and the first example restate the text. The all-real domain strengthens the step comparison.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineRidgeLoss",
+      "python -B -m unittest tools.test_book_registry",
+      "At which step does the first affine piece reach one and end the flat interval?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineRidgeLoss.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-ridge-loss:9cc7e4f546abd38d114359e14b3346c0d92ae2528518756a97246beedcb4a7cb"
+      ],
+      "expected_information_gain": "Verify the three affine pieces and locate every step that leaves the loss unchanged.",
+      "shared_verified_context_digest": "9cc7e4f546abd38d114359e14b3346c0d92ae2528518756a97246beedcb4a7cb"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The affine function is a support.",
+      "selection_reason": "Find the piece that prevents descent."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Example 6.1 on printed page 60 and Figure 6.1 on printed page 61",
+        "The two contour diagrams",
+        "Local approximations"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.ridge_convex",
+        "BanditRL.OnlineConvex.ridge_support",
+        "BanditRL.OnlineConvex.ridge_ray",
+        "BanditRL.OnlineConvex.example_6_1"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

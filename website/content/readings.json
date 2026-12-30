@@ -183067,6 +183067,846 @@
           "sections": "The multiscale prior"
         }
       ]
+    },
+    {
+      "slug": "online-support-cut",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 60 / PDF p. 72",
+        "pdf_page": 72,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (6.1) on printed page 60"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "The point where the support is given."
+        },
+        {
+          "term": "u",
+          "meaning": "A comparison point in V."
+        },
+        {
+          "term": "g",
+          "meaning": "A vector supporting the loss at x."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a candidate for improvement",
+        "kind": "The support comparison",
+        "steps": [
+          {
+            "title": "Write the support",
+            "detail": "Apply the global inequality at u.",
+            "math": "f(u)\\ge f(x)+\\langle g,u-x\\rangle",
+            "fallback": "Both values are finite."
+          },
+          {
+            "title": "Test the sign",
+            "detail": "Compute one scalar.",
+            "math": "s=\\langle g,u-x\\rangle",
+            "fallback": "If s is nonnegative, u cannot improve the value."
+          },
+          {
+            "title": "Keep a necessary condition",
+            "detail": "Every strictly better point passes this test.",
+            "math": "f(u)<f(x)\\Rightarrow s<0",
+            "fallback": "A negative value leaves the question open."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.equation_6_1",
+        "BanditRL.OnlineConvex.improvement_cut",
+        "BanditRL.OnlineConvex.zero_support_min"
+      ],
+      "source_theorems": [
+        {
+          "label": "Equation (6.1)",
+          "pages": "printed 60 / PDF 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "math": "f(x)-f(u)\\le\\langle g,x-u\\rangle",
+          "fallback": "The loss difference is bounded above by the linear difference for each comparator in V.",
+          "plain": "The loss difference is bounded above by the linear difference for each comparator in V.",
+          "relationship": "Evaluate the support at x on the comparator u and rearrange the two finite values.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At x a global supporting vector g gives a lower affine bound on the function. Require finite values at x and on a comparison set V. Outside these points the loss may take the value positive infinity.",
+            "assumptions": "The loss is finite at x and throughout V and g supports it at x.",
+            "parameters": "Choose any u in V.",
+            "guarantee": "The loss difference is bounded above by the linear difference for each comparator in V.",
+            "evaluation": "If the inner product of g with the displacement to u is zero, could u have a strictly lower loss?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support inequality holds globally even when the comparison set is smaller."
+          }
+        },
+        {
+          "label": "Strict improvement requires a negative pairing",
+          "pages": "printed 60 / PDF 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "math": "f(u)<f(x)\\Rightarrow\\langle g,u-x\\rangle<0",
+          "fallback": "Every strictly better point in V belongs to the indicated open half-space.",
+          "plain": "Every strictly better point in V belongs to the indicated open half-space.",
+          "relationship": "A positive loss gap requires a positive upper bound. Reverse the displacement.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At x a global supporting vector g gives a lower affine bound on the function. Require finite values at x and on a comparison set V. Outside these points the loss may take the value positive infinity.",
+            "assumptions": "Use the finite-value and global support assumptions of the comparison.",
+            "parameters": "Restrict to comparison points with strictly smaller losses.",
+            "guarantee": "Every strictly better point in V belongs to the indicated open half-space.",
+            "evaluation": "If the inner product of g with the displacement to u is zero, could u have a strictly lower loss?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This implication is one-way."
+          }
+        },
+        {
+          "label": "A zero support",
+          "pages": "printed 60 / PDF 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "math": "0\\in\\partial f(x)\\Rightarrow f(x)\\le f(u)",
+          "fallback": "At a point with a zero support the loss is at most every comparison value.",
+          "plain": "At a point with a zero support the loss is at most every comparison value.",
+          "relationship": "Set the supporting vector to zero in the gap estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At x a global supporting vector g gives a lower affine bound on the function. Require finite values at x and on a comparison set V. Outside these points the loss may take the value positive infinity.",
+            "assumptions": "Both the base value and the values on the comparison set are finite.",
+            "parameters": "Use the zero vector as a global support at x.",
+            "guarantee": "At a point with a zero support the loss is at most every comparison value.",
+            "evaluation": "If the inner product of g with the displacement to u is zero, could u have a strictly lower loss?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The statement contains no requirement that x belong to V."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A loss finite only on a ray",
+        "intro": "On the nonnegative half-line use the identity loss. Give every negative argument value plus infinity.",
+        "steps": [
+          {
+            "title": "Choose a support",
+            "detail": "Take x equal to one.",
+            "math": "g=1",
+            "fallback": "The affine function is exact on the ray."
+          },
+          {
+            "title": "Compare with the endpoint",
+            "detail": "The value at zero is zero.",
+            "math": "f(1)-f(0)=1",
+            "fallback": "The support bound is tight."
+          },
+          {
+            "title": "Check the displacement",
+            "detail": "The endpoint lies on the improving side.",
+            "math": "1\\cdot(0-1)=-1",
+            "fallback": "No value at a negative argument was converted to a real number."
+          }
+        ],
+        "takeaway": "A supporting vector cuts away points that cannot improve the value. It takes more information to decide which remaining point will improve it.",
+        "boundary": "If g is zero, there is no strictly better comparison point. The claim compares values even if x lies outside V."
+      },
+      "proof_bridge": {
+        "title": "Turn the support into a gap",
+        "summary": "The support is global. Restrict the rearrangement to points with finite values.",
+        "steps": [
+          {
+            "title": "Bring the values together",
+            "detail": "Move the value at u to the left.",
+            "math": "f(x)-f(u)\\le -s",
+            "fallback": "No extended-real subtraction is needed."
+          },
+          {
+            "title": "Reverse the displacement",
+            "detail": "Linearity changes the sign.",
+            "math": "-s=\\langle g,x-u\\rangle",
+            "fallback": "This is the linear comparison in the book."
+          },
+          {
+            "title": "Specialize to a zero vector",
+            "detail": "A zero vector makes the right side vanish.",
+            "math": "f(x)\\le f(u)",
+            "fallback": "Feasibility of x is a separate question."
+          }
+        ],
+        "boundary": "The sign test alone does not prove a rate for an offline cutting plane algorithm."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 61 / PDF p. 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "sections": "The two contour diagrams"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 62 / PDF p. 74",
+          "pdf_page": 74,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=74",
+          "sections": "Local approximations"
+        }
+      ]
+    },
+    {
+      "slug": "online-ridge-loss",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 60 / PDF p. 72",
+        "pdf_page": 72,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 6.1 on printed page 60 and Figure 6.1 on printed page 61"
+      },
+      "notation": [
+        {
+          "term": "s, t",
+          "meaning": "The horizontal and vertical coordinates."
+        },
+        {
+          "term": "F",
+          "meaning": "The maximum of −s, s − t and s + t."
+        },
+        {
+          "term": "a",
+          "meaning": "The starting point (1, 0)."
+        },
+        {
+          "term": "v",
+          "meaning": "The slope (1, 1) of the last affine piece."
+        }
+      ],
+      "algorithm": {
+        "title": "Follow the arrow",
+        "kind": "A flat part of the ray",
+        "steps": [
+          {
+            "title": "Choose an active piece",
+            "detail": "At the starting point the last affine function attains the maximum.",
+            "math": "F(1,0)=\\max(-1,1,1)",
+            "fallback": "Its slope is a supporting vector."
+          },
+          {
+            "title": "Move in the opposite direction",
+            "detail": "Take a positive step of size η.",
+            "math": "a-\\eta v=(1-\\eta,-\\eta)",
+            "fallback": "Both coordinates decrease by the same amount."
+          },
+          {
+            "title": "Watch the middle piece",
+            "detail": "Subtract the two coordinates.",
+            "math": "(1-\\eta)-(-\\eta)=1",
+            "fallback": "This is a lower bound on the objective for any real step."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.ridge_convex",
+        "BanditRL.OnlineConvex.ridge_support",
+        "BanditRL.OnlineConvex.ridge_ray",
+        "BanditRL.OnlineConvex.example_6_1"
+      ],
+      "source_theorems": [
+        {
+          "label": "Convexity of the maximum",
+          "pages": "printed 60 / PDF 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "math": "F(\\lambda z+\\mu w)\\le\\lambda F(z)+\\mu F(w)",
+          "fallback": "The maximum of the three indicated affine functions is convex on the plane.",
+          "plain": "The maximum of the three indicated affine functions is convex on the plane.",
+          "relationship": "Bound each weighted piece by the same weighted sum of the two maxima.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On the real plane take the maximum of three affine functions. At the point (1, 0) the last two pieces tie. Follow the negative of the slope of the last piece.",
+            "assumptions": "Take arbitrary points in the real plane.",
+            "parameters": "Use nonnegative weights λ and μ summing to one.",
+            "guarantee": "The maximum of the three indicated affine functions is convex on the plane.",
+            "evaluation": "At which step does the first affine piece reach one and end the flat interval?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This argument includes ties between pieces."
+          }
+        },
+        {
+          "label": "A support at the tie",
+          "pages": "printed 60 / PDF 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "math": "(1,1)\\in\\partial F(1,0)",
+          "fallback": "The last affine slope supports the function at the displayed point.",
+          "plain": "The last affine slope supports the function at the displayed point.",
+          "relationship": "Check equality at the point and domination of the last piece everywhere else.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On the real plane take the maximum of three affine functions. At the point (1, 0) the last two pieces tie. Follow the negative of the slope of the last piece.",
+            "assumptions": "Use the maximum of the three affine pieces.",
+            "parameters": "Use (1, 0) and the vector (1, 1).",
+            "guarantee": "The last affine slope supports the function at the displayed point.",
+            "evaluation": "At which step does the first affine piece reach one and end the flat interval?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The middle piece is also active."
+          }
+        },
+        {
+          "label": "Value on the ray",
+          "pages": "printed 60 / PDF 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "math": "F(a-\\eta v)=\\max(1,\\eta-1)",
+          "fallback": "For nonnegative steps the maximum reduces to two entries.",
+          "plain": "For nonnegative steps the maximum reduces to two entries.",
+          "relationship": "The third piece is at most the second.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On the real plane take the maximum of three affine functions. At the point (1, 0) the last two pieces tie. Follow the negative of the slope of the last piece.",
+            "assumptions": "Start at (1, 0) and choose v equal to (1, 1).",
+            "parameters": "Take a nonnegative real step.",
+            "guarantee": "For nonnegative steps the maximum reduces to two entries.",
+            "evaluation": "At which step does the first affine piece reach one and end the flat interval?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The switch occurs at step two."
+          }
+        },
+        {
+          "label": "Example 6.1",
+          "pages": "printed 60 / PDF 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "math": "F(0)<F(a)\\le F(a-\\eta v)",
+          "fallback": "Despite a lower value at the origin, no real step along this line lowers the loss at a.",
+          "plain": "Despite a lower value at the origin, no real step along this line lowers the loss at a.",
+          "relationship": "Combine the support, convexity and ray computation with the constant middle piece.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "On the real plane take the maximum of three affine functions. At the point (1, 0) the last two pieces tie. Follow the negative of the slope of the last piece.",
+            "assumptions": "Use the three-piece convex loss and the indicated support at a.",
+            "parameters": "Allow any real step.",
+            "guarantee": "Despite a lower value at the origin, no real step along this line lowers the loss at a.",
+            "evaluation": "At which step does the first affine piece reach one and end the flat interval?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparison holds even on the extension behind the starting point."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three points on the ray",
+        "intro": "At the origin the loss is zero. The chosen ray misses that improvement.",
+        "steps": [
+          {
+            "title": "Take a unit step",
+            "detail": "The arrow reaches the vertical axis.",
+            "math": "F(0,-1)=1",
+            "fallback": "The middle piece wins."
+          },
+          {
+            "title": "Double the step",
+            "detail": "The first piece catches up.",
+            "math": "F(-1,-2)=1",
+            "fallback": "This is the end of the plateau."
+          },
+          {
+            "title": "Take a step of three",
+            "detail": "The first piece now dominates.",
+            "math": "F(-2,-3)=2",
+            "fallback": "The loss exceeds the starting value."
+          }
+        ],
+        "takeaway": "The maximum can switch to another piece as the point moves. Decreasing one active piece leaves the other free to keep the loss high.",
+        "boundary": "Even negative step sizes cannot lower this particular loss on the line through the indicated direction."
+      },
+      "proof_bridge": {
+        "title": "Verify the support and the exact value",
+        "summary": "The third piece lies below the maximum at every point and agrees with it at the starting point.",
+        "steps": [
+          {
+            "title": "Verify the lower bound",
+            "detail": "The affine function is a support.",
+            "math": "F(s,t)\\ge s+t",
+            "fallback": "Its slope is (1, 1)."
+          },
+          {
+            "title": "Evaluate all three pieces",
+            "detail": "For nonnegative steps the last entry is at most one.",
+            "math": "\\eta-1,\\quad 1,\\quad 1-2\\eta",
+            "fallback": "The first two entries suffice to compute the maximum. At zero the last two tie."
+          },
+          {
+            "title": "Read off the switch",
+            "detail": "Compare the first entry to one.",
+            "math": "\\eta-1\\le1\\iff\\eta\\le2",
+            "fallback": "The objective is unchanged on the interval from zero through two."
+          }
+        ],
+        "boundary": "This example concerns one selected supporting vector. It does not rule out descent along a different choice."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 61 / PDF p. 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "sections": "The two contour diagrams"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 62 / PDF p. 74",
+          "pdf_page": 74,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=74",
+          "sections": "Local approximations"
+        }
+      ]
+    },
+    {
+      "slug": "online-twin-bowl",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 61 / PDF p. 73",
+        "pdf_page": 73,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 6.1 and Figure 6.2 on printed pages 60 and 61"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "The larger of the squared distances to the two centers."
+        },
+        {
+          "term": "a",
+          "meaning": "The starting point (1, 0)."
+        },
+        {
+          "term": "w",
+          "meaning": "The selected vector (2, 2)."
+        },
+        {
+          "term": "η",
+          "meaning": "The coefficient of the negative vector."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate the two pieces",
+        "kind": "Two quadratic pieces",
+        "steps": [
+          {
+            "title": "Check the tie",
+            "detail": "Add the squared coordinates relative to either center.",
+            "math": "H(1,0)=1+1=2",
+            "fallback": "The origin has value one."
+          },
+          {
+            "title": "Choose a support",
+            "detail": "The piece with vertical term (t + 1)² is active.",
+            "math": "w=(2,2)",
+            "fallback": "Its tangent is a global lower bound for the maximum."
+          },
+          {
+            "title": "Take a positive step",
+            "detail": "Move down and to the left.",
+            "math": "a-\\eta w=(1-2\\eta,-2\\eta)",
+            "fallback": "The center above the axis is now farther away."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.bowl_convex",
+        "BanditRL.OnlineConvex.bowl_support",
+        "BanditRL.OnlineConvex.bowl_ray",
+        "BanditRL.OnlineConvex.figure_6_2"
+      ],
+      "source_theorems": [
+        {
+          "label": "Convexity of the quadratic maximum",
+          "pages": "printed 61 / PDF 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "math": "H(\\lambda z+\\mu y)\\le\\lambda H(z)+\\mu H(y)",
+          "fallback": "The larger squared distance is convex on the real plane.",
+          "plain": "The larger squared distance is convex on the real plane.",
+          "relationship": "Prove the weighted inequality for a scalar square and use it for both translated distances.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take the maximum of two quadratic losses on the real plane. Their centers are (0, −1) and (0, 1). At (1, 0) both give the same value.",
+            "assumptions": "Take any two points on the plane.",
+            "parameters": "Use nonnegative weights λ and μ with sum one.",
+            "guarantee": "The larger squared distance is convex on the real plane.",
+            "evaluation": "Why does making the step smaller preserve the sign of the increase?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same bound controls both pieces."
+          }
+        },
+        {
+          "label": "A particular support",
+          "pages": "printed 61 / PDF 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "math": "(2,2)\\in\\partial H(1,0)",
+          "fallback": "The chosen vector supports the loss at the starting point.",
+          "plain": "The chosen vector supports the loss at the starting point.",
+          "relationship": "The lower-center quadratic dominates its tangent globally and is active at a.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take the maximum of two quadratic losses on the real plane. Their centers are (0, −1) and (0, 1). At (1, 0) both give the same value.",
+            "assumptions": "Use the larger of the two squared distances.",
+            "parameters": "Select the support (2, 2) at (1, 0).",
+            "guarantee": "The chosen vector supports the loss at the starting point.",
+            "evaluation": "Why does making the step smaller preserve the sign of the increase?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof chooses a representative on the ray in the figure."
+          }
+        },
+        {
+          "label": "Exact increase",
+          "pages": "printed 61 / PDF 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "math": "H(a-\\eta w)=2+8\\eta^2",
+          "fallback": "The increase above two is eight times the squared coefficient.",
+          "plain": "The increase above two is eight times the squared coefficient.",
+          "relationship": "Expand the active quadratic on the lower side of the horizontal axis.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Take the maximum of two quadratic losses on the real plane. Their centers are (0, −1) and (0, 1). At (1, 0) both give the same value.",
+            "assumptions": "Use the indicated starting point and vector.",
+            "parameters": "Take any nonnegative step.",
+            "guarantee": "The increase above two is eight times the squared coefficient.",
+            "evaluation": "Why does making the step smaller preserve the sign of the increase?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formula also holds at zero."
+          }
+        },
+        {
+          "label": "Figure 6.2",
+          "pages": "printed 61 / PDF 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "math": "H(0)<H(a)<H(a-\\eta w)",
+          "fallback": "Every positive step along the indicated negative direction raises the value, although the origin is better.",
+          "plain": "Every positive step along the indicated negative direction raises the value, although the origin is better.",
+          "relationship": "Combine convexity and support with the strictly positive quadratic increase.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Take the maximum of two quadratic losses on the real plane. Their centers are (0, −1) and (0, 1). At (1, 0) both give the same value.",
+            "assumptions": "Use the convex quadratic maximum and the displayed negative direction.",
+            "parameters": "Take any strictly positive coefficient.",
+            "guarantee": "Every positive step along the indicated negative direction raises the value, although the origin is better.",
+            "evaluation": "Why does making the step smaller preserve the sign of the increase?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is stronger than staying on the same contour."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Any positive coefficient gives a positive increase",
+        "intro": "Compare values to the initial value two.",
+        "steps": [
+          {
+            "title": "Start at zero step",
+            "detail": "The point is unchanged.",
+            "math": "H(a)=2",
+            "fallback": "This endpoint is why strict increase needs a positive step."
+          },
+          {
+            "title": "Take half a step",
+            "detail": "The new point is the lower center.",
+            "math": "H(0,-1)=4",
+            "fallback": "The distance to the upper center is two."
+          },
+          {
+            "title": "Shrink the step",
+            "detail": "Even a very small positive coefficient raises the value.",
+            "math": "8(1/1024)^2>0",
+            "fallback": "The change is small but still strictly positive."
+          }
+        ],
+        "takeaway": "A negative pairing with one supporting vector does not control every active piece of a convex maximum.",
+        "boundary": "The arrow specifies a direction. The coefficient in the increase formula uses w equal to (2, 2), regardless of the drawn length."
+      },
+      "proof_bridge": {
+        "title": "Where the linear terms go",
+        "summary": "For a nonnegative step the larger vertical squared distance is to the upper center.",
+        "steps": [
+          {
+            "title": "Compute the horizontal term",
+            "detail": "The horizontal component contributes a negative linear term.",
+            "math": "(1-2\\eta)^2=1-4\\eta+4\\eta^2",
+            "fallback": "Both pieces share this component."
+          },
+          {
+            "title": "Compute the vertical term",
+            "detail": "The distance to the upper center supplies the opposite linear term.",
+            "math": "(-2\\eta-1)^2=1+4\\eta+4\\eta^2",
+            "fallback": "The linear terms cancel in the sum."
+          },
+          {
+            "title": "Add the squares",
+            "detail": "Subtract the initial value.",
+            "math": "H(a-\\eta w)-2=8\\eta^2",
+            "fallback": "The remaining quadratic is strictly positive for positive η."
+          }
+        ],
+        "boundary": "The loss has lower values elsewhere. This failure concerns the displayed choice of support."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 60 / PDF p. 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "sections": "The starting comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 62 / PDF p. 74",
+          "pdf_page": 74,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=74",
+          "sections": "Local approximations"
+        }
+      ]
+    },
+    {
+      "slug": "online-observed-action",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 61 / PDF p. 73",
+        "pdf_page": 73,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The paragraph after Figure 6.2 on printed page 61"
+      },
+      "notation": [
+        {
+          "term": "H",
+          "meaning": "The quadratic maximum from Figure 6.2."
+        },
+        {
+          "term": "a",
+          "meaning": "The point (1, 0) used in the figure."
+        },
+        {
+          "term": "xₜ",
+          "meaning": "The observed prediction on round t."
+        },
+        {
+          "term": "w",
+          "meaning": "The vector (2, 2)."
+        }
+      ],
+      "algorithm": {
+        "title": "Translate after observing the point",
+        "kind": "A translated loss on every round",
+        "steps": [
+          {
+            "title": "Observe the prediction",
+            "detail": "Record the current point in the plane.",
+            "math": "x_t\\in\\mathbb R^2",
+            "fallback": "This may be a realized random prediction."
+          },
+          {
+            "title": "Shift the argument",
+            "detail": "Map the current point to the original tie.",
+            "math": "z\\mapsto z-x_t+a",
+            "fallback": "A translation preserves convex combinations."
+          },
+          {
+            "title": "Choose the loss",
+            "detail": "Compose with the same quadratic maximum.",
+            "math": "f_t(z)=H(z-x_t+a)",
+            "fallback": "Only the current prediction is needed for this definition."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineConvex.shifted_convex",
+        "BanditRL.OnlineConvex.shifted_support",
+        "BanditRL.OnlineConvex.observed_action_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Translated convexity",
+          "pages": "printed 61 / PDF 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "math": "H_x(z)=H(z-x+a)",
+          "fallback": "For each base point x the translated loss is convex on the plane.",
+          "plain": "For each base point x the translated loss is convex on the plane.",
+          "relationship": "Push a convex combination through the translation and use convexity of the original loss.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose the loss designer observes the actual point played before choosing the current loss. Translate the quadratic example to place its tie exactly at that prediction.",
+            "assumptions": "Use the quadratic maximum on the real plane.",
+            "parameters": "Choose an arbitrary point x at which to place the tie.",
+            "guarantee": "For each base point x the translated loss is convex on the plane.",
+            "evaluation": "What information about this round must the loss designer have to place the tie exactly at the prediction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weights must sum to one."
+          }
+        },
+        {
+          "label": "The same vector remains valid",
+          "pages": "printed 61 / PDF 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "math": "w\\in\\partial H_x(x)",
+          "fallback": "The original supporting vector is a support at the translated tie.",
+          "plain": "The original supporting vector is a support at the translated tie.",
+          "relationship": "Evaluate the original inequality at the translated argument and cancel the offset.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose the loss designer observes the actual point played before choosing the current loss. Translate the quadratic example to place its tie exactly at that prediction.",
+            "assumptions": "Translate the two-piece quadratic loss.",
+            "parameters": "Use w equal to (2, 2) at x.",
+            "guarantee": "The original supporting vector is a support at the translated tie.",
+            "evaluation": "What information about this round must the loss designer have to place the tie exactly at the prediction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The selected vector is independent of x."
+          }
+        },
+        {
+          "label": "A failure on every round",
+          "pages": "printed 61 / PDF 73",
+          "pdf_page": 73,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=73",
+          "math": "\\begin{gathered}\\forall x\\,\\exists f\\,\\forall t\\,\\forall\\eta>0,\\\\f_t(x_t)<f_t(x_t-\\eta w)\\end{gathered}",
+          "fallback": "For any prediction sequence there is a sequence of convex losses with a better point on each round and a legal support whose negative direction always raises the current loss.",
+          "plain": "For any prediction sequence there is a sequence of convex losses with a better point on each round and a legal support whose negative direction always raises the current loss.",
+          "relationship": "Choose the translated loss at each observed prediction and reuse the strict comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Suppose the loss designer observes the actual point played before choosing the current loss. Translate the quadratic example to place its tie exactly at that prediction.",
+            "assumptions": "The construction can use the prediction on the current round.",
+            "parameters": "Give any sequence in the real plane and allow all positive steps.",
+            "guarantee": "For any prediction sequence there is a sequence of convex losses with a better point on each round and a legal support whose negative direction always raises the current loss.",
+            "evaluation": "What information about this round must the loss designer have to place the tie exactly at the prediction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inequality holds for every positive η. The better point can vary from round to round."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A prediction away from the original tie",
+        "intro": "Take the observed point to be (3, −2).",
+        "steps": [
+          {
+            "title": "Evaluate the new loss",
+            "detail": "The translated argument is the original starting point.",
+            "math": "f_t(3,-2)=H(1,0)=2",
+            "fallback": "The selected active piece still has gradient (2, 2)."
+          },
+          {
+            "title": "Exhibit a lower value",
+            "detail": "Subtract the vector a from the prediction.",
+            "math": "f_t(2,-2)=H(0,0)=1",
+            "fallback": "The better point depends on the current prediction."
+          },
+          {
+            "title": "Follow the chosen negative vector",
+            "detail": "Use a unit coefficient.",
+            "math": "f_t(1,-4)=H(-1,-2)=10",
+            "fallback": "The new point is worse on this round."
+          }
+        ],
+        "takeaway": "Seeing the realized prediction lets the loss designer place a tie at that point. The construction needs no knowledge of future predictions.",
+        "boundary": "A better point on each round need not be a single comparator that improves every round."
+      },
+      "proof_bridge": {
+        "title": "Transport the support and the increase",
+        "summary": "Translation changes the base point but preserves displacements. All comparisons on the original ray can be reused.",
+        "steps": [
+          {
+            "title": "Check the supporting inequality",
+            "detail": "Translated displacements agree.",
+            "math": "(z-x_t+a)-a=z-x_t",
+            "fallback": "The vector w supports the new loss at the prediction."
+          },
+          {
+            "title": "Check the better point",
+            "detail": "The translated argument becomes zero.",
+            "math": "f_t(x_t-a)=H(0)",
+            "fallback": "The value drops from two to one."
+          },
+          {
+            "title": "Transport the bad step",
+            "detail": "A displacement by the negative vector survives the shift.",
+            "math": "f_t(x_t-\\eta w)=H(a-\\eta w)",
+            "fallback": "The positive increase holds on each round."
+          }
+        ],
+        "boundary": "The function sequence can depend on the predictions. The result does not give a regret lower bound against one fixed comparator or a failure for every support choice."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 60 / PDF p. 72",
+          "pdf_page": 72,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=72",
+          "sections": "The starting comparison"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 62 / PDF p. 74",
+          "pdf_page": 74,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=74",
+          "sections": "Local approximations"
+        }
+      ]
     }
   ]
 }

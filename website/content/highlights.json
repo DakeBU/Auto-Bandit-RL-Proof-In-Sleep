@@ -62766,6 +62766,268 @@
         "BanditRL.OnlineEnsemble.doubling_min",
         "BanditRL.OnlineEntropy.scale_step_unique"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.equation_6_1",
+      "title": "Equation (6.1)",
+      "chapter": "online-support-cut",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The loss difference is bounded above by the linear difference for each comparator in V.",
+      "math": "f(x)-f(u)\\le\\langle g,x-u\\rangle",
+      "intuition": "Evaluate the support at x on the comparator u and rearrange the two finite values.",
+      "why": "The sign of a single inner product rules out points whose values could never be strictly better. The rule follows from the same one-round comparison used in a regret proof.",
+      "position": "Equation (6.1)",
+      "proof_idea": "Evaluate the support at x on the comparator u and rearrange the two finite values.",
+      "lean_notes": "The support inequality holds globally even when the comparison set is smaller.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.improvement_cut",
+      "title": "Strict improvement requires a negative pairing",
+      "chapter": "online-support-cut",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every strictly better point in V belongs to the indicated open half-space.",
+      "math": "f(u)<f(x)\\Rightarrow\\langle g,u-x\\rangle<0",
+      "intuition": "A positive loss gap requires a positive upper bound. Reverse the displacement.",
+      "why": "The sign of a single inner product rules out points whose values could never be strictly better. The rule follows from the same one-round comparison used in a regret proof.",
+      "position": "Strict improvement requires a negative pairing",
+      "proof_idea": "A positive loss gap requires a positive upper bound. Reverse the displacement.",
+      "lean_notes": "This implication is one-way.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.equation_6_1"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.zero_support_min",
+      "title": "A zero support",
+      "chapter": "online-support-cut",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At a point with a zero support the loss is at most every comparison value.",
+      "math": "0\\in\\partial f(x)\\Rightarrow f(x)\\le f(u)",
+      "intuition": "Set the supporting vector to zero in the gap estimate.",
+      "why": "The sign of a single inner product rules out points whose values could never be strictly better. The rule follows from the same one-round comparison used in a regret proof.",
+      "position": "A zero support",
+      "proof_idea": "Set the supporting vector to zero in the gap estimate.",
+      "lean_notes": "The statement contains no requirement that x belong to V.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.equation_6_1"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.ridge_convex",
+      "title": "Convexity of the maximum",
+      "chapter": "online-ridge-loss",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The maximum of the three indicated affine functions is convex on the plane.",
+      "math": "F(\\lambda z+\\mu w)\\le\\lambda F(z)+\\mu F(w)",
+      "intuition": "Bound each weighted piece by the same weighted sum of the two maxima.",
+      "why": "The chosen support gives a negative pairing with the proposed move. A different piece stays equal to one, so the objective cannot drop. The origin has smaller loss.",
+      "position": "Convexity of the maximum",
+      "proof_idea": "Bound each weighted piece by the same weighted sum of the two maxima.",
+      "lean_notes": "This argument includes ties between pieces.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.ridgeLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.ridge_support",
+      "title": "A support at the tie",
+      "chapter": "online-ridge-loss",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The last affine slope supports the function at the displayed point.",
+      "math": "(1,1)\\in\\partial F(1,0)",
+      "intuition": "Check equality at the point and domination of the last piece everywhere else.",
+      "why": "The chosen support gives a negative pairing with the proposed move. A different piece stays equal to one, so the objective cannot drop. The origin has smaller loss.",
+      "position": "A support at the tie",
+      "proof_idea": "Check equality at the point and domination of the last piece everywhere else.",
+      "lean_notes": "The middle piece is also active.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.ridgeLoss",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.ridge_ray",
+      "title": "Value on the ray",
+      "chapter": "online-ridge-loss",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For nonnegative steps the maximum reduces to two entries.",
+      "math": "F(a-\\eta v)=\\max(1,\\eta-1)",
+      "intuition": "The third piece is at most the second.",
+      "why": "The chosen support gives a negative pairing with the proposed move. A different piece stays equal to one, so the objective cannot drop. The origin has smaller loss.",
+      "position": "Value on the ray",
+      "proof_idea": "The third piece is at most the second.",
+      "lean_notes": "The switch occurs at step two.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.ridgeLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.example_6_1",
+      "title": "Example 6.1",
+      "chapter": "online-ridge-loss",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "Despite a lower value at the origin, no real step along this line lowers the loss at a.",
+      "math": "F(0)<F(a)\\le F(a-\\eta v)",
+      "intuition": "Combine the support, convexity and ray computation with the constant middle piece.",
+      "why": "The chosen support gives a negative pairing with the proposed move. A different piece stays equal to one, so the objective cannot drop. The origin has smaller loss.",
+      "position": "Example 6.1",
+      "proof_idea": "Combine the support, convexity and ray computation with the constant middle piece.",
+      "lean_notes": "The comparison holds even on the extension behind the starting point.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.ridge_convex",
+        "BanditRL.OnlineConvex.ridge_support",
+        "BanditRL.OnlineConvex.ridge_ray"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.bowl_convex",
+      "title": "Convexity of the quadratic maximum",
+      "chapter": "online-twin-bowl",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The larger squared distance is convex on the real plane.",
+      "math": "H(\\lambda z+\\mu y)\\le\\lambda H(z)+\\mu H(y)",
+      "intuition": "Prove the weighted inequality for a scalar square and use it for both translated distances.",
+      "why": "Follow the negative gradient of the quadratic centered below the horizontal axis. The other piece raises the maximum at every positive step, even when the step is arbitrarily small.",
+      "position": "Convexity of the quadratic maximum",
+      "proof_idea": "Prove the weighted inequality for a scalar square and use it for both translated distances.",
+      "lean_notes": "The same bound controls both pieces.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.twinBowl"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.bowl_support",
+      "title": "A particular support",
+      "chapter": "online-twin-bowl",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The chosen vector supports the loss at the starting point.",
+      "math": "(2,2)\\in\\partial H(1,0)",
+      "intuition": "The lower-center quadratic dominates its tangent globally and is active at a.",
+      "why": "Follow the negative gradient of the quadratic centered below the horizontal axis. The other piece raises the maximum at every positive step, even when the step is arbitrarily small.",
+      "position": "A particular support",
+      "proof_idea": "The lower-center quadratic dominates its tangent globally and is active at a.",
+      "lean_notes": "The proof chooses a representative on the ray in the figure.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.twinBowl",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.bowl_ray",
+      "title": "Exact increase",
+      "chapter": "online-twin-bowl",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The increase above two is eight times the squared coefficient.",
+      "math": "H(a-\\eta w)=2+8\\eta^2",
+      "intuition": "Expand the active quadratic on the lower side of the horizontal axis.",
+      "why": "Follow the negative gradient of the quadratic centered below the horizontal axis. The other piece raises the maximum at every positive step, even when the step is arbitrarily small.",
+      "position": "Exact increase",
+      "proof_idea": "Expand the active quadratic on the lower side of the horizontal axis.",
+      "lean_notes": "The formula also holds at zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.twinBowl"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.figure_6_2",
+      "title": "Figure 6.2",
+      "chapter": "online-twin-bowl",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "Every positive step along the indicated negative direction raises the value, although the origin is better.",
+      "math": "H(0)<H(a)<H(a-\\eta w)",
+      "intuition": "Combine convexity and support with the strictly positive quadratic increase.",
+      "why": "Follow the negative gradient of the quadratic centered below the horizontal axis. The other piece raises the maximum at every positive step, even when the step is arbitrarily small.",
+      "position": "Figure 6.2",
+      "proof_idea": "Combine convexity and support with the strictly positive quadratic increase.",
+      "lean_notes": "This is stronger than staying on the same contour.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.bowl_convex",
+        "BanditRL.OnlineConvex.bowl_support",
+        "BanditRL.OnlineConvex.bowl_ray"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.shifted_convex",
+      "title": "Translated convexity",
+      "chapter": "online-observed-action",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For each base point x the translated loss is convex on the plane.",
+      "math": "H_x(z)=H(z-x+a)",
+      "intuition": "Push a convex combination through the translation and use convexity of the original loss.",
+      "why": "Each new loss is convex and admits the same supporting vector at the observed point. Moving in the indicated negative direction raises that round’s loss for every positive step.",
+      "position": "Translated convexity",
+      "proof_idea": "Push a convex combination through the translation and use convexity of the original loss.",
+      "lean_notes": "The weights must sum to one.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.shiftedBowl",
+        "BanditRL.OnlineConvex.bowl_convex"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.shifted_support",
+      "title": "The same vector remains valid",
+      "chapter": "online-observed-action",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The original supporting vector is a support at the translated tie.",
+      "math": "w\\in\\partial H_x(x)",
+      "intuition": "Evaluate the original inequality at the translated argument and cancel the offset.",
+      "why": "Each new loss is convex and admits the same supporting vector at the observed point. Moving in the indicated negative direction raises that round’s loss for every positive step.",
+      "position": "The same vector remains valid",
+      "proof_idea": "Evaluate the original inequality at the translated argument and cancel the offset.",
+      "lean_notes": "The selected vector is independent of x.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.shiftedBowl",
+        "BanditRL.OnlineConvex.bowl_support"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineConvex.observed_action_failure",
+      "title": "A failure on every round",
+      "chapter": "online-observed-action",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For any prediction sequence there is a sequence of convex losses with a better point on each round and a legal support whose negative direction always raises the current loss.",
+      "math": "\\begin{gathered}\\forall x\\,\\exists f\\,\\forall t\\,\\forall\\eta>0,\\\\f_t(x_t)<f_t(x_t-\\eta w)\\end{gathered}",
+      "intuition": "Choose the translated loss at each observed prediction and reuse the strict comparison.",
+      "why": "Each new loss is convex and admits the same supporting vector at the observed point. Moving in the indicated negative direction raises that round’s loss for every positive step.",
+      "position": "A failure on every round",
+      "proof_idea": "Choose the translated loss at each observed prediction and reuse the strict comparison.",
+      "lean_notes": "The inequality holds for every positive η. The better point can vary from round to round.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.shifted_convex",
+        "BanditRL.OnlineConvex.shifted_support",
+        "BanditRL.OnlineConvex.figure_6_2"
+      ]
     }
   ]
 }

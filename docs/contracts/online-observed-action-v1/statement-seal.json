@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The paragraph after Figure 6.2 on printed page 61, printed p. 61 / PDF p. 73",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=73"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Suppose the loss designer observes the actual point played before choosing the current loss. Translate the quadratic example to place its tie exactly at that prediction.",
+    "The quantifiers allow the losses to depend on the observed predictions."
+  ],
+  "representation": [
+    "The function sequence can depend on the predictions. The result does not give a regret lower bound against one fixed comparator or a failure for every support choice.",
+    "The translation uses only the current prediction."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.shifted_convex": {
+      "header": "theorem shifted_convex (x : EuclideanSpace ℝ (Fin 2)) : ConvexOn ℝ Set.univ (shiftedBowl x)",
+      "sha256": "2735e16028d244e2add802b9151936b72942d5f6a34cbef22fbe52384be2fb6b"
+    },
+    "BanditRL.OnlineConvex.shifted_support": {
+      "header": "theorem shifted_support (x : EuclideanSpace ℝ (Fin 2)) :\n    !₂[(2:ℝ),2] ∈ SourceSubdifferential (fun z => (shiftedBowl x z : EReal)) x",
+      "sha256": "d98881741ff02e3c422125f748e9f617f5504cc6b95d471c41c72d74244abc9a"
+    },
+    "BanditRL.OnlineConvex.observed_action_failure": {
+      "header": "theorem observed_action_failure (x : ℕ → EuclideanSpace ℝ (Fin 2)) :\n    ∃ f : ℕ → EuclideanSpace ℝ (Fin 2) → ℝ, ∀ t : ℕ,\n      ConvexOn ℝ Set.univ (f t) ∧\n      !₂[(2:ℝ),2] ∈ SourceSubdifferential (fun z => (f t z : EReal)) (x t) ∧\n      (∃ z, f t z < f t (x t)) ∧\n      ∀ η : ℝ, 0 < η → f t (x t) < f t (x t - η • !₂[2,2])",
+      "sha256": "1107a85a0c781f77079878c211e6fc34a0ce160efec8849607a8f8b2fb6019fc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineObservedAction.lean": "75d5afec7f6fac7e2b90a2c13f867a836e4ac1ec23017957caee64db23da3c74"
+  },
+  "blind_packet_sha256": "9cc7e4f546abd38d114359e14b3346c0d92ae2528518756a97246beedcb4a7cb",
+  "packet_digests": [
+    "9cc7e4f546abd38d114359e14b3346c0d92ae2528518756a97246beedcb4a7cb"
+  ],
+  "reviewed_statement": "theorem shifted_convex (x : EuclideanSpace ℝ (Fin 2)) : ConvexOn ℝ Set.univ (shiftedBowl x)\n\ntheorem shifted_support (x : EuclideanSpace ℝ (Fin 2)) :\n    !₂[(2:ℝ),2] ∈ SourceSubdifferential (fun z => (shiftedBowl x z : EReal)) x\n\ntheorem observed_action_failure (x : ℕ → EuclideanSpace ℝ (Fin 2)) :\n    ∃ f : ℕ → EuclideanSpace ℝ (Fin 2) → ℝ, ∀ t : ℕ,\n      ConvexOn ℝ Set.univ (f t) ∧\n      !₂[(2:ℝ),2] ∈ SourceSubdifferential (fun z => (f t z : EReal)) (x t) ∧\n      (∃ z, f t z < f t (x t)) ∧\n      ∀ η : ℝ, 0 < η → f t (x t) < f t (x t - η • !₂[2,2])",
+  "correspondence": "This explicit construction supports the text after Figure 6.2. It gives a particular support and makes no claim about cumulative regret."
+}

@@ -1087,3 +1087,7 @@ import Tests.OnlineDoublingBalls
 import Tests.OnlineDoublingFeedback
 import Tests.OnlineDoublingGuarantee
 import Tests.OnlineDoublingSchedule
+import Tests.OnlineSupportCut
+import Tests.OnlineRidgeLoss
+import Tests.OnlineTwinBowl
+import Tests.OnlineObservedAction

@@ -1700,3 +1700,7 @@ import BanditRLProof.OnlineDoublingBalls
 import BanditRLProof.OnlineDoublingFeedback
 import BanditRLProof.OnlineDoublingGuarantee
 import BanditRLProof.OnlineDoublingSchedule
+import BanditRLProof.OnlineSupportCut
+import BanditRLProof.OnlineRidgeLoss
+import BanditRLProof.OnlineTwinBowl
+import BanditRLProof.OnlineObservedAction
