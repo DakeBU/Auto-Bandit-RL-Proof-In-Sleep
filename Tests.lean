@@ -1115,3 +1115,7 @@ import Tests.ValueDeviation
 import Tests.ValueUniformity
 import Tests.ModelAccuracy
 import Tests.VisitOptimism
+import Tests.EpisodeHistory
+import Tests.EpisodeOccupancy
+import Tests.EpisodeReturn
+import Tests.EpisodeRegret

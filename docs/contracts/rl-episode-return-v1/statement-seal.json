@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The conditional reward identity on printed page 74, printed p. 74 / PDF p. 86",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A policy value averages the rewards of every possible path from the initial state. The learner records one path. To compare them we can select episodes by a rule known before the episode starts, then average over the experiment.",
+    "Express the fixed policy return at the actual dates."
+  ],
+  "representation": [
+    "The reward is a known function of the pair. Additional observation noise would require its own mean assumption.",
+    "Insert a known weight in each reward test."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.reward_by_occupancy": {
+      "header": "theorem reward_by_occupancy {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (H : ℕ) (π : ℕ → Fin S → Fin A) :\n    RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ =\n      ∑ h ∈ range H, ∫ p, M.r h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h",
+      "sha256": "db1046987ac770050afc18e4bc79705457db1830de49e653c43a99a2f199a31a"
+    },
+    "BanditRLProof.RL.TabularExploration.weighted_reward": {
+      "header": "theorem weighted_reward {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h < H)\n    (w : Ω → ℝ) (hw : knownBefore H k x a π w) :\n    (∫ ω, w ω * M.r h (x ω k h,a ω k h) ∂μ) =\n      ∫ ω, w ω * (∫ p, M.r h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h) ∂μ",
+      "sha256": "83f7384243438f9ed0c5c98b8c27e70ed24ed67fd8e791fab1c54d2344fad760"
+    },
+    "BanditRLProof.RL.TabularExploration.expected_episode_reward": {
+      "header": "theorem expected_episode_reward {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k : ℕ) (hk : k < K) (w : Ω → ℝ) (hw : knownBefore H k x a π w) :\n    (∫ ω, w ω * RL.BellmanRank.returnAt M H (π ω k) (fun _ => measurable_of_finite _) 0 s₀ ∂μ) =\n      ∫ ω, w ω * (∑ h ∈ range H, M.r h (x ω k h,a ω k h)) ∂μ",
+      "sha256": "74b3869c136d424bced8d6b1c3bb004ee73f7c8d4a600a3ef846fba2a2c034eb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeReturn.lean": "b68fdd215a6898e4a5524664cc4b4b3668f99f8b5866703c88dfc6bfed9f5c33"
+  },
+  "blind_packet_sha256": "f13e3844221f8c275cde7a412434ad34715ccc1dd6fd0976c4b9af38c2d3989c",
+  "packet_digests": [
+    "f13e3844221f8c275cde7a412434ad34715ccc1dd6fd0976c4b9af38c2d3989c"
+  ],
+  "reviewed_statement": "theorem reward_by_occupancy {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (H : ℕ) (π : ℕ → Fin S → Fin A) :\n    RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ =\n      ∑ h ∈ range H, ∫ p, M.r h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h\n\ntheorem weighted_reward {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h < H)\n    (w : Ω → ℝ) (hw : knownBefore H k x a π w) :\n    (∫ ω, w ω * M.r h (x ω k h,a ω k h) ∂μ) =\n      ∫ ω, w ω * (∫ p, M.r h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h) ∂μ\n\ntheorem expected_episode_reward {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k : ℕ) (hk : k < K) (w : Ω → ℝ) (hw : knownBefore H k x a π w) :\n    (∫ ω, w ω * RL.BellmanRank.returnAt M H (π ω k) (fun _ => measurable_of_finite _) 0 s₀ ∂μ) =\n      ∫ ω, w ω * (∑ h ∈ range H, M.r h (x ω k h,a ω k h)) ∂μ",
+  "correspondence": "A chosen policy can be selected with its indicator because the table is already available."
+}

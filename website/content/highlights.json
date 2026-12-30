@@ -64609,6 +64609,273 @@
         "BanditRLProof.RL.TabularExploration.adaptive_estimate",
         "BanditRLProof.RL.TabularExploration.planned_range"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.known_policy_test",
+      "title": "Evaluate a known policy",
+      "chapter": "rl-episode-history",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Composing a pair test with the selected action gives a state test known before the episode.",
+      "math": "g(s)=f(s,\\pi_h(s))",
+      "intuition": "Two records that agree on earlier episodes and the chosen policy give the same function f and the same action at each state.",
+      "why": "Use the transition rule to average a function of the next state. Repeating the argument gives the state distribution at each date in expectation, even when the chosen policy changes with the earlier episodes.",
+      "position": "Evaluate a known policy",
+      "proof_idea": "Two records that agree on earlier episodes and the chosen policy give the same function f and the same action at each state.",
+      "lean_notes": "The function can later be evaluated at a random state.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.knownBefore"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.transition_average",
+      "title": "Average the successor",
+      "chapter": "rl-episode-history",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected score of the next state equals the mean of its row prediction.",
+      "math": "\\mathbb E[v(X_{h+1})]=\\mathbb E[P_hv(X_h,A_h)]",
+      "intuition": "Use the one-step sampling identity with a test that ignores its current pair argument and scores only the successor.",
+      "why": "Use the transition rule to average a function of the next state. Repeating the argument gives the state distribution at each date in expectation, even when the chosen policy changes with the earlier episodes.",
+      "position": "Average the successor",
+      "proof_idea": "Use the one-step sampling identity with a test that ignores its current pair argument and scores only the successor.",
+      "lean_notes": "A random test is allowed when it is fixed before the episode.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.followsModel",
+        "BanditRLProof.RL.TabularExploration.knownBefore"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.state_occupancy",
+      "title": "State occupancy",
+      "chapter": "rl-episode-history",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A state test fixed before the episode has the same average on actual states and on the true state distribution under the chosen policy.",
+      "math": "\\mathbb E[v(X_h)]=\\mathbb E[\\mu_h v]",
+      "intuition": "Induct from the point mass. Average the successor, insert the policy and apply the previous date to the resulting state test.",
+      "why": "Use the transition rule to average a function of the next state. Repeating the argument gives the state distribution at each date in expectation, even when the chosen policy changes with the earlier episodes.",
+      "position": "State occupancy",
+      "proof_idea": "Induct from the point mass. Average the successor, insert the policy and apply the previous date to the resulting state test.",
+      "lean_notes": "The terminal state is included.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.transition_average",
+        "BanditRLProof.RL.TabularExploration.known_policy_test",
+        "BanditRLProof.RL.BellmanRank.next_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.pair_occupancy",
+      "title": "Pair occupancy",
+      "chapter": "rl-episode-occupancy",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Tests chosen before the episode have the correct average under the true distribution of state and action pairs.",
+      "math": "\\mathbb E[f(p_h)]=\\mathbb E[d_h f]",
+      "intuition": "Compose the test with the selected action. Apply the state identity and the definition of the pair distribution.",
+      "why": "For analysis, average prices under the true state and action distribution of the selected policy. Taking total expectation gives the mean price of observed visits. A deterministic counting bound then controls the sum.",
+      "position": "Pair occupancy",
+      "proof_idea": "Compose the test with the selected action. Apply the state identity and the definition of the pair distribution.",
+      "lean_notes": "The action table may vary across episodes.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.state_occupancy",
+        "BanditRLProof.RL.TabularExploration.known_policy_test"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.visits_known",
+      "title": "Earlier counts are known",
+      "chapter": "rl-episode-occupancy",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every count at a fixed decision date is determined by the previous records.",
+      "math": "N_h^k(p)=\\sum_{j<k}\\mathbf 1\\{p_h^j=p\\}",
+      "intuition": "Expand the count into indicators. Matching histories give equal indicators for each previous episode and pair.",
+      "why": "For analysis, average prices under the true state and action distribution of the selected policy. Taking total expectation gives the mean price of observed visits. A deterministic counting bound then controls the sum.",
+      "position": "Earlier counts are known",
+      "proof_idea": "Expand the count into indicators. Matching histories give equal indicators for each previous episode and pair.",
+      "lean_notes": "This holds for all candidate pairs at once.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.knownBefore",
+        "BanditRLProof.RL.TabularExploration.stage_visits_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.occupancy_price",
+      "title": "Average the price",
+      "chapter": "rl-episode-occupancy",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The expected occupancy price equals the expected price of the observed pair.",
+      "math": "\\mathbb E[d_hc]=\\mathbb E[c(p_h)]",
+      "intuition": "Earlier counts determine the reciprocal square root for every pair. Put this function into the pair identity.",
+      "why": "For analysis, average prices under the true state and action distribution of the selected policy. Taking total expectation gives the mean price of observed visits. A deterministic counting bound then controls the sum.",
+      "position": "Average the price",
+      "proof_idea": "Earlier counts determine the reciprocal square root for every pair. Put this function into the pair identity.",
+      "lean_notes": "The added one gives a defined price even at zero visits.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.visits_known",
+        "BanditRLProof.RL.TabularExploration.pair_occupancy"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.expected_visit_cost",
+      "title": "Sum expected prices",
+      "chapter": "rl-episode-occupancy",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The expected sum of policy averages satisfies the deterministic visit bound.",
+      "math": "\\mathbb E\\sum_{k,h}d_h^k c_h^k\\le 2H\\sqrt{SAK}",
+      "intuition": "Move the finite sums outside the expectation, replace each mean by an observed price and collect the sums again. Apply Lemma 6.6 path by path.",
+      "why": "For analysis, average prices under the true state and action distribution of the selected policy. Taking total expectation gives the mean price of observed visits. A deterministic counting bound then controls the sum.",
+      "position": "Sum expected prices",
+      "proof_idea": "Move the finite sums outside the expectation, replace each mean by an observed price and collect the sums again. Apply Lemma 6.6 path by path.",
+      "lean_notes": "There is one factor H for the separate dates.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.occupancy_price",
+        "BanditRLProof.RL.TabularExploration.lemma_6_6"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.reward_by_occupancy",
+      "title": "Return as a sum of rewards",
+      "chapter": "rl-episode-return",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For a fixed policy the return from the start is the sum of reward means under its true pair distributions.",
+      "math": "V_0^\\pi(s_0)=\\sum_{h<H} d_h^\\pi r_h",
+      "intuition": "Use the dated return identity to align the time indices. Apply the policy mean formula to the point mass at the start.",
+      "why": "First expand the return of each fixed policy using its true pair distributions. Multiply by a weight known before the episode and replace the distribution averages by observed rewards in expectation.",
+      "position": "Return as a sum of rewards",
+      "proof_idea": "Use the dated return identity to align the time indices. Apply the policy mean formula to the point mass at the start.",
+      "lean_notes": "The distribution at each date already includes the preceding transitions.",
+      "dependencies": [
+        "BanditRLProof.RL.BellmanRank.dated_return",
+        "BanditRLProof.RL.BellmanRank.policy_mean"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.weighted_reward",
+      "title": "Weight one reward",
+      "chapter": "rl-episode-return",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The expected weighted observed reward equals the expected weighted occupancy average.",
+      "math": "\\mathbb E[w r_h(p_h)]=\\mathbb E[w d_hr_h]",
+      "intuition": "Use the pair test given by the weight times the reward. Pull the weight outside the inner average.",
+      "why": "First expand the return of each fixed policy using its true pair distributions. Multiply by a weight known before the episode and replace the distribution averages by observed rewards in expectation.",
+      "position": "Weight one reward",
+      "proof_idea": "Use the pair test given by the weight times the reward. Pull the weight outside the inner average.",
+      "lean_notes": "The weight may depend on the selected policy.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.pair_occupancy",
+        "BanditRLProof.RL.TabularExploration.knownBefore"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.expected_episode_reward",
+      "title": "Weight a whole episode",
+      "chapter": "rl-episode-return",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "An observed episode reward and the chosen policy value have the same weighted mean for each weight known before the episode.",
+      "math": "\\mathbb E[wV_0^{\\pi_k}(s_0)]=\\mathbb E[wG_k]",
+      "intuition": "Expand the value as a sum of reward means. Use the same weight at every date, apply the single reward result and sum.",
+      "why": "First expand the return of each fixed policy using its true pair distributions. Multiply by a weight known before the episode and replace the distribution averages by observed rewards in expectation.",
+      "position": "Weight a whole episode",
+      "proof_idea": "Expand the value as a sum of reward means. Use the same weight at every date, apply the single reward result and sum.",
+      "lean_notes": "Choosing an indicator for the selected policy isolates its contribution.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.reward_by_occupancy",
+        "BanditRLProof.RL.TabularExploration.weighted_reward"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.episode_gap_range",
+      "title": "One policy gap",
+      "chapter": "rl-episode-regret",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each policy can lose at most the horizon from the common starting state.",
+      "math": "0\\le V^*-V^\\pi\\le H",
+      "intuition": "Use the optimal upper bound for the policy. The policy return is nonnegative and the optimal value is at most H.",
+      "why": "Replace each policy value in expectation by its episode reward. To bound regret, compare each policy loss with its expected visit costs on a success event and allow the full horizon per episode on failure.",
+      "position": "One policy gap",
+      "proof_idea": "Use the optimal upper bound for the policy. The policy return is nonnegative and the optimal value is at most H.",
+      "lean_notes": "The bound holds for each chosen policy separately.",
+      "dependencies": [
+        "BanditRLProof.StageControl.policy_upper",
+        "BanditRLProof.StageControl.policy_bounds"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.regret_reward_identity",
+      "title": "Expected regret from rewards",
+      "chapter": "rl-episode-regret",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The expected sum of policy gaps equals the expectation of the optimal benchmark over K episodes minus the observed total reward.",
+      "math": "R_K=\\mathbb E[KV^*-\\sum_{k<K}G_k]",
+      "intuition": "Use the weighted reward identity with weight one. Exchange the finite sums and the expectation and collect K copies of the optimal value.",
+      "why": "Replace each policy value in expectation by its episode reward. To bound regret, compare each policy loss with its expected visit costs on a success event and allow the full horizon per episode on failure.",
+      "position": "Expected regret from rewards",
+      "proof_idea": "Use the weighted reward identity with weight one. Exchange the finite sums and the expectation and collect K copies of the optimal value.",
+      "lean_notes": "The expectation covers the entire difference.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.expectedRegret",
+        "BanditRLProof.RL.TabularExploration.expected_episode_reward"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.expected_regret_range",
+      "title": "Range of expected regret",
+      "chapter": "rl-episode-regret",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Expected regret lies between zero and the total number of decisions.",
+      "math": "0\\le R_K\\le KH",
+      "intuition": "Apply the single policy gap interval to every term, sum over episodes and integrate.",
+      "why": "Replace each policy value in expectation by its episode reward. To bound regret, compare each policy loss with its expected visit costs on a success event and allow the full horizon per episode on failure.",
+      "position": "Range of expected regret",
+      "proof_idea": "Apply the single policy gap interval to every term, sum over episodes and integrate.",
+      "lean_notes": "This bound also covers an empty run.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.expectedRegret",
+        "BanditRLProof.RL.TabularExploration.episode_gap_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.regret_by_visit_cost",
+      "title": "From visit prices to regret",
+      "chapter": "rl-episode-regret",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "On one common event of probability at least one minus δ, the comparison must hold for every episode. Expected regret is then at most C times the expected total visit cost plus δKH.",
+      "math": "R_K\\le 2CH\\sqrt{SAK}+\\delta KH",
+      "intuition": "Sum the comparison on success. On failure keep the nonnegative price term and add KH. Take expectations and use the bound on all visit prices.",
+      "why": "Replace each policy value in expectation by its episode reward. To bound regret, compare each policy loss with its expected visit costs on a success event and allow the full horizon per episode on failure.",
+      "position": "From visit prices to regret",
+      "proof_idea": "Sum the comparison on success. On failure keep the nonnegative price term and add KH. Take expectations and use the bound on all visit prices.",
+      "lean_notes": "The failure cost needs only the probability of the event.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.expectedRegret",
+        "BanditRLProof.RL.TabularExploration.episode_gap_range",
+        "BanditRLProof.RL.TabularExploration.expected_visit_cost"
+      ]
     }
   ]
 }

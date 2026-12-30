@@ -1728,3 +1728,7 @@ import BanditRLProof.RL.ValueDeviation
 import BanditRLProof.RL.ValueUniformity
 import BanditRLProof.RL.ModelAccuracy
 import BanditRLProof.RL.VisitOptimism
+import BanditRLProof.RL.EpisodeHistory
+import BanditRLProof.RL.EpisodeOccupancy
+import BanditRLProof.RL.EpisodeReturn
+import BanditRLProof.RL.EpisodeRegret

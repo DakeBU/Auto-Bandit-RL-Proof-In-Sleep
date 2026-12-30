@@ -188907,6 +188907,858 @@
           "sections": "The model event"
         }
       ]
+    },
+    {
+      "slug": "rl-episode-history",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 73 / PDF p. 85",
+        "pdf_page": 85,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Information and transitions on printed page 73"
+      },
+      "notation": [
+        {
+          "term": "X_h",
+          "meaning": "The observed state at date h in the current episode."
+        },
+        {
+          "term": "π",
+          "meaning": "The chosen policy table, fixed for this episode."
+        },
+        {
+          "term": "P_h",
+          "meaning": "The true transition law at date h."
+        },
+        {
+          "term": "μ_h",
+          "meaning": "The state distribution under the chosen policy."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a function, then evaluate it",
+        "kind": "From the transition rule to state averages",
+        "steps": [
+          {
+            "title": "Fix the information",
+            "detail": "Keep the earlier records and the policy fixed.",
+            "math": "k,\\quad \\pi_k",
+            "fallback": "The state at the next date can still vary."
+          },
+          {
+            "title": "Evaluate a test",
+            "detail": "Select a function of a possible successor.",
+            "math": "v(z)=\\mathbf 1\\{z=1\\}",
+            "fallback": "The rule for scoring each outcome is already fixed."
+          },
+          {
+            "title": "Average once",
+            "detail": "Use the true row at the observed state and action.",
+            "math": "P_hv(s,a)=\\sum_z P_h(z\\mid s,a)v(z)",
+            "fallback": "The result is a function of the current pair."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.known_policy_test",
+        "BanditRLProof.RL.TabularExploration.transition_average",
+        "BanditRLProof.RL.TabularExploration.state_occupancy"
+      ],
+      "source_theorems": [
+        {
+          "label": "Evaluate a known policy",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "math": "g(s)=f(s,\\pi_h(s))",
+          "fallback": "Composing a pair test with the selected action gives a state test known before the episode.",
+          "plain": "Composing a pair test with the selected action gives a state test known before the episode.",
+          "relationship": "Two records that agree on earlier episodes and the chosen policy give the same function f and the same action at each state.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the beginning of an episode the learner has the earlier records and a chosen policy. The policy specifies an action at every date and state. A quantity known at that point has the same value whenever those records and this policy agree. For every test of the current pair and successor fixed by earlier records and the selected policy, the observed score and its true-row average have equal expectations.",
+            "assumptions": "The pair test is fixed by earlier records and the current policy.",
+            "parameters": "Use a decision date strictly below the horizon.",
+            "guarantee": "Composing a pair test with the selected action gives a state test known before the episode.",
+            "evaluation": "Can the test be fixed before the episode if its score depends on the next state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The function can later be evaluated at a random state."
+          }
+        },
+        {
+          "label": "Average the successor",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "math": "\\mathbb E[v(X_{h+1})]=\\mathbb E[P_hv(X_h,A_h)]",
+          "fallback": "The expected score of the next state equals the mean of its row prediction.",
+          "plain": "The expected score of the next state equals the mean of its row prediction.",
+          "relationship": "Use the one-step sampling identity with a test that ignores its current pair argument and scores only the successor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the beginning of an episode the learner has the earlier records and a chosen policy. The policy specifies an action at every date and state. A quantity known at that point has the same value whenever those records and this policy agree. For every test of the current pair and successor fixed by earlier records and the selected policy, the observed score and its true-row average have equal expectations.",
+            "assumptions": "Assume the one-step rule on a finite discrete probability space and a test fixed before the episode.",
+            "parameters": "Use a decision date in an episode below K.",
+            "guarantee": "The expected score of the next state equals the mean of its row prediction.",
+            "evaluation": "Can the test be fixed before the episode if its score depends on the next state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A random test is allowed when it is fixed before the episode."
+          }
+        },
+        {
+          "label": "State occupancy",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "math": "\\mathbb E[v(X_h)]=\\mathbb E[\\mu_h v]",
+          "fallback": "A state test fixed before the episode has the same average on actual states and on the true state distribution under the chosen policy.",
+          "plain": "A state test fixed before the episode has the same average on actual states and on the true state distribution under the chosen policy.",
+          "relationship": "Induct from the point mass. Average the successor, insert the policy and apply the previous date to the resulting state test.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At the beginning of an episode the learner has the earlier records and a chosen policy. The policy specifies an action at every date and state. A quantity known at that point has the same value whenever those records and this policy agree. For every test of the current pair and successor fixed by earlier records and the selected policy, the observed score and its true-row average have equal expectations.",
+            "assumptions": "Assume the one-step rule on a finite discrete probability space and a fixed initial state.",
+            "parameters": "Take an episode below K and a date up to and including H. Select the test before the episode.",
+            "guarantee": "A state test fixed before the episode has the same average on actual states and on the true state distribution under the chosen policy.",
+            "evaluation": "Can the test be fixed before the episode if its score depends on the next state?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal state is included."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A fair first transition",
+        "intro": "Start at state zero. Each action sends the learner to state zero or state one with equal probability.",
+        "steps": [
+          {
+            "title": "Choose the test",
+            "detail": "Score a visit to state one.",
+            "math": "v(0)=0,\\quad v(1)=1",
+            "fallback": "The score table is available at the start."
+          },
+          {
+            "title": "Use the row",
+            "detail": "Average the two possible scores.",
+            "math": "(0+1)/2=1/2",
+            "fallback": "This is the chance of landing at state one."
+          },
+          {
+            "title": "Observe a path",
+            "detail": "The observed score has the same mean.",
+            "math": "\\mathbb E[v(X_1)]=1/2",
+            "fallback": "Its realized value is zero or one."
+          }
+        ],
+        "takeaway": "A scoring rule can be known in advance even though the score is random.",
+        "boundary": "The policy table can depend on earlier episodes. The sampling hypothesis tests the current pair and its successor using this table and those records."
+      },
+      "proof_bridge": {
+        "title": "Induct on the date",
+        "summary": "Start with the point mass at the initial state. To advance the induction, average over the successor and substitute the chosen action.",
+        "steps": [
+          {
+            "title": "Start at the initial state",
+            "detail": "All records begin at the same state.",
+            "math": "\\mu_0=\\delta_{s_0}",
+            "fallback": "The base case also covers a zero horizon."
+          },
+          {
+            "title": "Return to the current state",
+            "detail": "Integrate over the next state and use the chosen action.",
+            "math": "u(s)=P_hv(s,\\pi_h(s))",
+            "fallback": "The resulting function is available before the episode."
+          },
+          {
+            "title": "Advance the law",
+            "detail": "Use the induction hypothesis on this function.",
+            "math": "\\mathbb E[v(X_h)]=\\mathbb E[\\mu_h v]",
+            "fallback": "The mean on the right still averages over policy choices."
+          }
+        ],
+        "boundary": "These one-step tests determine the averages used here. A claim about the conditional law given the entire within-episode history would need a stronger hypothesis."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 74 / PDF p. 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "sections": "Policy values and rewards"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "The expectation in the proof"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-occupancy",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 80 / PDF p. 92",
+        "pdf_page": 92,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "From Lemma 6.6 to the sum on printed page 80"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "A state and action pair."
+        },
+        {
+          "term": "d_h",
+          "meaning": "The true pair distribution at date h for this policy."
+        },
+        {
+          "term": "N(p)",
+          "meaning": "Visits to p at this date in earlier episodes."
+        },
+        {
+          "term": "c(p)",
+          "meaning": "The price assigned to a visit to p."
+        }
+      ],
+      "algorithm": {
+        "title": "Fix all prices before seeing the pair",
+        "kind": "Earlier visits and occupancy averages",
+        "steps": [
+          {
+            "title": "Read the counts",
+            "detail": "Stop before the current episode.",
+            "math": "N(p)=\\sum_{j<k}\\mathbf 1\\{p_h^j=p\\}",
+            "fallback": "Do this separately for each date."
+          },
+          {
+            "title": "Price the entries",
+            "detail": "Assign a finite price to a first visit.",
+            "math": "c(p)=1/\\sqrt{N(p)+1}",
+            "fallback": "The largest possible price is one."
+          },
+          {
+            "title": "Average the table",
+            "detail": "Use the true policy distribution for this date.",
+            "math": "d_hc=\\sum_p d_h(p)c(p)",
+            "fallback": "The realized pair will select one entry."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.pair_occupancy",
+        "BanditRLProof.RL.TabularExploration.visits_known",
+        "BanditRLProof.RL.TabularExploration.occupancy_price",
+        "BanditRLProof.RL.TabularExploration.expected_visit_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "Pair occupancy",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "math": "\\mathbb E[f(p_h)]=\\mathbb E[d_h f]",
+          "fallback": "Tests chosen before the episode have the correct average under the true distribution of state and action pairs.",
+          "plain": "Tests chosen before the episode have the correct average under the true distribution of state and action pairs.",
+          "relationship": "Compose the test with the selected action. Apply the state identity and the definition of the pair distribution.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A visit to a particular state and action at a given date has a price. The more often that pair appeared at this date in earlier episodes, the smaller the price. Every entry of the price table is fixed before the episode begins.",
+            "assumptions": "Assume the one-step sampling rule on a finite discrete probability space. Choose the test before the episode.",
+            "parameters": "Use a decision date below H and an episode below K.",
+            "guarantee": "Tests chosen before the episode have the correct average under the true distribution of state and action pairs.",
+            "evaluation": "Why must the price table use only earlier visits at the same date?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The action table may vary across episodes."
+          }
+        },
+        {
+          "label": "Earlier counts are known",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "N_h^k(p)=\\sum_{j<k}\\mathbf 1\\{p_h^j=p\\}",
+          "fallback": "Every count at a fixed decision date is determined by the previous records.",
+          "plain": "Every count at a fixed decision date is determined by the previous records.",
+          "relationship": "Expand the count into indicators. Matching histories give equal indicators for each previous episode and pair.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A visit to a particular state and action at a given date has a price. The more often that pair appeared at this date in earlier episodes, the smaller the price. Every entry of the price table is fixed before the episode begins.",
+            "assumptions": "Take two records agreeing on earlier episodes and the current policy.",
+            "parameters": "The count ends before episode k and the date is below H.",
+            "guarantee": "Every count at a fixed decision date is determined by the previous records.",
+            "evaluation": "Why must the price table use only earlier visits at the same date?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This holds for all candidate pairs at once."
+          }
+        },
+        {
+          "label": "Average the price",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "\\mathbb E[d_hc]=\\mathbb E[c(p_h)]",
+          "fallback": "The expected occupancy price equals the expected price of the observed pair.",
+          "plain": "The expected occupancy price equals the expected price of the observed pair.",
+          "relationship": "Earlier counts determine the reciprocal square root for every pair. Put this function into the pair identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A visit to a particular state and action at a given date has a price. The more often that pair appeared at this date in earlier episodes, the smaller the price. Every entry of the price table is fixed before the episode begins.",
+            "assumptions": "Assume the one-step sampling rule on a finite discrete probability space.",
+            "parameters": "Use earlier counts for this same date and take total expectation.",
+            "guarantee": "The expected occupancy price equals the expected price of the observed pair.",
+            "evaluation": "Why must the price table use only earlier visits at the same date?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The added one gives a defined price even at zero visits."
+          }
+        },
+        {
+          "label": "Sum expected prices",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "\\mathbb E\\sum_{k,h}d_h^k c_h^k\\le 2H\\sqrt{SAK}",
+          "fallback": "The expected sum of policy averages satisfies the deterministic visit bound.",
+          "plain": "The expected sum of policy averages satisfies the deterministic visit bound.",
+          "relationship": "Move the finite sums outside the expectation, replace each mean by an observed price and collect the sums again. Apply Lemma 6.6 path by path.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A visit to a particular state and action at a given date has a price. The more often that pair appeared at this date in earlier episodes, the smaller the price. Every entry of the price table is fixed before the episode begins.",
+            "assumptions": "Use finite state and action sets and a finite discrete probability space satisfying the one-step sampling rule.",
+            "parameters": "Sum over K episodes and H dates. Empty sums are allowed.",
+            "guarantee": "The expected sum of policy averages satisfies the deterministic visit bound.",
+            "evaluation": "Why must the price table use only earlier visits at the same date?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is one factor H for the separate dates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two possible prices",
+        "intro": "At one date the new policy visits either of two pairs with equal probability. One pair is new and the other has appeared three times at this date.",
+        "steps": [
+          {
+            "title": "New pair",
+            "detail": "There are no earlier visits.",
+            "math": "1/\\sqrt{0+1}=1",
+            "fallback": "The first visit costs one."
+          },
+          {
+            "title": "Familiar pair",
+            "detail": "Use the three earlier visits.",
+            "math": "1/\\sqrt{3+1}=1/2",
+            "fallback": "This price is already known."
+          },
+          {
+            "title": "Average",
+            "detail": "Each pair receives half the probability.",
+            "math": "(1+1/2)/2=3/4",
+            "fallback": "The actual price can be above or below this mean."
+          }
+        ],
+        "takeaway": "The entire table is available before the episode. The price actually paid depends on the observed pair.",
+        "boundary": "The action depends on the current state. The pair law puts the selected action at each state before taking the average."
+      },
+      "proof_bridge": {
+        "title": "Apply a deterministic count after averaging",
+        "summary": "The occupancy identity works one date at a time. Finite sums let us collect all dates and episodes.",
+        "steps": [
+          {
+            "title": "Use the policy",
+            "detail": "Insert its action into each pair test.",
+            "math": "p_h=(X_h,\\pi_h(X_h))",
+            "fallback": "The state identity now handles pairs."
+          },
+          {
+            "title": "Exchange averages",
+            "detail": "Use the price table as the test.",
+            "math": "\\mathbb E[d_hc]=\\mathbb E[c(p_h)]",
+            "fallback": "The outer mean averages over earlier records and policy selection."
+          },
+          {
+            "title": "Sum the visits",
+            "detail": "Apply Lemma 6.6 to each observed record.",
+            "math": "\\sum_{k,h}c_h^k(p_h^k)\\le 2H\\sqrt{SAK}",
+            "fallback": "The same bound holds in expectation."
+          }
+        ],
+        "boundary": "There is no success event in this exchange. Conditioning on a later event can change the distribution of the pair."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "The occupancy measure"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "sections": "The counting lemma"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The visit count"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-return",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 74 / PDF p. 86",
+        "pdf_page": 86,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The conditional reward identity on printed page 74"
+      },
+      "notation": [
+        {
+          "term": "r_h",
+          "meaning": "The known deterministic reward at date h."
+        },
+        {
+          "term": "d_h",
+          "meaning": "The true pair distribution for the selected policy."
+        },
+        {
+          "term": "w",
+          "meaning": "A real weight fixed before the episode."
+        },
+        {
+          "term": "G",
+          "meaning": "The reward sum observed in this episode."
+        }
+      ],
+      "algorithm": {
+        "title": "Expand a policy value",
+        "kind": "Policy values and observed rewards",
+        "steps": [
+          {
+            "title": "Fix the policy",
+            "detail": "Use the return from the shared starting state.",
+            "math": "V=V_0^\\pi(s_0)",
+            "fallback": "A policy assigns an action at each date and state."
+          },
+          {
+            "title": "Take a mean at each date",
+            "detail": "Average the known reward over pairs.",
+            "math": "d_hr_h=\\sum_p d_h(p)r_h(p)",
+            "fallback": "Use the true transition law."
+          },
+          {
+            "title": "Add dates",
+            "detail": "The expected total is the sum of means.",
+            "math": "V=\\sum_{h<H}d_hr_h",
+            "fallback": "The finite horizon allows this sum."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.reward_by_occupancy",
+        "BanditRLProof.RL.TabularExploration.weighted_reward",
+        "BanditRLProof.RL.TabularExploration.expected_episode_reward"
+      ],
+      "source_theorems": [
+        {
+          "label": "Return as a sum of rewards",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "math": "V_0^\\pi(s_0)=\\sum_{h<H} d_h^\\pi r_h",
+          "fallback": "For a fixed policy the return from the start is the sum of reward means under its true pair distributions.",
+          "plain": "For a fixed policy the return from the start is the sum of reward means under its true pair distributions.",
+          "relationship": "Use the dated return identity to align the time indices. Apply the policy mean formula to the point mass at the start.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A policy value averages the rewards of every possible path from the initial state. The learner records one path. To compare them we can select episodes by a rule known before the episode starts, then average over the experiment.",
+            "assumptions": "Fix an initial state, a model with known deterministic rewards in [0,1] and a deterministic Markov policy for the episode.",
+            "parameters": "Use the true dynamics and the given finite horizon.",
+            "guarantee": "For a fixed policy the return from the start is the sum of reward means under its true pair distributions.",
+            "evaluation": "Does a policy with value one half have to earn one half on any individual path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The distribution at each date already includes the preceding transitions."
+          }
+        },
+        {
+          "label": "Weight one reward",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "math": "\\mathbb E[w r_h(p_h)]=\\mathbb E[w d_hr_h]",
+          "fallback": "The expected weighted observed reward equals the expected weighted occupancy average.",
+          "plain": "The expected weighted observed reward equals the expected weighted occupancy average.",
+          "relationship": "Use the pair test given by the weight times the reward. Pull the weight outside the inner average.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A policy value averages the rewards of every possible path from the initial state. The learner records one path. To compare them we can select episodes by a rule known before the episode starts, then average over the experiment.",
+            "assumptions": "Assume the one-step rule on a finite discrete probability space and a weight fixed before the episode.",
+            "parameters": "Use a decision date below H in an episode below K.",
+            "guarantee": "The expected weighted observed reward equals the expected weighted occupancy average.",
+            "evaluation": "Does a policy with value one half have to earn one half on any individual path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The weight may depend on the selected policy."
+          }
+        },
+        {
+          "label": "Weight a whole episode",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "math": "\\mathbb E[wV_0^{\\pi_k}(s_0)]=\\mathbb E[wG_k]",
+          "fallback": "An observed episode reward and the chosen policy value have the same weighted mean for each weight known before the episode.",
+          "plain": "An observed episode reward and the chosen policy value have the same weighted mean for each weight known before the episode.",
+          "relationship": "Expand the value as a sum of reward means. Use the same weight at every date, apply the single reward result and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A policy value averages the rewards of every possible path from the initial state. The learner records one path. To compare them we can select episodes by a rule known before the episode starts, then average over the experiment.",
+            "assumptions": "Use the one-step sampling rule on a finite discrete probability space. Fix one weight from earlier records and the chosen policy.",
+            "parameters": "Take a single episode below K and its complete reward sum.",
+            "guarantee": "An observed episode reward and the chosen policy value have the same weighted mean for each weight known before the episode.",
+            "evaluation": "Does a policy with value one half have to earn one half on any individual path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Choosing an indicator for the selected policy isolates its contribution."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A reward only at the second date",
+        "intro": "The chosen first action earns zero. The next state is a fair draw from zero and one. At the final date the reward equals the state.",
+        "steps": [
+          {
+            "title": "First reward",
+            "detail": "The chosen action earns zero at the initial state.",
+            "math": "r_0=0",
+            "fallback": "There is still an uncertain future reward."
+          },
+          {
+            "title": "Final reward",
+            "detail": "The two outcomes have equal probability.",
+            "math": "\\mathbb E[r_1]=(0+1)/2",
+            "fallback": "The final reward is either zero or one."
+          },
+          {
+            "title": "Value",
+            "detail": "Add the two expected rewards.",
+            "math": "V=0+1/2=1/2",
+            "fallback": "This is the mean reward over repeated trials."
+          }
+        ],
+        "takeaway": "The realized return varies even with a fixed policy and deterministic rewards because the visited states vary.",
+        "boundary": "Weighting by the indicator of a chosen policy is allowed. Weighting by success observed only at the final date is generally unavailable at the start."
+      },
+      "proof_bridge": {
+        "title": "Use one weight for the whole episode",
+        "summary": "A selection rule can keep episodes in which a specified policy was chosen. The weighted identity also works for other real weights fixed at selection time.",
+        "steps": [
+          {
+            "title": "Prepare the test",
+            "detail": "Multiply each known reward by the weight.",
+            "math": "f_h(p)=w r_h(p)",
+            "fallback": "The table is fixed before the episode."
+          },
+          {
+            "title": "Apply pair occupancy",
+            "detail": "Use the observed pair on one side.",
+            "math": "\\mathbb E[w r_h(p_h)]=\\mathbb E[w d_hr_h]",
+            "fallback": "Each side includes the same weight."
+          },
+          {
+            "title": "Add dates",
+            "detail": "Restore the policy value on the right.",
+            "math": "\\mathbb E[wG]=\\mathbb E[w V]",
+            "fallback": "Setting the weight to one gives the unweighted identity."
+          }
+        ],
+        "boundary": "The reward is a known function of the pair. Additional observation noise would require its own mean assumption."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "Value under the true model"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90",
+          "sections": "Unrolling an expectation"
+        }
+      ]
+    },
+    {
+      "slug": "rl-episode-regret",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 74 / PDF p. 86",
+        "pdf_page": 86,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Expected regret on printed page 74 and the comparison on page 80"
+      },
+      "notation": [
+        {
+          "term": "V*",
+          "meaning": "Optimal value from the common starting state."
+        },
+        {
+          "term": "G_k",
+          "meaning": "The observed reward sum in episode k."
+        },
+        {
+          "term": "D",
+          "meaning": "The sum of the policy value gaps."
+        },
+        {
+          "term": "B",
+          "meaning": "Total visit prices averaged under the chosen policies."
+        }
+      ],
+      "algorithm": {
+        "title": "Read both definitions under an expectation",
+        "kind": "From observed rewards to expected regret",
+        "steps": [
+          {
+            "title": "Measure a policy gap",
+            "detail": "Compare values from the same state.",
+            "math": "D_k=V^*-V_0^{\\pi_k}(s_0)",
+            "fallback": "The chosen policy is random across records."
+          },
+          {
+            "title": "Add episodes",
+            "detail": "Average the sum over all possible records.",
+            "math": "R_K=\\mathbb E\\sum_{k<K}D_k",
+            "fallback": "The optimal benchmark is fixed."
+          },
+          {
+            "title": "Use recorded rewards",
+            "detail": "Replace each policy value in the mean.",
+            "math": "R_K=\\mathbb E[KV^*-\\sum_{k<K}G_k]",
+            "fallback": "Individual reward sums can differ from policy values."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.episode_gap_range",
+        "BanditRLProof.RL.TabularExploration.regret_reward_identity",
+        "BanditRLProof.RL.TabularExploration.expected_regret_range",
+        "BanditRLProof.RL.TabularExploration.regret_by_visit_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "One policy gap",
+          "pages": "printed 73 / PDF 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "math": "0\\le V^*-V^\\pi\\le H",
+          "fallback": "Each policy can lose at most the horizon from the common starting state.",
+          "plain": "Each policy can lose at most the horizon from the common starting state.",
+          "relationship": "Use the optimal upper bound for the policy. The policy return is nonnegative and the optimal value is at most H.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Expected regret adds the losses from choosing particular policies in place of an optimal one. The policy in each episode may depend on earlier outcomes. An equivalent way to compute the mean uses the total observed reward.",
+            "assumptions": "Use a nonempty finite action set, a fixed initial state and known deterministic rewards in [0,1].",
+            "parameters": "Take any deterministic policy indexed by date and state.",
+            "guarantee": "Each policy can lose at most the horizon from the common starting state.",
+            "evaluation": "Why can we drop a success indicator before replacing occupancy means by observed costs?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound holds for each chosen policy separately."
+          }
+        },
+        {
+          "label": "Expected regret from rewards",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "math": "R_K=\\mathbb E[KV^*-\\sum_{k<K}G_k]",
+          "fallback": "The expected sum of policy gaps equals the expectation of the optimal benchmark over K episodes minus the observed total reward.",
+          "plain": "The expected sum of policy gaps equals the expectation of the optimal benchmark over K episodes minus the observed total reward.",
+          "relationship": "Use the weighted reward identity with weight one. Exchange the finite sums and the expectation and collect K copies of the optimal value.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Expected regret adds the losses from choosing particular policies in place of an optimal one. The policy in each episode may depend on earlier outcomes. An equivalent way to compute the mean uses the total observed reward.",
+            "assumptions": "Use a finite discrete experiment with a fixed initial state, known rewards and the stated one-step sampling rule.",
+            "parameters": "The policy can depend on earlier records. This equality concerns expectations.",
+            "guarantee": "The expected sum of policy gaps equals the expectation of the optimal benchmark over K episodes minus the observed total reward.",
+            "evaluation": "Why can we drop a success indicator before replacing occupancy means by observed costs?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The expectation covers the entire difference."
+          }
+        },
+        {
+          "label": "Range of expected regret",
+          "pages": "printed 74 / PDF 86",
+          "pdf_page": 86,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86",
+          "math": "0\\le R_K\\le KH",
+          "fallback": "Expected regret lies between zero and the total number of decisions.",
+          "plain": "Expected regret lies between zero and the total number of decisions.",
+          "relationship": "Apply the single policy gap interval to every term, sum over episodes and integrate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Expected regret adds the losses from choosing particular policies in place of an optimal one. The policy in each episode may depend on earlier outcomes. An equivalent way to compute the mean uses the total observed reward.",
+            "assumptions": "Use a finite discrete probability space, known deterministic rewards in [0,1] and a nonempty set of actions.",
+            "parameters": "The range concerns policy values and requires no observed reward data.",
+            "guarantee": "Expected regret lies between zero and the total number of decisions.",
+            "evaluation": "Why can we drop a success indicator before replacing occupancy means by observed costs?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This bound also covers an empty run."
+          }
+        },
+        {
+          "label": "From visit prices to regret",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "R_K\\le 2CH\\sqrt{SAK}+\\delta KH",
+          "fallback": "On one common event of probability at least one minus δ, the comparison must hold for every episode. Expected regret is then at most C times the expected total visit cost plus δKH.",
+          "plain": "On one common event of probability at least one minus δ, the comparison must hold for every episode. Expected regret is then at most C times the expected total visit cost plus δKH.",
+          "relationship": "Sum the comparison on success. On failure keep the nonnegative price term and add KH. Take expectations and use the bound on all visit prices.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Expected regret adds the losses from choosing particular policies in place of an optimal one. The policy in each episode may depend on earlier outcomes. An equivalent way to compute the mean uses the total observed reward.",
+            "assumptions": "Use the finite one-step model with at least one action and known deterministic rewards in [0,1]. Assume a nonnegative coefficient C and a common measurable success event.",
+            "parameters": "Each policy gap on that event is at most C times its episode price. The event can depend on later observations.",
+            "guarantee": "On one common event of probability at least one minus δ, the comparison must hold for every episode. Expected regret is then at most C times the expected total visit cost plus δKH.",
+            "evaluation": "Why can we drop a success indicator before replacing occupancy means by observed costs?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The failure cost needs only the probability of the event."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Positive regret and two possible returns",
+        "intro": "In a two-date episode action one pays one half immediately and action zero pays zero. Either action leads to a fair final reward of zero or one. The policy chooses zero.",
+        "steps": [
+          {
+            "title": "Optimal action",
+            "detail": "Take the immediate reward and the fair final reward.",
+            "math": "V^*=1/2+1/2=1",
+            "fallback": "The first action leaves the final distribution unchanged."
+          },
+          {
+            "title": "Chosen action",
+            "detail": "Only the final reward contributes.",
+            "math": "V^\\pi=0+1/2=1/2",
+            "fallback": "The policy gap is one half."
+          },
+          {
+            "title": "Observed comparison",
+            "detail": "The benchmark minus the reward is zero or one.",
+            "math": "\\mathbb E[1-G]=(1+0)/2=1/2",
+            "fallback": "The expected comparison equals the policy gap."
+          }
+        ],
+        "takeaway": "The policy gap in this example is fixed. Neither individual observation equals the gap, yet the mean is exact.",
+        "boundary": "The success event may depend on a state seen later. Keep its indicator away from the test used to exchange occupancy averages for observed prices."
+      },
+      "proof_bridge": {
+        "title": "Pay for failure separately",
+        "summary": "Suppose every policy gap on one common success event E is at most a nonnegative coefficient C times that episode’s occupancy price. Write B for the sum of these prices and let δ bound the failure probability.",
+        "steps": [
+          {
+            "title": "On success",
+            "detail": "Sum the assumed comparisons.",
+            "math": "D\\le CB",
+            "fallback": "This is the step that must be supplied by the algorithm analysis."
+          },
+          {
+            "title": "On failure",
+            "detail": "Each episode can lose at most the horizon.",
+            "math": "D\\le KH",
+            "fallback": "The cost term remains nonnegative on failure."
+          },
+          {
+            "title": "Combine the cases",
+            "detail": "Use a bound valid on every record.",
+            "math": "D\\le CB+KH\\,\\mathbf 1_{E^c}",
+            "fallback": "Take expectations and apply the unconditional visit estimate."
+          }
+        ],
+        "boundary": "The comparison theorem assumes the per-episode inequality. Proving that inequality for a particular exploration algorithm and establishing its sampling law are further steps."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "Summing visit costs"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 73 / PDF p. 85",
+          "pdf_page": 85,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85",
+          "sections": "The value range"
+        }
+      ]
     }
   ]
 }
