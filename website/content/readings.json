@@ -184735,6 +184735,846 @@
           "sections": "Problem setting"
         }
       ]
+    },
+    {
+      "slug": "rl-tabular-bonus",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 75 / PDF p. 87",
+        "pdf_page": 87,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Equation (6.1) on printed page 75 and the log factor on page 80"
+      },
+      "notation": [
+        {
+          "term": "L₁",
+          "meaning": "The logarithm used to calculate the bonus."
+        },
+        {
+          "term": "L₂",
+          "meaning": "The larger or equal logarithm used in the refined bound."
+        },
+        {
+          "term": "n",
+          "meaning": "The number of earlier visits at this stage."
+        }
+      ],
+      "algorithm": {
+        "title": "Calculate a clipped bonus",
+        "kind": "The exploration bonus",
+        "steps": [
+          {
+            "title": "Set the log factor",
+            "detail": "Use the size of the table and the episode budget.",
+            "math": "L_1=\\ln(2SAHK/\\delta)",
+            "fallback": "The algorithm has one factor of S inside the log."
+          },
+          {
+            "title": "Use the earlier count",
+            "detail": "Compute the estimate before clipping.",
+            "math": "u=2H\\sqrt{L_1/(n+1)}",
+            "fallback": "Adding one keeps the first denominator positive."
+          },
+          {
+            "title": "Clip to the horizon",
+            "detail": "Use the remaining stages as the cap.",
+            "math": "b=\\min\\{H-h,u\\}",
+            "fallback": "Stage numbering starts at zero."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.tabular_log_range",
+        "BanditRLProof.RL.TabularExploration.equation_6_1",
+        "BanditRLProof.RL.TabularExploration.tabular_bonus_range",
+        "BanditRLProof.RL.TabularExploration.tabular_first_bonus"
+      ],
+      "source_theorems": [
+        {
+          "label": "Two log factors",
+          "pages": "printed 80 / PDF 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "math": "\\begin{gathered}L_1=\\ln(2SAHK/\\delta)\\\\ \\ln 2\\le L_1\\le\\ln(2S^2AHK/\\delta)\\end{gathered}",
+          "fallback": "The algorithm's log lies between the natural log of two and the log in the refined analysis.",
+          "plain": "The algorithm's log lies between the natural log of two and the log in the refined analysis.",
+          "relationship": "Compare the positive arguments and apply monotonicity twice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are S states, A actions, H stages and K episodes. The algorithm uses a failure parameter δ strictly between zero and one. At stage h, let n count visits to a pair in earlier episodes at that stage.",
+            "assumptions": "All four sizes are positive integers and δ lies strictly between zero and one.",
+            "parameters": "Use identical sizes and δ in both logs.",
+            "guarantee": "The algorithm's log lies between the natural log of two and the log in the refined analysis.",
+            "evaluation": "Which quantity changes when you replace the smaller log by the larger log only on the right side of an upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This comparison connects printed pages 75 and 80."
+          }
+        },
+        {
+          "label": "Equation (6.1)",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "\\begin{gathered}u=2H\\sqrt{L_1/(n+1)}\\\\ b=\\min\\{H-h,u\\}\\end{gathered}",
+          "fallback": "The bonus is the smaller of the remaining horizon and the count-based expression with the algorithm's log.",
+          "plain": "The bonus is the smaller of the remaining horizon and the count-based expression with the algorithm's log.",
+          "relationship": "Expand the definitions and convert the difference of natural numbers to a real difference.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "There are S states, A actions, H stages and K episodes. The algorithm uses a failure parameter δ strictly between zero and one. At stage h, let n count visits to a pair in earlier episodes at that stage.",
+            "assumptions": "The stage and episode are in range and the failure parameter lies strictly between zero and one.",
+            "parameters": "Choose a state and action and read their prior count n.",
+            "guarantee": "The bonus is the smaller of the remaining horizon and the count-based expression with the algorithm's log.",
+            "evaluation": "Which quantity changes when you replace the smaller log by the larger log only on the right side of an upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The denominator is one plus the number of earlier visits to this pair at the same stage."
+          }
+        },
+        {
+          "label": "Range of the bonus",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "0\\le b\\le H-h",
+          "fallback": "The clipped bonus is nonnegative and at most the remaining horizon.",
+          "plain": "The clipped bonus is nonnegative and at most the remaining horizon.",
+          "relationship": "Both inputs to the minimum are nonnegative and the first gives the cap.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are S states, A actions, H stages and K episodes. The algorithm uses a failure parameter δ strictly between zero and one. At stage h, let n count visits to a pair in earlier episodes at that stage.",
+            "assumptions": "The stage is at most H and the scale can be any real number in the library formula.",
+            "parameters": "Choose any natural prior count.",
+            "guarantee": "The clipped bonus is nonnegative and at most the remaining horizon.",
+            "evaluation": "Which quantity changes when you replace the smaller log by the larger log only on the right side of an upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The library extends the real square root by zero on negative inputs. The algorithm uses a positive log."
+          }
+        },
+        {
+          "label": "The first visit reaches the cap",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "L\\ge\\ln2\\Rightarrow b_h(0;L)=H-h",
+          "fallback": "With no earlier visits, a log at least as large as the natural log of two gives the full cap.",
+          "plain": "With no earlier visits, a log at least as large as the natural log of two gives the full cap.",
+          "relationship": "Bound the square root below by one half.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "There are S states, A actions, H stages and K episodes. The algorithm uses a failure parameter δ strictly between zero and one. At stage h, let n count visits to a pair in earlier episodes at that stage.",
+            "assumptions": "The stage is at most H and the log is at least the natural log of two.",
+            "parameters": "Set the prior count to zero.",
+            "guarantee": "With no earlier visits, a log at least as large as the natural log of two gives the full cap.",
+            "evaluation": "Which quantity changes when you replace the smaller log by the larger log only on the right side of an upper bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The log factor used by the algorithm satisfies this lower bound."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "An unseen pair with one stage left",
+        "intro": "Use two states, one action, two stages, two episodes and failure parameter one half. Consider the last stage of the first episode.",
+        "steps": [
+          {
+            "title": "Set the logarithm",
+            "detail": "The table size and the budgets give a factor of 32.",
+            "math": "L_1=\\ln 32",
+            "fallback": "The refined analysis would use the log of 64."
+          },
+          {
+            "title": "Read the count",
+            "detail": "There is no earlier visit.",
+            "math": "u=4\\sqrt{\\ln32}",
+            "fallback": "This is larger than the remaining horizon."
+          },
+          {
+            "title": "Apply the cap",
+            "detail": "There is one stage left.",
+            "math": "b=1",
+            "fallback": "Increasing the log would have no effect on this clipped value."
+          }
+        ],
+        "takeaway": "A first visit always receives the full remaining horizon when the log is at least the natural logarithm of two.",
+        "boundary": "For one state the logarithms agree. Even for several states a larger log can leave a capped bonus unchanged."
+      },
+      "proof_bridge": {
+        "title": "Compare the logarithms",
+        "summary": "The sizes are positive integers. Use this before applying log monotonicity.",
+        "steps": [
+          {
+            "title": "Lower bound the input",
+            "detail": "All four sizes are at least one.",
+            "math": "2\\le 2SAHK/\\delta",
+            "fallback": "Division by a positive number below one increases the product."
+          },
+          {
+            "title": "Insert the extra state factor",
+            "detail": "The larger argument is S times the first.",
+            "math": "L_1\\le L_2=\\ln(2S^2AHK/\\delta)",
+            "fallback": "Only the upper estimate needs the larger log."
+          },
+          {
+            "title": "Check the first visit",
+            "detail": "Use the lower estimate at zero earlier visits.",
+            "math": "2\\sqrt{\\ln 2}\\ge1",
+            "fallback": "The uncapped amount covers H and therefore every remaining horizon."
+          }
+        ],
+        "boundary": "Comparing log factors does not justify spending the same failure budget on two different events."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "Refined bound"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 84 / PDF p. 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "sections": "The two sums"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-charges",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 84 / PDF p. 96",
+        "pdf_page": 96,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The doubled bonus on printed page 84"
+      },
+      "notation": [
+        {
+          "term": "b",
+          "meaning": "The clipped bonus at a visit."
+        },
+        {
+          "term": "w",
+          "meaning": "The reciprocal square root of one plus the earlier count."
+        },
+        {
+          "term": "L",
+          "meaning": "A nonnegative scale shared across all visits."
+        }
+      ],
+      "algorithm": {
+        "title": "Estimate the doubled bonus",
+        "kind": "Summing the bonus",
+        "steps": [
+          {
+            "title": "Drop the cap",
+            "detail": "Use the second input of the minimum.",
+            "math": "2b\\le4H\\sqrt{L/(n+1)}",
+            "fallback": "This gives an upper bound."
+          },
+          {
+            "title": "Separate the count",
+            "detail": "Write the reciprocal as a visit cost.",
+            "math": "w=1/\\sqrt{n+1}",
+            "fallback": "The scale is common to all visits."
+          },
+          {
+            "title": "Apply the counting lemma",
+            "detail": "Sum across episodes and stages.",
+            "math": "\\sum_{k,h} w_{kh}\\le2H\\sqrt{SAK}",
+            "fallback": "Every stage has its own table."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.double_bonus_le",
+        "BanditRLProof.RL.TabularExploration.tabular_bonus_sum",
+        "BanditRLProof.RL.TabularExploration.refined_bonus_sum"
+      ],
+      "source_theorems": [
+        {
+          "label": "One doubled bonus",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "2b_h(n;L)\\le4H\\sqrt L/\\sqrt{n+1}",
+          "fallback": "Twice the clipped bonus is at most four times H times the root of the scale divided by the root of one plus the count.",
+          "plain": "Twice the clipped bonus is at most four times H times the root of the scale divided by the root of one plus the count.",
+          "relationship": "Drop the cap and split the square root of the quotient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix any sequence of states and actions over K episodes and H stages. Use the earlier count of the observed pair at the current stage for each bonus. The log scale L is nonnegative.",
+            "assumptions": "The scale L is nonnegative.",
+            "parameters": "Use any natural horizon, stage index and prior count.",
+            "guarantee": "Twice the clipped bonus is at most four times H times the root of the scale divided by the root of one plus the count.",
+            "evaluation": "Which of the two factors of H comes from the bonus and which comes from summing stages?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This includes zero scale."
+          }
+        },
+        {
+          "label": "Doubled bonus sum",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\sum_{k,h}2b_{kh}(L)\\le8H^2\\sqrt{SAKL}",
+          "fallback": "With a common nonnegative scale, the doubled bonus sum is bounded by eight times the squared horizon times the square root of the product SAKL.",
+          "plain": "With a common nonnegative scale, the doubled bonus sum is bounded by eight times the squared horizon times the square root of the product SAKL.",
+          "relationship": "Sum the pointwise bounds and use Lemma 6.6.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Fix any sequence of states and actions over K episodes and H stages. Use the earlier count of the observed pair at the current stage for each bonus. The log scale L is nonnegative.",
+            "assumptions": "Every charge uses a pair observed at the given stage and counts strictly earlier episodes.",
+            "parameters": "Use K episodes and H stages at scale L.",
+            "guarantee": "With a common nonnegative scale, the doubled bonus sum is bounded by eight times the squared horizon times the square root of the product SAKL.",
+            "evaluation": "Which of the two factors of H comes from the bonus and which comes from summing stages?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound holds for each trajectory."
+          }
+        },
+        {
+          "label": "The two-log comparison",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\sum_{k,h}2b_{kh}(L_1)\\le8H^2\\sqrt{SAKL_2}",
+          "fallback": "Bonuses computed with the algorithm's log obey the upper bound with the log from the refined analysis.",
+          "plain": "Bonuses computed with the algorithm's log obey the upper bound with the log from the refined analysis.",
+          "relationship": "Apply the pathwise sum at the smaller log and enlarge the right side.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix any sequence of states and actions over K episodes and H stages. Use the earlier count of the observed pair at the current stage for each bonus. The log scale L is nonnegative.",
+            "assumptions": "All sizes are positive and δ lies strictly between zero and one.",
+            "parameters": "Use L₁ from Equation (6.1) and L₂ from Theorem 6.7.",
+            "guarantee": "Bonuses computed with the algorithm's log obey the upper bound with the log from the refined analysis.",
+            "evaluation": "Which of the two factors of H comes from the bonus and which comes from summing stages?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both logs use the same failure parameter here."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One stage and four visits",
+        "intro": "Use one state and one action. The same pair occurs four times. Here L = 1 is an illustrative scale for the general inequality.",
+        "steps": [
+          {
+            "title": "Record the counts",
+            "detail": "Count before each visit.",
+            "math": "n=0,1,2,3",
+            "fallback": "Each visit adds one to the next count."
+          },
+          {
+            "title": "Inspect the last visit",
+            "detail": "At the fourth visit the uncapped bonus is one.",
+            "math": "2b\\le4/\\sqrt4=2",
+            "fallback": "The cap is also one for the bonus."
+          },
+          {
+            "title": "Compare the total",
+            "detail": "All four bonuses equal one.",
+            "math": "8\\le8\\sqrt4=16",
+            "fallback": "The counting estimate allows slack."
+          }
+        ],
+        "takeaway": "The pathwise bound works without a sampling law. It can be applied after an argument has reduced a term to these visit costs.",
+        "boundary": "An empty episode or stage range contributes zero. The log from the actual algorithm is only used for positive sizes."
+      },
+      "proof_bridge": {
+        "title": "Keep the algorithm fixed",
+        "summary": "First prove a sum bound for the chosen scale, then enlarge the upper estimate.",
+        "steps": [
+          {
+            "title": "Sum the pointwise bounds",
+            "detail": "Move the common factor outside the finite sums.",
+            "math": "\\sum_{k,h}2b_{kh}\\le4H\\sqrt L\\sum_{k,h}w_{kh}",
+            "fallback": "The common factor is nonnegative."
+          },
+          {
+            "title": "Multiply the constants",
+            "detail": "Insert Lemma 6.6.",
+            "math": "4H\\sqrt L\\cdot 2H\\sqrt{SAK}",
+            "fallback": "The product is eight times the squared horizon times the root of SAKL."
+          },
+          {
+            "title": "Compare the scales",
+            "detail": "Use the larger log only in the estimate.",
+            "math": "\\sqrt{SAKL_1}\\le\\sqrt{SAKL_2}",
+            "fallback": "The actual bonuses still use the first logarithm."
+          }
+        ],
+        "boundary": "A deterministic sum does not establish that a transition error event holds with high probability."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Bonus rule"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 79 / PDF p. 91",
+          "pdf_page": 91,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91",
+          "sections": "Counting lemma"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "Refined bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-harmonic-log-cost",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 84 / PDF p. 96",
+        "pdf_page": 96,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The harmonic inequality on printed page 84"
+      },
+      "notation": [
+        {
+          "term": "U(n)",
+          "meaning": "The sum of reciprocals from one through n."
+        },
+        {
+          "term": "m",
+          "meaning": "One plus the number of prior visits."
+        },
+        {
+          "term": "C",
+          "meaning": "A constant chosen uniformly over all prefix lengths."
+        },
+        {
+          "term": "D(j)",
+          "meaning": "The charge cH²SL/(j + 1) on a visit with j earlier occurrences."
+        }
+      ],
+      "algorithm": {
+        "title": "Check a proposed upper bound",
+        "kind": "A harmonic correction",
+        "steps": [
+          {
+            "title": "State the proposed form",
+            "detail": "Ask for one coefficient for every length.",
+            "math": "U(n)\\le C\\ln(n+1)",
+            "fallback": "All logarithms here are natural."
+          },
+          {
+            "title": "Try one term",
+            "detail": "The first reciprocal is one.",
+            "math": "1\\le C\\ln 2",
+            "fallback": "A coefficient of one fails."
+          },
+          {
+            "title": "Find the candidate",
+            "detail": "Divide by the positive logarithm.",
+            "math": "C\\ge1/\\ln 2",
+            "fallback": "It remains to show this value suffices."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.harmonic_sum_counterexample",
+        "BanditRLProof.RL.TabularExploration.reciprocal_log_step",
+        "BanditRLProof.RL.TabularExploration.sharp_prefix_bound",
+        "BanditRLProof.RL.TabularExploration.sharp_prefix_necessary"
+      ],
+      "source_theorems": [
+        {
+          "label": "Failure at one episode",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "cL\\ln 2<D(0)=cL",
+          "fallback": "On a singleton table over one episode, the printed upper estimate is strictly smaller than the actual positive charge.",
+          "plain": "On a singleton table over one episode, the printed upper estimate is strictly smaller than the actual positive charge.",
+          "relationship": "Evaluate the zero prior count, then use the strict inequality between the natural log of two and one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write U(n) for the sum of the first n positive reciprocals. With one state, one action and one stage, the printed estimate would imply U(K) ≤ ln(K + 1).",
+            "assumptions": "There is one state, one action, one stage and one episode. Both c and L are positive.",
+            "parameters": "The chapter's choice at δ equal to one half gives L equal to the natural log of four.",
+            "guarantee": "On a singleton table over one episode, the printed upper estimate is strictly smaller than the actual positive charge.",
+            "evaluation": "What does the case n equal to one force on any multiplier of the natural log of n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a counterexample to the printed harmonic step."
+          }
+        },
+        {
+          "label": "One reciprocal",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\frac{\\ln 2}{j+1}\\le\\ln(j+2)-\\ln(j+1)",
+          "fallback": "The logarithm of two times each reciprocal is bounded by the increase in the logarithm.",
+          "plain": "The logarithm of two times each reciprocal is bounded by the increase in the logarithm.",
+          "relationship": "Use Bernoulli's inequality with exponent j plus one and take logarithms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write U(n) for the sum of the first n positive reciprocals. With one state, one action and one stage, the printed estimate would imply U(K) ≤ ln(K + 1).",
+            "assumptions": "The index j is a natural number.",
+            "parameters": "Use one plus the earlier count as the denominator.",
+            "guarantee": "The logarithm of two times each reciprocal is bounded by the increase in the logarithm.",
+            "evaluation": "What does the case n equal to one force on any multiplier of the natural log of n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "At j equal to zero there is equality."
+          }
+        },
+        {
+          "label": "Corrected prefix bound",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "U(n)\\le\\frac{\\ln(n+1)}{\\ln 2}",
+          "fallback": "Each harmonic prefix is at most the natural log of (n + 1) divided by the natural log of two.",
+          "plain": "Each harmonic prefix is at most the natural log of (n + 1) divided by the natural log of two.",
+          "relationship": "Add the logarithmic increments and cancel intermediate terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write U(n) for the sum of the first n positive reciprocals. With one state, one action and one stage, the printed estimate would imply U(K) ≤ ln(K + 1).",
+            "assumptions": "The length n is a natural number.",
+            "parameters": "Sum the reciprocals starting at one.",
+            "guarantee": "Each harmonic prefix is at most the natural log of (n + 1) divided by the natural log of two.",
+            "evaluation": "What does the case n equal to one force on any multiplier of the natural log of n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The correction also holds for zero terms."
+          }
+        },
+        {
+          "label": "A necessary coefficient",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\begin{gathered}\\forall n,\\ U(n)\\le C\\ln(n+1)\\\\ \\Rightarrow C\\ge1/\\ln 2\\end{gathered}",
+          "fallback": "Every constant that works for all harmonic prefixes must be at least the reciprocal of the natural log of two.",
+          "plain": "Every constant that works for all harmonic prefixes must be at least the reciprocal of the natural log of two.",
+          "relationship": "Substitute a prefix of length one and divide by its positive logarithm.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write U(n) for the sum of the first n positive reciprocals. With one state, one action and one stage, the printed estimate would imply U(K) ≤ ln(K + 1).",
+            "assumptions": "The same real C must work for every natural length.",
+            "parameters": "Test the first nonempty prefix.",
+            "guarantee": "Every constant that works for all harmonic prefixes must be at least the reciprocal of the natural log of two.",
+            "evaluation": "What does the case n equal to one force on any multiplier of the natural log of n plus one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This proves necessity within the stated family of estimates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One state, action, stage and episode",
+        "intro": "Take a failure parameter of one half and a positive error coefficient c. The two logs used in the chapter agree in this example.",
+        "steps": [
+          {
+            "title": "Evaluate the scale",
+            "detail": "All four sizes equal one.",
+            "math": "L=\\ln4",
+            "fallback": "This value is positive."
+          },
+          {
+            "title": "Charge the only visit",
+            "detail": "Its prior count is zero.",
+            "math": "D(0)=c\\ln4",
+            "fallback": "There are no other visits."
+          },
+          {
+            "title": "Evaluate the printed bound",
+            "detail": "It includes one extra factor below one.",
+            "math": "c\\ln4\\cdot\\ln2<c\\ln4",
+            "fallback": "The proposed upper bound is too small."
+          }
+        ],
+        "takeaway": "The first term detects the error and fixes the best possible coefficient for this family of bounds.",
+        "boundary": "The empty prefix gives zero on both sides. The optimality statement concerns one multiplier for all harmonic prefixes."
+      },
+      "proof_bridge": {
+        "title": "Prove that the candidate works",
+        "summary": "Compare each reciprocal with an increment of a logarithm.",
+        "steps": [
+          {
+            "title": "Apply Bernoulli's inequality",
+            "detail": "Use a positive integer m.",
+            "math": "(1+1/m)^m\\ge2",
+            "fallback": "The first two binomial terms already sum to two."
+          },
+          {
+            "title": "Take logarithms",
+            "detail": "Divide by m.",
+            "math": "\\ln2/m\\le\\ln(m+1)-\\ln m",
+            "fallback": "Each right endpoint becomes the next left endpoint."
+          },
+          {
+            "title": "Sum the increments",
+            "detail": "All intermediate logarithms cancel.",
+            "math": "U(n)\\le\\ln(n+1)/\\ln2",
+            "fallback": "The initial logarithm is zero."
+          }
+        ],
+        "boundary": "The counterexample concerns an intermediate inequality. The corrected factor preserves the order of the term."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Stage counts"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "Refined bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-tabular-harmonic",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 84 / PDF p. 96",
+        "pdf_page": 96,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "The error term on printed page 84"
+      },
+      "notation": [
+        {
+          "term": "D(j)",
+          "meaning": "The charge with j earlier visits."
+        },
+        {
+          "term": "U(n)",
+          "meaning": "The harmonic prefix of length n."
+        },
+        {
+          "term": "T",
+          "meaning": "The sum of the charges over episodes and stages."
+        }
+      ],
+      "algorithm": {
+        "title": "Regroup the charges",
+        "kind": "The corrected sum",
+        "steps": [
+          {
+            "title": "Separate a coefficient",
+            "detail": "The numerator is the same on every visit.",
+            "math": "D(j)=cH^2SL/(j+1)",
+            "fallback": "Only the prior count changes."
+          },
+          {
+            "title": "Group one pair",
+            "detail": "Charge all its visits in order.",
+            "math": "\\sum_{j<n_p}D(j)=cH^2SL\\,U(n_p)",
+            "fallback": "A group with no visits contributes zero."
+          },
+          {
+            "title": "Use the episode budget",
+            "detail": "One group can receive at most K visits.",
+            "math": "U(n_p)\\le\\ln(K+1)/\\ln2",
+            "fallback": "Use the corrected estimate on each prefix."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.tabular_penalty_identity",
+        "BanditRLProof.RL.TabularExploration.stage_reciprocal_sum",
+        "BanditRLProof.RL.TabularExploration.tabular_penalty_sum"
+      ],
+      "source_theorems": [
+        {
+          "label": "Exact grouping of the error charges",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "T=cH^2SL\\sum_{h,p} U(N_h^K(p))",
+          "fallback": "The total equals the common numerator times the sum of the harmonic prefixes for all stages and pairs.",
+          "plain": "The total equals the common numerator times the sum of the harmonic prefixes for all stages and pairs.",
+          "relationship": "Exchange the stage and episode sums and use the partition identity with reciprocal weights.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "At a fixed stage, the pair p occurs nₚ times in K episodes. For its visit with j earlier occurrences the error charge is c times the squared horizon times S times L divided by j plus one.",
+            "assumptions": "At each visit the count uses strictly earlier episodes at that stage.",
+            "parameters": "Use any real c and L and natural H and K.",
+            "guarantee": "The total equals the common numerator times the sum of the harmonic prefixes for all stages and pairs.",
+            "evaluation": "Why is the number of separate harmonic prefixes at most HSA even when some pairs occur many times?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality allows signed coefficients."
+          }
+        },
+        {
+          "label": "A stage of harmonic prefixes",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "\\sum_p U(N_h^K(p))\\le SA\\frac{\\ln(K+1)}{\\ln2}",
+          "fallback": "At a fixed stage each pair has at most K visits, so the sum is bounded by the number of pairs times the corrected logarithmic estimate.",
+          "plain": "At a fixed stage each pair has at most K visits, so the sum is bounded by the number of pairs times the corrected logarithmic estimate.",
+          "relationship": "Bound each prefix by its log estimate and use monotonicity up to K.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a fixed stage, the pair p occurs nₚ times in K episodes. For its visit with j earlier occurrences the error charge is c times the squared horizon times S times L divided by j plus one.",
+            "assumptions": "There are S states and A actions.",
+            "parameters": "Choose one stage and K episodes.",
+            "guarantee": "At a fixed stage each pair has at most K visits, so the sum is bounded by the number of pairs times the corrected logarithmic estimate.",
+            "evaluation": "Why is the number of separate harmonic prefixes at most HSA even when some pairs occur many times?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This bound includes unused pairs."
+          }
+        },
+        {
+          "label": "Corrected total charge",
+          "pages": "printed 84 / PDF 96",
+          "pdf_page": 96,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96",
+          "math": "T\\le cH^3S^2AL\\frac{\\ln(K+1)}{\\ln 2}",
+          "fallback": "The printed logarithmic term becomes a valid upper bound after multiplying it by the reciprocal of the natural log of two.",
+          "plain": "The printed logarithmic term becomes a valid upper bound after multiplying it by the reciprocal of the natural log of two.",
+          "relationship": "Combine the exact grouping with the estimate at every stage and collect powers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At a fixed stage, the pair p occurs nₚ times in K episodes. For its visit with j earlier occurrences the error charge is c times the squared horizon times S times L divided by j plus one.",
+            "assumptions": "The coefficient c and scale L are both nonnegative.",
+            "parameters": "Sum over K episodes and H stages.",
+            "guarantee": "The printed logarithmic term becomes a valid upper bound after multiplying it by the reciprocal of the natural log of two.",
+            "evaluation": "Why is the number of separate harmonic prefixes at most HSA even when some pairs occur many times?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The order in the problem sizes is unchanged. This is a repair to the summation step."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One pair at two stages",
+        "intro": "Take one state and one action, two stages and two episodes. Set c and L both equal to one for this numerical check.",
+        "steps": [
+          {
+            "title": "Read one stage",
+            "detail": "The two denominators are one and two.",
+            "math": "U(2)=3/2",
+            "fallback": "The numerator is four."
+          },
+          {
+            "title": "Read the other stage",
+            "detail": "It has a separate identical prefix.",
+            "math": "T=4(3/2+3/2)=12",
+            "fallback": "The second stage has its own count across episodes."
+          },
+          {
+            "title": "Check the repaired estimate",
+            "detail": "Use the corrected uniform constant.",
+            "math": "12\\le8\\ln3/\\ln2",
+            "fallback": "The estimate exceeds twelve."
+          }
+        ],
+        "takeaway": "The same uniform correction applies once to the whole upper estimate after the charges have been grouped.",
+        "boundary": "Reindexing works for signed coefficients. To preserve the upper inequality when multiplying, the stated result uses nonnegative c and L."
+      },
+      "proof_bridge": {
+        "title": "Collect the scale factors",
+        "summary": "Group by stage and pair, and multiply the resulting count estimate by the original numerator.",
+        "steps": [
+          {
+            "title": "Count the groups",
+            "detail": "Use one table for each stage.",
+            "math": "H\\cdot(SA)=HSA",
+            "fallback": "Even a missing pair can be included with an empty prefix."
+          },
+          {
+            "title": "Multiply the sizes",
+            "detail": "Collect the powers of H and S.",
+            "math": "cH^2SL\\cdot HSA=cH^3S^2AL",
+            "fallback": "One factor of S comes from the numerator."
+          },
+          {
+            "title": "Apply the corrected estimate",
+            "detail": "Use the same positive denominator throughout.",
+            "math": "T\\le cH^3S^2AL\\frac{\\ln(K+1)}{\\ln 2}",
+            "fallback": "The additional constant is independent of all problem sizes."
+          }
+        ],
+        "boundary": "This calculation does not check the probability of the good event, the regret decomposition or the full guarantee of Theorem 6.7."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "Stage counts"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 80 / PDF p. 92",
+          "pdf_page": 92,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92",
+          "sections": "Refined bound"
+        }
+      ]
     }
   ]
 }

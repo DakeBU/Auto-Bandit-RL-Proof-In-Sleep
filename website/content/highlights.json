@@ -63286,6 +63286,262 @@
       "dependencies": [
         "BanditRLProof.RL.TabularExploration.stage_potential"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_log_range",
+      "title": "Two log factors",
+      "chapter": "rl-tabular-bonus",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The algorithm's log lies between the natural log of two and the log in the refined analysis.",
+      "math": "\\begin{gathered}L_1=\\ln(2SAHK/\\delta)\\\\ \\ln 2\\le L_1\\le\\ln(2S^2AHK/\\delta)\\end{gathered}",
+      "intuition": "Compare the positive arguments and apply monotonicity twice.",
+      "why": "The algorithm puts one factor of S inside the logarithm. The refined regret bound puts two. Keep the smaller log in the bonus and compare the two logs when estimating its total.",
+      "position": "Two log factors",
+      "proof_idea": "Compare the positive arguments and apply monotonicity twice.",
+      "lean_notes": "This comparison connects printed pages 75 and 80.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularLog"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.equation_6_1",
+      "title": "Equation (6.1)",
+      "chapter": "rl-tabular-bonus",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "The bonus is the smaller of the remaining horizon and the count-based expression with the algorithm's log.",
+      "math": "\\begin{gathered}u=2H\\sqrt{L_1/(n+1)}\\\\ b=\\min\\{H-h,u\\}\\end{gathered}",
+      "intuition": "Expand the definitions and convert the difference of natural numbers to a real difference.",
+      "why": "The algorithm puts one factor of S inside the logarithm. The refined regret bound puts two. Keep the smaller log in the bonus and compare the two logs when estimating its total.",
+      "position": "Equation (6.1)",
+      "proof_idea": "Expand the definitions and convert the difference of natural numbers to a real difference.",
+      "lean_notes": "The denominator is one plus the number of earlier visits to this pair at the same stage.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularBonus",
+        "BanditRLProof.RL.TabularExploration.tabularLog",
+        "BanditRLProof.RL.TabularExploration.stageVisits"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_bonus_range",
+      "title": "Range of the bonus",
+      "chapter": "rl-tabular-bonus",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The clipped bonus is nonnegative and at most the remaining horizon.",
+      "math": "0\\le b\\le H-h",
+      "intuition": "Both inputs to the minimum are nonnegative and the first gives the cap.",
+      "why": "The algorithm puts one factor of S inside the logarithm. The refined regret bound puts two. Keep the smaller log in the bonus and compare the two logs when estimating its total.",
+      "position": "Range of the bonus",
+      "proof_idea": "Both inputs to the minimum are nonnegative and the first gives the cap.",
+      "lean_notes": "The library extends the real square root by zero on negative inputs. The algorithm uses a positive log.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularBonus"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_first_bonus",
+      "title": "The first visit reaches the cap",
+      "chapter": "rl-tabular-bonus",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "With no earlier visits, a log at least as large as the natural log of two gives the full cap.",
+      "math": "L\\ge\\ln2\\Rightarrow b_h(0;L)=H-h",
+      "intuition": "Bound the square root below by one half.",
+      "why": "The algorithm puts one factor of S inside the logarithm. The refined regret bound puts two. Keep the smaller log in the bonus and compare the two logs when estimating its total.",
+      "position": "The first visit reaches the cap",
+      "proof_idea": "Bound the square root below by one half.",
+      "lean_notes": "The log factor used by the algorithm satisfies this lower bound.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularBonus"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.double_bonus_le",
+      "title": "One doubled bonus",
+      "chapter": "rl-tabular-charges",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Twice the clipped bonus is at most four times H times the root of the scale divided by the root of one plus the count.",
+      "math": "2b_h(n;L)\\le4H\\sqrt L/\\sqrt{n+1}",
+      "intuition": "Drop the cap and split the square root of the quotient.",
+      "why": "Doubling the bonus and removing its cap gives a multiple of the cost in Lemma 6.6. The factor four in that comparison and the factor two in the lemma account for the eight.",
+      "position": "One doubled bonus",
+      "proof_idea": "Drop the cap and split the square root of the quotient.",
+      "lean_notes": "This includes zero scale.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularBonus"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_bonus_sum",
+      "title": "Doubled bonus sum",
+      "chapter": "rl-tabular-charges",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "With a common nonnegative scale, the doubled bonus sum is bounded by eight times the squared horizon times the square root of the product SAKL.",
+      "math": "\\sum_{k,h}2b_{kh}(L)\\le8H^2\\sqrt{SAKL}",
+      "intuition": "Sum the pointwise bounds and use Lemma 6.6.",
+      "why": "Doubling the bonus and removing its cap gives a multiple of the cost in Lemma 6.6. The factor four in that comparison and the factor two in the lemma account for the eight.",
+      "position": "Doubled bonus sum",
+      "proof_idea": "Sum the pointwise bounds and use Lemma 6.6.",
+      "lean_notes": "The bound holds for each trajectory.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.double_bonus_le",
+        "BanditRLProof.RL.TabularExploration.lemma_6_6"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.refined_bonus_sum",
+      "title": "The two-log comparison",
+      "chapter": "rl-tabular-charges",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Bonuses computed with the algorithm's log obey the upper bound with the log from the refined analysis.",
+      "math": "\\sum_{k,h}2b_{kh}(L_1)\\le8H^2\\sqrt{SAKL_2}",
+      "intuition": "Apply the pathwise sum at the smaller log and enlarge the right side.",
+      "why": "Doubling the bonus and removing its cap gives a multiple of the cost in Lemma 6.6. The factor four in that comparison and the factor two in the lemma account for the eight.",
+      "position": "The two-log comparison",
+      "proof_idea": "Apply the pathwise sum at the smaller log and enlarge the right side.",
+      "lean_notes": "Both logs use the same failure parameter here.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_log_range",
+        "BanditRLProof.RL.TabularExploration.tabular_bonus_sum"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.harmonic_sum_counterexample",
+      "title": "Failure at one episode",
+      "chapter": "rl-harmonic-log-cost",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On a singleton table over one episode, the printed upper estimate is strictly smaller than the actual positive charge.",
+      "math": "cL\\ln 2<D(0)=cL",
+      "intuition": "Evaluate the zero prior count, then use the strict inequality between the natural log of two and one.",
+      "why": "A single visit invalidates the printed coefficient of one. Bernoulli's inequality gives a logarithmic estimate with the smallest constant valid for every prefix.",
+      "position": "Failure at one episode",
+      "proof_idea": "Evaluate the zero prior count, then use the strict inequality between the natural log of two and one.",
+      "lean_notes": "This is a counterexample to the printed harmonic step.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabularPenalty",
+        "BanditRLProof.RL.TabularExploration.stage_visits_eq"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.reciprocal_log_step",
+      "title": "One reciprocal",
+      "chapter": "rl-harmonic-log-cost",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The logarithm of two times each reciprocal is bounded by the increase in the logarithm.",
+      "math": "\\frac{\\ln 2}{j+1}\\le\\ln(j+2)-\\ln(j+1)",
+      "intuition": "Use Bernoulli's inequality with exponent j plus one and take logarithms.",
+      "why": "A single visit invalidates the printed coefficient of one. Bernoulli's inequality gives a logarithmic estimate with the smallest constant valid for every prefix.",
+      "position": "One reciprocal",
+      "proof_idea": "Use Bernoulli's inequality with exponent j plus one and take logarithms.",
+      "lean_notes": "At j equal to zero there is equality.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.sharp_prefix_bound",
+      "title": "Corrected prefix bound",
+      "chapter": "rl-harmonic-log-cost",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Each harmonic prefix is at most the natural log of (n + 1) divided by the natural log of two.",
+      "math": "U(n)\\le\\frac{\\ln(n+1)}{\\ln 2}",
+      "intuition": "Add the logarithmic increments and cancel intermediate terms.",
+      "why": "A single visit invalidates the printed coefficient of one. Bernoulli's inequality gives a logarithmic estimate with the smallest constant valid for every prefix.",
+      "position": "Corrected prefix bound",
+      "proof_idea": "Add the logarithmic increments and cancel intermediate terms.",
+      "lean_notes": "The correction also holds for zero terms.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.reciprocal_log_step"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.sharp_prefix_necessary",
+      "title": "A necessary coefficient",
+      "chapter": "rl-harmonic-log-cost",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Every constant that works for all harmonic prefixes must be at least the reciprocal of the natural log of two.",
+      "math": "\\begin{gathered}\\forall n,\\ U(n)\\le C\\ln(n+1)\\\\ \\Rightarrow C\\ge1/\\ln 2\\end{gathered}",
+      "intuition": "Substitute a prefix of length one and divide by its positive logarithm.",
+      "why": "A single visit invalidates the printed coefficient of one. Bernoulli's inequality gives a logarithmic estimate with the smallest constant valid for every prefix.",
+      "position": "A necessary coefficient",
+      "proof_idea": "Substitute a prefix of length one and divide by its positive logarithm.",
+      "lean_notes": "This proves necessity within the stated family of estimates.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_penalty_identity",
+      "title": "Exact grouping of the error charges",
+      "chapter": "rl-tabular-harmonic",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "closest-source",
+      "plain": "The total equals the common numerator times the sum of the harmonic prefixes for all stages and pairs.",
+      "math": "T=cH^2SL\\sum_{h,p} U(N_h^K(p))",
+      "intuition": "Exchange the stage and episode sums and use the partition identity with reciprocal weights.",
+      "why": "Reindex each pair by visit order, then apply the corrected prefix estimate. The uniform factor changes the numerical upper bound and leaves its dependence on S, A, H, K and L unchanged.",
+      "position": "Exact grouping of the error charges",
+      "proof_idea": "Exchange the stage and episode sums and use the partition identity with reciprocal weights.",
+      "lean_notes": "This equality allows signed coefficients.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.stage_partition",
+        "BanditRLProof.RL.TabularExploration.tabularPenalty"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_reciprocal_sum",
+      "title": "A stage of harmonic prefixes",
+      "chapter": "rl-tabular-harmonic",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At a fixed stage each pair has at most K visits, so the sum is bounded by the number of pairs times the corrected logarithmic estimate.",
+      "math": "\\sum_p U(N_h^K(p))\\le SA\\frac{\\ln(K+1)}{\\ln2}",
+      "intuition": "Bound each prefix by its log estimate and use monotonicity up to K.",
+      "why": "Reindex each pair by visit order, then apply the corrected prefix estimate. The uniform factor changes the numerical upper bound and leaves its dependence on S, A, H, K and L unchanged.",
+      "position": "A stage of harmonic prefixes",
+      "proof_idea": "Bound each prefix by its log estimate and use monotonicity up to K.",
+      "lean_notes": "This bound includes unused pairs.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.sharp_prefix_bound",
+        "BanditRLProof.pullCount_le_time"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.tabular_penalty_sum",
+      "title": "Corrected total charge",
+      "chapter": "rl-tabular-harmonic",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The printed logarithmic term becomes a valid upper bound after multiplying it by the reciprocal of the natural log of two.",
+      "math": "T\\le cH^3S^2AL\\frac{\\ln(K+1)}{\\ln 2}",
+      "intuition": "Combine the exact grouping with the estimate at every stage and collect powers.",
+      "why": "Reindex each pair by visit order, then apply the corrected prefix estimate. The uniform factor changes the numerical upper bound and leaves its dependence on S, A, H, K and L unchanged.",
+      "position": "Corrected total charge",
+      "proof_idea": "Combine the exact grouping with the estimate at every stage and collect powers.",
+      "lean_notes": "The order in the problem sizes is unchanged. This is a repair to the summation step.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_penalty_identity",
+        "BanditRLProof.RL.TabularExploration.stage_reciprocal_sum"
+      ]
     }
   ]
 }

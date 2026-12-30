@@ -1095,3 +1095,7 @@ import Tests.StageVisits
 import Tests.TabularStageModel
 import Tests.StageReindex
 import Tests.TabularStagePotential
+import Tests.TabularBonus
+import Tests.TabularCharges
+import Tests.HarmonicLogCost
+import Tests.TabularHarmonic

@@ -1708,3 +1708,7 @@ import BanditRLProof.RL.StageVisits
 import BanditRLProof.RL.TabularStageModel
 import BanditRLProof.RL.StageReindex
 import BanditRLProof.RL.TabularStagePotential
+import BanditRLProof.RL.TabularBonus
+import BanditRLProof.RL.TabularCharges
+import BanditRLProof.RL.HarmonicLogCost
+import BanditRLProof.RL.TabularHarmonic
