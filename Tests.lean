@@ -1147,3 +1147,7 @@ import Tests.RefinedEvent
 import Tests.RefinedCounting
 import Tests.RefinedOccupancy
 import Tests.RefinedUCBVI
+import Tests.OnlineKnownPenalty
+import Tests.OnlineShrinkage
+import Tests.OnlineThresholdMinimum
+import Tests.OnlineSparseLeader

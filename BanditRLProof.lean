@@ -1760,3 +1760,7 @@ import BanditRLProof.RL.RefinedEvent
 import BanditRLProof.RL.RefinedCounting
 import BanditRLProof.RL.RefinedOccupancy
 import BanditRLProof.RL.RefinedUCBVI
+import BanditRLProof.OnlineKnownPenalty
+import BanditRLProof.OnlineShrinkage
+import BanditRLProof.OnlineThresholdMinimum
+import BanditRLProof.OnlineSparseLeader

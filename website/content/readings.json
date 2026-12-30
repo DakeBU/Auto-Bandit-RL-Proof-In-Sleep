@@ -195787,6 +195787,850 @@
           "sections": "The proof of the theorem"
         }
       ]
+    },
+    {
+      "slug": "online-known-penalty",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 117 / PDF p. 129",
+        "pdf_page": 129,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 7.23 and the following paragraph on printed page 117"
+      },
+      "notation": [
+        {
+          "term": "k=t-1",
+          "meaning": "Number of past rounds."
+        },
+        {
+          "term": "H_k",
+          "meaning": "Ordered observations with indices below k."
+        },
+        {
+          "term": "R(H_k,x)",
+          "meaning": "An objective that can be formed from those observations."
+        },
+        {
+          "term": "P(x)",
+          "meaning": "The known part paid on each round."
+        }
+      ],
+      "algorithm": {
+        "title": "Test whether a quantity can be recovered from the past",
+        "kind": "What the learner knows before predicting",
+        "steps": [
+          {
+            "title": "Compare two possible sequences",
+            "detail": "Match all observations up to the decision.",
+            "math": "H_k(u)=H_k(v)",
+            "fallback": "The next outcomes may differ."
+          },
+          {
+            "title": "Apply a rule to the histories",
+            "detail": "The same input gives the same output.",
+            "math": "F(H_k(u))=F(H_k(v))",
+            "fallback": "F is a candidate rule for recovering the unknown quantity. The objective R below can use only earlier observations."
+          },
+          {
+            "title": "Add what is known",
+            "detail": "The fixed term can enter once more at the next decision.",
+            "math": "kP(x)+P(x)=tP(x)",
+            "fallback": "The learner still has only k variable loss observations."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.past_conflict",
+        "BanditRL.OnlineLearning.Leader.unknown_linear_loss",
+        "BanditRL.OnlineLearning.Leader.known_penalty"
+      ],
+      "source_theorems": [
+        {
+          "label": "Identical pasts force identical outputs",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "H_k(u)=H_k(v),\\ Z_k(u)\\ne Z_k(v)",
+          "fallback": "No deterministic rule of the strict history can recover every current observation if two such observations differ after the same past.",
+          "plain": "No deterministic rule of the strict history can recover every current observation if two such observations differ after the same past.",
+          "relationship": "Apply the proposed rule to the two equal prefixes.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At round t the learner has observed k previous outcomes, with t equal to k plus one. A rule using only that history must give the same answer whenever the histories agree.",
+            "assumptions": "Two possible outcomes agree at every earlier index and disagree at the current index.",
+            "parameters": "Specify a sequence and a current round t after k previous observations.",
+            "guarantee": "No deterministic rule of the strict history can recover every current observation if two such observations differ after the same past.",
+            "evaluation": "What changes if the next loss is announced before the prediction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The observation type can itself consist of functions."
+          }
+        },
+        {
+          "label": "Distinguish two linear losses",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "\\ell_+(1)=1,\\quad\\ell_-(1)=-1",
+          "fallback": "After k zero functions even the sign of the current linear loss can be ambiguous.",
+          "plain": "After k zero functions even the sign of the current linear loss can be ambiguous.",
+          "relationship": "Choose the two functions that return their input or its negative and evaluate them at one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At round t the learner has observed k previous outcomes, with t equal to k plus one. A rule using only that history must give the same answer whenever the histories agree.",
+            "assumptions": "Only the strict prefix is available to the rule.",
+            "parameters": "Take any number of earlier observations, including zero.",
+            "guarantee": "After k zero functions even the sign of the current linear loss can be ambiguous.",
+            "evaluation": "What changes if the next loss is announced before the prediction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The current function is indexed by k when counting starts at zero."
+          }
+        },
+        {
+          "label": "Count the predictable copies",
+          "pages": "printed 117 / PDF 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "math": "(k+1)P(x)=\\sum_{i<k}P(x)+P(x)",
+          "fallback": "An objective formed from history plus k earlier copies and the known next copy equals the objective with k plus one copies.",
+          "plain": "An objective formed from history plus k earlier copies and the known next copy equals the objective with k plus one copies.",
+          "relationship": "Evaluate the finite sum of a constant at the decision point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At round t the learner has observed k previous outcomes, with t equal to k plus one. A rule using only that history must give the same answer whenever the histories agree.",
+            "assumptions": "P is a given function. The other part can be evaluated from the strict history.",
+            "parameters": "Fix a history and an arbitrary decision point.",
+            "guarantee": "An objective formed from history plus k earlier copies and the known next copy equals the objective with k plus one copies.",
+            "evaluation": "What changes if the next loss is announced before the prediction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality does not require convexity."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two indistinguishable pasts",
+        "intro": "At round four both sequences have revealed three zero functions as their variable losses. The next variable loss returns either the input or its negative. In the final step consider a separate known penalty.",
+        "steps": [
+          {
+            "title": "Check the input",
+            "detail": "The learner sees the same list of functions.",
+            "math": "H_3=(0,0,0)",
+            "fallback": "Its rule returns the same function for both lists."
+          },
+          {
+            "title": "Evaluate at one",
+            "detail": "The first possible loss is one at this point. The other is negative one.",
+            "math": "1\\ne -1",
+            "fallback": "The two current functions differ."
+          },
+          {
+            "title": "Count a known charge",
+            "detail": "Suppose the fixed part is three quarters of the absolute value.",
+            "math": "4P(1)=3",
+            "fallback": "The earlier charges contribute nine quarters and the next one adds three quarters."
+          }
+        ],
+        "takeaway": "An unpredictable part enters the linear sum only after it has been observed. A known penalty can be included at the current decision.",
+        "boundary": "The impossibility statement requires two possible current outcomes after the same past. It does not apply if the model reveals the entire loss before play."
+      },
+      "proof_bridge": {
+        "title": "Separate the unknown function from the known term",
+        "summary": "Write F for a proposed exact recovery rule. Write R for the other terms of the objective, formed from the past.",
+        "steps": [
+          {
+            "title": "Identify the prefixes",
+            "detail": "Equality at every earlier index gives equality of functions on the finite index set.",
+            "math": "Z_i(u)=Z_i(v)\\quad(i<k)",
+            "fallback": "This includes the first round, when the index set is empty."
+          },
+          {
+            "title": "Derive the conflict",
+            "detail": "Correctness at both outcomes would force the current observations to agree.",
+            "math": "Z_k(u)=F(H_k(v))=Z_k(v)",
+            "fallback": "The current observations were chosen to differ."
+          },
+          {
+            "title": "Build the legal objective",
+            "detail": "Add k earlier copies and the predictable next copy.",
+            "math": "Q(h,x)=R(h,x)+(k+1)P(x)",
+            "fallback": "The known charge identity is from the paragraph after the remark."
+          }
+        ],
+        "boundary": "The two alternatives rule out universal exact recovery from a fixed history. They give no numerical lower bound for the regret of a randomized learner."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 118 / PDF p. 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "sections": "The coordinate calculation"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=111",
+          "sections": "The leader algorithm"
+        }
+      ]
+    },
+    {
+      "slug": "online-shrinkage",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 118 / PDF p. 130",
+        "pdf_page": 130,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The three cases in Example 7.24 on printed page 118"
+      },
+      "notation": [
+        {
+          "term": "a>0",
+          "meaning": "Quadratic curvature."
+        },
+        {
+          "term": "b\\ge0",
+          "meaning": "Weight of the absolute value."
+        },
+        {
+          "term": "\\theta",
+          "meaning": "Sum of past subgradient components."
+        },
+        {
+          "term": "s",
+          "meaning": "Candidate coordinate after thresholding."
+        }
+      ],
+      "algorithm": {
+        "title": "Cancel the score with a supporting slope",
+        "kind": "The three threshold cases",
+        "steps": [
+          {
+            "title": "Test the middle interval",
+            "detail": "If the score has magnitude at most b, take the coordinate to be zero.",
+            "math": "|\\theta|\\le b\\implies s=0",
+            "fallback": "For positive b take slope minus theta over b. If b is zero here, theta also vanishes and slope zero works."
+          },
+          {
+            "title": "Test the right interval",
+            "detail": "A score strictly above b calls for a negative coordinate and slope minus one.",
+            "math": "s=-(\\theta-b)/a",
+            "fallback": "The weight b cancels part of the positive score."
+          },
+          {
+            "title": "Test the left interval",
+            "detail": "A score strictly below minus b calls for a positive coordinate and slope one.",
+            "math": "s=-(\\theta+b)/a",
+            "fallback": "The weight b cancels part of the negative score."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.threshold_middle",
+        "BanditRL.OnlineLearning.Leader.threshold_right",
+        "BanditRL.OnlineLearning.Leader.threshold_left",
+        "BanditRL.OnlineLearning.Leader.threshold_stationary"
+      ],
+      "source_theorems": [
+        {
+          "label": "Handle the closed middle interval",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "|\\theta|\\le b\\implies s=0",
+          "fallback": "The coordinate vanishes and a supporting slope at zero balances the score.",
+          "plain": "The coordinate vanishes and a supporting slope at zero balances the score.",
+          "relationship": "Check the interval of admissible slopes, including both endpoints.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one coordinate minimize a positive quadratic plus an absolute value penalty and a linear term. The score theta adds the earlier subgradient components. The coefficient b already includes the charge for this round.",
+            "assumptions": "The weight is nonnegative and bounds the score magnitude. This identity does not require positive curvature.",
+            "parameters": "Choose the score and a real curvature.",
+            "guarantee": "The coordinate vanishes and a supporting slope at zero balances the score.",
+            "evaluation": "At a score equal to b, which slope cancels the linear term when b is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "A zero denominator gives zero by Lean convention. The proof checks the corner b equal to zero separately. Curvature zero is only an algebraic extension."
+          }
+        },
+        {
+          "label": "Resolve a large positive score",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "\\theta>b\\implies s=-(\\theta-b)/a",
+          "fallback": "The coordinate is negative and the absolute value has supporting slope negative one there.",
+          "plain": "The coordinate is negative and the absolute value has supporting slope negative one there.",
+          "relationship": "Evaluate the sign and use the negative branch of the absolute value subdifferential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one coordinate minimize a positive quadratic plus an absolute value penalty and a linear term. The score theta adds the earlier subgradient components. The coefficient b already includes the charge for this round.",
+            "assumptions": "The curvature is positive and the penalty weight is nonnegative.",
+            "parameters": "Choose a score strictly above the weight.",
+            "guarantee": "The coordinate is negative and the absolute value has supporting slope negative one there.",
+            "evaluation": "At a score equal to b, which slope cancels the linear term when b is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Substitution gives exact cancellation."
+          }
+        },
+        {
+          "label": "Resolve a large negative score",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "\\theta<-b\\implies s=-(\\theta+b)/a",
+          "fallback": "The coordinate is positive and the absolute value has supporting slope one there.",
+          "plain": "The coordinate is positive and the absolute value has supporting slope one there.",
+          "relationship": "Use the positive branch of the absolute value subdifferential.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one coordinate minimize a positive quadratic plus an absolute value penalty and a linear term. The score theta adds the earlier subgradient components. The coefficient b already includes the charge for this round.",
+            "assumptions": "The curvature is positive and the penalty weight is nonnegative.",
+            "parameters": "Choose a score strictly below the negative weight.",
+            "guarantee": "The coordinate is positive and the absolute value has supporting slope one there.",
+            "evaluation": "At a score equal to b, which slope cancels the linear term when b is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The strict comparison excludes the negative endpoint."
+          }
+        },
+        {
+          "label": "Produce a supporting slope",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "as+bv+\\theta=0",
+          "fallback": "For every score a slope supporting the absolute value at the thresholded point solves the balance equation.",
+          "plain": "For every score a slope supporting the absolute value at the thresholded point solves the balance equation.",
+          "relationship": "Partition the real line into the two outer intervals and the closed middle interval.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "For one coordinate minimize a positive quadratic plus an absolute value penalty and a linear term. The score theta adds the earlier subgradient components. The coefficient b already includes the charge for this round.",
+            "assumptions": "The curvature is positive and the weight is nonnegative.",
+            "parameters": "Supply any real score.",
+            "guarantee": "For every score a slope supporting the absolute value at the thresholded point solves the balance equation.",
+            "evaluation": "At a score equal to b, which slope cancels the linear term when b is positive?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "In the middle interval zero is a possible point even with a nonzero slope."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The boundary and both sides",
+        "intro": "Set a equal to two and b equal to three. Verify the balance equation at three scores.",
+        "steps": [
+          {
+            "title": "At the right endpoint",
+            "detail": "A score of three is exactly canceled by a slope of negative one at zero.",
+            "math": "2(0)+3(-1)+3=0",
+            "fallback": "The coordinate is still zero."
+          },
+          {
+            "title": "Beyond the right endpoint",
+            "detail": "At five the coordinate becomes negative one.",
+            "math": "2(-1)+3(-1)+5=0",
+            "fallback": "The supporting slope is negative one."
+          },
+          {
+            "title": "Beyond the left endpoint",
+            "detail": "At negative five the coordinate becomes one.",
+            "math": "2(1)+3(1)-5=0",
+            "fallback": "The supporting slope is one."
+          }
+        ],
+        "takeaway": "Both endpoints belong to the zero branch. Scores outside the interval leave an excess whose sign is reversed in the prediction.",
+        "boundary": "When b vanishes the middle case has only the score zero. At any nonzero score use an outside case, giving the unconstrained quadratic solution."
+      },
+      "proof_bridge": {
+        "title": "Check one formula across all three cases",
+        "summary": "Let v support the absolute value at s. The weighted slope bv must cancel the quadratic derivative plus the sum of the earlier subgradient components.",
+        "steps": [
+          {
+            "title": "Take the positive part",
+            "detail": "Remove the magnitude covered by the penalty.",
+            "math": "r=\\max(|\\theta|-b,0)",
+            "fallback": "The remainder is zero throughout the middle interval."
+          },
+          {
+            "title": "Restore the direction",
+            "detail": "Use the opposite sign and scale by the curvature.",
+            "math": "s=-\\operatorname{sign}(\\theta)r/a",
+            "fallback": "The formula uses the same curvature in both outer cases."
+          },
+          {
+            "title": "Verify stationarity",
+            "detail": "Choose the supporting slope from the appropriate case.",
+            "math": "as+bv+\\theta=0",
+            "fallback": "The next argument converts this equality into a global comparison."
+          }
+        ],
+        "boundary": "The supporting slope belongs to the absolute value at the new coordinate. Taking a slope at the previous coordinate can change the update."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 117 / PDF p. 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "sections": "The known charge"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30",
+          "sections": "Absolute value subgradients"
+        }
+      ]
+    },
+    {
+      "slug": "online-threshold-minimum",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 118 / PDF p. 130",
+        "pdf_page": 130,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The scalar optimality condition in Example 7.24 on printed page 118"
+      },
+      "notation": [
+        {
+          "term": "F(x)=ax^2/2+b|x|+\\theta x",
+          "meaning": "Scalar objective."
+        },
+        {
+          "term": "v\\in\\partial|\\cdot|(x)",
+          "meaning": "A supporting slope at x."
+        },
+        {
+          "term": "s",
+          "meaning": "Coordinate given by the threshold formula."
+        },
+        {
+          "term": "d=y-x",
+          "meaning": "Displacement to a competing point."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare the candidate with an arbitrary point",
+        "kind": "A lower bound on every competing value",
+        "steps": [
+          {
+            "title": "Support the absolute value",
+            "detail": "Move from x to y and multiply the supporting inequality by a nonnegative weight.",
+            "math": "b|y|-b|x|\\ge bvd",
+            "fallback": "The slope v remains fixed."
+          },
+          {
+            "title": "Expand the quadratic",
+            "detail": "Use y equal to x plus d.",
+            "math": "a(y^2-x^2)/2=axd+ad^2/2",
+            "fallback": "The linear term of F also contributes theta times d."
+          },
+          {
+            "title": "Cancel the terms in d",
+            "detail": "At a stationary point the three slopes sum to zero.",
+            "math": "F(y)-F(x)\\ge ad^2/2",
+            "fallback": "With positive curvature every different point is strictly worse."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.abs_cost_growth",
+        "BanditRL.OnlineLearning.Leader.threshold_growth",
+        "BanditRL.OnlineLearning.Leader.threshold_characterization",
+        "BanditRL.OnlineLearning.Leader.threshold_optimality"
+      ],
+      "source_theorems": [
+        {
+          "label": "Bound the change in the objective",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "F(y)\\ge F(x)+a(y-x)^2/2",
+          "fallback": "A balancing supporting slope leaves the quadratic remainder in the lower bound.",
+          "plain": "A balancing supporting slope leaves the quadratic remainder in the lower bound.",
+          "relationship": "Combine the supporting inequality with the exact quadratic expansion.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write F for the sum of a quadratic with curvature a, an absolute value weighted by b, and a linear term with coefficient theta. Take a supporting slope v of the absolute value at x.",
+            "assumptions": "The penalty weight is nonnegative and a supporting slope at x satisfies the balance equation.",
+            "parameters": "Choose any competing real point y.",
+            "guarantee": "A balancing supporting slope leaves the quadratic remainder in the lower bound.",
+            "evaluation": "At what step do we need strict positivity of the quadratic curvature?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No restriction on the sign of a is needed for this algebraic comparison."
+          }
+        },
+        {
+          "label": "Apply the bound at the threshold",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "F(y)\\ge F(s)+a(y-s)^2/2",
+          "fallback": "The thresholded point has the stated quadratic growth bound against every competitor.",
+          "plain": "The thresholded point has the stated quadratic growth bound against every competitor.",
+          "relationship": "Insert the slope obtained from the three cases.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write F for the sum of a quadratic with curvature a, an absolute value weighted by b, and a linear term with coefficient theta. Take a supporting slope v of the absolute value at x.",
+            "assumptions": "Positive curvature and a nonnegative weight.",
+            "parameters": "Select any score and competing point.",
+            "guarantee": "The thresholded point has the stated quadratic growth bound against every competitor.",
+            "evaluation": "At what step do we need strict positivity of the quadratic curvature?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The score and the competing point are arbitrary."
+          }
+        },
+        {
+          "label": "Identify every minimizer",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "x\\in\\arg\\min F\\iff x=s",
+          "fallback": "The complete set of global minimizers consists of the thresholded point alone.",
+          "plain": "The complete set of global minimizers consists of the thresholded point alone.",
+          "relationship": "Test a second minimizer in the growth inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write F for the sum of a quadratic with curvature a, an absolute value weighted by b, and a linear term with coefficient theta. Take a supporting slope v of the absolute value at x.",
+            "assumptions": "The curvature is positive and the weight is nonnegative.",
+            "parameters": "Choose a candidate point and the score.",
+            "guarantee": "The complete set of global minimizers consists of the thresholded point alone.",
+            "evaluation": "At what step do we need strict positivity of the quadratic curvature?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Strict positivity of a rules out a nonzero displacement."
+          }
+        },
+        {
+          "label": "Recover the first order test",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "0\\in ax+\\theta+b\\partial|\\cdot|(x)",
+          "fallback": "A point minimizes the scalar objective exactly when a supporting slope of the absolute value balances the other terms.",
+          "plain": "A point minimizes the scalar objective exactly when a supporting slope of the absolute value balances the other terms.",
+          "relationship": "Use uniqueness to prove necessity and the supporting inequality to prove sufficiency.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Write F for the sum of a quadratic with curvature a, an absolute value weighted by b, and a linear term with coefficient theta. Take a supporting slope v of the absolute value at x.",
+            "assumptions": "Use a positive curvature and a nonnegative penalty coefficient.",
+            "parameters": "Test any scalar point at the given score.",
+            "guarantee": "A point minimizes the scalar objective exactly when a supporting slope of the absolute value balances the other terms.",
+            "evaluation": "At what step do we need strict positivity of the quadratic curvature?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The slope condition includes x equal to zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A comparison on each side of zero",
+        "intro": "Use curvature two, weight three and score five. The thresholded coordinate is negative one.",
+        "steps": [
+          {
+            "title": "Evaluate the candidate",
+            "detail": "The three terms give one plus three minus five.",
+            "math": "F(-1)=-1",
+            "fallback": "The supporting slope here is negative one."
+          },
+          {
+            "title": "Move to zero",
+            "detail": "The objective increases by one, exactly the quadratic lower bound.",
+            "math": "F(0)-F(-1)=1",
+            "fallback": "The supporting line is exact up to the kink."
+          },
+          {
+            "title": "Cross the kink",
+            "detail": "At one the cost is nine. The increase is ten for a displacement of two.",
+            "math": "10>2^2",
+            "fallback": "The absolute value adds a further cost beyond its supporting line."
+          }
+        ],
+        "takeaway": "The inequality compares the candidate with every real number. A positive quadratic term gives uniqueness even at a point where the absolute value has several slopes.",
+        "boundary": "For zero curvature, zero penalty and score one, the cost at negative one is lower than at zero. The formula based on division by the curvature needs the positive curvature assumption."
+      },
+      "proof_bridge": {
+        "title": "Two directions of the optimality condition",
+        "summary": "First certify the threshold formula directly. Then use uniqueness to transport the certificate to every minimizer.",
+        "steps": [
+          {
+            "title": "Start with the explicit coordinate",
+            "detail": "The three cases give a supporting slope at s.",
+            "math": "as+bv+\\theta=0",
+            "fallback": "This proves a global lower bound centered at s."
+          },
+          {
+            "title": "Test another minimizer",
+            "detail": "If x also minimizes the objective then its excess cost is at most zero.",
+            "math": "a(x-s)^2/2\\le0",
+            "fallback": "Positive curvature forces x to equal s."
+          },
+          {
+            "title": "Reverse the implication",
+            "detail": "Any coordinate with a balancing slope satisfies the same growth inequality.",
+            "math": "F(x)\\le F(y)",
+            "fallback": "This direction only needs a nonnegative remainder."
+          }
+        ],
+        "boundary": "The first algebraic estimate alone permits a negative quadratic coefficient. The minimum and uniqueness statements in this argument use positive curvature."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 18 / PDF p. 30",
+          "pdf_page": 30,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=30",
+          "sections": "Absolute value slopes"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "sections": "Proximal operators"
+        }
+      ]
+    },
+    {
+      "slug": "online-sparse-leader",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 118 / PDF p. 130",
+        "pdf_page": 130,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "The complete vector update in Example 7.24 on printed page 118"
+      },
+      "notation": [
+        {
+          "term": "t=k+1",
+          "meaning": "Current round after k observations."
+        },
+        {
+          "term": "a=L\\sqrt t/\\alpha",
+          "meaning": "Common positive curvature."
+        },
+        {
+          "term": "b=\\rho t",
+          "meaning": "Weight on each absolute value."
+        },
+        {
+          "term": "\\theta_j=\\sum_{i<k}g_{ij}",
+          "meaning": "Component sum from the variable part, with zero based indexing."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate, solve and reassemble",
+        "kind": "A sparse prediction from past information",
+        "steps": [
+          {
+            "title": "Collect the past by coordinate",
+            "detail": "Exchange the finite sums over dates and coordinates.",
+            "math": "\\sum_{i<k}\\langle g_i,x\\rangle=\\sum_j\\theta_j x_j",
+            "fallback": "No current subgradient occurs in the score."
+          },
+          {
+            "title": "Separate the objective",
+            "detail": "Call the scalar cost with score theta j the function F j.",
+            "math": "Q(x)=\\sum_j F_j(x_j)",
+            "fallback": "Each variable is free to range over the entire real line."
+          },
+          {
+            "title": "Assemble the vector",
+            "detail": "Use the scalar solution s on each coordinate.",
+            "math": "x_j=s(a,b,\\theta_j)",
+            "fallback": "The same curvature and threshold apply to every coordinate."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.sparse_separation",
+        "BanditRL.OnlineLearning.Leader.sparse_thresholds",
+        "BanditRL.OnlineLearning.Leader.example_7_24"
+      ],
+      "source_theorems": [
+        {
+          "label": "Rearrange the original sum",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "Q(x)=\\sum_j F_j(x_j)",
+          "fallback": "For any finite array of prior inputs the original vector objective equals the sum of its coordinate costs.",
+          "plain": "For any finite array of prior inputs the original vector objective equals the sum of its coordinate costs.",
+          "relationship": "Distribute the two norm terms and exchange the remaining finite sums.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a vector in the whole finite dimensional real space. At round t the objective adds a scaled squared Euclidean norm, t copies of the absolute value penalty and the linear terms from all t minus one previous rounds. Use positive L and alpha and nonnegative penalty weight rho, written as lambda in the book.",
+            "assumptions": "The coordinate set and the observed history are finite.",
+            "parameters": "Supply the real coefficients, the input sequence and the vector.",
+            "guarantee": "For any finite array of prior inputs the original vector objective equals the sum of its coordinate costs.",
+            "evaluation": "Why would a constraint coupling the coordinates interfere with this argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean also interprets the algebraic identity at alpha equal to zero by total division. The optimization statements require positive L and alpha."
+          }
+        },
+        {
+          "label": "Characterize the full set of minimizers",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "x_j=s(a,b,\\theta_j)\\quad\\forall j",
+          "fallback": "The vector is globally optimal exactly when each coordinate is the scalar threshold solution.",
+          "plain": "The vector is globally optimal exactly when each coordinate is the scalar threshold solution.",
+          "relationship": "Compare each term with its scalar minimum and use a strict sum comparison for any different coordinate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a vector in the whole finite dimensional real space. At round t the objective adds a scaled squared Euclidean norm, t copies of the absolute value penalty and the linear terms from all t minus one previous rounds. Use positive L and alpha and nonnegative penalty weight rho, written as lambda in the book.",
+            "assumptions": "L and alpha are positive. The penalty coefficient is nonnegative.",
+            "parameters": "Take any finite dimension, history length, subgradient array and candidate vector.",
+            "guarantee": "The vector is globally optimal exactly when each coordinate is the scalar threshold solution.",
+            "evaluation": "Why would a constraint coupling the coordinates interfere with this argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The feasible set is the whole vector space."
+          }
+        },
+        {
+          "label": "Return the unique prediction",
+          "pages": "printed 118 / PDF 130",
+          "pdf_page": 130,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=130",
+          "math": "x_j=-\\frac{\\alpha\\,\\operatorname{sign}(\\theta_j)}{L\\sqrt t}(|\\theta_j|-b)_+",
+          "fallback": "The formula gives a global minimizer and every other minimizer equals that vector.",
+          "plain": "The formula gives a global minimizer and every other minimizer equals that vector.",
+          "relationship": "Replace the inverse curvature by its expression in L, alpha and t, then use equality of all coordinates.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Choose a vector in the whole finite dimensional real space. At round t the objective adds a scaled squared Euclidean norm, t copies of the absolute value penalty and the linear terms from all t minus one previous rounds. Use positive L and alpha and nonnegative penalty weight rho, written as lambda in the book.",
+            "assumptions": "The round number is positive, L and alpha are positive and the weight is nonnegative. The decision space is unrestricted.",
+            "parameters": "Use the selected subgradients of the earlier variable losses. The algebra accepts any such array.",
+            "guarantee": "The formula gives a global minimizer and every other minimizer equals that vector.",
+            "evaluation": "Why would a constraint coupling the coordinates interfere with this argument?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The positive part takes the larger of the expression and zero."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Five coordinates at round four",
+        "intro": "Take L and alpha equal to five and rho equal to three quarters. The three previous subgradients are (1, −1, 1, 0, 2), (1, −2, 2, −2, −1) and (3, −2, 0, −1, −1).",
+        "steps": [
+          {
+            "title": "Add the three vectors",
+            "detail": "Their squared norms are seven, fourteen and fifteen. All are less than twenty five.",
+            "math": "\\theta=(5,-5,3,-3,0)",
+            "fallback": "Each vector is a possible subgradient of an affine loss with Lipschitz constant at most five."
+          },
+          {
+            "title": "Calculate the threshold",
+            "detail": "Four copies of the known charge give three. The curvature is two.",
+            "math": "a=2,\\qquad b=3",
+            "fallback": "Both scores of magnitude three fall inside the closed middle interval."
+          },
+          {
+            "title": "Evaluate the solution",
+            "detail": "The two outer coordinates have opposite signs. The other three vanish.",
+            "math": "x=(-1,1,0,0,0)",
+            "fallback": "The first two coordinates each contribute negative one to the objective. The total is negative two."
+          }
+        ],
+        "takeaway": "The sum over earlier variable terms stops before the current round. The predictable penalty is counted through the current round.",
+        "boundary": "At the first round all scores vanish and every coordinate is zero. The separation also works for an empty coordinate set, where there is only one vector."
+      },
+      "proof_bridge": {
+        "title": "Why the solution is unique",
+        "summary": "For each coordinate, the chosen scalar cost is at most the value at any competing coordinate. A single strict inequality makes the full sum strictly smaller.",
+        "steps": [
+          {
+            "title": "Compare item by item",
+            "detail": "Let z collect the thresholded coordinates.",
+            "math": "F_j(z_j)\\le F_j(y_j)",
+            "fallback": "The scalar result holds for every competing vector y."
+          },
+          {
+            "title": "Exclude a different optimum",
+            "detail": "If any coordinate differs then that coordinate is strictly worse.",
+            "math": "y\\ne z\\implies Q(z)<Q(y)",
+            "fallback": "The other terms cannot cancel the strict increase."
+          },
+          {
+            "title": "Substitute the scale",
+            "detail": "The inverse curvature multiplies the signed excess in each coordinate.",
+            "math": "1/a=\\alpha/(L\\sqrt t)",
+            "fallback": "This gives the closed expression in the book."
+          }
+        ],
+        "boundary": "This proof solves the stated minimization problem. The general proximal operator and the preceding regret bound have their own hypotheses."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 117 / PDF p. 129",
+          "pdf_page": 129,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=129",
+          "sections": "Timing of the regularizer"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 119 / PDF p. 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "sections": "Proximal operators"
+        }
+      ]
     }
   ]
 }

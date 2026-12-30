@@ -21354,6 +21354,90 @@
         "This calculation uses a fixed starting state and known deterministic rewards."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "online-known-penalty",
+      "title": "Which part of the next loss can the learner use?",
+      "short_title": "What the learner knows before predicting",
+      "summary": "Two possible loss functions can disagree after identical histories. A deterministic function of those histories cannot always return the exact current loss. A known fixed penalty is different. Its next contribution can already appear in the objective used to make the prediction.",
+      "audience": "Readers asking why the regularizer in the composite update contains t copies of a known term.",
+      "completion_definition": "Distinguish a predictable penalty from a loss that can vary after the decision.",
+      "learning_goals": [
+        "Define the strict prefix.",
+        "Give two compatible current losses.",
+        "Count copies of the predictable term."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineKnownPenalty.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The counting identity alone gives no composite regret guarantee."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-shrinkage",
+      "title": "Why do small scores give exactly zero?",
+      "short_title": "The three threshold cases",
+      "summary": "At zero any slope between negative one and one supports the absolute value. Multiplying that interval by b can cancel every score between minus b and b. Outside the interval the sign of the minimizing coordinate determines the slope.",
+      "audience": "Readers verifying what happens at the threshold and when its weight vanishes.",
+      "completion_definition": "Find the absolute value subgradient that balances the score in every branch.",
+      "learning_goals": [
+        "Solve the two outer cases.",
+        "Choose a slope at zero.",
+        "Handle a zero penalty without dividing by it."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineShrinkage.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The global comparison uses the curvature of the quadratic."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-threshold-minimum",
+      "title": "Why does the zero subgradient certify the unique minimum?",
+      "short_title": "A lower bound on every competing value",
+      "summary": "The quadratic expansion is exact. The supporting line is a lower bound on the absolute value at any other point. If zero belongs to the subdifferential of the total cost at x, the difference in costs is at least half the curvature times the squared distance from x.",
+      "audience": "Readers checking necessity, sufficiency and uniqueness in the scalar problem.",
+      "completion_definition": "Use the supporting inequality to prove the exact scalar minimizer and its uniqueness.",
+      "learning_goals": [
+        "Derive the remainder.",
+        "Prove uniqueness.",
+        "Show both directions of the slope condition."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineThresholdMinimum.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This proof minimizes each coordinate over the real line. Coupled constraints can make the resulting vector infeasible."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "online-sparse-leader",
+      "title": "How does thresholding solve the full vector problem?",
+      "short_title": "A sparse prediction from past information",
+      "summary": "Sum the earlier subgradients of the variable part in each coordinate. Reduce the magnitude by rho times t, stopping at zero. Reverse the sign and multiply by α/(L√t). The resulting vector is the unique global minimizer.",
+      "audience": "Readers connecting the update displayed at the bottom of page 118 to the original sum over rounds.",
+      "completion_definition": "Separate the full objective and identify the unique vector update from the earlier subgradients.",
+      "learning_goals": [
+        "Separate the sums exactly.",
+        "Evaluate five coordinates.",
+        "Prove uniqueness on the whole space."
+      ],
+      "module_globs": [
+        "BanditRLProof/OnlineSparseLeader.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "Constraints coupling coordinates require an additional argument."
+      ],
+      "status": "compiled"
     }
   ]
 }

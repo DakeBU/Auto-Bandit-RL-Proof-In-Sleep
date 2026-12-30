@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 7.23 and the following paragraph on printed page 117, printed p. 117 / PDF p. 129",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=129"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At round t the learner has observed k previous outcomes, with t equal to k plus one. A rule using only that history must give the same answer whenever the histories agree.",
+    "A rule sees exactly the same observations in both cases."
+  ],
+  "representation": [
+    "The two alternatives rule out universal exact recovery from a fixed history. They give no numerical lower bound for the regret of a randomized learner.",
+    "Keep the current unknown loss outside the strict prefix."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.past_conflict": {
+      "header": "theorem past_conflict {Ω D : Type*} (Z : ℕ → Ω → D) (k : ℕ) (u v : Ω)\n    (hp : ∀ i < k, Z i u = Z i v) (hd : Z k u ≠ Z k v) :\n    ¬ ∃ R : (Fin k → D) → D, ∀ ω, R (observationPast Z k ω) = Z k ω",
+      "sha256": "d60ff7f599eca38320ef43e6e1afb88134c67ef074a66a18701536b906eefdd5"
+    },
+    "BanditRL.OnlineLearning.Leader.unknown_linear_loss": {
+      "header": "theorem unknown_linear_loss (k : ℕ) :\n    let Z : ℕ → Bool → ℝ → ℝ := fun i b x =>\n      if i = k then (if b then x else -x) else 0\n    ¬ ∃ R : (Fin k → (ℝ → ℝ)) → (ℝ → ℝ), ∀ b, R (observationPast Z k b) = Z k b",
+      "sha256": "d8a19044618eff5ac6dbca4614904f77e9521b980e92a92c367434f321e57e31"
+    },
+    "BanditRL.OnlineLearning.Leader.known_penalty": {
+      "header": "theorem known_penalty {Ω D X : Type*} (Z : ℕ → Ω → D) (k : ℕ)\n    (P : X → ℝ) (R : (Fin k → D) → X → ℝ) :\n    let Q := fun (h : Fin k → D) (x : X) => R h x + ((k:ℝ)+1) * P x\n    ∀ ω x, Q (observationPast Z k ω) x =\n      R (observationPast Z k ω) x + (∑ _i ∈ range k, P x) + P x",
+      "sha256": "f2d2a84293abf9d0044806b1ea0ec0b9302c3f5582c2dc6a3869274c3cbdb449"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineKnownPenalty.lean": "358474ef3c20a134f9a3df8c43dc5aeddcd554e041f07db2fa845017dadb4c37"
+  },
+  "blind_packet_sha256": "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c",
+  "packet_digests": [
+    "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c"
+  ],
+  "reviewed_statement": "theorem past_conflict {Ω D : Type*} (Z : ℕ → Ω → D) (k : ℕ) (u v : Ω)\n    (hp : ∀ i < k, Z i u = Z i v) (hd : Z k u ≠ Z k v) :\n    ¬ ∃ R : (Fin k → D) → D, ∀ ω, R (observationPast Z k ω) = Z k ω\n\ntheorem unknown_linear_loss (k : ℕ) :\n    let Z : ℕ → Bool → ℝ → ℝ := fun i b x =>\n      if i = k then (if b then x else -x) else 0\n    ¬ ∃ R : (Fin k → (ℝ → ℝ)) → (ℝ → ℝ), ∀ b, R (observationPast Z k b) = Z k b\n\ntheorem known_penalty {Ω D X : Type*} (Z : ℕ → Ω → D) (k : ℕ)\n    (P : X → ℝ) (R : (Fin k → D) → X → ℝ) :\n    let Q := fun (h : Fin k → D) (x : X) => R h x + ((k:ℝ)+1) * P x\n    ∀ ω x, Q (observationPast Z k ω) x =\n      R (observationPast Z k ω) x + (∑ _i ∈ range k, P x) + P x",
+  "correspondence": "There is no past loss in the first round."
+}

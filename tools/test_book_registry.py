@@ -41,6 +41,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-projected-advice", "online-ensemble-run", "online-ensemble-comparison",
     "online-doubling-balls", "online-doubling-feedback", "online-doubling-guarantee", "online-doubling-schedule",
     "online-support-cut", "online-ridge-loss", "online-twin-bowl", "online-observed-action",
+    "online-known-penalty", "online-shrinkage", "online-threshold-minimum", "online-sparse-leader",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6895,6 +6896,34 @@ class BookRegistryTests(unittest.TestCase):
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_sparseleader_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-known-penalty", (
+                "past_conflict", "unknown_linear_loss", "known_penalty",
+            )),
+            ("online-shrinkage", (
+                "threshold_middle", "threshold_right", "threshold_left",
+                "threshold_stationary", "softThreshold",
+            )),
+            ("online-threshold-minimum", (
+                "abs_cost_growth", "threshold_growth", "threshold_characterization",
+                "threshold_optimality", "absCost",
+            )),
+            ("online-sparse-leader", (
+                "sparse_separation", "sparse_thresholds", "example_7_24",
+                "l1Objective",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
 
     def test_sleeping_kt_and_policy_comparisons_have_distinct_owners(self):
         registry = self.registry(verified=True)

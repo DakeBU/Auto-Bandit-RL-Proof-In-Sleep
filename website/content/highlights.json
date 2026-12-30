@@ -66753,6 +66753,266 @@
         "BanditRLProof.RL.TabularExploration.theorem_6_7",
         "BanditRLProof.RL.TabularExploration.inverse_failure_budget"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.past_conflict",
+      "title": "Identical pasts force identical outputs",
+      "chapter": "online-known-penalty",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "No deterministic rule of the strict history can recover every current observation if two such observations differ after the same past.",
+      "math": "H_k(u)=H_k(v),\\ Z_k(u)\\ne Z_k(v)",
+      "intuition": "Apply the proposed rule to the two equal prefixes.",
+      "why": "Two possible loss functions can disagree after identical histories. A deterministic function of those histories cannot always return the exact current loss. A known fixed penalty is different. Its next contribution can already appear in the objective used to make the prediction.",
+      "position": "Identical pasts force identical outputs",
+      "proof_idea": "Apply the proposed rule to the two equal prefixes.",
+      "lean_notes": "The observation type can itself consist of functions.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.observationPast"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.unknown_linear_loss",
+      "title": "Distinguish two linear losses",
+      "chapter": "online-known-penalty",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "After k zero functions even the sign of the current linear loss can be ambiguous.",
+      "math": "\\ell_+(1)=1,\\quad\\ell_-(1)=-1",
+      "intuition": "Choose the two functions that return their input or its negative and evaluate them at one.",
+      "why": "Two possible loss functions can disagree after identical histories. A deterministic function of those histories cannot always return the exact current loss. A known fixed penalty is different. Its next contribution can already appear in the objective used to make the prediction.",
+      "position": "Distinguish two linear losses",
+      "proof_idea": "Choose the two functions that return their input or its negative and evaluate them at one.",
+      "lean_notes": "The current function is indexed by k when counting starts at zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.past_conflict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.known_penalty",
+      "title": "Count the predictable copies",
+      "chapter": "online-known-penalty",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "An objective formed from history plus k earlier copies and the known next copy equals the objective with k plus one copies.",
+      "math": "(k+1)P(x)=\\sum_{i<k}P(x)+P(x)",
+      "intuition": "Evaluate the finite sum of a constant at the decision point.",
+      "why": "Two possible loss functions can disagree after identical histories. A deterministic function of those histories cannot always return the exact current loss. A known fixed penalty is different. Its next contribution can already appear in the objective used to make the prediction.",
+      "position": "Count the predictable copies",
+      "proof_idea": "Evaluate the finite sum of a constant at the decision point.",
+      "lean_notes": "This equality does not require convexity.",
+      "dependencies": [
+        "BanditRL.OnlineRisk.observationPast"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.threshold_middle",
+      "title": "Handle the closed middle interval",
+      "chapter": "online-shrinkage",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The coordinate vanishes and a supporting slope at zero balances the score.",
+      "math": "|\\theta|\\le b\\implies s=0",
+      "intuition": "Check the interval of admissible slopes, including both endpoints.",
+      "why": "At zero any slope between negative one and one supports the absolute value. Multiplying that interval by b can cancel every score between minus b and b. Outside the interval the sign of the minimizing coordinate determines the slope.",
+      "position": "Handle the closed middle interval",
+      "proof_idea": "Check the interval of admissible slopes, including both endpoints.",
+      "lean_notes": "A zero denominator gives zero by Lean convention. The proof checks the corner b equal to zero separately. Curvature zero is only an algebraic extension.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.abs_subgradient_zero"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.threshold_right",
+      "title": "Resolve a large positive score",
+      "chapter": "online-shrinkage",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The coordinate is negative and the absolute value has supporting slope negative one there.",
+      "math": "\\theta>b\\implies s=-(\\theta-b)/a",
+      "intuition": "Evaluate the sign and use the negative branch of the absolute value subdifferential.",
+      "why": "At zero any slope between negative one and one supports the absolute value. Multiplying that interval by b can cancel every score between minus b and b. Outside the interval the sign of the minimizing coordinate determines the slope.",
+      "position": "Resolve a large positive score",
+      "proof_idea": "Evaluate the sign and use the negative branch of the absolute value subdifferential.",
+      "lean_notes": "Substitution gives exact cancellation.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.abs_subgradient_negative"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.threshold_left",
+      "title": "Resolve a large negative score",
+      "chapter": "online-shrinkage",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The coordinate is positive and the absolute value has supporting slope one there.",
+      "math": "\\theta<-b\\implies s=-(\\theta+b)/a",
+      "intuition": "Use the positive branch of the absolute value subdifferential.",
+      "why": "At zero any slope between negative one and one supports the absolute value. Multiplying that interval by b can cancel every score between minus b and b. Outside the interval the sign of the minimizing coordinate determines the slope.",
+      "position": "Resolve a large negative score",
+      "proof_idea": "Use the positive branch of the absolute value subdifferential.",
+      "lean_notes": "The strict comparison excludes the negative endpoint.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.abs_subgradient_positive"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.threshold_stationary",
+      "title": "Produce a supporting slope",
+      "chapter": "online-shrinkage",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For every score a slope supporting the absolute value at the thresholded point solves the balance equation.",
+      "math": "as+bv+\\theta=0",
+      "intuition": "Partition the real line into the two outer intervals and the closed middle interval.",
+      "why": "At zero any slope between negative one and one supports the absolute value. Multiplying that interval by b can cancel every score between minus b and b. Outside the interval the sign of the minimizing coordinate determines the slope.",
+      "position": "Produce a supporting slope",
+      "proof_idea": "Partition the real line into the two outer intervals and the closed middle interval.",
+      "lean_notes": "In the middle interval zero is a possible point even with a nonzero slope.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.threshold_middle",
+        "BanditRL.OnlineLearning.Leader.threshold_right",
+        "BanditRL.OnlineLearning.Leader.threshold_left"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.abs_cost_growth",
+      "title": "Bound the change in the objective",
+      "chapter": "online-threshold-minimum",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A balancing supporting slope leaves the quadratic remainder in the lower bound.",
+      "math": "F(y)\\ge F(x)+a(y-x)^2/2",
+      "intuition": "Combine the supporting inequality with the exact quadratic expansion.",
+      "why": "The quadratic expansion is exact. The supporting line is a lower bound on the absolute value at any other point. If zero belongs to the subdifferential of the total cost at x, the difference in costs is at least half the curvature times the squared distance from x.",
+      "position": "Bound the change in the objective",
+      "proof_idea": "Combine the supporting inequality with the exact quadratic expansion.",
+      "lean_notes": "No restriction on the sign of a is needed for this algebraic comparison.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.absCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.threshold_growth",
+      "title": "Apply the bound at the threshold",
+      "chapter": "online-threshold-minimum",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The thresholded point has the stated quadratic growth bound against every competitor.",
+      "math": "F(y)\\ge F(s)+a(y-s)^2/2",
+      "intuition": "Insert the slope obtained from the three cases.",
+      "why": "The quadratic expansion is exact. The supporting line is a lower bound on the absolute value at any other point. If zero belongs to the subdifferential of the total cost at x, the difference in costs is at least half the curvature times the squared distance from x.",
+      "position": "Apply the bound at the threshold",
+      "proof_idea": "Insert the slope obtained from the three cases.",
+      "lean_notes": "The score and the competing point are arbitrary.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.threshold_stationary",
+        "BanditRL.OnlineLearning.Leader.abs_cost_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.threshold_characterization",
+      "title": "Identify every minimizer",
+      "chapter": "online-threshold-minimum",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The complete set of global minimizers consists of the thresholded point alone.",
+      "math": "x\\in\\arg\\min F\\iff x=s",
+      "intuition": "Test a second minimizer in the growth inequality.",
+      "why": "The quadratic expansion is exact. The supporting line is a lower bound on the absolute value at any other point. If zero belongs to the subdifferential of the total cost at x, the difference in costs is at least half the curvature times the squared distance from x.",
+      "position": "Identify every minimizer",
+      "proof_idea": "Test a second minimizer in the growth inequality.",
+      "lean_notes": "Strict positivity of a rules out a nonzero displacement.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.threshold_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.threshold_optimality",
+      "title": "Recover the first order test",
+      "chapter": "online-threshold-minimum",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A point minimizes the scalar objective exactly when a supporting slope of the absolute value balances the other terms.",
+      "math": "0\\in ax+\\theta+b\\partial|\\cdot|(x)",
+      "intuition": "Use uniqueness to prove necessity and the supporting inequality to prove sufficiency.",
+      "why": "The quadratic expansion is exact. The supporting line is a lower bound on the absolute value at any other point. If zero belongs to the subdifferential of the total cost at x, the difference in costs is at least half the curvature times the squared distance from x.",
+      "position": "Recover the first order test",
+      "proof_idea": "Use uniqueness to prove necessity and the supporting inequality to prove sufficiency.",
+      "lean_notes": "The slope condition includes x equal to zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.threshold_characterization",
+        "BanditRL.OnlineLearning.Leader.threshold_stationary",
+        "BanditRL.OnlineLearning.Leader.abs_cost_growth"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.sparse_separation",
+      "title": "Rearrange the original sum",
+      "chapter": "online-sparse-leader",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "For any finite array of prior inputs the original vector objective equals the sum of its coordinate costs.",
+      "math": "Q(x)=\\sum_j F_j(x_j)",
+      "intuition": "Distribute the two norm terms and exchange the remaining finite sums.",
+      "why": "Sum the earlier subgradients of the variable part in each coordinate. Reduce the magnitude by rho times t, stopping at zero. Reverse the sign and multiply by α/(L√t). The resulting vector is the unique global minimizer.",
+      "position": "Rearrange the original sum",
+      "proof_idea": "Distribute the two norm terms and exchange the remaining finite sums.",
+      "lean_notes": "Lean also interprets the algebraic identity at alpha equal to zero by total division. The optimization statements require positive L and alpha.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.l1Objective",
+        "BanditRL.OnlineLearning.Leader.absCost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.sparse_thresholds",
+      "title": "Characterize the full set of minimizers",
+      "chapter": "online-sparse-leader",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The vector is globally optimal exactly when each coordinate is the scalar threshold solution.",
+      "math": "x_j=s(a,b,\\theta_j)\\quad\\forall j",
+      "intuition": "Compare each term with its scalar minimum and use a strict sum comparison for any different coordinate.",
+      "why": "Sum the earlier subgradients of the variable part in each coordinate. Reduce the magnitude by rho times t, stopping at zero. Reverse the sign and multiply by α/(L√t). The resulting vector is the unique global minimizer.",
+      "position": "Characterize the full set of minimizers",
+      "proof_idea": "Compare each term with its scalar minimum and use a strict sum comparison for any different coordinate.",
+      "lean_notes": "The feasible set is the whole vector space.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.sparse_separation",
+        "BanditRL.OnlineLearning.Leader.threshold_characterization"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.example_7_24",
+      "title": "Return the unique prediction",
+      "chapter": "online-sparse-leader",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The formula gives a global minimizer and every other minimizer equals that vector.",
+      "math": "x_j=-\\frac{\\alpha\\,\\operatorname{sign}(\\theta_j)}{L\\sqrt t}(|\\theta_j|-b)_+",
+      "intuition": "Replace the inverse curvature by its expression in L, alpha and t, then use equality of all coordinates.",
+      "why": "Sum the earlier subgradients of the variable part in each coordinate. Reduce the magnitude by rho times t, stopping at zero. Reverse the sign and multiply by α/(L√t). The resulting vector is the unique global minimizer.",
+      "position": "Return the unique prediction",
+      "proof_idea": "Replace the inverse curvature by its expression in L, alpha and t, then use equality of all coordinates.",
+      "lean_notes": "The positive part takes the larger of the expression and zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.sparse_thresholds",
+        "BanditRL.OnlineLearning.Leader.softThreshold"
+      ]
     }
   ]
 }
