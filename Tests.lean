@@ -1195,3 +1195,6 @@ import Tests.OnlineNewtonComparison
 import Tests.OnlineExpConcavity
 import Tests.OnlineExpConcavityRules
 import Tests.OnlineExpConvexity
+import Tests.OnlineNormalSegment
+import Tests.OnlineNormalLoss
+import Tests.OnlineNormalObstruction

@@ -53,6 +53,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-rank-update", "online-updated-charge", "online-gram-spectrum", "online-newton-potential",
     "online-slope-trace", "online-spectral-mean", "online-slope-dimension", "online-ons-regret",
     "online-newton-comparison", "online-exp-concavity", "online-exp-concavity-rules", "online-exp-convexity",
+    "online-normal-segment", "online-normal-loss", "online-normal-obstruction",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7245,6 +7246,32 @@ class BookRegistryTests(unittest.TestCase):
             ("online-exp-convexity", (
                 "exp_weight_height_iff", "exp_concave_epigraph", "exp_concave_finite",
                 "exp_concave_global",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.ExpConcavity." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exp_normal_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-normal-segment", (
+                "plane_axis_inner", "vertical_unit", "vertical_vanishes",
+                "horizontal_geometry", "planeAxis", "horizontalSegment",
+                "verticalLoss",
+            )),
+            ("online-normal-loss", (
+                "vertical_smooth", "vertical_weight", "vertical_exp_concave",
+                "vertical_gradient",
+            )),
+            ("online-normal-obstruction", (
+                "vertical_hessian", "vertical_strict", "vertical_failure",
+                "exp_hessian_counterexample",
             )),
         ):
             chapter = "teaching:" + slug

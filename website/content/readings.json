@@ -206435,6 +206435,675 @@
           "sections": "The exponential transform"
         }
       ]
+    },
+    {
+      "slug": "online-normal-segment",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A lower-dimensional test for Theorem 7.35 on printed page 124"
+      },
+      "notation": [
+        {
+          "term": "e₀",
+          "meaning": "Horizontal unit vector."
+        },
+        {
+          "term": "e₁",
+          "meaning": "Vertical unit vector."
+        },
+        {
+          "term": "V",
+          "meaning": "Closed horizontal segment."
+        },
+        {
+          "term": "f",
+          "meaning": "Second coordinate in the ambient plane."
+        }
+      ],
+      "algorithm": {
+        "title": "Locate the missing direction",
+        "kind": "A segment in the plane",
+        "steps": [
+          {
+            "title": "Choose the endpoints",
+            "detail": "Join the origin to the horizontal unit vector.",
+            "math": "V=[0,e_0]",
+            "fallback": "The two endpoints are distinct."
+          },
+          {
+            "title": "Write a point on the segment",
+            "detail": "Use a coefficient between zero and one.",
+            "math": "x=t e_0,\\quad 0\\le t\\le1",
+            "fallback": "The vertical coordinate never changes."
+          },
+          {
+            "title": "Test the vertical unit vector",
+            "detail": "Its second coordinate equals one.",
+            "math": "f(e_1)=1",
+            "fallback": "It lies outside the segment."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_unit",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes",
+        "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry"
+      ],
+      "source_theorems": [
+        {
+          "label": "Coordinate extraction",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "\\langle e_i,x\\rangle=x_i",
+          "fallback": "Taking an inner product with a standard unit vector extracts the corresponding coordinate.",
+          "plain": "Taking an inner product with a standard unit vector extracts the corresponding coordinate.",
+          "relationship": "Expand the Euclidean inner product against a vector with only one nonzero entry.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in the real Euclidean plane with the two standard unit vectors. Number coordinates from zero. Take the closed segment from the origin to the first unit vector.",
+            "assumptions": "Work in the real plane with standard coordinates.",
+            "parameters": "Use either coordinate.",
+            "guarantee": "Taking an inner product with a standard unit vector extracts the corresponding coordinate.",
+            "evaluation": "Can the vertical unit vector belong to this segment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Indices start at zero."
+          }
+        },
+        {
+          "label": "A unit normal",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "f(e_1)=1",
+          "fallback": "The second coordinate of the vertical unit vector is one.",
+          "plain": "The second coordinate of the vertical unit vector is one.",
+          "relationship": "Apply coordinate extraction to the second basis vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in the real Euclidean plane with the two standard unit vectors. Number coordinates from zero. Take the closed segment from the origin to the first unit vector.",
+            "assumptions": "Take the vertical unit vector as input.",
+            "parameters": "No scale is needed.",
+            "guarantee": "The second coordinate of the vertical unit vector is one.",
+            "evaluation": "Can the vertical unit vector belong to this segment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This point will distinguish the segment from the entire plane."
+          }
+        },
+        {
+          "label": "Vanishing on the segment",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "x\\in V\\implies f(x)=0",
+          "fallback": "Every point of the segment has second coordinate zero.",
+          "plain": "Every point of the segment has second coordinate zero.",
+          "relationship": "Write the point as a convex combination of the two horizontal endpoints.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in the real Euclidean plane with the two standard unit vectors. Number coordinates from zero. Take the closed segment from the origin to the first unit vector.",
+            "assumptions": "Take a point on the closed segment.",
+            "parameters": "Use the fixed horizontal endpoints.",
+            "guarantee": "Every point of the segment has second coordinate zero.",
+            "evaluation": "Can the vertical unit vector belong to this segment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This holds at both endpoints."
+          }
+        },
+        {
+          "label": "A nontrivial proper convex set",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "0,e_0\\in V,\\quad 0\\ne e_0,\\quad V\\subsetneq\\mathbb R^2",
+          "fallback": "The segment is convex, contains two distinct endpoints and is a strict subset of the plane.",
+          "plain": "The segment is convex, contains two distinct endpoints and is a strict subset of the plane.",
+          "relationship": "Use convexity of a segment and exclude the vertical unit vector using the loss values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in the real Euclidean plane with the two standard unit vectors. Number coordinates from zero. Take the closed segment from the origin to the first unit vector.",
+            "assumptions": "Use the closed segment between zero and the first basis vector.",
+            "parameters": "The dimension is two.",
+            "guarantee": "The segment is convex, contains two distinct endpoints and is a strict subset of the plane.",
+            "evaluation": "Can the vertical unit vector belong to this segment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Distinct endpoints rule out a singleton example."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A midpoint and a vertical displacement",
+        "intro": "Begin at the midpoint. A small vertical displacement changes the second coordinate.",
+        "steps": [
+          {
+            "title": "Take the midpoint",
+            "detail": "Average the two endpoints.",
+            "math": "x=(1/2,0)",
+            "fallback": "The point lies in the segment."
+          },
+          {
+            "title": "Move vertically",
+            "detail": "Add one tenth of the vertical unit vector.",
+            "math": "y=x+e_1/10",
+            "fallback": "The first coordinate is unchanged."
+          },
+          {
+            "title": "Read the second coordinate",
+            "detail": "Compare with all feasible points.",
+            "math": "f(y)=1/10>0",
+            "fallback": "The new point cannot lie on the segment."
+          }
+        ],
+        "takeaway": "There are many admissible horizontal chords and no nonzero vertical displacement between points of the segment.",
+        "boundary": "Nonempty convex sets with distinct points can have empty interior in their ambient space."
+      },
+      "proof_bridge": {
+        "title": "Three checks for the example",
+        "summary": "A coordinate is the inner product with the corresponding unit vector. Orthogonality and the definition of a segment determine all the needed values.",
+        "steps": [
+          {
+            "title": "Extract a coordinate",
+            "detail": "Use the coordinate formula for the inner product.",
+            "math": "\\langle e_i,x\\rangle=x_i",
+            "fallback": "The unit vectors have length one."
+          },
+          {
+            "title": "Evaluate on the segment",
+            "detail": "The endpoints both have second coordinate zero.",
+            "math": "\\langle e_1,t e_0\\rangle=0",
+            "fallback": "The second coordinate vanishes on the entire segment."
+          },
+          {
+            "title": "Show proper containment",
+            "detail": "The vertical unit vector has a different value.",
+            "math": "e_1\\notin V",
+            "fallback": "The segment is strictly smaller than the plane."
+          }
+        ],
+        "boundary": "The set has no ambient neighborhood around any of its points. The loss will still be defined and smooth on an open neighborhood."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 9 / PDF p. 21",
+          "pdf_page": 21,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=21",
+          "sections": "The definition of a convex set"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 78 / PDF p. 90",
+          "pdf_page": 90,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=90",
+          "sections": "The simplex as a feasible set"
+        }
+      ]
+    },
+    {
+      "slug": "online-normal-loss",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Checking the hypotheses of Theorem 7.35 on printed page 124"
+      },
+      "notation": [
+        {
+          "term": "x",
+          "meaning": "Point in the plane."
+        },
+        {
+          "term": "f",
+          "meaning": "Second coordinate of x."
+        },
+        {
+          "term": "n",
+          "meaning": "Vertical unit vector."
+        },
+        {
+          "term": "α",
+          "meaning": "Positive scale of the exponential weight."
+        }
+      ],
+      "algorithm": {
+        "title": "Separate two tests on the same function",
+        "kind": "The vertical coordinate loss",
+        "steps": [
+          {
+            "title": "Check smoothness",
+            "detail": "A continuous linear form is smooth.",
+            "math": "f(x)=\\langle n,x\\rangle",
+            "fallback": "The open set for differentiability can be the entire plane."
+          },
+          {
+            "title": "Restrict the weight",
+            "detail": "Every point on the segment has loss zero.",
+            "math": "e^{-\\alpha f(x)}=1",
+            "fallback": "The constant function satisfies the chord inequality."
+          },
+          {
+            "title": "Compute the ambient derivative",
+            "detail": "Allow a displacement in any direction.",
+            "math": "Df(x)[u]=\\langle n,u\\rangle",
+            "fallback": "The gradient remains n even at feasible points."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_smooth",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_weight",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_exp_concave",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_gradient"
+      ],
+      "source_theorems": [
+        {
+          "label": "Smooth throughout the plane",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "f\\in C^2(\\mathbb R^2)",
+          "fallback": "The coordinate loss has two continuous derivatives on the whole plane.",
+          "plain": "The coordinate loss has two continuous derivatives on the whole plane.",
+          "relationship": "Represent the loss as a continuous linear functional.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Define the loss on the entire real plane by its second coordinate. Test exponential concavity on the closed horizontal segment from zero to the first unit vector.",
+            "assumptions": "Use the second coordinate in the real plane.",
+            "parameters": "Take two derivatives.",
+            "guarantee": "The coordinate loss has two continuous derivatives on the whole plane.",
+            "evaluation": "What does a horizontal chord tell us about the rate of change in the vertical direction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This supplies an open neighborhood of the segment."
+          }
+        },
+        {
+          "label": "Constant transformed weight",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "x\\in V\\implies W_\\alpha(f(x))=1",
+          "fallback": "At a point of the segment the weight is one for every real scale.",
+          "plain": "At a point of the segment the weight is one for every real scale.",
+          "relationship": "Apply the finite-input formula and evaluate the loss at zero height.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Define the loss on the entire real plane by its second coordinate. Test exponential concavity on the closed horizontal segment from zero to the first unit vector.",
+            "assumptions": "Evaluate at any point of the segment.",
+            "parameters": "Use any real scale.",
+            "guarantee": "At a point of the segment the weight is one for every real scale.",
+            "evaluation": "What does a horizontal chord tell us about the rate of change in the vertical direction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Exponential concavity itself will require positive scale."
+          }
+        },
+        {
+          "label": "Exponential concavity on the segment",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "\\alpha>0,\\quad e^{-\\alpha f}|_V=1",
+          "fallback": "The loss satisfies the definition of exponential concavity on the segment at every positive scale.",
+          "plain": "The loss satisfies the definition of exponential concavity on the segment at every positive scale.",
+          "relationship": "The set is convex and the weights at the endpoints and their mixture are all one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Define the loss on the entire real plane by its second coordinate. Test exponential concavity on the closed horizontal segment from zero to the first unit vector.",
+            "assumptions": "Take the real coordinate function embedded in the extended reals.",
+            "parameters": "Use any strictly positive parameter.",
+            "guarantee": "The loss satisfies the definition of exponential concavity on the segment at every positive scale.",
+            "evaluation": "What does a horizontal chord tell us about the rate of change in the vertical direction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This checks the hypothesis of the proposed necessary condition."
+          }
+        },
+        {
+          "label": "Ambient gradient",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "\\nabla f(x)=e_1",
+          "fallback": "The ambient gradient is the constant vertical unit vector.",
+          "plain": "The ambient gradient is the constant vertical unit vector.",
+          "relationship": "The derivative of the linear form is represented by its defining vector.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Define the loss on the entire real plane by its second coordinate. Test exponential concavity on the closed horizontal segment from zero to the first unit vector.",
+            "assumptions": "Differentiate the loss on the entire plane.",
+            "parameters": "Use the ordinary Euclidean inner product.",
+            "guarantee": "The ambient gradient is the constant vertical unit vector.",
+            "evaluation": "What does a horizontal chord tell us about the rate of change in the vertical direction?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "All directions in the plane are included in the derivative."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two nearby directions",
+        "intro": "At the midpoint compare a small horizontal change with a vertical change of the same length.",
+        "steps": [
+          {
+            "title": "Move along the segment",
+            "detail": "The second coordinate stays fixed.",
+            "math": "f(3/4,0)-f(1/2,0)=0",
+            "fallback": "The exponential weight stays one."
+          },
+          {
+            "title": "Move off the segment",
+            "detail": "The vertical change is visible to the loss.",
+            "math": "f(1/2,1/4)-f(1/2,0)=1/4",
+            "fallback": "This movement is allowed in the ambient derivative."
+          },
+          {
+            "title": "Compare the slopes",
+            "detail": "Divide each change by its length.",
+            "math": "Df(x)[e_0]=0,\\quad Df(x)[n]=1",
+            "fallback": "Only the first displacement was feasible."
+          }
+        ],
+        "takeaway": "Exponential concavity is being checked on the segment. The derivative in the matrix criterion is computed on an open set in the surrounding plane.",
+        "boundary": "The constancy of the transformed loss on the segment does not force its ambient gradient to vanish."
+      },
+      "proof_bridge": {
+        "title": "Verify the two hypotheses independently",
+        "summary": "Use the real exponential formula at each finite loss. Separately apply the gradient definition to the continuous linear form.",
+        "steps": [
+          {
+            "title": "Check the domain of the loss",
+            "detail": "Embed each real output into the extended reals.",
+            "math": "-\\infty<f(x)<+\\infty",
+            "fallback": "Global finiteness also covers the neighborhood condition."
+          },
+          {
+            "title": "Test the constant weight",
+            "detail": "Use a pair of nonnegative mixing weights with sum one.",
+            "math": "u\\cdot1+v\\cdot1=1",
+            "fallback": "Every chord has equality on the segment."
+          },
+          {
+            "title": "Identify the gradient",
+            "detail": "Use the vector representing the derivative.",
+            "math": "\\nabla f(x)=n",
+            "fallback": "The same vector works at every point."
+          }
+        ],
+        "boundary": "The calculation gives exponential concavity on the horizontal segment. It makes no global exponential concavity claim."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "Exponential concavity and the weight convention"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "sections": "The Hessian computation"
+        }
+      ]
+    },
+    {
+      "slug": "online-normal-obstruction",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 124 / PDF p. 136",
+        "pdf_page": 136,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A counterexample to necessity in Theorem 7.35 on printed pages 124 and 125"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "Vertical unit normal."
+        },
+        {
+          "term": "H",
+          "meaning": "Derivative of the ambient gradient."
+        },
+        {
+          "term": "u",
+          "meaning": "An arbitrary vector in the plane."
+        },
+        {
+          "term": "α",
+          "meaning": "Positive scale."
+        }
+      ],
+      "algorithm": {
+        "title": "Test an ambient matrix inequality",
+        "kind": "Testing the normal direction",
+        "steps": [
+          {
+            "title": "Write the directional form",
+            "detail": "Matrix order requires the inequality in every direction.",
+            "math": "\\langle Hu,u\\rangle\\ge\\alpha\\langle\\nabla f,u\\rangle^2",
+            "fallback": "A single strict violation is enough."
+          },
+          {
+            "title": "Set the direction",
+            "detail": "Take the vertical unit vector.",
+            "math": "u=n,\\quad\\langle\\nabla f,n\\rangle=1",
+            "fallback": "The gradient equals n."
+          },
+          {
+            "title": "Compare the values",
+            "detail": "The gradient is constant, so its derivative is zero.",
+            "math": "0<\\alpha\\cdot1^2",
+            "fallback": "The lower bound fails for any positive parameter."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_hessian",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_strict",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_failure",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_hessian_counterexample"
+      ],
+      "source_theorems": [
+        {
+          "label": "Zero Hessian",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "D(\\nabla f)(x)=0",
+          "fallback": "The ambient derivative of the gradient is zero at every point.",
+          "plain": "The ambient derivative of the gradient is zero at every point.",
+          "relationship": "Differentiate the constant gradient field.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed equivalence takes a convex set and a loss that is finite and twice differentiable on an open neighborhood. Test necessity using the vertical coordinate on a horizontal segment in the real plane.",
+            "assumptions": "Use the coordinate loss and its gradient on the full space.",
+            "parameters": "Choose any ambient point.",
+            "guarantee": "The ambient derivative of the gradient is zero at every point.",
+            "evaluation": "Does concavity along every chord of a segment control curvature in a direction perpendicular to that segment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The point can lie anywhere in the plane."
+          }
+        },
+        {
+          "label": "A strict violation",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "\\langle Hn,n\\rangle<\\alpha\\langle\\nabla f,n\\rangle^2",
+          "fallback": "In the normal direction the proposed lower bound exceeds the actual quadratic form.",
+          "plain": "In the normal direction the proposed lower bound exceeds the actual quadratic form.",
+          "relationship": "Use the zero Hessian and the unit normal gradient.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed equivalence takes a convex set and a loss that is finite and twice differentiable on an open neighborhood. Test necessity using the vertical coordinate on a horizontal segment in the real plane.",
+            "assumptions": "Evaluate the quadratic form in the vertical unit direction.",
+            "parameters": "Use any strictly positive parameter.",
+            "guarantee": "In the normal direction the proposed lower bound exceeds the actual quadratic form.",
+            "evaluation": "Does concavity along every chord of a segment control curvature in a direction perpendicular to that segment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The same normal works simultaneously at every point."
+          }
+        },
+        {
+          "label": "Failure at each point",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "\\neg\\ \\forall u,\\ \\alpha\\langle\\nabla f,u\\rangle^2\\le\\langle Hu,u\\rangle",
+          "fallback": "At each point of the plane the proposed inequality fails for at least one ambient vector.",
+          "plain": "At each point of the plane the proposed inequality fails for at least one ambient vector.",
+          "relationship": "Apply the strict normal inequality to contradict an all-direction bound.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed equivalence takes a convex set and a loss that is finite and twice differentiable on an open neighborhood. Test necessity using the vertical coordinate on a horizontal segment in the real plane.",
+            "assumptions": "Use the same coordinate function at any point.",
+            "parameters": "Take any positive scale.",
+            "guarantee": "At each point of the plane the proposed inequality fails for at least one ambient vector.",
+            "evaluation": "Does concavity along every chord of a segment control curvature in a direction perpendicular to that segment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The quantifier covers the full plane of directions."
+          }
+        },
+        {
+          "label": "A counterexample to necessity",
+          "pages": "printed 124 / PDF 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "math": "\\exists x\\in V,\\ \\exists u,\\ \\langle Hu,u\\rangle<\\alpha\\langle\\nabla f,u\\rangle^2",
+          "fallback": "For every positive scale a smooth loss is exponentially concave on a nontrivial convex segment while the proposed ambient bound fails.",
+          "plain": "For every positive scale a smooth loss is exponentially concave on a nontrivial convex segment while the proposed ambient bound fails.",
+          "relationship": "Combine the geometry, smoothness, constant weights and failure at the origin.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "The printed equivalence takes a convex set and a loss that is finite and twice differentiable on an open neighborhood. Test necessity using the vertical coordinate on a horizontal segment in the real plane.",
+            "assumptions": "The constructed loss is finite and twice continuously differentiable on the whole plane. The convex set contains two distinct points.",
+            "parameters": "Use any strictly positive scale.",
+            "guarantee": "For every positive scale a smooth loss is exponentially concave on a nontrivial convex segment while the proposed ambient bound fails.",
+            "evaluation": "Does concavity along every chord of a segment control curvature in a direction perpendicular to that segment?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This disproves the necessary implication of the printed statement on arbitrary convex sets."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Scale two at the origin",
+        "intro": "The origin lies in the segment. Use scale two and compare a horizontal direction with a vertical one.",
+        "steps": [
+          {
+            "title": "Horizontal direction",
+            "detail": "The tangent direction is perpendicular to the gradient.",
+            "math": "0\\ge 2\\cdot0^2",
+            "fallback": "This direction satisfies the inequality."
+          },
+          {
+            "title": "Vertical direction",
+            "detail": "The gradient has unit projection on the normal.",
+            "math": "0<2\\cdot1^2",
+            "fallback": "The required order is reversed strictly."
+          },
+          {
+            "title": "Check the hypothesis",
+            "detail": "On every feasible chord the weight remains constant.",
+            "math": "e^{-2f(x)}=1\\quad(x\\in V)",
+            "fallback": "The loss meets the premise while the conclusion fails."
+          }
+        ],
+        "takeaway": "The first step of the printed proof tests the ambient Hessian using concavity on the feasible set. The missing normal directions prevent that inference here.",
+        "boundary": "This example does not address sufficiency or bounds restricted to feasible directions."
+      },
+      "proof_bridge": {
+        "title": "From a strict inequality to a counterexample",
+        "summary": "The Hessian is modeled by the derivative of the ambient gradient. Insert the unit normal into its quadratic form, then use a single feasible point to negate the universal conclusion.",
+        "steps": [
+          {
+            "title": "Differentiate a constant",
+            "detail": "The gradient field is constant on the plane.",
+            "math": "D(\\nabla f)(x)=0",
+            "fallback": "The conclusion holds at all ambient points."
+          },
+          {
+            "title": "Exhibit a violating vector",
+            "detail": "The normal works at every point.",
+            "math": "\\langle Hn,n\\rangle<\\alpha\\langle\\nabla f,n\\rangle^2",
+            "fallback": "The scale is strictly positive."
+          },
+          {
+            "title": "Negate the universal conclusion",
+            "detail": "Use the origin in the segment and this one vector.",
+            "math": "x=0\\in V,\\qquad u=n",
+            "fallback": "A counterexample to necessity refutes the equivalence as stated."
+          }
+        ],
+        "boundary": "The algebraic identity for the Hessian of the exponential remains separate. This argument addresses the domain of the curvature test."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "sections": "The exponential Hessian identity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "The definition of exponential concavity"
+        }
+      ]
     }
   ]
 }

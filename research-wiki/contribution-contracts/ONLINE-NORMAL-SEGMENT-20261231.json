@@ -1,0 +1,188 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-NORMAL-SEGMENT-20261231",
+  "route": "online-learning/chapter-7/normal-segment",
+  "frontier_cell": "online-normal-segment",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A lower-dimensional test for Theorem 7.35 on printed page 124, printed p. 124 / PDF p. 136",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=136"
+  },
+  "target": "Construct a nontrivial segment on which the second coordinate vanishes.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineNormalSegment.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+    "BanditRL.OnlineLearning.ExpConcavity.vertical_unit",
+    "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes",
+    "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry"
+  ],
+  "source_assumptions": [
+    "Work in the real Euclidean plane with the two standard unit vectors. Number coordinates from zero. Take the closed segment from the origin to the first unit vector.",
+    "A coordinate is the inner product with the corresponding unit vector. Orthogonality and the definition of a segment determine all the needed values."
+  ],
+  "representation": [
+    "The set has no ambient neighborhood around any of its points. The loss will still be defined and smooth on an open neighborhood.",
+    "There are many admissible horizontal chords and no nonzero vertical displacement between points of the segment."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use a line segment in the Euclidean plane, the exponential weight at a finite loss, and the derivative of the actual ambient gradient. Evaluate the matrix condition as a quadratic form."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+      "BanditRL.OnlineLearning.ExpConcavity.vertical_unit",
+      "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes",
+      "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+      "BanditRL.OnlineLearning.ExpConcavity.vertical_unit",
+      "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes",
+      "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry",
+      "BanditRL.OnlineLearning.ExpConcavity.planeAxis",
+      "BanditRL.OnlineLearning.ExpConcavity.horizontalSegment",
+      "BanditRL.OnlineLearning.ExpConcavity.verticalLoss"
+    ],
+    "known_consumers": [
+      "Tests.OnlineNormalSegmentCanary.verify_plane_axis_inner_first",
+      "Tests.OnlineNormalSegmentCanary.verify_plane_axis_inner_second",
+      "Tests.OnlineNormalSegmentCanary.verify_vertical_unit_positive",
+      "Tests.OnlineNormalSegmentCanary.verify_vertical_unit_square",
+      "Tests.OnlineNormalSegmentCanary.verify_vertical_vanishes_origin",
+      "Tests.OnlineNormalSegmentCanary.verify_vertical_vanishes_tip",
+      "Tests.OnlineNormalSegmentCanary.verify_horizontal_geometry_subset",
+      "Tests.OnlineNormalSegmentCanary.verify_horizontal_geometry_endpoints"
+    ],
+    "planned_consumers": [
+      "Compute the exponential weight of the second coordinate on the segment."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use a segment with distinct endpoints so the chord condition has content."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-normal-segment",
+    "blind_decoder": "The independent reconstruction identified a nondegenerate segment, the second coordinate, and a strict violation in the normal direction at every point for any positive scale. It also recovered the negation of the universal inequality. Packet SHA256 values 5fe13de6be7e2f6c7f55a627227bb650b3e2c91874ff7051d62d509ad1dd2495",
+    "source_reviewer": "The open neighborhood condition concerns the function. The chosen function is smooth on the entire plane. The example disproves the necessity direction of the printed equivalence on arbitrary convex sets. It leaves sufficiency and restricted directions separate.",
+    "remaining_semantic_delta": "The set has no ambient neighborhood around any of its points. The loss will still be defined and smooth on an open neighborhood. There are many admissible horizontal chords and no nonzero vertical displacement between points of the segment."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The Hessian inequality in Theorem 7.35 tests every ambient direction. A convex set can lie in a line, so the exponential weight can be constant there even when its normal derivative is nonzero.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+      "BanditRL.OnlineLearning.ExpConcavity.vertical_unit",
+      "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes",
+      "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can a convex set miss a direction?",
+    "banditrlwiki": "no-change-with-reason: The same segment and linear function work for every positive parameter. The bound on all ambient directions fails even though the function is finite and smooth on the entire plane. This example does not address sufficiency or bounds restricted to feasible directions.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Nonempty convex sets with distinct points can have empty interior in their ambient space.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineNormalSegment",
+      "python -B -m unittest tools.test_book_registry",
+      "Can the vertical unit vector belong to this segment?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineNormalSegment.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-normal-segment:5fe13de6be7e2f6c7f55a627227bb650b3e2c91874ff7051d62d509ad1dd2495"
+      ],
+      "expected_information_gain": "Construct a nontrivial segment on which the second coordinate vanishes.",
+      "shared_verified_context_digest": "5fe13de6be7e2f6c7f55a627227bb650b3e2c91874ff7051d62d509ad1dd2495"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the coordinate formula for the inner product.",
+      "selection_reason": "Use a segment with distinct endpoints so the chord condition has content."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "A lower-dimensional test for Theorem 7.35 on printed page 124",
+        "The definition of a convex set",
+        "The simplex as a feasible set"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_unit",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes",
+        "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

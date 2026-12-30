@@ -70393,6 +70393,233 @@
         "BanditRL.OnlineLearning.ExpConcavity.exp_concave_epigraph",
         "BanditRL.OnlineConvex.IsConvexExtended"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+      "title": "Coordinate extraction",
+      "chapter": "online-normal-segment",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Taking an inner product with a standard unit vector extracts the corresponding coordinate.",
+      "math": "\\langle e_i,x\\rangle=x_i",
+      "intuition": "Expand the Euclidean inner product against a vector with only one nonzero entry.",
+      "why": "The segment is a proper convex subset with two distinct endpoints. Its second coordinate is zero at every point, even though the second coordinate function equals one at the vertical unit vector.",
+      "position": "Coordinate extraction",
+      "proof_idea": "Expand the Euclidean inner product against a vector with only one nonzero entry.",
+      "lean_notes": "Indices start at zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.planeAxis"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_unit",
+      "title": "A unit normal",
+      "chapter": "online-normal-segment",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The second coordinate of the vertical unit vector is one.",
+      "math": "f(e_1)=1",
+      "intuition": "Apply coordinate extraction to the second basis vector.",
+      "why": "The segment is a proper convex subset with two distinct endpoints. Its second coordinate is zero at every point, even though the second coordinate function equals one at the vertical unit vector.",
+      "position": "A unit normal",
+      "proof_idea": "Apply coordinate extraction to the second basis vector.",
+      "lean_notes": "This point will distinguish the segment from the entire plane.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+        "BanditRL.OnlineLearning.ExpConcavity.verticalLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes",
+      "title": "Vanishing on the segment",
+      "chapter": "online-normal-segment",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every point of the segment has second coordinate zero.",
+      "math": "x\\in V\\implies f(x)=0",
+      "intuition": "Write the point as a convex combination of the two horizontal endpoints.",
+      "why": "The segment is a proper convex subset with two distinct endpoints. Its second coordinate is zero at every point, even though the second coordinate function equals one at the vertical unit vector.",
+      "position": "Vanishing on the segment",
+      "proof_idea": "Write the point as a convex combination of the two horizontal endpoints.",
+      "lean_notes": "This holds at both endpoints.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.plane_axis_inner",
+        "BanditRL.OnlineLearning.ExpConcavity.horizontalSegment"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry",
+      "title": "A nontrivial proper convex set",
+      "chapter": "online-normal-segment",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The segment is convex, contains two distinct endpoints and is a strict subset of the plane.",
+      "math": "0,e_0\\in V,\\quad 0\\ne e_0,\\quad V\\subsetneq\\mathbb R^2",
+      "intuition": "Use convexity of a segment and exclude the vertical unit vector using the loss values.",
+      "why": "The segment is a proper convex subset with two distinct endpoints. Its second coordinate is zero at every point, even though the second coordinate function equals one at the vertical unit vector.",
+      "position": "A nontrivial proper convex set",
+      "proof_idea": "Use convexity of a segment and exclude the vertical unit vector using the loss values.",
+      "lean_notes": "Distinct endpoints rule out a singleton example.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_unit",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_smooth",
+      "title": "Smooth throughout the plane",
+      "chapter": "online-normal-loss",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The coordinate loss has two continuous derivatives on the whole plane.",
+      "math": "f\\in C^2(\\mathbb R^2)",
+      "intuition": "Represent the loss as a continuous linear functional.",
+      "why": "The loss is smooth on the whole plane. Its exponential weight is identically one on the segment, so the loss is exponentially concave there at every positive scale. The ambient gradient is the vertical unit vector.",
+      "position": "Smooth throughout the plane",
+      "proof_idea": "Represent the loss as a continuous linear functional.",
+      "lean_notes": "This supplies an open neighborhood of the segment.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.verticalLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_weight",
+      "title": "Constant transformed weight",
+      "chapter": "online-normal-loss",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At a point of the segment the weight is one for every real scale.",
+      "math": "x\\in V\\implies W_\\alpha(f(x))=1",
+      "intuition": "Apply the finite-input formula and evaluate the loss at zero height.",
+      "why": "The loss is smooth on the whole plane. Its exponential weight is identically one on the segment, so the loss is exponentially concave there at every positive scale. The ambient gradient is the vertical unit vector.",
+      "position": "Constant transformed weight",
+      "proof_idea": "Apply the finite-input formula and evaluate the loss at zero height.",
+      "lean_notes": "Exponential concavity itself will require positive scale.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_vanishes",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_real"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_exp_concave",
+      "title": "Exponential concavity on the segment",
+      "chapter": "online-normal-loss",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The loss satisfies the definition of exponential concavity on the segment at every positive scale.",
+      "math": "\\alpha>0,\\quad e^{-\\alpha f}|_V=1",
+      "intuition": "The set is convex and the weights at the endpoints and their mixture are all one.",
+      "why": "The loss is smooth on the whole plane. Its exponential weight is identically one on the segment, so the loss is exponentially concave there at every positive scale. The ambient gradient is the vertical unit vector.",
+      "position": "Exponential concavity on the segment",
+      "proof_idea": "The set is convex and the weights at the endpoints and their mixture are all one.",
+      "lean_notes": "This checks the hypothesis of the proposed necessary condition.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_weight"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_gradient",
+      "title": "Ambient gradient",
+      "chapter": "online-normal-loss",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The ambient gradient is the constant vertical unit vector.",
+      "math": "\\nabla f(x)=e_1",
+      "intuition": "The derivative of the linear form is represented by its defining vector.",
+      "why": "The loss is smooth on the whole plane. Its exponential weight is identically one on the segment, so the loss is exponentially concave there at every positive scale. The ambient gradient is the vertical unit vector.",
+      "position": "Ambient gradient",
+      "proof_idea": "The derivative of the linear form is represented by its defining vector.",
+      "lean_notes": "All directions in the plane are included in the derivative.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.verticalLoss",
+        "BanditRL.OnlineLearning.ExpConcavity.planeAxis"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_hessian",
+      "title": "Zero Hessian",
+      "chapter": "online-normal-obstruction",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The ambient derivative of the gradient is zero at every point.",
+      "math": "D(\\nabla f)(x)=0",
+      "intuition": "Differentiate the constant gradient field.",
+      "why": "In the vertical direction the Hessian gives zero while the proposed lower bound is strictly positive. Thus exponential concavity on an arbitrary convex set does not imply the full ambient matrix inequality.",
+      "position": "Zero Hessian",
+      "proof_idea": "Differentiate the constant gradient field.",
+      "lean_notes": "The point can lie anywhere in the plane.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_gradient"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_strict",
+      "title": "A strict violation",
+      "chapter": "online-normal-obstruction",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "In the normal direction the proposed lower bound exceeds the actual quadratic form.",
+      "math": "\\langle Hn,n\\rangle<\\alpha\\langle\\nabla f,n\\rangle^2",
+      "intuition": "Use the zero Hessian and the unit normal gradient.",
+      "why": "In the vertical direction the Hessian gives zero while the proposed lower bound is strictly positive. Thus exponential concavity on an arbitrary convex set does not imply the full ambient matrix inequality.",
+      "position": "A strict violation",
+      "proof_idea": "Use the zero Hessian and the unit normal gradient.",
+      "lean_notes": "The same normal works simultaneously at every point.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_hessian",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_gradient",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_unit"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.vertical_failure",
+      "title": "Failure at each point",
+      "chapter": "online-normal-obstruction",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "At each point of the plane the proposed inequality fails for at least one ambient vector.",
+      "math": "\\neg\\ \\forall u,\\ \\alpha\\langle\\nabla f,u\\rangle^2\\le\\langle Hu,u\\rangle",
+      "intuition": "Apply the strict normal inequality to contradict an all-direction bound.",
+      "why": "In the vertical direction the Hessian gives zero while the proposed lower bound is strictly positive. Thus exponential concavity on an arbitrary convex set does not imply the full ambient matrix inequality.",
+      "position": "Failure at each point",
+      "proof_idea": "Apply the strict normal inequality to contradict an all-direction bound.",
+      "lean_notes": "The quantifier covers the full plane of directions.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_strict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_hessian_counterexample",
+      "title": "A counterexample to necessity",
+      "chapter": "online-normal-obstruction",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "For every positive scale a smooth loss is exponentially concave on a nontrivial convex segment while the proposed ambient bound fails.",
+      "math": "\\exists x\\in V,\\ \\exists u,\\ \\langle Hu,u\\rangle<\\alpha\\langle\\nabla f,u\\rangle^2",
+      "intuition": "Combine the geometry, smoothness, constant weights and failure at the origin.",
+      "why": "In the vertical direction the Hessian gives zero while the proposed lower bound is strictly positive. Thus exponential concavity on an arbitrary convex set does not imply the full ambient matrix inequality.",
+      "position": "A counterexample to necessity",
+      "proof_idea": "Combine the geometry, smoothness, constant weights and failure at the origin.",
+      "lean_notes": "This disproves the necessary implication of the printed statement on arbitrary convex sets.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.horizontal_geometry",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_smooth",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_exp_concave",
+        "BanditRL.OnlineLearning.ExpConcavity.vertical_failure"
+      ]
     }
   ]
 }

@@ -1808,3 +1808,6 @@ import BanditRLProof.OnlineNewtonComparison
 import BanditRLProof.OnlineExpConcavity
 import BanditRLProof.OnlineExpConcavityRules
 import BanditRLProof.OnlineExpConvexity
+import BanditRLProof.OnlineNormalSegment
+import BanditRLProof.OnlineNormalLoss
+import BanditRLProof.OnlineNormalObstruction
