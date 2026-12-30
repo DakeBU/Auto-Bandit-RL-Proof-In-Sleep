@@ -1175,3 +1175,7 @@ import Tests.OnlineNewtonChoice
 import Tests.OnlineNewtonPath
 import Tests.OnlineNewtonStability
 import Tests.OnlineNewtonRegret
+import Tests.OnlineQuarticRemainder
+import Tests.OnlineQuarticWitness
+import Tests.OnlineDirectPath
+import Tests.OnlineDirectCharge

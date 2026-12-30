@@ -48,6 +48,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-proximal-cost", "online-proximal-minimum", "online-proximal-operator", "online-proximal-geometry",
     "online-local-matrix", "online-matrix-surrogate", "online-newton-geometry", "online-newton-prefix",
     "online-newton-choice", "online-newton-path", "online-newton-stability", "online-newton-regret",
+    "online-quartic-remainder", "online-quartic-witness", "online-direct-path", "online-direct-charge",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7095,6 +7096,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-newton-regret", (
                 "newton_model_gap", "regularized_chain", "newton_regret",
                 "equation_7_11",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_quarticexample_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-quartic-remainder", (
+                "first_loss_remainder", "second_loss_remainder", "quartic_uniform",
+                "quartic_supports", "quarticPair", "quarticFeedback",
+            )),
+            ("online-quartic-witness", (
+                "quartic_origin", "quartic_selected", "quartic_not_uniform",
+                "quartic_initial_cost", "quarticLocal",
+            )),
+            ("online-direct-path", (
+                "direct_prefix_formula", "direct_pair_play", "model_prefix_formula",
+                "different_second_decisions",
+            )),
+            ("online-direct-charge", (
+                "direct_pair_regret", "direct_pair_charge", "direct_pair_obstruction",
+                "model_pair_check", "scalarInverseCharge",
             )),
         ):
             chapter = "teaching:" + slug

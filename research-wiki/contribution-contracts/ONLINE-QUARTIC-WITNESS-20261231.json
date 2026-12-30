@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-QUARTIC-WITNESS-20261231",
+  "route": "online-learning/chapter-7/quartic-witness",
+  "frontier_cell": "online-quartic-witness",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A two-round test of Remark 7.28 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "target": "Check an admissible pointwise coefficient and show why it cannot be reused at every center.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineQuarticWitness.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.quartic_origin",
+    "BanditRL.OnlineLearning.Leader.quartic_selected",
+    "BanditRL.OnlineLearning.Leader.quartic_not_uniform",
+    "BanditRL.OnlineLearning.Leader.quartic_initial_cost"
+  ],
+  "source_assumptions": [
+    "Use the first loss ((z−1)⁴+z²)/8−z/2 and later losses z+(z−1)²/8. Restrict predictions and targets to the interval from −1 to 5/4.",
+    "Select the exceptional value only at the first index and the origin. The starting point for the learner is fixed by the penalty."
+  ],
+  "representation": [
+    "This example tests one explicit selection rule. A different rule can produce a different bound.",
+    "Uniformity over the target leaves the center fixed. Moving that center creates a different condition."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use exact supporting lines and polynomial remainders. Locate both minimizers, then evaluate each path with its own observed slopes."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.quartic_origin",
+      "BanditRL.OnlineLearning.Leader.quartic_selected",
+      "BanditRL.OnlineLearning.Leader.quartic_not_uniform",
+      "BanditRL.OnlineLearning.Leader.quartic_initial_cost"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.quartic_origin",
+      "BanditRL.OnlineLearning.Leader.quartic_selected",
+      "BanditRL.OnlineLearning.Leader.quartic_not_uniform",
+      "BanditRL.OnlineLearning.Leader.quartic_initial_cost",
+      "BanditRL.OnlineLearning.Leader.quarticLocal"
+    ],
+    "known_consumers": [
+      "Tests.OnlineQuarticWitnessCanary.lower_at_left",
+      "Tests.OnlineQuarticWitnessCanary.lower_at_right",
+      "Tests.OnlineQuarticWitnessCanary.selection_positive",
+      "Tests.OnlineQuarticWitnessCanary.selection_moved",
+      "Tests.OnlineQuarticWitnessCanary.bad_reuse",
+      "Tests.OnlineQuarticWitnessCanary.actual_remainder_shortfall",
+      "Tests.OnlineQuarticWitnessCanary.least_achieved",
+      "Tests.OnlineQuarticWitnessCanary.least_bound"
+    ],
+    "planned_consumers": [
+      "Find the two second predictions."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Distinguish the global tangent from the local coefficient in every comparison."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-quartic-witness",
+    "blind_decoder": "The reconstruction fixes the same interval and comparator in both runs. Each selected coefficient controls every feasible target at the stated center. Only the first two entries of either prediction sequence are used. Packet SHA256 values 59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f",
+    "source_reviewer": "The example rules out a guarantee for every legal local selection on the original-loss path. The remark does not specify how to select those coefficients. Neither alternative choices nor stronger hypotheses are excluded.",
+    "remaining_semantic_delta": "This example tests one explicit selection rule. A different rule can produce a different bound. Uniformity over the target leaves the center fixed. Moving that center creates a different condition."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The first prediction is shared. The next prediction changes when the learner switches from centered quadratics to the actual losses. That change determines which old curvature estimates still apply.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.quartic_origin",
+      "BanditRL.OnlineLearning.Leader.quartic_selected",
+      "BanditRL.OnlineLearning.Leader.quartic_not_uniform",
+      "BanditRL.OnlineLearning.Leader.quartic_initial_cost"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When can a coefficient move with the center?",
+    "banditrlwiki": "no-change-with-reason: Original and modeled losses can select different points even on a compact interval. A large legal coefficient at the first point need not apply at a later center.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The first loss remains strongly convex with coefficient one quarter on the whole line.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineQuarticWitness",
+      "python -B -m unittest tools.test_book_registry",
+      "Does a coefficient verified for every target at zero still work when the center moves to one?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineQuarticWitness.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-quartic-witness:59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f"
+      ],
+      "expected_information_gain": "Check an admissible pointwise coefficient and show why it cannot be reused at every center.",
+      "shared_verified_context_digest": "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The larger value has already passed every target test.",
+      "selection_reason": "Distinguish the global tangent from the local coefficient in every comparison."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "A two-round test of Remark 7.28 on printed page 121",
+        "The regularized leader identity in Lemma 7.1",
+        "Curvature and the stability estimate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.quartic_origin",
+        "BanditRL.OnlineLearning.Leader.quartic_selected",
+        "BanditRL.OnlineLearning.Leader.quartic_not_uniform",
+        "BanditRL.OnlineLearning.Leader.quartic_initial_cost"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

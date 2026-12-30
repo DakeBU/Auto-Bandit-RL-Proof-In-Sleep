@@ -68859,6 +68859,312 @@
         "BanditRL.OnlineLearning.Leader.matrix_model_transfer",
         "BanditRL.OnlineLearning.Leader.matrixLower"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.first_loss_remainder",
+      "title": "First remainder",
+      "chapter": "online-quartic-remainder",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The first tangent gap factors into a squared displacement times H/8, where H equals (y+x−2)² + 2(x−1)² + 1.",
+      "math": "8D_0(x,y)=(y-x)^2 H",
+      "intuition": "Expand around x and collect powers of the displacement.",
+      "why": "The two losses have different shapes. Both support a quadratic lower bound with coefficient one quarter at every center.",
+      "position": "First remainder",
+      "proof_idea": "Expand around x and collect powers of the displacement.",
+      "lean_notes": "This equality is global.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quarticPair",
+        "BanditRL.OnlineLearning.Leader.quarticFeedback"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.second_loss_remainder",
+      "title": "Later remainders",
+      "chapter": "online-quartic-remainder",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Every later loss has the same exact quadratic remainder.",
+      "math": "8D_i(x,y)=(y-x)^2",
+      "intuition": "The affine part disappears when subtracting the line.",
+      "why": "The two losses have different shapes. Both support a quadratic lower bound with coefficient one quarter at every center.",
+      "position": "Later remainders",
+      "proof_idea": "The affine part disappears when subtracting the line.",
+      "lean_notes": "The first loss has its own identity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quarticPair",
+        "BanditRL.OnlineLearning.Leader.quarticFeedback"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quartic_uniform",
+      "title": "A common coefficient",
+      "chapter": "online-quartic-remainder",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "One quarter works at every center for every loss.",
+      "math": "D_i(x,y)\\ge\\tfrac12\\cdot\\tfrac14(y-x)^2",
+      "intuition": "Drop the two extra squares in the first remainder.",
+      "why": "The two losses have different shapes. Both support a quadratic lower bound with coefficient one quarter at every center.",
+      "position": "A common coefficient",
+      "proof_idea": "Drop the two extra squares in the first remainder.",
+      "lean_notes": "The estimate also holds at zero displacement.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.first_loss_remainder",
+        "BanditRL.OnlineLearning.Leader.second_loss_remainder"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quartic_supports",
+      "title": "Supporting slopes",
+      "chapter": "online-quartic-remainder",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Each loss is proper and its indicated slope supports it at every real point.",
+      "math": "g_i(x)\\in\\partial f_i(x)\\quad(x\\in\\mathbb R)",
+      "intuition": "Finiteness proves properness. Nonnegativity of the gap proves support.",
+      "why": "The two losses have different shapes. Both support a quadratic lower bound with coefficient one quarter at every center.",
+      "position": "Supporting slopes",
+      "proof_idea": "Finiteness proves properness. Nonnegativity of the gap proves support.",
+      "lean_notes": "The support condition tests the whole real line.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quartic_uniform"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quartic_origin",
+      "title": "An estimate at zero",
+      "chapter": "online-quartic-witness",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At zero the first loss permits the coefficient seven eighths for all targets up to five quarters.",
+      "math": "D_0(0,y)\\ge\\tfrac7{16}y^2\\quad(y\\le\\tfrac54)",
+      "intuition": "Insert zero into the factored gap and bound the distance from two.",
+      "why": "Seven eighths works as a curvature coefficient for the first loss at zero. At one, the same coefficient fails for a target only one quarter away.",
+      "position": "An estimate at zero",
+      "proof_idea": "Insert zero into the factored gap and bound the distance from two.",
+      "lean_notes": "There is no lower restriction on the target in this estimate.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.first_loss_remainder"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quartic_selected",
+      "title": "A valid selection",
+      "chapter": "online-quartic-witness",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The chosen coefficient is positive and works for every target in the interval at each real center.",
+      "math": "D_i(x,y)\\ge\\tfrac12 a_i(x)(x-y)^2",
+      "intuition": "Separate the exceptional inputs from the uniform case.",
+      "why": "Seven eighths works as a curvature coefficient for the first loss at zero. At one, the same coefficient fails for a target only one quarter away.",
+      "position": "A valid selection",
+      "proof_idea": "Separate the exceptional inputs from the uniform case.",
+      "lean_notes": "Each fixed selection must handle every target in the interval.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quarticLocal",
+        "BanditRL.OnlineLearning.Leader.quartic_origin",
+        "BanditRL.OnlineLearning.Leader.quartic_uniform"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quartic_not_uniform",
+      "title": "A failed transfer",
+      "chapter": "online-quartic-witness",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The coefficient selected at zero fails at center one for the same loss.",
+      "math": "D_0(1,\\tfrac54)<\\tfrac7{16}(\\tfrac14)^2",
+      "intuition": "Evaluate the two sides at the right endpoint.",
+      "why": "Seven eighths works as a curvature coefficient for the first loss at zero. At one, the same coefficient fails for a target only one quarter away.",
+      "position": "A failed transfer",
+      "proof_idea": "Evaluate the two sides at the right endpoint.",
+      "lean_notes": "This tests carrying the old value to one. The selection rule itself uses one quarter there.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quarticPair",
+        "BanditRL.OnlineLearning.Leader.quarticFeedback",
+        "BanditRL.OnlineLearning.Leader.quarticLocal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.quartic_initial_cost",
+      "title": "The initial penalty",
+      "chapter": "online-quartic-witness",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The minimum penalty on the interval is zero and is attained.",
+      "math": "\\min_{z\\in V}\\tfrac18 z^2=0",
+      "intuition": "Test zero for feasibility and bound all squares below by zero.",
+      "why": "Seven eighths works as a curvature coefficient for the first loss at zero. At one, the same coefficient fails for a target only one quarter away.",
+      "position": "The initial penalty",
+      "proof_idea": "Test zero for feasibility and bound all squares below by zero.",
+      "lean_notes": "This conclusion depends only on the penalty and interval.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.direct_prefix_formula",
+      "title": "Original prefix",
+      "chapter": "online-direct-path",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The original prefix at one plus d is a constant plus two nonnegative powers of the displacement d.",
+      "math": "8F(1+d)=-2+2d^2+d^4",
+      "intuition": "Add the penalty to the quartic and expand around one.",
+      "why": "After a single observation the original objective selects one. The model objective selects eight ninths. Both objectives strictly prefer their own point.",
+      "position": "Original prefix",
+      "proof_idea": "Add the penalty to the quartic and expand around one.",
+      "lean_notes": "The equality holds for every real input.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quarticPair"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.direct_pair_play",
+      "title": "A valid original run",
+      "chapter": "online-direct-path",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The first two natural numbers, read in the real line, give legal decisions for the original losses.",
+      "math": "x_0=0,\\qquad x_1=1",
+      "intuition": "At zero check the empty history. At one apply the original prefix identity.",
+      "why": "After a single observation the original objective selects one. The model objective selects eight ninths. Both objectives strictly prefer their own point.",
+      "position": "A valid original run",
+      "proof_idea": "At zero check the empty history. At one apply the original prefix identity.",
+      "lean_notes": "Only these two decisions enter the claim.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.direct_prefix_formula",
+        "BanditRL.OnlineLearning.Leader.play"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.model_prefix_formula",
+      "title": "Model prefix",
+      "chapter": "online-direct-path",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The model prefix has a different center after completing the square.",
+      "math": "M(z)=-\\tfrac49+\\tfrac9{16}(z-\\tfrac89)^2",
+      "intuition": "Substitute the feedback at zero and combine the quadratic terms.",
+      "why": "After a single observation the original objective selects one. The model objective selects eight ninths. Both objectives strictly prefer their own point.",
+      "position": "Model prefix",
+      "proof_idea": "Substitute the feedback at zero and combine the quadratic terms.",
+      "lean_notes": "Adding a constant to the model would preserve its minimizer.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quarticFeedback",
+        "BanditRL.OnlineLearning.Leader.quarticLocal"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.different_second_decisions",
+      "title": "Strict separation",
+      "chapter": "online-direct-path",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "One minimizes the original prefix and eight ninths minimizes the model prefix. Both inequalities are strict when the points are swapped.",
+      "math": "F(1)<F(\\tfrac89),\\quad M(\\tfrac89)<M(1)",
+      "intuition": "Use the exact formulas for both objectives and the feasibility of both points.",
+      "why": "After a single observation the original objective selects one. The model objective selects eight ninths. Both objectives strictly prefer their own point.",
+      "position": "Strict separation",
+      "proof_idea": "Use the exact formulas for both objectives and the feasibility of both points.",
+      "lean_notes": "Both evaluations use the same two feasible candidates.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.direct_prefix_formula",
+        "BanditRL.OnlineLearning.Leader.model_prefix_formula"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.direct_pair_regret",
+      "title": "Regret at the original predictions",
+      "chapter": "online-direct-charge",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The original run incurs regret seven eighths against zero.",
+      "math": "R=\\tfrac78",
+      "intuition": "Only the second loss contributes a nonzero difference.",
+      "why": "On the original-loss path the regret exceeds the proposed charge by 53/792. On the model path it falls below its own charge by 1/44. This tests one possible reading of the remark.",
+      "position": "Regret at the original predictions",
+      "proof_idea": "Only the second loss contributes a nonzero difference.",
+      "lean_notes": "The comparator is fixed across rounds.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quarticPair"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.direct_pair_charge",
+      "title": "Cost at the original predictions",
+      "chapter": "online-direct-charge",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The two charges add up to 80/99.",
+      "math": "B=\\tfrac{80}{99}",
+      "intuition": "Square the two observed slopes and divide by the updated denominators, including the factor one half.",
+      "why": "On the original-loss path the regret exceeds the proposed charge by 53/792. On the model path it falls below its own charge by 1/44. This tests one possible reading of the remark.",
+      "position": "Cost at the original predictions",
+      "proof_idea": "Square the two observed slopes and divide by the updated denominators, including the factor one half.",
+      "lean_notes": "The denominator includes the current increment.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.scalarInverseCharge",
+        "BanditRL.OnlineLearning.Leader.quarticLocal",
+        "BanditRL.OnlineLearning.Leader.quarticFeedback"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.direct_pair_obstruction",
+      "title": "Obstruction to unrestricted reuse",
+      "chapter": "online-direct-charge",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The original predictions minimize the required prefixes and all selected coefficients are legal. The resulting charge is too small.",
+      "math": "R>\\psi(0)-\\min\\psi+B",
+      "intuition": "Combine interval feasibility, proper losses, global supports, local quadratic bounds and the two numerical evaluations.",
+      "why": "On the original-loss path the regret exceeds the proposed charge by 53/792. On the model path it falls below its own charge by 1/44. This tests one possible reading of the remark.",
+      "position": "Obstruction to unrestricted reuse",
+      "proof_idea": "Combine interval feasibility, proper losses, global supports, local quadratic bounds and the two numerical evaluations.",
+      "lean_notes": "This conclusion tests one explicit universal reading of the remark.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.quartic_initial_cost",
+        "BanditRL.OnlineLearning.Leader.direct_pair_play",
+        "BanditRL.OnlineLearning.Leader.quartic_supports",
+        "BanditRL.OnlineLearning.Leader.quartic_selected",
+        "BanditRL.OnlineLearning.Leader.direct_pair_regret",
+        "BanditRL.OnlineLearning.Leader.direct_pair_charge"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.model_pair_check",
+      "title": "The model path still satisfies the bound",
+      "chapter": "online-direct-charge",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The centered models give a valid path with predictions zero and eight ninths. Its regret lies below its own charge.",
+      "math": "R'=\\tfrac{62}{81}<\\tfrac{2809}{3564}=B'",
+      "intuition": "Use the model minimizer and recompute the second slope at that point.",
+      "why": "On the original-loss path the regret exceeds the proposed charge by 53/792. On the model path it falls below its own charge by 1/44. This tests one possible reading of the remark.",
+      "position": "The model path still satisfies the bound",
+      "proof_idea": "Use the model minimizer and recompute the second slope at that point.",
+      "lean_notes": "This checks the bound in (7.11) for FTRL run on the centered models.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.different_second_decisions",
+        "BanditRL.OnlineLearning.Leader.scalarInverseCharge",
+        "BanditRL.OnlineLearning.Leader.quarticFeedback",
+        "BanditRL.OnlineLearning.Leader.quarticLocal"
+      ]
     }
   ]
 }

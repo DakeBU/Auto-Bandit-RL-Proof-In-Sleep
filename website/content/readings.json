@@ -201959,6 +201959,898 @@
           "sections": "The stability estimate"
         }
       ]
+    },
+    {
+      "slug": "online-quartic-remainder",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A two-round test of Remark 7.28 on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "fᵢ",
+          "meaning": "Loss at index i, starting at zero."
+        },
+        {
+          "term": "gᵢ(x)",
+          "meaning": "Slope of the tangent at the center x."
+        },
+        {
+          "term": "Dᵢ(x,y)",
+          "meaning": "Loss at y minus the value of the tangent from x at y."
+        },
+        {
+          "term": "a",
+          "meaning": "The coefficient of half the squared displacement."
+        }
+      ],
+      "algorithm": {
+        "title": "Subtract a line before comparing curvatures",
+        "kind": "Two losses on the line",
+        "steps": [
+          {
+            "title": "Choose the slope",
+            "detail": "The first loss contains the fourth power of the distance from one.",
+            "math": "g_0(x)=\\tfrac12(x-1)^3+\\tfrac x4-\\tfrac12",
+            "fallback": "The cubic term comes from differentiating that fourth power."
+          },
+          {
+            "title": "Use the later slope",
+            "detail": "The remaining losses share a derivative.",
+            "math": "g_i(x)=1+\\tfrac14(x-1)\\quad(i>0)",
+            "fallback": "The derivative increases by one quarter for each unit of displacement."
+          },
+          {
+            "title": "Measure the gap",
+            "detail": "Use one center for the slope and the value.",
+            "math": "D_i(x,y)=f_i(y)-f_i(x)-g_i(x)(y-x)",
+            "fallback": "A nonnegative gap for every target proves global support."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.first_loss_remainder",
+        "BanditRL.OnlineLearning.Leader.second_loss_remainder",
+        "BanditRL.OnlineLearning.Leader.quartic_uniform",
+        "BanditRL.OnlineLearning.Leader.quartic_supports"
+      ],
+      "source_theorems": [
+        {
+          "label": "First remainder",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "8D_0(x,y)=(y-x)^2 H",
+          "fallback": "The first tangent gap factors into a squared displacement times H/8, where H equals (y+x−2)² + 2(x−1)² + 1.",
+          "plain": "The first tangent gap factors into a squared displacement times H/8, where H equals (y+x−2)² + 2(x−1)² + 1.",
+          "relationship": "Expand around x and collect powers of the displacement.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time zero the loss at z is ((z−1)⁴+z²)/8−z/2. At every later time it is z+(z−1)²/8. All losses are finite on the real line.",
+            "assumptions": "Take arbitrary real x and y.",
+            "parameters": "Use index zero.",
+            "guarantee": "The first tangent gap factors into a squared displacement times H/8, where H equals (y+x−2)² + 2(x−1)² + 1.",
+            "evaluation": "How much of the gap above the tangent can be guaranteed independently of the center?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This equality is global."
+          }
+        },
+        {
+          "label": "Later remainders",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "8D_i(x,y)=(y-x)^2",
+          "fallback": "Every later loss has the same exact quadratic remainder.",
+          "plain": "Every later loss has the same exact quadratic remainder.",
+          "relationship": "The affine part disappears when subtracting the line.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time zero the loss at z is ((z−1)⁴+z²)/8−z/2. At every later time it is z+(z−1)²/8. All losses are finite on the real line.",
+            "assumptions": "Take any real center and target.",
+            "parameters": "Use a positive index.",
+            "guarantee": "Every later loss has the same exact quadratic remainder.",
+            "evaluation": "How much of the gap above the tangent can be guaranteed independently of the center?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The first loss has its own identity."
+          }
+        },
+        {
+          "label": "A common coefficient",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "D_i(x,y)\\ge\\tfrac12\\cdot\\tfrac14(y-x)^2",
+          "fallback": "One quarter works at every center for every loss.",
+          "plain": "One quarter works at every center for every loss.",
+          "relationship": "Drop the two extra squares in the first remainder.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time zero the loss at z is ((z−1)⁴+z²)/8−z/2. At every later time it is z+(z−1)²/8. All losses are finite on the real line.",
+            "assumptions": "Take arbitrary real x and y.",
+            "parameters": "Allow any nonnegative integer index.",
+            "guarantee": "One quarter works at every center for every loss.",
+            "evaluation": "How much of the gap above the tangent can be guaranteed independently of the center?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate also holds at zero displacement."
+          }
+        },
+        {
+          "label": "Supporting slopes",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "g_i(x)\\in\\partial f_i(x)\\quad(x\\in\\mathbb R)",
+          "fallback": "Each loss is proper and its indicated slope supports it at every real point.",
+          "plain": "Each loss is proper and its indicated slope supports it at every real point.",
+          "relationship": "Finiteness proves properness. Nonnegativity of the gap proves support.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At time zero the loss at z is ((z−1)⁴+z²)/8−z/2. At every later time it is z+(z−1)²/8. All losses are finite on the real line.",
+            "assumptions": "Read the real losses as extended real functions.",
+            "parameters": "Choose any index.",
+            "guarantee": "Each loss is proper and its indicated slope supports it at every real point.",
+            "evaluation": "How much of the gap above the tangent can be guaranteed independently of the center?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The support condition tests the whole real line."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Move from zero to one",
+        "intro": "All the values are rational. Compare the first tangent with the next one at the same two points.",
+        "steps": [
+          {
+            "title": "Evaluate the first endpoints",
+            "detail": "The loss decreases by one half.",
+            "math": "f_0(0)=\\tfrac18,\\qquad f_0(1)=-\\tfrac38",
+            "fallback": "The value falls as the coordinate increases."
+          },
+          {
+            "title": "Subtract the tangent value at one",
+            "detail": "At zero the first slope is minus one.",
+            "math": "D_0(0,1)=-\\tfrac12+1=\\tfrac12",
+            "fallback": "The tangent underestimates the loss by one half."
+          },
+          {
+            "title": "Compare the next gap",
+            "detail": "The second loss starts at one eighth and ends at one.",
+            "math": "D_1(0,1)=\\tfrac78-\\tfrac34=\\tfrac18",
+            "fallback": "This time there is no surplus over the uniform lower bound."
+          }
+        ],
+        "takeaway": "The first loss has extra curvature at some centers. A single common estimate discards that extra information.",
+        "boundary": "A large remainder for one target alone cannot establish a valid coefficient for every feasible target."
+      },
+      "proof_bridge": {
+        "title": "Factor out the squared displacement",
+        "summary": "Expand each loss exactly. The first gap has two additional squares after taking out the common factor.",
+        "steps": [
+          {
+            "title": "Factor the quartic gap",
+            "detail": "Let H be the sum of (y+x−2)², twice (x−1)² and one.",
+            "math": "8D_0=(y-x)^2 H",
+            "fallback": "Both additional terms are nonnegative."
+          },
+          {
+            "title": "Check the later gap",
+            "detail": "The linear term cancels in the tangent subtraction.",
+            "math": "8D_i=(y-x)^2\\quad(i>0)",
+            "fallback": "This is an exact identity for every pair of real inputs."
+          },
+          {
+            "title": "Read the support",
+            "detail": "Keep just the common lower bound.",
+            "math": "D_i(x,y)\\ge\\tfrac18(y-x)^2\\ge0",
+            "fallback": "The tangent is below the loss on the whole line."
+          }
+        ],
+        "boundary": "These estimates concern the losses themselves. The update rule still needs to specify how to use a local coefficient."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "sections": "The regularized leader identity in Lemma 7.1"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "Curvature and the stability estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-quartic-witness",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A two-round test of Remark 7.28 on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "Closed interval from −1 to 5/4."
+        },
+        {
+          "term": "Dᵢ(x,y)",
+          "meaning": "Gap between the loss at y and the line tangent at x."
+        },
+        {
+          "term": "aᵢ(x)",
+          "meaning": "Seven eighths for the first loss at zero, one quarter in all other cases."
+        },
+        {
+          "term": "ψ",
+          "meaning": "The fixed penalty z²/8."
+        }
+      ],
+      "algorithm": {
+        "title": "Check one coefficient against all targets",
+        "kind": "Local and uniform curvature",
+        "steps": [
+          {
+            "title": "Start at the origin",
+            "detail": "Every target in the interval is at least three quarters below two.",
+            "math": "y\\le\\tfrac54\\ \\Longrightarrow\\ (y-2)^2\\ge\\tfrac9{16}",
+            "fallback": "Since y is at most five quarters, the distance from y to two is at least three quarters."
+          },
+          {
+            "title": "Use the quartic factorization",
+            "detail": "At zero the multiplier includes an additional three.",
+            "math": "8D_0(0,y)=y^2((y-2)^2+3)",
+            "fallback": "Its factor in parentheses is at least fifty-seven sixteenths."
+          },
+          {
+            "title": "Select the coefficient",
+            "detail": "Lower the multiplier from fifty-seven sixteenths to seven halves.",
+            "math": "D_0(0,y)\\ge\\tfrac7{16}y^2",
+            "fallback": "This gives one number that works for the entire interval."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.quartic_origin",
+        "BanditRL.OnlineLearning.Leader.quartic_selected",
+        "BanditRL.OnlineLearning.Leader.quartic_not_uniform",
+        "BanditRL.OnlineLearning.Leader.quartic_initial_cost"
+      ],
+      "source_theorems": [
+        {
+          "label": "An estimate at zero",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "D_0(0,y)\\ge\\tfrac7{16}y^2\\quad(y\\le\\tfrac54)",
+          "fallback": "At zero the first loss permits the coefficient seven eighths for all targets up to five quarters.",
+          "plain": "At zero the first loss permits the coefficient seven eighths for all targets up to five quarters.",
+          "relationship": "Insert zero into the factored gap and bound the distance from two.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the first loss ((z−1)⁴+z²)/8−z/2 and later losses z+(z−1)²/8. Restrict predictions and targets to the interval from −1 to 5/4.",
+            "assumptions": "Use the first loss at zero.",
+            "parameters": "The target is at most five quarters.",
+            "guarantee": "At zero the first loss permits the coefficient seven eighths for all targets up to five quarters.",
+            "evaluation": "Does a coefficient verified for every target at zero still work when the center moves to one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "There is no lower restriction on the target in this estimate."
+          }
+        },
+        {
+          "label": "A valid selection",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "D_i(x,y)\\ge\\tfrac12 a_i(x)(x-y)^2",
+          "fallback": "The chosen coefficient is positive and works for every target in the interval at each real center.",
+          "plain": "The chosen coefficient is positive and works for every target in the interval at each real center.",
+          "relationship": "Separate the exceptional inputs from the uniform case.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the first loss ((z−1)⁴+z²)/8−z/2 and later losses z+(z−1)²/8. Restrict predictions and targets to the interval from −1 to 5/4.",
+            "assumptions": "Take any index and real center.",
+            "parameters": "The target lies in the closed interval.",
+            "guarantee": "The chosen coefficient is positive and works for every target in the interval at each real center.",
+            "evaluation": "Does a coefficient verified for every target at zero still work when the center moves to one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Each fixed selection must handle every target in the interval."
+          }
+        },
+        {
+          "label": "A failed transfer",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "D_0(1,\\tfrac54)<\\tfrac7{16}(\\tfrac14)^2",
+          "fallback": "The coefficient selected at zero fails at center one for the same loss.",
+          "plain": "The coefficient selected at zero fails at center one for the same loss.",
+          "relationship": "Evaluate the two sides at the right endpoint.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the first loss ((z−1)⁴+z²)/8−z/2 and later losses z+(z−1)²/8. Restrict predictions and targets to the interval from −1 to 5/4.",
+            "assumptions": "Keep the first loss fixed.",
+            "parameters": "Use center one and target five quarters.",
+            "guarantee": "The coefficient selected at zero fails at center one for the same loss.",
+            "evaluation": "Does a coefficient verified for every target at zero still work when the center moves to one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This tests carrying the old value to one. The selection rule itself uses one quarter there."
+          }
+        },
+        {
+          "label": "The initial penalty",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "\\min_{z\\in V}\\tfrac18 z^2=0",
+          "fallback": "The minimum penalty on the interval is zero and is attained.",
+          "plain": "The minimum penalty on the interval is zero and is attained.",
+          "relationship": "Test zero for feasibility and bound all squares below by zero.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the first loss ((z−1)⁴+z²)/8−z/2 and later losses z+(z−1)²/8. Restrict predictions and targets to the interval from −1 to 5/4.",
+            "assumptions": "Use the closed interval from −1 to 5/4.",
+            "parameters": "Use the penalty z²/8.",
+            "guarantee": "The minimum penalty on the interval is zero and is attained.",
+            "evaluation": "Does a coefficient verified for every target at zero still work when the center moves to one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conclusion depends only on the penalty and interval."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Try to use seven eighths from a new center",
+        "intro": "Fix the first loss. Change the center to one and evaluate the tangent at the right endpoint.",
+        "steps": [
+          {
+            "title": "Compute the new multiplier",
+            "detail": "The square involving the center minus one vanishes.",
+            "math": "(1+\\tfrac54-2)^2+1=\\tfrac{17}{16}",
+            "fallback": "The extra curvature has dropped."
+          },
+          {
+            "title": "Calculate the gap",
+            "detail": "The displacement is one quarter.",
+            "math": "D_0(1,\\tfrac54)=\\tfrac{17}{2048}",
+            "fallback": "This value uses the tangent at one."
+          },
+          {
+            "title": "Compare with the old demand",
+            "detail": "The old coefficient asks for a larger gap.",
+            "math": "D_0(1,\\tfrac54)-\\tfrac7{16}(\\tfrac14)^2=-\\tfrac{39}{2048}",
+            "fallback": "The old coefficient fails at the new center."
+          }
+        ],
+        "takeaway": "Uniformity over the target leaves the center fixed. Moving that center creates a different condition.",
+        "boundary": "The first loss remains strongly convex with coefficient one quarter on the whole line."
+      },
+      "proof_bridge": {
+        "title": "Separate the coefficient rule from the penalty",
+        "summary": "Select the exceptional value only at the first index and the origin. The starting point for the learner is fixed by the penalty.",
+        "steps": [
+          {
+            "title": "Treat the exceptional inputs",
+            "detail": "The larger value has already passed every target test.",
+            "math": "a_0(0)=\\tfrac78",
+            "fallback": "This selection depends on both the index and the point."
+          },
+          {
+            "title": "Use the uniform estimate elsewhere",
+            "detail": "All other centers and rounds use one quarter.",
+            "math": "D_i(x,y)\\ge\\tfrac18(x-y)^2",
+            "fallback": "The smaller number is valid even outside the interval."
+          },
+          {
+            "title": "Locate the first decision",
+            "detail": "Zero is feasible and the penalty is nonnegative.",
+            "math": "0=\\psi(0)=\\min_{z\\in V}\\psi(z)",
+            "fallback": "With comparator zero the penalty difference also vanishes."
+          }
+        ],
+        "boundary": "This example tests one explicit selection rule. A different rule can produce a different bound."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "sections": "The regularized leader identity in Lemma 7.1"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "Curvature and the stability estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-direct-path",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A two-round test of Remark 7.28 on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "f₀",
+          "meaning": "First loss, given by ((z−1)⁴+z²)/8−z/2."
+        },
+        {
+          "term": "F",
+          "meaning": "Penalty plus the first loss."
+        },
+        {
+          "term": "M",
+          "meaning": "Penalty plus the linear score and the local quadratic term at zero."
+        },
+        {
+          "term": "z",
+          "meaning": "A candidate in the interval."
+        }
+      ],
+      "algorithm": {
+        "title": "Minimize one prefix at a time",
+        "kind": "Two different leaders",
+        "steps": [
+          {
+            "title": "Start with an empty history",
+            "detail": "Zero minimizes the positive quadratic penalty.",
+            "math": "x_0=0",
+            "fallback": "Only one observation will enter the next objective."
+          },
+          {
+            "title": "Record the feedback",
+            "detail": "The first slope is minus one and the selected coefficient is seven eighths.",
+            "math": "g_0(0)=-1,\\quad a_0(0)=\\tfrac78",
+            "fallback": "Both runs observe the same point."
+          },
+          {
+            "title": "Write the alternative objective",
+            "detail": "The model uses half the local coefficient and the squared displacement from zero.",
+            "math": "M(z)=\\tfrac18z^2-z+\\tfrac7{16}z^2",
+            "fallback": "Its minimum need not agree with that of the penalty plus the original loss."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.direct_prefix_formula",
+        "BanditRL.OnlineLearning.Leader.direct_pair_play",
+        "BanditRL.OnlineLearning.Leader.model_prefix_formula",
+        "BanditRL.OnlineLearning.Leader.different_second_decisions"
+      ],
+      "source_theorems": [
+        {
+          "label": "Original prefix",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "8F(1+d)=-2+2d^2+d^4",
+          "fallback": "The original prefix at one plus d is a constant plus two nonnegative powers of the displacement d.",
+          "plain": "The original prefix at one plus d is a constant plus two nonnegative powers of the displacement d.",
+          "relationship": "Add the penalty to the quartic and expand around one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Minimize the penalty z²/8 plus either the original past loss or its centered model on the closed interval from −1 to 5/4. Both runs start at zero.",
+            "assumptions": "Use the fixed penalty and the first loss.",
+            "parameters": "The index starts at zero.",
+            "guarantee": "The original prefix at one plus d is a constant plus two nonnegative powers of the displacement d.",
+            "evaluation": "Can the original and model predictions be interchanged at the second round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The equality holds for every real input."
+          }
+        },
+        {
+          "label": "A valid original run",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "x_0=0,\\qquad x_1=1",
+          "fallback": "The first two natural numbers, read in the real line, give legal decisions for the original losses.",
+          "plain": "The first two natural numbers, read in the real line, give legal decisions for the original losses.",
+          "relationship": "At zero check the empty history. At one apply the original prefix identity.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Minimize the penalty z²/8 plus either the original past loss or its centered model on the closed interval from −1 to 5/4. Both runs start at zero.",
+            "assumptions": "Use the closed interval and a fixed penalty.",
+            "parameters": "Set the horizon to two.",
+            "guarantee": "The first two natural numbers, read in the real line, give legal decisions for the original losses.",
+            "evaluation": "Can the original and model predictions be interchanged at the second round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only these two decisions enter the claim."
+          }
+        },
+        {
+          "label": "Model prefix",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "M(z)=-\\tfrac49+\\tfrac9{16}(z-\\tfrac89)^2",
+          "fallback": "The model prefix has a different center after completing the square.",
+          "plain": "The model prefix has a different center after completing the square.",
+          "relationship": "Substitute the feedback at zero and combine the quadratic terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Minimize the penalty z²/8 plus either the original past loss or its centered model on the closed interval from −1 to 5/4. Both runs start at zero.",
+            "assumptions": "Use the quadratic model at zero.",
+            "parameters": "The selected coefficient is seven eighths.",
+            "guarantee": "The model prefix has a different center after completing the square.",
+            "evaluation": "Can the original and model predictions be interchanged at the second round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Adding a constant to the model would preserve its minimizer."
+          }
+        },
+        {
+          "label": "Strict separation",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "F(1)<F(\\tfrac89),\\quad M(\\tfrac89)<M(1)",
+          "fallback": "One minimizes the original prefix and eight ninths minimizes the model prefix. Both inequalities are strict when the points are swapped.",
+          "plain": "One minimizes the original prefix and eight ninths minimizes the model prefix. Both inequalities are strict when the points are swapped.",
+          "relationship": "Use the exact formulas for both objectives and the feasibility of both points.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Minimize the penalty z²/8 plus either the original past loss or its centered model on the closed interval from −1 to 5/4. Both runs start at zero.",
+            "assumptions": "Minimize both objectives on the same interval.",
+            "parameters": "Use only the first observation.",
+            "guarantee": "One minimizes the original prefix and eight ninths minimizes the model prefix. Both inequalities are strict when the points are swapped.",
+            "evaluation": "Can the original and model predictions be interchanged at the second round?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both evaluations use the same two feasible candidates."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Swap the two candidates",
+        "intro": "The distance between the second predictions is one ninth. Measure how much each objective increases at the other point.",
+        "steps": [
+          {
+            "title": "Test the original objective",
+            "detail": "Both nonconstant terms are positive at eight ninths.",
+            "math": "F(\\tfrac89)-F(1)=\\tfrac1{324}+\\tfrac1{52488}",
+            "fallback": "The fourth power adds a small positive cost."
+          },
+          {
+            "title": "Test the model",
+            "detail": "The cost increase depends only on the square of the displacement.",
+            "math": "M(1)-M(\\tfrac89)=\\tfrac1{144}",
+            "fallback": "The opposite substitution also increases the objective."
+          },
+          {
+            "title": "Check feasibility",
+            "detail": "Both candidates are available to each learner.",
+            "math": "-1<\\tfrac89<1<\\tfrac54",
+            "fallback": "A constraint cannot account for the difference."
+          }
+        ],
+        "takeaway": "The local model keeps the first slope but changes the objective that determines the next point.",
+        "boundary": "There are two decisions. Extending the sequence by natural numbers imposes no condition on a third entry."
+      },
+      "proof_bridge": {
+        "title": "Complete the squares",
+        "summary": "In each prefix objective isolate the constant minimum and leave only nonnegative terms.",
+        "steps": [
+          {
+            "title": "Rewrite the original objective",
+            "detail": "Set the displacement from one to d.",
+            "math": "F(1+d)=-\\tfrac14+\\tfrac14d^2+\\tfrac18d^4",
+            "fallback": "At one both powers vanish."
+          },
+          {
+            "title": "Rewrite the model",
+            "detail": "Complete the square around eight ninths.",
+            "math": "M(z)=-\\tfrac49+\\tfrac9{16}(z-\\tfrac89)^2",
+            "fallback": "The model has its minimum at eight ninths."
+          },
+          {
+            "title": "Restore the time order",
+            "detail": "The second choice uses the first observation only.",
+            "math": "x_1=1,\\qquad x'_1=\\tfrac89",
+            "fallback": "The second loss is still unknown."
+          }
+        ],
+        "boundary": "A difference in predictions alone says nothing about whether either regret exceeds a proposed bound."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "sections": "The regularized leader identity in Lemma 7.1"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "Curvature and the stability estimate"
+        }
+      ]
+    },
+    {
+      "slug": "online-direct-charge",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "A two-round test of Remark 7.28 on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "R",
+          "meaning": "Sum of the original loss differences against zero on the path under study."
+        },
+        {
+          "term": "S",
+          "meaning": "Positive scalar obtained by adding the coefficients through the current round to one quarter."
+        },
+        {
+          "term": "B",
+          "meaning": "Half the sum of the squared observed slopes divided by their respective S values."
+        },
+        {
+          "term": "x′",
+          "meaning": "Predictions made using centered models."
+        }
+      ],
+      "algorithm": {
+        "title": "Evaluate each path using its own observations",
+        "kind": "A two-round test of Remark 7.28",
+        "steps": [
+          {
+            "title": "Compare against zero",
+            "detail": "The comparator attains the minimum penalty.",
+            "math": "\\psi(0)-\\min\\psi=0",
+            "fallback": "There is no initial term left to add to the bound."
+          },
+          {
+            "title": "Include the current coefficient",
+            "detail": "The first and second denominators are the same on the two paths.",
+            "math": "S_1=\\tfrac98,\\qquad S_2=\\tfrac{11}8",
+            "fallback": "The second coefficient is one quarter on both paths."
+          },
+          {
+            "title": "Recompute the slopes",
+            "detail": "The second slope depends on the second prediction.",
+            "math": "B=\\tfrac12(g_0^2/S_1+g_1^2/S_2)",
+            "fallback": "Evaluate the derivative of the same second loss at each run’s own prediction."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.direct_pair_regret",
+        "BanditRL.OnlineLearning.Leader.direct_pair_charge",
+        "BanditRL.OnlineLearning.Leader.direct_pair_obstruction",
+        "BanditRL.OnlineLearning.Leader.model_pair_check"
+      ],
+      "source_theorems": [
+        {
+          "label": "Regret at the original predictions",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "R=\\tfrac78",
+          "fallback": "The original run incurs regret seven eighths against zero.",
+          "plain": "The original run incurs regret seven eighths against zero.",
+          "relationship": "Only the second loss contributes a nonzero difference.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare with zero on the interval from −1 to 5/4. Use the penalty z²/8, first loss ((z−1)⁴+z²)/8−z/2 and second loss z+(z−1)²/8. Select seven eighths for the first loss at zero and one quarter otherwise.",
+            "assumptions": "Take predictions zero and one.",
+            "parameters": "Compare against zero at horizon two.",
+            "guarantee": "The original run incurs regret seven eighths against zero.",
+            "evaluation": "Does the proposed bound hold for every legal selection of local coefficients on the original-loss path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The comparator is fixed across rounds."
+          }
+        },
+        {
+          "label": "Cost at the original predictions",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "B=\\tfrac{80}{99}",
+          "fallback": "The two charges add up to 80/99.",
+          "plain": "The two charges add up to 80/99.",
+          "relationship": "Square the two observed slopes and divide by the updated denominators, including the factor one half.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare with zero on the interval from −1 to 5/4. Use the penalty z²/8, first loss ((z−1)⁴+z²)/8−z/2 and second loss z+(z−1)²/8. Select seven eighths for the first loss at zero and one quarter otherwise.",
+            "assumptions": "Use the feedback on the original predictions.",
+            "parameters": "The initial scalar is one quarter.",
+            "guarantee": "The two charges add up to 80/99.",
+            "evaluation": "Does the proposed bound hold for every legal selection of local coefficients on the original-loss path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The denominator includes the current increment."
+          }
+        },
+        {
+          "label": "Obstruction to unrestricted reuse",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "R>\\psi(0)-\\min\\psi+B",
+          "fallback": "The original predictions minimize the required prefixes and all selected coefficients are legal. The resulting charge is too small.",
+          "plain": "The original predictions minimize the required prefixes and all selected coefficients are legal. The resulting charge is too small.",
+          "relationship": "Combine interval feasibility, proper losses, global supports, local quadratic bounds and the two numerical evaluations.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare with zero on the interval from −1 to 5/4. Use the penalty z²/8, first loss ((z−1)⁴+z²)/8−z/2 and second loss z+(z−1)²/8. Select seven eighths for the first loss at zero and one quarter otherwise.",
+            "assumptions": "Use the specified interval, losses, penalty and selection.",
+            "parameters": "Two rounds suffice and the comparator is zero.",
+            "guarantee": "The original predictions minimize the required prefixes and all selected coefficients are legal. The resulting charge is too small.",
+            "evaluation": "Does the proposed bound hold for every legal selection of local coefficients on the original-loss path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This conclusion tests one explicit universal reading of the remark."
+          }
+        },
+        {
+          "label": "The model path still satisfies the bound",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "R'=\\tfrac{62}{81}<\\tfrac{2809}{3564}=B'",
+          "fallback": "The centered models give a valid path with predictions zero and eight ninths. Its regret lies below its own charge.",
+          "plain": "The centered models give a valid path with predictions zero and eight ninths. Its regret lies below its own charge.",
+          "relationship": "Use the model minimizer and recompute the second slope at that point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Compare with zero on the interval from −1 to 5/4. Use the penalty z²/8, first loss ((z−1)⁴+z²)/8−z/2 and second loss z+(z−1)²/8. Select seven eighths for the first loss at zero and one quarter otherwise.",
+            "assumptions": "Use the models built from their own feedback.",
+            "parameters": "Keep the interval, two losses and comparator fixed.",
+            "guarantee": "The centered models give a valid path with predictions zero and eight ninths. Its regret lies below its own charge.",
+            "evaluation": "Does the proposed bound hold for every legal selection of local coefficients on the original-loss path?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This checks the bound in (7.11) for FTRL run on the centered models."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Observe the second point on each path",
+        "intro": "Both first predictions coincide with the comparator. All regret comes from the second observation.",
+        "steps": [
+          {
+            "title": "Evaluate the original path",
+            "detail": "At one the second slope is one.",
+            "math": "R=1-\\tfrac18=\\tfrac78",
+            "fallback": "The second loss at zero is one eighth."
+          },
+          {
+            "title": "Evaluate the model path",
+            "detail": "At eight ninths the slope is thirty-five thirty-sixths.",
+            "math": "R'=\\tfrac89+\\tfrac1{648}-\\tfrac18=\\tfrac{62}{81}",
+            "fallback": "The loss is evaluated on the new path."
+          },
+          {
+            "title": "Use the model feedback",
+            "detail": "The second charge now includes a smaller squared slope.",
+            "math": "B'=\\tfrac49+\\tfrac4{11}(\\tfrac{35}{36})^2=\\tfrac{2809}{3564}",
+            "fallback": "The margin in favor of the model bound is one forty-fourth."
+          }
+        ],
+        "takeaway": "The estimate for centered models remains valid in the same example that defeats unrestricted reuse on the original losses.",
+        "boundary": "Taking one quarter in both rounds gives the larger charge 5/3 on the original path. This example leaves other selection rules open."
+      },
+      "proof_bridge": {
+        "title": "Test the quantifier on the coefficients",
+        "summary": "Each selected coefficient is legal at its own center for every feasible target. Suppose an extension allowed every such selection when minimizing the original losses.",
+        "steps": [
+          {
+            "title": "Check the hypotheses",
+            "detail": "For the two actual predictions use the indicated coefficients.",
+            "math": "(x_0,a_0)=(0,\\tfrac78),\\quad(x_1,a_1)=(1,\\tfrac14)",
+            "fallback": "Both tangents are global and the quadratic lower bounds hold throughout the interval."
+          },
+          {
+            "title": "Compute the proposed charge",
+            "detail": "The two slopes have unit magnitude.",
+            "math": "B=\\tfrac12(\\tfrac89+\\tfrac8{11})=\\tfrac{80}{99}",
+            "fallback": "Each denominator already includes the current coefficient."
+          },
+          {
+            "title": "Subtract the bound",
+            "detail": "The difference has positive sign.",
+            "math": "R-B=\\tfrac78-\\tfrac{80}{99}=\\tfrac{53}{792}",
+            "fallback": "A single legal choice disproves a claim about every selection."
+          }
+        ],
+        "boundary": "Remark 7.28 proposes an extension without specifying a selection rule. This calculation only rules out unrestricted reuse of pointwise choices on the original-loss path."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 100 / PDF p. 112",
+          "pdf_page": 112,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=112",
+          "sections": "The regularized leader identity in Lemma 7.1"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "Curvature and the stability estimate"
+        }
+      ]
     }
   ]
 }

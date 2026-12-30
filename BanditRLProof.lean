@@ -1788,3 +1788,7 @@ import BanditRLProof.OnlineNewtonChoice
 import BanditRLProof.OnlineNewtonPath
 import BanditRLProof.OnlineNewtonStability
 import BanditRLProof.OnlineNewtonRegret
+import BanditRLProof.OnlineQuarticRemainder
+import BanditRLProof.OnlineQuarticWitness
+import BanditRLProof.OnlineDirectPath
+import BanditRLProof.OnlineDirectCharge
