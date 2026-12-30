@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Prefix sampling on printed page 77, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a stage, state and action. Give that triple its own ordered list of successor states. A visit uses the first entry of this list that the preceding visits have not used. The list can be fixed throughout this counting argument.",
+    "Keep one list for each stage and pair."
+  ],
+  "representation": [
+    "The reading rule alone does not prevent a policy from looking ahead. Adapting this argument to a particular online implementation requires a separate check of how trajectories are generated.",
+    "The transition and visit counts advance together on a visit."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.stage_visits_le": {
+      "header": "theorem stage_visits_le {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) :\n    stageVisits x a h k p ≤ k",
+      "sha256": "08f7fcc81c37295c58ee38f7b6f5e50b0bb5ddc85bb3c3abda4a6b655497793f"
+    },
+    "BanditRLProof.RL.TabularExploration.prefix_counts": {
+      "header": "theorem prefix_counts {S A : ℕ} (H K : ℕ) (R : ℕ → Fin S × Fin A → ℕ → Fin S)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (hr : readsRows H K R x a) (h k : ℕ) (hh : h < H) (hk : k ≤ K) (p : Fin S × Fin A) (z : Fin S) :\n    stageTransitions x a h k p z =\n      ∑ i ∈ range (stageVisits x a h k p), if R h p i = z then 1 else 0",
+      "sha256": "b05029f1deb191739fbea719ab5e03c1627ee61da605d4711e47d965724c2754"
+    },
+    "BanditRLProof.RL.TabularExploration.prefix_rows": {
+      "header": "theorem prefix_rows {S A : ℕ} (H K : ℕ) (R : ℕ → Fin S × Fin A → ℕ → Fin S)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (hr : readsRows H K R x a) (h k : ℕ) (hh : h < H) (hk : k < K) (p : Fin S × Fin A)\n    (hn : 0 < stageVisits x a h k p) (q : Fin S → ℝ) (z : Fin S) :\n    stageModel x a h k p q z = streamWeight (R h p) (stageVisits x a h k p) z",
+      "sha256": "849a53bf9ed7d03905dce46abceb189feef208eab5b47b1aa6c2a4046438dfa3"
+    },
+    "BanditRLProof.RL.TabularExploration.stream_fraction": {
+      "header": "theorem stream_fraction {S : ℕ} (y : ℕ → Fin S) (n : ℕ) [NeZero n] (z : Fin S) :\n    streamWeight y n z = (DiscountedRL.empiricalRow (fun i : Fin n => y i.val)).real {z}",
+      "sha256": "2d329b588121da3b1704052362615142ec42d8f2dd0144da2af2a2c65a7e10a0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VisitPrefix.lean": "bf79abb78780da7355dce753089a70a8367a3c1cc43b82c0bc5a70b74a4231dc"
+  },
+  "blind_packet_sha256": "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea",
+  "packet_digests": [
+    "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea"
+  ],
+  "reviewed_statement": "theorem stage_visits_le {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) :\n    stageVisits x a h k p ≤ k\n\ntheorem prefix_counts {S A : ℕ} (H K : ℕ) (R : ℕ → Fin S × Fin A → ℕ → Fin S)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (hr : readsRows H K R x a) (h k : ℕ) (hh : h < H) (hk : k ≤ K) (p : Fin S × Fin A) (z : Fin S) :\n    stageTransitions x a h k p z =\n      ∑ i ∈ range (stageVisits x a h k p), if R h p i = z then 1 else 0\n\ntheorem prefix_rows {S A : ℕ} (H K : ℕ) (R : ℕ → Fin S × Fin A → ℕ → Fin S)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (hr : readsRows H K R x a) (h k : ℕ) (hh : h < H) (hk : k < K) (p : Fin S × Fin A)\n    (hn : 0 < stageVisits x a h k p) (q : Fin S → ℝ) (z : Fin S) :\n    stageModel x a h k p q z = streamWeight (R h p) (stageVisits x a h k p) z\n\ntheorem stream_fraction {S : ℕ} (y : ℕ → Fin S) (n : ℕ) [NeZero n] (z : Fin S) :\n    streamWeight y n z = (DiscountedRL.empiricalRow (fun i : Fin n => y i.val)).real {z}",
+  "correspondence": "These supporting results relate trajectory notation to the empirical measure in the shared library."
+}

@@ -64071,6 +64071,267 @@
         "BanditRLProof.RL.TabularExploration.tabularBonus",
         "BanditRLProof.RL.TabularExploration.tabularLog"
       ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stage_visits_le",
+      "title": "Visits before an episode",
+      "chapter": "rl-visit-prefix",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At a given stage a pair has appeared at most once in each earlier episode.",
+      "math": "N_h^k(p)\\le k",
+      "intuition": "Use the upper bound on the number of occurrences of a given item in a finite sequence.",
+      "why": "A row is estimated only from visits to its own state and action at its own stage. If there have been n such visits, the observed successors are exactly the first n entries of that row.",
+      "position": "Visits before an episode",
+      "proof_idea": "Use the upper bound on the number of occurrences of a given item in a finite sequence.",
+      "lean_notes": "The inequality holds even when the history is chosen adversarially.",
+      "dependencies": [
+        "BanditRLProof.pullCount_le_time"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.prefix_counts",
+      "title": "Successors in order",
+      "chapter": "rl-visit-prefix",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The number of observed transitions to a successor equals its number of occurrences in the used prefix.",
+      "math": "C(z)=\\sum_{i<N}\\mathbf1\\{R(i)=z\\}",
+      "intuition": "Induct over episodes with the update for both counts.",
+      "why": "A row is estimated only from visits to its own state and action at its own stage. If there have been n such visits, the observed successors are exactly the first n entries of that row.",
+      "position": "Successors in order",
+      "proof_idea": "Induct over episodes with the update for both counts.",
+      "lean_notes": "This count identity holds even at the end of the final episode.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.readsRows",
+        "BanditRLProof.RL.TabularExploration.stage_advance"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.prefix_rows",
+      "title": "Observed rows are frequencies",
+      "chapter": "rl-visit-prefix",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For a positive visit count the recorded row equals the empirical frequencies of its used entries.",
+      "math": "\\widehat P_h^k(z\\mid p)=\\widehat p_N(z)",
+      "intuition": "Divide the successor count identity by the number of earlier visits.",
+      "why": "A row is estimated only from visits to its own state and action at its own stage. If there have been n such visits, the observed successors are exactly the first n entries of that row.",
+      "position": "Observed rows are frequencies",
+      "proof_idea": "Divide the successor count identity by the number of earlier visits.",
+      "lean_notes": "The fallback vector drops out on this branch.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.prefix_counts",
+        "BanditRLProof.RL.TabularExploration.stage_observed",
+        "BanditRLProof.RL.TabularExploration.streamWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.stream_fraction",
+      "title": "Uniform selection of an index",
+      "chapter": "rl-visit-prefix",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A uniform draw of an index from a nonempty prefix gives exactly the empirical frequency of each outcome.",
+      "math": "\\Pr(R(I)=z)=\\widehat p_n(z)",
+      "intuition": "Convert the sum over finite indices to the sum over the first n natural numbers.",
+      "why": "A row is estimated only from visits to its own state and action at its own stage. If there have been n such visits, the observed successors are exactly the first n entries of that row.",
+      "position": "Uniform selection of an index",
+      "proof_idea": "Convert the sum over finite indices to the sum over the first n natural numbers.",
+      "lean_notes": "Here the list is fixed. The random choice is the index.",
+      "dependencies": [
+        "BanditRLProof.DiscountedRL.row_fraction",
+        "BanditRLProof.RL.TabularExploration.streamWeight"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.visit_log_split",
+      "title": "Room for a second factor of two",
+      "chapter": "rl-visit-deviation",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The extra logarithm of two can be absorbed into the original log factor.",
+      "math": "\\ln(4SAHK/\\delta)\\le 2L",
+      "intuition": "Use the lower bound on L and expand the logarithm of a product.",
+      "why": "A suitable choice of signs turns absolute errors into one sum. To allow the choice to depend on the observed row, first control every possible sign vector. This proves the required estimate directly because Proposition A.8 fails at its printed constants.",
+      "position": "Room for a second factor of two",
+      "proof_idea": "Use the lower bound on L and expand the logarithm of a product.",
+      "lean_notes": "This allows the existing sign budget to be applied with half the failure parameter.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.tabular_log_range"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.prefix_sign_budget",
+      "title": "The cost of every sign",
+      "chapter": "rl-visit-deviation",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At the stated radius the combined bound for every pair and sign choice fits the budget for one stage and one length.",
+      "math": "SA\\,2^S e^{-nD^2/2}\\le\\delta/(2HK)",
+      "intuition": "Square the radius and apply the sign budget with the logarithmic comparison.",
+      "why": "A suitable choice of signs turns absolute errors into one sum. To allow the choice to depend on the observed row, first control every possible sign vector. This proves the required estimate directly because Proposition A.8 fails at its printed constants.",
+      "position": "The cost of every sign",
+      "proof_idea": "Square the radius and apply the sign budget with the logarithmic comparison.",
+      "lean_notes": "The size n can be any positive integer in this calculation.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.visit_log_split",
+        "BanditRLProof.RL.TabularExploration.visitRadius",
+        "BanditRLProof.DiscountedRL.sign_budget"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.fixed_row_event",
+      "title": "All rows at a fixed size",
+      "chapter": "rl-visit-deviation",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "One measurable event controls the absolute error sum for all rows at a fixed stage and positive length.",
+      "math": "\\begin{gathered}\\Pr(E_{h,n})\\ge1-\\delta/(2HK)\\\\\\|\\widehat p_n-p\\|_1\\le 2\\sqrt{SL/n}\\end{gathered}",
+      "intuition": "Apply the existing finite union over signed statistics and identify the empirical frequencies.",
+      "why": "A suitable choice of signs turns absolute errors into one sum. To allow the choice to depend on the observed row, first control every possible sign vector. This proves the required estimate directly because Proposition A.8 fails at its printed constants.",
+      "position": "All rows at a fixed size",
+      "proof_idea": "Apply the existing finite union over signed statistics and identify the empirical frequencies.",
+      "lean_notes": "This proof avoids the refuted constants in Proposition A.8.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.prefix_sign_budget",
+        "BanditRLProof.RL.TabularExploration.stream_fraction",
+        "BanditRLProof.DiscountedRL.rows_event"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.simultaneous_events",
+      "title": "A finite collection of events",
+      "chapter": "rl-visit-uniformity",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "If each of m properties holds on a measurable event of probability at least one minus b, they all hold on a measurable event of probability at least one minus m times b.",
+      "math": "\\Pr\\left(\\bigcap_i E_i\\right)\\ge1-mb",
+      "intuition": "Bound the probability of the union of the complements.",
+      "why": "The length used by an algorithm can depend on earlier observations. Build one event where the error bound holds for every possible positive length at every stage. A later choice of length then selects an inequality that already holds.",
+      "position": "A finite collection of events",
+      "proof_idea": "Bound the probability of the union of the complements.",
+      "lean_notes": "The events need not be independent.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.sample_size_event",
+      "title": "Every positive length",
+      "chapter": "rl-visit-uniformity",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "At a fixed stage a common event covers every row and every sample size from one through K.",
+      "math": "\\Pr(E_h)\\ge 1-\\delta/(2H)",
+      "intuition": "Represent those lengths by adding one to the indices from zero to K minus one.",
+      "why": "The length used by an algorithm can depend on earlier observations. Build one event where the error bound holds for every possible positive length at every stage. A later choice of length then selects an inequality that already holds.",
+      "position": "Every positive length",
+      "proof_idea": "Represent those lengths by adding one to the indices from zero to K minus one.",
+      "lean_notes": "The bound can depend on the length through its radius.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.fixed_row_event",
+        "BanditRLProof.RL.TabularExploration.simultaneous_events"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.prefix_event",
+      "title": "All stages together",
+      "chapter": "rl-visit-uniformity",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A single event guarantees the full row error bound simultaneously for every stage, pair and positive prefix through K.",
+      "math": "\\Pr(E)\\ge 1-\\delta/2",
+      "intuition": "Intersect the events for the H stages.",
+      "why": "The length used by an algorithm can depend on earlier observations. Build one event where the error bound holds for every possible positive length at every stage. A later choice of length then selects an inequality that already holds.",
+      "position": "All stages together",
+      "proof_idea": "Intersect the events for the H stages.",
+      "lean_notes": "No observation-dependent count has been selected yet.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.sample_size_event",
+        "BanditRLProof.RL.TabularExploration.simultaneous_events"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.row_integral_error",
+      "title": "A bounded function",
+      "chapter": "rl-visit-uniformity",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A sum of absolute coordinate errors at most D controls the difference in averages of any function bounded in absolute value by B.",
+      "math": "|(q-p)v|\\le B D",
+      "intuition": "Expand the true integral as a finite sum and apply the triangle inequality.",
+      "why": "The length used by an algorithm can depend on earlier observations. Build one event where the error bound holds for every possible positive length at every stage. A later choice of length then selects an inequality that already holds.",
+      "position": "A bounded function",
+      "proof_idea": "Expand the true integral as a finite sum and apply the triangle inequality.",
+      "lean_notes": "The vector of comparison weights need not sum to one in this auxiliary inequality.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.observed_row_bound",
+      "title": "Replace a length by a count",
+      "chapter": "rl-visit-concentration",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Every visited row in a compatible trajectory inherits its bound from the corresponding positive prefix.",
+      "math": "\\|\\widehat P_h^k-P_h^\\star\\|_1\\le D_N",
+      "intuition": "Use the row identity and check that the count lies in the covered range.",
+      "why": "On a single event, every compatible trajectory has accurate transition rows at all its positive visit counts. The same event controls the error against every function taking values between zero and H. The function can depend on the entire realized table.",
+      "position": "Replace a length by a count",
+      "proof_idea": "Use the row identity and check that the count lies in the covered range.",
+      "lean_notes": "This implication is deterministic.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.prefix_rows",
+        "BanditRLProof.RL.TabularExploration.stage_visits_le"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.uniform_row_event",
+      "title": "One event for visited rows",
+      "chapter": "rl-visit-concentration",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "closest-source",
+      "plain": "With probability at least one minus half the failure parameter, all positive-count rows in all compatible records obey the stated bound.",
+      "math": "\\begin{gathered}\\Pr(E)\\ge1-\\delta/2\\\\\\|\\widehat P_h^k-P_h^\\star\\|_1\\le2\\sqrt{SL/N}\\end{gathered}",
+      "intuition": "Apply the deterministic transfer on the event covering all prefixes.",
+      "why": "On a single event, every compatible trajectory has accurate transition rows at all its positive visit counts. The same event controls the error against every function taking values between zero and H. The function can depend on the entire realized table.",
+      "position": "One event for visited rows",
+      "proof_idea": "Apply the deterministic transfer on the event covering all prefixes.",
+      "lean_notes": "This is the preassigned row construction used on page 77. The concentration proof uses signed averages because the printed appendix estimate fails.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.prefix_event",
+        "BanditRLProof.RL.TabularExploration.observed_row_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRLProof.RL.TabularExploration.lemma_6_2",
+      "title": "Lemma 6.2 including chosen functions",
+      "chapter": "rl-visit-concentration",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The same event of probability at least one minus half the failure parameter controls both the full row error and the error against every function with values between zero and H.",
+      "math": "\\begin{gathered}\\|\\widehat P_h^k-P_h^\\star\\|_1\\le D_N\\\\|(\\widehat P_h^k-P_h^\\star)f|\\le H D_N\\\\D_N=2\\sqrt{SL/N}\\end{gathered}",
+      "intuition": "Apply the bounded function inequality to each visited row on the common event.",
+      "why": "On a single event, every compatible trajectory has accurate transition rows at all its positive visit counts. The same event controls the error against every function taking values between zero and H. The function can depend on the entire realized table.",
+      "position": "Lemma 6.2 including chosen functions",
+      "proof_idea": "Apply the bounded function inequality to each visited row on the common event.",
+      "lean_notes": "The estimated function may use the observations. The sharper estimate in Lemma 6.3 targets a fixed optimal continuation.",
+      "dependencies": [
+        "BanditRLProof.RL.TabularExploration.uniform_row_event",
+        "BanditRLProof.RL.TabularExploration.row_integral_error"
+      ]
     }
   ]
 }

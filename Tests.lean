@@ -1107,3 +1107,7 @@ import Tests.TabularRollout
 import Tests.TabularCalendar
 import Tests.TabularModelError
 import Tests.TabularDecomposition
+import Tests.VisitPrefix
+import Tests.VisitDeviation
+import Tests.VisitUniformity
+import Tests.VisitConcentration

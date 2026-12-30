@@ -1,0 +1,187 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-VISIT-PREFIX-20261230",
+  "route": "reinforcement-learning/chapter-6/visit-prefix",
+  "frontier_cell": "rl-visit-prefix",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Prefix sampling on printed page 77, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "target": "Read the next unused successor of a visited row and identify its empirical frequencies.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/VisitPrefix.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.stage_visits_le",
+    "BanditRLProof.RL.TabularExploration.prefix_counts",
+    "BanditRLProof.RL.TabularExploration.prefix_rows",
+    "BanditRLProof.RL.TabularExploration.stream_fraction"
+  ],
+  "source_assumptions": [
+    "Fix a stage, state and action. Give that triple its own ordered list of successor states. A visit uses the first entry of this list that the preceding visits have not used. The list can be fixed throughout this counting argument.",
+    "Keep one list for each stage and pair."
+  ],
+  "representation": [
+    "The reading rule alone does not prevent a policy from looking ahead. Adapting this argument to a particular online implementation requires a separate check of how trajectories are generated.",
+    "The transition and visit counts advance together on a visit."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Identify the empirical row as a prefix. Cover each possible sign of its coordinates before combining stages and sample sizes. This avoids relying on the bound in Proposition A.8, which fails as printed."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.readsRows",
+      "BanditRLProof.RL.TabularExploration.streamWeight",
+      "BanditRLProof.RL.TabularExploration.prefix_counts",
+      "BanditRLProof.RL.TabularExploration.prefix_rows"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.stage_visits_le",
+      "BanditRLProof.RL.TabularExploration.prefix_counts",
+      "BanditRLProof.RL.TabularExploration.prefix_rows",
+      "BanditRLProof.RL.TabularExploration.stream_fraction",
+      "BanditRLProof.RL.TabularExploration.readsRows",
+      "BanditRLProof.RL.TabularExploration.streamWeight"
+    ],
+    "known_consumers": [
+      "Tests.VisitPrefixCanary.visits_before_start",
+      "Tests.VisitPrefixCanary.visits_through_two",
+      "Tests.VisitPrefixCanary.first_bit_count",
+      "Tests.VisitPrefixCanary.last_prefix_count",
+      "Tests.VisitPrefixCanary.first_bit_row",
+      "Tests.VisitPrefixCanary.mixed_bit_row",
+      "Tests.VisitPrefixCanary.two_draws",
+      "Tests.VisitPrefixCanary.three_draws"
+    ],
+    "planned_consumers": [
+      "Apply a fixed-length concentration bound to the identified frequencies."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Distinguish a positive prefix from an empty row."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-visit-prefix",
+    "blind_decoder": "The independent reconstruction found the exact count convention, the rowwise independence premise and the order of quantifiers for the simultaneous event and the test function. Packet SHA256 values 16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea",
+    "source_reviewer": "The review confirmed the original constants for preassigned row samples. A product measure example verifies that different rows may even share draws for this estimate. Equivalence with the online execution law is a separate question.",
+    "remaining_semantic_delta": "The reading rule alone does not prevent a policy from looking ahead. Adapting this argument to a particular online implementation requires a separate check of how trajectories are generated. The transition and visit counts advance together on a visit."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A visit count depends on the trajectory. A single event covering all positive sample sizes remains useful when the trajectory determines which size is used.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.stage_visits_le",
+      "BanditRLProof.RL.TabularExploration.prefix_counts",
+      "BanditRLProof.RL.TabularExploration.prefix_rows",
+      "BanditRLProof.RL.TabularExploration.stream_fraction"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which samples belong to a row?",
+    "banditrlwiki": "no-change-with-reason: Use a union over all sign vectors in place of the invalid Proposition A.8. On preassigned row samples a single event covers every compatible record and every bounded test function. This result does not prove equality in distribution with a particular online simulator.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "These supporting results relate trajectory notation to the empirical measure in the shared library.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.VisitPrefix",
+      "python -B -m unittest tools.test_book_registry",
+      "If a row appears in episodes zero and three, which entry is used in episode three?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/VisitPrefix.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-visit-prefix:16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea"
+      ],
+      "expected_information_gain": "Read the next unused successor of a visited row and identify its empirical frequencies.",
+      "shared_verified_context_digest": "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "At the start no observations have been used.",
+      "selection_reason": "Distinguish a positive prefix from an empty row."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Prefix sampling on printed page 77",
+        "The table of counts",
+        "The uniform bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.stage_visits_le",
+        "BanditRLProof.RL.TabularExploration.prefix_counts",
+        "BanditRLProof.RL.TabularExploration.prefix_rows",
+        "BanditRLProof.RL.TabularExploration.stream_fraction"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

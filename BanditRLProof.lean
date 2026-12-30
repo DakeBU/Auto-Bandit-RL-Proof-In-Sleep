@@ -1720,3 +1720,7 @@ import BanditRLProof.RL.TabularRollout
 import BanditRLProof.RL.TabularCalendar
 import BanditRLProof.RL.TabularModelError
 import BanditRLProof.RL.TabularDecomposition
+import BanditRLProof.RL.VisitPrefix
+import BanditRLProof.RL.VisitDeviation
+import BanditRLProof.RL.VisitUniformity
+import BanditRLProof.RL.VisitConcentration

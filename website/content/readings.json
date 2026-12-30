@@ -187227,6 +187227,842 @@
           "sections": "The UCBVI update"
         }
       ]
+    },
+    {
+      "slug": "rl-visit-prefix",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Prefix sampling on printed page 77"
+      },
+      "notation": [
+        {
+          "term": "p",
+          "meaning": "A state and an action together."
+        },
+        {
+          "term": "h",
+          "meaning": "The fixed stage within an episode."
+        },
+        {
+          "term": "N",
+          "meaning": "Prior visits to this row at this stage."
+        },
+        {
+          "term": "R",
+          "meaning": "The ordered successors available to the row."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the next unused entry",
+        "kind": "Reading a transition row",
+        "steps": [
+          {
+            "title": "Check the current pair",
+            "detail": "Look up the pair at the chosen stage.",
+            "math": "p=(s_h^k,a_h^k)",
+            "fallback": "Another stage has its own count."
+          },
+          {
+            "title": "Count earlier visits",
+            "detail": "Look back only at episodes before k.",
+            "math": "N=\\sum_{j<k}\\mathbf1\\{(s_h^j,a_h^j)=p\\}",
+            "fallback": "The new visit has yet to be added."
+          },
+          {
+            "title": "Read the successor",
+            "detail": "Number the entries starting from zero.",
+            "math": "s_{h+1}^k=R_{h,p}(N)",
+            "fallback": "Now increase this row's count by one."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.stage_visits_le",
+        "BanditRLProof.RL.TabularExploration.prefix_counts",
+        "BanditRLProof.RL.TabularExploration.prefix_rows",
+        "BanditRLProof.RL.TabularExploration.stream_fraction"
+      ],
+      "source_theorems": [
+        {
+          "label": "Visits before an episode",
+          "pages": "printed 75 / PDF 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "math": "N_h^k(p)\\le k",
+          "fallback": "At a given stage a pair has appeared at most once in each earlier episode.",
+          "plain": "At a given stage a pair has appeared at most once in each earlier episode.",
+          "relationship": "Use the upper bound on the number of occurrences of a given item in a finite sequence.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage, state and action. Give that triple its own ordered list of successor states. A visit uses the first entry of this list that the preceding visits have not used. The list can be fixed throughout this counting argument.",
+            "assumptions": "Fix the date and the state and action pair.",
+            "parameters": "Count visits in episodes strictly before k.",
+            "guarantee": "At a given stage a pair has appeared at most once in each earlier episode.",
+            "evaluation": "If a row appears in episodes zero and three, which entry is used in episode three?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The inequality holds even when the history is chosen adversarially."
+          }
+        },
+        {
+          "label": "Successors in order",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "C(z)=\\sum_{i<N}\\mathbf1\\{R(i)=z\\}",
+          "fallback": "The number of observed transitions to a successor equals its number of occurrences in the used prefix.",
+          "plain": "The number of observed transitions to a successor equals its number of occurrences in the used prefix.",
+          "relationship": "Induct over episodes with the update for both counts.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage, state and action. Give that triple its own ordered list of successor states. A visit uses the first entry of this list that the preceding visits have not used. The list can be fixed throughout this counting argument.",
+            "assumptions": "Every transition reads the next entry of its row.",
+            "parameters": "Choose a stage below H and a prefix of at most K episodes.",
+            "guarantee": "The number of observed transitions to a successor equals its number of occurrences in the used prefix.",
+            "evaluation": "If a row appears in episodes zero and three, which entry is used in episode three?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This count identity holds even at the end of the final episode."
+          }
+        },
+        {
+          "label": "Observed rows are frequencies",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\widehat P_h^k(z\\mid p)=\\widehat p_N(z)",
+          "fallback": "For a positive visit count the recorded row equals the empirical frequencies of its used entries.",
+          "plain": "For a positive visit count the recorded row equals the empirical frequencies of its used entries.",
+          "relationship": "Divide the successor count identity by the number of earlier visits.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage, state and action. Give that triple its own ordered list of successor states. A visit uses the first entry of this list that the preceding visits have not used. The list can be fixed throughout this counting argument.",
+            "assumptions": "The record follows the reading rule and the episode is below K.",
+            "parameters": "Fix a stage below H and a row with positive prior count.",
+            "guarantee": "For a positive visit count the recorded row equals the empirical frequencies of its used entries.",
+            "evaluation": "If a row appears in episodes zero and three, which entry is used in episode three?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The fallback vector drops out on this branch."
+          }
+        },
+        {
+          "label": "Uniform selection of an index",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\Pr(R(I)=z)=\\widehat p_n(z)",
+          "fallback": "A uniform draw of an index from a nonempty prefix gives exactly the empirical frequency of each outcome.",
+          "plain": "A uniform draw of an index from a nonempty prefix gives exactly the empirical frequency of each outcome.",
+          "relationship": "Convert the sum over finite indices to the sum over the first n natural numbers.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage, state and action. Give that triple its own ordered list of successor states. A visit uses the first entry of this list that the preceding visits have not used. The list can be fixed throughout this counting argument.",
+            "assumptions": "Choose any list of states and a positive prefix length.",
+            "parameters": "Let I be uniform over the indices from zero to n minus one.",
+            "guarantee": "A uniform draw of an index from a nonempty prefix gives exactly the empirical frequency of each outcome.",
+            "evaluation": "If a row appears in episodes zero and three, which entry is used in episode three?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Here the list is fixed. The random choice is the index."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Two visits separated by a gap",
+        "intro": "The first three entries of the row are one, zero and zero. Its first two visits occur in episodes zero and three.",
+        "steps": [
+          {
+            "title": "Visit the row",
+            "detail": "The first visit reads entry zero.",
+            "math": "R(0)=1",
+            "fallback": "The count becomes one."
+          },
+          {
+            "title": "Skip two episodes",
+            "detail": "Other rows provide the next observations.",
+            "math": "N=1",
+            "fallback": "The unused entries remain in place."
+          },
+          {
+            "title": "Return to the row",
+            "detail": "The next visit reads entry one.",
+            "math": "R(1)=0,\\qquad\\widehat p(0)=1/2",
+            "fallback": "After this visit the two outcomes have equal frequency."
+          }
+        ],
+        "takeaway": "The position in a row depends on its own past visits. Elapsed episodes alone do not determine this position.",
+        "boundary": "With no visits the table uses a supplied fallback row. The concentration statement for positive counts does not apply there."
+      },
+      "proof_bridge": {
+        "title": "Identify the empirical distribution",
+        "summary": "Induct over episodes and keep track of the count of each possible successor.",
+        "steps": [
+          {
+            "title": "Start empty",
+            "detail": "At the start no observations have been used.",
+            "math": "N^0=0",
+            "fallback": "Every successor count is zero."
+          },
+          {
+            "title": "Match each update",
+            "detail": "On a visit the observed successor is the next list entry.",
+            "math": "C(z)=\\sum_{i<N}\\mathbf1\\{R(i)=z\\}",
+            "fallback": "Away from this row neither count changes."
+          },
+          {
+            "title": "Divide by the length",
+            "detail": "With positive length the frequency agrees with uniform sampling from those entries.",
+            "math": "\\widehat p(z)=C(z)/N",
+            "fallback": "Now fixed-length estimates can be applied to the same quantity."
+          }
+        ],
+        "boundary": "The reading rule alone does not prevent a policy from looking ahead. Adapting this argument to a particular online implementation requires a separate check of how trajectories are generated."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The table of counts"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "The uniform bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-visit-deviation",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "A direct proof of the fixed-size estimate on printed page 77"
+      },
+      "notation": [
+        {
+          "term": "S",
+          "meaning": "Number of states."
+        },
+        {
+          "term": "A",
+          "meaning": "Number of actions."
+        },
+        {
+          "term": "L",
+          "meaning": "The natural logarithm of twice SAHK divided by the failure parameter."
+        },
+        {
+          "term": "D",
+          "meaning": "The proposed radius at the chosen sample size."
+        }
+      ],
+      "algorithm": {
+        "title": "Reduce a row to signed averages",
+        "kind": "A union over signs",
+        "steps": [
+          {
+            "title": "Take one direction",
+            "detail": "Pick a plus or minus sign for each successor before sampling.",
+            "math": "u\\in\\{-1,1\\}^S",
+            "fallback": "The resulting observations lie between minus one and one."
+          },
+          {
+            "title": "Control the scalar error",
+            "detail": "Apply a one-sided bound to the signed average.",
+            "math": "\\Pr\\{(\\widehat p-p)u\\ge D\\}\\le e^{-nD^2/2}",
+            "fallback": "The same estimate works for every fixed choice."
+          },
+          {
+            "title": "Cover all choices",
+            "detail": "Sum the failure bounds over rows and signs.",
+            "math": "SA\\,2^S e^{-nD^2/2}",
+            "fallback": "After this step the signs may depend on the observed frequencies."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.visit_log_split",
+        "BanditRLProof.RL.TabularExploration.prefix_sign_budget",
+        "BanditRLProof.RL.TabularExploration.fixed_row_event"
+      ],
+      "source_theorems": [
+        {
+          "label": "Room for a second factor of two",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\ln(4SAHK/\\delta)\\le 2L",
+          "fallback": "The extra logarithm of two can be absorbed into the original log factor.",
+          "plain": "The extra logarithm of two can be absorbed into the original log factor.",
+          "relationship": "Use the lower bound on L and expand the logarithm of a product.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage and a positive sample size n at most K. Each row contains independent samples with its own true successor law. Dependence across rows is allowed. The action and state sets are nonempty. H and K are positive, and the failure parameter lies strictly between zero and one.",
+            "assumptions": "All four sizes are positive.",
+            "parameters": "Choose a failure parameter strictly between zero and one.",
+            "guarantee": "The extra logarithm of two can be absorbed into the original log factor.",
+            "evaluation": "How many sign vectors must be considered for a row with three possible successors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This allows the existing sign budget to be applied with half the failure parameter."
+          }
+        },
+        {
+          "label": "The cost of every sign",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "SA\\,2^S e^{-nD^2/2}\\le\\delta/(2HK)",
+          "fallback": "At the stated radius the combined bound for every pair and sign choice fits the budget for one stage and one length.",
+          "plain": "At the stated radius the combined bound for every pair and sign choice fits the budget for one stage and one length.",
+          "relationship": "Square the radius and apply the sign budget with the logarithmic comparison.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage and a positive sample size n at most K. Each row contains independent samples with its own true successor law. Dependence across rows is allowed. The action and state sets are nonempty. H and K are positive, and the failure parameter lies strictly between zero and one.",
+            "assumptions": "Use positive sizes and a failure parameter in the open unit interval.",
+            "parameters": "Choose the radius from the state count, the log factor and n.",
+            "guarantee": "At the stated radius the combined bound for every pair and sign choice fits the budget for one stage and one length.",
+            "evaluation": "How many sign vectors must be considered for a row with three possible successors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The size n can be any positive integer in this calculation."
+          }
+        },
+        {
+          "label": "All rows at a fixed size",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\begin{gathered}\\Pr(E_{h,n})\\ge1-\\delta/(2HK)\\\\\\|\\widehat p_n-p\\|_1\\le 2\\sqrt{SL/n}\\end{gathered}",
+          "fallback": "One measurable event controls the absolute error sum for all rows at a fixed stage and positive length.",
+          "plain": "One measurable event controls the absolute error sum for all rows at a fixed stage and positive length.",
+          "relationship": "Apply the existing finite union over signed statistics and identify the empirical frequencies.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Fix a stage and a positive sample size n at most K. Each row contains independent samples with its own true successor law. Dependence across rows is allowed. The action and state sets are nonempty. H and K are positive, and the failure parameter lies strictly between zero and one.",
+            "assumptions": "Within each row, the first K samples are measurable, mutually independent and distributed according to that row’s true law.",
+            "parameters": "Fix h below H and n from one to K. Use positive sizes and a failure parameter in the open unit interval.",
+            "guarantee": "One measurable event controls the absolute error sum for all rows at a fixed stage and positive length.",
+            "evaluation": "How many sign vectors must be considered for a row with three possible successors?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This proof avoids the refuted constants in Proposition A.8."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Three possible successors",
+        "intro": "Take a true row with probabilities one half, one quarter and one quarter. Suppose a sample of four gives equal counts for the first two states and none for the third.",
+        "steps": [
+          {
+            "title": "Subtract the rows",
+            "detail": "Use empirical minus true mass in each coordinate.",
+            "math": "\\widehat p-p=(0,1/4,-1/4)",
+            "fallback": "The signed coordinates themselves add to zero."
+          },
+          {
+            "title": "Choose the signs",
+            "detail": "There are eight possibilities.",
+            "math": "u=(1,1,-1)",
+            "fallback": "The sign on the first coordinate is immaterial."
+          },
+          {
+            "title": "Recover the absolute error",
+            "detail": "Multiply and sum.",
+            "math": "(\\widehat p-p)u=1/2",
+            "fallback": "This equals the sum of the three absolute errors."
+          }
+        ],
+        "takeaway": "A union over sign vectors pays for the freedom to align the signs after sampling.",
+        "boundary": "The probability estimate uses independence within a fixed row. The union over rows does not require independence between rows."
+      },
+      "proof_bridge": {
+        "title": "Fit the failure budget",
+        "summary": "The target radius gives enough room for every sign choice at a fixed date and length.",
+        "steps": [
+          {
+            "title": "Set the radius",
+            "detail": "Use the logarithm in Lemma 6.2.",
+            "math": "D=2\\sqrt{SL/n}",
+            "fallback": "Its squared value cancels the sample size in the exponent."
+          },
+          {
+            "title": "Absorb the signs",
+            "detail": "Use S at least one and L at least the logarithm of two.",
+            "math": "2^S e^{-2SL}\\le e^{-L}",
+            "fallback": "This leaves one factor for the row count."
+          },
+          {
+            "title": "Pay for the rows",
+            "detail": "There are SA state and action pairs.",
+            "math": "SA e^{-L}=\\delta/(2HK)",
+            "fallback": "The remaining indices are the stage and the sample size."
+          }
+        ],
+        "boundary": "The event here controls one stage and one fixed sample size. Choosing the sample size from the data requires a further union."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "Lemma 6.2"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 190 / PDF p. 202",
+          "pdf_page": 202,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202",
+          "sections": "The appendix bound"
+        }
+      ]
+    },
+    {
+      "slug": "rl-visit-uniformity",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 77 / PDF p. 89",
+        "pdf_page": 89,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Controlling all sample sizes on printed page 77"
+      },
+      "notation": [
+        {
+          "term": "n",
+          "meaning": "A possible positive prefix length."
+        },
+        {
+          "term": "K",
+          "meaning": "The largest length to cover."
+        },
+        {
+          "term": "H",
+          "meaning": "The number of stages."
+        },
+        {
+          "term": "Dₙ",
+          "meaning": "The radius for a prefix of length n."
+        }
+      ],
+      "algorithm": {
+        "title": "Intersect the good events",
+        "kind": "Cover every prefix",
+        "steps": [
+          {
+            "title": "Start with a fixed length",
+            "detail": "All state and action pairs are already covered.",
+            "math": "\\Pr(E_{h,n}^c)\\le\\delta/(2HK)",
+            "fallback": "Each event refers to one stage and one length."
+          },
+          {
+            "title": "Cover the lengths",
+            "detail": "Take an intersection over lengths from one to K.",
+            "math": "E_h=\\bigcap_{n=1}^K E_{h,n}",
+            "fallback": "The failure probability is at most K times the initial budget."
+          },
+          {
+            "title": "Cover the stages",
+            "detail": "Take a second intersection over stages.",
+            "math": "E=\\bigcap_{h<H} E_h",
+            "fallback": "This event is measurable and has probability at least one minus half the failure parameter."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.simultaneous_events",
+        "BanditRLProof.RL.TabularExploration.sample_size_event",
+        "BanditRLProof.RL.TabularExploration.prefix_event",
+        "BanditRLProof.RL.TabularExploration.row_integral_error"
+      ],
+      "source_theorems": [
+        {
+          "label": "A finite collection of events",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\Pr\\left(\\bigcap_i E_i\\right)\\ge1-mb",
+          "fallback": "If each of m properties holds on a measurable event of probability at least one minus b, they all hold on a measurable event of probability at least one minus m times b.",
+          "plain": "If each of m properties holds on a measurable event of probability at least one minus b, they all hold on a measurable event of probability at least one minus m times b.",
+          "relationship": "Bound the probability of the union of the complements.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each stage and pair has a list of successor draws. Within a row the first K samples are independent and follow the true law of that row. Use positive sizes and a failure parameter strictly between zero and one.",
+            "assumptions": "Use a finite index set on a probability space.",
+            "parameters": "For each property supply a measurable event on which it holds and the same failure budget b.",
+            "guarantee": "If each of m properties holds on a measurable event of probability at least one minus b, they all hold on a measurable event of probability at least one minus m times b.",
+            "evaluation": "If there are two stages and three possible positive lengths, how many stage and length events are needed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The events need not be independent."
+          }
+        },
+        {
+          "label": "Every positive length",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\Pr(E_h)\\ge 1-\\delta/(2H)",
+          "fallback": "At a fixed stage a common event covers every row and every sample size from one through K.",
+          "plain": "At a fixed stage a common event covers every row and every sample size from one through K.",
+          "relationship": "Represent those lengths by adding one to the indices from zero to K minus one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each stage and pair has a list of successor draws. Within a row the first K samples are independent and follow the true law of that row. Use positive sizes and a failure parameter strictly between zero and one.",
+            "assumptions": "Assume measurable samples, the correct law and independence within each row through K draws.",
+            "parameters": "Choose a stage strictly below H, positive sizes and a failure parameter between zero and one.",
+            "guarantee": "At a fixed stage a common event covers every row and every sample size from one through K.",
+            "evaluation": "If there are two stages and three possible positive lengths, how many stage and length events are needed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The bound can depend on the length through its radius."
+          }
+        },
+        {
+          "label": "All stages together",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\Pr(E)\\ge 1-\\delta/2",
+          "fallback": "A single event guarantees the full row error bound simultaneously for every stage, pair and positive prefix through K.",
+          "plain": "A single event guarantees the full row error bound simultaneously for every stage, pair and positive prefix through K.",
+          "relationship": "Intersect the events for the H stages.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each stage and pair has a list of successor draws. Within a row the first K samples are independent and follow the true law of that row. Use positive sizes and a failure parameter strictly between zero and one.",
+            "assumptions": "Use the same row sampling conditions at every stage.",
+            "parameters": "Use positive sizes and choose the failure parameter strictly between zero and one.",
+            "guarantee": "A single event guarantees the full row error bound simultaneously for every stage, pair and positive prefix through K.",
+            "evaluation": "If there are two stages and three possible positive lengths, how many stage and length events are needed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No observation-dependent count has been selected yet."
+          }
+        },
+        {
+          "label": "A bounded function",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "|(q-p)v|\\le B D",
+          "fallback": "A sum of absolute coordinate errors at most D controls the difference in averages of any function bounded in absolute value by B.",
+          "plain": "A sum of absolute coordinate errors at most D controls the difference in averages of any function bounded in absolute value by B.",
+          "relationship": "Expand the true integral as a finite sum and apply the triangle inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Each stage and pair has a list of successor draws. Within a row the first K samples are independent and follow the true law of that row. Use positive sizes and a failure parameter strictly between zero and one.",
+            "assumptions": "Use a probability law p, a weight vector q and a nonnegative bound B.",
+            "parameters": "Assume the absolute coordinate errors sum to at most D and each absolute function value is at most B.",
+            "guarantee": "A sum of absolute coordinate errors at most D controls the difference in averages of any function bounded in absolute value by B.",
+            "evaluation": "If there are two stages and three possible positive lengths, how many stage and length events are needed?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The vector of comparison weights need not sum to one in this auxiliary inequality."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Six events may overlap",
+        "intro": "Take two stages and three possible lengths. Set the failure parameter to one fifth.",
+        "steps": [
+          {
+            "title": "Allocate a share",
+            "detail": "Each of the six events covers every row at its stage and length.",
+            "math": "\\delta/(2HK)=1/60",
+            "fallback": "Failure events may overlap."
+          },
+          {
+            "title": "Cover one stage",
+            "detail": "Charge for three lengths.",
+            "math": "3/60=1/20",
+            "fallback": "The bound at this stage now holds for any positive count at most three."
+          },
+          {
+            "title": "Cover both stages",
+            "detail": "Add the two failure budgets.",
+            "math": "2/20=1/10",
+            "fallback": "The common event has probability at least nine tenths."
+          }
+        ],
+        "takeaway": "No independence between the events is needed. In fact, the prefixes of one row share observations.",
+        "boundary": "With no prior visits, the used prefix is empty. The bound does not apply to the fallback row."
+      },
+      "proof_bridge": {
+        "title": "From a row to a function",
+        "summary": "A separate deterministic inequality will let the same event handle a function chosen using the observations.",
+        "steps": [
+          {
+            "title": "Write a difference of means",
+            "detail": "Use an arbitrary vector v bounded in absolute value by B.",
+            "math": "(q-p)v=\\sum_z(q_z-p_z)v_z",
+            "fallback": "In the application p is the true law and q is the empirical row."
+          },
+          {
+            "title": "Bound each term",
+            "detail": "Take the absolute value and apply the bound on v.",
+            "math": "|(q_z-p_z)v_z|\\le B|q_z-p_z|",
+            "fallback": "This argument works for negative as well as positive values."
+          },
+          {
+            "title": "Use the row bound",
+            "detail": "Sum the estimates over successor states.",
+            "math": "|(q-p)v|\\le B D",
+            "fallback": "There is no additional probability cost for choosing v."
+          }
+        ],
+        "boundary": "A simultaneous statement about prefixes must still be transferred to the row actually stored by the algorithm."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 76 / PDF p. 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "sections": "The uniform estimate"
+        }
+      ]
+    },
+    {
+      "slug": "rl-visit-concentration",
+      "primary": {
+        "title": "Reinforcement Learning: Theory and Algorithms",
+        "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+        "pages": "printed p. 76 / PDF p. 88",
+        "pdf_page": 88,
+        "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+        "edition": "Working draft, June 27, 2026",
+        "sections": "Lemma 6.2 on printed pages 76 and 77"
+      },
+      "notation": [
+        {
+          "term": "N",
+          "meaning": "Previous visits to the specified pair at this stage."
+        },
+        {
+          "term": "L",
+          "meaning": "The natural logarithm of twice SAHK divided by the failure parameter."
+        },
+        {
+          "term": "P★",
+          "meaning": "The true law of the next state."
+        },
+        {
+          "term": "P̂",
+          "meaning": "The empirical row based on prior visits."
+        }
+      ],
+      "algorithm": {
+        "title": "Insert the observed count",
+        "kind": "Uniform transition error",
+        "steps": [
+          {
+            "title": "Select an episode",
+            "detail": "Let N be the number of visits before episode k.",
+            "math": "1\\le N\\le k<K",
+            "fallback": "Work only with positive counts."
+          },
+          {
+            "title": "Identify the prefix",
+            "detail": "The computed row is the frequency vector in the first N draws.",
+            "math": "\\widehat P_h^k=\\widehat p_N",
+            "fallback": "Use the reading rule to justify the identity."
+          },
+          {
+            "title": "Select the bound",
+            "detail": "Use the radius already available for this N.",
+            "math": "D_N=2\\sqrt{SL/N}",
+            "fallback": "This works for all the compatible records on the common event."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRLProof.RL.TabularExploration.observed_row_bound",
+        "BanditRLProof.RL.TabularExploration.uniform_row_event",
+        "BanditRLProof.RL.TabularExploration.lemma_6_2"
+      ],
+      "source_theorems": [
+        {
+          "label": "Replace a length by a count",
+          "pages": "printed 77 / PDF 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "math": "\\|\\widehat P_h^k-P_h^\\star\\|_1\\le D_N",
+          "fallback": "Every visited row in a compatible trajectory inherits its bound from the corresponding positive prefix.",
+          "plain": "Every visited row in a compatible trajectory inherits its bound from the corresponding positive prefix.",
+          "relationship": "Use the row identity and check that the count lies in the covered range.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use positive sizes S, A, H and K and a failure parameter strictly between zero and one. For every stage and pair, preassign K measurable successor samples with that row's true law. The samples within each row are independent. At each visit the trajectory takes the next unused sample of its row.",
+            "assumptions": "Assume the prefix bounds for every row, stage and length from one to K.",
+            "parameters": "Choose a stage below H and a pair with a positive count before episode k below K.",
+            "guarantee": "Every visited row in a compatible trajectory inherits its bound from the corresponding positive prefix.",
+            "evaluation": "Why does choosing the continuation function from the data cost no extra failure probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This implication is deterministic."
+          }
+        },
+        {
+          "label": "One event for visited rows",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "math": "\\begin{gathered}\\Pr(E)\\ge1-\\delta/2\\\\\\|\\widehat P_h^k-P_h^\\star\\|_1\\le2\\sqrt{SL/N}\\end{gathered}",
+          "fallback": "With probability at least one minus half the failure parameter, all positive-count rows in all compatible records obey the stated bound.",
+          "plain": "With probability at least one minus half the failure parameter, all positive-count rows in all compatible records obey the stated bound.",
+          "relationship": "Apply the deterministic transfer on the event covering all prefixes.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use positive sizes S, A, H and K and a failure parameter strictly between zero and one. For every stage and pair, preassign K measurable successor samples with that row's true law. The samples within each row are independent. At each visit the trajectory takes the next unused sample of its row.",
+            "assumptions": "Assume positive sizes, a failure parameter in the open unit interval and independent measurable draws from the true law within each row.",
+            "parameters": "Use the next entry of the row on each visit and consider any positive prior count.",
+            "guarantee": "With probability at least one minus half the failure parameter, all positive-count rows in all compatible records obey the stated bound.",
+            "evaluation": "Why does choosing the continuation function from the data cost no extra failure probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the preassigned row construction used on page 77. The concentration proof uses signed averages because the printed appendix estimate fails."
+          }
+        },
+        {
+          "label": "Lemma 6.2 including chosen functions",
+          "pages": "printed 76 / PDF 88",
+          "pdf_page": 88,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88",
+          "math": "\\begin{gathered}\\|\\widehat P_h^k-P_h^\\star\\|_1\\le D_N\\\\|(\\widehat P_h^k-P_h^\\star)f|\\le H D_N\\\\D_N=2\\sqrt{SL/N}\\end{gathered}",
+          "fallback": "The same event of probability at least one minus half the failure parameter controls both the full row error and the error against every function with values between zero and H.",
+          "plain": "The same event of probability at least one minus half the failure parameter controls both the full row error and the error against every function with values between zero and H.",
+          "relationship": "Apply the bounded function inequality to each visited row on the common event.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use positive sizes S, A, H and K and a failure parameter strictly between zero and one. For every stage and pair, preassign K measurable successor samples with that row's true law. The samples within each row are independent. At each visit the trajectory takes the next unused sample of its row.",
+            "assumptions": "Use the preassigned row model with independent measurable samples inside each row, positive sizes and a failure parameter in the open unit interval.",
+            "parameters": "For every compatible history and positive row count, choose any function taking values between zero and H.",
+            "guarantee": "The same event of probability at least one minus half the failure parameter controls both the full row error and the error against every function with values between zero and H.",
+            "evaluation": "Why does choosing the continuation function from the data cost no extra failure probability?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimated function may use the observations. The sharper estimate in Lemma 6.3 targets a fixed optimal continuation."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One row observed 127 times",
+        "intro": "Take two states, one action, one stage and 128 episodes. Each episode starts in state zero. The successor law is fixed. The failure parameter is one half.",
+        "steps": [
+          {
+            "title": "Read the available data",
+            "detail": "At the start of episode 127, exactly 127 samples have been used.",
+            "math": "N=127,\\quad L=\\ln(1024)",
+            "fallback": "Episodes start at zero."
+          },
+          {
+            "title": "Compute the bound",
+            "detail": "The radius is less than one.",
+            "math": "2\\sqrt{2\\ln(1024)/127}\\approx0.661",
+            "fallback": "This is an upper bound on the row error."
+          },
+          {
+            "title": "Choose a function",
+            "detail": "Every function with values in the unit interval is covered on the same event.",
+            "math": "\\Pr(E)\\ge 3/4",
+            "fallback": "The example uses independent coordinates of a product probability space."
+          }
+        ],
+        "takeaway": "The order of quantifiers lets one choose the record, the positive count and the bounded function after establishing the event.",
+        "boundary": "If N is zero, the algorithm uses its chosen fallback distribution. A separate bound is needed for that case."
+      },
+      "proof_bridge": {
+        "title": "Keep the function inside the event",
+        "summary": "First obtain a row estimate that depends only on the samples. Then apply the deterministic integral inequality for each bounded function.",
+        "steps": [
+          {
+            "title": "Use the common event",
+            "detail": "All positive prefixes of every row are controlled.",
+            "math": "\\|\\widehat p_n-P^\\star\\|_1\\le D_n",
+            "fallback": "The event has probability at least one minus half the failure parameter."
+          },
+          {
+            "title": "Choose the visited row",
+            "detail": "Substitute its observed length.",
+            "math": "\\|\\widehat P_h^k-P_h^\\star\\|_1\\le D_N",
+            "fallback": "This step does not condition on the realized value of N."
+          },
+          {
+            "title": "Apply the deterministic bound",
+            "detail": "Use H as a bound on the absolute function value.",
+            "math": "|(\\widehat P_h^k-P_h^\\star)f|\\le H D_N",
+            "fallback": "The same inequality holds for all eligible functions at once."
+          }
+        ],
+        "boundary": "The result uses preassigned row samples. Proving that an online implementation exposes those samples without looking ahead and has the prescribed trajectory law is a separate task."
+      },
+      "companions": [
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 77 / PDF p. 89",
+          "pdf_page": 89,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89",
+          "sections": "The row sample construction"
+        },
+        {
+          "title": "Reinforcement Learning: Theory and Algorithms",
+          "authors": "Alekh Agarwal, Kianté Brantley, Nan Jiang, Sham M. Kakade and Wen Sun",
+          "pages": "printed p. 75 / PDF p. 87",
+          "pdf_page": 87,
+          "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87",
+          "sections": "The recorded table"
+        }
+      ]
     }
   ]
 }

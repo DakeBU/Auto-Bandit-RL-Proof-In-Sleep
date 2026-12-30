@@ -20514,6 +20514,90 @@
         "This result alone does not control regret across episodes."
       ],
       "status": "compiled"
+    },
+    {
+      "slug": "rl-visit-prefix",
+      "title": "Which samples belong to a row?",
+      "short_title": "Reading a transition row",
+      "summary": "A row is estimated only from visits to its own state and action at its own stage. If there have been n such visits, the observed successors are exactly the first n entries of that row.",
+      "audience": "Readers tracking which observations are available before an episode begins.",
+      "completion_definition": "Read the next unused successor of a visited row and identify its empirical frequencies.",
+      "learning_goals": [
+        "Identify the entry used on a visit.",
+        "Count successor states in a prefix.",
+        "Relate a frequency to the empirical measure."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/VisitPrefix.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The distribution of a particular online execution requires its own construction."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-visit-deviation",
+      "title": "How can one bound every direction of error?",
+      "short_title": "A union over signs",
+      "summary": "A suitable choice of signs turns absolute errors into one sum. To allow the choice to depend on the observed row, first control every possible sign vector. This proves the required estimate directly because Proposition A.8 fails at its printed constants.",
+      "audience": "Readers checking how a scalar bound can control an entire probability vector.",
+      "completion_definition": "Control all state and action rows at a fixed stage and sample size by a union over signs.",
+      "learning_goals": [
+        "Choose signs to recover absolute error.",
+        "Count all sign choices.",
+        "Allocate the failure probability."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/VisitDeviation.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "This fixed-size bound cannot yet be applied at a random visit count."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-visit-uniformity",
+      "title": "Why can a random count use a fixed-size bound?",
+      "short_title": "Cover every prefix",
+      "summary": "The length used by an algorithm can depend on earlier observations. Build one event where the error bound holds for every possible positive length at every stage. A later choice of length then selects an inequality that already holds.",
+      "audience": "Readers working with sample sizes determined by past observations.",
+      "completion_definition": "Combine all positive sample sizes and stages before substituting a random count.",
+      "learning_goals": [
+        "Allocate one budget per stage and length.",
+        "Take the intersection without assuming independence.",
+        "Bound a difference of integrals."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/VisitUniformity.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The prefix estimate alone does not impose a sampling rule on a trajectory."
+      ],
+      "status": "compiled"
+    },
+    {
+      "slug": "rl-visit-concentration",
+      "title": "What may be chosen after the samples are observed?",
+      "short_title": "Uniform transition error",
+      "summary": "On a single event, every compatible trajectory has accurate transition rows at all its positive visit counts. The same event controls the error against every function taking values between zero and H. The function can depend on the entire realized table.",
+      "audience": "Readers applying Lemma 6.2 to a planned continuation computed from the observations.",
+      "completion_definition": "Transfer the common event to actual visits and to functions chosen after observing the data.",
+      "learning_goals": [
+        "Transfer a prefix guarantee to a visited row.",
+        "Choose a function after observing the table.",
+        "Identify which sampling property still needs proof."
+      ],
+      "module_globs": [
+        "BanditRLProof/RL/VisitConcentration.lean"
+      ],
+      "completion_blockers": [],
+      "open_gaps": [
+        "The online coupling and the joint probability with Lemma 6.3 remain open."
+      ],
+      "status": "compiled"
     }
   ]
 }
