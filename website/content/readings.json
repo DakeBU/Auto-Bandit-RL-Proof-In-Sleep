@@ -200175,6 +200175,898 @@
           "sections": "Theorem 6.27"
         }
       ]
+    },
+    {
+      "slug": "online-local-matrix",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.10) and Remark 7.27 on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "x,g",
+          "meaning": "The current point and its chosen supporting slope."
+        },
+        {
+          "term": "V",
+          "meaning": "The feasible set."
+        },
+        {
+          "term": "A",
+          "meaning": "A positive semidefinite matrix chosen before the comparison point."
+        },
+        {
+          "term": "p_A(z)=\\sqrt{z^\\top A z}",
+          "meaning": "Size of a displacement, possibly zero away from the origin."
+        }
+      ],
+      "algorithm": {
+        "title": "Test a proposed matrix",
+        "kind": "The local matrix condition",
+        "steps": [
+          {
+            "title": "Keep the supporting plane",
+            "detail": "Subtract it at a comparison point y.",
+            "math": "D(y)=f(y)-f(x)-\\langle g,y-x\\rangle",
+            "fallback": "A global supporting slope makes this remainder nonnegative at every finite point."
+          },
+          {
+            "title": "Measure the displacement",
+            "detail": "Use the same matrix for every y.",
+            "math": "Q(y)=\\tfrac12 p_A(x-y)^2",
+            "fallback": "The matrix may ignore some directions."
+          },
+          {
+            "title": "Check the lower bound",
+            "detail": "Test the full feasible set.",
+            "math": "Q(y)\\le D(y)\\quad(y\\in V)",
+            "fallback": "This is the additional comparison in equation (7.10)."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.semidefinite_square",
+        "BanditRL.OnlineLearning.Leader.semidefinite_reverse",
+        "BanditRL.OnlineLearning.Leader.equation_7_10",
+        "BanditRL.OnlineLearning.Leader.zero_local_matrix"
+      ],
+      "source_theorems": [
+        {
+          "label": "Remove the square root",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "p_A(x)^2=x^\\top A x",
+          "fallback": "The squared size equals the original quadratic form.",
+          "plain": "The squared size equals the original quadratic form.",
+          "relationship": "Apply nonnegativity of the quadratic form before cancelling the square root.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite dimensional real Euclidean space. Choose a feasible point and a global supporting slope of a proper loss. Test a symmetric positive semidefinite matrix against every feasible comparison point.",
+            "assumptions": "Take a real symmetric positive semidefinite matrix.",
+            "parameters": "Test an arbitrary vector.",
+            "guarantee": "The squared size equals the original quadratic form.",
+            "evaluation": "Which choices may the matrix depend on?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only positive semidefiniteness is used."
+          }
+        },
+        {
+          "label": "Reverse a displacement",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "p_A(x-y)=p_A(y-x)",
+          "fallback": "Reversing the displacement preserves the square root expression.",
+          "plain": "Reversing the displacement preserves the square root expression.",
+          "relationship": "The two signs cancel in the quadratic form.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite dimensional real Euclidean space. Choose a feasible point and a global supporting slope of a proper loss. Test a symmetric positive semidefinite matrix against every feasible comparison point.",
+            "assumptions": "Use a real square matrix and any two points.",
+            "parameters": "This identity even permits nonsymmetric matrices.",
+            "guarantee": "Reversing the displacement preserves the square root expression.",
+            "evaluation": "Which choices may the matrix depend on?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Lean assigns zero to the real square root of a negative input. Reversal alone gives no norm law."
+          }
+        },
+        {
+          "label": "Read equation (7.10) through q",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "f(x)-f(y)\\le q(x)-q(y)",
+          "fallback": "For the given feasible point, selected support and semidefinite matrix, the model comparison for every feasible y is equivalent to the local bound.",
+          "plain": "For the given feasible point, selected support and semidefinite matrix, the model comparison for every feasible y is equivalent to the local bound.",
+          "relationship": "Convert only finite values to real numbers and expand the linear term.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite dimensional real Euclidean space. Choose a feasible point and a global supporting slope of a proper loss. Test a symmetric positive semidefinite matrix against every feasible comparison point.",
+            "assumptions": "Use a proper loss with global supports throughout the feasible set.",
+            "parameters": "Keep the witness fixed for all comparisons.",
+            "guarantee": "For the given feasible point, selected support and semidefinite matrix, the model comparison for every feasible y is equivalent to the local bound.",
+            "evaluation": "Which choices may the matrix depend on?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The local predicate records the original inequality. The equivalence is derived."
+          }
+        },
+        {
+          "label": "Allow the zero matrix",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "A=0\\quad\\Longrightarrow\\quad Q(y)=0",
+          "fallback": "A feasible point and a global supporting vector give a valid local witness with matrix zero.",
+          "plain": "A feasible point and a global supporting vector give a valid local witness with matrix zero.",
+          "relationship": "The remaining inequality is precisely support at the chosen point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite dimensional real Euclidean space. Choose a feasible point and a global supporting slope of a proper loss. Test a symmetric positive semidefinite matrix against every feasible comparison point.",
+            "assumptions": "Take a feasible point and one global supporting slope.",
+            "parameters": "No positive curvature is required.",
+            "guarantee": "A feasible point and a global supporting vector give a valid local witness with matrix zero.",
+            "evaluation": "Which choices may the matrix depend on?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The resulting size can vanish in every direction."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A flat second coordinate",
+        "intro": "Take half the square of the first coordinate on the plane. Choose the origin, slope zero and the diagonal matrix with entries one and zero.",
+        "steps": [
+          {
+            "title": "Move horizontally",
+            "detail": "The comparison point is (2,0).",
+            "math": "D(2,0)=Q(2,0)=2",
+            "fallback": "The quadratic term captures the entire increase."
+          },
+          {
+            "title": "Move vertically",
+            "detail": "The comparison point is (0,3).",
+            "math": "D(0,3)=Q(0,3)=0",
+            "fallback": "A nonzero vertical vector has size zero."
+          },
+          {
+            "title": "Try the identity",
+            "detail": "The movement term at (0,3) would be too large.",
+            "math": "9/2>0",
+            "fallback": "The identity cannot serve as the lower bound for this loss at the origin."
+          }
+        ],
+        "takeaway": "For this example the same singular matrix works across the whole plane.",
+        "boundary": "The zero matrix always works for a valid supporting slope. Existence of a matrix alone implies no positive curvature."
+      },
+      "proof_bridge": {
+        "title": "Compare the original and model differences",
+        "summary": "Define a model q as the linear score plus half the squared size of the displacement from x. Its additive constant has no effect on a difference.",
+        "steps": [
+          {
+            "title": "Evaluate at the center",
+            "detail": "The quadratic term vanishes.",
+            "math": "q(x)=\\langle g,x\\rangle",
+            "fallback": "The model need not equal the loss here."
+          },
+          {
+            "title": "Compute the difference",
+            "detail": "Subtract the value at y.",
+            "math": "q(x)-q(y)=\\langle g,x-y\\rangle-Q(y)",
+            "fallback": "The movement term enters with a minus sign."
+          },
+          {
+            "title": "Rearrange",
+            "detail": "Move the supporting plane and the remainder to the other side.",
+            "math": "f(x)-f(y)\\le q(x)-q(y)",
+            "fallback": "For a fixed matrix the two comparisons are equivalent."
+          }
+        ],
+        "boundary": "For the real differences, properness and existence of global supports at every feasible point guarantee finite values. No invertibility of the local matrix is assumed."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "Strong convexity"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "sections": "Quadratic norms"
+        }
+      ]
+    },
+    {
+      "slug": "online-matrix-surrogate",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.10) and Remark 7.27 on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "x_i",
+          "meaning": "Point chosen at round i."
+        },
+        {
+          "term": "g_i",
+          "meaning": "Chosen global support of the original loss there."
+        },
+        {
+          "term": "A_i",
+          "meaning": "The matrix in the local bound at that decision."
+        },
+        {
+          "term": "q_i",
+          "meaning": "Linear score plus the centered quadratic cost."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a model after the decision",
+        "kind": "A surrogate for each observed slope",
+        "steps": [
+          {
+            "title": "Record the slope",
+            "detail": "Form the linear score at a trial point.",
+            "math": "L_i(z)=\\langle g_i,z\\rangle",
+            "fallback": "This score need not match the loss value."
+          },
+          {
+            "title": "Add the quadratic",
+            "detail": "Keep the center at the actual decision.",
+            "math": "q_i(z)=L_i(z)+\\tfrac12 p_{A_i}(x_i-z)^2",
+            "fallback": "The added term is zero at the center."
+          },
+          {
+            "title": "Check the support",
+            "detail": "Moving away from the center adds a nonnegative amount.",
+            "math": "q_i(z)-q_i(x_i)\\ge\\langle g_i,z-x_i\\rangle",
+            "fallback": "The selected slope is valid at the center."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.matrix_model_support",
+        "BanditRL.OnlineLearning.Leader.matrix_square_chord",
+        "BanditRL.OnlineLearning.Leader.matrix_model_chord",
+        "BanditRL.OnlineLearning.Leader.matrix_model_transfer"
+      ],
+      "source_theorems": [
+        {
+          "label": "Keep the supporting vector",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "g\\in\\partial q(x)",
+          "fallback": "At the model center the selected vector supports the entire model.",
+          "plain": "At the model center the selected vector supports the entire model.",
+          "relationship": "The linear terms cancel, leaving a nonnegative square.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each round, evaluate the surrogate and the original loss at the same decision. A positive semidefinite matrix from the local bound sets the quadratic term. The slope already used by the learner also supports this surrogate at its center.",
+            "assumptions": "Take a real matrix, a center and a vector.",
+            "parameters": "Evaluate the support at the center only.",
+            "guarantee": "At the model center the selected vector supports the entire model.",
+            "evaluation": "Does the model comparison alone tell the learner where to play?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The formal square root also gives this support outside the semidefinite case. No convexity of that extension is asserted."
+          }
+        },
+        {
+          "label": "Compute the quadratic chord",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "\\Delta(p_A^2)=ab\\,p_A(y-z)^2",
+          "fallback": "For w equal to the affine combination, the weighted endpoint squares minus the square at w equal the indicated quadratic form.",
+          "plain": "For w equal to the affine combination, the weighted endpoint squares minus the square at w equal the indicated quadratic form.",
+          "relationship": "Expand the bilinear products and use that the weights sum to one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each round, evaluate the surrogate and the original loss at the same decision. A positive semidefinite matrix from the local bound sets the quadratic term. The slope already used by the learner also supports this surrogate at its center.",
+            "assumptions": "Use a positive semidefinite matrix.",
+            "parameters": "Let a plus b equal one and set w equal to a times y plus b times z.",
+            "guarantee": "For w equal to the affine combination, the weighted endpoint squares minus the square at w equal the indicated quadratic form.",
+            "evaluation": "Does the model comparison alone tell the learner where to play?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebra permits negative weights."
+          }
+        },
+        {
+          "label": "Compute the model chord",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "\\Delta q=\\tfrac{ab}2p_A(y-z)^2",
+          "fallback": "The gap is the weighted sum of model values at the endpoints minus the value at w. The center and linear terms cancel.",
+          "plain": "The gap is the weighted sum of model values at the endpoints minus the value at w. The center and linear terms cancel.",
+          "relationship": "Translate both points by the center and use reversal of the displacement.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each round, evaluate the surrogate and the original loss at the same decision. A positive semidefinite matrix from the local bound sets the quadratic term. The slope already used by the learner also supports this surrogate at its center.",
+            "assumptions": "Take a positive semidefinite matrix and a fixed model.",
+            "parameters": "Use w equal to a times y plus b times z with a plus b equal to one.",
+            "guarantee": "The gap is the weighted sum of model values at the endpoints minus the value at w. The center and linear terms cancel.",
+            "evaluation": "Does the model comparison alone tell the learner where to play?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Negative weights are allowed only in the algebraic identity."
+          }
+        },
+        {
+          "label": "Compare cumulative regret",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "R_t(f,x,u)\\le R_t(q,x,u)",
+          "fallback": "The model regret bounds the actual regret against the same feasible comparator.",
+          "plain": "The model regret bounds the actual regret against the same feasible comparator.",
+          "relationship": "Apply the fixed matrix comparison at each round and sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "At each round, evaluate the surrogate and the original loss at the same decision. A positive semidefinite matrix from the local bound sets the quadratic term. The slope already used by the learner also supports this surrogate at its center.",
+            "assumptions": "Take proper losses with global supports throughout the feasible set.",
+            "parameters": "Require the recorded decision, support and matrix to satisfy the local bound each round.",
+            "guarantee": "The model regret bounds the actual regret against the same feasible comparator.",
+            "evaluation": "Does the model comparison alone tell the learner where to play?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is a comparison on a given path."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "One arbitrary decision can be too costly",
+        "intro": "Use one round on the real line. The loss is the identity. Set the slope to one, the local matrix to zero and the initial regularization coefficient to one.",
+        "steps": [
+          {
+            "title": "Choose the point one",
+            "detail": "Compare with zero.",
+            "math": "f(1)-f(0)=1",
+            "fallback": "This example deliberately allows an arbitrary decision."
+          },
+          {
+            "title": "Compare model regret",
+            "detail": "The surrogate equals the original loss.",
+            "math": "q(1)-q(0)=1",
+            "fallback": "The local comparison holds with equality."
+          },
+          {
+            "title": "Check the missing hypothesis",
+            "detail": "The charge using the inverse of the unit matrix is only one half.",
+            "math": "1>\\tfrac12",
+            "fallback": "The regularized first decision would have been zero. The arbitrary point violates that rule."
+          }
+        ],
+        "takeaway": "The example separates the valid transfer step from the later numerical bound, which uses the prescribed update.",
+        "boundary": "The model comparison uses a common decision sequence. The final bound also depends on how that sequence is chosen."
+      },
+      "proof_bridge": {
+        "title": "Add the comparisons before changing the objective",
+        "summary": "The model comparison holds at the chosen points. Summing it leaves the original points in place on both sides.",
+        "steps": [
+          {
+            "title": "Fix a comparator",
+            "detail": "Use the same feasible u in every round.",
+            "math": "u\\in V",
+            "fallback": "No minimizer of the total losses is required."
+          },
+          {
+            "title": "Check each difference",
+            "detail": "Apply the matrix inequality with y equal to u.",
+            "math": "f_i(x_i)-f_i(u)\\le q_i(x_i)-q_i(u)",
+            "fallback": "All required evaluations are finite."
+          },
+          {
+            "title": "Sum the inequalities",
+            "detail": "Write R for cumulative regret on this sequence.",
+            "math": "R_t(f,x,u)\\le R_t(q,x,u)",
+            "fallback": "The empty prefix contributes zero on both sides."
+          }
+        ],
+        "boundary": "This step gives the initial comparison from equation (7.11). The upper bound involving inverse matrices requires a separate argument."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "sections": "Quadratic surrogate updates"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "Strong convexity"
+        }
+      ]
+    },
+    {
+      "slug": "online-newton-geometry",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.10) and Remark 7.27 on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "\\rho",
+          "meaning": "Positive regularization coefficient, written as lambda in the book."
+        },
+        {
+          "term": "A_i",
+          "meaning": "Positive semidefinite increment indexed from zero."
+        },
+        {
+          "term": "S_t",
+          "meaning": "Matrix after t increments."
+        },
+        {
+          "term": "p_S",
+          "meaning": "Square root of the quadratic form associated with S."
+        }
+      ],
+      "algorithm": {
+        "title": "Maintain the matrix for the next comparison",
+        "kind": "The accumulated metric in Remark 7.27",
+        "steps": [
+          {
+            "title": "Start with an identity term",
+            "detail": "Choose a positive coefficient.",
+            "math": "S_0=\\rho I",
+            "fallback": "Every nonzero direction has positive squared size."
+          },
+          {
+            "title": "Add one observation",
+            "detail": "Include the next positive semidefinite increment.",
+            "math": "S_{t+1}=S_t+A_t",
+            "fallback": "The quadratic form cannot decrease on any vector."
+          },
+          {
+            "title": "Read the dual",
+            "detail": "Measure a slope using the inverse after the update.",
+            "math": "p_{S_{t+1}}^*(g)=p_{S_{t+1}^{-1}}(g)",
+            "fallback": "Here the star denotes a dual norm."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.newton_matrix_succ",
+        "BanditRL.OnlineLearning.Leader.newton_positive",
+        "BanditRL.OnlineLearning.Leader.matrix_half_curvature",
+        "BanditRL.OnlineLearning.Leader.remark_7_27"
+      ],
+      "source_theorems": [
+        {
+          "label": "Add one matrix",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "S_{t+1}=S_t+A_t",
+          "fallback": "Appending one observation adds its matrix exactly once.",
+          "plain": "Appending one observation adds its matrix exactly once.",
+          "relationship": "Use the successor identity for a finite sum.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with a strictly positive multiple of the identity. At each observation add a positive semidefinite matrix of the same dimension. The new matrix controls the size of movements and its inverse controls the dual size of slopes.",
+            "assumptions": "Use a real initial coefficient and any sequence of real square matrices.",
+            "parameters": "The range defining S at t excludes index t.",
+            "guarantee": "Appending one observation adds its matrix exactly once.",
+            "evaluation": "Which term protects a direction missed by all observations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity does not need positive definiteness."
+          }
+        },
+        {
+          "label": "Keep positive definiteness",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "S_t\\succ0",
+          "fallback": "The initial positive definite matrix remains positive definite after every allowed increment.",
+          "plain": "The initial positive definite matrix remains positive definite after every allowed increment.",
+          "relationship": "Induct over the prefix using positivity under semidefinite addition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with a strictly positive multiple of the identity. At each observation add a positive semidefinite matrix of the same dimension. The new matrix controls the size of movements and its inverse controls the dual size of slopes.",
+            "assumptions": "Use a strictly positive identity coefficient.",
+            "parameters": "Require each matrix in the prefix to be positive semidefinite.",
+            "guarantee": "The initial positive definite matrix remains positive definite after every allowed increment.",
+            "evaluation": "Which term protects a direction missed by all observations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No condition is imposed on observations outside the prefix."
+          }
+        },
+        {
+          "label": "Compute curvature in the same norm",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "z\\mapsto\\tfrac12 p_A(z)^2",
+          "fallback": "For a positive definite A this function has unit strong convexity with respect to its own matrix norm.",
+          "plain": "For a positive definite A this function has unit strong convexity with respect to its own matrix norm.",
+          "relationship": "Apply the exact quadratic chord identity on the full space.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Start with a strictly positive multiple of the identity. At each observation add a positive semidefinite matrix of the same dimension. The new matrix controls the size of movements and its inverse controls the dual size of slopes.",
+            "assumptions": "Take a positive definite matrix.",
+            "parameters": "Compare any two points of the Euclidean space.",
+            "guarantee": "For a positive definite A this function has unit strong convexity with respect to its own matrix norm.",
+            "evaluation": "Which term protects a direction missed by all observations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The unit modulus is relative to the named norm."
+          }
+        },
+        {
+          "label": "Read Remark 7.27",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "p_{S_t}^*(g)=p_{S_t^{-1}}(g)",
+          "fallback": "The accumulated size is a norm, its half square has unit curvature in this norm and its dual uses the inverse.",
+          "plain": "The accumulated size is a norm, its half square has unit curvature in this norm and its dual uses the inverse.",
+          "relationship": "Apply the three matrix results to the positive definite prefix.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Start with a strictly positive multiple of the identity. At each observation add a positive semidefinite matrix of the same dimension. The new matrix controls the size of movements and its inverse controls the dual size of slopes.",
+            "assumptions": "Take a positive identity coefficient and positive semidefinite increments.",
+            "parameters": "Use the matrix after t increments and test any slope.",
+            "guarantee": "The accumulated size is a norm, its half square has unit curvature in this norm and its dual uses the inverse.",
+            "evaluation": "Which term protects a direction missed by all observations?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The curvature proof uses exact chords."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A single observed direction",
+        "intro": "Start with half the identity on the plane and add the matrix with diagonal entries one and zero.",
+        "steps": [
+          {
+            "title": "Compute the diagonal",
+            "detail": "Only the first entry changes.",
+            "math": "S_1=\\operatorname{diag}(3/2,1/2)",
+            "fallback": "Both entries are strictly positive."
+          },
+          {
+            "title": "Test the second unit vector",
+            "detail": "The second coordinate is still protected.",
+            "math": "p_{S_1}(e_2)^2=\\tfrac12",
+            "fallback": "Its squared size was zero under the increment alone."
+          },
+          {
+            "title": "Invert the metric",
+            "detail": "The same direction receives the larger inverse weight.",
+            "math": "S_1^{-1}=\\operatorname{diag}(2/3,2)",
+            "fallback": "The squared dual size of the second basis vector is two."
+          }
+        ],
+        "takeaway": "A direction that receives no new curvature still carries the original positive penalty.",
+        "boundary": "With no identity term, a sum of singular matrices can remain singular."
+      },
+      "proof_bridge": {
+        "title": "Use positive definiteness in three ways",
+        "summary": "Fix any prefix. The same positive definite matrix gives the norm law, the curvature of a quadratic and the inverse formula for its dual.",
+        "steps": [
+          {
+            "title": "Check positivity",
+            "detail": "Every nonzero z has a strictly positive contribution from the identity.",
+            "math": "z^\\top S_t z\\ge\\rho\\|z\\|^2",
+            "fallback": "This establishes positive definiteness."
+          },
+          {
+            "title": "Read unit curvature",
+            "detail": "For half the squared norm, the chord gap has coefficient one half.",
+            "math": "\\tfrac{ab}2 p_{S_t}(y-z)^2",
+            "fallback": "Here a and b are nonnegative weights summing to one."
+          },
+          {
+            "title": "Maximize a linear score",
+            "detail": "Take the support of the closed unit ball.",
+            "math": "\\sup_{p_{S_t}(z)\\le1}\\langle g,z\\rangle=p_{S_t^{-1}}(g)",
+            "fallback": "The existing dual norm theorem supplies this equality."
+          }
+        ],
+        "boundary": "The inverse formula is for the positive definite prefix matrix. It cannot be applied to a singular increment in isolation."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "sections": "Example 4.19"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "Strong convexity"
+        }
+      ]
+    },
+    {
+      "slug": "online-newton-prefix",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 121 / PDF p. 133",
+        "pdf_page": 133,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Equation (7.10) and Remark 7.27 on printed page 121"
+      },
+      "notation": [
+        {
+          "term": "F_t",
+          "meaning": "Regularized sum after t observations."
+        },
+        {
+          "term": "S_t",
+          "meaning": "Positive initial multiple of the identity plus the first t matrices."
+        },
+        {
+          "term": "p_{S_t}",
+          "meaning": "Norm associated with the accumulated matrix."
+        },
+        {
+          "term": "\\Delta H",
+          "meaning": "Weighted endpoint values of H minus its value at the corresponding affine combination."
+        }
+      ],
+      "algorithm": {
+        "title": "Combine the chord gaps",
+        "kind": "Curvature of the regularized model sum",
+        "steps": [
+          {
+            "title": "Start with the penalty",
+            "detail": "Take a positive initial coefficient.",
+            "math": "F_0(z)=\\tfrac\\rho2\\|z\\|^2",
+            "fallback": "Use the same coefficient in the initial matrix."
+          },
+          {
+            "title": "Append each model",
+            "detail": "Add the term with the current center and slope.",
+            "math": "F_{t+1}=F_t+q_t",
+            "fallback": "An additive update also adds its chord gap."
+          },
+          {
+            "title": "Measure the result",
+            "detail": "Write d for the difference between the two endpoints.",
+            "math": "\\Delta F_t=\\tfrac{ab}2 p_{S_t}(d)^2",
+            "fallback": "For nonnegative weights summing to one, this proves the desired curvature."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.newton_square",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_succ",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_curvature"
+      ],
+      "source_theorems": [
+        {
+          "label": "Add the squared sizes",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "p_{S_t}(z)^2=\\rho\\|z\\|^2+\\sum_{i<t}p_{A_i}(z)^2",
+          "fallback": "The squared size splits into an initial Euclidean term and the squared sizes of the increments.",
+          "plain": "The squared size splits into an initial Euclidean term and the squared sizes of the increments.",
+          "relationship": "Expand the matrix products one update at a time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Add the centered quadratic models with positive semidefinite increments to one positive Euclidean penalty. For each prefix, compare every term at the same two points and with the same weights.",
+            "assumptions": "Use positive regularization and positive semidefinite increments.",
+            "parameters": "Test any vector after t increments.",
+            "guarantee": "The squared size splits into an initial Euclidean term and the squared sizes of the increments.",
+            "evaluation": "Why do the centers and slopes disappear from the curvature?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The individual increments need not be invertible."
+          }
+        },
+        {
+          "label": "Append one model",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "F_{t+1}(z)=F_t(z)+q_t(z)",
+          "fallback": "The regularizer occurs once in the entire prefix.",
+          "plain": "The regularizer occurs once in the entire prefix.",
+          "relationship": "Split the sum at its last index.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Add the centered quadratic models with positive semidefinite increments to one positive Euclidean penalty. For each prefix, compare every term at the same two points and with the same weights.",
+            "assumptions": "Use real matrices and arbitrary centers and slopes.",
+            "parameters": "Keep the same evaluation point.",
+            "guarantee": "The regularizer occurs once in the entire prefix.",
+            "evaluation": "Why do the centers and slopes disappear from the curvature?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The algebra permits any real regularization coefficient."
+          }
+        },
+        {
+          "label": "Find the exact gap",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "\\Delta F_t=\\tfrac{ab}2 p_{S_t}(d)^2",
+          "fallback": "The gap equals the stated quadratic expression for all affine weights adding to one.",
+          "plain": "The gap equals the stated quadratic expression for all affine weights adding to one.",
+          "relationship": "Use the initial identity and add the model chord on each successor step.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Add the centered quadratic models with positive semidefinite increments to one positive Euclidean penalty. For each prefix, compare every term at the same two points and with the same weights.",
+            "assumptions": "Use positive regularization and positive semidefinite increments.",
+            "parameters": "Take any two endpoints and their difference d.",
+            "guarantee": "The gap equals the stated quadratic expression for all affine weights adding to one.",
+            "evaluation": "Why do the centers and slopes disappear from the curvature?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The identity includes negative weights."
+          }
+        },
+        {
+          "label": "Read the prefix curvature",
+          "pages": "printed 121 / PDF 133",
+          "pdf_page": 133,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=133",
+          "math": "\\Delta F_t\\ge \\tfrac{ab}2 p_{S_t}(d)^2",
+          "fallback": "The regularized prefix is strongly convex with modulus one in the norm defined by its own accumulated matrix.",
+          "plain": "The regularized prefix is strongly convex with modulus one in the norm defined by its own accumulated matrix.",
+          "relationship": "The norm law from Remark 7.27 and the exact gap give the defining inequality.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Add the centered quadratic models with positive semidefinite increments to one positive Euclidean penalty. For each prefix, compare every term at the same two points and with the same weights.",
+            "assumptions": "Take a convex set, a positive identity coefficient and positive semidefinite increments.",
+            "parameters": "Use the same prefix length for the objective and the norm, with nonnegative weights adding to one.",
+            "guarantee": "The regularized prefix is strongly convex with modulus one in the norm defined by its own accumulated matrix.",
+            "evaluation": "Why do the centers and slopes disappear from the curvature?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This asserts a valid modulus. It makes no claim of maximality on a given subset."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A midpoint with no curvature from the observation",
+        "intro": "On the plane take half the identity as the initial matrix. Add one observation with diagonal entries one and zero. Compare the origin and the vector (0,2).",
+        "steps": [
+          {
+            "title": "Check the increment",
+            "detail": "The displacement lies along the second coordinate.",
+            "math": "p_{A_0}(0,2)^2=0",
+            "fallback": "The model has no chord gap in this direction."
+          },
+          {
+            "title": "Add the penalty",
+            "detail": "The squared prefix size here is two.",
+            "math": "p_{S_1}(0,2)^2=2",
+            "fallback": "The initial penalty contributes all of this value."
+          },
+          {
+            "title": "Take equal weights",
+            "detail": "Multiply the squared size by one eighth.",
+            "math": "\\Delta F_1=\\tfrac18\\cdot2=\\tfrac14",
+            "fallback": "Any tilt or choice of center gives this same gap."
+          }
+        ],
+        "takeaway": "A positive chord gap can come entirely from the initial penalty.",
+        "boundary": "At the empty prefix only that penalty remains. Its matrix is the initial multiple of the identity."
+      },
+      "proof_bridge": {
+        "title": "Prove the identity before taking the curvature bound",
+        "summary": "Let the weights add to one and use the same displacement throughout the sum. The linear terms cancel exactly.",
+        "steps": [
+          {
+            "title": "Expand the matrix",
+            "detail": "Apply the accumulated form to the displacement.",
+            "math": "p_{S_t}(d)^2=\\rho\\|d\\|^2+\\sum_{i<t}p_{A_i}(d)^2",
+            "fallback": "The initial term and each observation contribute separately."
+          },
+          {
+            "title": "Add the gaps",
+            "detail": "Every new term has the same coefficient.",
+            "math": "\\Delta q_i=\\tfrac{ab}2 p_{A_i}(d)^2",
+            "fallback": "No term involves the center or slope."
+          },
+          {
+            "title": "Read the bound",
+            "detail": "Choose nonnegative weights and a convex set.",
+            "math": "\\Delta F_t\\ge\\tfrac{ab}2 p_{S_t}(d)^2",
+            "fallback": "The curvature inequality holds with equality."
+          }
+        ],
+        "boundary": "The prefix statement supplies curvature for the next analysis. It does not construct a decision sequence or provide the last inequality of equation (7.11)."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "Curvature in a supplied norm"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 41 / PDF p. 53",
+          "pdf_page": 53,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=53",
+          "sections": "The matrix norm"
+        }
+      ]
     }
   ]
 }

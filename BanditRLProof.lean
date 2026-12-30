@@ -1780,3 +1780,7 @@ import BanditRLProof.OnlineProximalCost
 import BanditRLProof.OnlineProximalMinimum
 import BanditRLProof.OnlineProximalOperator
 import BanditRLProof.OnlineProximalGeometry
+import BanditRLProof.OnlineLocalMatrix
+import BanditRLProof.OnlineMatrixSurrogate
+import BanditRLProof.OnlineNewtonGeometry
+import BanditRLProof.OnlineNewtonPrefix

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.10) and Remark 7.27 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At each round, evaluate the surrogate and the original loss at the same decision. A positive semidefinite matrix from the local bound sets the quadratic term. The slope already used by the learner also supports this surrogate at its center.",
+    "The model comparison holds at the chosen points. Summing it leaves the original points in place on both sides."
+  ],
+  "representation": [
+    "This step gives the initial comparison from equation (7.11). The upper bound involving inverse matrices requires a separate argument.",
+    "The model can differ by an additive constant without changing regret."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.matrix_model_support": {
+      "header": "theorem matrix_model_support {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (x g : EuclideanSpace ℝ ι) :\n    g ∈ SourceSubdifferential (fun z => (matrixModel A x g z : EReal)) x",
+      "sha256": "6889c676afc6d5195d60329452728564ea042c7f1cd9d9003ecd26dfede74857"
+    },
+    "BanditRL.OnlineLearning.Leader.matrix_square_chord": {
+      "header": "theorem matrix_square_chord {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef)\n    (p q : EuclideanSpace ℝ ι) (a b : ℝ) (hab : a+b=1) :\n    matrixNorm A (a • p + b • q)^2 =\n      a * matrixNorm A p^2 + b * matrixNorm A q^2 - a*b*matrixNorm A (p-q)^2",
+      "sha256": "b4550bfe75b8f2727e8a917f03ff31483c1759353b9d81edae60bd34d0872090"
+    },
+    "BanditRL.OnlineLearning.Leader.matrix_model_chord": {
+      "header": "theorem matrix_model_chord {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef) (x g : EuclideanSpace ℝ ι)\n    (p q : EuclideanSpace ℝ ι) (a b : ℝ) (hab : a+b=1) :\n    matrixModel A x g (a • p+b • q) =\n      a * matrixModel A x g p + b * matrixModel A x g q - a*b*matrixNorm A (p-q)^2/2",
+      "sha256": "c58431b59dfd07c3624ce8c4df25d76baf50389c03569c7c8fa711719639f733"
+    },
+    "BanditRL.OnlineLearning.Leader.matrix_model_transfer": {
+      "header": "theorem matrix_model_transfer {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : ℕ → EuclideanSpace ℝ ι → EReal)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (t : ℕ)\n    (hf : ∀ i < t, SourceProper (f i) ∧ ∀ y ∈ V, (SourceSubdifferential (f i) y).Nonempty)\n    (hl : ∀ i < t, matrixLower V (f i) (x i) (g i) (A i))\n    (u : EuclideanSpace ℝ ι) (hu : u ∈ V) :\n    BanditRL.OnlineLearning.comparatorRegret (fun i z => (f i z).toReal) x u t ≤\n      BanditRL.OnlineLearning.comparatorRegret (fun i => matrixModel (A i) (x i) (g i)) x u t",
+      "sha256": "3b5e187908f740289185b7bbf4169e2771c3feeb8d4f55ab759b462114b802ce"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMatrixSurrogate.lean": "a24ddeac22a730280f58e3628ca1b590ae9555e3e000ab54cffa3d1b371e9da3"
+  },
+  "blind_packet_sha256": "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65",
+  "packet_digests": [
+    "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65"
+  ],
+  "reviewed_statement": "theorem matrix_model_support {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (x g : EuclideanSpace ℝ ι) :\n    g ∈ SourceSubdifferential (fun z => (matrixModel A x g z : EReal)) x\n\ntheorem matrix_square_chord {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef)\n    (p q : EuclideanSpace ℝ ι) (a b : ℝ) (hab : a+b=1) :\n    matrixNorm A (a • p + b • q)^2 =\n      a * matrixNorm A p^2 + b * matrixNorm A q^2 - a*b*matrixNorm A (p-q)^2\n\ntheorem matrix_model_chord {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef) (x g : EuclideanSpace ℝ ι)\n    (p q : EuclideanSpace ℝ ι) (a b : ℝ) (hab : a+b=1) :\n    matrixModel A x g (a • p+b • q) =\n      a * matrixModel A x g p + b * matrixModel A x g q - a*b*matrixNorm A (p-q)^2/2\n\ntheorem matrix_model_transfer {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : ℕ → EuclideanSpace ℝ ι → EReal)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (t : ℕ)\n    (hf : ∀ i < t, SourceProper (f i) ∧ ∀ y ∈ V, (SourceSubdifferential (f i) y).Nonempty)\n    (hl : ∀ i < t, matrixLower V (f i) (x i) (g i) (A i))\n    (u : EuclideanSpace ℝ ι) (hu : u ∈ V) :\n    BanditRL.OnlineLearning.comparatorRegret (fun i z => (f i z).toReal) x u t ≤\n      BanditRL.OnlineLearning.comparatorRegret (fun i => matrixModel (A i) (x i) (g i)) x u t",
+  "correspondence": "The model comparison uses a common decision sequence. The final bound also depends on how that sequence is chosen."
+}

@@ -68238,6 +68238,314 @@
         "BanditRL.OnlineConvex.prox_optimality",
         "BanditRL.OnlineConvex.minimum_support"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.semidefinite_square",
+      "title": "Remove the square root",
+      "chapter": "online-local-matrix",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared size equals the original quadratic form.",
+      "math": "p_A(x)^2=x^\\top A x",
+      "intuition": "Apply nonnegativity of the quadratic form before cancelling the square root.",
+      "why": "The matrix can vary with the point and its slope. Once chosen, it must give a valid lower bound for all comparisons at that point.",
+      "position": "Remove the square root",
+      "proof_idea": "Apply nonnegativity of the quadratic form before cancelling the square root.",
+      "lean_notes": "Only positive semidefiniteness is used.",
+      "dependencies": [
+        "BanditRLProof.OFUL.matrixNorm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.semidefinite_reverse",
+      "title": "Reverse a displacement",
+      "chapter": "online-local-matrix",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Reversing the displacement preserves the square root expression.",
+      "math": "p_A(x-y)=p_A(y-x)",
+      "intuition": "The two signs cancel in the quadratic form.",
+      "why": "The matrix can vary with the point and its slope. Once chosen, it must give a valid lower bound for all comparisons at that point.",
+      "position": "Reverse a displacement",
+      "proof_idea": "The two signs cancel in the quadratic form.",
+      "lean_notes": "Lean assigns zero to the real square root of a negative input. Reversal alone gives no norm law.",
+      "dependencies": [
+        "BanditRLProof.OFUL.matrixNorm"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.equation_7_10",
+      "title": "Read equation (7.10) through q",
+      "chapter": "online-local-matrix",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For the given feasible point, selected support and semidefinite matrix, the model comparison for every feasible y is equivalent to the local bound.",
+      "math": "f(x)-f(y)\\le q(x)-q(y)",
+      "intuition": "Convert only finite values to real numbers and expand the linear term.",
+      "why": "The matrix can vary with the point and its slope. Once chosen, it must give a valid lower bound for all comparisons at that point.",
+      "position": "Read equation (7.10) through q",
+      "proof_idea": "Convert only finite values to real numbers and expand the linear term.",
+      "lean_notes": "The local predicate records the original inequality. The equivalence is derived.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.matrixLower",
+        "BanditRL.OnlineLearning.Leader.matrixModel",
+        "BanditRL.OnlineConvex.subgradient_point_finite"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.zero_local_matrix",
+      "title": "Allow the zero matrix",
+      "chapter": "online-local-matrix",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A feasible point and a global supporting vector give a valid local witness with matrix zero.",
+      "math": "A=0\\quad\\Longrightarrow\\quad Q(y)=0",
+      "intuition": "The remaining inequality is precisely support at the chosen point.",
+      "why": "The matrix can vary with the point and its slope. Once chosen, it must give a valid lower bound for all comparisons at that point.",
+      "position": "Allow the zero matrix",
+      "proof_idea": "The remaining inequality is precisely support at the chosen point.",
+      "lean_notes": "The resulting size can vanish in every direction.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.matrixLower",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.matrix_model_support",
+      "title": "Keep the supporting vector",
+      "chapter": "online-matrix-surrogate",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At the model center the selected vector supports the entire model.",
+      "math": "g\\in\\partial q(x)",
+      "intuition": "The linear terms cancel, leaving a nonnegative square.",
+      "why": "The total difference against one fixed comparator can only increase when the original losses are replaced by the models at those same decisions.",
+      "position": "Keep the supporting vector",
+      "proof_idea": "The linear terms cancel, leaving a nonnegative square.",
+      "lean_notes": "The formal square root also gives this support outside the semidefinite case. No convexity of that extension is asserted.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.matrixModel",
+        "BanditRL.OnlineConvex.SourceSubdifferential"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.matrix_square_chord",
+      "title": "Compute the quadratic chord",
+      "chapter": "online-matrix-surrogate",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For w equal to the affine combination, the weighted endpoint squares minus the square at w equal the indicated quadratic form.",
+      "math": "\\Delta(p_A^2)=ab\\,p_A(y-z)^2",
+      "intuition": "Expand the bilinear products and use that the weights sum to one.",
+      "why": "The total difference against one fixed comparator can only increase when the original losses are replaced by the models at those same decisions.",
+      "position": "Compute the quadratic chord",
+      "proof_idea": "Expand the bilinear products and use that the weights sum to one.",
+      "lean_notes": "The algebra permits negative weights.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.semidefinite_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.matrix_model_chord",
+      "title": "Compute the model chord",
+      "chapter": "online-matrix-surrogate",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The gap is the weighted sum of model values at the endpoints minus the value at w. The center and linear terms cancel.",
+      "math": "\\Delta q=\\tfrac{ab}2p_A(y-z)^2",
+      "intuition": "Translate both points by the center and use reversal of the displacement.",
+      "why": "The total difference against one fixed comparator can only increase when the original losses are replaced by the models at those same decisions.",
+      "position": "Compute the model chord",
+      "proof_idea": "Translate both points by the center and use reversal of the displacement.",
+      "lean_notes": "Negative weights are allowed only in the algebraic identity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.matrix_square_chord",
+        "BanditRL.OnlineLearning.Leader.semidefinite_reverse",
+        "BanditRL.OnlineLearning.Leader.matrixModel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.matrix_model_transfer",
+      "title": "Compare cumulative regret",
+      "chapter": "online-matrix-surrogate",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The model regret bounds the actual regret against the same feasible comparator.",
+      "math": "R_t(f,x,u)\\le R_t(q,x,u)",
+      "intuition": "Apply the fixed matrix comparison at each round and sum.",
+      "why": "The total difference against one fixed comparator can only increase when the original losses are replaced by the models at those same decisions.",
+      "position": "Compare cumulative regret",
+      "proof_idea": "Apply the fixed matrix comparison at each round and sum.",
+      "lean_notes": "This is a comparison on a given path.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.equation_7_10",
+        "BanditRL.OnlineLearning.Leader.matrixLower",
+        "BanditRL.OnlineLearning.Leader.matrixModel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_matrix_succ",
+      "title": "Add one matrix",
+      "chapter": "online-newton-geometry",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Appending one observation adds its matrix exactly once.",
+      "math": "S_{t+1}=S_t+A_t",
+      "intuition": "Use the successor identity for a finite sum.",
+      "why": "The accumulated matrix is positive definite even if every increment is singular. Its half squared norm has unit curvature in that same norm.",
+      "position": "Add one matrix",
+      "proof_idea": "Use the successor identity for a finite sum.",
+      "lean_notes": "This identity does not need positive definiteness.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newtonMatrix"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_positive",
+      "title": "Keep positive definiteness",
+      "chapter": "online-newton-geometry",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The initial positive definite matrix remains positive definite after every allowed increment.",
+      "math": "S_t\\succ0",
+      "intuition": "Induct over the prefix using positivity under semidefinite addition.",
+      "why": "The accumulated matrix is positive definite even if every increment is singular. Its half squared norm has unit curvature in that same norm.",
+      "position": "Keep positive definiteness",
+      "proof_idea": "Induct over the prefix using positivity under semidefinite addition.",
+      "lean_notes": "No condition is imposed on observations outside the prefix.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newtonMatrix",
+        "BanditRL.OnlineLearning.Leader.newton_matrix_succ"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.matrix_half_curvature",
+      "title": "Compute curvature in the same norm",
+      "chapter": "online-newton-geometry",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "For a positive definite A this function has unit strong convexity with respect to its own matrix norm.",
+      "math": "z\\mapsto\\tfrac12 p_A(z)^2",
+      "intuition": "Apply the exact quadratic chord identity on the full space.",
+      "why": "The accumulated matrix is positive definite even if every increment is singular. Its half squared norm has unit curvature in that same norm.",
+      "position": "Compute curvature in the same norm",
+      "proof_idea": "Apply the exact quadratic chord identity on the full space.",
+      "lean_notes": "The unit modulus is relative to the named norm.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.matrix_square_chord",
+        "BanditRL.OnlineConvex.quadratic_norm_law",
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.remark_7_27",
+      "title": "Read Remark 7.27",
+      "chapter": "online-newton-geometry",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The accumulated size is a norm, its half square has unit curvature in this norm and its dual uses the inverse.",
+      "math": "p_{S_t}^*(g)=p_{S_t^{-1}}(g)",
+      "intuition": "Apply the three matrix results to the positive definite prefix.",
+      "why": "The accumulated matrix is positive definite even if every increment is singular. Its half squared norm has unit curvature in that same norm.",
+      "position": "Read Remark 7.27",
+      "proof_idea": "Apply the three matrix results to the positive definite prefix.",
+      "lean_notes": "The curvature proof uses exact chords.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_positive",
+        "BanditRL.OnlineLearning.Leader.matrix_half_curvature",
+        "BanditRL.OnlineConvex.example4_19"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_square",
+      "title": "Add the squared sizes",
+      "chapter": "online-newton-prefix",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The squared size splits into an initial Euclidean term and the squared sizes of the increments.",
+      "math": "p_{S_t}(z)^2=\\rho\\|z\\|^2+\\sum_{i<t}p_{A_i}(z)^2",
+      "intuition": "Expand the matrix products one update at a time.",
+      "why": "The gap between the weighted endpoint values and the value at their mixture is exactly half the squared distance in the accumulated metric times the product of the weights.",
+      "position": "Add the squared sizes",
+      "proof_idea": "Expand the matrix products one update at a time.",
+      "lean_notes": "The individual increments need not be invertible.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_positive",
+        "BanditRL.OnlineLearning.Leader.newton_matrix_succ",
+        "BanditRL.OnlineLearning.Leader.semidefinite_square"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_prefix_succ",
+      "title": "Append one model",
+      "chapter": "online-newton-prefix",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The regularizer occurs once in the entire prefix.",
+      "math": "F_{t+1}(z)=F_t(z)+q_t(z)",
+      "intuition": "Split the sum at its last index.",
+      "why": "The gap between the weighted endpoint values and the value at their mixture is exactly half the squared distance in the accumulated metric times the product of the weights.",
+      "position": "Append one model",
+      "proof_idea": "Split the sum at its last index.",
+      "lean_notes": "The algebra permits any real regularization coefficient.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newtonPrefix",
+        "BanditRL.OnlineLearning.Leader.matrixModel"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+      "title": "Find the exact gap",
+      "chapter": "online-newton-prefix",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The gap equals the stated quadratic expression for all affine weights adding to one.",
+      "math": "\\Delta F_t=\\tfrac{ab}2 p_{S_t}(d)^2",
+      "intuition": "Use the initial identity and add the model chord on each successor step.",
+      "why": "The gap between the weighted endpoint values and the value at their mixture is exactly half the squared distance in the accumulated metric times the product of the weights.",
+      "position": "Find the exact gap",
+      "proof_idea": "Use the initial identity and add the model chord on each successor step.",
+      "lean_notes": "The identity includes negative weights.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_square",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_succ",
+        "BanditRL.OnlineLearning.Leader.matrix_model_chord"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.newton_prefix_curvature",
+      "title": "Read the prefix curvature",
+      "chapter": "online-newton-prefix",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The regularized prefix is strongly convex with modulus one in the norm defined by its own accumulated matrix.",
+      "math": "\\Delta F_t\\ge \\tfrac{ab}2 p_{S_t}(d)^2",
+      "intuition": "The norm law from Remark 7.27 and the exact gap give the defining inequality.",
+      "why": "The gap between the weighted endpoint values and the value at their mixture is exactly half the squared distance in the accumulated metric times the product of the weights.",
+      "position": "Read the prefix curvature",
+      "proof_idea": "The norm law from Remark 7.27 and the exact gap give the defining inequality.",
+      "lean_notes": "This asserts a valid modulus. It makes no claim of maximality on a given subset.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+        "BanditRL.OnlineLearning.Leader.remark_7_27",
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
     }
   ]
 }

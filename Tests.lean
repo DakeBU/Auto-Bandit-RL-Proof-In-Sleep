@@ -1167,3 +1167,7 @@ import Tests.OnlineProximalCost
 import Tests.OnlineProximalMinimum
 import Tests.OnlineProximalOperator
 import Tests.OnlineProximalGeometry
+import Tests.OnlineLocalMatrix
+import Tests.OnlineMatrixSurrogate
+import Tests.OnlineNewtonGeometry
+import Tests.OnlineNewtonPrefix

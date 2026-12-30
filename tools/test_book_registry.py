@@ -46,6 +46,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-quadratic-trace", "online-quadratic-transfer", "online-weighted-projection", "online-quadratic-leader",
     "online-guessing-dual", "online-mean-leader", "online-guessing-leader", "online-residual-identity",
     "online-proximal-cost", "online-proximal-minimum", "online-proximal-operator", "online-proximal-geometry",
+    "online-local-matrix", "online-matrix-surrogate", "online-newton-geometry", "online-newton-prefix",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7040,6 +7041,35 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_newtongeometry_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-local-matrix", (
+                "semidefinite_square", "semidefinite_reverse", "equation_7_10",
+                "zero_local_matrix", "matrixLower", "matrixModel",
+            )),
+            ("online-matrix-surrogate", (
+                "matrix_model_support", "matrix_square_chord", "matrix_model_chord",
+                "matrix_model_transfer",
+            )),
+            ("online-newton-geometry", (
+                "newton_matrix_succ", "newton_positive", "matrix_half_curvature",
+                "remark_7_27", "newtonMatrix",
+            )),
+            ("online-newton-prefix", (
+                "newton_square", "newton_prefix_succ", "newton_prefix_chord",
+                "newton_prefix_curvature", "newtonPrefix",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

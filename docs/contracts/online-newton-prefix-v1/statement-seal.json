@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.10) and Remark 7.27 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Add the centered quadratic models with positive semidefinite increments to one positive Euclidean penalty. For each prefix, compare every term at the same two points and with the same weights.",
+    "Let the weights add to one and use the same displacement throughout the sum. The linear terms cancel exactly."
+  ],
+  "representation": [
+    "The prefix statement supplies curvature for the next analysis. It does not construct a decision sequence or provide the last inequality of equation (7.11).",
+    "The first index of the model sequence is zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.newton_square": {
+      "header": "theorem newton_square {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef) (z : EuclideanSpace ℝ ι) :\n    matrixNorm (newtonMatrix ρ A t) z^2 =\n      ρ * ‖z‖^2 + ∑ i ∈ range t, matrixNorm (A i) z^2",
+      "sha256": "770920bd51ee07964b6d179963c68cdc312aeab585bac213697f6041e902cf33"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_prefix_succ": {
+      "header": "theorem newton_prefix_succ {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (x g : ℕ → EuclideanSpace ℝ ι) (z : EuclideanSpace ℝ ι) :\n    newtonPrefix ρ A x g (t+1) z = newtonPrefix ρ A x g t z + matrixModel (A t) (x t) (g t) z",
+      "sha256": "24c34dcffb90d2934ed27699d48cd47291eb8b547f3e5a5a9e896403f53a7131"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_prefix_chord": {
+      "header": "theorem newton_prefix_chord {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef)\n    (x g : ℕ → EuclideanSpace ℝ ι)\n    (p q : EuclideanSpace ℝ ι) (a b : ℝ) (hab : a+b=1) :\n    newtonPrefix ρ A x g t (a • p+b • q) =\n      a * newtonPrefix ρ A x g t p + b * newtonPrefix ρ A x g t q -\n        a*b*matrixNorm (newtonMatrix ρ A t) (p-q)^2/2",
+      "sha256": "eced45ff9ad545ff0251e3fb8cd4379232b01d7ca53a8e49c5336715b8a04eef"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_prefix_curvature": {
+      "header": "theorem newton_prefix_curvature {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef)\n    (x g : ℕ → EuclideanSpace ℝ ι) (V : Set (EuclideanSpace ℝ ι)) (hV : Convex ℝ V) :\n    normCurvature (fun z : EuclideanSpace ℝ ι => matrixNorm (newtonMatrix ρ A t) z)\n      (fun z => (newtonPrefix ρ A x g t z : EReal)) V 1",
+      "sha256": "a8c83e4210cd43eee85b9cee601848ee9616c36dc47aadc737c4f9b40851ef4f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNewtonPrefix.lean": "2a529024b35fea613a11396c8b881fc50487ece5141e0e93cd414af596572dcb"
+  },
+  "blind_packet_sha256": "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65",
+  "packet_digests": [
+    "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65"
+  ],
+  "reviewed_statement": "theorem newton_square {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef) (z : EuclideanSpace ℝ ι) :\n    matrixNorm (newtonMatrix ρ A t) z^2 =\n      ρ * ‖z‖^2 + ∑ i ∈ range t, matrixNorm (A i) z^2\n\ntheorem newton_prefix_succ {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (x g : ℕ → EuclideanSpace ℝ ι) (z : EuclideanSpace ℝ ι) :\n    newtonPrefix ρ A x g (t+1) z = newtonPrefix ρ A x g t z + matrixModel (A t) (x t) (g t) z\n\ntheorem newton_prefix_chord {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef)\n    (x g : ℕ → EuclideanSpace ℝ ι)\n    (p q : EuclideanSpace ℝ ι) (a b : ℝ) (hab : a+b=1) :\n    newtonPrefix ρ A x g t (a • p+b • q) =\n      a * newtonPrefix ρ A x g t p + b * newtonPrefix ρ A x g t q -\n        a*b*matrixNorm (newtonMatrix ρ A t) (p-q)^2/2\n\ntheorem newton_prefix_curvature {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef)\n    (x g : ℕ → EuclideanSpace ℝ ι) (V : Set (EuclideanSpace ℝ ι)) (hV : Convex ℝ V) :\n    normCurvature (fun z : EuclideanSpace ℝ ι => matrixNorm (newtonMatrix ρ A t) z)\n      (fun z => (newtonPrefix ρ A x g t z : EReal)) V 1",
+  "correspondence": "At the empty prefix only that penalty remains. Its matrix is the initial multiple of the identity."
+}
