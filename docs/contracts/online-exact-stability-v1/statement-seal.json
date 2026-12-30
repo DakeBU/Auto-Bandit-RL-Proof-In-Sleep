@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.25 on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Assume exact decisions over a nonempty convex set V. Each actual loss is proper and closed, finite on V, and has a global support at each feasible point. The moduli are nonnegative with positive prefix sums. Each step can use any feasible point y.",
+    "The current functional can be chosen after the decision."
+  ],
+  "representation": [
+    "The one step argument uses the updated objective. The printed lemma displays an actual next decision. The proof here obtains a comparison for every feasible y.",
+    "Telescope to the comparator without appending a required minimizer."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.exact_stability": {
+      "header": "theorem exact_stability {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hn : V.Nonempty) (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T)\n    (h0 : 0 < T → 0 < μ 0) {i : ℕ} (hi : i < T)\n    {x y : E} (hx : x ∈ choices V 0 ℓ i) (hy : y ∈ V) (g : E →L[ℝ] ℝ)\n    (hg : ∀ z, ℓ i x + (g (z-x) : EReal) ≤ ℓ i z) :\n    (obj 0 ℓ i x).toReal - (obj 0 ℓ (i+1) y).toReal + (ℓ i x).toReal ≤\n      ‖g‖^2 / (2 * ∑ j ∈ range (i+1), μ j)",
+      "sha256": "13fb7f63e52a2ddcfe28cc12678904d040660526aabc336cda34e93a3083932f"
+    },
+    "BanditRL.OnlineLearning.Leader.chain_comparator": {
+      "header": "theorem chain_comparator {E : Type*} {V : Set E} {ℓ : ℕ → E → EReal} {T : ℕ}\n    {x : ℕ → E} (hx : play V 0 ℓ x T) {u : E} (hu : u ∈ V) (c : ℕ → ℝ)\n    (hs : ∀ i < T, ∀ y ∈ V,\n      (obj 0 ℓ i (x i)).toReal - (obj 0 ℓ (i+1) y).toReal + (ℓ i (x i)).toReal ≤ c i) :\n    (∑ i ∈ range T, (ℓ i (x i)).toReal) - (obj 0 ℓ T u).toReal ≤ ∑ i ∈ range T, c i",
+      "sha256": "14161cba91336f07869e3ff5b4bec67f29349a13d39057ab80ec101a026d4a95"
+    },
+    "BanditRL.OnlineLearning.Leader.exact_regret": {
+      "header": "theorem exact_regret {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T) (h0 : 0 < T → 0 < μ 0)\n    {x : ℕ → E} (hx : play V 0 ℓ x T) {u : E} (hu : u ∈ V) (g : ℕ → E →L[ℝ] ℝ)\n    (hg : ∀ i < T, ∀ z, ℓ i (x i) + (g i (z-x i) : EReal) ≤ ℓ i z) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      1/2 * ∑ i ∈ range T, ‖g i‖^2 / (∑ j ∈ range (i+1), μ j)",
+      "sha256": "84314323d7632773973464befe2e71ae57c9ddffcd5fb58cee591b46fdbf7e9c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExactStability.lean": "8acea5b239b9be004b730843891b340bd27e2d813f0b77df10afe84e486c7b87"
+  },
+  "blind_packet_sha256": "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba",
+  "packet_digests": [
+    "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+  ],
+  "reviewed_statement": "theorem exact_stability {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hn : V.Nonempty) (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T)\n    (h0 : 0 < T → 0 < μ 0) {i : ℕ} (hi : i < T)\n    {x y : E} (hx : x ∈ choices V 0 ℓ i) (hy : y ∈ V) (g : E →L[ℝ] ℝ)\n    (hg : ∀ z, ℓ i x + (g (z-x) : EReal) ≤ ℓ i z) :\n    (obj 0 ℓ i x).toReal - (obj 0 ℓ (i+1) y).toReal + (ℓ i x).toReal ≤\n      ‖g‖^2 / (2 * ∑ j ∈ range (i+1), μ j)\n\ntheorem chain_comparator {E : Type*} {V : Set E} {ℓ : ℕ → E → EReal} {T : ℕ}\n    {x : ℕ → E} (hx : play V 0 ℓ x T) {u : E} (hu : u ∈ V) (c : ℕ → ℝ)\n    (hs : ∀ i < T, ∀ y ∈ V,\n      (obj 0 ℓ i (x i)).toReal - (obj 0 ℓ (i+1) y).toReal + (ℓ i (x i)).toReal ≤ c i) :\n    (∑ i ∈ range T, (ℓ i (x i)).toReal) - (obj 0 ℓ T u).toReal ≤ ∑ i ∈ range T, c i\n\ntheorem exact_regret {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T) (h0 : 0 < T → 0 < μ 0)\n    {x : ℕ → E} (hx : play V 0 ℓ x T) {u : E} (hu : u ∈ V) (g : ℕ → E →L[ℝ] ℝ)\n    (hg : ∀ i < T, ∀ z, ℓ i (x i) + (g i (z-x i) : EReal) ≤ ℓ i z) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      1/2 * ∑ i ∈ range T, ‖g i‖^2 / (∑ j ∈ range (i+1), μ j)",
+  "correspondence": "The initial constant objective need not have a unique minimizer."
+}

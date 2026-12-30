@@ -1764,3 +1764,7 @@ import BanditRLProof.OnlineKnownPenalty
 import BanditRLProof.OnlineShrinkage
 import BanditRLProof.OnlineThresholdMinimum
 import BanditRLProof.OnlineSparseLeader
+import BanditRLProof.OnlineLossCurvature
+import BanditRLProof.OnlineExactDecisions
+import BanditRLProof.OnlineExactStability
+import BanditRLProof.OnlineExactBounds

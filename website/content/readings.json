@@ -196631,6 +196631,874 @@
           "sections": "Proximal operators"
         }
       ]
+    },
+    {
+      "slug": "online-loss-curvature",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corollary 7.25 on printed page 119"
+      },
+      "notation": [
+        {
+          "term": "\\ell_t",
+          "meaning": "Actual loss on round t."
+        },
+        {
+          "term": "\\mu_t",
+          "meaning": "Chosen modulus of that loss."
+        },
+        {
+          "term": "F_t",
+          "meaning": "Sum of losses strictly before t."
+        },
+        {
+          "term": "M_t",
+          "meaning": "Sum of moduli through t."
+        }
+      ],
+      "algorithm": {
+        "title": "Find the coefficient for one round",
+        "kind": "Curvature through the current round",
+        "steps": [
+          {
+            "title": "Read the history",
+            "detail": "Use only earlier losses to predict.",
+            "math": "F_t=\\sum_{i<t}\\ell_i",
+            "fallback": "The first sum is empty."
+          },
+          {
+            "title": "Include the observed loss",
+            "detail": "Examine the new objective.",
+            "math": "F_{t+1}=F_t+\\ell_t",
+            "fallback": "Each term is finite on V."
+          },
+          {
+            "title": "Sum the moduli",
+            "detail": "Match the range of the new objective.",
+            "math": "M_t=\\sum_{i=1}^{t}\\mu_i",
+            "fallback": "This number enters the analysis."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.curved_restrict",
+        "BanditRL.OnlineLearning.Leader.positive_totals",
+        "BanditRL.OnlineLearning.Leader.curved_total",
+        "BanditRL.OnlineLearning.Leader.chord_restriction"
+      ],
+      "source_theorems": [
+        {
+          "label": "Work at finite points",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "z\\in V\\ \\Longrightarrow\\ \\ell_t(z)\\in\\mathbb R",
+          "fallback": "A global support also supports the real restriction on V.",
+          "plain": "A global support also supports the real restriction on V.",
+          "relationship": "Use finiteness at both points before converting the inequality.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a convex set V the actual losses admit nonnegative moduli for a common norm. Each loss is proper and closed. It is finite on V and has a global support at every feasible point.",
+            "assumptions": "All actual losses are proper, closed and finite on V with the stated curvature and a global support at each feasible point.",
+            "parameters": "Use each loss within the horizon.",
+            "guarantee": "A global support also supports the real restriction on V.",
+            "evaluation": "Can the cumulative modulus stay positive when the current loss is linear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The loss may be infinite elsewhere."
+          }
+        },
+        {
+          "label": "Check the first modulus",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "M_t\\ge\\mu_1\\quad(1\\le t\\le T)",
+          "fallback": "For a nonempty sequence all totals are positive exactly when the first chosen modulus is positive.",
+          "plain": "For a nonempty sequence all totals are positive exactly when the first chosen modulus is positive.",
+          "relationship": "Check the first total and the signs of all later contributions.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a convex set V the actual losses admit nonnegative moduli for a common norm. Each loss is proper and closed. It is finite on V and has a global support at every feasible point.",
+            "assumptions": "Moduli are nonnegative.",
+            "parameters": "Check every nonempty prefix.",
+            "guarantee": "For a nonempty sequence all totals are positive exactly when the first chosen modulus is positive.",
+            "evaluation": "Can the cumulative modulus stay positive when the current loss is linear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "For no rounds the condition is empty."
+          }
+        },
+        {
+          "label": "Apply the sum rule",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "M_t=\\mu_1+\\cdots+\\mu_t",
+          "fallback": "The sum of the stated moduli is a valid modulus of the sum.",
+          "plain": "The sum of the stated moduli is a valid modulus of the sum.",
+          "relationship": "Apply the finite sum rule on the common set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a convex set V the actual losses admit nonnegative moduli for a common norm. Each loss is proper and closed. It is finite on V and has a global support at every feasible point.",
+            "assumptions": "Use the same norm on a nonempty convex set.",
+            "parameters": "Use any prefix through T.",
+            "guarantee": "The sum of the stated moduli is a valid modulus of the sum.",
+            "evaluation": "Can the cumulative modulus stay positive when the current loss is linear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The estimate also covers the empty prefix with modulus zero."
+          }
+        },
+        {
+          "label": "Restore both endpoints",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "0\\le a\\le1",
+          "fallback": "The real representative satisfies the chord bound including both endpoints.",
+          "plain": "The real representative satisfies the chord bound including both endpoints.",
+          "relationship": "Use equality at each endpoint and the original bound inside.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "On a convex set V the actual losses admit nonnegative moduli for a common norm. Each loss is proper and closed. It is finite on V and has a global support at every feasible point.",
+            "assumptions": "On V the real function agrees with the extended one.",
+            "parameters": "Cast only finite values.",
+            "guarantee": "The real representative satisfies the chord bound including both endpoints.",
+            "evaluation": "Can the cumulative modulus stay positive when the current loss is linear?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Only the values on V matter."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A linear loss in the middle",
+        "intro": "Consider two quadratics separated by one linear loss on the real line.",
+        "steps": [
+          {
+            "title": "First round",
+            "detail": "The first quadratic has curvature two.",
+            "math": "\\ell_1(z)=(z-1)^2",
+            "fallback": "The running total starts at two."
+          },
+          {
+            "title": "Second round",
+            "detail": "Add a linear term.",
+            "math": "\\ell_2(z)=2z",
+            "fallback": "The total stays at two."
+          },
+          {
+            "title": "Third round",
+            "detail": "Add four units of curvature.",
+            "math": "\\ell_3(z)=2(z+1)^2",
+            "fallback": "The running totals are two, two and six."
+          }
+        ],
+        "takeaway": "The middle loss moves the optimum while keeping the same curvature.",
+        "boundary": "Definition 4.1 permits zero. The moduli chosen for the displayed fractions matter even when larger moduli exist."
+      },
+      "proof_bridge": {
+        "title": "Why the moduli add",
+        "summary": "Take two feasible points. Each chord estimate uses the same norm and the same mixing weight.",
+        "steps": [
+          {
+            "title": "Write the common factor",
+            "detail": "Let a be the weight on the first point.",
+            "math": "D=\\tfrac12 a(1-a)\\|x-y\\|^2",
+            "fallback": "The weight lies between zero and one."
+          },
+          {
+            "title": "Add the deductions",
+            "detail": "Multiply the common factor by each modulus.",
+            "math": "\\sum_{i=1}^t\\mu_i D=M_tD",
+            "fallback": "The other terms form the chord of the sum."
+          },
+          {
+            "title": "Check the endpoints",
+            "detail": "At zero or one the deduction disappears.",
+            "math": "a(1-a)=0",
+            "fallback": "The chord inequality becomes equality."
+          }
+        ],
+        "boundary": "A valid modulus need not be the largest possible one."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "Strong convexity on a set"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 36 / PDF p. 48",
+          "pdf_page": 48,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=48",
+          "sections": "Adding the moduli"
+        }
+      ]
+    },
+    {
+      "slug": "online-exact-decisions",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corollary 7.25 on printed page 119"
+      },
+      "notation": [
+        {
+          "term": "F_t",
+          "meaning": "Sum of losses strictly before round t."
+        },
+        {
+          "term": "P_t",
+          "meaning": "Set of minimizers of this sum over V."
+        },
+        {
+          "term": "M_t",
+          "meaning": "Sum of moduli through round t."
+        },
+        {
+          "term": "x_t",
+          "meaning": "A point chosen from the minimizing set."
+        }
+      ],
+      "algorithm": {
+        "title": "Choose a point from the actual history",
+        "kind": "Choosing exact minimizers",
+        "steps": [
+          {
+            "title": "Start anywhere in V",
+            "detail": "Before any loss arrives every feasible point is optimal.",
+            "math": "P_1=V",
+            "fallback": "A tie is allowed."
+          },
+          {
+            "title": "Observe the true loss",
+            "detail": "Add its value as a function of the candidate point.",
+            "math": "F_{t+1}=F_t+\\ell_t",
+            "fallback": "The learner needs the past objective."
+          },
+          {
+            "title": "Minimize the prefix",
+            "detail": "Use the unique minimizer of the new sum.",
+            "math": "x_{t+1}\\in P_{t+1}",
+            "fallback": "Existence follows from the assumptions when the prefix has positive modulus."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.curved_cast",
+        "BanditRL.OnlineLearning.Leader.closed_prefix",
+        "BanditRL.OnlineLearning.Leader.empty_choices",
+        "BanditRL.OnlineLearning.Leader.exact_decisions"
+      ],
+      "source_theorems": [
+        {
+          "label": "Preserve the prefix value",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "F_t(z)=\\sum_{i<t}\\ell_i(z)",
+          "fallback": "At each feasible point the extended sum agrees with the real sum cast back to the extended line.",
+          "plain": "At each feasible point the extended sum agrees with the real sum cast back to the extended line.",
+          "relationship": "Apply finiteness to each summand.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite dimensional real normed space with a nonempty closed convex set V. Each proper closed loss is finite, has global supports and admits the stated nonnegative modulus on V. Assume all nonempty prefix totals are positive.",
+            "assumptions": "Each feasible loss value is finite.",
+            "parameters": "Use any prefix of the actual sequence.",
+            "guarantee": "At each feasible point the extended sum agrees with the real sum cast back to the extended line.",
+            "evaluation": "Under these assumptions, can two starts lead to different second decisions for the same loss functions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No conversion is used at infeasible points."
+          }
+        },
+        {
+          "label": "Preserve lower semicontinuity",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "F_t(z)\\le\\liminf_n F_t(z_n)",
+          "fallback": "The real prefix sum is lower semicontinuous on the closed feasible set.",
+          "plain": "The real prefix sum is lower semicontinuous on the closed feasible set.",
+          "relationship": "Use closed sublevels and add the restrictions one at a time.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite dimensional real normed space with a nonempty closed convex set V. Each proper closed loss is finite, has global supports and admits the stated nonnegative modulus on V. Assume all nonempty prefix totals are positive.",
+            "assumptions": "The losses and V are closed.",
+            "parameters": "A finite sum suffices.",
+            "guarantee": "The real prefix sum is lower semicontinuous on the closed feasible set.",
+            "evaluation": "Under these assumptions, can two starts lead to different second decisions for the same loss functions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The display takes feasible points converging to a feasible z."
+          }
+        },
+        {
+          "label": "Identify the initial set",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "P_1=V",
+          "fallback": "Every feasible point minimizes the empty sum with zero regularization.",
+          "plain": "Every feasible point minimizes the empty sum with zero regularization.",
+          "relationship": "Expand the definition of a choice.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite dimensional real normed space with a nonempty closed convex set V. Each proper closed loss is finite, has global supports and admits the stated nonnegative modulus on V. Assume all nonempty prefix totals are positive.",
+            "assumptions": "Use a zero regularizer.",
+            "parameters": "There are no previous observations.",
+            "guarantee": "Every feasible point minimizes the empty sum with zero regularization.",
+            "evaluation": "Under these assumptions, can two starts lead to different second decisions for the same loss functions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This identity also holds without a vector space structure."
+          }
+        },
+        {
+          "label": "Obtain the later decisions",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "|P_{t+1}|=1\\quad (1\\le t\\le T)",
+          "fallback": "A trajectory exists through the final update. Each decision after the first is unique.",
+          "plain": "A trajectory exists through the final update. Each decision after the first is unique.",
+          "relationship": "Combine the real curvature and closedness results with the minimum theorem.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work in a finite dimensional real normed space with a nonempty closed convex set V. Each proper closed loss is finite, has global supports and admits the stated nonnegative modulus on V. Assume all nonempty prefix totals are positive.",
+            "assumptions": "Finite dimension, V nonempty closed convex, closed supported losses, and positive cumulative moduli.",
+            "parameters": "Use the losses themselves and zero regularization.",
+            "guarantee": "A trajectory exists through the final update. Each decision after the first is unique.",
+            "evaluation": "Under these assumptions, can two starts lead to different second decisions for the same loss functions?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Initial ties remain possible."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Different starts for the same losses",
+        "intro": "Take the entire real line and start once at minus one and once at three. Both runs receive the same losses in the same order.",
+        "steps": [
+          {
+            "title": "Pick two starts",
+            "detail": "Both minimize the zero objective.",
+            "math": "x_1=-1,\\quad x'_1=3",
+            "fallback": "Both starts incur 4 on the first loss."
+          },
+          {
+            "title": "Use the same first loss",
+            "detail": "Its unique minimum occurs at one.",
+            "math": "F_2(z)=(z-1)^2",
+            "fallback": "Both second decisions equal one."
+          },
+          {
+            "title": "Add a linear loss",
+            "detail": "The new minimum is at zero.",
+            "math": "F_3(z)=(z-1)^2+2z=z^2+1",
+            "fallback": "Both third decisions equal zero."
+          }
+        ],
+        "takeaway": "Both trajectories agree after the first step because the actual loss functions agree.",
+        "boundary": "If future losses are chosen in response to play, different starts need not lead to the same future functions."
+      },
+      "proof_bridge": {
+        "title": "From a finite prefix to one minimizer",
+        "summary": "Use the real restriction of the extended loss at feasible points. Finiteness, closedness and positive curvature play distinct roles.",
+        "steps": [
+          {
+            "title": "Restrict to V",
+            "detail": "All feasible values are finite.",
+            "math": "\\ell_t(z)<+\\infty\\quad(z\\in V)",
+            "fallback": "The proper loss also excludes negative infinity."
+          },
+          {
+            "title": "Use closed sublevel sets",
+            "detail": "Intersect a closed sublevel with V.",
+            "math": "V\\cap\\{z:\\ell_t(z)\\le r\\}",
+            "fallback": "The real restriction is lower semicontinuous. This property is preserved by a finite sum."
+          },
+          {
+            "title": "Apply the minimum theorem",
+            "detail": "Positive cumulative curvature gives a unique minimum under the stated assumptions.",
+            "math": "M_t>0\\ \\Longrightarrow\\ |P_{t+1}|=1",
+            "fallback": "The proof also constructs a decision after the final observation."
+          }
+        ],
+        "boundary": "Existence here uses finite dimension, a nonempty closed convex set and closed losses with the stated curvature and support conditions."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 66 / PDF p. 78",
+          "pdf_page": 78,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=78",
+          "sections": "Attaining the minimum"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "The ordinary leader step"
+        }
+      ]
+    },
+    {
+      "slug": "online-exact-stability",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corollary 7.25 on printed page 119"
+      },
+      "notation": [
+        {
+          "term": "g_t",
+          "meaning": "Any global subgradient of the current loss at the played point, represented by a functional."
+        },
+        {
+          "term": "r=\\|x_t-y\\|",
+          "meaning": "Distance from the played point to the feasible comparison."
+        },
+        {
+          "term": "M_t",
+          "meaning": "Cumulative modulus including this round."
+        },
+        {
+          "term": "F_t",
+          "meaning": "Sum strictly before the current round."
+        }
+      ],
+      "algorithm": {
+        "title": "Bound how far the objective can improve",
+        "kind": "From one improvement to total regret",
+        "steps": [
+          {
+            "title": "Measure the improvement",
+            "detail": "Let S be the drop in the updated objective from the current point to y.",
+            "math": "S=F_{t+1}(x_t)-F_{t+1}(y)",
+            "fallback": "The current point minimizes the previous objective. The current subgradient therefore supports the updated objective on V."
+          },
+          {
+            "title": "Use curvature",
+            "detail": "Measure the distance r in the given norm.",
+            "math": "S\\le\\|g_t\\|_*r-M_t r^2/2",
+            "fallback": "The dual norm bounds the value of the functional."
+          },
+          {
+            "title": "Complete the square",
+            "detail": "Use positivity of the running total.",
+            "math": "S\\le\\frac{\\|g_t\\|_*^2}{2M_t}",
+            "fallback": "The estimate also covers the zero functional."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.exact_stability",
+        "BanditRL.OnlineLearning.Leader.chain_comparator",
+        "BanditRL.OnlineLearning.Leader.exact_regret"
+      ],
+      "source_theorems": [
+        {
+          "label": "Compare with any feasible y",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "S\\le\\|g_t\\|_*^2/(2M_t)",
+          "fallback": "The old minimum minus the updated objective at y plus the actual loss is at most the current dual cost.",
+          "plain": "The old minimum minus the updated objective at y plus the actual loss is at most the current dual cost.",
+          "relationship": "Use the ordinary step with the curvature of the updated objective. The printed step displays the next decision. The local proof treats any feasible y.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume exact decisions over a nonempty convex set V. Each actual loss is proper and closed, finite on V, and has a global support at each feasible point. The moduli are nonnegative with positive prefix sums. Each step can use any feasible point y.",
+            "assumptions": "Use the actual losses on a nonempty convex set with the stated support, closedness and curvature conditions.",
+            "parameters": "Take any global subgradient at the current decision and any feasible y.",
+            "guarantee": "The old minimum minus the updated objective at y plus the actual loss is at most the current dual cost.",
+            "evaluation": "Why can the argument start even though the empty sum ordinarily has no positive modulus?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This comparison also works at round one."
+          }
+        },
+        {
+          "label": "Telescope to the comparator",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\sum_t\\ell_t(x_t)-F_{T+1}(u)\\le\\sum_t c_t",
+          "fallback": "Any upper estimates that hold for every feasible next point can be summed with the comparator as the endpoint.",
+          "plain": "Any upper estimates that hold for every feasible next point can be summed with the comparator as the endpoint.",
+          "relationship": "Set the endpoint directly before summing the differences.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume exact decisions over a nonempty convex set V. Each actual loss is proper and closed, finite on V, and has a global support at each feasible point. The moduli are nonnegative with positive prefix sums. Each step can use any feasible point y.",
+            "assumptions": "The given sequence is legal and the comparator u belongs to V.",
+            "parameters": "Take the step estimate with upper value c for each round.",
+            "guarantee": "Any upper estimates that hold for every feasible next point can be summed with the comparator as the endpoint.",
+            "evaluation": "Why can the argument start even though the empty sum ordinarily has no positive modulus?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The terminal sum is converted to a real number as a whole here."
+          }
+        },
+        {
+          "label": "Recover actual regret",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "R_T(u)\\le\\tfrac12\\sum_t\\|g_t\\|_*^2/M_t",
+          "fallback": "Every legal trajectory satisfies the bound for every feasible comparator and every sequence of supporting functionals.",
+          "plain": "Every legal trajectory satisfies the bound for every feasible comparator and every sequence of supporting functionals.",
+          "relationship": "Convert the terminal sum at a feasible point and combine it with the step costs.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Assume exact decisions over a nonempty convex set V. Each actual loss is proper and closed, finite on V, and has a global support at each feasible point. The moduli are nonnegative with positive prefix sums. Each step can use any feasible point y.",
+            "assumptions": "Use closed supported losses on a convex feasible set with positive cumulative moduli.",
+            "parameters": "Take exact decisions and the actual losses with zero regularization.",
+            "guarantee": "Every legal trajectory satisfies the bound for every feasible comparator and every sequence of supporting functionals.",
+            "evaluation": "Why can the argument start even though the empty sum ordinarily has no positive modulus?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Given decisions, this estimate needs no finite dimensionality."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The linear middle loss",
+        "intro": "The first loss is the square of the distance to one. Its minimizer is one. Add twice the input in round two and compare with zero.",
+        "steps": [
+          {
+            "title": "Evaluate the old sum",
+            "detail": "At the second decision the first loss is zero.",
+            "math": "F_2(1)=0",
+            "fallback": "The decision is one."
+          },
+          {
+            "title": "Evaluate the new sum",
+            "detail": "At zero the sum of the first two losses is one.",
+            "math": "F_3(0)=1",
+            "fallback": "The learner pays two on the second round."
+          },
+          {
+            "title": "Compare with the bound",
+            "detail": "The current derivative is two and the cumulative modulus is two.",
+            "math": "0-1+2=\\frac{2^2}{2\\cdot2}=1",
+            "fallback": "The inequality is tight."
+          }
+        ],
+        "takeaway": "The step costs one even though the current loss contributes no curvature.",
+        "boundary": "The point y must be feasible. Its role in the final step differs from the minimizer used between steps."
+      },
+      "proof_bridge": {
+        "title": "Cancel adjacent objective values",
+        "summary": "Write S for the previous minimum minus the updated objective at y, plus the loss paid at the current decision.",
+        "steps": [
+          {
+            "title": "Select intermediate points",
+            "detail": "For each earlier round use the next actual decision.",
+            "math": "y_t=x_{t+1}\\quad(t<T)",
+            "fallback": "The negative objective value meets its positive copy in the next term."
+          },
+          {
+            "title": "Select the endpoint",
+            "detail": "On the final round use the comparator directly.",
+            "math": "y_T=u",
+            "fallback": "This works even when the final minimizer is unknown."
+          },
+          {
+            "title": "Read the remainder",
+            "detail": "The initial objective vanishes.",
+            "math": "F_{T+1}(u)=\\sum_{i=1}^T\\ell_i(u)",
+            "fallback": "The surviving difference is the comparator regret."
+          }
+        ],
+        "boundary": "The one step argument uses the updated objective. The printed lemma displays an actual next decision. The proof here obtains a comparison for every feasible y."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 101 / PDF p. 113",
+          "pdf_page": 113,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=113",
+          "sections": "The ordinary leader step"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 99 / PDF p. 111",
+          "pdf_page": 111,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=111",
+          "sections": "The original update"
+        }
+      ]
+    },
+    {
+      "slug": "online-exact-bounds",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 119 / PDF p. 131",
+        "pdf_page": 131,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Corollary 7.25 on printed page 119 with a local logarithmic consequence and two checks at modulus zero"
+      },
+      "notation": [
+        {
+          "term": "R_T(u)",
+          "meaning": "Learner loss minus comparator loss over T rounds."
+        },
+        {
+          "term": "M_t",
+          "meaning": "Sum of the chosen moduli from one through t."
+        },
+        {
+          "term": "m",
+          "meaning": "A positive lower bound in the logarithmic specialization."
+        },
+        {
+          "term": "G",
+          "meaning": "A bound on the selected dual norms."
+        }
+      ],
+      "algorithm": {
+        "title": "Read the guarantee for an exact leader",
+        "kind": "The regret bound and its domain",
+        "steps": [
+          {
+            "title": "Choose an initial point",
+            "detail": "Every point in the set is available.",
+            "math": "x_1\\in V",
+            "fallback": "With fixed losses, all subsequent minimizers are unique."
+          },
+          {
+            "title": "Use actual losses",
+            "detail": "The learner only needs the objective determined by earlier observations.",
+            "math": "x_t\\in\\mathop{\\rm argmin}_{z\\in V}F_t(z)",
+            "fallback": "No list of moduli is needed to make a prediction."
+          },
+          {
+            "title": "Evaluate the costs",
+            "detail": "Choose any global subgradient at each played point.",
+            "math": "c_t=\\frac{\\|g_t\\|_*^2}{2M_t}",
+            "fallback": "The regret is at most the sum of these costs."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.Leader.corollary_7_25",
+        "BanditRL.OnlineLearning.Leader.exact_logarithm",
+        "BanditRL.OnlineLearning.Leader.affine_zero_curvature",
+        "BanditRL.OnlineLearning.Leader.zero_start_failure"
+      ],
+      "source_theorems": [
+        {
+          "label": "Combine decisions and regret",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "R_T(u)\\le\\frac12\\sum_{t=1}^T\\frac{\\|g_t\\|_*^2}{M_t}",
+          "fallback": "Each feasible start extends through the final update. Decisions after the first are unique for the fixed losses. The bound holds on every legal trajectory for every feasible comparator and every choice of global subgradients.",
+          "plain": "Each feasible start extends through the final update. Decisions after the first are unique for the fixed losses. The bound holds on every legal trajectory for every feasible comparator and every choice of global subgradients.",
+          "relationship": "Change the first decision, which minimizes the empty history, and apply the regret bound to the given trajectory.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let V be nonempty, closed and convex in a finite dimensional real normed space. Each closed proper loss is finite on V and admits global subgradients there and the specified nonnegative curvature there. Assume each nonempty prefix has positive total curvature with the chosen parameters.",
+            "assumptions": "Finite dimension, nonempty closed convex V, closed supported losses with the stated moduli and positive prefix totals.",
+            "parameters": "Minimize the exact past losses with zero regularization.",
+            "guarantee": "Each feasible start extends through the final update. Decisions after the first are unique for the fixed losses. The bound holds on every legal trajectory for every feasible comparator and every choice of global subgradients.",
+            "evaluation": "What breaks if the first stated modulus is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Corollary 7.25 uses real quotients. The explicit positivity condition records their domain."
+          }
+        },
+        {
+          "label": "A logarithmic consequence",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "R_T(u)\\le\\frac{G^2}{2m}(1+\\log T)",
+          "fallback": "Uniform curvature and support bounds give a logarithmic estimate.",
+          "plain": "Uniform curvature and support bounds give a logarithmic estimate.",
+          "relationship": "Replace each denominator by its lower bound, then apply the harmonic estimate.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let V be nonempty, closed and convex in a finite dimensional real normed space. Each closed proper loss is finite on V and admits global subgradients there and the specified nonnegative curvature there. Assume each nonempty prefix has positive total curvature with the chosen parameters.",
+            "assumptions": "Every selected modulus is at least a common positive m. The chosen dual norms are bounded by G.",
+            "parameters": "Apply to any legal trajectory under the stated loss assumptions.",
+            "guarantee": "Uniform curvature and support bounds give a logarithmic estimate.",
+            "evaluation": "What breaks if the first stated modulus is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The usual logarithm is used for positive horizons."
+          }
+        },
+        {
+          "label": "A local test at zero",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "\\ell_t(z)=z,\\quad\\mu_t=0",
+          "fallback": "A linear loss is closed, globally supported and admissible at modulus zero.",
+          "plain": "A linear loss is closed, globally supported and admissible at modulus zero.",
+          "relationship": "Use the identity functional everywhere.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let V be nonempty, closed and convex in a finite dimensional real normed space. Each closed proper loss is finite on V and admits global subgradients there and the specified nonnegative curvature there. Assume each nonempty prefix has positive total curvature with the chosen parameters.",
+            "assumptions": "Use the real line as the whole domain.",
+            "parameters": "Repeat the same linear loss for any horizon.",
+            "guarantee": "A linear loss is closed, globally supported and admissible at modulus zero.",
+            "evaluation": "What breaks if the first stated modulus is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is the parameterized definition with a zero modulus."
+          }
+        },
+        {
+          "label": "A local test of division by zero",
+          "pages": "printed 119 / PDF 131",
+          "pdf_page": 131,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=131",
+          "math": "R_1(b)=a-b>0",
+          "fallback": "Playing a against a smaller comparator b yields positive regret. Setting the first quotient to zero would give a false bound. The next choice set is empty.",
+          "plain": "Playing a against a smaller comparator b yields positive regret. Setting the first quotient to zero would give a false bound. The next choice set is empty.",
+          "relationship": "At any proposed minimizer subtract one from the point.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Let V be nonempty, closed and convex in a finite dimensional real normed space. Each closed proper loss is finite on V and admits global subgradients there and the specified nonnegative curvature there. Assume each nonempty prefix has positive total curvature with the chosen parameters.",
+            "assumptions": "Use the identity loss on the real line. Take b strictly below a.",
+            "parameters": "Any feasible first decision is allowed.",
+            "guarantee": "Playing a against a smaller comparator b yields positive regret. Setting the first quotient to zero would give a false bound. The next choice set is empty.",
+            "evaluation": "What breaks if the first stated modulus is zero?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This tests a convention outside the domain of the printed real formula."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A case of equality",
+        "intro": "For this local example on the real line, play minus one first. Observe the square of the distance to one, then twice the input, then twice the square of the distance to minus one.",
+        "steps": [
+          {
+            "title": "Play the sequence",
+            "detail": "After the first loss play one. After the second play zero.",
+            "math": "4+2+2=8",
+            "fallback": "These are the three actual losses."
+          },
+          {
+            "title": "Minimize the full sum",
+            "detail": "The sum is three times the square of the input plus four times the input plus three.",
+            "math": "u=-2/3,\\quad F_4(u)=5/3",
+            "fallback": "Regret at this comparator is nineteen thirds."
+          },
+          {
+            "title": "Sum the three costs",
+            "detail": "The derivatives are minus four, two and four. The running totals are two, two and six.",
+            "math": "4+1+\\tfrac43=\\tfrac{19}3",
+            "fallback": "The bound attains equality."
+          }
+        ],
+        "takeaway": "Equality holds for this choice of losses, initial point and comparator.",
+        "boundary": "A zero first modulus gives an undefined ordinary quotient. Assigning it the value zero can invalidate the inequality."
+      },
+      "proof_bridge": {
+        "title": "Separate the two positive modulus conditions",
+        "summary": "The main result needs every cumulative modulus to be positive. For the logarithmic specialization it suffices to have a common positive lower bound on the individual moduli and a uniform bound on the selected dual norms.",
+        "steps": [
+          {
+            "title": "Strengthen the condition",
+            "detail": "Suppose every modulus is at least m.",
+            "math": "M_t\\ge mt",
+            "fallback": "The main result also allows some later moduli to be zero."
+          },
+          {
+            "title": "Control the numerators",
+            "detail": "Bound the chosen dual norms by G.",
+            "math": "c_t\\le G^2/(2mt)",
+            "fallback": "This uses the supports along the observed path."
+          },
+          {
+            "title": "Sum the harmonic terms",
+            "detail": "For positive T compare the tail with an integral.",
+            "math": "\\sum_{t=1}^T 1/t\\le1+\\log T",
+            "fallback": "The specialization follows by multiplication."
+          }
+        ],
+        "boundary": "The logarithmic expression uses a positive horizon in ordinary real arithmetic. At zero rounds Lean extends the logarithm by zero. The original empty regret sum is zero."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 34 / PDF p. 46",
+          "pdf_page": 46,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=46",
+          "sections": "Strong convexity on a set"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 120 / PDF p. 132",
+          "pdf_page": 132,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=132",
+          "sections": "Using quadratic models instead"
+        }
+      ]
     }
   ]
 }

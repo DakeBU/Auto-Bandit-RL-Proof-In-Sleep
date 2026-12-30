@@ -67013,6 +67013,295 @@
         "BanditRL.OnlineLearning.Leader.sparse_thresholds",
         "BanditRL.OnlineLearning.Leader.softThreshold"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.curved_restrict",
+      "title": "Work at finite points",
+      "chapter": "online-loss-curvature",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "A global support also supports the real restriction on V.",
+      "math": "z\\in V\\ \\Longrightarrow\\ \\ell_t(z)\\in\\mathbb R",
+      "intuition": "Use finiteness at both points before converting the inequality.",
+      "why": "Add the moduli through the current round. A positive first modulus makes every denominator positive, even if a later loss is linear.",
+      "position": "Work at finite points",
+      "proof_idea": "Use finiteness at both points before converting the inequality.",
+      "lean_notes": "The loss may be infinite elsewhere.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.curvedLosses"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.positive_totals",
+      "title": "Check the first modulus",
+      "chapter": "online-loss-curvature",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "For a nonempty sequence all totals are positive exactly when the first chosen modulus is positive.",
+      "math": "M_t\\ge\\mu_1\\quad(1\\le t\\le T)",
+      "intuition": "Check the first total and the signs of all later contributions.",
+      "why": "Add the moduli through the current round. A positive first modulus makes every denominator positive, even if a later loss is linear.",
+      "position": "Check the first modulus",
+      "proof_idea": "Check the first total and the signs of all later contributions.",
+      "lean_notes": "For no rounds the condition is empty.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.curvedLosses"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.curved_total",
+      "title": "Apply the sum rule",
+      "chapter": "online-loss-curvature",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sum of the stated moduli is a valid modulus of the sum.",
+      "math": "M_t=\\mu_1+\\cdots+\\mu_t",
+      "intuition": "Apply the finite sum rule on the common set.",
+      "why": "Add the moduli through the current round. A positive first modulus makes every denominator positive, even if a later loss is linear.",
+      "position": "Apply the sum rule",
+      "proof_idea": "Apply the finite sum rule on the common set.",
+      "lean_notes": "The estimate also covers the empty prefix with modulus zero.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.finite_sum_curvature",
+        "BanditRL.OnlineLearning.Leader.curvedLosses"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.chord_restriction",
+      "title": "Restore both endpoints",
+      "chapter": "online-loss-curvature",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The real representative satisfies the chord bound including both endpoints.",
+      "math": "0\\le a\\le1",
+      "intuition": "Use equality at each endpoint and the original bound inside.",
+      "why": "Add the moduli through the current round. A positive first modulus makes every denominator positive, even if a later loss is linear.",
+      "position": "Restore both endpoints",
+      "proof_idea": "Use equality at each endpoint and the original bound inside.",
+      "lean_notes": "Only the values on V matter.",
+      "dependencies": [
+        "BanditRL.OnlineConvex.curvature_real_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.curved_cast",
+      "title": "Preserve the prefix value",
+      "chapter": "online-exact-decisions",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "At each feasible point the extended sum agrees with the real sum cast back to the extended line.",
+      "math": "F_t(z)=\\sum_{i<t}\\ell_i(z)",
+      "intuition": "Apply finiteness to each summand.",
+      "why": "The empty sum is constant. Every nonempty prefix with positive total modulus has a unique minimizer. No boundedness assumption on V is needed.",
+      "position": "Preserve the prefix value",
+      "proof_idea": "Apply finiteness to each summand.",
+      "lean_notes": "No conversion is used at infeasible points.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.curved_restrict"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.closed_prefix",
+      "title": "Preserve lower semicontinuity",
+      "chapter": "online-exact-decisions",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The real prefix sum is lower semicontinuous on the closed feasible set.",
+      "math": "F_t(z)\\le\\liminf_n F_t(z_n)",
+      "intuition": "Use closed sublevels and add the restrictions one at a time.",
+      "why": "The empty sum is constant. Every nonempty prefix with positive total modulus has a unique minimizer. No boundedness assumption on V is needed.",
+      "position": "Preserve lower semicontinuity",
+      "proof_idea": "Use closed sublevels and add the restrictions one at a time.",
+      "lean_notes": "The display takes feasible points converging to a feasible z.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.curved_restrict",
+        "BanditRL.OnlineLearning.Leader.cuts_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.empty_choices",
+      "title": "Identify the initial set",
+      "chapter": "online-exact-decisions",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every feasible point minimizes the empty sum with zero regularization.",
+      "math": "P_1=V",
+      "intuition": "Expand the definition of a choice.",
+      "why": "The empty sum is constant. Every nonempty prefix with positive total modulus has a unique minimizer. No boundedness assumption on V is needed.",
+      "position": "Identify the initial set",
+      "proof_idea": "Expand the definition of a choice.",
+      "lean_notes": "This identity also holds without a vector space structure.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.choices"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.exact_decisions",
+      "title": "Obtain the later decisions",
+      "chapter": "online-exact-decisions",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "A trajectory exists through the final update. Each decision after the first is unique.",
+      "math": "|P_{t+1}|=1\\quad (1\\le t\\le T)",
+      "intuition": "Combine the real curvature and closedness results with the minimum theorem.",
+      "why": "The empty sum is constant. Every nonempty prefix with positive total modulus has a unique minimizer. No boundedness assumption on V is needed.",
+      "position": "Obtain the later decisions",
+      "proof_idea": "Combine the real curvature and closedness results with the minimum theorem.",
+      "lean_notes": "Initial ties remain possible.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.chord_restriction",
+        "BanditRL.OnlineLearning.Leader.closed_prefix",
+        "BanditRL.OnlineLearning.Leader.curved_cast",
+        "BanditRL.OnlineLearning.Leader.curved_total",
+        "BanditRL.OnlineLearning.Leader.positive_totals",
+        "BanditRL.OnlineLearning.Leader.empty_choices",
+        "BanditRL.OnlineLearning.Leader.closed_minimum"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.exact_stability",
+      "title": "Compare with any feasible y",
+      "chapter": "online-exact-stability",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The old minimum minus the updated objective at y plus the actual loss is at most the current dual cost.",
+      "math": "S\\le\\|g_t\\|_*^2/(2M_t)",
+      "intuition": "Use the ordinary step with the curvature of the updated objective. The printed step displays the next decision. The local proof treats any feasible y.",
+      "why": "At a minimizer of the previous sum, the current subgradient supports the updated sum on V. Apply the strong support inequality and complete a square. The final comparison can use the comparator itself.",
+      "position": "Compare with any feasible y",
+      "proof_idea": "Use the ordinary step with the curvature of the updated objective. The printed step displays the next decision. The local proof treats any feasible y.",
+      "lean_notes": "This comparison also works at round one.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.chord_restriction",
+        "BanditRL.OnlineLearning.Leader.curved_total",
+        "BanditRL.OnlineLearning.Leader.positive_totals",
+        "BanditRL.OnlineLearning.Leader.ordinary_step"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.chain_comparator",
+      "title": "Telescope to the comparator",
+      "chapter": "online-exact-stability",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Any upper estimates that hold for every feasible next point can be summed with the comparator as the endpoint.",
+      "math": "\\sum_t\\ell_t(x_t)-F_{T+1}(u)\\le\\sum_t c_t",
+      "intuition": "Set the endpoint directly before summing the differences.",
+      "why": "At a minimizer of the previous sum, the current subgradient supports the updated sum on V. Apply the strong support inequality and complete a square. The final comparison can use the comparator itself.",
+      "position": "Telescope to the comparator",
+      "proof_idea": "Set the endpoint directly before summing the differences.",
+      "lean_notes": "The terminal sum is converted to a real number as a whole here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.play"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.exact_regret",
+      "title": "Recover actual regret",
+      "chapter": "online-exact-stability",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "Every legal trajectory satisfies the bound for every feasible comparator and every sequence of supporting functionals.",
+      "math": "R_T(u)\\le\\tfrac12\\sum_t\\|g_t\\|_*^2/M_t",
+      "intuition": "Convert the terminal sum at a feasible point and combine it with the step costs.",
+      "why": "At a minimizer of the previous sum, the current subgradient supports the updated sum on V. Apply the strong support inequality and complete a square. The final comparison can use the comparator itself.",
+      "position": "Recover actual regret",
+      "proof_idea": "Convert the terminal sum at a feasible point and combine it with the step costs.",
+      "lean_notes": "Given decisions, this estimate needs no finite dimensionality.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.chain_comparator",
+        "BanditRL.OnlineLearning.Leader.curved_restrict",
+        "BanditRL.OnlineLearning.Leader.exact_stability",
+        "BanditRL.OnlineLearning.Leader.obj_on_set"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.corollary_7_25",
+      "title": "Combine decisions and regret",
+      "chapter": "online-exact-bounds",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Each feasible start extends through the final update. Decisions after the first are unique for the fixed losses. The bound holds on every legal trajectory for every feasible comparator and every choice of global subgradients.",
+      "math": "R_T(u)\\le\\frac12\\sum_{t=1}^T\\frac{\\|g_t\\|_*^2}{M_t}",
+      "intuition": "Change the first decision, which minimizes the empty history, and apply the regret bound to the given trajectory.",
+      "why": "Start at any feasible point and minimize the actual past losses. The regret bound holds for every feasible comparator and every selection of global subgradients. A uniform positive lower bound on the moduli and bounded selected subgradients give a logarithmic estimate.",
+      "position": "Combine decisions and regret",
+      "proof_idea": "Change the first decision, which minimizes the empty history, and apply the regret bound to the given trajectory.",
+      "lean_notes": "Corollary 7.25 uses real quotients. The explicit positivity condition records their domain.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.empty_choices",
+        "BanditRL.OnlineLearning.Leader.exact_decisions",
+        "BanditRL.OnlineLearning.Leader.exact_regret",
+        "BanditRL.OnlineLearning.Leader.positive_totals"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.exact_logarithm",
+      "title": "A logarithmic consequence",
+      "chapter": "online-exact-bounds",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "Uniform curvature and support bounds give a logarithmic estimate.",
+      "math": "R_T(u)\\le\\frac{G^2}{2m}(1+\\log T)",
+      "intuition": "Replace each denominator by its lower bound, then apply the harmonic estimate.",
+      "why": "Start at any feasible point and minimize the actual past losses. The regret bound holds for every feasible comparator and every selection of global subgradients. A uniform positive lower bound on the moduli and bounded selected subgradients give a logarithmic estimate.",
+      "position": "A logarithmic consequence",
+      "proof_idea": "Replace each denominator by its lower bound, then apply the harmonic estimate.",
+      "lean_notes": "The usual logarithm is used for positive horizons.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.exact_regret",
+        "BanditRL.OnlineSubgradientPolicy.harmonic_cost"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.affine_zero_curvature",
+      "title": "A local test at zero",
+      "chapter": "online-exact-bounds",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "A linear loss is closed, globally supported and admissible at modulus zero.",
+      "math": "\\ell_t(z)=z,\\quad\\mu_t=0",
+      "intuition": "Use the identity functional everywhere.",
+      "why": "Start at any feasible point and minimize the actual past losses. The regret bound holds for every feasible comparator and every selection of global subgradients. A uniform positive lower bound on the moduli and bounded selected subgradients give a logarithmic estimate.",
+      "position": "A local test at zero",
+      "proof_idea": "Use the identity functional everywhere.",
+      "lean_notes": "This is the parameterized definition with a zero modulus.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.curvedLosses",
+        "BanditRL.OnlineConvex.curvature_ambient_iff"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.Leader.zero_start_failure",
+      "title": "A local test of division by zero",
+      "chapter": "online-exact-bounds",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "Playing a against a smaller comparator b yields positive regret. Setting the first quotient to zero would give a false bound. The next choice set is empty.",
+      "math": "R_1(b)=a-b>0",
+      "intuition": "At any proposed minimizer subtract one from the point.",
+      "why": "Start at any feasible point and minimize the actual past losses. The regret bound holds for every feasible comparator and every selection of global subgradients. A uniform positive lower bound on the moduli and bounded selected subgradients give a logarithmic estimate.",
+      "position": "A local test of division by zero",
+      "proof_idea": "At any proposed minimizer subtract one from the point.",
+      "lean_notes": "This tests a convention outside the domain of the printed real formula.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.Leader.empty_choices"
+      ]
     }
   ]
 }

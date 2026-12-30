@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-EXACT-STABILITY-20261230",
+  "route": "online-learning/chapter-7/exact-stability",
+  "frontier_cell": "online-exact-stability",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.25 on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "target": "Apply the ordinary stability bound to the current prefix and telescope directly to a comparator.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineExactStability.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.exact_stability",
+    "BanditRL.OnlineLearning.Leader.chain_comparator",
+    "BanditRL.OnlineLearning.Leader.exact_regret"
+  ],
+  "source_assumptions": [
+    "Assume exact decisions over a nonempty convex set V. Each actual loss is proper and closed, finite on V, and has a global support at each feasible point. The moduli are nonnegative with positive prefix sums. Each step can use any feasible point y.",
+    "The current functional can be chosen after the decision."
+  ],
+  "representation": [
+    "The one step argument uses the updated objective. The printed lemma displays an actual next decision. The proof here obtains a comparison for every feasible y.",
+    "Telescope to the comparator without appending a required minimizer."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Start with any feasible point. Sum the moduli, control one step by a supporting functional, and use the comparator for the last step."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.exact_stability",
+      "BanditRL.OnlineLearning.Leader.chain_comparator",
+      "BanditRL.OnlineLearning.Leader.exact_regret"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.exact_stability",
+      "BanditRL.OnlineLearning.Leader.chain_comparator",
+      "BanditRL.OnlineLearning.Leader.exact_regret"
+    ],
+    "known_consumers": [
+      "Tests.OnlineExactStabilityCanary.stability_first",
+      "Tests.OnlineExactStabilityCanary.stability_later",
+      "Tests.OnlineExactStabilityCanary.sum_first",
+      "Tests.OnlineExactStabilityCanary.sum_later",
+      "Tests.OnlineExactStabilityCanary.bounded_first",
+      "Tests.OnlineExactStabilityCanary.bounded_later"
+    ],
+    "planned_consumers": [
+      "Combine existence with the bound for arbitrary trajectories."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Only the sum through the current round needs positive curvature in the step."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-exact-stability",
+    "blind_decoder": "The independent reading recovered the possible tie at the first decision, uniqueness after positive prefixes, and the bound for every choice of global subgradients. Packet SHA256 values 5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba",
+    "source_reviewer": "The real fractions require positive cumulative moduli. Definition 4.1 permits a specified modulus of zero. A linear example shows both the missing minimum and the failure of assigning zero to the first quotient.",
+    "remaining_semantic_delta": "The one step argument uses the updated objective. The printed lemma displays an actual next decision. The proof here obtains a comparison for every feasible y. Telescope to the comparator without appending a required minimizer."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The learner can minimize the losses it has actually observed. The proof uses the curvature of one more loss than the learner has seen at prediction time.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.exact_stability",
+      "BanditRL.OnlineLearning.Leader.chain_comparator",
+      "BanditRL.OnlineLearning.Leader.exact_regret"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why can the last comparison use any feasible point?",
+    "banditrlwiki": "no-change-with-reason: Any feasible point can be the first decision. For a fixed loss sequence the later minimizers are unique under positive cumulative moduli. Compare with every feasible point and any global subgradients. The chosen first modulus must be positive when the horizon is nonempty for all real quotients to exist. Later moduli may vanish.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The initial constant objective need not have a unique minimizer.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineExactStability",
+      "python -B -m unittest tools.test_book_registry",
+      "Why can the argument start even though the empty sum ordinarily has no positive modulus?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineExactStability.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-exact-stability:5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+      ],
+      "expected_information_gain": "Apply the ordinary stability bound to the current prefix and telescope directly to a comparator.",
+      "shared_verified_context_digest": "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "For each earlier round use the next actual decision.",
+      "selection_reason": "Only the sum through the current round needs positive curvature in the step."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 7.25 on printed page 119",
+        "The ordinary leader step",
+        "The original update"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.exact_stability",
+        "BanditRL.OnlineLearning.Leader.chain_comparator",
+        "BanditRL.OnlineLearning.Leader.exact_regret"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1151,3 +1151,7 @@ import Tests.OnlineKnownPenalty
 import Tests.OnlineShrinkage
 import Tests.OnlineThresholdMinimum
 import Tests.OnlineSparseLeader
+import Tests.OnlineLossCurvature
+import Tests.OnlineExactDecisions
+import Tests.OnlineExactStability
+import Tests.OnlineExactBounds

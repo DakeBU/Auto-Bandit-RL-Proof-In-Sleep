@@ -42,6 +42,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-doubling-balls", "online-doubling-feedback", "online-doubling-guarantee", "online-doubling-schedule",
     "online-support-cut", "online-ridge-loss", "online-twin-bowl", "online-observed-action",
     "online-known-penalty", "online-shrinkage", "online-threshold-minimum", "online-sparse-leader",
+    "online-loss-curvature", "online-exact-decisions", "online-exact-stability", "online-exact-bounds",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -6916,6 +6917,34 @@ class BookRegistryTests(unittest.TestCase):
             ("online-sparse-leader", (
                 "sparse_separation", "sparse_thresholds", "example_7_24",
                 "l1Objective",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exactleader_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-loss-curvature", (
+                "curved_restrict", "positive_totals", "curved_total",
+                "chord_restriction", "curvedLosses",
+            )),
+            ("online-exact-decisions", (
+                "curved_cast", "closed_prefix", "empty_choices",
+                "exact_decisions",
+            )),
+            ("online-exact-stability", (
+                "exact_stability", "chain_comparator", "exact_regret",
+            )),
+            ("online-exact-bounds", (
+                "corollary_7_25", "exact_logarithm", "affine_zero_curvature",
+                "zero_start_failure",
             )),
         ):
             chapter = "teaching:" + slug
