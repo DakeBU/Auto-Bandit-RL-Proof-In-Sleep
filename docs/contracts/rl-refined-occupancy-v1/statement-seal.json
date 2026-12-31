@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The expectation argument on printed page 84, printed p. 84 / PDF p. 96",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The policy for each episode and the row costs use the history available at its start. The occupancy law is the distribution of the state and action at a given date under that policy, the fixed start and the true transitions.",
+    "Use unconditional expectations for the cost identity."
+  ],
+  "representation": [
+    "The run must satisfy the true conditional transition identities. Marginal frequencies alone cannot justify the occupancy replacement.",
+    "Separate the indicator from the nonnegative costs."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.refined_occupancy": {
+      "header": "theorem refined_occupancy {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) (δ : ℝ)\n    (k h : ℕ) (hk : k < K) (hh : h < H) :\n    (∫ ω, ∫ p, refinedPrice H K δ (x ω) (a ω) k h p\n      ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h ∂μ) =\n      ∫ ω, refinedPrice H K δ (x ω) (a ω) k h (x ω k h,a ω k h) ∂μ",
+      "sha256": "4e964c5d8cae2e12174b384654e6772c61a10af9f31a03b51a8fdc4effa4f474"
+    },
+    "BanditRLProof.RL.TabularExploration.mean_refined_charge": {
+      "header": "theorem mean_refined_charge {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) (δ : ℝ)\n    (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    (∫ ω, occupiedCosts M s₀ H K δ (x ω) (a ω) (π ω) ∂μ) ≤\n      16 * refinedScale S A H K δ",
+      "sha256": "a0a57e7b95991bcf110a74cbb7f3930d7c84fa4ac2c03a10b023301079357554"
+    },
+    "BanditRLProof.RL.TabularExploration.charged_expectation": {
+      "header": "theorem charged_expectation {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (G B : Ω → ℝ) (T δ : ℝ) (ht : 0 ≤ T)\n    (E : Set Ω) (he : MeasurableSet E) (hb : 1 - δ ≤ μ.real E)\n    (hg : ∀ ω, G ω ≤ T) (hn : ∀ ω, 0 ≤ B ω) (hs : ∀ ω ∈ E, G ω ≤ B ω) :\n    (∫ ω, G ω ∂μ) ≤ (∫ ω, B ω ∂μ) + δ * T",
+      "sha256": "e5d8d6b51f9cdb6231ef00d9cdb345a84e747ecc04b43e7f84115e70d80f6487"
+    },
+    "BanditRLProof.RL.TabularExploration.refined_comparison": {
+      "header": "theorem refined_comparison {S A : ℕ} [NeZero A] {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) (δ : ℝ) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (E : Set Ω) (he : MeasurableSet E) (hb : 1 - δ ≤ μ.real E)\n    (hc : ∀ ω ∈ E, ∀ k < K,\n      envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H (π ω k) (fun _ => measurable_of_finite _) 0 s₀ ≤\n        Real.exp 1 * ∑ h ∈ range H, ∫ p, refinedPrice H K δ (x ω) (a ω) k h p\n          ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h) :\n    expectedRegret μ M s₀ H K π ≤ (16 * Real.exp 1) * refinedScale S A H K δ + δ * ((K:ℝ)*H)",
+      "sha256": "9255914145ee01df373cc047c146bc0121b37f85ab22f2d1a7af38b4a5094fa9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RefinedOccupancy.lean": "9c48f5966878828b4226b639a9d8e1585f1ed1d73d2a62aa7affa273c2651f28"
+  },
+  "blind_packet_sha256": "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5",
+  "packet_digests": [
+    "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5"
+  ],
+  "reviewed_statement": "theorem refined_occupancy {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) (δ : ℝ)\n    (k h : ℕ) (hk : k < K) (hh : h < H) :\n    (∫ ω, ∫ p, refinedPrice H K δ (x ω) (a ω) k h p\n      ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h ∂μ) =\n      ∫ ω, refinedPrice H K δ (x ω) (a ω) k h (x ω k h,a ω k h) ∂μ\n\ntheorem mean_refined_charge {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) (δ : ℝ)\n    (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    (∫ ω, occupiedCosts M s₀ H K δ (x ω) (a ω) (π ω) ∂μ) ≤\n      16 * refinedScale S A H K δ\n\ntheorem charged_expectation {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (G B : Ω → ℝ) (T δ : ℝ) (ht : 0 ≤ T)\n    (E : Set Ω) (he : MeasurableSet E) (hb : 1 - δ ≤ μ.real E)\n    (hg : ∀ ω, G ω ≤ T) (hn : ∀ ω, 0 ≤ B ω) (hs : ∀ ω ∈ E, G ω ≤ B ω) :\n    (∫ ω, G ω ∂μ) ≤ (∫ ω, B ω ∂μ) + δ * T\n\ntheorem refined_comparison {S A : ℕ} [NeZero A] {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) (δ : ℝ) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (E : Set Ω) (he : MeasurableSet E) (hb : 1 - δ ≤ μ.real E)\n    (hc : ∀ ω ∈ E, ∀ k < K,\n      envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H (π ω k) (fun _ => measurable_of_finite _) 0 s₀ ≤\n        Real.exp 1 * ∑ h ∈ range H, ∫ p, refinedPrice H K δ (x ω) (a ω) k h p\n          ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h) :\n    expectedRegret μ M s₀ H K π ≤ (16 * Real.exp 1) * refinedScale S A H K δ + δ * ((K:ℝ)*H)",
+  "correspondence": "A full path can reveal the very transition under study."
+}

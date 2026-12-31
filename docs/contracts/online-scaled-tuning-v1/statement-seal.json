@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Choice of rate and the simultaneous expert bound on printed page 88, printed p. 88 / PDF p. 100",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=100"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use positive coordinate scales, the starting distribution built at a minimum scale and signed costs within those scales. The horizon T is known when selecting the learning rate.",
+    "All experts share the known horizon and the rate. The comparator varies over vertices."
+  ],
+  "representation": [
+    "This is a deterministic linear regret statement at a known horizon. A controller that generates fees from another learning problem needs a separate argument verifying the fee bounds.",
+    "The rate uses the same ratio of the sum of scales to the minimum for every comparator."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.scale_rate": {
+      "header": "theorem scale_rate (T : ℕ) {a : ℝ} (ha : 0 < a) :\n    0 < scaleRate T a ∧ scaleRate T a ≤ 1/5",
+      "sha256": "7ea37c4900b4df0b29914a16c5641c33538d747a49c219237154df89316ab8cc"
+    },
+    "BanditRL.OnlineEntropy.scale_tradeoff": {
+      "header": "theorem scale_tradeoff (T : ℕ) {a : ℝ} (ha : 0 < a) :\n    a / scaleRate T a + scaleRate T a * T ≤ 2 * Real.sqrt ((T:ℝ) * a) + 5 * a",
+      "sha256": "828bed22bddab7f23c7d136411b4d44edd181749992b2b025a4d2abd31a1ffb0"
+    },
+    "BanditRL.OnlineEntropy.scale_tuned_exists": {
+      "header": "theorem scale_tuned_exists {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i)\n    (T : ℕ) (g : ℕ → Fin d → ℝ) (hg : ∀ t < T, ∀ i, |g t i| ≤ c i) :\n    ∃ x, x 0 = scaleSeed c m ∧ scalePlay (scaleRate T (1 + Real.log ((∑ k, c k) / c m))) c g x T",
+      "sha256": "34783c1e742baf093a20a763b9954b06aeaac86026834dcf1535c71185f1ef6b"
+    },
+    "BanditRL.OnlineEntropy.scale_tuned_regret": {
+      "header": "theorem scale_tuned_regret {d T : ℕ} {c : Fin d → ℝ} {g x : ℕ → Fin d → ℝ}\n    (m : Fin d) (hm : ∀ i, c m ≤ c i) (hs : x 0 = scaleSeed c m)\n    (run : scalePlay (scaleRate T (1 + Real.log ((∑ k, c k) / c m))) c g x T) (j : Fin d) :\n    (∑ t ∈ range T, ((∑ i, g t i * x t i) - g t j)) ≤\n      2 * c j * Real.sqrt ((T : ℝ) * (1 + Real.log ((∑ k, c k) / c m))) +\n      5 * c j * (1 + Real.log ((∑ k, c k) / c m))",
+      "sha256": "63c5e371b918911cef19973c15bf710314a19936536da5ad3e00adccd73c0045"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledTuning.lean": "d90f533b19576c4082c9906075e55c7f4d05130805ebbf0d2ad02630dc73d3f3"
+  },
+  "blind_packet_sha256": "7bab6f0b9e95bb4716d297fcb46ad5b40fda9926f89f00e67a7b00decdb2a86f",
+  "packet_digests": [
+    "7bab6f0b9e95bb4716d297fcb46ad5b40fda9926f89f00e67a7b00decdb2a86f"
+  ],
+  "reviewed_statement": "theorem scale_rate (T : ℕ) {a : ℝ} (ha : 0 < a) :\n    0 < scaleRate T a ∧ scaleRate T a ≤ 1/5\n\ntheorem scale_tradeoff (T : ℕ) {a : ℝ} (ha : 0 < a) :\n    a / scaleRate T a + scaleRate T a * T ≤ 2 * Real.sqrt ((T:ℝ) * a) + 5 * a\n\ntheorem scale_tuned_exists {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i)\n    (T : ℕ) (g : ℕ → Fin d → ℝ) (hg : ∀ t < T, ∀ i, |g t i| ≤ c i) :\n    ∃ x, x 0 = scaleSeed c m ∧ scalePlay (scaleRate T (1 + Real.log ((∑ k, c k) / c m))) c g x T\n\ntheorem scale_tuned_regret {d T : ℕ} {c : Fin d → ℝ} {g x : ℕ → Fin d → ℝ}\n    (m : Fin d) (hm : ∀ i, c m ≤ c i) (hs : x 0 = scaleSeed c m)\n    (run : scalePlay (scaleRate T (1 + Real.log ((∑ k, c k) / c m))) c g x T) (j : Fin d) :\n    (∑ t ∈ range T, ((∑ i, g t i * x t i) - g t j)) ≤\n      2 * c j * Real.sqrt ((T : ℝ) * (1 + Real.log ((∑ k, c k) / c m))) +\n      5 * c j * (1 + Real.log ((∑ k, c k) / c m))",
+  "correspondence": "The rate cap and simultaneous conclusion follow page 88. Existence and the general scalar estimate support the derivation."
+}

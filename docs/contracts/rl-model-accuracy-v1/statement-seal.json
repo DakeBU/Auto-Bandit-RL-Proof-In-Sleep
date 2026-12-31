@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The model event on printed pages 77 and 78, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The observations are stored by calendar date. A backward recursion stores its entries by the number of steps left. To use a prediction error at the correct date, match both the continuation and the transition law.",
+    "Combine the two failure budgets."
+  ],
+  "representation": [
+    "The two inequalities alone do not describe how the observed history is generated. The probabilistic assertion uses the specified row samples.",
+    "Translate the current date and the next value together."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.model_event": {
+      "header": "theorem model_event {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n        modelAccuracy H K δ M x a",
+      "sha256": "5c6fc3e2bc256893d39208d490dd767578c0a94b0ea7b093b0f16af8a3fdaf61"
+    },
+    "BanditRLProof.RL.TabularExploration.backward_estimate": {
+      "header": "theorem backward_estimate {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (ha : modelAccuracy H K δ M x a)\n    (k : ℕ) (hk : k < K) (q : ℕ → Fin S × Fin A → Fin S → ℝ) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    ∀ i < H, ∀ p, 0 < N i p →\n      |(∑ z, P i p z * envelope (bell (reverseData M H) i) z) -\n        ∫ z, envelope (bell (reverseData M H) i) z ∂(reverseData M H).P i p| ≤\n        H * Real.sqrt (L / (N i p : ℝ))",
+      "sha256": "c5540dac7239e9e9d2f4c75223bad9fb9e1bcd7f0a37d430a6f2533c309920fe"
+    },
+    "BanditRLProof.RL.TabularExploration.calendar_optimism": {
+      "header": "theorem calendar_optimism {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (ha : modelAccuracy H K δ M x a)\n    (k : ℕ) (hk : k < K) (hH : 0 < H) (hd : 0 < δ) (hu : δ < 1)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    ∀ h ≤ H, ∀ s, envelope (atStage M H h) s ≤ calendarValue M H b P h s",
+      "sha256": "182c25fbfdc82e60e0e18cf3400228c4205177c2ff6306c95e67cf6b019c16e5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ModelAccuracy.lean": "28561ee22506bcd66f6d76c996d65d761eaa55c1a37fbc4356d8783ac19f7f6a"
+  },
+  "blind_packet_sha256": "90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4",
+  "packet_digests": [
+    "90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4"
+  ],
+  "reviewed_statement": "theorem model_event {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n        modelAccuracy H K δ M x a\n\ntheorem backward_estimate {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (ha : modelAccuracy H K δ M x a)\n    (k : ℕ) (hk : k < K) (q : ℕ → Fin S × Fin A → Fin S → ℝ) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    ∀ i < H, ∀ p, 0 < N i p →\n      |(∑ z, P i p z * envelope (bell (reverseData M H) i) z) -\n        ∫ z, envelope (bell (reverseData M H) i) z ∂(reverseData M H).P i p| ≤\n        H * Real.sqrt (L / (N i p : ℝ))\n\ntheorem calendar_optimism {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (ha : modelAccuracy H K δ M x a)\n    (k : ℕ) (hk : k < K) (hH : 0 < H) (hd : 0 < δ) (hu : δ < 1)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    ∀ h ≤ H, ∀ s, envelope (atStage M H h) s ≤ calendarValue M H b P h s",
+  "correspondence": "This is an application of the previously verified conditional optimism theorem."
+}

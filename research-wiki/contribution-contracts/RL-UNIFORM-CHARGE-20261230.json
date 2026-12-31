@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-UNIFORM-CHARGE-20261230",
+  "route": "reinforcement-learning/chapter-6/uniform-charge",
+  "frontier_cell": "rl-uniform-charge",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "One event for the tests of Lemma 6.9 on printed page 81, printed p. 81 / PDF p. 93",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93"
+  },
+  "target": "Apply the same event to all fitted rows and all bounded nonnegative tests during a run.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/UniformCharge.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.uniform_charges",
+    "BanditRLProof.RL.TabularExploration.table_charges"
+  ],
+  "source_assumptions": [
+    "For a single outcome of the experiment the learner has many fitted rows. Later it may choose a different test function for each row. A common coordinate event already controls every possible choice in the allowed range.",
+    "A common event controls the coordinates. The application takes a given causal execution."
+  ],
+  "representation": [
+    "This step bounds a one-step error. An improved regret theorem also needs a recursion for the optimistic gap and a sum over all dates and episodes.",
+    "Reuse the event unchanged when applying the deterministic inequality."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use Appendix A.6 for the hit indicator at a fixed successor. Apply the result to every positive prefix in the representation on page 77 and handle an unvisited row separately. A weighted scalar inequality then prices the error of a fitted value function."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.lemma_6_8",
+      "BanditRLProof.RL.TabularExploration.lemma_6_9",
+      "BanditRLProof.RL.TabularExploration.uniform_charges",
+      "BanditRLProof.RL.TabularExploration.product_experiment"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.uniform_charges",
+      "BanditRLProof.RL.TabularExploration.table_charges"
+    ],
+    "known_consumers": [
+      "Tests.UniformChargeCanary.small_all_case",
+      "Tests.UniformChargeCanary.large_all_case",
+      "Tests.UniformChargeCanary.small_experiment_case",
+      "Tests.UniformChargeCanary.large_experiment_case"
+    ],
+    "planned_consumers": [
+      "Bound the next optimistic gap along the chosen policy."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The function may depend on the data."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-uniform-charge",
+    "blind_decoder": "The independent reading recovered the order of the event and test quantifiers, the zero visit branch and the coefficient five. Packet SHA256 values 11c0219d01fd1108eda0506cabb6adeaf11b39f3e2c417515f99dfabe37c7e80",
+    "source_reviewer": "The argument preserves the two bounds on page 81. It changes the concentration proof because an episode-start history does not yet reveal a visit made inside that episode.",
+    "remaining_semantic_delta": "This step bounds a one-step error. An improved regret theorem also needs a recursion for the optimistic gap and a sum over all dates and episodes. Reuse the event unchanged when applying the deterministic inequality."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The count at a particular state and action depends on earlier transitions. Checking every fixed sample size first lets one substitute the realized count without conditioning on it.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.uniform_charges",
+      "BanditRLProof.RL.TabularExploration.table_charges"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: May the test function use the observed samples?",
+    "banditrlwiki": "no-change-with-reason: Take a union over fixed prefix lengths before inserting the random count. This recovers the constants of the successor estimate without conditioning on an unobserved visit. Sum against a nonnegative bounded function on that same event.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "In the example the small remainder bounds only one part of the total error estimate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.UniformCharge",
+      "python -B -m unittest tools.test_book_registry",
+      "Why is there no union bound over all functions on the state space?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/UniformCharge.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-uniform-charge:11c0219d01fd1108eda0506cabb6adeaf11b39f3e2c417515f99dfabe37c7e80"
+      ],
+      "expected_information_gain": "Apply the same event to all fitted rows and all bounded nonnegative tests during a run.",
+      "shared_verified_context_digest": "11c0219d01fd1108eda0506cabb6adeaf11b39f3e2c417515f99dfabe37c7e80"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The event covers every successor at the same time.",
+      "selection_reason": "The function may depend on the data."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "One event for the tests of Lemma 6.9 on printed page 81",
+        "Sample lists",
+        "Controlling the optimistic gap",
+        "The episode bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.uniform_charges",
+        "BanditRLProof.RL.TabularExploration.table_charges"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

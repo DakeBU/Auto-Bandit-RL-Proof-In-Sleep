@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.11) on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a positive multiple of half the squared Euclidean norm. At time t add one centered quadratic model for each of the t earlier observations. The feasible set is nonempty, closed and convex in a finite dimensional Euclidean space.",
+    "Write d for a displacement. The square in the accumulated norm contains the original Euclidean term and one nonnegative contribution per model."
+  ],
+  "representation": [
+    "Existence and uniqueness concern each optimization problem. They give no running time for a numerical solver.",
+    "A singular increment can contribute zero in some directions. The strictly positive identity term remains in every direction."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.newton_obj": {
+      "header": "theorem newton_obj {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι)\n    (t : ℕ) (z : EuclideanSpace ℝ ι) :\n    obj (fun _ => newtonPenalty ρ) (fun i w => (newtonLoss A x g i w : EReal)) t z =\n      (newtonPrefix ρ A x g t z : EReal)",
+      "sha256": "adf53154369bfd37989f867654912e79737354cb82519c0329090dd3166eea6f"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_choices": {
+      "header": "theorem newton_choices {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (ρ : ℝ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) (z : EuclideanSpace ℝ ι) :\n    z ∈ choices V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) t ↔\n      z ∈ V ∧ IsMinOn (newtonPrefix ρ A x g t) V z",
+      "sha256": "1edf4373c5d3248ebdfe4277fe34309f1c71c5314f5d30805a1a802c54d439cf"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_strong": {
+      "header": "theorem newton_strong {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hv : Convex ℝ V) {ρ : ℝ} (hρ : 0 < ρ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) : StrongConvexOn V ρ (newtonPrefix ρ A x g T)",
+      "sha256": "6b2670735b142a9744fbebe6dd4049b0c8d3736b2028275027ac06e780e51059"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_argmin": {
+      "header": "theorem newton_argmin {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) : ∃! z, z ∈ V ∧ IsMinOn (newtonPrefix ρ A x g T) V z",
+      "sha256": "27ea11bd30109adee1863bad13777ce6c993ba4a369b1f0d1e06dc84861fe713"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNewtonChoice.lean": "ac7baa3169e63bcdc3ac7d97c5e0f98b77985c6a04b40015310e72bad4ba53a2"
+  },
+  "blind_packet_sha256": "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d",
+  "packet_digests": [
+    "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d"
+  ],
+  "reviewed_statement": "theorem newton_obj {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι)\n    (t : ℕ) (z : EuclideanSpace ℝ ι) :\n    obj (fun _ => newtonPenalty ρ) (fun i w => (newtonLoss A x g i w : EReal)) t z =\n      (newtonPrefix ρ A x g t z : EReal)\n\ntheorem newton_choices {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (ρ : ℝ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) (z : EuclideanSpace ℝ ι) :\n    z ∈ choices V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) t ↔\n      z ∈ V ∧ IsMinOn (newtonPrefix ρ A x g t) V z\n\ntheorem newton_strong {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hv : Convex ℝ V) {ρ : ℝ} (hρ : 0 < ρ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) : StrongConvexOn V ρ (newtonPrefix ρ A x g T)\n\ntheorem newton_argmin {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) : ∃! z, z ∈ V ∧ IsMinOn (newtonPrefix ρ A x g T) V z",
+  "correspondence": "On an open ray the quadratic penalty can have an unattained infimum."
+}

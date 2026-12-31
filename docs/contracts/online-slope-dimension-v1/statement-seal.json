@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The unnumbered regret inequalities after Lemma 7.29 on printed page 123, printed p. 123 / PDF p. 135",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=135"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the eigenvalues of the unscaled sum of outer products. Let d count all coordinates and k count the positive eigenvalues with multiplicity. The parameters ρ and μ are positive.",
+    "A nonzero observation gives a strictly positive sum of squared lengths. The eigenvalues are nonnegative and have that same sum."
+  ],
+  "representation": [
+    "The bound using d in the denominator assumes d is positive. The spectral expression itself makes sense in dimension zero.",
+    "A positive eigenvalue of multiplicity two contributes two indices. Using the number of distinct values would give the wrong count."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.spectral_energy_bound": {
+      "header": "theorem spectral_energy_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (hd : 0 < Fintype.card ι)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    slopeLogSum ρ μ g T ≤\n      (Fintype.card ι : ℝ) * Real.log (1 + μ * (∑ i ∈ range T, ‖g i‖^2) / ((Fintype.card ι : ℝ) * ρ))",
+      "sha256": "5d8e62430c88008235e3673847ad02a0cdda642e5b9ca74de7ead6f43987918f"
+    },
+    "BanditRL.OnlineLearning.Leader.spectral_positive_count": {
+      "header": "theorem spectral_positive_count {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hne : ∃ i < T, g i ≠ 0) :\n    slopeLogSum ρ μ g T ≤\n      ((positiveModes g T).card : ℝ) * Real.log (1 + μ * (∑ i ∈ range T, ‖g i‖^2) / (((positiveModes g T).card : ℝ) * ρ))",
+      "sha256": "13dd6bd6969a990731011b536dc5a58f3d143a13c9d2eeb242403a807f03df56"
+    },
+    "BanditRL.OnlineLearning.Leader.spectral_dimension_bound": {
+      "header": "theorem spectral_dimension_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (hd : 0 < Fintype.card ι)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) {L : ℝ} (hb : ∀ i < T, ‖g i‖ ≤ L) :\n    slopeLogSum ρ μ g T ≤\n      (Fintype.card ι : ℝ) * Real.log (1 + μ * T * L^2 / ((Fintype.card ι : ℝ) * ρ))",
+      "sha256": "d40e09507fb39eeb5873a9c22f6f921ac9702c44060c87ee03bc863ccfa50a7a"
+    },
+    "BanditRL.OnlineLearning.Leader.spectrum_cost_zero": {
+      "header": "theorem spectrum_cost_zero {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    slopeLogSum ρ μ g T = 0 ↔ ∀ i < T, g i = 0",
+      "sha256": "7f15c883e4b83557ba5d10d7293528298d96e463e930c8d7c7fae9f07988f806"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSlopeDimension.lean": "bf090c717134ce949cd62adf2ad5b01d8896f76461aa388e1051f99dbc21b9e3"
+  },
+  "blind_packet_sha256": "f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea",
+  "packet_digests": [
+    "f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea"
+  ],
+  "reviewed_statement": "theorem spectral_energy_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (hd : 0 < Fintype.card ι)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    slopeLogSum ρ μ g T ≤\n      (Fintype.card ι : ℝ) * Real.log (1 + μ * (∑ i ∈ range T, ‖g i‖^2) / ((Fintype.card ι : ℝ) * ρ))\n\ntheorem spectral_positive_count {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hne : ∃ i < T, g i ≠ 0) :\n    slopeLogSum ρ μ g T ≤\n      ((positiveModes g T).card : ℝ) * Real.log (1 + μ * (∑ i ∈ range T, ‖g i‖^2) / (((positiveModes g T).card : ℝ) * ρ))\n\ntheorem spectral_dimension_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (hd : 0 < Fintype.card ι)\n    (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) {L : ℝ} (hb : ∀ i < T, ‖g i‖ ≤ L) :\n    slopeLogSum ρ μ g T ≤\n      (Fintype.card ι : ℝ) * Real.log (1 + μ * T * L^2 / ((Fintype.card ι : ℝ) * ρ))\n\ntheorem spectrum_cost_zero {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    slopeLogSum ρ μ g T = 0 ↔ ∀ i < T, g i = 0",
+  "correspondence": "With no nonzero observation, k is zero. Evaluate the logarithmic sum directly instead of dividing by k."
+}

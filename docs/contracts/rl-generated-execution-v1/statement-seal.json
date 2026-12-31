@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The execution instruction on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix one finite table. Compare the record that was present when a decision was planned with the record after the last episode. Earlier paths agree, and the planner uses only their observed triples.",
+    "The selector gives equal policies at valid dates when the earlier observations agree."
+  ],
+  "representation": [
+    "This step constructs a run for each table. The distributional result uses the product law of the table in a separate argument.",
+    "Read the saved path and its old visit count in the final log."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.earlier_record": {
+      "header": "theorem earlier_record {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (k : ℕ) (hk : k ≤ K) :\n    let r := recordEpisodes s₀ D ω K\n    let old := recordEpisodes s₀ D ω k\n    pastAgrees H k old.1 old.2 r.1 r.2",
+      "sha256": "1a6317d20ebb35bb001ee26978e085385b49c4e60dd94fce9f45c864efb3e9e9"
+    },
+    "BanditRLProof.RL.TabularExploration.generated_pair": {
+      "header": "theorem generated_pair {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S))\n    (hc : ∀ k < K, ∀ x a y b, pastAgrees H k x a y b → ∀ h < H, D x a k h = D y b k h)\n    (k : ℕ) (hk : k < K) (h : ℕ) (hh : h < H) :\n    let r := recordEpisodes s₀ D ω K\n    r.1 k 0 = s₀ ∧ r.2 k h = D r.1 r.2 k h (r.1 k h)",
+      "sha256": "a9feab75af50aa677da24086aa9b539c9e32c5d0ebea879eb0e98399344ba7ce"
+    },
+    "BanditRLProof.RL.TabularExploration.generated_read": {
+      "header": "theorem generated_read {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S))\n    (k : Fin K) (h : Fin H) :\n    let r := recordEpisodes s₀ D ω K\n    r.1 k.val (h.val+1) = ω (rowAddress r.1 r.2 k h)",
+      "sha256": "f2a0bf451ad6904288f969fc005d9625bae6ae4eb901ef330662318647fcbed8"
+    },
+    "BanditRLProof.RL.TabularExploration.generated_table": {
+      "header": "theorem generated_table {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (hc : ∀ k < K, ∀ x a y b, pastAgrees H k x a y b → ∀ h < H, D x a k h = D y b k h) :\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    tableExecution s₀ (fun ω => (r ω).1) (fun ω => (r ω).2) (fun ω => D (r ω).1 (r ω).2)",
+      "sha256": "fee1a0113d2efa19c5d6c7ca52322135a0e24fb768bc23d19712faf43cf5ef86"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GeneratedExecution.lean": "13fe6cc3e7c2e894b80ee9ed4cd4c905027ff5dcc9688498303ba455f2ab1427"
+  },
+  "blind_packet_sha256": "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0",
+  "packet_digests": [
+    "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0"
+  ],
+  "reviewed_statement": "theorem earlier_record {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (k : ℕ) (hk : k ≤ K) :\n    let r := recordEpisodes s₀ D ω K\n    let old := recordEpisodes s₀ D ω k\n    pastAgrees H k old.1 old.2 r.1 r.2\n\ntheorem generated_pair {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S))\n    (hc : ∀ k < K, ∀ x a y b, pastAgrees H k x a y b → ∀ h < H, D x a k h = D y b k h)\n    (k : ℕ) (hk : k < K) (h : ℕ) (hh : h < H) :\n    let r := recordEpisodes s₀ D ω K\n    r.1 k 0 = s₀ ∧ r.2 k h = D r.1 r.2 k h (r.1 k h)\n\ntheorem generated_read {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S))\n    (k : Fin K) (h : Fin H) :\n    let r := recordEpisodes s₀ D ω K\n    r.1 k.val (h.val+1) = ω (rowAddress r.1 r.2 k h)\n\ntheorem generated_table {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (hc : ∀ k < K, ∀ x a y b, pastAgrees H k x a y b → ∀ h < H, D x a k h = D y b k h) :\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    tableExecution s₀ (fun ω => (r ω).1) (fun ω => (r ω).2) (fun ω => D (r ω).1 (r ω).2)",
+  "correspondence": "Recovering the action itself needs a causal policy selector."
+}

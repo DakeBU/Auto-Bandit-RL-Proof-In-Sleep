@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The counting argument on printed page 84, printed p. 84 / PDF p. 96",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Consider any sequence of K episodes of length H. At each date group the visits by state and action. Write J for the natural logarithm of twice the product of S squared, A, H and K divided by delta.",
+    "Count only earlier visits to the same row."
+  ],
+  "representation": [
+    "This counting argument applies along a path. Its use for policy values requires an expectation identity.",
+    "Check the first term before approximating a sum by an integral."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.refined_price_nonneg": {
+      "header": "theorem refined_price_nonneg {S A : ℕ} (H K : ℕ) (δ : ℝ)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (k j : ℕ) (hj : j < H) (p : Fin S × Fin A) :\n    0 ≤ refinedPrice H K δ x a k j p",
+      "sha256": "62c564c21384bb3d6aaadf0e8ca3d1e0caf156bb8d6da32e91dbdfd62f85a881"
+    },
+    "BanditRLProof.RL.TabularExploration.refined_coefficient": {
+      "header": "theorem refined_coefficient (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) :\n    8 * u + 10 * v / Real.log 2 ≤ 16 * (u + v)",
+      "sha256": "e53802310ef13f4d664f9c9206d9ad75acaaa36da099212945c5943a13c655d9"
+    },
+    "BanditRLProof.RL.TabularExploration.refined_path_cost": {
+      "header": "theorem refined_path_cost {S A : ℕ} (H K : ℕ) (δ : ℝ)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    (∑ k ∈ range K, ∑ h ∈ range H, refinedPrice H K δ x a k h (x k h,a k h)) ≤\n      16 * refinedScale S A H K δ",
+      "sha256": "5577c9c91425c9f687a484923e45f9a07776f678f3a5f281d456f17fa88717fa"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RefinedCounting.lean": "0be8a50f4355b979bc9f744f316847d8fbd47961bb091c59c5a2c27f012a82ea"
+  },
+  "blind_packet_sha256": "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5",
+  "packet_digests": [
+    "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5"
+  ],
+  "reviewed_statement": "theorem refined_price_nonneg {S A : ℕ} (H K : ℕ) (δ : ℝ)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (k j : ℕ) (hj : j < H) (p : Fin S × Fin A) :\n    0 ≤ refinedPrice H K δ x a k j p\n\ntheorem refined_coefficient (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) :\n    8 * u + 10 * v / Real.log 2 ≤ 16 * (u + v)\n\ntheorem refined_path_cost {S A : ℕ} (H K : ℕ) (δ : ℝ)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    (∑ k ∈ range K, ∑ h ∈ range H, refinedPrice H K δ x a k h (x k h,a k h)) ≤\n      16 * refinedScale S A H K δ",
+  "correspondence": "For one visit the corrected harmonic estimate is exact."
+}

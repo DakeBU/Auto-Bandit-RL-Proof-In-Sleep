@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.11) on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The learner minimizes the fixed positive quadratic penalty plus all past centered models on a nonempty closed convex set in finite dimensional Euclidean space. Assume each actual loss is proper and admits a global subgradient at every feasible point. At each decision use the selected support and positive semidefinite matrix satisfying the local quadratic lower bound on the set.",
+    "Write h for the explicit linear score difference less half the local squared displacement. Let B be the excess penalty plus half the sum of squared inverse sizes."
+  ],
+  "representation": [
+    "This derivation uses the regularized models. Running the update directly on the original losses, as discussed in Remark 7.28, needs its own argument.",
+    "The same attained minimum works for every comparator, including in the empty sequence."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.newton_model_gap": {
+      "header": "theorem newton_model_gap {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (u : EuclideanSpace ℝ ι) :\n    comparatorRegret (newtonLoss A x g) x u T = (∑ i ∈ range T, (inner ℝ (g i) (x i-u) - matrixNorm (A i) (u-x i)^2 / 2))",
+      "sha256": "043452f4483753cec766dbc1a5ab1cdcda377843e10e1029fc158ed27f552736"
+    },
+    "BanditRL.OnlineLearning.Leader.regularized_chain": {
+      "header": "theorem regularized_chain {X : Type*}\n    (V : Set X) (ψ : X → ℝ) (ℓ : ℕ → X → ℝ) (x : ℕ → X) (T : ℕ) (b : ℝ)\n    (hb : IsLeast (ψ '' V) b) (hi : 0 < T → ψ (x 0) = b)\n    (hx : ∀ i < T, x i ∈ V) (c : ℕ → ℝ)\n    (hs : ∀ i < T, ∀ y ∈ V,\n      (ψ (x i) + ∑ j ∈ range i, ℓ j (x i)) - (ψ y + ∑ j ∈ range (i+1), ℓ j y) +\n        ℓ i (x i) ≤ c i) (u : X) (hu : u ∈ V) :\n    comparatorRegret ℓ x u T ≤ ψ u - b + ∑ i ∈ range T, c i",
+      "sha256": "d73d2f1caddca18bd8c268c7338a6b89d329f299384161b38155caab13d6bc74"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_regret": {
+      "header": "theorem newton_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (newtonLoss A x g) x u T ≤\n        newtonPenalty ρ u - b + 1/2 * ∑ i ∈ range T, matrixNorm (newtonMatrix ρ A (i+1))⁻¹ (g i)^2",
+      "sha256": "f679d2de83adfcb3838d04865231bc5b868f860123bccd8b8d0c2a54a3359571"
+    },
+    "BanditRL.OnlineLearning.Leader.equation_7_11": {
+      "header": "theorem equation_7_11 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ) (f : ℕ → EuclideanSpace ℝ ι → EReal)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hl : ∀ i < T, matrixLower V (f i) (x i) (g i) (A i))\n    (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        (∑ i ∈ range T, (inner ℝ (g i) (x i-u) - matrixNorm (A i) (u-x i)^2 / 2)) ∧\n      (∑ i ∈ range T, (inner ℝ (g i) (x i-u) - matrixNorm (A i) (u-x i)^2 / 2)) =\n        comparatorRegret (newtonLoss A x g) x u T ∧\n      comparatorRegret (newtonLoss A x g) x u T ≤\n        newtonPenalty ρ u - b + 1/2 * ∑ i ∈ range T, matrixNorm (newtonMatrix ρ A (i+1))⁻¹ (g i)^2",
+      "sha256": "88a3596c4011791f903a498c3c7dacc9e6a7fa37fff2848299b6076cc80acd4a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNewtonRegret.lean": "23fe22576f2e9b3cce44da099caeb2f031d87ef81881228945d775676cc6ea13"
+  },
+  "blind_packet_sha256": "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d",
+  "packet_digests": [
+    "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d"
+  ],
+  "reviewed_statement": "theorem newton_model_gap {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (u : EuclideanSpace ℝ ι) :\n    comparatorRegret (newtonLoss A x g) x u T = (∑ i ∈ range T, (inner ℝ (g i) (x i-u) - matrixNorm (A i) (u-x i)^2 / 2))\n\ntheorem regularized_chain {X : Type*}\n    (V : Set X) (ψ : X → ℝ) (ℓ : ℕ → X → ℝ) (x : ℕ → X) (T : ℕ) (b : ℝ)\n    (hb : IsLeast (ψ '' V) b) (hi : 0 < T → ψ (x 0) = b)\n    (hx : ∀ i < T, x i ∈ V) (c : ℕ → ℝ)\n    (hs : ∀ i < T, ∀ y ∈ V,\n      (ψ (x i) + ∑ j ∈ range i, ℓ j (x i)) - (ψ y + ∑ j ∈ range (i+1), ℓ j y) +\n        ℓ i (x i) ≤ c i) (u : X) (hu : u ∈ V) :\n    comparatorRegret ℓ x u T ≤ ψ u - b + ∑ i ∈ range T, c i\n\ntheorem newton_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (newtonLoss A x g) x u T ≤\n        newtonPenalty ρ u - b + 1/2 * ∑ i ∈ range T, matrixNorm (newtonMatrix ρ A (i+1))⁻¹ (g i)^2\n\ntheorem equation_7_11 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ) (f : ℕ → EuclideanSpace ℝ ι → EReal)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hl : ∀ i < T, matrixLower V (f i) (x i) (g i) (A i))\n    (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        (∑ i ∈ range T, (inner ℝ (g i) (x i-u) - matrixNorm (A i) (u-x i)^2 / 2)) ∧\n      (∑ i ∈ range T, (inner ℝ (g i) (x i-u) - matrixNorm (A i) (u-x i)^2 / 2)) =\n        comparatorRegret (newtonLoss A x g) x u T ∧\n      comparatorRegret (newtonLoss A x g) x u T ≤\n        newtonPenalty ρ u - b + 1/2 * ∑ i ∈ range T, matrixNorm (newtonMatrix ρ A (i+1))⁻¹ (g i)^2",
+  "correspondence": "With only the two points minus one and one the convexity assumption fails. A linear loss with slope one, zero increment and unit penalty coefficient allows an initial choice of one. Regret against minus one is two, above the putative charge of one half."
+}

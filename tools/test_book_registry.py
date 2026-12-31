@@ -31,6 +31,33 @@ ONLINE_LEARNING_ROUTES = {
     "online-mirror-update", "online-ball-conjugate", "online-bregman-projection", "online-strict-attainment", "online-mirror-two-step",
     "online-mirror-protocol", "online-mirror-interior", "online-mirror-attainment", "online-mirror-bound", "online-mirror-play", "online-mirror-regret", "online-mirror-adaptive",
     "online-taylor-segment", "online-taylor-endpoint", "online-hessian-metric", "online-mirror-boundary", "online-mirror-local",
+    "online-power-contact", "online-power-support", "online-power-strong",
+    "online-fixed-exponential", "online-exponential-path", "online-exponential-loss",
+    "online-scaled-fee", "online-scaled-comparison", "online-scaled-minimum", "online-scaled-regret",
+    "online-expert-vertex", "online-expert-law", "online-expert-transfer",
+    "online-scaled-prior", "online-scaled-vertex", "online-scaled-tuning",
+    "online-ensemble-support", "online-ensemble-feedback", "online-ensemble-split",
+    "online-ensemble-grid", "online-ensemble-scales", "online-ensemble-rate",
+    "online-projected-advice", "online-ensemble-run", "online-ensemble-comparison",
+    "online-doubling-balls", "online-doubling-feedback", "online-doubling-guarantee", "online-doubling-schedule",
+    "online-support-cut", "online-ridge-loss", "online-twin-bowl", "online-observed-action",
+    "online-known-penalty", "online-shrinkage", "online-threshold-minimum", "online-sparse-leader",
+    "online-loss-curvature", "online-exact-decisions", "online-exact-stability", "online-exact-bounds",
+    "online-quadratic-trace", "online-quadratic-transfer", "online-weighted-projection", "online-quadratic-leader",
+    "online-guessing-dual", "online-mean-leader", "online-guessing-leader", "online-residual-identity",
+    "online-proximal-cost", "online-proximal-minimum", "online-proximal-operator", "online-proximal-geometry",
+    "online-local-matrix", "online-matrix-surrogate", "online-newton-geometry", "online-newton-prefix",
+    "online-newton-choice", "online-newton-path", "online-newton-stability", "online-newton-regret",
+    "online-quartic-remainder", "online-quartic-witness", "online-direct-path", "online-direct-charge",
+    "online-ons-matrix", "online-ons-curvature", "online-ons-decisions", "online-ons-guarantee",
+    "online-rank-update", "online-updated-charge", "online-gram-spectrum", "online-newton-potential",
+    "online-slope-trace", "online-spectral-mean", "online-slope-dimension", "online-ons-regret",
+    "online-newton-comparison", "online-exp-concavity", "online-exp-concavity-rules", "online-exp-convexity",
+    "online-normal-segment", "online-normal-loss", "online-normal-obstruction",
+    "online-weight-path", "online-weight-curvature", "online-exp-hessian", "online-square-exp",
+    "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
+    "online-signed-step", "online-mirror-displacement",
+    "online-hint-path", "online-hint-round", "online-hint-regret",
     "online-entropy-gap", "online-entropy-geometry", "online-entropy-edge", "online-gibbs", "online-expectation",
     "online-first-order", "online-foundations", "online-ftl-failure",
     "online-gamma-curvature-estimates", "online-gamma-properties", "online-gamma-simplex",
@@ -134,6 +161,23 @@ class LeanGraphSearchTests(unittest.TestCase):
                     self.assertEqual(site.compact_module_names(custom), custom)
         with self.assertRaises(ValueError):
             site.indexed_graph_edges(nodes, [dict(edges[0], note="extra")])
+
+        # A large slice can contain a mix of repeated and custom node fields.
+        repeated = [dict(id=f"chapter:{i}", kind="book chapter", order=i, status="compiled",
+                         meta=[["Declarations", str(i)]], chapter_route=True) for i in range(8)]
+        custom = dict(repeated[0], id="chapter:custom", url="../custom/")
+        original = repeated + [custom]
+        layouts, packed = site.pack_graph_nodes(original)
+        self.assertEqual(layouts, [("order", "status", "meta", "chapter_route")])
+        self.assertEqual(packed[-1], custom)
+        for node, row in zip(repeated, packed[:-1], strict=True):
+            self.assertEqual(set(row), {"id", "kind", "values"})
+            index, *values = row["values"]
+            restored = dict(zip(layouts[index], values, strict=True))
+            self.assertEqual(dict(id=row["id"], kind=row["kind"], **restored), node)
+        self.assertEqual(site.pack_graph_nodes(repeated[:7]), ([], repeated[:7]))
+        reserved = original + [dict(custom, values=[])]
+        self.assertEqual(site.pack_graph_nodes(reserved), ([], reserved))
 
     def test_chapter_view_omits_only_exact_default_routes(self):
         base = {"id": "chapter:rl-risk", "kind": "book chapter", "label": "Risk", "order": 7}
@@ -5859,6 +5903,1416 @@ class BookRegistryTests(unittest.TestCase):
             chapter = "teaching:" + slug
             for name in names:
                 key = "declaration:BanditRL.OnlineLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_angleobservation_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-angle-sign-law", (
+                "sign_law_distribution", "sign_law_probability", "sign_law_atom",
+                "sign_law_expectation", "signExperiment",
+            )),
+            ("rl-angle-sign-noise", (
+                "sign_law_range", "sign_law_center", "sign_law_mgf",
+            )),
+            ("rl-angle-observation", (
+                "angular_next_ratio", "angular_next_mean", "angular_next_mgf",
+                "angular_next_mixture",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_angleoptimum_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-angle-embedding", (
+                "pair_first", "pair_second", "pair_unused",
+                "pair_vector_continuous", "pairSlots", "pairVector",
+            )),
+            ("rl-angle-linear", (
+                "pair_inner", "pair_length", "pair_weight_continuous",
+                "pair_linear", "pairWeight",
+            )),
+            ("rl-angle-optimum", (
+                "pair_mean_range", "pair_top", "pair_separation",
+                "pairChoices",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_anglecompactchoices_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-angle-phase", (
+                "pair_phase_range", "pair_phase_cos", "pair_phase_sin",
+                "pair_phase_measurable", "pairPhase",
+            )),
+            ("rl-angle-section", (
+                "read_pair_measurable", "read_pair_range", "read_pair_recovers",
+                "readPair",
+            )),
+            ("rl-angle-compact-choices", (
+                "pair_image_box", "pair_choices_compact", "pair_choices_nonempty",
+                "read_pair_policy",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_anglelegalparameter_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-angle-parameter", (
+                "pair_prior_probability", "pair_parameter_compact", "pair_prior_range",
+                "pair_prior_integral", "pair_prior_integrable", "pairPrior",
+            )),
+            ("rl-angle-legal-parameter", (
+                "pair_legal", "pair_prior_legal", "pair_best_value",
+                "pair_reward_law",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_linearsigncomparator_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-linear-sign-risk", (
+                "vector_mass_angle", "vector_path_angle", "vector_risk_angle",
+                "vectorMass", "vectorPay", "vectorRisk",
+            )),
+            ("rl-linear-sign-transition", (
+                "vector_mass_pos", "vector_mass_one", "vector_mass_next",
+                "vector_mass_distribution", "vector_conditional",
+            )),
+            ("rl-linear-sign-comparator", (
+                "vector_shift", "vector_risk_range",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_linearriskbound_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-linear-seed-risk", (
+                "seed_dot", "seed_vector_mass", "seed_vector_pay",
+                "seed_vector_risk", "vector_mean_measurable",
+            )),
+            ("rl-linear-risk-integrable", (
+                "vector_seed_integrable", "vector_average_integrable", "vector_true_integrable",
+            )),
+            ("rl-linear-risk-bound", (
+                "vector_risk_change", "vector_model_rate",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_linearsignlower_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-linear-sign-instance", (
+                "pair_sign_instance", "signInstance",
+            )),
+            ("rl-linear-sign-lower", (
+                "sign_bound_rate", "pair_sign_policy", "seeded_vector_lower",
+                "signPolicyBound",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_historysampling_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-history-actions", (
+                "action_cons_measurable", "tape_slot_before", "past_step",
+                "actionCons", "tapeSlot", "pastActions",
+                "tapedAction",
+            )),
+            ("rl-history-randomness", (
+                "past_measurable", "taped_measurable", "past_update",
+                "taped_update_later", "taped_update_now",
+            )),
+            ("rl-history-sampling", (
+                "action_sampler", "vector_tape_measurable",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_actionprefixbounds_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-action-tape-law", (
+                "seed_cube_probability", "seed_cube_slice", "seed_cube_replace",
+                "seedCube",
+            )),
+            ("rl-action-prefix-weight", (
+                "prefix_weight_step", "prefix_weight_update", "prefix_weight_measurable",
+                "prefixWeight",
+            )),
+            ("rl-action-prefix-bounds", (
+                "sign_weight_interval", "prefix_weight_interval",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_weightedactionkernel_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-kernel-average", (
+                "history_kernel_measurable", "bounded_kernel_norm", "sampler_integral",
+            )),
+            ("rl-weighted-tape", (
+                "weighted_prefix_integrable", "weighted_action_integrable", "weighted_kernel_integrable",
+            )),
+            ("rl-weighted-action-kernel", (
+                "weighted_resample", "weighted_action_kernel",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_kernelbranch_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-kernel-continuation", (
+                "next_measurable", "next_bound", "next_average_measurable",
+                "next_average_bound", "nextValue",
+            )),
+            ("rl-kernel-branch", (
+                "sign_branch_step", "tape_branch_step", "branch_tape",
+                "signBranch",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_kernelrisk_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-prefix-distribution", (
+                "prefix_weight_split", "prefix_weight_one", "prefix_weight_integrable",
+            )),
+            ("rl-branch-distribution", (
+                "sign_branch_probability", "sign_branch_positive", "sign_branch_distribution",
+            )),
+            ("rl-kernel-terminal", (
+                "terminal_measurable", "terminal_bound", "past_pay",
+                "terminal_pay", "terminalValue",
+            )),
+            ("rl-kernel-risk", (
+                "kernel_term_integrable", "kernel_term_tape", "kernel_risk_tape",
+                "kernelRisk",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_kernelpolicylower_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-kernel-policy-transfer", (
+                "kernel_paths_ae", "kernel_seed_ae", "kernel_seed_integrable",
+                "kernel_seed_rate", "kernel_policy_transfer", "signKernelBound",
+            )),
+            ("rl-kernel-policy-lower", (
+                "kernel_policy_bound", "kernel_vector_lower",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.AngularLower." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_truncatedpenalty_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-scalar-charge", (
+                "charge_peak_le", "charge_peak_eq", "charge_peak_bound",
+            )),
+            ("online-charge-ball", (
+                "charge_ball_le", "charge_ball_greatest", "charge_zero_ball",
+            )),
+            ("online-truncated-penalty", (
+                "truncated_dual_penalty", "prediction_charge",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_signedstep_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-signed-step", (
+                "signed_update_variation", "symmetric_gap_lower", "signed_update_control",
+            )),
+            ("online-mirror-displacement", (
+                "positive_update_distance", "adjusted_update_charge", "signed_scalar_obstruction",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_hintedregret_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-hint-path", (
+                "scaled_linear_choice", "hinted_path_exists", "hinted_path_interior",
+                "hinted_path_prefix", "hintedPath",
+            )),
+            ("online-hint-round", (
+                "hinted_round", "hinted_charge",
+            )),
+            ("online-hint-regret", (
+                "hinted_regret",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_powercurvature_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-power-contact", (
+                "coord_square_pairing", "coord_square_contact", "coord_contact_upper",
+            )),
+            ("online-power-support", (
+                "coord_conjugate_rate", "coord_square_support", "coord_square_chord",
+            )),
+            ("online-power-strong", (
+                "coord_square_curvature", "coord_square_differentiable", "coord_power_gradient",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exponentiatedgradient_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-fixed-exponential", (
+                "eg_fixed_initial", "eg_fixed_prefix", "eg_fixed_step",
+            )),
+            ("online-exponential-path", (
+                "eg_run_exists", "eg_run_predict", "eg_run_feasible",
+                "egRun",
+            )),
+            ("online-exponential-loss", (
+                "eg_run_linear", "eg_run_weighted", "eg_run_square",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEntropy.KLBoundary." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_scaledexperts_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-scaled-fee", (
+                "scale_shift_size", "scale_log_floor", "scale_move_charge",
+                "scaledFee",
+            )),
+            ("online-scaled-comparison", (
+                "scale_formula", "scale_strict", "scale_compare",
+            )),
+            ("online-scaled-minimum", (
+                "scale_normalizer", "scale_step_exact", "scale_step_unique",
+                "scaleStep",
+            )),
+            ("online-scaled-regret", (
+                "scale_run_exists", "scale_round", "scale_play_regret",
+                "scalePlay",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEntropy." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_expertdraw_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-expert-vertex", (
+                "expert_vertex", "expert_vertex_regret", "expert_average",
+            )),
+            ("online-expert-law", (
+                "expert_causal", "expert_split", "expert_law",
+                "expertMix", "expertWeight",
+            )),
+            ("online-expert-transfer", (
+                "expert_bill_sum", "expert_equal", "expert_randomized",
+                "expert_transfer", "expertBill",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineExperts." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_multiscaleprior_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-scaled-prior", (
+                "scale_seed_valid", "scale_seed_prior", "scale_seed_cost",
+                "scaleSeed",
+            )),
+            ("online-scaled-vertex", (
+                "scale_vertex_formula", "scale_seed_divergence", "scale_vertex_square",
+            )),
+            ("online-scaled-tuning", (
+                "scale_rate", "scale_tradeoff", "scale_tuned_exists",
+                "scale_tuned_regret", "scaleRate",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEntropy." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_ensemble_split_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-ensemble-support", (
+                "ensemble_gap", "ensemble_norm", "ensemble_price",
+                "ensemble_linear",
+            )),
+            ("online-ensemble-feedback", (
+                "ensemble_pair", "ensemble_delta", "ensemble_controller",
+                "ensembleMix", "ensembleCharge",
+            )),
+            ("online-ensemble-split", (
+                "ensemble_split", "ensemble_identity", "ensemble_transfer",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEnsemble." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_geometric_radius_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-ensemble-grid", (
+                "grid_round", "grid_height", "grid_cover",
+                "gridDepth", "gridRadius",
+            )),
+            ("online-ensemble-scales", (
+                "grid_min", "grid_sum", "grid_log",
+            )),
+            ("online-ensemble-rate", (
+                "grid_rate", "grid_control", "grid_join",
+                "grid_finish",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEnsemble." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_projected_expert_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-projected-advice", (
+                "advice_iterate", "advice_feasible", "advice_bound",
+                "projectedAdvice",
+            )),
+            ("online-ensemble-run", (
+                "ensemble_probability", "ensemble_exists", "ensemble_prefix",
+                "ensembleRun",
+            )),
+            ("online-ensemble-comparison", (
+                "ensemble_fees", "ensemble_admissible", "ensemble_expert_bound",
+                "ensemble_comparison",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEnsemble." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_doubling_guarantee_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-doubling-balls", (
+                "doubling_min", "doubling_start", "doubling_probability",
+                "doublingBall", "doublingRun",
+            )),
+            ("online-doubling-feedback", (
+                "algorithm_6_5", "doubling_prefix", "doubling_controller",
+            )),
+            ("online-doubling-guarantee", (
+                "doubling_zero", "doubling_rate", "theorem_6_37",
+                "doubling_guarantee",
+            )),
+            ("online-doubling-schedule", (
+                "scheduled_fixed", "scheduled_exists", "scheduled_prefix",
+                "scheduledRun",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineEnsemble." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_support_direction_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-support-cut", (
+                "equation_6_1", "improvement_cut", "zero_support_min",
+            )),
+            ("online-ridge-loss", (
+                "ridge_convex", "ridge_support", "ridge_ray",
+                "example_6_1", "ridgeLoss",
+            )),
+            ("online-twin-bowl", (
+                "bowl_convex", "bowl_support", "bowl_ray",
+                "figure_6_2", "twinBowl",
+            )),
+            ("online-observed-action", (
+                "shifted_convex", "shifted_support", "observed_action_failure",
+                "shiftedBowl",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_tabular_stage_count_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-stage-visits", (
+                "stage_visits_eq", "stage_transitions_eq", "stage_advance",
+                "stage_row_sum", "stageVisits", "stageTransitions",
+            )),
+            ("rl-tabular-stage-model", (
+                "stage_unvisited", "stage_observed", "stage_stochastic",
+                "stageModel",
+            )),
+            ("rl-stage-reindex", (
+                "stage_reindex", "stage_partition", "stage_pair_bound",
+            )),
+            ("rl-tabular-stage-potential", (
+                "stage_total", "stage_cauchy", "stage_potential",
+                "lemma_6_6",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_clipped_bonus_and_harmonic_sum_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-tabular-bonus", (
+                "tabular_log_range", "equation_6_1", "tabular_bonus_range",
+                "tabular_first_bonus", "tabularLog", "tabularBonus",
+            )),
+            ("rl-tabular-charges", (
+                "double_bonus_le", "tabular_bonus_sum", "refined_bonus_sum",
+            )),
+            ("rl-harmonic-log-cost", (
+                "harmonic_sum_counterexample", "reciprocal_log_step", "sharp_prefix_bound",
+                "sharp_prefix_necessary", "tabularPenalty",
+            )),
+            ("rl-tabular-harmonic", (
+                "tabular_penalty_identity", "stage_reciprocal_sum", "tabular_penalty_sum",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_greedy_and_optimism_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-tabular-backup", (
+                "tabular_terminal", "equation_6_2", "tabular_value_rule",
+                "tabular_value_range", "tabularV", "tabularQ",
+            )),
+            ("rl-tabular-greedy", (
+                "tabular_greedy_max", "tabular_greedy_value", "clipping_tie",
+                "tabularGreedy",
+            )),
+            ("rl-tabular-comparison", (
+                "positive_radius", "capped_radius", "local_optimism",
+                "optimistic_max",
+            )),
+            ("rl-tabular-optimism", (
+                "optimistic_backup", "optimistic_table", "lemma_6_4",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_one_episode_decomposition_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-tabular-rollout", (
+                "pair_from_path", "average_step", "telescope_cost",
+                "episode_unroll",
+            )),
+            ("rl-tabular-calendar", (
+                "calendar_end", "calendar_max", "calendar_cap",
+                "calendarValue", "calendarAction",
+            )),
+            ("rl-tabular-model-error", (
+                "charge_last", "charge_gap", "policy_subtract",
+                "calendar_step", "modelCharge",
+            )),
+            ("rl-tabular-decomposition", (
+                "raw_policy_gap", "chosen_policy_gap", "lemma_6_5",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_uniform_row_concentration_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-visit-prefix", (
+                "stage_visits_le", "prefix_counts", "prefix_rows",
+                "stream_fraction", "readsRows", "streamWeight",
+            )),
+            ("rl-visit-deviation", (
+                "visit_log_split", "prefix_sign_budget", "fixed_row_event",
+                "visitRadius",
+            )),
+            ("rl-visit-uniformity", (
+                "simultaneous_events", "sample_size_event", "prefix_event",
+                "row_integral_error",
+            )),
+            ("rl-visit-concentration", (
+                "observed_row_bound", "uniform_row_event", "lemma_6_2",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_fixed_continuation_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-value-deviation", (
+                "stream_expectation", "bounded_prefix_tail", "fixed_value_budget",
+                "fixed_value_event", "valueRadius",
+            )),
+            ("rl-value-uniformity", (
+                "continuation_range", "uniform_fixed_prefixes", "lemma_6_3",
+                "trueContinuation",
+            )),
+            ("rl-model-accuracy", (
+                "model_event", "backward_estimate", "calendar_optimism",
+                "modelAccuracy",
+            )),
+            ("rl-visit-optimism", (
+                "probability_span", "adaptive_estimate", "planned_range",
+                "optimism_and_prediction",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_episode_regret_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-episode-history", (
+                "known_policy_test", "transition_average", "state_occupancy",
+                "knownBefore", "followsModel",
+            )),
+            ("rl-episode-occupancy", (
+                "pair_occupancy", "visits_known", "occupancy_price",
+                "expected_visit_cost",
+            )),
+            ("rl-episode-return", (
+                "reward_by_occupancy", "weighted_reward", "expected_episode_reward",
+            )),
+            ("rl-episode-regret", (
+                "episode_gap_range", "regret_reward_identity", "expected_regret_range",
+                "regret_by_visit_cost", "expectedRegret",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_regret_rows_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-exploration-price", (
+                "bonus_state_bound", "bonus_with_error", "planned_charge_bound",
+                "visitCoefficient",
+            )),
+            ("rl-greedy-episode", (
+                "selected_episode", "charge_average_le", "episode_charge_le",
+                "greedy_episode_regret", "greedyEpisode", "episodePrice",
+            )),
+            ("rl-regret-comparison", (
+                "simultaneous_comparison", "price_rate_identity", "regret_from_comparison",
+            )),
+            ("rl-regret-on-rows", (
+                "regret_on_rows", "reward_shortfall_on_rows", "inverse_failure_budget",
+                "tuned_regret_on_rows",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_sampling_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-product-selection", (
+                "cell_exchange_mass", "refresh_integral", "branch_preserved",
+                "selected_integral",
+            )),
+            ("rl-visit-address", (
+                "later_visit_strict", "address_agrees", "address_injective",
+                "rowAddress",
+            )),
+            ("rl-table-history", (
+                "prefix_agrees", "past_preserved", "decision_preserved",
+                "address_preserved", "pastAgrees", "tableExecution",
+            )),
+            ("rl-table-transition", (
+                "history_transition", "product_follows_model", "product_experiment",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_run_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-empirical-policy", (
+                "counts_agree", "empirical_agrees", "empirical_policy_causal",
+                "empirical_policy_greedy", "empiricalPolicy",
+            )),
+            ("rl-episode-log", (
+                "record_path_step", "earlier_log", "written_episode",
+                "recordPath", "recordEpisodes",
+            )),
+            ("rl-generated-execution", (
+                "earlier_record", "generated_pair", "generated_read",
+                "generated_table",
+            )),
+            ("rl-tabular-ucbvi", (
+                "generated_ucbvi", "greedy_table_regret", "ucbvi_from_empty",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_coordinate_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-hit-deviation", (
+                "hit_stats", "hit_tail", "coordinate_loosen",
+                "coordinate_prefix", "coordinateRadius",
+            )),
+            ("rl-coordinate-event", (
+                "refined_budget", "all_coordinates", "empty_coordinate",
+                "lemma_6_8", "refinedLog",
+            )),
+            ("rl-transition-charge", (
+                "root_charge", "bounded_charge", "coordinate_sum",
+                "lemma_6_9", "rowCorrection",
+            )),
+            ("rl-uniform-charge", (
+                "uniform_charges", "table_charges",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_tabular_gap_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-weighted-episode", (
+                "horizon_power", "power_cost_sum", "scaled_step",
+            )),
+            ("rl-restarted-rollout", (
+                "weighted_episode", "weighted_tail", "terminal_gap",
+                "restartModel", "optimismGap",
+            )),
+            ("rl-optimism-gap", (
+                "target_optimism", "true_value_bonus", "gap_box",
+                "refined_charge", "targetAccuracy",
+            )),
+            ("rl-gap-recursion", (
+                "gap_step", "gap_iteration", "gap_estimate",
+                "lemma_6_10",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_refined_episode_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-excess-weight", (
+                "excess_increment", "excess_series", "excess_horizon",
+                "excessPower",
+            )),
+            ("rl-gap-transfer", (
+                "transfer_mean", "transfer_step", "gap_transfers",
+                "future_average", "tailTransfer",
+            )),
+            ("rl-episode-charges", (
+                "charge_total", "charge_budget", "optimal_charge",
+                "refined_episode", "refinedCost",
+            )),
+            ("rl-refined-episode", (
+                "greedy_episode_cost", "penalty_nonnegative", "lemma_6_11",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_refined_ucbvi_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("rl-refined-event", (
+                "half_refined_log", "split_remainder", "refined_event",
+                "refinedPrice",
+            )),
+            ("rl-refined-counting", (
+                "refined_price_nonneg", "refined_coefficient", "refined_path_cost",
+                "refinedScale",
+            )),
+            ("rl-refined-occupancy", (
+                "refined_occupancy", "mean_refined_charge", "charged_expectation",
+                "refined_comparison", "occupiedCosts",
+            )),
+            ("rl-refined-ucbvi", (
+                "refined_regret_on_rows", "refined_table_regret", "theorem_6_7",
+                "tuned_ucbvi",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRLProof.RL.TabularExploration." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["reinforcement-learning"], nodes[key]["books"])
+
+    def test_sparseleader_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-known-penalty", (
+                "past_conflict", "unknown_linear_loss", "known_penalty",
+            )),
+            ("online-shrinkage", (
+                "threshold_middle", "threshold_right", "threshold_left",
+                "threshold_stationary", "softThreshold",
+            )),
+            ("online-threshold-minimum", (
+                "abs_cost_growth", "threshold_growth", "threshold_characterization",
+                "threshold_optimality", "absCost",
+            )),
+            ("online-sparse-leader", (
+                "sparse_separation", "sparse_thresholds", "example_7_24",
+                "l1Objective",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exactleader_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-loss-curvature", (
+                "curved_restrict", "positive_totals", "curved_total",
+                "chord_restriction", "curvedLosses",
+            )),
+            ("online-exact-decisions", (
+                "curved_cast", "closed_prefix", "empty_choices",
+                "exact_decisions",
+            )),
+            ("online-exact-stability", (
+                "exact_stability", "chain_comparator", "exact_regret",
+            )),
+            ("online-exact-bounds", (
+                "corollary_7_25", "exact_logarithm", "affine_zero_curvature",
+                "zero_start_failure",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_quadraticfeedback_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-quadratic-trace", (
+                "quad_objective", "algorithm_7_5", "quad_past",
+                "quad_append", "quadLoss", "quadTrace",
+            )),
+            ("online-quadratic-transfer", (
+                "quad_gap", "quad_transfer", "quad_chord",
+                "quad_tangent",
+            )),
+            ("online-weighted-projection", (
+                "quad_expand", "quad_square", "quad_order",
+                "equation_7_9", "quadCenter",
+            )),
+            ("online-quadratic-leader", (
+                "quad_generate", "quad_family", "quad_regret",
+                "quad_empty_penalty",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_meanleader_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-guessing-dual", (
+                "guess_support", "guess_norm", "guess_dual_bound",
+                "guess_losses", "guessDual",
+            )),
+            ("online-mean-leader", (
+                "guess_objective", "guess_choices", "guess_trace",
+                "guess_descent",
+            )),
+            ("online-guessing-leader", (
+                "guess_charge", "guess_adaptive", "guess_log",
+                "example_7_26",
+            )),
+            ("online-residual-identity", (
+                "residual_step", "residual_sum", "residual_best",
+                "residual_comparator",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_proximaloperator_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-proximal-cost", (
+                "prox_finite", "prox_domain", "prox_closed",
+                "prox_shape", "proxCost",
+            )),
+            ("online-proximal-minimum", (
+                "prox_contact", "prox_attained", "prox_growth",
+                "prox_optimality",
+            )),
+            ("online-proximal-operator", (
+                "prox_spec", "equation_7_8", "prox_descent",
+                "prox_implicit", "prox",
+            )),
+            ("online-proximal-geometry", (
+                "prox_indicator", "prox_firm", "prox_lipschitz",
+                "prox_fixed",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineConvex." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_newtongeometry_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-local-matrix", (
+                "semidefinite_square", "semidefinite_reverse", "equation_7_10",
+                "zero_local_matrix", "matrixLower", "matrixModel",
+            )),
+            ("online-matrix-surrogate", (
+                "matrix_model_support", "matrix_square_chord", "matrix_model_chord",
+                "matrix_model_transfer",
+            )),
+            ("online-newton-geometry", (
+                "newton_matrix_succ", "newton_positive", "matrix_half_curvature",
+                "remark_7_27", "newtonMatrix",
+            )),
+            ("online-newton-prefix", (
+                "newton_square", "newton_prefix_succ", "newton_prefix_chord",
+                "newton_prefix_curvature", "newtonPrefix",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_newtoncharge_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-newton-choice", (
+                "newton_obj", "newton_choices", "newton_strong",
+                "newton_argmin", "newtonPenalty", "newtonLoss",
+            )),
+            ("online-newton-path", (
+                "newton_causal", "newton_append", "newton_generate",
+                "newton_initial",
+            )),
+            ("online-newton-stability", (
+                "norm_support_growth", "newton_point_support", "newton_step_growth",
+                "newton_stability",
+            )),
+            ("online-newton-regret", (
+                "newton_model_gap", "regularized_chain", "newton_regret",
+                "equation_7_11",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_quarticexample_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-quartic-remainder", (
+                "first_loss_remainder", "second_loss_remainder", "quartic_uniform",
+                "quartic_supports", "quarticPair", "quarticFeedback",
+            )),
+            ("online-quartic-witness", (
+                "quartic_origin", "quartic_selected", "quartic_not_uniform",
+                "quartic_initial_cost", "quarticLocal",
+            )),
+            ("online-direct-path", (
+                "direct_prefix_formula", "direct_pair_play", "model_prefix_formula",
+                "different_second_decisions",
+            )),
+            ("online-direct-charge", (
+                "direct_pair_regret", "direct_pair_charge", "direct_pair_obstruction",
+                "model_pair_check", "scalarInverseCharge",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_onsdirection_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-ons-matrix", (
+                "ons_psd", "ons_square", "ons_zero_direction",
+                "ons_model", "onsIncrement",
+            )),
+            ("online-ons-curvature", (
+                "ons_gap", "equation_7_12", "directional_smaller",
+                "directional_pair", "directionalGrowth",
+            )),
+            ("online-ons-decisions", (
+                "ons_objective", "ons_play", "ons_argmin",
+                "ons_causal", "onsPrefix", "onsDecisions",
+            )),
+            ("online-ons-guarantee", (
+                "ons_generate", "algorithm_7_6", "ons_matrix",
+                "ons_regret",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_onsspectrum_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-rank-update", (
+                "outer_identity_det", "det_add_outer", "det_remove_gram",
+                "slope_matrix_positive", "slopeMatrix",
+            )),
+            ("online-updated-charge", (
+                "slope_det_step", "updated_charge_identity", "updated_charge_range",
+                "updated_charge_log",
+            )),
+            ("online-gram-spectrum", (
+                "prefix_gram_psd", "shifted_spectrum_det", "slope_det_ratio",
+                "slope_log_spectrum",
+            )),
+            ("online-newton-potential", (
+                "updated_cost_sum", "updated_log_bound", "lemma_7_29",
+                "updated_norm_bound",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_onsdimension_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-slope-trace", (
+                "slope_spectrum_nonneg", "slope_spectrum_trace", "slope_spectrum_le",
+                "slope_trace_zero", "slopeSpectrum",
+            )),
+            ("online-spectral-mean", (
+                "log_arithmetic_mean", "log_shift_mean", "spectral_subset_bound",
+                "spectral_linear_bound", "slopeLogSum",
+            )),
+            ("online-slope-dimension", (
+                "spectral_energy_bound", "spectral_positive_count", "spectral_dimension_bound",
+                "spectrum_cost_zero", "positiveModes",
+            )),
+            ("online-ons-regret", (
+                "ons_spectral_regret", "ons_energy_regret", "ons_dimension_regret",
+                "ons_bounded_run",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.Leader." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exp_concavity_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-newton-comparison", (
+                "ons_square_slope", "ons_square_model", "ons_square_curvature",
+                "ons_increment_ne_hessian",
+            )),
+            ("online-exp-concavity", (
+                "exp_weight_top", "exp_weight_real", "exp_weight_nonneg",
+                "exp_concave_iff", "expWeight", "IsExpConcaveOn",
+            )),
+            ("online-exp-concavity-rules", (
+                "exp_weight_power", "exp_concave_smaller", "exp_concave_affine",
+                "exp_concave_linear_shift",
+            )),
+            ("online-exp-convexity", (
+                "exp_weight_height_iff", "exp_concave_epigraph", "exp_concave_finite",
+                "exp_concave_global",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.ExpConcavity." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exp_normal_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-normal-segment", (
+                "plane_axis_inner", "vertical_unit", "vertical_vanishes",
+                "horizontal_geometry", "planeAxis", "horizontalSegment",
+                "verticalLoss",
+            )),
+            ("online-normal-loss", (
+                "vertical_smooth", "vertical_weight", "vertical_exp_concave",
+                "vertical_gradient",
+            )),
+            ("online-normal-obstruction", (
+                "vertical_hessian", "vertical_strict", "vertical_failure",
+                "exp_hessian_counterexample",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.ExpConcavity." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exp_square_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-weight-path", (
+                "weight_path_mem", "concave_on_paths", "weight_slope_deriv",
+                "weight_bend_deriv", "weightPath", "weightSlope",
+                "weightBend",
+            )),
+            ("online-weight-curvature", (
+                "weight_rate_deriv", "weight_second_deriv", "concave_on_unit_iff",
+                "weight_path_criterion", "weightRate",
+            )),
+            ("online-exp-hessian", (
+                "exp_concave_chords", "exp_concave_of_hessian", "square_loss_gradient",
+                "square_loss_hessian",
+            )),
+            ("online-square-exp", (
+                "square_loss_chord", "square_loss_rank_one", "square_loss_exp_iff",
+                "square_loss_exp_ball",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.ExpConcavity." + name
                 self.assertIn(key, by_id[chapter])
                 self.assertEqual([chapter], nodes[key]["chapters"])
                 self.assertEqual(["online-learning"], nodes[key]["books"])

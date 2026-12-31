@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Executing and recording an episode on printed pages 75 and 76, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Before the first episode every slot holds a placeholder. A date recursion starts at the prescribed state and generates successors. An episode recursion writes the resulting trajectory and actions into one slot.",
+    "The starting state is fixed and each row has one entry per possible episode."
+  ],
+  "representation": [
+    "The two recursions work for any policy function of the record. A separate causality property permits recalculating a policy from the final record.",
+    "Generate the state path by date and append it by episode."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.record_path_step": {
+      "header": "theorem record_path_step {S A H K : ℕ} (s₀ : Fin S) (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (π : ℕ → Fin S → Fin A) (k : Fin K) (h : Fin H) :\n    let y := recordPath s₀ ω x a k.val π\n    let p := (y h.val,π h.val (y h.val))\n    y (h.val+1) = ω (h,p,⟨stageVisits x a h.val k.val p,lt_of_le_of_lt\n      (stage_visits_le x a h.val k.val p) k.isLt⟩)",
+      "sha256": "99a79916be47a657da1ce6115d7422413c78c53bd0a770a40931086df4803029"
+    },
+    "BanditRLProof.RL.TabularExploration.earlier_log": {
+      "header": "theorem earlier_log {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (t j n : ℕ) (hj : j < n) (hn : n ≤ t) :\n    let later := recordEpisodes s₀ D ω t\n    let early := recordEpisodes s₀ D ω n\n    later.1 j = early.1 j ∧ later.2 j = early.2 j",
+      "sha256": "3e9f6f189d3b2541feb65608c1759d1d58f3ee1fd274ffc75914df53f1877a8d"
+    },
+    "BanditRLProof.RL.TabularExploration.written_episode": {
+      "header": "theorem written_episode {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (k : ℕ) (hk : k < K) :\n    let r := recordEpisodes s₀ D ω K\n    let old := recordEpisodes s₀ D ω k\n    let π := D old.1 old.2 k\n    let y := recordPath s₀ ω old.1 old.2 k π\n    r.1 k = y ∧ r.2 k = (fun h => π h (y h))",
+      "sha256": "59411d6f8017fb20168e931c22b9c49dafbd36547c61e8375f20f32d4afd5389"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeLog.lean": "c11932d2692c65a8ea9b4c5be07d0c3795090eea7c9870b7b754813357c703ff"
+  },
+  "blind_packet_sha256": "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0",
+  "packet_digests": [
+    "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0"
+  ],
+  "reviewed_statement": "theorem record_path_step {S A H K : ℕ} (s₀ : Fin S) (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (π : ℕ → Fin S → Fin A) (k : Fin K) (h : Fin H) :\n    let y := recordPath s₀ ω x a k.val π\n    let p := (y h.val,π h.val (y h.val))\n    y (h.val+1) = ω (h,p,⟨stageVisits x a h.val k.val p,lt_of_le_of_lt\n      (stage_visits_le x a h.val k.val p) k.isLt⟩)\n\ntheorem earlier_log {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (t j n : ℕ) (hj : j < n) (hn : n ≤ t) :\n    let later := recordEpisodes s₀ D ω t\n    let early := recordEpisodes s₀ D ω n\n    later.1 j = early.1 j ∧ later.2 j = early.2 j\n\ntheorem written_episode {S A H K : ℕ} [NeZero A] (s₀ : Fin S)\n    (D : (ℕ → ℕ → Fin S) → (ℕ → ℕ → Fin A) → ℕ → ℕ → Fin S → Fin A)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (k : ℕ) (hk : k < K) :\n    let r := recordEpisodes s₀ D ω K\n    let old := recordEpisodes s₀ D ω k\n    let π := D old.1 old.2 k\n    let y := recordPath s₀ ω old.1 old.2 k π\n    r.1 k = y ∧ r.2 k = (fun h => π h (y h))",
+  "correspondence": "A terminal successor is part of the observation at the last decision."
+}

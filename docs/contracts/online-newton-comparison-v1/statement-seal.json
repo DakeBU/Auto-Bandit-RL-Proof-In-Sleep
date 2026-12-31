@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 7.30 on printed page 123, with Equation (7.12) on page 122, printed p. 123 / PDF p. 135",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=135"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Consider the square loss on the real line. Use its ordinary derivative at a point in the interval [-1,1], and set the model coefficient to one half.",
+    "Subtract the loss difference from the directional bound. The remainder factors into two nonnegative terms."
+  ],
+  "representation": [
+    "This example uses the ambient derivative. Equation (7.12) in the general algorithm quantifies over all admissible slopes.",
+    "A valid lower model can be flat at a point where the loss bends upward."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.ons_square_slope": {
+      "header": "theorem ons_square_slope (x : ℝ) : deriv (fun u : ℝ => u^2) x = 2*x",
+      "sha256": "b109ad14519bb90bf412f0c1f81505c06a4bce4ffd6c4bc6d1098de084b2bd3c"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.ons_square_model": {
+      "header": "theorem ons_square_model (x y : ℝ) (hx : x ∈ Icc (-1) 1) :\n    x^2 - y^2 ≤ deriv (fun u : ℝ => u^2) x * (x-y) -\n      (1/2:ℝ)/2 * (deriv (fun u : ℝ => u^2) x * (x-y))^2",
+      "sha256": "29b769c6aeb77ce4c5f0110464765d1d5e5a459147bb390805bb4a3614ba4911"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.ons_square_curvature": {
+      "header": "theorem ons_square_curvature : deriv (deriv (fun u : ℝ => u^2)) 0 = 2",
+      "sha256": "cd48bc361f5bd6e7c8b9543847714a3e66850c944e51b7440a1d38c27de47541"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.ons_increment_ne_hessian": {
+      "header": "theorem ons_increment_ne_hessian :\n    let g : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ => deriv (fun u : ℝ => u^2) 0)\n    onsIncrement (1/2) g 0 0 = 0 ∧\n    onsIncrement (1/2) g 0 0 ≠ deriv (deriv (fun u : ℝ => u^2)) 0",
+      "sha256": "597ade7a489c3869442224e012e8b6eda9d4f6161edbd08b95273b6f3d6efcab"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNewtonComparison.lean": "6300493a6bd208e45ae327c044c57ceb91abbefb6f7fdf6da67acf3c83620914"
+  },
+  "blind_packet_sha256": "ff4605a7541c6397901f0e346b21f4ff7ed1a02042369fc442379f3a78505999",
+  "packet_digests": [
+    "ff4605a7541c6397901f0e346b21f4ff7ed1a02042369fc442379f3a78505999"
+  ],
+  "reviewed_statement": "theorem ons_square_slope (x : ℝ) : deriv (fun u : ℝ => u^2) x = 2*x\n\ntheorem ons_square_model (x y : ℝ) (hx : x ∈ Icc (-1) 1) :\n    x^2 - y^2 ≤ deriv (fun u : ℝ => u^2) x * (x-y) -\n      (1/2:ℝ)/2 * (deriv (fun u : ℝ => u^2) x * (x-y))^2\n\ntheorem ons_square_curvature : deriv (deriv (fun u : ℝ => u^2)) 0 = 2\n\ntheorem ons_increment_ne_hessian :\n    let g : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ => deriv (fun u : ℝ => u^2) 0)\n    onsIncrement (1/2) g 0 0 = 0 ∧\n    onsIncrement (1/2) g 0 0 ≠ deriv (deriv (fun u : ℝ => u^2)) 0",
+  "correspondence": "At either endpoint the two coefficients agree. The example only rules out an identity that would hold everywhere."
+}

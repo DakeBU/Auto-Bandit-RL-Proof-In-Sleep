@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SCALED-MINIMUM-20261230",
+  "route": "online-learning/chapter-6/scaled-minimum",
+  "frontier_cell": "online-scaled-minimum",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.4 with the interior condition on the current point, printed p. 87 / PDF p. 99",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=99"
+  },
+  "target": "Find the common multiplier and prove the update has one positive minimizer.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineScaledMinimum.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineEntropy.scale_normalizer",
+    "BanditRL.OnlineEntropy.scale_step_exact",
+    "BanditRL.OnlineEntropy.scale_step_unique"
+  ],
+  "source_assumptions": [
+    "The current distribution has strictly positive coordinates and each scale is positive. Minimize the weighted entropy divergence from the current point plus the rate times the corrected linear fee over the closed simplex.",
+    "The input line in Algorithm 6.4 needs the positive base required by Definition 6.4."
+  ],
+  "representation": [
+    "The existence proof uses continuity. It gives no numerical procedure with a specified approximation error.",
+    "The step is a minimum over the full closed simplex. No positivity requirement is placed on its output in the definition."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Expand the weighted divergence, find a common multiplier on the simplex, compare the objective at an arbitrary point, and sum the one-round bounds."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineEntropy.scale_normalizer",
+      "BanditRL.OnlineEntropy.scale_compare",
+      "BanditRL.OnlineEntropy.scale_strict"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineEntropy.scale_normalizer",
+      "BanditRL.OnlineEntropy.scale_step_exact",
+      "BanditRL.OnlineEntropy.scale_step_unique",
+      "BanditRL.OnlineEntropy.scaleStep"
+    ],
+    "known_consumers": [
+      "Tests.OnlineScaledMinimumCanary.zero_step_normalizes",
+      "Tests.OnlineScaledMinimumCanary.no_motion",
+      "Tests.OnlineScaledMinimumCanary.no_other_solution",
+      "Tests.OnlineScaledMinimumCanary.no_edge_solution"
+    ],
+    "planned_consumers": [
+      "Construct a finite path by taking the unique minimizer at each step."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the equalities involving the multiplier out of the definition of a step."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-scaled-minimum",
+    "blind_decoder": "The blind reconstruction retained the two roles of the fees, the multiplier equation, the positive base, every closed-simplex comparator and the original scale factors. Packet SHA256 values 0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f",
+    "source_reviewer": "The reviewer checked the original domain of the entropy divergence, the correction to initialization, the scalar bounds, the minimizing update and the comparator-weighted conclusion.",
+    "remaining_semantic_delta": "The existence proof uses continuity. It gives no numerical procedure with a specified approximation error. The step is a minimum over the full closed simplex. No positivity requirement is placed on its output in the definition."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "For each coordinate set a = ηg/c and compare the next point to x(1−a). An entropy inequality then pays for the shift in the update.",
+    "focus_targets": [
+      "BanditRL.OnlineEntropy.scale_normalizer",
+      "BanditRL.OnlineEntropy.scale_step_exact",
+      "BanditRL.OnlineEntropy.scale_step_unique"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How do different scales share a single normalizer?",
+    "banditrlwiki": "no-change-with-reason: The finite entropy divergence requires a positive base. State that restriction explicitly for the initial point, derive it for the remaining updates, and keep all closed-simplex comparators.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The derivation proves the equivalence and uniqueness from the minimization rule under the explicit base condition.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineScaledMinimum",
+      "python -B -m unittest tools.test_book_registry",
+      "How can one enforce unit mass without assuming that a solution already exists?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineScaledMinimum.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-scaled-minimum:0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f"
+      ],
+      "expected_information_gain": "Find the common multiplier and prove the update has one positive minimizer.",
+      "shared_verified_context_digest": "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The normalized candidate satisfies a common equation.",
+      "selection_reason": "Keep the equalities involving the multiplier out of the definition of a step."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 6.4 with the interior condition on the current point",
+        "The divergence domain in Definition 6.4",
+        "A strictly positive initialization"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineEntropy.scale_normalizer",
+        "BanditRL.OnlineEntropy.scale_step_exact",
+        "BanditRL.OnlineEntropy.scale_step_unique"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-FIXED-EXPONENTIAL-20261230",
+  "route": "online-learning/chapter-6/fixed-exponential",
+  "frontier_cell": "online-fixed-exponential",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.2, the normalized update, printed p. 80 / PDF p. 92",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=92"
+  },
+  "target": "Recover the uniform start and normalized update from the shared softmax scores.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineFixedExponential.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial",
+    "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_prefix",
+    "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step"
+  ],
+  "source_assumptions": [
+    "Distribute one unit among d coordinates. At round t the prediction uses scores from rounds strictly before t. The algorithm uses a fixed positive learning rate.",
+    "The book uses a fixed positive rate. The score identities extend to every real parameter."
+  ],
+  "representation": [
+    "These are identities for a given feedback sequence. A loss model must still explain how each feedback vector is obtained.",
+    "Use the entropy predictor at reciprocal scale. The inverse of zero in Lean is zero."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Match the recursion to the existing entropy predictor, linearize at each played point, and retain the probability weights in the quadratic term."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineEntropy.KLBoundary.egPredict",
+      "BanditRL.OnlineEntropy.KLBoundary.egScores",
+      "BanditRLProof.StochasticGradientBandit.softmaxProbability"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial",
+      "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_prefix",
+      "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step"
+    ],
+    "known_consumers": [
+      "Tests.OnlineFixedExponentialCanary.uniform_three",
+      "Tests.OnlineFixedExponentialCanary.one_tilt",
+      "Tests.OnlineFixedExponentialCanary.fresh_input",
+      "Tests.OnlineFixedExponentialCanary.zero_scale"
+    ],
+    "planned_consumers": [
+      "Connect the update to supporting vectors chosen at played points."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the strict prefix visible before constructing a feedback sequence."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-fixed-exponential",
+    "blind_decoder": "The independent decoder recovered the strict prefix, support quantifiers, terminal index, sign restriction and exact coefficient. Packet SHA256 values 9312752bc2d8396c98a9a753f1a9532cb4c89436569e39b12543770e6af414eb",
+    "source_reviewer": "An independent review checked the frozen run and nine results, the weighted regret specialization, the empty horizon and the signed counterexample.",
+    "remaining_semantic_delta": "These are identities for a given feedback sequence. A loss model must still explain how each feedback vector is obtained. Use the entropy predictor at reciprocal scale. The inverse of zero in Lean is zero."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A cumulative sum in the exponent splits into a past score and one new factor. The old normalizing constant cancels.",
+    "focus_targets": [
+      "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial",
+      "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_prefix",
+      "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does one fee change tomorrow’s allocation?",
+    "banditrlwiki": "no-change-with-reason: Use positive fixed rates on the closed simplex. Keep the per-round probability weights and require nonnegative selected feedback for the cumulative bound.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The normalized update matches Algorithm 6.2. The prefix identity makes its information order explicit.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineFixedExponential",
+      "python -B -m unittest tools.test_book_registry",
+      "Which observation first changes the prediction at round t plus one?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineFixedExponential.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-fixed-exponential:9312752bc2d8396c98a9a753f1a9532cb4c89436569e39b12543770e6af414eb"
+      ],
+      "expected_information_gain": "Recover the uniform start and normalized update from the shared softmax scores.",
+      "shared_verified_context_digest": "9312752bc2d8396c98a9a753f1a9532cb4c89436569e39b12543770e6af414eb"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Only earlier vectors enter this sum.",
+      "selection_reason": "Keep the strict prefix visible before constructing a feedback sequence."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 6.2, the normalized update",
+        "Deriving the exponential factors",
+        "The weighted regret bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_prefix",
+        "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 6.4 on printed pages 77 and 78, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix one episode k. The true model has rewards in the unit interval and a probability kernel at each stage. Set L = ln(2SAHK/δ). Assume the error bound of Lemma 6.3 against the true optimal continuation for each stage and pair visited before episode k. Unseen empirical rows use supplied probability vectors.",
+    "The model event implies the per-episode premise used here."
+  ],
+  "representation": [
+    "The proof is conditional. It establishes neither the probability of the error event nor the regret of the executed policy.",
+    "Slot i stores data for physical stage H minus i minus one."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.optimistic_backup": {
+      "header": "theorem optimistic_backup {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (H i : ℕ) (hi : i < H) (L : ℝ) (hl : Real.log 2 ≤ L)\n    (p : Fin S × Fin A) (n : ℕ) (w v : Fin S → ℝ)\n    (hw : ∀ z, 0 ≤ w z) (hv : ∀ z, envelope (bell M i) z ≤ v z)\n    (he : 0 < n → |(∑ z, w z * envelope (bell M i) z) -\n        ∫ z, envelope (bell M i) z ∂M.P i p| ≤ H * Real.sqrt (L / (n:ℝ))) :\n    bell M (i+1) p ≤ M.r i p + tabularBonus H (H-(i+1)) L n + ∑ z, w z * v z",
+      "sha256": "db5cacabfc07c84cb523afb7ae2396b0a86f02031a011f87a35fee02693f2472"
+    },
+    "BanditRLProof.RL.TabularExploration.optimistic_table": {
+      "header": "theorem optimistic_table {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (H : ℕ) (L : ℝ) (hl : Real.log 2 ≤ L)\n    (N : ℕ → Fin S × Fin A → ℕ) (P : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hp : ∀ i < H, ∀ p z, 0 ≤ P i p z)\n    (hE : ∀ i < H, ∀ p, 0 < N i p →\n      |(∑ z, P i p z * envelope (bell M i) z) -\n        ∫ z, envelope (bell M i) z ∂M.P i p| ≤\n        H * Real.sqrt (L / (N i p : ℝ)))\n    (n : ℕ) (hn : n ≤ H) (s : Fin S) :\n    envelope (bell M n) s ≤\n      tabularV n (tabularQ M.r (fun i p => tabularBonus H (H-(i+1)) L (N i p)) P n) s",
+      "sha256": "a1decd135328ce1855aa91faa928c6065be0a0c0375f7e79f06b278c297e2085"
+    },
+    "BanditRLProof.RL.TabularExploration.lemma_6_4": {
+      "header": "theorem lemma_6_4 {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K k : ℕ) (δ : ℝ)\n    (hH : 0 < H) (hk : k < K) (hd : 0 < δ) (hu : δ < 1)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    (∀ i < H, ∀ p, 0 < N i p →\n      |(∑ z, P i p z * envelope (bell M i) z) -\n        ∫ z, envelope (bell M i) z ∂M.P i p| ≤\n        H * Real.sqrt (L / (N i p : ℝ))) →\n      ∀ h ≤ H, ∀ s, envelope (bell M (H-h)) s ≤\n        tabularV (H-h) (tabularQ M.r (fun i p => tabularBonus H (H-(i+1)) L (N i p)) P (H-h)) s",
+      "sha256": "71d114d856c6db3fd9ccf3c6a65284af3fe4893c6765b86da0b18e37f9b1800e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularOptimism.lean": "7efa8a9eaddb70277f7d574ea58ec8ccaf880594308fe949dffa0a7afa9fc17d"
+  },
+  "blind_packet_sha256": "7fe8ad17a5c4ba955d1659b26670d8e1a5775c888577c815f32f421e01e6e16b",
+  "packet_digests": [
+    "7fe8ad17a5c4ba955d1659b26670d8e1a5775c888577c815f32f421e01e6e16b"
+  ],
+  "reviewed_statement": "theorem optimistic_backup {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (H i : ℕ) (hi : i < H) (L : ℝ) (hl : Real.log 2 ≤ L)\n    (p : Fin S × Fin A) (n : ℕ) (w v : Fin S → ℝ)\n    (hw : ∀ z, 0 ≤ w z) (hv : ∀ z, envelope (bell M i) z ≤ v z)\n    (he : 0 < n → |(∑ z, w z * envelope (bell M i) z) -\n        ∫ z, envelope (bell M i) z ∂M.P i p| ≤ H * Real.sqrt (L / (n:ℝ))) :\n    bell M (i+1) p ≤ M.r i p + tabularBonus H (H-(i+1)) L n + ∑ z, w z * v z\n\ntheorem optimistic_table {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (H : ℕ) (L : ℝ) (hl : Real.log 2 ≤ L)\n    (N : ℕ → Fin S × Fin A → ℕ) (P : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hp : ∀ i < H, ∀ p z, 0 ≤ P i p z)\n    (hE : ∀ i < H, ∀ p, 0 < N i p →\n      |(∑ z, P i p z * envelope (bell M i) z) -\n        ∫ z, envelope (bell M i) z ∂M.P i p| ≤\n        H * Real.sqrt (L / (N i p : ℝ)))\n    (n : ℕ) (hn : n ≤ H) (s : Fin S) :\n    envelope (bell M n) s ≤\n      tabularV n (tabularQ M.r (fun i p => tabularBonus H (H-(i+1)) L (N i p)) P n) s\n\ntheorem lemma_6_4 {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K k : ℕ) (δ : ℝ)\n    (hH : 0 < H) (hk : k < K) (hd : 0 < δ) (hu : δ < 1)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    (∀ i < H, ∀ p, 0 < N i p →\n      |(∑ z, P i p z * envelope (bell M i) z) -\n        ∫ z, envelope (bell M i) z ∂M.P i p| ≤\n        H * Real.sqrt (L / (N i p : ℝ))) →\n      ∀ h ≤ H, ∀ s, envelope (bell M (H-h)) s ≤\n        tabularV (H-h) (tabularQ M.r (fun i p => tabularBonus H (H-(i+1)) L (N i p)) P (H-h)) s",
+  "correspondence": "The final card restates the conditional optimism claim for an arbitrary episode."
+}

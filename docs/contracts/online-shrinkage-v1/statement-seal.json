@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The three cases in Example 7.24 on printed page 118, printed p. 118 / PDF p. 130",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=130"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For one coordinate minimize a positive quadratic plus an absolute value penalty and a linear term. The score theta adds the earlier subgradient components. The coefficient b already includes the charge for this round.",
+    "Keep both endpoints inside the middle interval."
+  ],
+  "representation": [
+    "The supporting slope belongs to the absolute value at the new coordinate. Taking a slope at the previous coordinate can change the update.",
+    "Use the subdifferential at the proposed new point."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.threshold_middle": {
+      "header": "theorem threshold_middle {a b θ : ℝ} (hb : 0 ≤ b) (h : |θ| ≤ b) :\n    softThreshold a b θ = 0 ∧\n    (-θ / b) ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) 0 ∧\n    a * softThreshold a b θ + b * (-θ / b) + θ = 0",
+      "sha256": "fee3a755fcd65ea4a0a22ab2eb43e001d8026db2ba2ce09f5405af5fdfb90fa3"
+    },
+    "BanditRL.OnlineLearning.Leader.threshold_right": {
+      "header": "theorem threshold_right {a b θ : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (h : b < θ) :\n    softThreshold a b θ = -(θ - b) / a ∧\n    (-1:ℝ) ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) (softThreshold a b θ) ∧\n    a * softThreshold a b θ + b * (-1) + θ = 0",
+      "sha256": "0a983b1106b8276a4da7d77c9c522a9247cb56311d6d0ff5a52838bbc9dff6aa"
+    },
+    "BanditRL.OnlineLearning.Leader.threshold_left": {
+      "header": "theorem threshold_left {a b θ : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (h : θ < -b) :\n    softThreshold a b θ = -(θ + b) / a ∧\n    (1:ℝ) ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) (softThreshold a b θ) ∧\n    a * softThreshold a b θ + b * 1 + θ = 0",
+      "sha256": "76737d5f458a1b93cd0f4afcd9f18520b32db418bbbbe4a1d0f8e51eff2d4c0a"
+    },
+    "BanditRL.OnlineLearning.Leader.threshold_stationary": {
+      "header": "theorem threshold_stationary {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (θ : ℝ) :\n    ∃ v ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) (softThreshold a b θ),\n      a * softThreshold a b θ + b * v + θ = 0",
+      "sha256": "0cee33cb048992bc1239e278aab458fb6579386b4513ea9ffb035adc58bb0a39"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineShrinkage.lean": "9dc4c20506a3a29885603efcc4e4f494f8784d5f28e4fd0bbb48ffc3b7caa804"
+  },
+  "blind_packet_sha256": "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c",
+  "packet_digests": [
+    "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c"
+  ],
+  "reviewed_statement": "theorem threshold_middle {a b θ : ℝ} (hb : 0 ≤ b) (h : |θ| ≤ b) :\n    softThreshold a b θ = 0 ∧\n    (-θ / b) ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) 0 ∧\n    a * softThreshold a b θ + b * (-θ / b) + θ = 0\n\ntheorem threshold_right {a b θ : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (h : b < θ) :\n    softThreshold a b θ = -(θ - b) / a ∧\n    (-1:ℝ) ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) (softThreshold a b θ) ∧\n    a * softThreshold a b θ + b * (-1) + θ = 0\n\ntheorem threshold_left {a b θ : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (h : θ < -b) :\n    softThreshold a b θ = -(θ + b) / a ∧\n    (1:ℝ) ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) (softThreshold a b θ) ∧\n    a * softThreshold a b θ + b * 1 + θ = 0\n\ntheorem threshold_stationary {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (θ : ℝ) :\n    ∃ v ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) (softThreshold a b θ),\n      a * softThreshold a b θ + b * v + θ = 0",
+  "correspondence": "With zero penalty and a nonzero score, use an outside case."
+}

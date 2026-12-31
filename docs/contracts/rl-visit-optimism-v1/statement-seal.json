@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The first prediction estimate on printed page 79, printed p. 79 / PDF p. 91",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The estimated row and the planned continuation are built from a common set of trajectories. Bound the row error before choosing a prediction from the estimated model.",
+    "Keep the two estimates on the same event."
+  ],
+  "representation": [
+    "This controls a transition term in the regret proof. It does not establish the distribution of an online run or the cumulative regret theorem.",
+    "Use the row bound for a data-dependent continuation."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.probability_span": {
+      "header": "theorem probability_span {S : ℕ} (ν : Measure (Fin S)) [IsProbabilityMeasure ν]\n    (q v : Fin S → ℝ) (H : ℕ) (hq : ∀ z, 0 ≤ q z) (ht : ∑ z, q z = 1)\n    (hv : ∀ z, v z ∈ Set.Icc 0 (H:ℝ)) :\n    |(∑ z, q z * v z) - ∫ z, v z ∂ν| ≤ H",
+      "sha256": "f7f1b7a2917039436ac3a4658ca23c02ae3d25928ba8e96d6b0a92d8b34f0b64"
+    },
+    "BanditRLProof.RL.TabularExploration.adaptive_estimate": {
+      "header": "theorem adaptive_estimate {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (ha : modelAccuracy H K δ M x a)\n    (hH : 0 < H) (hd : 0 < δ) (hu : δ < 1) (h k : ℕ) (hh : h < H) (hk : k < K)\n    (p : Fin S × Fin A) (q v : Fin S → ℝ) (hq : ∀ z, 0 ≤ q z) (ht : ∑ z, q z = 1)\n    (hv : ∀ z, v z ∈ Set.Icc 0 (H:ℝ)) :\n    |(∑ z, stageModel x a h k p q z * v z) - ∫ z, v z ∂M.P h p| ≤\n      2 * Real.sqrt 2 * H * Real.sqrt (S * tabularLog S A H K δ / ((stageVisits x a h k p:ℝ)+1))",
+      "sha256": "119462f64c4030411b0a4b4f4f2e4366b9fe8185ac2dc1194d2d4abe16d6113b"
+    },
+    "BanditRLProof.RL.TabularExploration.planned_range": {
+      "header": "theorem planned_range {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1) (h : ℕ) (z : Fin S) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    calendarValue M H b P h z ∈ Set.Icc 0 (H:ℝ)",
+      "sha256": "416358c33400b3624cbac20a5950052abc34dd72410be712d669f956bf6d2a6d"
+    },
+    "BanditRLProof.RL.TabularExploration.optimism_and_prediction": {
+      "header": "theorem optimism_and_prediction {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n        modelAccuracy H K δ M x a ∧\n        ∀ k < K, ∀ q : ℕ → Fin S × Fin A → Fin S → ℝ,\n        (∀ i < H, ∀ p z, 0 ≤ q i p z) → (∀ i < H, ∀ p, ∑ z, q i p z = 1) →\n        let L := tabularLog S A H K δ\n        let N := fun i p => stageVisits x a (H-(i+1)) k p\n        let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n        let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n        (∀ h ≤ H, ∀ s, envelope (atStage M H h) s ≤ calendarValue M H b P h s) ∧\n        ∀ h < H, ∀ p,\n          |(∑ z, P (H-(h+1)) p z * calendarValue M H b P (h+1) z) -\n            ∫ z, calendarValue M H b P (h+1) z ∂M.P h p| ≤\n            2 * Real.sqrt 2 * H * Real.sqrt (S * L / ((stageVisits x a h k p:ℝ)+1))",
+      "sha256": "157eb7cb865d22daeda261fae10b7de044d579ed1cd4c9a9bae88360fb13fe85"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VisitOptimism.lean": "1ebb60b750e71e8498fb99f0ebd3e12e10441c719f87079a84a13c0d4f43c02b"
+  },
+  "blind_packet_sha256": "90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4",
+  "packet_digests": [
+    "90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4"
+  ],
+  "reviewed_statement": "theorem probability_span {S : ℕ} (ν : Measure (Fin S)) [IsProbabilityMeasure ν]\n    (q v : Fin S → ℝ) (H : ℕ) (hq : ∀ z, 0 ≤ q z) (ht : ∑ z, q z = 1)\n    (hv : ∀ z, v z ∈ Set.Icc 0 (H:ℝ)) :\n    |(∑ z, q z * v z) - ∫ z, v z ∂ν| ≤ H\n\ntheorem adaptive_estimate {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (ha : modelAccuracy H K δ M x a)\n    (hH : 0 < H) (hd : 0 < δ) (hu : δ < 1) (h k : ℕ) (hh : h < H) (hk : k < K)\n    (p : Fin S × Fin A) (q v : Fin S → ℝ) (hq : ∀ z, 0 ≤ q z) (ht : ∑ z, q z = 1)\n    (hv : ∀ z, v z ∈ Set.Icc 0 (H:ℝ)) :\n    |(∑ z, stageModel x a h k p q z * v z) - ∫ z, v z ∂M.P h p| ≤\n      2 * Real.sqrt 2 * H * Real.sqrt (S * tabularLog S A H K δ / ((stageVisits x a h k p:ℝ)+1))\n\ntheorem planned_range {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1) (h : ℕ) (z : Fin S) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    calendarValue M H b P h z ∈ Set.Icc 0 (H:ℝ)\n\ntheorem optimism_and_prediction {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n        modelAccuracy H K δ M x a ∧\n        ∀ k < K, ∀ q : ℕ → Fin S × Fin A → Fin S → ℝ,\n        (∀ i < H, ∀ p z, 0 ≤ q i p z) → (∀ i < H, ∀ p, ∑ z, q i p z = 1) →\n        let L := tabularLog S A H K δ\n        let N := fun i p => stageVisits x a (H-(i+1)) k p\n        let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n        let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n        (∀ h ≤ H, ∀ s, envelope (atStage M H h) s ≤ calendarValue M H b P h s) ∧\n        ∀ h < H, ∀ p,\n          |(∑ z, P (H-(h+1)) p z * calendarValue M H b P (h+1) z) -\n            ∫ z, calendarValue M H b P (h+1) z ∂M.P h p| ≤\n            2 * Real.sqrt 2 * H * Real.sqrt (S * L / ((stageVisits x a h k p:ℝ)+1))",
+  "correspondence": "The final statement joins optimism and the prediction bound in the preassigned sample model."
+}

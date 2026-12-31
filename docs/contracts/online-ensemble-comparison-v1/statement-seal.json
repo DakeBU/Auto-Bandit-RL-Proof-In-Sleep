@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The projected comparison in the proof of Theorem 6.37 on printed page 90, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "In finite dimension, every expert updates in a closed ball about zero with positive radius rᵢ. The original losses are finite and globally L-Lipschitz. A common vector supports each loss at the mixture.",
+    "The norm and projection estimates use positive radii. The prescribed expert steps need positive L and T."
+  ],
+  "representation": [
+    "The fee bound permits L equal to zero. The last two comparisons require positive L and T. Legality of the controller is checked separately from the comparison.",
+    "Charges and projections use the same supporting vector from the mixture."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.ensemble_fees": {
+      "header": "theorem ensemble_fees {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {d T : ℕ} {V : Fin d → Domain E} {η c : Fin d → ℝ}\n    {m : Fin d} {α : ℝ} {f : ℕ → E → EReal} {p : ℕ → Fin d → ℝ} {y : ℕ → Fin d → E} {g : ℕ → E}\n    (run : ensembleRun V η c m α f p y g T)\n    {r : Fin d → ℝ} {L : ℝ≥0} (hr : ∀ i, 0 < r i)\n    (hv : ∀ i, (V i).carrier = Metric.closedBall 0 (r i))\n    (hc : ∀ i, c i = (L : ℝ) * r i)\n    (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (t : ℕ) (ht : t < T) (i : Fin d) :\n    |ensembleCharge (g t) (y t) i| ≤ c i",
+      "sha256": "e43896ada8c280fae416a7d6ef70df5fde00d881a09792dc0fc095c7458fe5ed"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_admissible": {
+      "header": "theorem ensemble_admissible {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {d T : ℕ} {V : Fin d → Domain E} {η c : Fin d → ℝ}\n    {m : Fin d} {α : ℝ} {f : ℕ → E → EReal} {p : ℕ → Fin d → ℝ} {y : ℕ → Fin d → E} {g : ℕ → E}\n    (run : ensembleRun V η c m α f p y g T)\n    {r : Fin d → ℝ} {L : ℝ≥0} (hr : ∀ i, 0 < r i)\n    (hv : ∀ i, (V i).carrier = Metric.closedBall 0 (r i)) (hL : 0 < L)\n    (hc : ∀ i, c i = (L : ℝ) * r i)\n    (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (hm : ∀ i, c m ≤ c i) (ha : 0 < α) :\n    scalePlay α c (fun t => ensembleCharge (g t) (y t)) p T",
+      "sha256": "5ed5ccdb40a3ca92308b484562a20b96c892b27c50273a041bd2a71879ef405d"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_expert_bound": {
+      "header": "theorem ensemble_expert_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {d T : ℕ} {V : Fin d → Domain E} {η c : Fin d → ℝ}\n    {m : Fin d} {α : ℝ} {f : ℕ → E → EReal} {p : ℕ → Fin d → ℝ} {y : ℕ → Fin d → E} {g : ℕ → E}\n    (run : ensembleRun V η c m α f p y g T)\n    {r : Fin d → ℝ} {L : ℝ≥0} (hr : ∀ i, 0 < r i)\n    (hv : ∀ i, (V i).carrier = Metric.closedBall 0 (r i)) (hL : 0 < L)\n    (hc : ∀ i, c i = (L : ℝ) * r i)\n    (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (hT : 0 < T)\n    (hη : ∀ i, η i = r i / ((L : ℝ) * Real.sqrt T)) (u : E)\n    (j : Fin d) (hu : ‖u‖ ≤ r j) :\n    (∑ t ∈ range T, inner ℝ (g t) (y t j - u)) ≤ c j * Real.sqrt T",
+      "sha256": "efd3e82abe7b624088a0f1f3f4f5029cb012d3be325abdc1b686f084dc679ee2"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_comparison": {
+      "header": "theorem ensemble_comparison {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {d T : ℕ} {V : Fin d → Domain E} {η c : Fin d → ℝ}\n    {m : Fin d} {α : ℝ} {f : ℕ → E → EReal} {p : ℕ → Fin d → ℝ} {y : ℕ → Fin d → E} {g : ℕ → E}\n    (run : ensembleRun V η c m α f p y g T)\n    {r : Fin d → ℝ} {L : ℝ≥0} (hr : ∀ i, 0 < r i)\n    (hv : ∀ i, (V i).carrier = Metric.closedBall 0 (r i)) (hL : 0 < L)\n    (hc : ∀ i, c i = (L : ℝ) * r i)\n    (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (hT : 0 < T)\n    (hη : ∀ i, η i = r i / ((L : ℝ) * Real.sqrt T)) (u : E)\n    (j : Fin d) (hu : ‖u‖ ≤ r j) :\n    (∑ t ∈ range T, ((f t (ensembleMix (p t) (y t))).toReal - (f t u).toReal)) ≤\n      (∑ t ∈ range T, ((∑ i, ensembleCharge (g t) (y t) i * p t i) - ensembleCharge (g t) (y t) j)) +\n      c j * Real.sqrt T",
+      "sha256": "660ed5977b0d63fb2538b4167ee5deff87527cf0888902a01f97c4d939f32055"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEnsembleComparison.lean": "4306c175de9edd72b28d4f10218af748aa56cf5cf60b65248b904af3e16620b5"
+  },
+  "blind_packet_sha256": "64f1374af815370cc738b34b9bab2be809cf2c25a229b7df1db6ea3a6c02ed2a",
+  "packet_digests": [
+    "64f1374af815370cc738b34b9bab2be809cf2c25a229b7df1db6ea3a6c02ed2a"
+  ],
+  "reviewed_statement": "theorem ensemble_fees {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {d T : ℕ} {V : Fin d → Domain E} {η c : Fin d → ℝ}\n    {m : Fin d} {α : ℝ} {f : ℕ → E → EReal} {p : ℕ → Fin d → ℝ} {y : ℕ → Fin d → E} {g : ℕ → E}\n    (run : ensembleRun V η c m α f p y g T)\n    {r : Fin d → ℝ} {L : ℝ≥0} (hr : ∀ i, 0 < r i)\n    (hv : ∀ i, (V i).carrier = Metric.closedBall 0 (r i))\n    (hc : ∀ i, c i = (L : ℝ) * r i)\n    (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (t : ℕ) (ht : t < T) (i : Fin d) :\n    |ensembleCharge (g t) (y t) i| ≤ c i\n\ntheorem ensemble_admissible {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {d T : ℕ} {V : Fin d → Domain E} {η c : Fin d → ℝ}\n    {m : Fin d} {α : ℝ} {f : ℕ → E → EReal} {p : ℕ → Fin d → ℝ} {y : ℕ → Fin d → E} {g : ℕ → E}\n    (run : ensembleRun V η c m α f p y g T)\n    {r : Fin d → ℝ} {L : ℝ≥0} (hr : ∀ i, 0 < r i)\n    (hv : ∀ i, (V i).carrier = Metric.closedBall 0 (r i)) (hL : 0 < L)\n    (hc : ∀ i, c i = (L : ℝ) * r i)\n    (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (hm : ∀ i, c m ≤ c i) (ha : 0 < α) :\n    scalePlay α c (fun t => ensembleCharge (g t) (y t)) p T\n\ntheorem ensemble_expert_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {d T : ℕ} {V : Fin d → Domain E} {η c : Fin d → ℝ}\n    {m : Fin d} {α : ℝ} {f : ℕ → E → EReal} {p : ℕ → Fin d → ℝ} {y : ℕ → Fin d → E} {g : ℕ → E}\n    (run : ensembleRun V η c m α f p y g T)\n    {r : Fin d → ℝ} {L : ℝ≥0} (hr : ∀ i, 0 < r i)\n    (hv : ∀ i, (V i).carrier = Metric.closedBall 0 (r i)) (hL : 0 < L)\n    (hc : ∀ i, c i = (L : ℝ) * r i)\n    (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (hT : 0 < T)\n    (hη : ∀ i, η i = r i / ((L : ℝ) * Real.sqrt T)) (u : E)\n    (j : Fin d) (hu : ‖u‖ ≤ r j) :\n    (∑ t ∈ range T, inner ℝ (g t) (y t j - u)) ≤ c j * Real.sqrt T\n\ntheorem ensemble_comparison {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {d T : ℕ} {V : Fin d → Domain E} {η c : Fin d → ℝ}\n    {m : Fin d} {α : ℝ} {f : ℕ → E → EReal} {p : ℕ → Fin d → ℝ} {y : ℕ → Fin d → E} {g : ℕ → E}\n    (run : ensembleRun V η c m α f p y g T)\n    {r : Fin d → ℝ} {L : ℝ≥0} (hr : ∀ i, 0 < r i)\n    (hv : ∀ i, (V i).carrier = Metric.closedBall 0 (r i)) (hL : 0 < L)\n    (hc : ∀ i, c i = (L : ℝ) * r i)\n    (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (hT : 0 < T)\n    (hη : ∀ i, η i = r i / ((L : ℝ) * Real.sqrt T)) (u : E)\n    (j : Fin d) (hu : ‖u‖ ≤ r j) :\n    (∑ t ∈ range T, ((f t (ensembleMix (p t) (y t))).toReal - (f t u).toReal)) ≤\n      (∑ t ∈ range T, ((∑ i, ensembleCharge (g t) (y t) i * p t i) - ensembleCharge (g t) (y t) j)) +\n      c j * Real.sqrt T",
+  "correspondence": "The signed fee and the projected linear estimate restate steps in the proof. Legality and transfer supply the application hypotheses."
+}

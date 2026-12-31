@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SHRINKAGE-20261230",
+  "route": "online-learning/chapter-7/shrinkage",
+  "frontier_cell": "online-shrinkage",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The three cases in Example 7.24 on printed page 118, printed p. 118 / PDF p. 130",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=130"
+  },
+  "target": "Find the absolute value subgradient that balances the score in every branch.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineShrinkage.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.threshold_middle",
+    "BanditRL.OnlineLearning.Leader.threshold_right",
+    "BanditRL.OnlineLearning.Leader.threshold_left",
+    "BanditRL.OnlineLearning.Leader.threshold_stationary"
+  ],
+  "source_assumptions": [
+    "For one coordinate minimize a positive quadratic plus an absolute value penalty and a linear term. The score theta adds the earlier subgradient components. The coefficient b already includes the charge for this round.",
+    "Keep both endpoints inside the middle interval."
+  ],
+  "representation": [
+    "The supporting slope belongs to the absolute value at the new coordinate. Taking a slope at the previous coordinate can change the update.",
+    "Use the subdifferential at the proposed new point."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Compare two possible current losses after a shared strict history. Add the predictable part, then minimize the quadratic, absolute and linear terms one coordinate at a time."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.threshold_middle",
+      "BanditRL.OnlineLearning.Leader.threshold_right",
+      "BanditRL.OnlineLearning.Leader.threshold_left"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.threshold_middle",
+      "BanditRL.OnlineLearning.Leader.threshold_right",
+      "BanditRL.OnlineLearning.Leader.threshold_left",
+      "BanditRL.OnlineLearning.Leader.threshold_stationary",
+      "BanditRL.OnlineLearning.Leader.softThreshold"
+    ],
+    "known_consumers": [
+      "Tests.OnlineShrinkageCanary.middle_equal",
+      "Tests.OnlineShrinkageCanary.middle_zero",
+      "Tests.OnlineShrinkageCanary.right_positive",
+      "Tests.OnlineShrinkageCanary.right_unpenalized",
+      "Tests.OnlineShrinkageCanary.left_negative",
+      "Tests.OnlineShrinkageCanary.left_unpenalized",
+      "Tests.OnlineShrinkageCanary.stationary_boundary",
+      "Tests.OnlineShrinkageCanary.stationary_left"
+    ],
+    "planned_consumers": [
+      "Apply the supporting inequality at the stationary point."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Small scores fit inside the scaled interval of slopes."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-shrinkage",
+    "blind_decoder": "The independent reading recovered the strict prefix, the two different current functions, the middle branch with zero weight, and the unique vector minimizing the full sum. Packet SHA256 values 889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c",
+    "source_reviewer": "Remark 7.23 describes the information available at prediction time. The counting identity comes from the following paragraph. Example 7.24 uses the selected subgradients of the variable component and a positive quadratic scale.",
+    "remaining_semantic_delta": "The supporting slope belongs to the absolute value at the new coordinate. Taking a slope at the previous coordinate can change the update. Use the subdifferential at the proposed new point."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A known absolute value term can enter the objective before the loss arrives. Keeping it intact changes which coordinates of the prediction are exactly zero.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.threshold_middle",
+      "BanditRL.OnlineLearning.Leader.threshold_right",
+      "BanditRL.OnlineLearning.Leader.threshold_left",
+      "BanditRL.OnlineLearning.Leader.threshold_stationary"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why do small scores give exactly zero?",
+    "banditrlwiki": "no-change-with-reason: A deterministic function of the strict prefix cannot recover every possible current loss. The paragraph following the remark counts one additional copy of a known penalty. A nonnegative absolute value penalty and a positive quadratic give a unique vector prediction. The earlier subgradients belong to the variable part.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "With zero penalty and a nonzero score, use an outside case.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineShrinkage",
+      "python -B -m unittest tools.test_book_registry",
+      "At a score equal to b, which slope cancels the linear term when b is positive?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineShrinkage.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-shrinkage:889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c"
+      ],
+      "expected_information_gain": "Find the absolute value subgradient that balances the score in every branch.",
+      "shared_verified_context_digest": "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Remove the magnitude covered by the penalty.",
+      "selection_reason": "Small scores fit inside the scaled interval of slopes."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The three cases in Example 7.24 on printed page 118",
+        "The known charge",
+        "Absolute value subgradients"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.threshold_middle",
+        "BanditRL.OnlineLearning.Leader.threshold_right",
+        "BanditRL.OnlineLearning.Leader.threshold_left",
+        "BanditRL.OnlineLearning.Leader.threshold_stationary"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

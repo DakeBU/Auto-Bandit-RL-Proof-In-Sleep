@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 6.2 on printed pages 76 and 77, printed p. 76 / PDF p. 88",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use positive sizes S, A, H and K and a failure parameter strictly between zero and one. For every stage and pair, preassign K measurable successor samples with that row's true law. The samples within each row are independent. At each visit the trajectory takes the next unused sample of its row.",
+    "Use a simultaneous event before evaluating the random count."
+  ],
+  "representation": [
+    "The result uses preassigned row samples. Proving that an online implementation exposes those samples without looking ahead and has the prescribed trajectory law is a separate task.",
+    "Use the same event for the row estimate and every test function."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.observed_row_bound": {
+      "header": "theorem observed_row_bound {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (R : ℕ → Fin S × Fin A → ℕ → Fin S) (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (hr : readsRows H K R x a) (h k : ℕ) (hh : h < H) (hk : k < K) (p : Fin S × Fin A)\n    (hn : 0 < stageVisits x a h k p) (q : Fin S → ℝ)\n    (he : ∀ h < H, ∀ n, 0 < n → n ≤ K →\n        ∀ p, (∑ z, |(M.P h p).real {z} - streamWeight (R h p) n z|) ≤\n          visitRadius S (tabularLog S A H K δ) n) :\n    (∑ z, |(M.P h p).real {z} - stageModel x a h k p q z|) ≤ visitRadius S (tabularLog S A H K δ) (stageVisits x a h k p)",
+      "sha256": "b8e6424181187da3268cf69067aa9955648cc670df65ac8a2d103aa19a652710"
+    },
+    "BanditRLProof.RL.TabularExploration.uniform_row_event": {
+      "header": "theorem uniform_row_event {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ/2 ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n      ∀ h < H, ∀ k < K, ∀ p, 0 < stageVisits x a h k p → ∀ q : Fin S → ℝ,\n        (∑ z, |(M.P h p).real {z} - stageModel x a h k p q z|) ≤ visitRadius S (tabularLog S A H K δ) (stageVisits x a h k p)",
+      "sha256": "bf26a366a1c53e2119dbed9b3220fe69801d0658b0a1bb6a0db2ec588c573566"
+    },
+    "BanditRLProof.RL.TabularExploration.lemma_6_2": {
+      "header": "theorem lemma_6_2 {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ/2 ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n      ∀ h < H, ∀ k < K, ∀ p, 0 < stageVisits x a h k p → ∀ q : Fin S → ℝ,\n        (∑ z, |(M.P h p).real {z} - stageModel x a h k p q z|) ≤ visitRadius S (tabularLog S A H K δ) (stageVisits x a h k p) ∧\n        ∀ v : Fin S → ℝ, (∀ z, v z ∈ Set.Icc 0 (H:ℝ)) →\n          |(∑ z, stageModel x a h k p q z * v z) - ∫ z, v z ∂M.P h p| ≤\n            (H:ℝ) * visitRadius S (tabularLog S A H K δ) (stageVisits x a h k p)",
+      "sha256": "cf1d8fe71dddbe3b32dbfa8584862cff802caae819c53e1c41ff437fbb39ad72"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VisitConcentration.lean": "5dbb1eabcbfa9aecb2807fb9141754fec7b187b71d2453755fb9da886fe5a1ed"
+  },
+  "blind_packet_sha256": "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea",
+  "packet_digests": [
+    "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea"
+  ],
+  "reviewed_statement": "theorem observed_row_bound {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (R : ℕ → Fin S × Fin A → ℕ → Fin S) (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (hr : readsRows H K R x a) (h k : ℕ) (hh : h < H) (hk : k < K) (p : Fin S × Fin A)\n    (hn : 0 < stageVisits x a h k p) (q : Fin S → ℝ)\n    (he : ∀ h < H, ∀ n, 0 < n → n ≤ K →\n        ∀ p, (∑ z, |(M.P h p).real {z} - streamWeight (R h p) n z|) ≤\n          visitRadius S (tabularLog S A H K δ) n) :\n    (∑ z, |(M.P h p).real {z} - stageModel x a h k p q z|) ≤ visitRadius S (tabularLog S A H K δ) (stageVisits x a h k p)\n\ntheorem uniform_row_event {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ/2 ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n      ∀ h < H, ∀ k < K, ∀ p, 0 < stageVisits x a h k p → ∀ q : Fin S → ℝ,\n        (∑ z, |(M.P h p).real {z} - stageModel x a h k p q z|) ≤ visitRadius S (tabularLog S A H K δ) (stageVisits x a h k p)\n\ntheorem lemma_6_2 {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ/2 ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n      ∀ h < H, ∀ k < K, ∀ p, 0 < stageVisits x a h k p → ∀ q : Fin S → ℝ,\n        (∑ z, |(M.P h p).real {z} - stageModel x a h k p q z|) ≤ visitRadius S (tabularLog S A H K δ) (stageVisits x a h k p) ∧\n        ∀ v : Fin S → ℝ, (∀ z, v z ∈ Set.Icc 0 (H:ℝ)) →\n          |(∑ z, stageModel x a h k p q z * v z) - ∫ z, v z ∂M.P h p| ≤\n            (H:ℝ) * visitRadius S (tabularLog S A H K δ) (stageVisits x a h k p)",
+  "correspondence": "The last two cards give the row and function claims on the specified sample space."
+}

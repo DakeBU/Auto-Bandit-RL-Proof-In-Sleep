@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.11) on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the regularized quadratic models on a convex feasible set. At the current choice the old prefix is minimal and the new model has the selected support. The positive initial coefficient and positive semidefinite increments make the updated matrix positive definite.",
+    "Write F for the updated objective. Its curvature in the updated norm is one. Let D be the size of d in this norm."
+  ],
+  "representation": [
+    "The current feedback must support the model at the selected decision. Replacing that feedback after the update can invalidate the argument.",
+    "The support and the chord inequality refer to the same feasible segment."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.norm_support_growth": {
+      "header": "theorem norm_support_growth {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p F : E → ℝ} {V : Set E} {μ : ℝ}\n    (hc : normCurvature p (fun z => (F z : EReal)) V μ)\n    {x y : E} (hx : x ∈ V) (hy : y ∈ V) (g : E)\n    (hs : ∀ z ∈ V, F x + inner ℝ g (z-x) ≤ F z) :\n    F x + inner ℝ g (y-x) + μ/2 * p (y-x)^2 ≤ F y",
+      "sha256": "611b26d20ed458677283294e1ca0633b2e38d660b85c570f34c4c1a751671cda"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_point_support": {
+      "header": "theorem newton_point_support {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (ρ : ℝ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T)\n    (i : ℕ) (hi : i < T) (y : EuclideanSpace ℝ ι) (hy : y ∈ V) :\n    newtonPrefix ρ A x g (i+1) (x i) + inner ℝ (g i) (y-x i) ≤ newtonPrefix ρ A x g (i+1) y",
+      "sha256": "e63a7b0eb0ee1db811b2703fe9582982018d5e620fcc8e41947ab178722dbc3f"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_step_growth": {
+      "header": "theorem newton_step_growth {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hv : Convex ℝ V) {ρ : ℝ} (hρ : 0 < ρ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T)\n    (i : ℕ) (hi : i < T) (y : EuclideanSpace ℝ ι) (hy : y ∈ V) :\n    newtonPrefix ρ A x g (i+1) (x i) + inner ℝ (g i) (y-x i) +\n      1/2 * matrixNorm (newtonMatrix ρ A (i+1)) (y-x i)^2 ≤ newtonPrefix ρ A x g (i+1) y",
+      "sha256": "12563e978faa79cab2078e0bf2b251f38e25e63a37954d1a8d7f98999c32a531"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_stability": {
+      "header": "theorem newton_stability {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hv : Convex ℝ V) {ρ : ℝ} (hρ : 0 < ρ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T)\n    (i : ℕ) (hi : i < T) (y : EuclideanSpace ℝ ι) (hy : y ∈ V) :\n    newtonPrefix ρ A x g i (x i) - newtonPrefix ρ A x g (i+1) y + newtonLoss A x g i (x i) ≤\n      1/2 * matrixNorm (newtonMatrix ρ A (i+1))⁻¹ (g i)^2",
+      "sha256": "d2fd4c7ad4fd5692778543b4019006df353d26a6e985ce59ba8126eeae8663ad"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNewtonStability.lean": "2bf5b9f8bd5ff693486ca613f008f1572f4d80de11ded636cc2b51f4ba528347"
+  },
+  "blind_packet_sha256": "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d",
+  "packet_digests": [
+    "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d"
+  ],
+  "reviewed_statement": "theorem norm_support_growth {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {p F : E → ℝ} {V : Set E} {μ : ℝ}\n    (hc : normCurvature p (fun z => (F z : EReal)) V μ)\n    {x y : E} (hx : x ∈ V) (hy : y ∈ V) (g : E)\n    (hs : ∀ z ∈ V, F x + inner ℝ g (z-x) ≤ F z) :\n    F x + inner ℝ g (y-x) + μ/2 * p (y-x)^2 ≤ F y\n\ntheorem newton_point_support {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (ρ : ℝ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T)\n    (i : ℕ) (hi : i < T) (y : EuclideanSpace ℝ ι) (hy : y ∈ V) :\n    newtonPrefix ρ A x g (i+1) (x i) + inner ℝ (g i) (y-x i) ≤ newtonPrefix ρ A x g (i+1) y\n\ntheorem newton_step_growth {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hv : Convex ℝ V) {ρ : ℝ} (hρ : 0 < ρ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T)\n    (i : ℕ) (hi : i < T) (y : EuclideanSpace ℝ ι) (hy : y ∈ V) :\n    newtonPrefix ρ A x g (i+1) (x i) + inner ℝ (g i) (y-x i) +\n      1/2 * matrixNorm (newtonMatrix ρ A (i+1)) (y-x i)^2 ≤ newtonPrefix ρ A x g (i+1) y\n\ntheorem newton_stability {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hv : Convex ℝ V) {ρ : ℝ} (hρ : 0 < ρ)\n    (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hA : ∀ i < T, (A i).PosSemidef) (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T)\n    (i : ℕ) (hi : i < T) (y : EuclideanSpace ℝ ι) (hy : y ∈ V) :\n    newtonPrefix ρ A x g i (x i) - newtonPrefix ρ A x g (i+1) y + newtonLoss A x g i (x i) ≤\n      1/2 * matrixNorm (newtonMatrix ρ A (i+1))⁻¹ (g i)^2",
+  "correspondence": "The test point must belong to the feasible set. It need not minimize the next objective."
+}

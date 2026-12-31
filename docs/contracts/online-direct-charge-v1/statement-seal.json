@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A two-round test of Remark 7.28 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Compare with zero on the interval from −1 to 5/4. Use the penalty z²/8, first loss ((z−1)⁴+z²)/8−z/2 and second loss z+(z−1)²/8. Select seven eighths for the first loss at zero and one quarter otherwise.",
+    "Each selected coefficient is legal at its own center for every feasible target. Suppose an extension allowed every such selection when minimizing the original losses."
+  ],
+  "representation": [
+    "Remark 7.28 proposes an extension without specifying a selection rule. This calculation only rules out unrestricted reuse of pointwise choices on the original-loss path.",
+    "The estimate for centered models remains valid in the same example that defeats unrestricted reuse on the original losses."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.direct_pair_regret": {
+      "header": "theorem direct_pair_regret :\n    comparatorRegret quarticPair Nat.cast 0 2 = 7/8",
+      "sha256": "8ae3296b01304555d9b250656cf4fdec9d327b5333d03444705abaaa23d5c167"
+    },
+    "BanditRL.OnlineLearning.Leader.direct_pair_charge": {
+      "header": "theorem direct_pair_charge :\n    scalarInverseCharge (1/4) (fun i => quarticLocal i i) (fun i => quarticFeedback i i) 2 = 80/99",
+      "sha256": "c46e1f7e73995a4966657569b5c5c7ca59ba8d0ba88f4578ff53b9c3b0b2d4dd"
+    },
+    "BanditRL.OnlineLearning.Leader.direct_pair_obstruction": {
+      "header": "theorem direct_pair_obstruction :\n    let V := Set.Icc (-1:ℝ) (5/4)\n    let ψ := fun z : ℝ => z^2/8\n    let x := (Nat.cast : ℕ → ℝ)\n    V.Nonempty ∧ IsClosed V ∧ Convex ℝ V ∧ 0 ∈ V ∧\n    IsLeast (ψ '' V) (ψ 0) ∧\n    play V (fun _ => ψ) (fun i z => (quarticPair i z : EReal)) x 2 ∧\n    (∀ i < 2, SourceProper (fun z => (quarticPair i z : EReal)) ∧ ∀ p ∈ V,\n      quarticFeedback i p ∈ SourceSubdifferential (fun z => (quarticPair i z : EReal)) p ∧\n      0 < quarticLocal i p ∧ ∀ y ∈ V,\n        quarticPair i p + quarticFeedback i p * (y-p) + quarticLocal i p / 2 * (p-y)^2 ≤ quarticPair i y) ∧\n    ψ 0 - ψ 0 + scalarInverseCharge (1/4) (fun i => quarticLocal i (x i))\n      (fun i => quarticFeedback i (x i)) 2 < comparatorRegret quarticPair x 0 2",
+      "sha256": "7df7a69e4ebc08583d30461abef16d17c1f45235c96e2b1f518b98d31f5439c3"
+    },
+    "BanditRL.OnlineLearning.Leader.model_pair_check": {
+      "header": "theorem model_pair_check :\n    let x := fun i : ℕ => if i = 0 then (0:ℝ) else 8/9\n    let m : ℕ → ℝ → ℝ := fun i (z : ℝ) => quarticFeedback i (x i) * z + quarticLocal i (x i) / 2 * (x i-z)^2\n    play (Set.Icc (-1:ℝ) (5/4)) (fun _ (z : ℝ) => z^2/8) (fun i z => (m i z : EReal)) x 2 ∧\n    comparatorRegret quarticPair x 0 2 = 62/81 ∧\n    scalarInverseCharge (1/4) (fun i => quarticLocal i (x i)) (fun i => quarticFeedback i (x i)) 2 = 2809/3564 ∧\n    comparatorRegret quarticPair x 0 2 <\n      scalarInverseCharge (1/4) (fun i => quarticLocal i (x i)) (fun i => quarticFeedback i (x i)) 2",
+      "sha256": "13ff9457eeb98ea4dceb71719f060dbffc942cdb563ba4a2641a75e353db098e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDirectCharge.lean": "3346d2e8e4296de810d5bca0994f3c4223174e459b66b6a297995809f6fd9c52"
+  },
+  "blind_packet_sha256": "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f",
+  "packet_digests": [
+    "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f"
+  ],
+  "reviewed_statement": "theorem direct_pair_regret :\n    comparatorRegret quarticPair Nat.cast 0 2 = 7/8\n\ntheorem direct_pair_charge :\n    scalarInverseCharge (1/4) (fun i => quarticLocal i i) (fun i => quarticFeedback i i) 2 = 80/99\n\ntheorem direct_pair_obstruction :\n    let V := Set.Icc (-1:ℝ) (5/4)\n    let ψ := fun z : ℝ => z^2/8\n    let x := (Nat.cast : ℕ → ℝ)\n    V.Nonempty ∧ IsClosed V ∧ Convex ℝ V ∧ 0 ∈ V ∧\n    IsLeast (ψ '' V) (ψ 0) ∧\n    play V (fun _ => ψ) (fun i z => (quarticPair i z : EReal)) x 2 ∧\n    (∀ i < 2, SourceProper (fun z => (quarticPair i z : EReal)) ∧ ∀ p ∈ V,\n      quarticFeedback i p ∈ SourceSubdifferential (fun z => (quarticPair i z : EReal)) p ∧\n      0 < quarticLocal i p ∧ ∀ y ∈ V,\n        quarticPair i p + quarticFeedback i p * (y-p) + quarticLocal i p / 2 * (p-y)^2 ≤ quarticPair i y) ∧\n    ψ 0 - ψ 0 + scalarInverseCharge (1/4) (fun i => quarticLocal i (x i))\n      (fun i => quarticFeedback i (x i)) 2 < comparatorRegret quarticPair x 0 2\n\ntheorem model_pair_check :\n    let x := fun i : ℕ => if i = 0 then (0:ℝ) else 8/9\n    let m : ℕ → ℝ → ℝ := fun i (z : ℝ) => quarticFeedback i (x i) * z + quarticLocal i (x i) / 2 * (x i-z)^2\n    play (Set.Icc (-1:ℝ) (5/4)) (fun _ (z : ℝ) => z^2/8) (fun i z => (m i z : EReal)) x 2 ∧\n    comparatorRegret quarticPair x 0 2 = 62/81 ∧\n    scalarInverseCharge (1/4) (fun i => quarticLocal i (x i)) (fun i => quarticFeedback i (x i)) 2 = 2809/3564 ∧\n    comparatorRegret quarticPair x 0 2 <\n      scalarInverseCharge (1/4) (fun i => quarticLocal i (x i)) (fun i => quarticFeedback i (x i)) 2",
+  "correspondence": "Taking one quarter in both rounds gives the larger charge 5/3 on the original path. This example leaves other selection rules open."
+}

@@ -4716,6 +4716,22 @@ def compact_chapter_route(node: dict[str, Any]) -> dict[str, Any]:
     return {**{k: v for k, v in node.items() if k not in defaults}, "chapter_route": True}
 
 
+def pack_graph_nodes(nodes: list[dict]) -> tuple[list[tuple[str, ...]], list[dict]]:
+    """Share recurring field names within one large indexed slice. Keep IDs and kinds explicit."""
+    if any("values" in node for node in nodes):
+        return [], nodes
+    layouts = [tuple(key for key in node if key not in ("id", "kind")) for node in nodes]
+    # A rare shape is cheaper to keep as an ordinary object.
+    fields = [keys for keys, count in Counter(layouts).items() if len(keys) >= 4 and count >= 8]
+    indices = {keys: index for index, keys in enumerate(fields)}
+    packed = [
+        {"id": node["id"], "kind": node["kind"], "values": [indices[keys], *(node[k] for k in keys)]}
+        if keys in indices else node
+        for node, keys in zip(nodes, layouts, strict=True)
+    ]
+    return fields, packed
+
+
 def indexed_graph_edges(nodes: list[dict], edges: list[dict]) -> list[list]:
     """Encode both endpoints by position in the same slice, preserving edge order."""
     positions = {node["id"]: i for i, node in enumerate(nodes)}
@@ -5223,9 +5239,12 @@ def build_lean_graph(
         target = graph_dir / relative_path
         slice_payload = slice_data(relative_path in {"views/book.json", "views/milestones.json"})
         serialized = encode(slice_payload)
-        if relative_path.startswith("modules/") and len(serialized.encode("utf-8")) >= 1_000_000:
+        if len(serialized.encode("utf-8")) >= 1_000_000:
             slice_payload = slice_data(True)
-            serialized = encode(slice_payload)
+            fields, rows = pack_graph_nodes(sliced_nodes)
+            # Leave slice_payload unpacked for deferred statement references.
+            serialized = encode({**slice_payload, "node_fields": fields, "nodes": rows}
+                                if fields else slice_payload)
         if len(serialized.encode("utf-8")) > 1_200_000:
             statements = {node["id"]: node["statement"] for node in sliced_nodes
                           if node.get("statement")}

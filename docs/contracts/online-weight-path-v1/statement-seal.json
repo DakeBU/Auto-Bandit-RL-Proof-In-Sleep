@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A line test for the proof on printed page 124, printed p. 124 / PDF p. 136",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=136"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Choose two feasible points in a real finite-dimensional inner product space. Keep the direction from the first point to the second fixed while the parameter runs from zero to one.",
+    "Combining two points of one chord gives the point at the combined parameter. The converse uses the endpoints of the parameter interval."
+  ],
+  "representation": [
+    "Differentiation is in the ambient space. A chord supplies just one direction at each of its points.",
+    "A Hessian quadratic form depends on the length of the chosen displacement."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.weight_path_mem": {
+      "header": "theorem weight_path_mem {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {x y : E} (hx : x ∈ V) (hy : y ∈ V)\n    {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : weightPath x y t ∈ V",
+      "sha256": "dc2cf5f33260bdba6f9f42d39e005cec21070df25c1011db642740863c97c409"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.concave_on_paths": {
+      "header": "theorem concave_on_paths {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) (g : E → ℝ) :\n    ConcaveOn ℝ V g ↔ ∀ x ∈ V, ∀ y ∈ V,\n      ConcaveOn ℝ (Icc (0:ℝ) 1) (g ∘ weightPath x y)",
+      "sha256": "8494d5a2454b562f5aa5330388c0c47271c5ef72361b9a5efaea7acd0fca8afd"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.weight_slope_deriv": {
+      "header": "theorem weight_slope_deriv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {f : E → ℝ} {x y : E} {t : ℝ}\n    (hd : DifferentiableAt ℝ f (weightPath x y t)) :\n    HasDerivAt (f ∘ weightPath x y) (weightSlope f x y t) t",
+      "sha256": "1aa051d219f18786c9be3b92a5d779216f3c2e6a8389324d391e564f5c0925f6"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.weight_bend_deriv": {
+      "header": "theorem weight_bend_deriv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {f : E → ℝ} {x y : E} {t : ℝ}\n    (hg : DifferentiableAt ℝ (gradient f) (weightPath x y t)) :\n    HasDerivAt (weightSlope f x y) (weightBend f x y t) t",
+      "sha256": "86dc8a475fac847baed232d7c31fb21f31a2212d8309a5fd9fff3feee5f2bc95"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWeightPath.lean": "9ca89a1c7d24db279049a5babff58e0dc0bec5214ad16ecf1b84799b0c1c7b89"
+  },
+  "blind_packet_sha256": "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9",
+  "packet_digests": [
+    "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9"
+  ],
+  "reviewed_statement": "theorem weight_path_mem {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {x y : E} (hx : x ∈ V) (hy : y ∈ V)\n    {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : weightPath x y t ∈ V\n\ntheorem concave_on_paths {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) (g : E → ℝ) :\n    ConcaveOn ℝ V g ↔ ∀ x ∈ V, ∀ y ∈ V,\n      ConcaveOn ℝ (Icc (0:ℝ) 1) (g ∘ weightPath x y)\n\ntheorem weight_slope_deriv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {f : E → ℝ} {x y : E} {t : ℝ}\n    (hd : DifferentiableAt ℝ f (weightPath x y t)) :\n    HasDerivAt (f ∘ weightPath x y) (weightSlope f x y t) t\n\ntheorem weight_bend_deriv {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {f : E → ℝ} {x y : E} {t : ℝ}\n    (hg : DifferentiableAt ℝ (gradient f) (weightPath x y t)) :\n    HasDerivAt (weightSlope f x y) (weightBend f x y t) t",
+  "correspondence": "A chord with identical endpoints has zero velocity. Both directional quantities then vanish."
+}

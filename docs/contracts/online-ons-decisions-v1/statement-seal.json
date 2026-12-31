@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.6 and Equation (7.12) on printed page 122, printed p. 122 / PDF p. 134",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=134"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a nonempty closed convex set V and positive parameters ρ and μ. The initial penalty is ρ times the squared Euclidean norm divided by two. Index predictions from zero. Here ρ denotes the book’s λ.",
+    "Equality of the directional models and the matrix models gives equality of the finite prefix objectives."
+  ],
+  "representation": [
+    "These identities establish the prediction rule. A regret bound needs the separate directional condition on the losses.",
+    "The matrix changes with feedback. Reconstructing each objective in order prevents a one-round shift."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.ons_objective": {
+      "header": "theorem ons_objective {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) {μ : ℝ} (hμ : 0 < μ) (x g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) :\n    onsPrefix ρ μ x g t = newtonPrefix ρ (fun i => onsIncrement μ (g i)) x g t",
+      "sha256": "6ecab6e3360b775323532a3631403e7741f0bc89d65f209aea560e43437dab2c"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_play": {
+      "header": "theorem ons_play {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (ρ : ℝ) {μ : ℝ} (hμ : 0 < μ)\n    (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    onsDecisions V ρ μ x g T ↔ play V (fun _ => newtonPenalty ρ)\n      (fun i z => (newtonLoss (fun i => onsIncrement μ (g i)) x g i z : EReal)) x T",
+      "sha256": "d6527fbf24860557ba27479aaa7c000ffa0db38c8586f1b6e8b2b85eb6792802"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_argmin": {
+      "header": "theorem ons_argmin {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (x g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) :\n    ∃! z, z ∈ V ∧ IsMinOn (onsPrefix ρ μ x g t) V z",
+      "sha256": "3e1054a73ccea11adb5778c9885969afdbf64deee57fb76cd73e2cc3c37e000c"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_causal": {
+      "header": "theorem ons_causal {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) {μ : ℝ} (hμ : 0 < μ) (x g y k : ℕ → EuclideanSpace ℝ ι) (t : ℕ)\n    (he : ∀ i < t, x i = y i ∧ g i = k i) :\n    onsPrefix ρ μ x g t = onsPrefix ρ μ y k t",
+      "sha256": "bc9d1e03fb64aace422ab7c7ef389d8768e169d4578d6c0b2ac50dcac8ce469e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineONSDecisions.lean": "69535fd2e7cc54a2d9bb5dc55eda58a80a3104b820f2e92315a7ed59a24cd128"
+  },
+  "blind_packet_sha256": "e40185ad42ae3a8c4f9752dd5cb2c13391d4d44b09223a4727eb5f6a06756d6f",
+  "packet_digests": [
+    "e40185ad42ae3a8c4f9752dd5cb2c13391d4d44b09223a4727eb5f6a06756d6f"
+  ],
+  "reviewed_statement": "theorem ons_objective {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) {μ : ℝ} (hμ : 0 < μ) (x g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) :\n    onsPrefix ρ μ x g t = newtonPrefix ρ (fun i => onsIncrement μ (g i)) x g t\n\ntheorem ons_play {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (ρ : ℝ) {μ : ℝ} (hμ : 0 < μ)\n    (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ) :\n    onsDecisions V ρ μ x g T ↔ play V (fun _ => newtonPenalty ρ)\n      (fun i z => (newtonLoss (fun i => onsIncrement μ (g i)) x g i z : EReal)) x T\n\ntheorem ons_argmin {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (x g : ℕ → EuclideanSpace ℝ ι) (t : ℕ) :\n    ∃! z, z ∈ V ∧ IsMinOn (onsPrefix ρ μ x g t) V z\n\ntheorem ons_causal {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) {μ : ℝ} (hμ : 0 < μ) (x g y k : ℕ → EuclideanSpace ℝ ι) (t : ℕ)\n    (he : ∀ i < t, x i = y i ∧ g i = k i) :\n    onsPrefix ρ μ x g t = onsPrefix ρ μ y k t",
+  "correspondence": "An empty history still requires minimizing the penalty on V. The origin can be infeasible."
+}

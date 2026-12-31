@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.5 and the comparison after (7.9), printed page 120, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a finite dimensional real inner product space and zero penalties. Actual losses have the stated curvature on V. The learner uses the supporting functionals it selected at the points it played.",
+    "Every regret fraction needs positive total curvature through its round."
+  ],
+  "representation": [
+    "Finiteness on V follows from the actual curvature predicate in the regret result. An extended-real support inequality alone can also hold at an infinite value.",
+    "The support is the one selected at the corresponding play."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.quad_generate": {
+      "header": "theorem quad_generate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain E) (ℓ : ℕ → E → EReal) (μ : ℕ → ℝ) (T : ℕ)\n    (hs : ∀ i < T, ∀ y ∈ V.carrier, ∃ L : E →L[ℝ] ℝ,\n      ∀ z, ℓ i y + (L (z-y) : EReal) ≤ ℓ i z)\n    (hp : ∀ i < T, 0 < i → 0 < ∑ j ∈ range i, μ j) {p : E} (hx : p ∈ V.carrier) :\n    ∃ x g, x 0 = p ∧ quadTrace V.carrier 0 ℓ μ x g T",
+      "sha256": "ac253cd827ddb010205c40c495f494ab76f49dd88de93a60d4689580afa46b37"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_family": {
+      "header": "theorem quad_family {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hv : Convex ℝ V) (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (T : ℕ)\n    (hm : ∀ i < T, 0 ≤ μ i) : curvedLosses V (quadLoss μ x g) μ T",
+      "sha256": "1c43b41636de9763fc85e8322e0c71c9488e70ce421c04730a2c99a76abbe830"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_regret": {
+      "header": "theorem quad_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {x : ℕ → E}\n    {g : ℕ → E →L[ℝ] ℝ} {T : ℕ} (hv : Convex ℝ V) (ht : quadTrace V 0 ℓ μ x g T)\n    (hc : ∀ i < T, normCurvature (fun z => ‖z‖) (ℓ i) V (μ i))\n    (hp : ∀ i < T, 0 < ∑ j ∈ range (i+1), μ j) {u : E} (hu : u ∈ V) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      1/2 * ∑ i ∈ range T, ‖g i‖^2 / (∑ j ∈ range (i+1), μ j)",
+      "sha256": "f17551544b50081f07727879e2f87769f64470876ecf7dfd390c61151b2fef1d"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_empty_penalty": {
+      "header": "theorem quad_empty_penalty (μ : ℕ → ℝ) (x : ℕ → ℝ) (g : ℕ → ℝ →L[ℝ] ℝ) :\n    choices Set.univ (fun _ z => z) (quadLoss μ x g) 0 = ∅",
+      "sha256": "b678e18836b8459dd9eca3e8017014260e2bd1ff27a2634a0e4edcb57cc4caac"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineQuadraticLeader.lean": "16a2b9dd20285c3d6442f2ffeaa2858ba9ebc7067d773df7e49d9c67ac43e35f"
+  },
+  "blind_packet_sha256": "0678d8650449ce7a29e09ce6977227ae5a60f740b319626cedd51e23ed9fb80e",
+  "packet_digests": [
+    "0678d8650449ce7a29e09ce6977227ae5a60f740b319626cedd51e23ed9fb80e"
+  ],
+  "reviewed_statement": "theorem quad_generate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain E) (ℓ : ℕ → E → EReal) (μ : ℕ → ℝ) (T : ℕ)\n    (hs : ∀ i < T, ∀ y ∈ V.carrier, ∃ L : E →L[ℝ] ℝ,\n      ∀ z, ℓ i y + (L (z-y) : EReal) ≤ ℓ i z)\n    (hp : ∀ i < T, 0 < i → 0 < ∑ j ∈ range i, μ j) {p : E} (hx : p ∈ V.carrier) :\n    ∃ x g, x 0 = p ∧ quadTrace V.carrier 0 ℓ μ x g T\n\ntheorem quad_family {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hv : Convex ℝ V) (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (T : ℕ)\n    (hm : ∀ i < T, 0 ≤ μ i) : curvedLosses V (quadLoss μ x g) μ T\n\ntheorem quad_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {x : ℕ → E}\n    {g : ℕ → E →L[ℝ] ℝ} {T : ℕ} (hv : Convex ℝ V) (ht : quadTrace V 0 ℓ μ x g T)\n    (hc : ∀ i < T, normCurvature (fun z => ‖z‖) (ℓ i) V (μ i))\n    (hp : ∀ i < T, 0 < ∑ j ∈ range (i+1), μ j) {u : E} (hu : u ∈ V) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      1/2 * ∑ i ∈ range T, ‖g i‖^2 / (∑ j ∈ range (i+1), μ j)\n\ntheorem quad_empty_penalty (μ : ℕ → ℝ) (x : ℕ → ℝ) (g : ℕ → ℝ →L[ℝ] ℝ) :\n    choices Set.univ (fun _ z => z) (quadLoss μ x g) 0 = ∅",
+  "correspondence": "A valid alternative support can produce an invalid estimate if substituted after play."
+}

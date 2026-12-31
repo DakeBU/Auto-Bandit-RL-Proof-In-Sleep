@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.11) on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A rule at each round returns a slope and a positive semidefinite matrix at a feasible point. A positive quadratic penalty starts the process on a nonempty closed convex set in finite dimensional Euclidean space.",
+    "Take two histories that agree strictly before t. Their penalties are identical and each term of the prefix sum agrees."
+  ],
+  "representation": [
+    "Trajectory existence for supplied rules does not certify a local quadratic lower bound for arbitrary original losses.",
+    "Only the finite prefix is constrained. The tail of the sequence plays no role."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.newton_causal": {
+      "header": "theorem newton_causal {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) (A B : ℕ → Matrix ι ι ℝ) (x g y h : ℕ → EuclideanSpace ℝ ι) (t : ℕ)\n    (he : ∀ i < t, A i = B i ∧ x i = y i ∧ g i = h i) :\n    newtonPrefix ρ A x g t = newtonPrefix ρ B y h t",
+      "sha256": "3bbe179e8900b9bab7ea34d1d49753d2da573510aca1dc5d97a5a9f8463188e1"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_append": {
+      "header": "theorem newton_append {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (ρ : ℝ)\n    (C : ℕ → EuclideanSpace ℝ ι → Matrix ι ι ℝ) (G : ℕ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)\n    (x : ℕ → EuclideanSpace ℝ ι) (t : ℕ)\n    (ht : play V (fun _ => newtonPenalty ρ)\n      (fun i z => (matrixModel (C i (x i)) (x i) (G i (x i)) z : EReal)) x t)\n    (p : EuclideanSpace ℝ ι) (hp : p ∈ V)\n    (hm : IsMinOn (newtonPrefix ρ (fun i => C i (x i)) x (fun i => G i (x i)) t) V p) :\n    let y := Function.update x t p\n    play V (fun _ => newtonPenalty ρ)\n      (fun i z => (matrixModel (C i (y i)) (y i) (G i (y i)) z : EReal)) y (t+1)",
+      "sha256": "9931b7dc77dfae66401288dc689e5d574d581945f0d73c26a14bd2ff101d523d"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_generate": {
+      "header": "theorem newton_generate {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ)\n    (C : ℕ → EuclideanSpace ℝ ι → Matrix ι ι ℝ) (G : ℕ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)\n    (T : ℕ) (hC : ∀ i < T, ∀ z ∈ V, (C i z).PosSemidef) :\n    ∃ x, play V (fun _ => newtonPenalty ρ)\n      (fun i z => (matrixModel (C i (x i)) (x i) (G i (x i)) z : EReal)) x T",
+      "sha256": "190c6b80c226d07229b5c0bc17d4ecdc9596cf609c6c5c746959f77ff27b1ee1"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_initial": {
+      "header": "theorem newton_initial {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ (0 < T → newtonPenalty ρ (x 0) = b)",
+      "sha256": "b6d1926db8b8cb6ab455f2e1893ac066312d5bd157b72742996bcfc94a20ad95"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNewtonPath.lean": "aa981127be0c2b00282e6b43125257c109b7953b568ca890181d705410171001"
+  },
+  "blind_packet_sha256": "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d",
+  "packet_digests": [
+    "427e02d92da3448bdc2d1687476c76538a5c2fb5acbb1a15bf46fb860cf75a3d"
+  ],
+  "reviewed_statement": "theorem newton_causal {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) (A B : ℕ → Matrix ι ι ℝ) (x g y h : ℕ → EuclideanSpace ℝ ι) (t : ℕ)\n    (he : ∀ i < t, A i = B i ∧ x i = y i ∧ g i = h i) :\n    newtonPrefix ρ A x g t = newtonPrefix ρ B y h t\n\ntheorem newton_append {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (ρ : ℝ)\n    (C : ℕ → EuclideanSpace ℝ ι → Matrix ι ι ℝ) (G : ℕ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)\n    (x : ℕ → EuclideanSpace ℝ ι) (t : ℕ)\n    (ht : play V (fun _ => newtonPenalty ρ)\n      (fun i z => (matrixModel (C i (x i)) (x i) (G i (x i)) z : EReal)) x t)\n    (p : EuclideanSpace ℝ ι) (hp : p ∈ V)\n    (hm : IsMinOn (newtonPrefix ρ (fun i => C i (x i)) x (fun i => G i (x i)) t) V p) :\n    let y := Function.update x t p\n    play V (fun _ => newtonPenalty ρ)\n      (fun i z => (matrixModel (C i (y i)) (y i) (G i (y i)) z : EReal)) y (t+1)\n\ntheorem newton_generate {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ)\n    (C : ℕ → EuclideanSpace ℝ ι → Matrix ι ι ℝ) (G : ℕ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)\n    (T : ℕ) (hC : ∀ i < T, ∀ z ∈ V, (C i z).PosSemidef) :\n    ∃ x, play V (fun _ => newtonPenalty ρ)\n      (fun i z => (matrixModel (C i (x i)) (x i) (G i (x i)) z : EReal)) x T\n\ntheorem newton_initial {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hx : play V (fun _ => newtonPenalty ρ) (fun i z => (newtonLoss A x g i z : EReal)) x T) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ (0 < T → newtonPenalty ρ (x 0) = b)",
+  "correspondence": "When there are no decisions the minimum still exists. A sequence entry at index zero is then unconstrained."
+}

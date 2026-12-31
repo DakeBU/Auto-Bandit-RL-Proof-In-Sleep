@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.40, the truncated dual penalty, printed p. 93 / PDF p. 105",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=105"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "In a finite dimensional real inner product space let p be a norm and B the dual norm of g. Write M for B squared minus the square of the positive part of B minus c, divided by twice a.",
+    "The printed formula assumes positive a and c."
+  ],
+  "representation": [
+    "The local application takes the displacement and divergence estimates as inputs. The mirror update must supply them.",
+    "The application distinguishes the error from the adjusted vector."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.truncated_dual_penalty": {
+      "header": "theorem truncated_dual_penalty {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (g : E)\n    (a c : ℝ) (ha : 0 < a) (hc : 0 < c) :\n    sSup ((fun v : E => inner ℝ g v - a / 2 * p v ^ 2) '' {v | p v ≤ c / a}) =\n      (dualSize p g ^ 2 - max (dualSize p g - c) 0 ^ 2) / (2 * a) ∧\n    (dualSize p g ^ 2 - max (dualSize p g - c) 0 ^ 2) / (2 * a) ≤\n      dualSize p g / (2 * a) * min (dualSize p g) (2 * c)",
+      "sha256": "17189591ca3d4c1b2276c6f24e6c155974af1fb3280ab20565694bf31b1e40a9"
+    },
+    "BanditRL.OnlineConvex.prediction_charge": {
+      "header": "theorem prediction_charge {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (g : E)\n    (h v : E) (η μ D : ℝ) (hη : 0 < η) (hm : 0 < μ)\n    (hv : p v ≤ η / μ * dualSize p h) (hD : μ / 2 * p v ^ 2 ≤ D) :\n    inner ℝ g v - 1 / η * D ≤\n      η * (dualSize p g ^ 2 - max (dualSize p g - dualSize p h) 0 ^ 2) / (2 * μ) ∧\n    η * (dualSize p g ^ 2 - max (dualSize p g - dualSize p h) 0 ^ 2) / (2 * μ) ≤\n      η * dualSize p g * min (dualSize p g) (2 * dualSize p h) / (2 * μ)",
+      "sha256": "7a45a60ddc198c2dea681d46755af7e8cd09bb2d5a6921c2359ada76e2beaf2e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTruncatedPenalty.lean": "7d6df16a35a64127073613df1512fb81024a58e8c8fa3d670632d61603fd473a"
+  },
+  "blind_packet_sha256": "951c3be99292231ab2d3f6e290a5d62feb31690f77fab88fbb0d87158cc93b94",
+  "packet_digests": [
+    "951c3be99292231ab2d3f6e290a5d62feb31690f77fab88fbb0d87158cc93b94"
+  ],
+  "reviewed_statement": "theorem truncated_dual_penalty {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (g : E)\n    (a c : ℝ) (ha : 0 < a) (hc : 0 < c) :\n    sSup ((fun v : E => inner ℝ g v - a / 2 * p v ^ 2) '' {v | p v ≤ c / a}) =\n      (dualSize p g ^ 2 - max (dualSize p g - c) 0 ^ 2) / (2 * a) ∧\n    (dualSize p g ^ 2 - max (dualSize p g - c) 0 ^ 2) / (2 * a) ≤\n      dualSize p g / (2 * a) * min (dualSize p g) (2 * c)\n\ntheorem prediction_charge {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (g : E)\n    (h v : E) (η μ D : ℝ) (hη : 0 < η) (hm : 0 < μ)\n    (hv : p v ≤ η / μ * dualSize p h) (hD : μ / 2 * p v ^ 2 ≤ D) :\n    inner ℝ g v - 1 / η * D ≤\n      η * (dualSize p g ^ 2 - max (dualSize p g - dualSize p h) 0 ^ 2) / (2 * μ) ∧\n    η * (dualSize p g ^ 2 - max (dualSize p g - dualSize p h) 0 ^ 2) / (2 * μ) ≤\n      η * dualSize p g * min (dualSize p g) (2 * dualSize p h) / (2 * μ)",
+  "correspondence": "The truncated expression retains the gain from a small adjusted vector."
+}

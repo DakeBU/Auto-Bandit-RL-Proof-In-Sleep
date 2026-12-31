@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (6.14) and the single-round identity on page 85, printed p. 85 / PDF p. 97",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=97"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A loss vector assigns one real cost to each expert. The learner picks one expert and compares its payment with that of a fixed expert. A probability vector specifies how to draw the action.",
+    "One loss vector and one comparison index apply to every possible next action at a given history."
+  ],
+  "representation": [
+    "This is an average at a given history. Future loss vectors may still depend on today’s action.",
+    "Linear losses at unit masses select individual costs."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.expert_vertex": {
+      "header": "theorem expert_vertex {d : ℕ} (v : Fin d → ℝ) (j : Fin d) :\n    massSimplexVertex 1 j ∈ nonnegativeMassSimplex d 1 ∧\n    ∑ k, v k * massSimplexVertex 1 j k = v j",
+      "sha256": "27fa79abfbade2e8eb0fa10259c284cca3d03cb2369ca051430dddf9cdf34bbc"
+    },
+    "BanditRL.OnlineExperts.expert_vertex_regret": {
+      "header": "theorem expert_vertex_regret {d : ℕ} (g : ℕ → Fin d → ℝ) (a : ℕ → Fin d) (i : Fin d) (T : ℕ) :\n    comparatorRegret (fun t v => ∑ k, g t k * v k)\n      (fun t => massSimplexVertex 1 (a t)) (massSimplexVertex 1 i) T =\n    ∑ t ∈ range T, (g t (a t) - g t i)",
+      "sha256": "bf0e29a460ef87e9fd07a54f3e592b92a64e2a6309a1489f0015b865779d6f41"
+    },
+    "BanditRL.OnlineExperts.expert_average": {
+      "header": "theorem expert_average {d : ℕ} {p : Fin d → ℝ} (hp : p ∈ nonnegativeMassSimplex d 1)\n    (v : Fin d → ℝ) (i : Fin d) :\n    (∑ j, p j * (v j - v i)) = (∑ j, v j * p j) - v i",
+      "sha256": "a4e8d4452871da032e5ee3a82cd43e354f60bd752ad955b9d3e4838664f8d63b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExpertVertex.lean": "a669cbdabf933f364f6e793f18e9d278ab7f36c2530e12706c2f385dd13f4244"
+  },
+  "blind_packet_sha256": "2af5c35cb51436168b23b4cdeb3c2fe5cf411133e51fc81f0e69db3aca0a91a7",
+  "packet_digests": [
+    "2af5c35cb51436168b23b4cdeb3c2fe5cf411133e51fc81f0e69db3aca0a91a7"
+  ],
+  "reviewed_statement": "theorem expert_vertex {d : ℕ} (v : Fin d → ℝ) (j : Fin d) :\n    massSimplexVertex 1 j ∈ nonnegativeMassSimplex d 1 ∧\n    ∑ k, v k * massSimplexVertex 1 j k = v j\n\ntheorem expert_vertex_regret {d : ℕ} (g : ℕ → Fin d → ℝ) (a : ℕ → Fin d) (i : Fin d) (T : ℕ) :\n    comparatorRegret (fun t v => ∑ k, g t k * v k)\n      (fun t => massSimplexVertex 1 (a t)) (massSimplexVertex 1 i) T =\n    ∑ t ∈ range T, (g t (a t) - g t i)\n\ntheorem expert_average {d : ℕ} {p : Fin d → ℝ} (hp : p ∈ nonnegativeMassSimplex d 1)\n    (v : Fin d → ℝ) (i : Fin d) :\n    (∑ j, p j * (v j - v i)) = (∑ j, v j * p j) - v i",
+  "correspondence": "The regret formula restates (6.14). The vertex and averaging identities support the argument."
+}

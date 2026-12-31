@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-EPISODE-CHARGES-20261230",
+  "route": "reinforcement-learning/chapter-6/episode-charges",
+  "frontier_cell": "rl-episode-charges",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The direct and future costs on printed page 83, printed p. 83 / PDF p. 95",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95"
+  },
+  "target": "Combine the local charge bounds and the episode decomposition to control policy regret.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/EpisodeCharges.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.charge_total",
+    "BanditRLProof.RL.TabularExploration.charge_budget",
+    "BanditRLProof.RL.TabularExploration.optimal_charge",
+    "BanditRLProof.RL.TabularExploration.refined_episode"
+  ],
+  "source_assumptions": [
+    "For one episode fix the initial state and the policy maximizing the raw planning scores. The optimal return and the return of that policy are both evaluated in the true model. The planner uses observed rows and bonuses. Write u for one plus the reciprocal of H and w at date j for the jth power of u minus one.",
+    "Both estimates use the same planning rows."
+  ],
+  "representation": [
+    "At every date and pair, including those with no visits, the uniform bound controls every function with values between zero and H. Its absolute transition error is at most its true mean divided by H plus the remainder. The fixed optimal estimate is needed only at positive counts.",
+    "Compare the true optimum and the policy return through the planned value."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the one-step gap recursion with the geometric coefficient from page 83. Average under the same policy and true transitions, sum the differences and add back the direct costs."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.optimal_charge",
+      "BanditRLProof.RL.TabularExploration.gap_iteration",
+      "BanditRLProof.RL.TabularExploration.refined_charge",
+      "BanditRLProof.RL.TabularExploration.charge_budget"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.charge_total",
+      "BanditRLProof.RL.TabularExploration.charge_budget",
+      "BanditRLProof.RL.TabularExploration.optimal_charge",
+      "BanditRLProof.RL.TabularExploration.refined_episode",
+      "BanditRLProof.RL.TabularExploration.refinedCost"
+    ],
+    "known_consumers": [
+      "Tests.EpisodeChargesCanary.charges_empty",
+      "Tests.EpisodeChargesCanary.charges_interior",
+      "Tests.EpisodeChargesCanary.budget_initial",
+      "Tests.EpisodeChargesCanary.budget_interior",
+      "Tests.EpisodeChargesCanary.loss_initial",
+      "Tests.EpisodeChargesCanary.loss_interior",
+      "Tests.EpisodeChargesCanary.policy_initial",
+      "Tests.EpisodeChargesCanary.policy_interior"
+    ],
+    "planned_consumers": [
+      "Specialize the remainder to the logarithmic bound."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The direct costs and extra costs have the same underlying law."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-episode-charges",
+    "blind_decoder": "The independent reading distinguished the state law from the state and action law, retained the signed model charge and recovered the quantifiers on the fallback rows. Packet SHA256 values 3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649",
+    "source_reviewer": "The geometric series gives exactly the coefficient obtained by exchanging sums in the book. The endpoint cancellations and the bound by e require no extra independence assumption.",
+    "remaining_semantic_delta": "At every date and pair, including those with no visits, the uniform bound controls every function with values between zero and H. Its absolute transition error is at most its true mean divided by H plus the remainder. The fixed optimal estimate is needed only at positive counts. Compare the true optimum and the policy return through the planned value."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A later cost enters the expected gap at several earlier dates. Counting its full contribution keeps the constant independent of the horizon.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.charge_total",
+      "BanditRLProof.RL.TabularExploration.charge_budget",
+      "BanditRLProof.RL.TabularExploration.optimal_charge",
+      "BanditRLProof.RL.TabularExploration.refined_episode"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does the gap bound control policy regret?",
+    "banditrlwiki": "no-change-with-reason: Prove the geometric coefficient after reversing the order of summation and telescope along the same policy. This gives the true occupancy bound with the printed factor e under both events.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The example verifies a general recursion.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.EpisodeCharges",
+      "python -B -m unittest tools.test_book_registry",
+      "Which value is subtracted in policy regret and which value is subtracted in the optimistic gap?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/EpisodeCharges.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-episode-charges:3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649"
+      ],
+      "expected_information_gain": "Combine the local charge bounds and the episode decomposition to control policy regret.",
+      "shared_verified_context_digest": "3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the fixed optimal estimate and stochastic fallback rows.",
+      "selection_reason": "The direct costs and extra costs have the same underlying law."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The direct and future costs on printed page 83",
+        "The episode decomposition",
+        "The two error estimates"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.charge_total",
+        "BanditRLProof.RL.TabularExploration.charge_budget",
+        "BanditRLProof.RL.TabularExploration.optimal_charge",
+        "BanditRLProof.RL.TabularExploration.refined_episode"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.6 and Equation (7.12) on printed page 122, printed p. 122 / PDF p. 134",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=134"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For Equation (7.12), use a proper extended real loss f with a global supporting slope at every feasible point. Fix μ positive. A slope at x must support the loss against every point of the whole space.",
+    "For each fixed center and support the model difference is the right side of the displayed inequality. The matrix lower bound tests the same targets."
+  ],
+  "representation": [
+    "The raw real inequality alone does not assert that supports exist. Existence is a separate hypothesis in the source interpretation.",
+    "A restriction on the feasible centers can be essential even when the supporting line is valid globally."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.ons_gap": {
+      "header": "theorem ons_gap {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 ≤ μ) (x g u : EuclideanSpace ℝ ι) :\n    matrixModel (onsIncrement μ g) x g x - matrixModel (onsIncrement μ g) x g u =\n      inner ℝ g (x-u) - μ / 2 * (inner ℝ g (x-u))^2",
+      "sha256": "d513b0e5db0408d104f952cd99d23bff53ee334e6977fc8b50f04a2cfb774d75"
+    },
+    "BanditRL.OnlineLearning.Leader.equation_7_12": {
+      "header": "theorem equation_7_12 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    (hf : SourceProper f) (hs : ∀ y ∈ V, (SourceSubdifferential f y).Nonempty)\n    {μ : ℝ} (hμ : 0 < μ) :\n    directionalGrowth V f μ ↔\n      ∀ x ∈ V, ∀ g ∈ SourceSubdifferential f x, matrixLower V f x g (onsIncrement μ g)",
+      "sha256": "2017cf22c347e189d99379d9470db6fa4de7b73b8a1194fa60cba2946170d98e"
+    },
+    "BanditRL.OnlineLearning.Leader.directional_smaller": {
+      "header": "theorem directional_smaller {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    {μ ν : ℝ} (hg : directionalGrowth V f μ) (hle : ν ≤ μ) :\n    directionalGrowth V f ν",
+      "sha256": "ac3e58be604220b3d59f79702d16d84e63307e4c7438d7cc6d7a6f892ddfab7b"
+    },
+    "BanditRL.OnlineLearning.Leader.directional_pair": {
+      "header": "theorem directional_pair {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    {μ : ℝ} (hl : directionalGrowth V f μ) (x u g k : EuclideanSpace ℝ ι)\n    (hx : x ∈ V) (hu : u ∈ V) (hg : g ∈ SourceSubdifferential f x)\n    (hk : k ∈ SourceSubdifferential f u) :\n    μ / 2 * ((inner ℝ g (x-u))^2 + (inner ℝ k (x-u))^2) ≤ inner ℝ (g-k) (x-u)",
+      "sha256": "9993c36051abb9a938e7d4a41ef50f77e027df598278c206c5e105c41618fb9c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineONSCurvature.lean": "5bdfdc5262317f1ef1b84042cfb48ddfa114debefac7ecb2aacb7fb9fd6cf2a9"
+  },
+  "blind_packet_sha256": "e40185ad42ae3a8c4f9752dd5cb2c13391d4d44b09223a4727eb5f6a06756d6f",
+  "packet_digests": [
+    "e40185ad42ae3a8c4f9752dd5cb2c13391d4d44b09223a4727eb5f6a06756d6f"
+  ],
+  "reviewed_statement": "theorem ons_gap {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 ≤ μ) (x g u : EuclideanSpace ℝ ι) :\n    matrixModel (onsIncrement μ g) x g x - matrixModel (onsIncrement μ g) x g u =\n      inner ℝ g (x-u) - μ / 2 * (inner ℝ g (x-u))^2\n\ntheorem equation_7_12 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    (hf : SourceProper f) (hs : ∀ y ∈ V, (SourceSubdifferential f y).Nonempty)\n    {μ : ℝ} (hμ : 0 < μ) :\n    directionalGrowth V f μ ↔\n      ∀ x ∈ V, ∀ g ∈ SourceSubdifferential f x, matrixLower V f x g (onsIncrement μ g)\n\ntheorem directional_smaller {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    {μ ν : ℝ} (hg : directionalGrowth V f μ) (hle : ν ≤ μ) :\n    directionalGrowth V f ν\n\ntheorem directional_pair {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    {μ : ℝ} (hl : directionalGrowth V f μ) (x u g k : EuclideanSpace ℝ ι)\n    (hx : x ∈ V) (hu : u ∈ V) (hg : g ∈ SourceSubdifferential f x)\n    (hk : k ∈ SourceSubdifferential f u) :\n    μ / 2 * ((inner ℝ g (x-u))^2 + (inner ℝ k (x-u))^2) ≤ inner ℝ (g-k) (x-u)",
+  "correspondence": "Without properness and available supports, the real conversion of an infinite value cannot be used as the original loss."
+}

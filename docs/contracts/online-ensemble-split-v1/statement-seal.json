@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The proof of Theorem 6.37 on printed page 90, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At time t the controller mixes the actions. A vector at that mixture is used in both linear comparisons. Fix an expert j and a comparator u.",
+    "The linear split is algebraic. The comparison to actual loss requires global supports at the mixtures and finite loss values."
+  ],
+  "representation": [
+    "The comparison for the actual losses requires finite values everywhere in each round and a global supporting vector at each mixture. Constructing the trajectories and bounding their rates are separate steps.",
+    "All time sums begin at zero. The same expert index is used for the entire horizon."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.ensemble_split": {
+      "header": "theorem ensemble_split {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d T : ℕ}\n    (x : ℕ → E) (y : ℕ → Fin d → E) (g : ℕ → E) (j : Fin d) (u : E) :\n    (∑ t ∈ range T, inner ℝ (g t) (x t - u)) =\n      (∑ t ∈ range T, inner ℝ (g t) (x t - y t j)) +\n      (∑ t ∈ range T, inner ℝ (g t) (y t j - u))",
+      "sha256": "fea552f7e91d8d30df2b6c81779e5bae5ed28eb68ddc87559a3d35bbd861c2c3"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_identity": {
+      "header": "theorem ensemble_identity {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d T : ℕ}\n    (p : ℕ → Fin d → ℝ) (y : ℕ → Fin d → E) (g : ℕ → E) (j : Fin d) (u : E) :\n    (∑ t ∈ range T, inner ℝ (g t) (ensembleMix (p t) (y t) - u)) =\n      (∑ t ∈ range T, ((∑ i, ensembleCharge (g t) (y t) i * p t i) - ensembleCharge (g t) (y t) j)) +\n      (∑ t ∈ range T, inner ℝ (g t) (y t j - u))",
+      "sha256": "67cadaa3bc2ab0edca5bfbcef47d3cace7b8206f8839f017f600045599fe722d"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_transfer": {
+      "header": "theorem ensemble_transfer {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d T : ℕ}\n    (p : ℕ → Fin d → ℝ) (y : ℕ → Fin d → E) (g : ℕ → E)\n    (f : ℕ → E → EReal) (j : Fin d) (u : E)\n    (hf : ∀ t < T, ∀ z, ∃ a : ℝ, f t z = (a : EReal))\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential (f t) (ensembleMix (p t) (y t))) :\n    (∑ t ∈ range T, ((f t (ensembleMix (p t) (y t))).toReal - (f t u).toReal)) ≤\n      (∑ t ∈ range T, ((∑ i, ensembleCharge (g t) (y t) i * p t i) - ensembleCharge (g t) (y t) j)) +\n      (∑ t ∈ range T, inner ℝ (g t) (y t j - u))",
+      "sha256": "8857432e64e122c1c43e89a7a8b3df767a9cd37edb193f7ab4801e3f3e018789"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEnsembleSplit.lean": "59d09dfa990a7ecafeef2092ad3e15dd55109beff00b0cb9648652e567bc394c"
+  },
+  "blind_packet_sha256": "7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240",
+  "packet_digests": [
+    "7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240"
+  ],
+  "reviewed_statement": "theorem ensemble_split {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d T : ℕ}\n    (x : ℕ → E) (y : ℕ → Fin d → E) (g : ℕ → E) (j : Fin d) (u : E) :\n    (∑ t ∈ range T, inner ℝ (g t) (x t - u)) =\n      (∑ t ∈ range T, inner ℝ (g t) (x t - y t j)) +\n      (∑ t ∈ range T, inner ℝ (g t) (y t j - u))\n\ntheorem ensemble_identity {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d T : ℕ}\n    (p : ℕ → Fin d → ℝ) (y : ℕ → Fin d → E) (g : ℕ → E) (j : Fin d) (u : E) :\n    (∑ t ∈ range T, inner ℝ (g t) (ensembleMix (p t) (y t) - u)) =\n      (∑ t ∈ range T, ((∑ i, ensembleCharge (g t) (y t) i * p t i) - ensembleCharge (g t) (y t) j)) +\n      (∑ t ∈ range T, inner ℝ (g t) (y t j - u))\n\ntheorem ensemble_transfer {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d T : ℕ}\n    (p : ℕ → Fin d → ℝ) (y : ℕ → Fin d → E) (g : ℕ → E)\n    (f : ℕ → E → EReal) (j : Fin d) (u : E)\n    (hf : ∀ t < T, ∀ z, ∃ a : ℝ, f t z = (a : EReal))\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential (f t) (ensembleMix (p t) (y t))) :\n    (∑ t ∈ range T, ((f t (ensembleMix (p t) (y t))).toReal - (f t u).toReal)) ≤\n      (∑ t ∈ range T, ((∑ i, ensembleCharge (g t) (y t) i * p t i) - ensembleCharge (g t) (y t) j)) +\n      (∑ t ∈ range T, inner ℝ (g t) (y t j - u))",
+  "correspondence": "Equation (6.16) is restated directly. The controller substitution and the true loss comparison are combined consequences."
+}

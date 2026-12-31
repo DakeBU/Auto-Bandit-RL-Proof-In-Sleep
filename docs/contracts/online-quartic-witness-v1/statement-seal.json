@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A two-round test of Remark 7.28 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the first loss ((z−1)⁴+z²)/8−z/2 and later losses z+(z−1)²/8. Restrict predictions and targets to the interval from −1 to 5/4.",
+    "Select the exceptional value only at the first index and the origin. The starting point for the learner is fixed by the penalty."
+  ],
+  "representation": [
+    "This example tests one explicit selection rule. A different rule can produce a different bound.",
+    "Uniformity over the target leaves the center fixed. Moving that center creates a different condition."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.quartic_origin": {
+      "header": "theorem quartic_origin (y : ℝ) (hy : y ≤ 5/4) :\n    quarticPair 0 0 + quarticFeedback 0 0 * y + (7/8)/2 * y^2 ≤ quarticPair 0 y",
+      "sha256": "809af1ee1a896f6a7fba1c35e4687ee0255da95ce5558f444ec8bf763c37c7f8"
+    },
+    "BanditRL.OnlineLearning.Leader.quartic_selected": {
+      "header": "theorem quartic_selected (i : ℕ) (x : ℝ) :\n    0 < quarticLocal i x ∧ ∀ y ∈ Set.Icc (-1:ℝ) (5/4),\n    quarticPair i x + quarticFeedback i x * (y-x) + quarticLocal i x / 2 * (x-y)^2 ≤ quarticPair i y",
+      "sha256": "175e8102b1c066cd442c8b5b367a8e5083fd1f92e02bc4d5fb5b19d86fca0915"
+    },
+    "BanditRL.OnlineLearning.Leader.quartic_not_uniform": {
+      "header": "theorem quartic_not_uniform :\n    let z : ℝ := 5/4\n    quarticPair 0 z <\n      quarticPair 0 1 + quarticFeedback 0 1 * (z-1) + quarticLocal 0 0 / 2 * (1-z)^2",
+      "sha256": "293340ea606ded8252d1c870755a1e57d6e1eacf0c4300d54bda6e94db039478"
+    },
+    "BanditRL.OnlineLearning.Leader.quartic_initial_cost": {
+      "header": "theorem quartic_initial_cost :\n    IsLeast ((fun z => z^2/8) '' Set.Icc (-1:ℝ) (5/4)) 0",
+      "sha256": "778999ff1b3f69bf3257fa4e6a4d23b62c6341a1f527f4196bb5f76dc38d40b7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineQuarticWitness.lean": "c63c08aac87e010c3fb967f3411bd0fea7e2e0058390f2bb17556986d25ecc0f"
+  },
+  "blind_packet_sha256": "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f",
+  "packet_digests": [
+    "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f"
+  ],
+  "reviewed_statement": "theorem quartic_origin (y : ℝ) (hy : y ≤ 5/4) :\n    quarticPair 0 0 + quarticFeedback 0 0 * y + (7/8)/2 * y^2 ≤ quarticPair 0 y\n\ntheorem quartic_selected (i : ℕ) (x : ℝ) :\n    0 < quarticLocal i x ∧ ∀ y ∈ Set.Icc (-1:ℝ) (5/4),\n    quarticPair i x + quarticFeedback i x * (y-x) + quarticLocal i x / 2 * (x-y)^2 ≤ quarticPair i y\n\ntheorem quartic_not_uniform :\n    let z : ℝ := 5/4\n    quarticPair 0 z <\n      quarticPair 0 1 + quarticFeedback 0 1 * (z-1) + quarticLocal 0 0 / 2 * (1-z)^2\n\ntheorem quartic_initial_cost :\n    IsLeast ((fun z => z^2/8) '' Set.Icc (-1:ℝ) (5/4)) 0",
+  "correspondence": "The first loss remains strongly convex with coefficient one quarter on the whole line."
+}

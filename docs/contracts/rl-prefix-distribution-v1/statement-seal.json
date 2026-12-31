@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using an algebraic split of prefix weights, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Freeze a tape and a parameter. Every sign list h has weight P(h) equal to the product of successive sign factors at the selected actions. Adding either sign extends that same earlier list.",
+    "The algebraic identities hold even without the mean restriction."
+  ],
+  "representation": [
+    "The algebra allows arbitrarily long lists on a fixed tape. Independent sampling beyond its available entries is a separate matter.",
+    "Each child prepends its sign to its parent."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.prefix_weight_split": {
+      "header": "theorem prefix_weight_split {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D)\n    (w : Fin d → ℝ) {n : ℕ} (ω : Fin (n+1) → I) (h : List Bool) :\n    prefixWeight x₀ f w ω (false::h) + prefixWeight x₀ f w ω (true::h) =\n      prefixWeight x₀ f w ω h",
+      "sha256": "52e4101a317b040767de7e6e725e6bba8cd61ef95bed88906f282739bb4a3c15"
+    },
+    "BanditRLProof.RL.AngularLower.prefix_weight_one": {
+      "header": "theorem prefix_weight_one {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D)\n    (w : Fin d → ℝ) {n : ℕ} (ω : Fin (n+1) → I) (t : ℕ) :\n    ∑ h : List.Vector Bool t, prefixWeight x₀ f w ω h.toList = 1",
+      "sha256": "7a3953e2f500fbca01902a65af6b53f616f88fde449cfb08782fc4213752aecf"
+    },
+    "BanditRLProof.RL.AngularLower.prefix_weight_integrable": {
+      "header": "theorem prefix_weight_integrable {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (h : List Bool) :\n    Integrable (fun ω => prefixWeight x₀ f w ω h) (seedCube (n+1))",
+      "sha256": "4a480f35265e4aa1a73c971bc2a27ffdb277a2cb6fcf1ec818f81c47ff8ddf0c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PrefixDistribution.lean": "6991ae7a71084d0a2357a4429a9688c7ba77b94357b41c3ccc59315ae04a2cde"
+  },
+  "blind_packet_sha256": "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007",
+  "packet_digests": [
+    "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007"
+  ],
+  "reviewed_statement": "theorem prefix_weight_split {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D)\n    (w : Fin d → ℝ) {n : ℕ} (ω : Fin (n+1) → I) (h : List Bool) :\n    prefixWeight x₀ f w ω (false::h) + prefixWeight x₀ f w ω (true::h) =\n      prefixWeight x₀ f w ω h\n\ntheorem prefix_weight_one {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D)\n    (w : Fin d → ℝ) {n : ℕ} (ω : Fin (n+1) → I) (t : ℕ) :\n    ∑ h : List.Vector Bool t, prefixWeight x₀ f w ω h.toList = 1\n\ntheorem prefix_weight_integrable {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (h : List Bool) :\n    Integrable (fun ω => prefixWeight x₀ f w ω h) (seedCube (n+1))",
+  "correspondence": "Total weight on a fixed tape is one at every finite depth."
+}

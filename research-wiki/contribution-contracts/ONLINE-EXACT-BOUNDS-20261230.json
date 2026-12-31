@@ -1,0 +1,184 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-EXACT-BOUNDS-20261230",
+  "route": "online-learning/chapter-7/exact-bounds",
+  "frontier_cell": "online-exact-bounds",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.25 on printed page 119 with a local logarithmic consequence and two checks at modulus zero, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "target": "Separate the logarithmic specialization from the zero-curvature obstruction.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineExactBounds.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.corollary_7_25",
+    "BanditRL.OnlineLearning.Leader.exact_logarithm",
+    "BanditRL.OnlineLearning.Leader.affine_zero_curvature",
+    "BanditRL.OnlineLearning.Leader.zero_start_failure"
+  ],
+  "source_assumptions": [
+    "Let V be nonempty, closed and convex in a finite dimensional real normed space. Each closed proper loss is finite on V and admits global subgradients there and the specified nonnegative curvature there. Assume each nonempty prefix has positive total curvature with the chosen parameters.",
+    "Positivity concerns the parameters put into the formula."
+  ],
+  "representation": [
+    "The logarithmic expression uses a positive horizon in ordinary real arithmetic. At zero rounds Lean extends the logarithm by zero. The original empty regret sum is zero.",
+    "Separate the exact guarantee, a logarithmic consequence and the zero parameter test."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Start with any feasible point. Sum the moduli, control one step by a supporting functional, and use the comparator for the last step."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.corollary_7_25",
+      "BanditRL.OnlineLearning.Leader.exact_logarithm",
+      "BanditRL.OnlineLearning.Leader.zero_start_failure"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.corollary_7_25",
+      "BanditRL.OnlineLearning.Leader.exact_logarithm",
+      "BanditRL.OnlineLearning.Leader.affine_zero_curvature",
+      "BanditRL.OnlineLearning.Leader.zero_start_failure"
+    ],
+    "known_consumers": [
+      "Tests.OnlineExactBoundsCanary.all_first",
+      "Tests.OnlineExactBoundsCanary.all_later",
+      "Tests.OnlineExactBoundsCanary.logarithmic_first",
+      "Tests.OnlineExactBoundsCanary.logarithmic_later",
+      "Tests.OnlineExactBoundsCanary.affine_first",
+      "Tests.OnlineExactBoundsCanary.affine_later",
+      "Tests.OnlineExactBoundsCanary.failure_first",
+      "Tests.OnlineExactBoundsCanary.failure_later"
+    ],
+    "planned_consumers": [
+      "Check what changes when the learner stores quadratic surrogates."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "A common lower bound converts the cumulative denominator to a harmonic estimate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-exact-bounds",
+    "blind_decoder": "The independent reading recovered the possible tie at the first decision, uniqueness after positive prefixes, and the bound for every choice of global subgradients. Packet SHA256 values 5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba",
+    "source_reviewer": "The real fractions require positive cumulative moduli. Definition 4.1 permits a specified modulus of zero. A linear example shows both the missing minimum and the failure of assigning zero to the first quotient.",
+    "remaining_semantic_delta": "The logarithmic expression uses a positive horizon in ordinary real arithmetic. At zero rounds Lean extends the logarithm by zero. The original empty regret sum is zero. Separate the exact guarantee, a logarithmic consequence and the zero parameter test."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The learner can minimize the losses it has actually observed. The proof uses the curvature of one more loss than the learner has seen at prediction time.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.corollary_7_25",
+      "BanditRL.OnlineLearning.Leader.exact_logarithm",
+      "BanditRL.OnlineLearning.Leader.affine_zero_curvature",
+      "BanditRL.OnlineLearning.Leader.zero_start_failure"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How sharp is the bound for the exact leader?",
+    "banditrlwiki": "no-change-with-reason: Any feasible point can be the first decision. For a fixed loss sequence the later minimizers are unique under positive cumulative moduli. Compare with every feasible point and any global subgradients. The chosen first modulus must be positive when the horizon is nonempty for all real quotients to exist. Later moduli may vanish.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A chosen first modulus of zero does not define an ordinary real quotient.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineExactBounds",
+      "python -B -m unittest tools.test_book_registry",
+      "What breaks if the first stated modulus is zero?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineExactBounds.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-exact-bounds:5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+      ],
+      "expected_information_gain": "Separate the logarithmic specialization from the zero-curvature obstruction.",
+      "shared_verified_context_digest": "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Suppose every modulus is at least m.",
+      "selection_reason": "A common lower bound converts the cumulative denominator to a harmonic estimate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 7.25 on printed page 119 with a local logarithmic consequence and two checks at modulus zero",
+        "Strong convexity on a set",
+        "Using quadratic models instead"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.corollary_7_25",
+        "BanditRL.OnlineLearning.Leader.exact_logarithm",
+        "BanditRL.OnlineLearning.Leader.affine_zero_curvature",
+        "BanditRL.OnlineLearning.Leader.zero_start_failure"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

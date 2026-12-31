@@ -1,0 +1,181 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-EXPLORATION-PRICE-20261230",
+  "route": "reinforcement-learning/chapter-6/exploration-price",
+  "frontier_cell": "rl-exploration-price",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Two costs on printed page 79, printed p. 79 / PDF p. 91",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=91"
+  },
+  "target": "Bound the exploration bonus and signed prediction error by one price for each visit.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ExplorationPrice.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.bonus_state_bound",
+    "BanditRLProof.RL.TabularExploration.bonus_with_error",
+    "BanditRLProof.RL.TabularExploration.planned_charge_bound"
+  ],
+  "source_assumptions": [
+    "An optimistic score adds a bonus to the empirical prediction. In the true environment the same continuation can have a different mean. The proof controls the sum of the bonus and the signed difference between the two predictions.",
+    "Keep the sign of the empirical error in the charge."
+  ],
+  "representation": [
+    "This is a bound at a single pair. Its contribution to a policy depends on how often the true dynamics visit that pair.",
+    "Use the bound for a fitted continuation and the bound on the bonus together."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the bounds at the end of page 79. Apply the greedy policy decomposition and optimism on one common event. The comparison on page 80 gives the cumulative estimate after averaging."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.bonus_state_bound",
+      "BanditRLProof.RL.TabularExploration.bonus_with_error",
+      "BanditRLProof.RL.TabularExploration.planned_range",
+      "BanditRLProof.RL.TabularExploration.adaptive_estimate"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.bonus_state_bound",
+      "BanditRLProof.RL.TabularExploration.bonus_with_error",
+      "BanditRLProof.RL.TabularExploration.planned_charge_bound",
+      "BanditRLProof.RL.TabularExploration.visitCoefficient"
+    ],
+    "known_consumers": [
+      "Tests.ExplorationPriceCanary.empty_bonus_price",
+      "Tests.ExplorationPriceCanary.repeat_bonus_price",
+      "Tests.ExplorationPriceCanary.empty_bonus_signed",
+      "Tests.ExplorationPriceCanary.repeat_bonus_signed",
+      "Tests.ExplorationPriceCanary.empty_charge_row",
+      "Tests.ExplorationPriceCanary.repeat_charge_row"
+    ],
+    "planned_consumers": [
+      "Average over pairs reached by the greedy policy."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The charge estimate is conditional on both model estimates holding."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-exploration-price",
+    "blind_decoder": "The independent reconstruction recovered the signed error, the quantifiers on the event and the greedy comparison, the factor under the square root and the restriction on inverse confidence. Packet SHA256 values 144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614",
+    "source_reviewer": "The source check distinguished the sampling table from the one-step transition rule. A separate two-episode experiment verifies both conditions and exhibits a positive expected loss when greedy actions tie.",
+    "remaining_semantic_delta": "This is a bound at a single pair. Its contribution to a policy depends on how often the true dynamics visit that pair. Use the bound for a fitted continuation and the bound on the bonus together."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The bonus and the error of a fitted continuation have different radii. Combining them into the same visit price makes it possible to use a single counting argument.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.bonus_state_bound",
+      "BanditRLProof.RL.TabularExploration.bonus_with_error",
+      "BanditRLProof.RL.TabularExploration.planned_charge_bound"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does one uncertain transition cost?",
+    "banditrlwiki": "no-change-with-reason: Use a single model event for all compatible histories, take expectations under the true policy occupancies and retain the failure penalty. On a finite experiment assume both the row representation and the one-step sampling rule. A general coupling of an online learner to the preassigned table remains open.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A negative error reduces the signed charge even though the uniform bound allows either sign.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ExplorationPrice",
+      "python -B -m unittest tools.test_book_registry",
+      "If the empirical prediction is below the true mean, how does its signed error affect the charge?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ExplorationPrice.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-exploration-price:144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614"
+      ],
+      "expected_information_gain": "Bound the exploration bonus and signed prediction error by one price for each visit.",
+      "shared_verified_context_digest": "144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "A decision at date h uses the following date for its continuation.",
+      "selection_reason": "The charge estimate is conditional on both model estimates holding."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Two costs on printed page 79",
+        "The clipped bonus",
+        "The two error estimates",
+        "The episode comparison"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.bonus_state_bound",
+        "BanditRLProof.RL.TabularExploration.bonus_with_error",
+        "BanditRLProof.RL.TabularExploration.planned_charge_bound"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

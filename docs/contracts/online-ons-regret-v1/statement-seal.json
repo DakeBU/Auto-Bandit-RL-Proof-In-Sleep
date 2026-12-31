@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The unnumbered regret inequalities after Lemma 7.29 on printed page 123, printed p. 123 / PDF p. 135",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=135"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a nonempty closed convex set V in a finite real Euclidean space. Assume positive ρ and μ. Each loss is proper, has a global subgradient at every feasible point and satisfies the directional inequality of Equation (7.12) for all feasible pairs and all such subgradients.",
+    "The comparison for the online Newton step bounds regret by the excess penalty plus half the sum of squared norms in the updated inverses. Let C denote that sum."
+  ],
+  "representation": [
+    "To guarantee a run with bounded feedback without specifying its slope choices, the existence result assumes the bound for all feasible supports.",
+    "The log term grows at most logarithmically in time for fixed dimension, fixed positive parameters and a fixed length bound."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.ons_spectral_regret": {
+      "header": "theorem ons_spectral_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hx : onsDecisions V ρ μ x g T) (hg : ∀ i < T, g i ∈ SourceSubdifferential (f i) (x i)) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        newtonPenalty ρ u - b + 1 / (2 * μ) * slopeLogSum ρ μ g T",
+      "sha256": "ef3ea7c28b708db375141c214959bb2250c37567c8da6eef673740b88d01a826"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_energy_regret": {
+      "header": "theorem ons_energy_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hx : onsDecisions V ρ μ x g T) (hg : ∀ i < T, g i ∈ SourceSubdifferential (f i) (x i)) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        newtonPenalty ρ u - b + 1 / (2 * ρ) * (∑ i ∈ range T, ‖g i‖^2)",
+      "sha256": "406867ad569e15b263538e1ac6361f964bcf2b5d89117007b225cbc281ec6fce"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_dimension_regret": {
+      "header": "theorem ons_dimension_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hx : onsDecisions V ρ μ x g T) (hg : ∀ i < T, g i ∈ SourceSubdifferential (f i) (x i))\n    (hd : 0 < Fintype.card ι) {L : ℝ} (hb : ∀ i < T, ‖g i‖ ≤ L) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        newtonPenalty ρ u - b + 1 / (2 * μ) * slopeLogSum ρ μ g T ∧\n      newtonPenalty ρ u - b + 1 / (2 * μ) * slopeLogSum ρ μ g T ≤\n        newtonPenalty ρ u - b + (Fintype.card ι : ℝ) / (2 * μ) *\n          Real.log (1 + μ * T * L^2 / ((Fintype.card ι : ℝ) * ρ))",
+      "sha256": "e301610d934a2189c3623785ae1eb0f248558717603ce6eaac526b5175719569"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_bounded_run": {
+      "header": "theorem ons_bounded_run {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hd : 0 < Fintype.card ι) {L : ℝ}\n    (hb : ∀ i < T, ∀ z ∈ V, ∀ v ∈ SourceSubdifferential (f i) z, ‖v‖ ≤ L) :\n    ∃ x g b, onsDecisions V ρ μ x g T ∧ (∀ i < T, g i ∈ SourceSubdifferential (f i) (x i)) ∧\n      IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n        comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n          newtonPenalty ρ u - b + (Fintype.card ι : ℝ) / (2 * μ) *\n            Real.log (1 + μ * T * L^2 / ((Fintype.card ι : ℝ) * ρ))",
+      "sha256": "cf826ff40f6228aeae69acc20ebf744bed76e53351ebfba9f080ed3b7d5c1f2d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineONSRegret.lean": "58728ad994e9c8617a53fe2489ddd0b1b8528865c7cbe54669027441cca46960"
+  },
+  "blind_packet_sha256": "f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea",
+  "packet_digests": [
+    "f31c1fc9e801ea47889b5403c0084714c5b8daecb8f1826d4e1d7de2bb7d5eea"
+  ],
+  "reviewed_statement": "theorem ons_spectral_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hx : onsDecisions V ρ μ x g T) (hg : ∀ i < T, g i ∈ SourceSubdifferential (f i) (x i)) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        newtonPenalty ρ u - b + 1 / (2 * μ) * slopeLogSum ρ μ g T\n\ntheorem ons_energy_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hx : onsDecisions V ρ μ x g T) (hg : ∀ i < T, g i ∈ SourceSubdifferential (f i) (x i)) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        newtonPenalty ρ u - b + 1 / (2 * ρ) * (∑ i ∈ range T, ‖g i‖^2)\n\ntheorem ons_dimension_regret {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (x g : ℕ → EuclideanSpace ℝ ι) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hx : onsDecisions V ρ μ x g T) (hg : ∀ i < T, g i ∈ SourceSubdifferential (f i) (x i))\n    (hd : 0 < Fintype.card ι) {L : ℝ} (hb : ∀ i < T, ‖g i‖ ≤ L) :\n    ∃ b, IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n      comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n        newtonPenalty ρ u - b + 1 / (2 * μ) * slopeLogSum ρ μ g T ∧\n      newtonPenalty ρ u - b + 1 / (2 * μ) * slopeLogSum ρ μ g T ≤\n        newtonPenalty ρ u - b + (Fintype.card ι : ℝ) / (2 * μ) *\n          Real.log (1 + μ * T * L^2 / ((Fintype.card ι : ℝ) * ρ))\n\ntheorem ons_bounded_run {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ)\n    (f : ℕ → EuclideanSpace ℝ ι → EReal) (T : ℕ)\n    (hf : ∀ i < T, SourceProper (f i) ∧ ∀ z ∈ V, (SourceSubdifferential (f i) z).Nonempty)\n    (hL : ∀ i < T, directionalGrowth V (f i) μ)\n    (hd : 0 < Fintype.card ι) {L : ℝ}\n    (hb : ∀ i < T, ∀ z ∈ V, ∀ v ∈ SourceSubdifferential (f i) z, ‖v‖ ≤ L) :\n    ∃ x g b, onsDecisions V ρ μ x g T ∧ (∀ i < T, g i ∈ SourceSubdifferential (f i) (x i)) ∧\n      IsLeast (newtonPenalty ρ '' V) b ∧ ∀ u ∈ V,\n        comparatorRegret (fun i z => (f i z).toReal) x u T ≤\n          newtonPenalty ρ u - b + (Fintype.card ι : ℝ) / (2 * μ) *\n            Real.log (1 + μ * T * L^2 / ((Fintype.card ι : ℝ) * ρ))",
+  "correspondence": "The initial minimum is taken over the feasible set. It may be positive when zero is infeasible."
+}

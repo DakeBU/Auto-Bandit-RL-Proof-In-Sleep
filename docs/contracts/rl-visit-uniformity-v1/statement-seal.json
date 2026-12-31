@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Controlling all sample sizes on printed page 77, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Each stage and pair has a list of successor draws. Within a row the first K samples are independent and follow the true law of that row. Use positive sizes and a failure parameter strictly between zero and one.",
+    "The common event must be chosen before evaluating an adaptive length."
+  ],
+  "representation": [
+    "A simultaneous statement about prefixes must still be transferred to the row actually stored by the algorithm.",
+    "The bound on a function is deterministic once a row is controlled."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.simultaneous_events": {
+      "header": "theorem simultaneous_events {ι : Type*} [Fintype ι] {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (b : ℝ) (P : ι → Ω → Prop)\n    (hp : ∀ i, ∃ E : Set Ω, MeasurableSet E ∧ 1 - b ≤ μ.real E ∧ ∀ ω ∈ E, P i ω) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - Fintype.card ι * b ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ i, P i ω",
+      "sha256": "2212a15c7bc19123b82ef4244f689c0beae645e05383aab354a35be51fc2f2e6"
+    },
+    "BanditRLProof.RL.TabularExploration.sample_size_event": {
+      "header": "theorem sample_size_event {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p)\n    (h : ℕ) (hh : h < H) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - (δ/2) / H ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ n, 0 < n → n ≤ K →\n        ∀ p, (∑ z, |(M.P h p).real {z} - streamWeight (fun i => X h p i ω) n z|) ≤\n          visitRadius S (tabularLog S A H K δ) n",
+      "sha256": "41645b5a5c7e64c7ff113e34ee215dfa8cedb8b8d9744ed0dc5f12566f64a2b4"
+    },
+    "BanditRLProof.RL.TabularExploration.prefix_event": {
+      "header": "theorem prefix_event {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ/2 ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ h < H, ∀ n, 0 < n → n ≤ K →\n        ∀ p, (∑ z, |(M.P h p).real {z} - streamWeight (fun i => X h p i ω) n z|) ≤\n          visitRadius S (tabularLog S A H K δ) n",
+      "sha256": "e288167ddd8cafcfea9a47781265cbf921f42bc20412eb21eb7f25131d7d14aa"
+    },
+    "BanditRLProof.RL.TabularExploration.row_integral_error": {
+      "header": "theorem row_integral_error {S : ℕ} (ν : Measure (Fin S)) [IsProbabilityMeasure ν] (q v : Fin S → ℝ)\n    (B D : ℝ) (hb : 0 ≤ B) (hv : ∀ s, |v s| ≤ B) (hq : ∑ s, |ν.real {s} - q s| ≤ D) :\n    |(∑ z, q z * v z) - ∫ z, v z ∂ν| ≤ B * D",
+      "sha256": "97a5b2ca586354333a2b8d3a2dd8123d54169c4647bbb4fb36f4f59a3e48da14"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VisitUniformity.lean": "fe5a1536171417d82da2cce8b912644f99015ad799ebcdd1f68d5779e1d36c42"
+  },
+  "blind_packet_sha256": "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea",
+  "packet_digests": [
+    "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea"
+  ],
+  "reviewed_statement": "theorem simultaneous_events {ι : Type*} [Fintype ι] {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (b : ℝ) (P : ι → Ω → Prop)\n    (hp : ∀ i, ∃ E : Set Ω, MeasurableSet E ∧ 1 - b ≤ μ.real E ∧ ∀ ω ∈ E, P i ω) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - Fintype.card ι * b ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ i, P i ω\n\ntheorem sample_size_event {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p)\n    (h : ℕ) (hh : h < H) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - (δ/2) / H ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ n, 0 < n → n ≤ K →\n        ∀ p, (∑ z, |(M.P h p).real {z} - streamWeight (fun i => X h p i ω) n z|) ≤\n          visitRadius S (tabularLog S A H K δ) n\n\ntheorem prefix_event {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ/2 ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ h < H, ∀ n, 0 < n → n ≤ K →\n        ∀ p, (∑ z, |(M.P h p).real {z} - streamWeight (fun i => X h p i ω) n z|) ≤\n          visitRadius S (tabularLog S A H K δ) n\n\ntheorem row_integral_error {S : ℕ} (ν : Measure (Fin S)) [IsProbabilityMeasure ν] (q v : Fin S → ℝ)\n    (B D : ℝ) (hb : 0 ≤ B) (hv : ∀ s, |v s| ≤ B) (hq : ∑ s, |ν.real {s} - q s| ≤ D) :\n    |(∑ z, q z * v z) - ∫ z, v z ∂ν| ≤ B * D",
+  "correspondence": "These steps isolate the two unions and the deterministic estimate used in the proof."
+}

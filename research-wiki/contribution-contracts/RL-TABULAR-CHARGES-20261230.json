@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TABULAR-CHARGES-20261230",
+  "route": "reinforcement-learning/chapter-6/tabular-charges",
+  "frontier_cell": "rl-tabular-charges",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The doubled bonus on printed page 84, printed p. 84 / PDF p. 96",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96"
+  },
+  "target": "Sum the doubled bonus along a path while keeping the log factor used by the algorithm.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TabularCharges.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.double_bonus_le",
+    "BanditRLProof.RL.TabularExploration.tabular_bonus_sum",
+    "BanditRLProof.RL.TabularExploration.refined_bonus_sum"
+  ],
+  "source_assumptions": [
+    "Fix any sequence of states and actions over K episodes and H stages. Use the earlier count of the observed pair at the current stage for each bonus. The log scale L is nonnegative.",
+    "No transition law enters the sum."
+  ],
+  "representation": [
+    "A deterministic sum does not establish that a transition error event holds with high probability.",
+    "The algorithm keeps its original log."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the algorithm's log factor for the bonus. Regroup the second term by prior visits and check the very first visit before bounding a harmonic sum."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.double_bonus_le",
+      "BanditRLProof.RL.TabularExploration.lemma_6_6",
+      "BanditRLProof.RL.TabularExploration.tabular_bonus_sum"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.double_bonus_le",
+      "BanditRLProof.RL.TabularExploration.tabular_bonus_sum",
+      "BanditRLProof.RL.TabularExploration.refined_bonus_sum"
+    ],
+    "known_consumers": [
+      "Tests.TabularChargesCanary.fourth_visit",
+      "Tests.TabularChargesCanary.zero_bonus_cost",
+      "Tests.TabularChargesCanary.one_stage_charge",
+      "Tests.TabularChargesCanary.two_episodes",
+      "Tests.TabularChargesCanary.singleton_refinement",
+      "Tests.TabularChargesCanary.refinement_two_states"
+    ],
+    "planned_consumers": [
+      "Account separately for the reciprocal count term."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the two scales distinct."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-tabular-charges",
+    "blind_decoder": "The independent reading recovered both logarithms, the singleton violation and the least uniform multiplier of the logarithm for harmonic prefixes. Packet SHA256 values 27312981d85cbf30269cb89c62ac52dd2e583242922c44c7c2f315c15a3f2122",
+    "source_reviewer": "The source comparison confirms the doubled bonus estimate. A separate correction is needed for the printed harmonic inequality. Neither calculation alone proves the probabilistic regret theorem.",
+    "remaining_semantic_delta": "A deterministic sum does not establish that a transition error event holds with high probability. The algorithm keeps its original log."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "In a table of visits, the doubled exploration bonus leads to a square root sum. The other term involves a harmonic sum with a different coefficient.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.double_bonus_le",
+      "BanditRLProof.RL.TabularExploration.tabular_bonus_sum",
+      "BanditRLProof.RL.TabularExploration.refined_bonus_sum"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Where does the factor eight come from?",
+    "banditrlwiki": "no-change-with-reason: The algorithm uses one factor of S in its logarithm. The doubled bonus is summed along each path using Lemma 6.6. The printed harmonic bound fails for a single episode. A uniform multiplier of one over the natural logarithm of two suffices and is necessary for harmonic prefixes. The complete probability argument remains open.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The middle card restates the sum. The final comparison makes the two log factors explicit.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TabularCharges",
+      "python -B -m unittest tools.test_book_registry",
+      "Which of the two factors of H comes from the bonus and which comes from summing stages?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TabularCharges.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-tabular-charges:27312981d85cbf30269cb89c62ac52dd2e583242922c44c7c2f315c15a3f2122"
+      ],
+      "expected_information_gain": "Sum the doubled bonus along a path while keeping the log factor used by the algorithm.",
+      "shared_verified_context_digest": "27312981d85cbf30269cb89c62ac52dd2e583242922c44c7c2f315c15a3f2122"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Move the common factor outside the finite sums.",
+      "selection_reason": "Keep the two scales distinct."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The doubled bonus on printed page 84",
+        "Bonus rule",
+        "Counting lemma",
+        "Refined bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.double_bonus_le",
+        "BanditRLProof.RL.TabularExploration.tabular_bonus_sum",
+        "BanditRLProof.RL.TabularExploration.refined_bonus_sum"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

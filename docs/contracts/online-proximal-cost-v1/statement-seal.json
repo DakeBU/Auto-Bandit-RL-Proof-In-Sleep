@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.8) on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a proper closed convex loss that may be infinite. A candidate pays the scaled loss and half the squared distance from the center. A finite movement cost leaves every forbidden point forbidden.",
+    "Fix a real cost ceiling. Express the remaining allowance for the loss as a continuous height above each point."
+  ],
+  "representation": [
+    "Replacing an infinite value by its real conversion would make an infeasible point look cheap. All conversions here are restricted to finite values.",
+    "Outside the domain the total cost remains positive infinity."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.prox_finite": {
+      "header": "theorem prox_finite {E : Type*} [NormedAddCommGroup E] (f : E → EReal) (hf : SourceProper f)\n    (η : ℝ) (v x : E) (hx : x ∈ effectiveDomain f) :\n    proxCost f η v x = ((η * (f x).toReal + ‖x-v‖^2 / 2 : ℝ) : EReal)",
+      "sha256": "ef8e82fab928e25b6efb97d837f9085a64a8788ceebcdca95174ed1a221a3bf0"
+    },
+    "BanditRL.OnlineConvex.prox_domain": {
+      "header": "theorem prox_domain {E : Type*} [NormedAddCommGroup E] (f : E → EReal) (hf : SourceProper f)\n    {η : ℝ} (hη : 0 < η) (v : E) :\n    SourceProper (proxCost f η v) ∧ effectiveDomain (proxCost f η v) = effectiveDomain f",
+      "sha256": "ca61721c38740914fef67397c9a078909ca731d4b2abeafb9a5ffdedba6c88d5"
+    },
+    "BanditRL.OnlineConvex.prox_closed": {
+      "header": "theorem prox_closed {E : Type*} [NormedAddCommGroup E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) {η : ℝ} (hη : 0 < η) (v : E) :\n    SourceClosed (proxCost f η v)",
+      "sha256": "6d9d9db5b6b246df5a4d6c914d70c1c69c6175f43935360f294bbd1af7ddd99c"
+    },
+    "BanditRL.OnlineConvex.prox_shape": {
+      "header": "theorem prox_shape {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (hf : SourceProper f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    IsConvexExtended (proxCost f η v) ∧ curvature (proxCost f η v) (effectiveDomain f) 1",
+      "sha256": "1d6ffc79d61c2f3a81c7af1413255949f28139840da7e7846623057aabf43a89"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProximalCost.lean": "bf8a90e63b4895922ac13c3b4b91fde70d277d835e6d49b2768de2801c8e459f"
+  },
+  "blind_packet_sha256": "a99a4265dad8d9c88bd012df494fb170b89ba42b5261ad28438f304b5ddc93c9",
+  "packet_digests": [
+    "a99a4265dad8d9c88bd012df494fb170b89ba42b5261ad28438f304b5ddc93c9"
+  ],
+  "reviewed_statement": "theorem prox_finite {E : Type*} [NormedAddCommGroup E] (f : E → EReal) (hf : SourceProper f)\n    (η : ℝ) (v x : E) (hx : x ∈ effectiveDomain f) :\n    proxCost f η v x = ((η * (f x).toReal + ‖x-v‖^2 / 2 : ℝ) : EReal)\n\ntheorem prox_domain {E : Type*} [NormedAddCommGroup E] (f : E → EReal) (hf : SourceProper f)\n    {η : ℝ} (hη : 0 < η) (v : E) :\n    SourceProper (proxCost f η v) ∧ effectiveDomain (proxCost f η v) = effectiveDomain f\n\ntheorem prox_closed {E : Type*} [NormedAddCommGroup E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) {η : ℝ} (hη : 0 < η) (v : E) :\n    SourceClosed (proxCost f η v)\n\ntheorem prox_shape {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (hf : SourceProper f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    IsConvexExtended (proxCost f η v) ∧ curvature (proxCost f η v) (effectiveDomain f) 1",
+  "correspondence": "The center need not belong to the finite domain. Properness supplies at least one candidate there."
+}

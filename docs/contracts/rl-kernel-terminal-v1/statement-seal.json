@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a finite sum over the occupied entries, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At horizon n a sequence s stores earlier actions in reverse order, followed by padding. Write c for the supremum feasible linear mean. The terminal score subtracts the first n action means from n times c.",
+    "The numerical bound uses supremum one half and legal linear means."
+  ],
+  "representation": [
+    "The terminal score measures mean differences. It does not subtract realized noisy rewards.",
+    "The finite sum reads exactly as many actions as there are signs on a completed path."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.terminal_measurable": {
+      "header": "theorem terminal_measurable {d : ℕ} {D : Set (Fin d → ℝ)} (w : Fin d → ℝ) (n : ℕ) :\n    Measurable (terminalValue (D := D) w n)",
+      "sha256": "f1944d9e332503afd59966569667a9f6bb1b865163a0ff1b0367cd6fbeb99f47"
+    },
+    "BanditRLProof.RL.AngularLower.terminal_bound": {
+      "header": "theorem terminal_bound {d : ℕ} {D : Set (Fin d → ℝ)} (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (ht : sSup ((fun x => w ⬝ᵥ x) '' D) = 1/2) (n : ℕ) (s : ℕ → ↥D) :\n    |terminalValue w n s| ≤ n",
+      "sha256": "fb38f2608c9fe51aaa494dd2bdde2b85eeedd96559892a3f60a9c6eea36f2a99"
+    },
+    "BanditRLProof.RL.AngularLower.past_pay": {
+      "header": "theorem past_pay {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D)\n    (w : Fin d → ℝ) {n : ℕ} (ω : Fin (n+1) → I) (h : List Bool) :\n    (∑ i ∈ range h.length, w ⬝ᵥ (pastActions x₀ f ω h i).val) =\n      vectorPay d (fun k => (tapedAction x₀ f ω k).val) w h",
+      "sha256": "c876ce7a701081caf6a152848d3c9d53e47728e9b7419800e4d93a478eee4bbf"
+    },
+    "BanditRLProof.RL.AngularLower.terminal_pay": {
+      "header": "theorem terminal_pay {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D)\n    (w : Fin d → ℝ) {n : ℕ} (ω : Fin (n+1) → I) (h : List.Vector Bool n) :\n    terminalValue w n (pastActions x₀ f ω h.toList) =\n      (n:ℝ)*(sSup ((fun x => w ⬝ᵥ x) '' D)) - vectorPay d (fun k => (tapedAction x₀ f ω k).val) w h.toList",
+      "sha256": "dbb6f50bbc17a15ad4ff4df215b16a99273d38d535f81f21f7042074162e76e3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/KernelTerminal.lean": "ef662bd6f5278c878ff9fc1a090c8036093a32ad6d6641bbe70f192b35a65f98"
+  },
+  "blind_packet_sha256": "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007",
+  "packet_digests": [
+    "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007"
+  ],
+  "reviewed_statement": "theorem terminal_measurable {d : ℕ} {D : Set (Fin d → ℝ)} (w : Fin d → ℝ) (n : ℕ) :\n    Measurable (terminalValue (D := D) w n)\n\ntheorem terminal_bound {d : ℕ} {D : Set (Fin d → ℝ)} (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (ht : sSup ((fun x => w ⬝ᵥ x) '' D) = 1/2) (n : ℕ) (s : ℕ → ↥D) :\n    |terminalValue w n s| ≤ n\n\ntheorem past_pay {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D)\n    (w : Fin d → ℝ) {n : ℕ} (ω : Fin (n+1) → I) (h : List Bool) :\n    (∑ i ∈ range h.length, w ⬝ᵥ (pastActions x₀ f ω h i).val) =\n      vectorPay d (fun k => (tapedAction x₀ f ω k).val) w h\n\ntheorem terminal_pay {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D)\n    (w : Fin d → ℝ) {n : ℕ} (ω : Fin (n+1) → I) (h : List.Vector Bool n) :\n    terminalValue w n (pastActions x₀ f ω h.toList) =\n      (n:ℝ)*(sSup ((fun x => w ⬝ᵥ x) '' D)) - vectorPay d (fun k => (tapedAction x₀ f ω k).val) w h.toList",
+  "correspondence": "At length n the terminal score agrees with the vector path expression."
+}

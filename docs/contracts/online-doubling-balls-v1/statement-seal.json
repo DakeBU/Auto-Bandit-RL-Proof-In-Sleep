@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.5 on printed page 89, printed p. 89 / PDF p. 101",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=101"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Number experts from zero. Expert i moves in the ball of radius R times two to the power i, centered at the origin. Multiply each radius by the Lipschitz bound L to get its scale.",
+    "Use zero-based expert indices and positive R and L."
+  ],
+  "representation": [
+    "Probability conservation alone gives no estimate of the regret.",
+    "The scaled initialization and preservation law use the least scale."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.doubling_min": {
+      "header": "theorem doubling_min (n : ℕ) {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L) :\n    let c := (fun i : Fin (n + 1) => (L : ℝ) * gridRadius R i.val)\n    (∀ i, 0 < c i) ∧ ∀ i, c 0 ≤ c i",
+      "sha256": "0c39da65051233a859c84c2eecc3e3a94ef84ea8e90ec9dff5a481404411c196"
+    },
+    "BanditRL.OnlineEnsemble.doubling_start": {
+      "header": "theorem doubling_start {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L)\n    {η : Fin (n + 1) → ℝ} {α : ℝ} {f : ℕ → E → EReal}\n    {p : ℕ → Fin (n + 1) → ℝ} {y : ℕ → Fin (n + 1) → E} {g : ℕ → E}\n    (run : doublingRun R hR L η α f p y g T) :\n    let c := (fun i : Fin (n + 1) => (L : ℝ) * gridRadius R i.val)\n    (∀ i, i ≠ 0 → p 0 i = c 0 / c i * (c i / (∑ k, c k))) ∧\n      p 0 0 = 1 - ∑ i ∈ univ.erase 0, p 0 i",
+      "sha256": "73cedeb36816f8c7a5d6b0de7f2dcbfd15b338073cedd9da2fc2c37ba17143c2"
+    },
+    "BanditRL.OnlineEnsemble.doubling_probability": {
+      "header": "theorem doubling_probability {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L)\n    {η : Fin (n + 1) → ℝ} {α : ℝ} {f : ℕ → E → EReal}\n    {p : ℕ → Fin (n + 1) → ℝ} {y : ℕ → Fin (n + 1) → E} {g : ℕ → E}\n    (run : doublingRun R hR L η α f p y g T)\n    (t : ℕ) (ht : t ≤ T) :\n    p t ∈ nonnegativeMassSimplex (n+1) 1 ∧ ∀ i, 0 < p t i",
+      "sha256": "4c4ef78b6d2faea70a3906f4616cc7b8fa9ed2da573748778b6581d347917973"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDoublingBalls.lean": "9ebdee3339ac2ed7e6a7cfcfc3241767e1f0ad82f2d9f4cbb482ebd479a125b0"
+  },
+  "blind_packet_sha256": "daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3",
+  "packet_digests": [
+    "daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3"
+  ],
+  "reviewed_statement": "theorem doubling_min (n : ℕ) {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L) :\n    let c := (fun i : Fin (n + 1) => (L : ℝ) * gridRadius R i.val)\n    (∀ i, 0 < c i) ∧ ∀ i, c 0 ≤ c i\n\ntheorem doubling_start {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L)\n    {η : Fin (n + 1) → ℝ} {α : ℝ} {f : ℕ → E → EReal}\n    {p : ℕ → Fin (n + 1) → ℝ} {y : ℕ → Fin (n + 1) → E} {g : ℕ → E}\n    (run : doublingRun R hR L η α f p y g T) :\n    let c := (fun i : Fin (n + 1) => (L : ℝ) * gridRadius R i.val)\n    (∀ i, i ≠ 0 → p 0 i = c 0 / c i * (c i / (∑ k, c k))) ∧\n      p 0 0 = 1 - ∑ i ∈ univ.erase 0, p 0 i\n\ntheorem doubling_probability {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L)\n    {η : Fin (n + 1) → ℝ} {α : ℝ} {f : ℕ → E → EReal}\n    {p : ℕ → Fin (n + 1) → ℝ} {y : ℕ → Fin (n + 1) → E} {g : ℕ → E}\n    (run : doublingRun R hR L η α f p y g T)\n    (t : ℕ) (ht : t ≤ T) :\n    p t ∈ nonnegativeMassSimplex (n+1) 1 ∧ ∀ i, 0 < p t i",
+  "correspondence": "The initial law restates the source. The minimum and invariant justify its use."
+}

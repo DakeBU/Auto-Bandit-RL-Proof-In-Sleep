@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The radius argument in the proof of Theorem 6.37 on printed page 90, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix positive T, R and L and a comparison size D ≤ R√T. Each radius rᵢ = R·2ⁱ sets a scale cᵢ = Lrᵢ. Give every expert mass c₀ divided by total scale, then assign the remaining mass to index zero. Assume a legal controller run with |zₜ,ᵢ| ≤ cᵢ and the comparison bound for every covering expert.",
+    "The positive horizon and scales make the rate well defined. Every covering index must satisfy the comparison premise."
+  ],
+  "representation": [
+    "The first two formulas cover the choice of rate and a legal controller. The final conclusion assumes the comparison inequality for every covering expert. It does not establish that inequality for the original losses.",
+    "The target G is a scalar. No trajectory of projected actions is taken for granted as a proven consequence."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.grid_rate": {
+      "header": "theorem grid_rate {T : ℕ} (hT : 0 < T) {R L a : ℝ} (hR : 0 < R) (hL : 0 < L)\n    {c : Fin (gridDepth T + 1) → ℝ} (hc : ∀ i, c i = L * gridRadius R i.val)\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1)) :\n    scaleRate T (1 + Real.log ((∑ i, c i) / c 0)) =\n      Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))",
+      "sha256": "0819e5a10d6bf39251d881ae27c00443fb0a61f02b284feeae34f65bba97d13c"
+    },
+    "BanditRL.OnlineEnsemble.grid_control": {
+      "header": "theorem grid_control {T : ℕ} (hT : 0 < T) {R L a : ℝ} (hR : 0 < R) (hL : 0 < L)\n    {c : Fin (gridDepth T + 1) → ℝ} (hc : ∀ i, c i = L * gridRadius R i.val)\n    {z p : ℕ → Fin (gridDepth T + 1) → ℝ} (hp : p 0 = scaleSeed c 0)\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1))\n    (run : scalePlay (Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))) c z p T)\n    (j : Fin (gridDepth T + 1)) :\n    (∑ t ∈ range T, ((∑ i, z t i * p t i) - z t j)) ≤\n      2 * c j * Real.sqrt ((T : ℝ) * a) + 5 * c j * a",
+      "sha256": "a2a8b9831bb71592a9e7db762cab3debd4b6055fc346a9ba67824545bb0c4c44"
+    },
+    "BanditRL.OnlineEnsemble.grid_join": {
+      "header": "theorem grid_join {T : ℕ} (hT : 0 < T) {a b M : ℝ} (hb : 0 ≤ b) (hM : b ≤ M)\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1)) :\n    2 * b * Real.sqrt ((T : ℝ) * a) + 5 * b * a + b * Real.sqrt (T : ℝ) ≤\n      M * (Real.sqrt (T : ℝ) * (1 + 2 * Real.sqrt (3 + Real.log (Real.sqrt (T : ℝ)))) +\n        15 + 5 * Real.log (Real.sqrt (T : ℝ)))",
+      "sha256": "355e87b881693c9534208d249b531b75d7dd3e0bd4c7a8f07331e0ab4ce44919"
+    },
+    "BanditRL.OnlineEnsemble.grid_finish": {
+      "header": "theorem grid_finish {T : ℕ} (hT : 0 < T) {R L a : ℝ} (hR : 0 < R) (hL : 0 < L)\n    {c : Fin (gridDepth T + 1) → ℝ} (hc : ∀ i, c i = L * gridRadius R i.val)\n    {z p : ℕ → Fin (gridDepth T + 1) → ℝ} (hp : p 0 = scaleSeed c 0)\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1))\n    (run : scalePlay (Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))) c z p T)\n    {D G : ℝ} (hD : D ≤ R * Real.sqrt (T : ℝ))\n    (hG : ∀ j : Fin (gridDepth T + 1), D ≤ gridRadius R j.val →\n      G ≤ (∑ t ∈ range T, ((∑ i, z t i * p t i) - z t j)) + c j * Real.sqrt (T : ℝ)) :\n    G ≤ max (2 * D) R * L *\n      (Real.sqrt (T : ℝ) * (1 + 2 * Real.sqrt (3 + Real.log (Real.sqrt (T : ℝ)))) +\n        15 + 5 * Real.log (Real.sqrt (T : ℝ)))",
+      "sha256": "be660394cacd1f32c40bbe980e5a155c4113976e1a53d71b2d0bc10ee4f4d65e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEnsembleRate.lean": "871af7a2cd8f5474770df94a5d8813fb94f41073cebd0a19cd7475057c97425f"
+  },
+  "blind_packet_sha256": "f7e20253c529a4ae28d65ba204044f0072e152063b249419a2699a1874a98046",
+  "packet_digests": [
+    "f7e20253c529a4ae28d65ba204044f0072e152063b249419a2699a1874a98046"
+  ],
+  "reviewed_statement": "theorem grid_rate {T : ℕ} (hT : 0 < T) {R L a : ℝ} (hR : 0 < R) (hL : 0 < L)\n    {c : Fin (gridDepth T + 1) → ℝ} (hc : ∀ i, c i = L * gridRadius R i.val)\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1)) :\n    scaleRate T (1 + Real.log ((∑ i, c i) / c 0)) =\n      Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))\n\ntheorem grid_control {T : ℕ} (hT : 0 < T) {R L a : ℝ} (hR : 0 < R) (hL : 0 < L)\n    {c : Fin (gridDepth T + 1) → ℝ} (hc : ∀ i, c i = L * gridRadius R i.val)\n    {z p : ℕ → Fin (gridDepth T + 1) → ℝ} (hp : p 0 = scaleSeed c 0)\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1))\n    (run : scalePlay (Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))) c z p T)\n    (j : Fin (gridDepth T + 1)) :\n    (∑ t ∈ range T, ((∑ i, z t i * p t i) - z t j)) ≤\n      2 * c j * Real.sqrt ((T : ℝ) * a) + 5 * c j * a\n\ntheorem grid_join {T : ℕ} (hT : 0 < T) {a b M : ℝ} (hb : 0 ≤ b) (hM : b ≤ M)\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1)) :\n    2 * b * Real.sqrt ((T : ℝ) * a) + 5 * b * a + b * Real.sqrt (T : ℝ) ≤\n      M * (Real.sqrt (T : ℝ) * (1 + 2 * Real.sqrt (3 + Real.log (Real.sqrt (T : ℝ)))) +\n        15 + 5 * Real.log (Real.sqrt (T : ℝ)))\n\ntheorem grid_finish {T : ℕ} (hT : 0 < T) {R L a : ℝ} (hR : 0 < R) (hL : 0 < L)\n    {c : Fin (gridDepth T + 1) → ℝ} (hc : ∀ i, c i = L * gridRadius R i.val)\n    {z p : ℕ → Fin (gridDepth T + 1) → ℝ} (hp : p 0 = scaleSeed c 0)\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1))\n    (run : scalePlay (Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))) c z p T)\n    {D G : ℝ} (hD : D ≤ R * Real.sqrt (T : ℝ))\n    (hG : ∀ j : Fin (gridDepth T + 1), D ≤ gridRadius R j.val →\n      G ≤ (∑ t ∈ range T, ((∑ i, z t i * p t i) - z t j)) + c j * Real.sqrt (T : ℝ)) :\n    G ≤ max (2 * D) R * L *\n      (Real.sqrt (T : ℝ) * (1 + 2 * Real.sqrt (3 + Real.log (Real.sqrt (T : ℝ)))) +\n        15 + 5 * Real.log (Real.sqrt (T : ℝ)))",
+  "correspondence": "The controller bound restates the displayed estimate. The rate conversion and conditional combination expand its use in the analysis."
+}

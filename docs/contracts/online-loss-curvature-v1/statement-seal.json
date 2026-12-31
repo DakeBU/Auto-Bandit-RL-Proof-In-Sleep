@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.25 on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On a convex set V the actual losses admit nonnegative moduli for a common norm. Each loss is proper and closed. It is finite on V and has a global support at every feasible point.",
+    "The denominator uses the prefix ending at the current loss."
+  ],
+  "representation": [
+    "A valid modulus need not be the largest possible one.",
+    "Check finiteness on the comparison set."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.curved_restrict": {
+      "header": "theorem curved_restrict {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ} (h : curvedLosses V ℓ μ T) :\n    supportedLosses V ℓ T",
+      "sha256": "577c0e874047c944ae094ba23e9603f57314dcc567d2bfc7a404d79922a0d65a"
+    },
+    "BanditRL.OnlineLearning.Leader.positive_totals": {
+      "header": "theorem positive_totals {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ} (h : curvedLosses V ℓ μ T) :\n    (∀ i < T, 0 < ∑ j ∈ range (i+1), μ j) ↔ (0 < T → 0 < μ 0)",
+      "sha256": "06b2b93c57730911205632e36a67af732968617204eadd441d3148eed348b81c"
+    },
+    "BanditRL.OnlineLearning.Leader.curved_total": {
+      "header": "theorem curved_total {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hn : V.Nonempty) (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T) {i : ℕ} (hi : i ≤ T) :\n    normCurvature (fun z => ‖z‖) (fun z => ∑ j ∈ range i, ℓ j z) V\n      (∑ j ∈ range i, μ j)",
+      "sha256": "bd25c88fd9bb1e9eda549b34f4950577c34fa3d17c80bc7448f42206cfe83c0d"
+    },
+    "BanditRL.OnlineLearning.Leader.chord_restriction": {
+      "header": "theorem chord_restriction {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {F : E → EReal} {f : E → ℝ} {a : ℝ}\n    (hs : normCurvature (fun z => ‖z‖) F V a)\n    (he : ∀ z ∈ V, (f z : EReal) = F z) : StrongConvexOn V a f",
+      "sha256": "4f61c1f1c320c5e74e0d989922c556e92d515d481123359535e312c0103e011c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLossCurvature.lean": "a6fa88cf81717466749423c635d9e00767411bfde6fcab662d8becfc80ea624b"
+  },
+  "blind_packet_sha256": "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba",
+  "packet_digests": [
+    "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+  ],
+  "reviewed_statement": "theorem curved_restrict {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ} (h : curvedLosses V ℓ μ T) :\n    supportedLosses V ℓ T\n\ntheorem positive_totals {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ} (h : curvedLosses V ℓ μ T) :\n    (∀ i < T, 0 < ∑ j ∈ range (i+1), μ j) ↔ (0 < T → 0 < μ 0)\n\ntheorem curved_total {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hn : V.Nonempty) (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T) {i : ℕ} (hi : i ≤ T) :\n    normCurvature (fun z => ‖z‖) (fun z => ∑ j ∈ range i, ℓ j z) V\n      (∑ j ∈ range i, μ j)\n\ntheorem chord_restriction {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {F : E → EReal} {f : E → ℝ} {a : ℝ}\n    (hs : normCurvature (fun z => ‖z‖) F V a)\n    (he : ∀ z ∈ V, (f z : EReal) = F z) : StrongConvexOn V a f",
+  "correspondence": "Later zero moduli can coexist with positive totals."
+}

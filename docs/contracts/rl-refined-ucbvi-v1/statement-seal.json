@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 6.7 on printed page 80, printed p. 80 / PDF p. 92",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Start every episode in the same state of a finite model with S states, A actions and H dates. Rewards are known deterministic numbers in the unit interval. Run K episodes from an empty record using independent successor samples on a finite table.",
+    "Keep the extra state factor in the correction logarithm."
+  ],
+  "representation": [
+    "This proof gives an expectation for the specified learner. A tail bound for realized returns would require a different argument.",
+    "Separate row concentration, causal execution and the generated run."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.refined_regret_on_rows": {
+      "header": "theorem refined_regret_on_rows {S A : ℕ} [NeZero A] {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) (δ : ℝ) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p)\n    (hx : ∀ ω, readsRows H K (fun j u i => X j u i ω) (x ω) (a ω))\n    (hg : ∀ ω, ∀ k < K, greedyEpisode H K δ M (x ω) (a ω) k (π ω k)) :\n    expectedRegret μ M s₀ H K π ≤\n      (16 * Real.exp 1) * refinedScale S A H K δ + δ * ((K:ℝ)*H)",
+      "sha256": "9de5a522b3a83b6f5869a4831ce5234e290c0f2dd4be1f9fa241b20e18c1fbef"
+    },
+    "BanditRLProof.RL.TabularExploration.refined_table_regret": {
+      "header": "theorem refined_table_regret {S A H K : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (δ : ℝ) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π)\n    (hg : ∀ ω, ∀ k < K, greedyEpisode H K δ M (x ω) (a ω) k (π ω k)) :\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K π ≤\n      (16 * Real.exp 1) * refinedScale S A H K δ + δ * ((K:ℝ)*H)",
+      "sha256": "84781396a629ab06005bd6bef864eb42f0f2e84989e4be0dfb5a6f39fe459bd9"
+    },
+    "BanditRLProof.RL.TabularExploration.theorem_6_7": {
+      "header": "theorem theorem_6_7 {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (s₀ : Fin S)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1)\n    (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    let D := empiricalPolicy M H K δ q\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K (fun ω => D (r ω).1 (r ω).2) ≤\n      (16 * Real.exp 1) * refinedScale S A H K δ + δ * ((K:ℝ)*H)",
+      "sha256": "4a909fd208d553339ebe841d42d51f9ec321fc2fda49514d368558f6e7306ee6"
+    },
+    "BanditRLProof.RL.TabularExploration.tuned_ucbvi": {
+      "header": "theorem tuned_ucbvi {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (s₀ : Fin S)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1)\n    (h : 1 < K * H) :\n    let D := empiricalPolicy M H K (1 / ((K:ℝ)*H)) q\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K (fun ω => D (r ω).1 (r ω).2) ≤\n      (16 * Real.exp 1) * refinedScale S A H K (1 / ((K:ℝ)*H)) + 1",
+      "sha256": "436055a26d4ea061a11ab49f4aa5987b2be91ca04f7c9bed18e5a62bc40ff58e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RefinedUCBVI.lean": "fc65bf8b20bc4ba151df696f582366c6c26dcced082ee4dd64dda8596290867b"
+  },
+  "blind_packet_sha256": "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5",
+  "packet_digests": [
+    "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5"
+  ],
+  "reviewed_statement": "theorem refined_regret_on_rows {S A : ℕ} [NeZero A] {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) (δ : ℝ) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p)\n    (hx : ∀ ω, readsRows H K (fun j u i => X j u i ω) (x ω) (a ω))\n    (hg : ∀ ω, ∀ k < K, greedyEpisode H K δ M (x ω) (a ω) k (π ω k)) :\n    expectedRegret μ M s₀ H K π ≤\n      (16 * Real.exp 1) * refinedScale S A H K δ + δ * ((K:ℝ)*H)\n\ntheorem refined_table_regret {S A H K : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (δ : ℝ) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π)\n    (hg : ∀ ω, ∀ k < K, greedyEpisode H K δ M (x ω) (a ω) k (π ω k)) :\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K π ≤\n      (16 * Real.exp 1) * refinedScale S A H K δ + δ * ((K:ℝ)*H)\n\ntheorem theorem_6_7 {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (s₀ : Fin S)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1)\n    (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    let D := empiricalPolicy M H K δ q\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K (fun ω => D (r ω).1 (r ω).2) ≤\n      (16 * Real.exp 1) * refinedScale S A H K δ + δ * ((K:ℝ)*H)\n\ntheorem tuned_ucbvi {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (s₀ : Fin S)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1)\n    (h : 1 < K * H) :\n    let D := empiricalPolicy M H K (1 / ((K:ℝ)*H)) q\n    let r := fun ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) => recordEpisodes s₀ D ω K\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    expectedRegret μ M s₀ H K (fun ω => D (r ω).1 (r ω).2) ≤\n      (16 * Real.exp 1) * refinedScale S A H K (1 / ((K:ℝ)*H)) + 1",
+  "correspondence": "With one step in total the main theorem still applies."
+}

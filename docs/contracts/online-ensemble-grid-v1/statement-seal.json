@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The radius argument in the proof of Theorem 6.37 on printed page 90, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A positive integer T fixes the horizon. The radii start at R greater than zero and double at every step. The comparator norm D is at most R times the square root of T.",
+    "The positive starting radius permits division by R. The zero comparator uses the first branch."
+  ],
+  "representation": [
+    "The application uses a norm D. The scalar statement also allows a negative D, which belongs to the first case.",
+    "Index zero denotes the first expert, and K is the last available index."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.grid_round": {
+      "header": "theorem grid_round {s : ℝ} (hs : 1 ≤ s) :\n    s ≤ (2:ℝ) ^ ⌈Real.logb 2 s⌉₊ ∧ (2:ℝ) ^ ⌈Real.logb 2 s⌉₊ < 2 * s",
+      "sha256": "5c68db939d829047707cbf41f1090cf37d34c90d199a96d5f188257c82e11064"
+    },
+    "BanditRL.OnlineEnsemble.grid_height": {
+      "header": "theorem grid_height {T : ℕ} (hT : 0 < T) :\n    Real.sqrt (T : ℝ) ≤ (2:ℝ) ^ gridDepth T ∧\n    (2:ℝ) ^ (gridDepth T + 1) < 4 * Real.sqrt (T : ℝ)",
+      "sha256": "d8a58f9627f196cb512736a1f66cd1b3bd41d3c00de881689343009081c3f3d3"
+    },
+    "BanditRL.OnlineEnsemble.grid_cover": {
+      "header": "theorem grid_cover {T : ℕ} (hT : 0 < T) {R D : ℝ} (hR : 0 < R)\n    (hD : D ≤ R * Real.sqrt (T : ℝ)) :\n    ∃ j : Fin (gridDepth T + 1), D ≤ gridRadius R j.val ∧ gridRadius R j.val ≤ max (2 * D) R",
+      "sha256": "ead40003a76fb8c5aff1f9eb6d5556ea55350d941448d224a60d2975e19bd6a4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEnsembleGrid.lean": "b2265d1b39a4c9f1e0fcfa5894d24ca4cfb16b7c4a8521aed96a47bdcb09def1"
+  },
+  "blind_packet_sha256": "f7e20253c529a4ae28d65ba204044f0072e152063b249419a2699a1874a98046",
+  "packet_digests": [
+    "f7e20253c529a4ae28d65ba204044f0072e152063b249419a2699a1874a98046"
+  ],
+  "reviewed_statement": "theorem grid_round {s : ℝ} (hs : 1 ≤ s) :\n    s ≤ (2:ℝ) ^ ⌈Real.logb 2 s⌉₊ ∧ (2:ℝ) ^ ⌈Real.logb 2 s⌉₊ < 2 * s\n\ntheorem grid_height {T : ℕ} (hT : 0 < T) :\n    Real.sqrt (T : ℝ) ≤ (2:ℝ) ^ gridDepth T ∧\n    (2:ℝ) ^ (gridDepth T + 1) < 4 * Real.sqrt (T : ℝ)\n\ntheorem grid_cover {T : ℕ} (hT : 0 < T) {R D : ℝ} (hR : 0 < R)\n    (hD : D ≤ R * Real.sqrt (T : ℝ)) :\n    ∃ j : Fin (gridDepth T + 1), D ≤ gridRadius R j.val ∧ gridRadius R j.val ≤ max (2 * D) R",
+  "correspondence": "Coverage restates the source with a scalar D. The logarithm and grid height inequalities support the proof."
+}

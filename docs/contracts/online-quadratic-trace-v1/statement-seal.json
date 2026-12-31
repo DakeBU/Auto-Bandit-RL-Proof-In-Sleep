@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.5 on printed page 120, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The learner faces a nonempty closed convex set V and given real penalties. Actual losses are finite and subdifferentiable on V, with specified nonnegative moduli there. A support inequality is tested on the whole space.",
+    "The current penalty is available at decision time. The update then needs the chosen modulus."
+  ],
+  "representation": [
+    "Equality of candidate sets leaves the tie rule unspecified. Reading a support as a subgradient also requires finiteness at the point played.",
+    "Lean indexes the first play by zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.quad_objective": {
+      "header": "theorem quad_objective {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (ψ : ℕ → E → ℝ) (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (z : E) :\n    obj ψ (quadLoss μ x g) i z =\n      ((ψ i z + ∑ j ∈ range i, (g j z + μ j / 2 * ‖z-x j‖^2) : ℝ) : EReal)",
+      "sha256": "f226ca0588220b69ee9b3aace007677d044ccd85bab90020e8e2f9b69cbf8d8e"
+    },
+    "BanditRL.OnlineLearning.Leader.algorithm_7_5": {
+      "header": "theorem algorithm_7_5 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal)\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (T : ℕ) :\n    quadTrace V ψ ℓ μ x g T ↔\n      ∀ i < T, x i ∈ V ∧\n        IsMinOn (fun z => ψ i z + ∑ j ∈ range i, (g j z + μ j / 2 * ‖z-x j‖^2)) V (x i) ∧\n        ∀ z, ℓ i (x i) + (g i (z-x i) : EReal) ≤ ℓ i z",
+      "sha256": "f512283164da4f5b83f5e6b969010614831c16a9b0bc493997cee2b00498a848"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_past": {
+      "header": "theorem quad_past {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ψ χ : ℕ → E → ℝ) (μ ν : ℕ → ℝ) (x y : ℕ → E)\n    (g k : ℕ → E →L[ℝ] ℝ) (i : ℕ) (hp : ∀ z ∈ V, ψ i z = χ i z)\n    (he : ∀ j < i, μ j = ν j ∧ x j = y j ∧ g j = k j) :\n    choices V ψ (quadLoss μ x g) i = choices V χ (quadLoss ν y k) i",
+      "sha256": "b04b3acda09a3408690e81d7542a47074ee55b426b5a1b56058d5c391297c7d6"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_append": {
+      "header": "theorem quad_append {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ψ : ℕ → E → ℝ} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ}\n    {x : ℕ → E} {g : ℕ → E →L[ℝ] ℝ} {i : ℕ} (ht : quadTrace V ψ ℓ μ x g i)\n    {z : E} (hz : z ∈ choices V ψ (quadLoss μ x g) i) (L : E →L[ℝ] ℝ)\n    (hL : ∀ w, ℓ i z + (L (w-z) : EReal) ≤ ℓ i w) :\n    quadTrace V ψ ℓ μ (Function.update x i z) (Function.update g i L) (i+1)",
+      "sha256": "bedcb71ca0fb287d4295df9e7a6ed747248e19ce807c969ca016269fdb9781b6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineQuadraticTrace.lean": "092f5d242ade32c9cac88563538f85a2077430610c11b72d7d376ead7f838324"
+  },
+  "blind_packet_sha256": "0678d8650449ce7a29e09ce6977227ae5a60f740b319626cedd51e23ed9fb80e",
+  "packet_digests": [
+    "0678d8650449ce7a29e09ce6977227ae5a60f740b319626cedd51e23ed9fb80e"
+  ],
+  "reviewed_statement": "theorem quad_objective {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (ψ : ℕ → E → ℝ) (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (z : E) :\n    obj ψ (quadLoss μ x g) i z =\n      ((ψ i z + ∑ j ∈ range i, (g j z + μ j / 2 * ‖z-x j‖^2) : ℝ) : EReal)\n\ntheorem algorithm_7_5 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (ℓ : ℕ → E → EReal)\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (T : ℕ) :\n    quadTrace V ψ ℓ μ x g T ↔\n      ∀ i < T, x i ∈ V ∧\n        IsMinOn (fun z => ψ i z + ∑ j ∈ range i, (g j z + μ j / 2 * ‖z-x j‖^2)) V (x i) ∧\n        ∀ z, ℓ i (x i) + (g i (z-x i) : EReal) ≤ ℓ i z\n\ntheorem quad_past {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ψ χ : ℕ → E → ℝ) (μ ν : ℕ → ℝ) (x y : ℕ → E)\n    (g k : ℕ → E →L[ℝ] ℝ) (i : ℕ) (hp : ∀ z ∈ V, ψ i z = χ i z)\n    (he : ∀ j < i, μ j = ν j ∧ x j = y j ∧ g j = k j) :\n    choices V ψ (quadLoss μ x g) i = choices V χ (quadLoss ν y k) i\n\ntheorem quad_append {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ψ : ℕ → E → ℝ} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ}\n    {x : ℕ → E} {g : ℕ → E →L[ℝ] ℝ} {i : ℕ} (ht : quadTrace V ψ ℓ μ x g i)\n    {z : E} (hz : z ∈ choices V ψ (quadLoss μ x g) i) (L : E →L[ℝ] ℝ)\n    (hL : ∀ w, ℓ i z + (L (w-z) : EReal) ≤ ℓ i w) :\n    quadTrace V ψ ℓ μ (Function.update x i z) (Function.update g i L) (i+1)",
+  "correspondence": "Observed feedback enters the next objective."
+}

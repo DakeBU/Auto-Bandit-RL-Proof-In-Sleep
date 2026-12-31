@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The direct and future costs on printed page 83, printed p. 83 / PDF p. 95",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=95"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For one episode fix the initial state and the policy maximizing the raw planning scores. The optimal return and the return of that policy are both evaluated in the true model. The planner uses observed rows and bonuses. Write u for one plus the reciprocal of H and w at date j for the jth power of u minus one.",
+    "Both estimates use the same planning rows."
+  ],
+  "representation": [
+    "At every date and pair, including those with no visits, the uniform bound controls every function with values between zero and H. Its absolute transition error is at most its true mean divided by H plus the remainder. The fixed optimal estimate is needed only at positive counts.",
+    "Compare the true optimum and the policy return through the planned value."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.charge_total": {
+      "header": "theorem charge_total {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (m : ℕ → Fin S × Fin A → ℝ) (hm : ∀ j < H, ∀ p, m j p ≤ c j p + tailTransfer M v j p / H) :\n    (∑ j ∈ range H, ∫ p, m j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j) ≤\n      (∑ j ∈ range H, ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j) +\n      (H:ℝ)⁻¹ * ∑ j ∈ range H, ∫ z, v (j+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (j+1)",
+      "sha256": "a4ef9c1a4d322fb4f6a62fcc6a1cdc2c81f84ce0bce02fd8d9a9dd970128d61a"
+    },
+    "BanditRLProof.RL.TabularExploration.charge_budget": {
+      "header": "theorem charge_budget {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (hH : 0 < H) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (hc : ∀ j < H, ∀ p, 0 ≤ c j p)\n    (ht : ∀ s, v H s = 0)\n    (hs : ∀ j < H, ∀ s, v j s ≤ c j (s,π j s) +\n      (1 + (H:ℝ)⁻¹) * tailTransfer M v j (s,π j s))\n    (m : ℕ → Fin S × Fin A → ℝ) (hm : ∀ j < H, ∀ p, m j p ≤ c j p + tailTransfer M v j p / H) :\n    (∑ j ∈ range H, ∫ p, m j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j) ≤\n      Real.exp 1 * ∑ j ∈ range H, ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j",
+      "sha256": "427e0ef85d19617c5cd560eaf7efa3fc7582361aff02dfb9bb2e901ce90137d8"
+    },
+    "BanditRLProof.RL.TabularExploration.optimal_charge": {
+      "header": "theorem optimal_charge {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K k : ℕ) (δ : ℝ)\n    (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1)\n    (ho : targetAccuracy H K k δ M x a) (hH : 0 < H) (hk : k < K) (hd : 0 < δ) (hu : δ < 1) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    (∀ j < H, ∀ s u, tabularQ (reverseData M H).r b P (H-j) (s,u) ≤\n      tabularQ (reverseData M H).r b P (H-j) (s,π j s)) →\n    envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ≤\n      ∑ j ∈ range H, ∫ p, modelCharge M H b P j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j",
+      "sha256": "5b5f93f62106b69aa685e17ac979c730b0e7ee28ffbfc3538efb9411e506c873"
+    },
+    "BanditRLProof.RL.TabularExploration.refined_episode": {
+      "header": "theorem refined_episode {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K k : ℕ) (δ : ℝ)\n    (hH : 0 < H) (hk : k < K) (hd : 0 < δ) (hu : δ < 1) (he : targetAccuracy H K k δ M x a)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1)\n    (s₀ : Fin S) (π : ℕ → Fin S → Fin A) (c : ℕ → Fin S × Fin A → ℝ)\n    (hc : ∀ j < H, ∀ p, 0 ≤ c j p) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    (∀ j < H, ∀ s u, tabularQ (reverseData M H).r b P (H-j) (s,u) ≤\n      tabularQ (reverseData M H).r b P (H-j) (s,π j s)) →\n    (∀ j < H, ∀ p, ∀ f : Fin S → ℝ, (∀ y, f y ∈ Set.Icc 0 (H:ℝ)) →\n      |(∑ y, stageModel x a j k p (q (H-(j+1)) p) y * f y) - ∫ y, f y ∂M.P j p| ≤\n        (∫ y, f y ∂M.P j p)/H + c j p) →\n    envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ≤\n      Real.exp 1 * ∑ j ∈ range H, ∫ p, refinedCost H K k δ x a c j p\n        ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j",
+      "sha256": "11744e867f9c942463ee8670c50f9f5bc2420ee3cf941b5b6e9d55327ea10d9d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeCharges.lean": "9466bd2314a1d2e9106c964b01462e4a368065e7ef7e807f1818104f177c2523"
+  },
+  "blind_packet_sha256": "3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649",
+  "packet_digests": [
+    "3094d8d054f24531854e9982b1c75e0dade879f6a54a361a470762e1c3592649"
+  ],
+  "reviewed_statement": "theorem charge_total {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (m : ℕ → Fin S × Fin A → ℝ) (hm : ∀ j < H, ∀ p, m j p ≤ c j p + tailTransfer M v j p / H) :\n    (∑ j ∈ range H, ∫ p, m j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j) ≤\n      (∑ j ∈ range H, ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j) +\n      (H:ℝ)⁻¹ * ∑ j ∈ range H, ∫ z, v (j+1) z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) π (j+1)\n\ntheorem charge_budget {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (H : ℕ) (hH : 0 < H) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (hc : ∀ j < H, ∀ p, 0 ≤ c j p)\n    (ht : ∀ s, v H s = 0)\n    (hs : ∀ j < H, ∀ s, v j s ≤ c j (s,π j s) +\n      (1 + (H:ℝ)⁻¹) * tailTransfer M v j (s,π j s))\n    (m : ℕ → Fin S × Fin A → ℝ) (hm : ∀ j < H, ∀ p, m j p ≤ c j p + tailTransfer M v j p / H) :\n    (∑ j ∈ range H, ∫ p, m j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j) ≤\n      Real.exp 1 * ∑ j ∈ range H, ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j\n\ntheorem optimal_charge {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K k : ℕ) (δ : ℝ)\n    (s₀ : Fin S) (π : ℕ → Fin S → Fin A)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1)\n    (ho : targetAccuracy H K k δ M x a) (hH : 0 < H) (hk : k < K) (hd : 0 < δ) (hu : δ < 1) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    (∀ j < H, ∀ s u, tabularQ (reverseData M H).r b P (H-j) (s,u) ≤\n      tabularQ (reverseData M H).r b P (H-j) (s,π j s)) →\n    envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ≤\n      ∑ j ∈ range H, ∫ p, modelCharge M H b P j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j\n\ntheorem refined_episode {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K k : ℕ) (δ : ℝ)\n    (hH : 0 < H) (hk : k < K) (hd : 0 < δ) (hu : δ < 1) (he : targetAccuracy H K k δ M x a)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1)\n    (s₀ : Fin S) (π : ℕ → Fin S → Fin A) (c : ℕ → Fin S × Fin A → ℝ)\n    (hc : ∀ j < H, ∀ p, 0 ≤ c j p) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    (∀ j < H, ∀ s u, tabularQ (reverseData M H).r b P (H-j) (s,u) ≤\n      tabularQ (reverseData M H).r b P (H-j) (s,π j s)) →\n    (∀ j < H, ∀ p, ∀ f : Fin S → ℝ, (∀ y, f y ∈ Set.Icc 0 (H:ℝ)) →\n      |(∑ y, stageModel x a j k p (q (H-(j+1)) p) y * f y) - ∫ y, f y ∂M.P j p| ≤\n        (∫ y, f y ∂M.P j p)/H + c j p) →\n    envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ≤\n      Real.exp 1 * ∑ j ∈ range H, ∫ p, refinedCost H K k δ x a c j p\n        ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j",
+  "correspondence": "The example verifies a general recursion."
+}

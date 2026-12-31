@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A counterexample to necessity in Theorem 7.35 on printed pages 124 and 125, printed p. 124 / PDF p. 136",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=136"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The printed equivalence takes a convex set and a loss that is finite and twice differentiable on an open neighborhood. Test necessity using the vertical coordinate on a horizontal segment in the real plane.",
+    "The Hessian is modeled by the derivative of the ambient gradient. Insert the unit normal into its quadratic form, then use a single feasible point to negate the universal conclusion."
+  ],
+  "representation": [
+    "The algebraic identity for the Hessian of the exponential remains separate. This argument addresses the domain of the curvature test.",
+    "The first step of the printed proof tests the ambient Hessian using concavity on the feasible set. The missing normal directions prevent that inference here."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.vertical_hessian": {
+      "header": "theorem vertical_hessian (x : (EuclideanSpace ℝ (Fin 2))) : fderiv ℝ (gradient verticalLoss) x = 0",
+      "sha256": "bc807d20c081a5ab8f0fe32fd60aa2897acb6c98c5d2fdd944322a881e6b241f"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.vertical_strict": {
+      "header": "theorem vertical_strict {a : ℝ} (ha : 0 < a) (x : (EuclideanSpace ℝ (Fin 2))) :\n    inner ℝ (fderiv ℝ (gradient verticalLoss) x (planeAxis 1)) (planeAxis 1) <\n      a * (inner ℝ (gradient verticalLoss x) (planeAxis 1))^2",
+      "sha256": "7484b8451841680ed8567b6978a6c2ee05780e1140f366b6b4163ac67256d8b9"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.vertical_failure": {
+      "header": "theorem vertical_failure {a : ℝ} (ha : 0 < a) (x : (EuclideanSpace ℝ (Fin 2))) :\n    ¬ ∀ u : (EuclideanSpace ℝ (Fin 2)), a * (inner ℝ (gradient verticalLoss x) u)^2 ≤\n      inner ℝ (fderiv ℝ (gradient verticalLoss) x u) u",
+      "sha256": "40272b52f5626a17e13cd765dc7187d4ff596c69b32a8239f6d044cab2f94e00"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_hessian_counterexample": {
+      "header": "theorem exp_hessian_counterexample {a : ℝ} (ha : 0 < a) :\n    ∃ (V : Set (EuclideanSpace ℝ (Fin 2))) (f : (EuclideanSpace ℝ (Fin 2)) → ℝ), Convex ℝ V ∧ V ⊂ Set.univ ∧\n      (∃ x ∈ V, ∃ y ∈ V, x ≠ y) ∧ ContDiff ℝ 2 f ∧\n      IsExpConcaveOn V a (fun x => (f x : EReal)) ∧\n      ¬ (∀ x ∈ V, ∀ u : (EuclideanSpace ℝ (Fin 2)), a * (inner ℝ (gradient f x) u)^2 ≤\n        inner ℝ (fderiv ℝ (gradient f) x u) u)",
+      "sha256": "102c348108ebfc17c293a8fdfde9d1702a798c9e43355380cb934aaa90b438f1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNormalObstruction.lean": "e3382cff8f2524486dcf55fbe63efbd06e732bc6bfa52def79592a551695b302"
+  },
+  "blind_packet_sha256": "5fe13de6be7e2f6c7f55a627227bb650b3e2c91874ff7051d62d509ad1dd2495",
+  "packet_digests": [
+    "5fe13de6be7e2f6c7f55a627227bb650b3e2c91874ff7051d62d509ad1dd2495"
+  ],
+  "reviewed_statement": "theorem vertical_hessian (x : (EuclideanSpace ℝ (Fin 2))) : fderiv ℝ (gradient verticalLoss) x = 0\n\ntheorem vertical_strict {a : ℝ} (ha : 0 < a) (x : (EuclideanSpace ℝ (Fin 2))) :\n    inner ℝ (fderiv ℝ (gradient verticalLoss) x (planeAxis 1)) (planeAxis 1) <\n      a * (inner ℝ (gradient verticalLoss x) (planeAxis 1))^2\n\ntheorem vertical_failure {a : ℝ} (ha : 0 < a) (x : (EuclideanSpace ℝ (Fin 2))) :\n    ¬ ∀ u : (EuclideanSpace ℝ (Fin 2)), a * (inner ℝ (gradient verticalLoss x) u)^2 ≤\n      inner ℝ (fderiv ℝ (gradient verticalLoss) x u) u\n\ntheorem exp_hessian_counterexample {a : ℝ} (ha : 0 < a) :\n    ∃ (V : Set (EuclideanSpace ℝ (Fin 2))) (f : (EuclideanSpace ℝ (Fin 2)) → ℝ), Convex ℝ V ∧ V ⊂ Set.univ ∧\n      (∃ x ∈ V, ∃ y ∈ V, x ≠ y) ∧ ContDiff ℝ 2 f ∧\n      IsExpConcaveOn V a (fun x => (f x : EReal)) ∧\n      ¬ (∀ x ∈ V, ∀ u : (EuclideanSpace ℝ (Fin 2)), a * (inner ℝ (gradient f x) u)^2 ≤\n        inner ℝ (fderiv ℝ (gradient f) x u) u)",
+  "correspondence": "The example concerns necessity only. It leaves the sufficient implication and any condition restricted to feasible directions open."
+}

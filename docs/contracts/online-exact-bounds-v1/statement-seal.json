@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.25 on printed page 119 with a local logarithmic consequence and two checks at modulus zero, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let V be nonempty, closed and convex in a finite dimensional real normed space. Each closed proper loss is finite on V and admits global subgradients there and the specified nonnegative curvature there. Assume each nonempty prefix has positive total curvature with the chosen parameters.",
+    "Positivity concerns the parameters put into the formula."
+  ],
+  "representation": [
+    "The logarithmic expression uses a positive horizon in ordinary real arithmetic. At zero rounds Lean extends the logarithm by zero. The original empty regret sum is zero.",
+    "Separate the exact guarantee, a logarithmic consequence and the zero parameter test."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.corollary_7_25": {
+      "header": "theorem corollary_7_25 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T)\n    (hp : ∀ i < T, 0 < ∑ j ∈ range (i+1), μ j) :\n    (∀ p ∈ V, ∃ x, x 0 = p ∧ play V 0 ℓ x (T+1)) ∧\n    (∀ i < T, ∃! z, z ∈ choices V 0 ℓ (i+1)) ∧\n    ∀ x, play V 0 ℓ x T → ∀ u ∈ V, ∀ g : ℕ → E →L[ℝ] ℝ,\n      (∀ i < T, ∀ z, ℓ i (x i) + (g i (z-x i) : EReal) ≤ ℓ i z) →\n      comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n        1/2 * ∑ i ∈ range T, ‖g i‖^2 / (∑ j ∈ range (i+1), μ j)",
+      "sha256": "544be50ca71ba165115fa496a359c943cd02801f38360db57f8ec19e856893b6"
+    },
+    "BanditRL.OnlineLearning.Leader.exact_logarithm": {
+      "header": "theorem exact_logarithm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T) {m : ℝ} (hm : 0 < m) (hl : ∀ i < T, m ≤ μ i)\n    {x : ℕ → E} (hx : play V 0 ℓ x T) {u : E} (hu : u ∈ V) (g : ℕ → E →L[ℝ] ℝ)\n    (hg : ∀ i < T, ∀ z, ℓ i (x i) + (g i (z-x i) : EReal) ≤ ℓ i z)\n    (G : ℝ) (hb : ∀ i < T, ‖g i‖ ≤ G) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      G^2 / (2*m) * (1 + Real.log T)",
+      "sha256": "5eced6b97e94c96b64bd2449dcf6a24906906aa6648f2627ab7eba58e0c0f3a0"
+    },
+    "BanditRL.OnlineLearning.Leader.affine_zero_curvature": {
+      "header": "theorem affine_zero_curvature (T : ℕ) :\n    curvedLosses univ (fun _ (z : ℝ) => (z : EReal)) (fun _ => 0) T",
+      "sha256": "0529df129de8f9faa0f36ddf3dd022a2784c598da292315c69b8f19d4d798c4e"
+    },
+    "BanditRL.OnlineLearning.Leader.zero_start_failure": {
+      "header": "theorem zero_start_failure (a b : ℝ) (hab : b < a) :\n    let ℓ : ℕ → ℝ → EReal := fun _ z => (z : EReal)\n    let g := ContinuousLinearMap.id ℝ ℝ\n    play univ 0 ℓ (fun _ => a) 1 ∧\n    (∀ z, ℓ 0 a + (g (z-a) : EReal) ≤ ℓ 0 z) ∧\n    (‖g‖^2 / (2 * (0:ℝ))) <\n      comparatorRegret (fun i z => (ℓ i z).toReal) (fun _ => a) b 1 ∧\n    choices univ 0 ℓ 1 = ∅",
+      "sha256": "e143fd8f0bbd09d5967c3bf312724b248cca1bee0c467238c3e8eeee4b496d48"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExactBounds.lean": "01a61d7f172d1e7d628c38ab716e64fa231349fa755a88a8a640c77e25b09eba"
+  },
+  "blind_packet_sha256": "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba",
+  "packet_digests": [
+    "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+  ],
+  "reviewed_statement": "theorem corollary_7_25 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T)\n    (hp : ∀ i < T, 0 < ∑ j ∈ range (i+1), μ j) :\n    (∀ p ∈ V, ∃ x, x 0 = p ∧ play V 0 ℓ x (T+1)) ∧\n    (∀ i < T, ∃! z, z ∈ choices V 0 ℓ (i+1)) ∧\n    ∀ x, play V 0 ℓ x T → ∀ u ∈ V, ∀ g : ℕ → E →L[ℝ] ℝ,\n      (∀ i < T, ∀ z, ℓ i (x i) + (g i (z-x i) : EReal) ≤ ℓ i z) →\n      comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n        1/2 * ∑ i ∈ range T, ‖g i‖^2 / (∑ j ∈ range (i+1), μ j)\n\ntheorem exact_logarithm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T) {m : ℝ} (hm : 0 < m) (hl : ∀ i < T, m ≤ μ i)\n    {x : ℕ → E} (hx : play V 0 ℓ x T) {u : E} (hu : u ∈ V) (g : ℕ → E →L[ℝ] ℝ)\n    (hg : ∀ i < T, ∀ z, ℓ i (x i) + (g i (z-x i) : EReal) ≤ ℓ i z)\n    (G : ℝ) (hb : ∀ i < T, ‖g i‖ ≤ G) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      G^2 / (2*m) * (1 + Real.log T)\n\ntheorem affine_zero_curvature (T : ℕ) :\n    curvedLosses univ (fun _ (z : ℝ) => (z : EReal)) (fun _ => 0) T\n\ntheorem zero_start_failure (a b : ℝ) (hab : b < a) :\n    let ℓ : ℕ → ℝ → EReal := fun _ z => (z : EReal)\n    let g := ContinuousLinearMap.id ℝ ℝ\n    play univ 0 ℓ (fun _ => a) 1 ∧\n    (∀ z, ℓ 0 a + (g (z-a) : EReal) ≤ ℓ 0 z) ∧\n    (‖g‖^2 / (2 * (0:ℝ))) <\n      comparatorRegret (fun i z => (ℓ i z).toReal) (fun _ => a) b 1 ∧\n    choices univ 0 ℓ 1 = ∅",
+  "correspondence": "A chosen first modulus of zero does not define an ordinary real quotient."
+}

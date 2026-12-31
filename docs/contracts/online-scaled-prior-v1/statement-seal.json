@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The unnumbered prior construction on printed page 88, printed p. 88 / PDF p. 100",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=100"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Each expert has a positive scale. Select any index m with minimum scale. The algorithm needs a probability vector with a strictly positive entry for every expert.",
+    "Pick any minimum of the positive scales."
+  ],
+  "representation": [
+    "Strict positivity of all scales is used in both normalization and cancellation.",
+    "Use the baseline on every coordinate and add leftover mass at the chosen minimum."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.scale_seed_valid": {
+      "header": "theorem scale_seed_valid {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i) :\n    scaleSeed c m ∈ nonnegativeMassSimplex d 1 ∧\n    (∀ i, 0 < c m / (∑ k, c k) ∧ c m / (∑ k, c k) ≤ scaleSeed c m i) ∧\n    1 ≤ (∑ k, c k) / c m",
+      "sha256": "ccd80dfa2a662bacb3b8294a0b0e9f07d53c395dc16c4444ad003a6b1003662c"
+    },
+    "BanditRL.OnlineEntropy.scale_seed_prior": {
+      "header": "theorem scale_seed_prior {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i) :\n    (∀ i, i ≠ m → scaleSeed c m i = c m / c i * (c i / (∑ k, c k))) ∧\n    scaleSeed c m m = 1 - ∑ i ∈ univ.erase m, scaleSeed c m i",
+      "sha256": "84f6fe09beef2ffb143d9e11b8e61c27c7bf6e3ca0b35db1395a1ef779a3c075"
+    },
+    "BanditRL.OnlineEntropy.scale_seed_cost": {
+      "header": "theorem scale_seed_cost {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i) :\n    (∑ i, c i * scaleSeed c m i) ≤ 2 * c m",
+      "sha256": "51892f366fd32b65ead6d47e982732634ce2190b515767a26a12ac904560de49"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledPrior.lean": "cc20c44042c998e0b9c8c527b5bc03757c6bbd862331856bc683a6bee1daa97a"
+  },
+  "blind_packet_sha256": "7bab6f0b9e95bb4716d297fcb46ad5b40fda9926f89f00e67a7b00decdb2a86f",
+  "packet_digests": [
+    "7bab6f0b9e95bb4716d297fcb46ad5b40fda9926f89f00e67a7b00decdb2a86f"
+  ],
+  "reviewed_statement": "theorem scale_seed_valid {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i) :\n    scaleSeed c m ∈ nonnegativeMassSimplex d 1 ∧\n    (∀ i, 0 < c m / (∑ k, c k) ∧ c m / (∑ k, c k) ≤ scaleSeed c m i) ∧\n    1 ≤ (∑ k, c k) / c m\n\ntheorem scale_seed_prior {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i) :\n    (∀ i, i ≠ m → scaleSeed c m i = c m / c i * (c i / (∑ k, c k))) ∧\n    scaleSeed c m m = 1 - ∑ i ∈ univ.erase m, scaleSeed c m i\n\ntheorem scale_seed_cost {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i) :\n    (∑ i, c i * scaleSeed c m i) ≤ 2 * c m",
+  "correspondence": "The formula for the starting distribution follows the source. The feasibility and average bounds support the calculation."
+}

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.29 on printed pages 122 and 123, printed p. 122 / PDF p. 134",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=134"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take any finite sequence of real vectors with finitely many coordinates and positive parameters ρ and μ. Start from ρI and add μ times the current outer product at each step.",
+    "Subtracting a rank-one update identifies each cost. A scalar logarithm inequality gives the only inequality in the determinant calculation."
+  ],
+  "representation": [
+    "This lemma needs no loss assumptions or bound on the vectors. A bound for regret uses a separate comparison with the losses.",
+    "The bound can use the observed directions even when many eigenvalues vanish."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.updated_cost_sum": {
+      "header": "theorem updated_cost_sum {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (∑ i ∈ range T, (g i ⬝ᵥ (slopeMatrix ρ μ g (i+1))⁻¹.mulVec (g i))) =\n      1 / μ * ∑ i ∈ range T, (1 - (slopeMatrix ρ μ g i).det / (slopeMatrix ρ μ g (i+1)).det)",
+      "sha256": "8508cb2db4f25f1b820ae28562288b8adae5d0c110188d1af5b252a9ffed9cee"
+    },
+    "BanditRL.OnlineLearning.Leader.updated_log_bound": {
+      "header": "theorem updated_log_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (∑ i ∈ range T, (g i ⬝ᵥ (slopeMatrix ρ μ g (i+1))⁻¹.mulVec (g i))) ≤\n      1 / μ * Real.log ((slopeMatrix ρ μ g T).det / (slopeMatrix ρ μ g 0).det)",
+      "sha256": "c2dc099cdc96694329383b409c2c765a03a4ae911438c9f60f51bf098e039688"
+    },
+    "BanditRL.OnlineLearning.Leader.lemma_7_29": {
+      "header": "theorem lemma_7_29 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (∑ i ∈ range T, (g i ⬝ᵥ (slopeMatrix ρ μ g (i+1))⁻¹.mulVec (g i))) ≤\n      1 / μ * ∑ j, Real.log (1 + μ * (prefixFeatureGram_isHermitian g T).eigenvalues j / ρ)",
+      "sha256": "1e9305ae715458417a5e7ba71cae3a1358a9a4bba825727fa67ebc4eefc9bc29"
+    },
+    "BanditRL.OnlineLearning.Leader.updated_norm_bound": {
+      "header": "theorem updated_norm_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (∑ i ∈ range T, matrixNorm (slopeMatrix ρ μ g (i+1))⁻¹ (g i)^2) ≤\n      1 / μ * ∑ j, Real.log (1 + μ * (prefixFeatureGram_isHermitian g T).eigenvalues j / ρ)",
+      "sha256": "bcab7874b557fc600da9fec581a0288456b7418024fcab72fa193800eba58555"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNewtonPotential.lean": "403441e2724a40866b9f42099473fcf7fcdb34b17d367e5d0788ab910334033d"
+  },
+  "blind_packet_sha256": "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba",
+  "packet_digests": [
+    "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba"
+  ],
+  "reviewed_statement": "theorem updated_cost_sum {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (∑ i ∈ range T, (g i ⬝ᵥ (slopeMatrix ρ μ g (i+1))⁻¹.mulVec (g i))) =\n      1 / μ * ∑ i ∈ range T, (1 - (slopeMatrix ρ μ g i).det / (slopeMatrix ρ μ g (i+1)).det)\n\ntheorem updated_log_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (∑ i ∈ range T, (g i ⬝ᵥ (slopeMatrix ρ μ g (i+1))⁻¹.mulVec (g i))) ≤\n      1 / μ * Real.log ((slopeMatrix ρ μ g T).det / (slopeMatrix ρ μ g 0).det)\n\ntheorem lemma_7_29 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (∑ i ∈ range T, (g i ⬝ᵥ (slopeMatrix ρ μ g (i+1))⁻¹.mulVec (g i))) ≤\n      1 / μ * ∑ j, Real.log (1 + μ * (prefixFeatureGram_isHermitian g T).eigenvalues j / ρ)\n\ntheorem updated_norm_bound {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (T : ℕ) :\n    (∑ i ∈ range T, matrixNorm (slopeMatrix ρ μ g (i+1))⁻¹ (g i)^2) ≤\n      1 / μ * ∑ j, Real.log (1 + μ * (prefixFeatureGram_isHermitian g T).eigenvalues j / ρ)",
+  "correspondence": "With no observations, the Gram sum is zero, the determinant ratio is one and both sides are zero."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The initial divergence and the quadratic fee at a vertex on page 88, printed p. 88 / PDF p. 100",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=100"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A fixed comparison expert is a unit mass at one coordinate. The initial point is strictly positive. Each signed fee has magnitude at most the corresponding positive scale.",
+    "The exact vertex identity only needs a positive base. The two upper bounds use positive scales."
+  ],
+  "representation": [
+    "The divergence identity needs a positive base. The comparison point may have zero coordinates.",
+    "The comparison point has one active coordinate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.scale_vertex_formula": {
+      "header": "theorem scale_vertex_formula {d : ℕ} (c x : Fin d → ℝ) (j : Fin d)\n    (hx : ∀ i, 0 < x i) :\n    divergence (weightedEntropy c) (massSimplexVertex 1 j) x =\n      c j * Real.log (1 / x j) + (∑ i, c i * x i) - c j",
+      "sha256": "9f393c861a7ef5b9b619646e581ff7e967ee1d6d6ff07f23c4ec0d2a301bdb63"
+    },
+    "BanditRL.OnlineEntropy.scale_seed_divergence": {
+      "header": "theorem scale_seed_divergence {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i) (j : Fin d) :\n    divergence (weightedEntropy c) (massSimplexVertex 1 j) (scaleSeed c m) ≤\n      c j * (1 + Real.log ((∑ k, c k) / c m))",
+      "sha256": "f9506688516286f20d9287b047dc8bd3c22e4e5f2e65d8f28af04190c1d173b9"
+    },
+    "BanditRL.OnlineEntropy.scale_vertex_square": {
+      "header": "theorem scale_vertex_square {d : ℕ} {c g : Fin d → ℝ} (j : Fin d)\n    (hc : ∀ i, 0 < c i) (hg : ∀ i, |g i| ≤ c i) :\n    (∑ i, massSimplexVertex 1 j i * g i ^ 2 / c i) ≤ c j",
+      "sha256": "d993ca0cb09b052eb2bda515512b80ae71d519317ea2ecbab040a08dad3e7e34"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledVertex.lean": "aee795ba8b41d4b56998c7f8dad2750b6ca88ba66ec72e6ff259f2ac09927046"
+  },
+  "blind_packet_sha256": "7bab6f0b9e95bb4716d297fcb46ad5b40fda9926f89f00e67a7b00decdb2a86f",
+  "packet_digests": [
+    "7bab6f0b9e95bb4716d297fcb46ad5b40fda9926f89f00e67a7b00decdb2a86f"
+  ],
+  "reviewed_statement": "theorem scale_vertex_formula {d : ℕ} (c x : Fin d → ℝ) (j : Fin d)\n    (hx : ∀ i, 0 < x i) :\n    divergence (weightedEntropy c) (massSimplexVertex 1 j) x =\n      c j * Real.log (1 / x j) + (∑ i, c i * x i) - c j\n\ntheorem scale_seed_divergence {d : ℕ} {c : Fin d → ℝ} (m : Fin d)\n    (hc : ∀ i, 0 < c i) (hm : ∀ i, c m ≤ c i) (j : Fin d) :\n    divergence (weightedEntropy c) (massSimplexVertex 1 j) (scaleSeed c m) ≤\n      c j * (1 + Real.log ((∑ k, c k) / c m))\n\ntheorem scale_vertex_square {d : ℕ} {c g : Fin d → ℝ} (j : Fin d)\n    (hc : ∀ i, 0 < c i) (hg : ∀ i, |g i| ≤ c i) :\n    (∑ i, massSimplexVertex 1 j i * g i ^ 2 / c i) ≤ c j",
+  "correspondence": "The identity and divergence bound follow the printed calculation. The fee estimate supplies a step in its application."
+}

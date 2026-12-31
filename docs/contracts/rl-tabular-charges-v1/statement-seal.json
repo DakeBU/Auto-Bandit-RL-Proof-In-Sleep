@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The doubled bonus on printed page 84, printed p. 84 / PDF p. 96",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix any sequence of states and actions over K episodes and H stages. Use the earlier count of the observed pair at the current stage for each bonus. The log scale L is nonnegative.",
+    "No transition law enters the sum."
+  ],
+  "representation": [
+    "A deterministic sum does not establish that a transition error event holds with high probability.",
+    "The algorithm keeps its original log."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.double_bonus_le": {
+      "header": "theorem double_bonus_le (H h : ℕ) (L : ℝ) (n : ℕ) (hl : 0 ≤ L) :\n    2 * tabularBonus H h L n ≤\n      4 * H * Real.sqrt L * (1 / Real.sqrt ((n : ℝ) + 1))",
+      "sha256": "6f8616746d7fb80661b025e66abd00d0ecca408b6596e5f36111dda5798dbcd3"
+    },
+    "BanditRLProof.RL.TabularExploration.tabular_bonus_sum": {
+      "header": "theorem tabular_bonus_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) (L : ℝ) (hl : 0 ≤ L) :\n    (∑ k ∈ range K, ∑ h ∈ range H, 2 * tabularBonus H h L\n      (stageVisits x a h k (x k h, a k h))) ≤\n      8 * (H : ℝ)^2 * Real.sqrt ((S : ℝ) * A * K * L)",
+      "sha256": "46536e038c3dbe3fb7654cd7bae8c6458d341706371b83251692e50479d22e18"
+    },
+    "BanditRLProof.RL.TabularExploration.refined_bonus_sum": {
+      "header": "theorem refined_bonus_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K)\n    (hd : 0 < δ) (hu : δ < 1) :\n    (∑ k ∈ range K, ∑ h ∈ range H, 2 * tabularBonus H h (tabularLog S A H K δ)\n      (stageVisits x a h k (x k h, a k h))) ≤\n      8 * (H : ℝ)^2 * Real.sqrt ((S : ℝ) * A * K * Real.log (2 * (S : ℝ)^2 * A * H * K / δ))",
+      "sha256": "6e3fd37eb5db3fd0e79944d4eb2d8506f7fb315e2bf1a4ef9604337ad08c7ba8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularCharges.lean": "905873106a6486848b2715f3d2dfa54f773291e6ab7bca8a10fd91ce4ca17d08"
+  },
+  "blind_packet_sha256": "27312981d85cbf30269cb89c62ac52dd2e583242922c44c7c2f315c15a3f2122",
+  "packet_digests": [
+    "27312981d85cbf30269cb89c62ac52dd2e583242922c44c7c2f315c15a3f2122"
+  ],
+  "reviewed_statement": "theorem double_bonus_le (H h : ℕ) (L : ℝ) (n : ℕ) (hl : 0 ≤ L) :\n    2 * tabularBonus H h L n ≤\n      4 * H * Real.sqrt L * (1 / Real.sqrt ((n : ℝ) + 1))\n\ntheorem tabular_bonus_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) (L : ℝ) (hl : 0 ≤ L) :\n    (∑ k ∈ range K, ∑ h ∈ range H, 2 * tabularBonus H h L\n      (stageVisits x a h k (x k h, a k h))) ≤\n      8 * (H : ℝ)^2 * Real.sqrt ((S : ℝ) * A * K * L)\n\ntheorem refined_bonus_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K)\n    (hd : 0 < δ) (hu : δ < 1) :\n    (∑ k ∈ range K, ∑ h ∈ range H, 2 * tabularBonus H h (tabularLog S A H K δ)\n      (stageVisits x a h k (x k h, a k h))) ≤\n      8 * (H : ℝ)^2 * Real.sqrt ((S : ℝ) * A * K * Real.log (2 * (S : ℝ)^2 * A * H * K / δ))",
+  "correspondence": "The middle card restates the sum. The final comparison makes the two log factors explicit."
+}

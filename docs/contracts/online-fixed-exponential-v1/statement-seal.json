@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.2, the normalized update, printed p. 80 / PDF p. 92",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=92"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Distribute one unit among d coordinates. At round t the prediction uses scores from rounds strictly before t. The algorithm uses a fixed positive learning rate.",
+    "The book uses a fixed positive rate. The score identities extend to every real parameter."
+  ],
+  "representation": [
+    "These are identities for a given feedback sequence. A loss model must still explain how each feedback vector is obtained.",
+    "Use the entropy predictor at reciprocal scale. The inverse of zero in Lean is zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_initial": {
+      "header": "theorem eg_fixed_initial {d : ℕ} (η : ℝ) (g : ℕ → Fin d → ℝ) (j : Fin d) :\n    egPredict (fun _ => η⁻¹) g 0 j = 1 / (d : ℝ)",
+      "sha256": "3a772543b33b2414f99518fa15b40a887d41ef00b8c5e3ab02c4f49089b91a36"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_prefix": {
+      "header": "theorem eg_fixed_prefix {d : ℕ} (η : ℝ) (g b : ℕ → Fin d → ℝ)\n    (t : ℕ) (he : ∀ i < t, g i = b i) :\n    egPredict (fun _ => η⁻¹) g t = egPredict (fun _ => η⁻¹) b t",
+      "sha256": "4a8c7486f4f0261d06c0befbe024585c3b7b84914ae0fc27e240f9f0b8fa7709"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.eg_fixed_step": {
+      "header": "theorem eg_fixed_step {d : ℕ} [NeZero d] (η : ℝ) (g : ℕ → Fin d → ℝ)\n    (t : ℕ) (j : Fin d) :\n    egPredict (fun _ => η⁻¹) g (t+1) j =\n      egPredict (fun _ => η⁻¹) g t j * Real.exp (-η * g t j) /\n        ∑ i, egPredict (fun _ => η⁻¹) g t i * Real.exp (-η * g t i)",
+      "sha256": "a84289fea1685d2dec82ec6c96e302812e166d680cb4594c235ec5af46351c9b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFixedExponential.lean": "cc85b53049bcfc284b32c08d0d5f8144f6ed49d865adb3a2cedb71a95e0c9ddb"
+  },
+  "blind_packet_sha256": "9312752bc2d8396c98a9a753f1a9532cb4c89436569e39b12543770e6af414eb",
+  "packet_digests": [
+    "9312752bc2d8396c98a9a753f1a9532cb4c89436569e39b12543770e6af414eb"
+  ],
+  "reviewed_statement": "theorem eg_fixed_initial {d : ℕ} (η : ℝ) (g : ℕ → Fin d → ℝ) (j : Fin d) :\n    egPredict (fun _ => η⁻¹) g 0 j = 1 / (d : ℝ)\n\ntheorem eg_fixed_prefix {d : ℕ} (η : ℝ) (g b : ℕ → Fin d → ℝ)\n    (t : ℕ) (he : ∀ i < t, g i = b i) :\n    egPredict (fun _ => η⁻¹) g t = egPredict (fun _ => η⁻¹) b t\n\ntheorem eg_fixed_step {d : ℕ} [NeZero d] (η : ℝ) (g : ℕ → Fin d → ℝ)\n    (t : ℕ) (j : Fin d) :\n    egPredict (fun _ => η⁻¹) g (t+1) j =\n      egPredict (fun _ => η⁻¹) g t j * Real.exp (-η * g t j) /\n        ∑ i, egPredict (fun _ => η⁻¹) g t i * Real.exp (-η * g t i)",
+  "correspondence": "The normalized update matches Algorithm 6.2. The prefix identity makes its information order explicit."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Empirical transitions on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a stage and a pair. Let N be the earlier visit count and M(z) the count of observed successors equal to z. Supply a fallback vector q for the case N equals zero.",
+    "A zero total forces each successor count to be zero."
+  ],
+  "representation": [
+    "The statements do not impose a time at which q must be chosen or establish statistical accuracy.",
+    "Use a common denominator only on the positive branch."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.stage_unvisited": {
+      "header": "theorem stage_unvisited {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (q : Fin S → ℝ)\n    (hn : stageVisits x a h k p = 0) :\n    stageModel x a h k p q = q ∧ ∀ z, stageTransitions x a h k p z = 0",
+      "sha256": "e46742ed71a0e69416cab85b8cc171d0feac105fbc240d449ac2911b9953f242"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_observed": {
+      "header": "theorem stage_observed {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (q : Fin S → ℝ)\n    (hn : 0 < stageVisits x a h k p) (z : Fin S) :\n    stageModel x a h k p q z =\n      (stageTransitions x a h k p z : ℝ) / stageVisits x a h k p",
+      "sha256": "ccf97bbdada83f8cd70ee66c9d1f3501a3afd52ce174dd8eaaa93cb061be4066"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_stochastic": {
+      "header": "theorem stage_stochastic {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (q : Fin S → ℝ)\n    (hn : ∀ z, 0 ≤ q z) (hu : ∑ z, q z = 1) :\n    (∀ z, 0 ≤ stageModel x a h k p q z) ∧ ∑ z, stageModel x a h k p q z = 1",
+      "sha256": "261f57f32ad000f5470702bfb763b232569729d6df68ab38524159e705f3a393"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularStageModel.lean": "5a669431b5dfc44193f472d0d9c023ed4bd65e541dfe96b451431368717dbda8"
+  },
+  "blind_packet_sha256": "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972",
+  "packet_digests": [
+    "d489376479ef2e79b87d887c2ed9222ae9fcfeeb826fce0078bebd59e30e7972"
+  ],
+  "reviewed_statement": "theorem stage_unvisited {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (q : Fin S → ℝ)\n    (hn : stageVisits x a h k p = 0) :\n    stageModel x a h k p q = q ∧ ∀ z, stageTransitions x a h k p z = 0\n\ntheorem stage_observed {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (q : Fin S → ℝ)\n    (hn : 0 < stageVisits x a h k p) (z : Fin S) :\n    stageModel x a h k p q z =\n      (stageTransitions x a h k p z : ℝ) / stageVisits x a h k p\n\ntheorem stage_stochastic {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h k : ℕ) (p : Fin S × Fin A) (q : Fin S → ℝ)\n    (hn : ∀ z, 0 ≤ q z) (hu : ∑ z, q z = 1) :\n    (∀ z, 0 ≤ stageModel x a h k p q z) ∧ ∑ z, stageModel x a h k p q z = 1",
+  "correspondence": "The row properties follow from the definition and counts."
+}

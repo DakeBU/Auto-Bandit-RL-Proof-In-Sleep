@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.6, the order of information in optimistic mirror descent, printed p. 91 / PDF p. 103",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=103"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The mirror model uses a norm p and a strictly convex potential on X differentiable in its interior, with a lower semicontinuous extension by infinity outside X. The nonempty closed convex set V lies in X. Assume the mirror interior condition and strong convexity on V with positive coefficient μ.",
+    "The interior condition allows either the boundary growth condition of the mirror model or inclusion of V in the interior of X."
+  ],
+  "representation": [
+    "The path arguments allow signed steps. The regret estimate separately assumes positive played steps.",
+    "Put the current step on the entire adjusted vector."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.scaled_linear_choice": {
+      "header": "theorem scaled_linear_choice {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (ψ : E → ℝ) (V : Set E) (x z g : E) (η : ℝ) :\n    (z ∈ V ∧ IsMinOn (fun y => divergence ψ y x + η * inner ℝ g y) V z) ↔\n      z ∈ mirrorCandidates ψ V 1 (η • g) x",
+      "sha256": "73eda74ce44e75671706e954504203f6f80cd8371ad12d4daa6ae2f874a7dd36"
+    },
+    "BanditRL.OnlineConvex.hinted_path_exists": {
+      "header": "theorem hinted_path_exists {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    (η : ℕ → ℝ) (g b : ℕ → E) (T : ℕ) (hb : b 0 = 0) (he : b T = 0) :\n    ∃ x, hintedPath ψ V x₀ η g b x T",
+      "sha256": "e82ef495419c086aba4c46e0055c8ff477b4497c3cc10668a37d30ee8e81d48a"
+    },
+    "BanditRL.OnlineConvex.hinted_path_interior": {
+      "header": "theorem hinted_path_interior {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    {η : ℕ → ℝ} {g b x : ℕ → E} {T : ℕ}\n    (h : hintedPath ψ V x₀ η g b x T) :\n    ∀ t ≤ T, x t ∈ V ∩ interior X",
+      "sha256": "034458c1221a8d64e0a1dcf01089ba695b38de1350128aed451f6bed5e744568"
+    },
+    "BanditRL.OnlineConvex.hinted_path_prefix": {
+      "header": "theorem hinted_path_prefix {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    {η : ℕ → ℝ} {g b x : ℕ → E} {T : ℕ}\n    (h : hintedPath ψ V x₀ η g b x T)\n    {η' : ℕ → ℝ} {g' b' x' : ℕ → E} (h' : hintedPath ψ V x₀ η' g' b' x' T)\n    {t : ℕ} (ht : t ≤ T)\n    (he : ∀ i < t, η i = η' i) (hg : ∀ i < t, g i = g' i) (hb : ∀ i ≤ t, b i = b' i) :\n    x t = x' t",
+      "sha256": "b89414925ecae2608fd3e17629e679e0df1a04a845e5943ab0cef1783bf811f0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHintPath.lean": "6e08d3571d79c5f3aa2691698fd10617101cdb187e7efbf22af8c09d5ae5937b"
+  },
+  "blind_packet_sha256": "9ea2dd1ef67c537f853581e9ac3f8288a8b8d35829d603a5245f68bcf7811f45",
+  "packet_digests": [
+    "9ea2dd1ef67c537f853581e9ac3f8288a8b8d35829d603a5245f68bcf7811f45"
+  ],
+  "reviewed_statement": "theorem scaled_linear_choice {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (ψ : E → ℝ) (V : Set E) (x z g : E) (η : ℝ) :\n    (z ∈ V ∧ IsMinOn (fun y => divergence ψ y x + η * inner ℝ g y) V z) ↔\n      z ∈ mirrorCandidates ψ V 1 (η • g) x\n\ntheorem hinted_path_exists {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    (η : ℕ → ℝ) (g b : ℕ → E) (T : ℕ) (hb : b 0 = 0) (he : b T = 0) :\n    ∃ x, hintedPath ψ V x₀ η g b x T\n\ntheorem hinted_path_interior {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    {η : ℕ → ℝ} {g b x : ℕ → E} {T : ℕ}\n    (h : hintedPath ψ V x₀ η g b x T) :\n    ∀ t ≤ T, x t ∈ V ∩ interior X\n\ntheorem hinted_path_prefix {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    {η : ℕ → ℝ} {g b x : ℕ → E} {T : ℕ}\n    (h : hintedPath ψ V x₀ η g b x T)\n    {η' : ℕ → ℝ} {g' b' x' : ℕ → E} (h' : hintedPath ψ V x₀ η' g' b' x' T)\n    {t : ℕ} (ht : t ≤ T)\n    (he : ∀ i < t, η i = η' i) (hg : ∀ i < t, g i = g' i) (hb : ∀ i ≤ t, b i = b' i) :\n    x t = x' t",
+  "correspondence": "Earlier steps and feedback and hints through the current index determine the prediction."
+}

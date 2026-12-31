@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A two-round test of Remark 7.28 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Minimize the penalty z²/8 plus either the original past loss or its centered model on the closed interval from −1 to 5/4. Both runs start at zero.",
+    "In each prefix objective isolate the constant minimum and leave only nonnegative terms."
+  ],
+  "representation": [
+    "A difference in predictions alone says nothing about whether either regret exceeds a proposed bound.",
+    "The local model keeps the first slope but changes the objective that determines the next point."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.direct_prefix_formula": {
+      "header": "theorem direct_prefix_formula (z : ℝ) :\n    z^2/8 + quarticPair 0 z = -1/4 + (z-1)^2/4 + (z-1)^4/8",
+      "sha256": "a33520ebf7f086c6615f05de97ad2238631f7272aaa70b68f5917538ccea83a6"
+    },
+    "BanditRL.OnlineLearning.Leader.direct_pair_play": {
+      "header": "theorem direct_pair_play :\n    play (Set.Icc (-1:ℝ) (5/4)) (fun _ (z : ℝ) => z^2/8) (fun i z => (quarticPair i z : EReal)) Nat.cast 2",
+      "sha256": "e25ac6bb28cb6861a30f903777abc0f8ca980902e4d9a3d3f05cdf73d41decaf"
+    },
+    "BanditRL.OnlineLearning.Leader.model_prefix_formula": {
+      "header": "theorem model_prefix_formula (z : ℝ) :\n    z^2/8 + quarticFeedback 0 0 * z + quarticLocal 0 0 / 2 * (0-z)^2 =\n      -4/9 + 9/16 * (z-8/9)^2",
+      "sha256": "6c2902693728aa7ef49c05766d5b85dbee970ab1137bbc8dd83cb4cee4ab67f3"
+    },
+    "BanditRL.OnlineLearning.Leader.different_second_decisions": {
+      "header": "theorem different_second_decisions :\n    let F := fun z : ℝ => z^2/8 + quarticPair 0 z\n    let M := fun z : ℝ => z^2/8 + quarticFeedback 0 0 * z + quarticLocal 0 0 / 2 * (0-z)^2\n    IsMinOn F (Set.Icc (-1:ℝ) (5/4)) 1 ∧ IsMinOn M (Set.Icc (-1:ℝ) (5/4)) (8/9) ∧\n    F 1 < F (8/9) ∧ M (8/9) < M 1",
+      "sha256": "e0877d5c467c5f24ac43215dd27dfc91d9d694f8e3bae6ab6526936bd1aeb95e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDirectPath.lean": "bf6889cf4e7ddf4a967208a49d75beb902ee39a65f2daaa5a9f3f2a26738be6e"
+  },
+  "blind_packet_sha256": "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f",
+  "packet_digests": [
+    "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f"
+  ],
+  "reviewed_statement": "theorem direct_prefix_formula (z : ℝ) :\n    z^2/8 + quarticPair 0 z = -1/4 + (z-1)^2/4 + (z-1)^4/8\n\ntheorem direct_pair_play :\n    play (Set.Icc (-1:ℝ) (5/4)) (fun _ (z : ℝ) => z^2/8) (fun i z => (quarticPair i z : EReal)) Nat.cast 2\n\ntheorem model_prefix_formula (z : ℝ) :\n    z^2/8 + quarticFeedback 0 0 * z + quarticLocal 0 0 / 2 * (0-z)^2 =\n      -4/9 + 9/16 * (z-8/9)^2\n\ntheorem different_second_decisions :\n    let F := fun z : ℝ => z^2/8 + quarticPair 0 z\n    let M := fun z : ℝ => z^2/8 + quarticFeedback 0 0 * z + quarticLocal 0 0 / 2 * (0-z)^2\n    IsMinOn F (Set.Icc (-1:ℝ) (5/4)) 1 ∧ IsMinOn M (Set.Icc (-1:ℝ) (5/4)) (8/9) ∧\n    F 1 < F (8/9) ∧ M (8/9) < M 1",
+  "correspondence": "There are two decisions. Extending the sequence by natural numbers imposes no condition on a third entry."
+}

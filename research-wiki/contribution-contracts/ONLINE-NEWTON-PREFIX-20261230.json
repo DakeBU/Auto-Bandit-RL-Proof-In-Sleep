@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-NEWTON-PREFIX-20261230",
+  "route": "online-learning/chapter-7/newton-prefix",
+  "frontier_cell": "online-newton-prefix",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.10) and Remark 7.27 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "target": "Recover the curvature of the regularized sum in its own changing norm, including the empty prefix.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineNewtonPrefix.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.newton_square",
+    "BanditRL.OnlineLearning.Leader.newton_prefix_succ",
+    "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+    "BanditRL.OnlineLearning.Leader.newton_prefix_curvature"
+  ],
+  "source_assumptions": [
+    "Add the centered quadratic models with positive semidefinite increments to one positive Euclidean penalty. For each prefix, compare every term at the same two points and with the same weights.",
+    "Let the weights add to one and use the same displacement throughout the sum. The linear terms cancel exactly."
+  ],
+  "representation": [
+    "The prefix statement supplies curvature for the next analysis. It does not construct a decision sequence or provide the last inequality of equation (7.11).",
+    "The first index of the model sequence is zero."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the matrix square root, real dual support function and curvature with a specified norm. Compare losses at the original decisions and compute the exact chord of the regularized prefix."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.newton_square",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_succ",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_curvature"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.newton_square",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_succ",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_curvature",
+      "BanditRL.OnlineLearning.Leader.newtonPrefix"
+    ],
+    "known_consumers": [
+      "Tests.OnlineNewtonPrefixCanary.expansion_empty",
+      "Tests.OnlineNewtonPrefixCanary.expansion_plane",
+      "Tests.OnlineNewtonPrefixCanary.prefix_step_empty",
+      "Tests.OnlineNewtonPrefixCanary.prefix_step_plane",
+      "Tests.OnlineNewtonPrefixCanary.prefix_chord_empty",
+      "Tests.OnlineNewtonPrefixCanary.prefix_chord_plane",
+      "Tests.OnlineNewtonPrefixCanary.prefix_curvature_empty",
+      "Tests.OnlineNewtonPrefixCanary.prefix_curvature_plane"
+    ],
+    "planned_consumers": [
+      "Use this curvature only with the decision rule specified for the regret estimate."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Sum exact chord identities without differentiating the models."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-newton-prefix",
+    "blind_decoder": "The blind reading recovered the point, supporting vector and one fixed matrix before the comparison point, with positive regularization and prefixes starting at zero. Packet SHA256 values eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65",
+    "source_reviewer": "Equation (7.10) is represented by the local predicate and characterized for each witness. Remark 7.27 and the curvature of the prefix follow algebraically. The numerical bound in (7.11) needs the decision rule.",
+    "remaining_semantic_delta": "The prefix statement supplies curvature for the next analysis. It does not construct a decision sequence or provide the last inequality of equation (7.11). The first index of the model sequence is zero."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A loss can curve along the observed direction and stay flat elsewhere. The comparison uses that local information while the accumulated matrix supplies the norm.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.newton_square",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_succ",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+      "BanditRL.OnlineLearning.Leader.newton_prefix_curvature"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which norm measures a whole prefix?",
+    "banditrlwiki": "no-change-with-reason: The local matrix may depend on the point and on the chosen support. Model regret controls actual regret for a common comparator. A strictly positive initial multiple of the identity turns a sum of possibly singular matrices into a positive definite metric. Its inverse supplies the dual norm.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "At the empty prefix only that penalty remains. Its matrix is the initial multiple of the identity.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineNewtonPrefix",
+      "python -B -m unittest tools.test_book_registry",
+      "Why do the centers and slopes disappear from the curvature?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineNewtonPrefix.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-newton-prefix:eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65"
+      ],
+      "expected_information_gain": "Recover the curvature of the regularized sum in its own changing norm, including the empty prefix.",
+      "shared_verified_context_digest": "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Apply the accumulated form to the displacement.",
+      "selection_reason": "Sum exact chord identities without differentiating the models."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Equation (7.10) and Remark 7.27 on printed page 121",
+        "Curvature in a supplied norm",
+        "The matrix norm"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.newton_square",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_succ",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_chord",
+        "BanditRL.OnlineLearning.Leader.newton_prefix_curvature"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-KERNEL-CONTINUATION-20261229",
+  "route": "reinforcement-learning/chapter-5/kernel-continuation",
+  "frontier_cell": "rl-kernel-continuation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using one step of continuation averaging, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Integrate bounded continuation values recursively along a sign path.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/KernelContinuation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.next_measurable",
+    "BanditRLProof.RL.AngularLower.next_bound",
+    "BanditRLProof.RL.AngularLower.next_average_measurable",
+    "BanditRLProof.RL.AngularLower.next_average_bound"
+  ],
+  "source_assumptions": [
+    "For a sign b and parameter w, let q be the sign factor at a feasible action x. A continuation F scores the new sequence after x is prepended to the previous actions s.",
+    "The mean restriction is used for the bounds."
+  ],
+  "representation": [
+    "The one-step transformation fixes a sign. It has not yet summed over possible signs.",
+    "A continuation after the latest action becomes a function of the earlier state."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reduce the last observation to a kernel average on the shorter history and use the one-step comparison."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.next_measurable",
+      "BanditRLProof.RL.AngularLower.next_bound",
+      "BanditRLProof.RL.AngularLower.next_average_measurable",
+      "BanditRLProof.RL.AngularLower.next_average_bound"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.next_measurable",
+      "BanditRLProof.RL.AngularLower.next_bound",
+      "BanditRLProof.RL.AngularLower.next_average_measurable",
+      "BanditRLProof.RL.AngularLower.next_average_bound",
+      "BanditRLProof.RL.AngularLower.nextValue"
+    ],
+    "known_consumers": [
+      "Tests.KernelContinuationCanary.next_first",
+      "Tests.KernelContinuationCanary.signed_test",
+      "Tests.KernelContinuationCanary.mean_test",
+      "Tests.KernelContinuationCanary.zero_test"
+    ],
+    "planned_consumers": [
+      "Repeat the transformation on a shorter history."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the sign factor inside the action integral."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-kernel-continuation",
+    "blind_decoder": "The reconstructed induction changed the continuation at each step and allowed one last observation at the final slot. Packet SHA256 values e734414d673f478793291d941f50b46201841ed5e61eb6c6f2086cbe59cfd7ed",
+    "source_reviewer": "The review checked history order, the constant bound and the difference between the incoming and completed lengths.",
+    "remaining_semantic_delta": "The one-step transformation fixes a sign. It has not yet summed over possible signs. A continuation after the latest action becomes a function of the earlier state."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Each choice uses the earlier signs, and each new observation contributes a probability factor.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.next_measurable",
+      "BanditRLProof.RL.AngularLower.next_bound",
+      "BanditRLProof.RL.AngularLower.next_average_measurable",
+      "BanditRLProof.RL.AngularLower.next_average_bound"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What function do we pass back to the previous decision?",
+    "banditrlwiki": "no-change-with-reason: Under the legal mean bound and a jointly measurable realization of the action kernels, the recursive integral of a bounded measurable terminal function on a path of at most n plus one signs equals its likelihood weighted integral on n plus one independent uniform inputs.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The operation sends bounded measurable continuations to bounded measurable continuations under legal means.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.KernelContinuation",
+      "python -B -m unittest tools.test_book_registry",
+      "How does the bound survive both the observation and the random action?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/KernelContinuation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-kernel-continuation:e734414d673f478793291d941f50b46201841ed5e61eb6c6f2086cbe59cfd7ed"
+      ],
+      "expected_information_gain": "Integrate bounded continuation values recursively along a sign path.",
+      "shared_verified_context_digest": "e734414d673f478793291d941f50b46201841ed5e61eb6c6f2086cbe59cfd7ed"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Compose F with prepend and multiply by the measurable sign factor.",
+      "selection_reason": "Keep the sign factor inside the action integral."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument using one step of continuation averaging",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.next_measurable",
+        "BanditRLProof.RL.AngularLower.next_bound",
+        "BanditRLProof.RL.AngularLower.next_average_measurable",
+        "BanditRLProof.RL.AngularLower.next_average_bound"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

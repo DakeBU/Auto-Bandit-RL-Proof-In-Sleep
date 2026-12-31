@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The first inequality on printed page 80, printed p. 80 / PDF p. 92",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A greedy policy maximizes each raw action score from the empirical calculation. Its true return depends on the states actually reached under the environment’s transition law. The upper bound uses that same law to average the visit prices.",
+    "Verify that the selected policy maximizes raw action scores."
+  ],
+  "representation": [
+    "The means are under the true distribution for the specified policy. If policy choice uses extra randomness, the selected policy is part of the information used here.",
+    "Use true occupancy distributions to integrate the signed charges."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.selected_episode": {
+      "header": "theorem selected_episode {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    greedyEpisode H K δ M x a k (calendarAction M H b P)",
+      "sha256": "20ea76f13830027da319002f6fb2c0b2cc29f3bd82e15a3ea8cc71cc0059fc9e"
+    },
+    "BanditRLProof.RL.TabularExploration.charge_average_le": {
+      "header": "theorem charge_average_le {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (π : ℕ → Fin S → Fin A) (h : ℕ) (c : Fin S × Fin A → ℝ) (C : ℝ)\n    (N : Fin S × Fin A → ℕ) (hc : ∀ p, c p ≤ C * (1 / Real.sqrt ((N p:ℝ)+1))) :\n    (∫ p, c p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h) ≤\n      C * (∫ p, 1 / Real.sqrt ((N p:ℝ)+1) ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h)",
+      "sha256": "3d9c942eb894aa2d6979856200c680ff0105bf40d1fa78670ef57ef42797dd49"
+    },
+    "BanditRLProof.RL.TabularExploration.episode_charge_le": {
+      "header": "theorem episode_charge_le {S A : ℕ} (H : ℕ) (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ) (π : ℕ → Fin S → Fin A)\n    (c : ℕ → Fin S × Fin A → ℝ) (C : ℝ)\n    (hc : ∀ h < H, ∀ p, c h p ≤ C * (1 / Real.sqrt ((stageVisits x a h k p:ℝ)+1))) :\n    (∑ h ∈ range H, ∫ p, c h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h)\n      ≤ C * episodePrice H M s₀ x a k π",
+      "sha256": "57a2902a8d19ecdc4c266be3013abf9805bd89415ab65697e1d07497c0627126"
+    },
+    "BanditRLProof.RL.TabularExploration.greedy_episode_regret": {
+      "header": "theorem greedy_episode_regret {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ) (π : ℕ → Fin S → Fin A)\n    (ha : modelAccuracy H K δ M x a) (hk : k < K) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hg : greedyEpisode H K δ M x a k π) :\n    envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ≤\n      visitCoefficient S H (tabularLog S A H K δ) * episodePrice H M s₀ x a k π",
+      "sha256": "8251a920cf2ae3f25b109704a4789d27d1701b931ad6cc20435fa0b9d920f3c0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/GreedyEpisode.lean": "443f0d01e29e7df2bf59854a70633d34ba8fe2cd0419ca7b6abf8b51f7f3e2b1"
+  },
+  "blind_packet_sha256": "144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614",
+  "packet_digests": [
+    "144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614"
+  ],
+  "reviewed_statement": "theorem selected_episode {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ)\n    (q : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ i < H, ∀ p z, 0 ≤ q i p z) (ht : ∀ i < H, ∀ p, ∑ z, q i p z = 1) :\n    let L := tabularLog S A H K δ\n    let N := fun i p => stageVisits x a (H-(i+1)) k p\n    let P := fun i p => stageModel x a (H-(i+1)) k p (q i p)\n    let b := fun i p => tabularBonus H (H-(i+1)) L (N i p)\n    greedyEpisode H K δ M x a k (calendarAction M H b P)\n\ntheorem charge_average_le {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (π : ℕ → Fin S → Fin A) (h : ℕ) (c : Fin S × Fin A → ℝ) (C : ℝ)\n    (N : Fin S × Fin A → ℕ) (hc : ∀ p, c p ≤ C * (1 / Real.sqrt ((N p:ℝ)+1))) :\n    (∫ p, c p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h) ≤\n      C * (∫ p, 1 / Real.sqrt ((N p:ℝ)+1) ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h)\n\ntheorem episode_charge_le {S A : ℕ} (H : ℕ) (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ) (π : ℕ → Fin S → Fin A)\n    (c : ℕ → Fin S × Fin A → ℝ) (C : ℝ)\n    (hc : ∀ h < H, ∀ p, c h p ≤ C * (1 / Real.sqrt ((stageVisits x a h k p:ℝ)+1))) :\n    (∑ h ∈ range H, ∫ p, c h p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h)\n      ≤ C * episodePrice H M s₀ x a k π\n\ntheorem greedy_episode_regret {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ) (π : ℕ → Fin S → Fin A)\n    (ha : modelAccuracy H K δ M x a) (hk : k < K) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hg : greedyEpisode H K δ M x a k π) :\n    envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ≤\n      visitCoefficient S H (tabularLog S A H K δ) * episodePrice H M s₀ x a k π",
+  "correspondence": "The policy itself is kept fixed in each inner occupancy average."
+}

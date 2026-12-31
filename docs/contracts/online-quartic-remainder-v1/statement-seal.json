@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A two-round test of Remark 7.28 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At time zero the loss at z is ((z−1)⁴+z²)/8−z/2. At every later time it is z+(z−1)²/8. All losses are finite on the real line.",
+    "Expand each loss exactly. The first gap has two additional squares after taking out the common factor."
+  ],
+  "representation": [
+    "These estimates concern the losses themselves. The update rule still needs to specify how to use a local coefficient.",
+    "The first loss has extra curvature at some centers. A single common estimate discards that extra information."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.first_loss_remainder": {
+      "header": "theorem first_loss_remainder (x y : ℝ) :\n    quarticPair 0 y - (quarticPair 0 x + quarticFeedback 0 x * (y-x)) =\n      (y-x)^2 / 8 * ((y+x-2)^2 + 2*(x-1)^2 + 1)",
+      "sha256": "b88aa1f55a60ec6a80acc60719c227235f6db6e74f5c235fff3f7711e3fa5e3c"
+    },
+    "BanditRL.OnlineLearning.Leader.second_loss_remainder": {
+      "header": "theorem second_loss_remainder (i : ℕ) (hi : i ≠ 0) (x y : ℝ) :\n    quarticPair i y - (quarticPair i x + quarticFeedback i x * (y-x)) = (y-x)^2 / 8",
+      "sha256": "2dd7b53e463278a7bc8a8b8394e7b6075f41267159a7c24771c26cd726f782de"
+    },
+    "BanditRL.OnlineLearning.Leader.quartic_uniform": {
+      "header": "theorem quartic_uniform (i : ℕ) (x y : ℝ) :\n    quarticPair i x + quarticFeedback i x * (y-x) + (1/4)/2 * (x-y)^2 ≤ quarticPair i y",
+      "sha256": "b4e2c284526847f5491935e604952556d6f571cab56119c1460a5d5da864323e"
+    },
+    "BanditRL.OnlineLearning.Leader.quartic_supports": {
+      "header": "theorem quartic_supports (i : ℕ) :\n    SourceProper (fun z => (quarticPair i z : EReal)) ∧\n    ∀ x : ℝ, quarticFeedback i x ∈ SourceSubdifferential (fun z => (quarticPair i z : EReal)) x",
+      "sha256": "25cec9fa95f9ed6931c5e08eb70c290bb6a05f8c60a9e60ac621917ded2c6f67"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineQuarticRemainder.lean": "8d09f1fc4e6006fbd26f8f9c1719f8fe6cf469ee21346a8e3a261d286dfee094"
+  },
+  "blind_packet_sha256": "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f",
+  "packet_digests": [
+    "59d78a3e5d6008bd141ab4396aa8b1d59ead8be3f2151e892c4dce7531b7997f"
+  ],
+  "reviewed_statement": "theorem first_loss_remainder (x y : ℝ) :\n    quarticPair 0 y - (quarticPair 0 x + quarticFeedback 0 x * (y-x)) =\n      (y-x)^2 / 8 * ((y+x-2)^2 + 2*(x-1)^2 + 1)\n\ntheorem second_loss_remainder (i : ℕ) (hi : i ≠ 0) (x y : ℝ) :\n    quarticPair i y - (quarticPair i x + quarticFeedback i x * (y-x)) = (y-x)^2 / 8\n\ntheorem quartic_uniform (i : ℕ) (x y : ℝ) :\n    quarticPair i x + quarticFeedback i x * (y-x) + (1/4)/2 * (x-y)^2 ≤ quarticPair i y\n\ntheorem quartic_supports (i : ℕ) :\n    SourceProper (fun z => (quarticPair i z : EReal)) ∧\n    ∀ x : ℝ, quarticFeedback i x ∈ SourceSubdifferential (fun z => (quarticPair i z : EReal)) x",
+  "correspondence": "A large remainder for one target alone cannot establish a valid coefficient for every feasible target."
+}

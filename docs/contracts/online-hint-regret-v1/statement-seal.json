@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.38, two bounds for the same signed costs, printed p. 92 / PDF p. 104",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=104"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the finite dimensional mirror model with positive strong convexity coefficient μ on V, a feasible start interior to X and a realized hinted path. Both endpoint hints are zero. The positive horizon has positive played steps and supporting feedback for each restricted loss.",
+    "The mirror model is assumed and every played loss admits the stated support at the prediction."
+  ],
+  "representation": [
+    "This theorem analyzes realized sequences with supporting feedback. It supplies no prediction oracle or stochastic filtration.",
+    "The maximum runs over indices zero through T minus one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.hinted_regret": {
+      "header": "theorem hinted_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    {η : ℕ → ℝ} {g b x : ℕ → E} {T : ℕ}\n    (h : hintedPath ψ V x₀ η g b x T)\n    (hT : 0 < T) (hη : ∀ t < T, 0 < η t)\n    (ℓ : ℕ → E → ℝ) (hg : ∀ t < T,\n      g t ∈ SourceSubdifferential (restrictedPenalty V (ℓ t)) (x t))\n    {u : E} (hu : u ∈ V) :\n    let R := ∑ t ∈ range T, (ℓ t (x t) - ℓ t u)\n    let M := (range T).sup' (nonempty_range_iff.mpr (Nat.ne_of_gt hT)) (fun t => divergence ψ u (x t))\n    let Q := fun (a : ℝ) (t : ℕ) =>\n      inner ℝ (g t - b t) (x t - x (t+1)) - 1/a * divergence ψ (x (t+1)) (x t)\n    ((∀ t, t + 1 < T → η (t+1) ≤ η t) →\n      R ≤ M / η (T-1) + ∑ t ∈ range T, Q (η t) t) ∧\n    (∀ k : ℝ, 0 < k → (∀ t < T, η t = k) →\n      R ≤ divergence ψ u x₀ / k + ∑ t ∈ range T, Q k t) ∧\n    ∀ t < T,\n      let B := dualSize p (g t - b t)\n      let C := dualSize p (g t - b t + b (t+1))\n      Q (η t) t ≤ η t * (B^2 - max (B-C) 0 ^ 2) / (2*μ) ∧\n      η t * (B^2 - max (B-C) 0 ^ 2) / (2*μ) ≤ η t * B * min B (2*C) / (2*μ)",
+      "sha256": "a540c695cfb4c4bc4e1606adaf4716dc44ba6736b7ac59771ed42530e257b325"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHintRegret.lean": "ba358868d0aac65f6a4c3c56273657941891893f73f62651c6b2e970c62e1e59"
+  },
+  "blind_packet_sha256": "9ea2dd1ef67c537f853581e9ac3f8288a8b8d35829d603a5245f68bcf7811f45",
+  "packet_digests": [
+    "9ea2dd1ef67c537f853581e9ac3f8288a8b8d35829d603a5245f68bcf7811f45"
+  ],
+  "reviewed_statement": "theorem hinted_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p ψ : E → ℝ} {X V : Set E} {μ : ℝ} (m : mirrorModel p ψ X V μ)\n    {x₀ : E} (h₀ : x₀ ∈ V ∩ interior X)\n    {η : ℕ → ℝ} {g b x : ℕ → E} {T : ℕ}\n    (h : hintedPath ψ V x₀ η g b x T)\n    (hT : 0 < T) (hη : ∀ t < T, 0 < η t)\n    (ℓ : ℕ → E → ℝ) (hg : ∀ t < T,\n      g t ∈ SourceSubdifferential (restrictedPenalty V (ℓ t)) (x t))\n    {u : E} (hu : u ∈ V) :\n    let R := ∑ t ∈ range T, (ℓ t (x t) - ℓ t u)\n    let M := (range T).sup' (nonempty_range_iff.mpr (Nat.ne_of_gt hT)) (fun t => divergence ψ u (x t))\n    let Q := fun (a : ℝ) (t : ℕ) =>\n      inner ℝ (g t - b t) (x t - x (t+1)) - 1/a * divergence ψ (x (t+1)) (x t)\n    ((∀ t, t + 1 < T → η (t+1) ≤ η t) →\n      R ≤ M / η (T-1) + ∑ t ∈ range T, Q (η t) t) ∧\n    (∀ k : ℝ, 0 < k → (∀ t < T, η t = k) →\n      R ≤ divergence ψ u x₀ / k + ∑ t ∈ range T, Q k t) ∧\n    ∀ t < T,\n      let B := dualSize p (g t - b t)\n      let C := dualSize p (g t - b t + b (t+1))\n      Q (η t) t ≤ η t * (B^2 - max (B-C) 0 ^ 2) / (2*μ) ∧\n      η t * (B^2 - max (B-C) 0 ^ 2) / (2*μ) ≤ η t * B * min B (2*C) / (2*μ)",
+  "correspondence": "The signed cost sum supports both the maximum and the initial divergence guarantees."
+}

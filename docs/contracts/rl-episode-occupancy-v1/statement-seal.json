@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "From Lemma 6.6 to the sum on printed page 80, printed p. 80 / PDF p. 92",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=92"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A visit to a particular state and action at a given date has a price. The more often that pair appeared at this date in earlier episodes, the smaller the price. Every entry of the price table is fixed before the episode begins.",
+    "Use an arbitrary known function of the state and action."
+  ],
+  "representation": [
+    "There is no success event in this exchange. Conditioning on a later event can change the distribution of the pair.",
+    "Specialize the function to the visit price before summing."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.pair_occupancy": {
+      "header": "theorem pair_occupancy {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h < H)\n    (f : Ω → Fin S × Fin A → ℝ) (hf : knownBefore H k x a π f) :\n    (∫ ω, f ω (x ω k h,a ω k h) ∂μ) =\n      ∫ ω, ∫ p, f ω p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h ∂μ",
+      "sha256": "afbec51c49998cdd95281c7684237b4d0e46bb73b57793ac80a9fba23c9b44f8"
+    },
+    "BanditRLProof.RL.TabularExploration.visits_known": {
+      "header": "theorem visits_known {S A : ℕ} {Ω : Type*} (H k h : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A) (hh : h < H) :\n    knownBefore H k x a π (fun ω p => stageVisits (x ω) (a ω) h k p)",
+      "sha256": "964021ec262d7c6f78e20f267afde43011d2719da9b95b7dc72d994df3403950"
+    },
+    "BanditRLProof.RL.TabularExploration.occupancy_price": {
+      "header": "theorem occupancy_price {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h < H) :\n    (∫ ω, ∫ p, 1 / Real.sqrt ((stageVisits (x ω) (a ω) h k p : ℝ) + 1)\n      ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h ∂μ) =\n      ∫ ω, 1 / Real.sqrt ((stageVisits (x ω) (a ω) h k (x ω k h,a ω k h) : ℝ) + 1) ∂μ",
+      "sha256": "9b267821290b82a2c59a15a8670e9e171cf81f715010d6886b6ccb63bb321a36"
+    },
+    "BanditRLProof.RL.TabularExploration.expected_visit_cost": {
+      "header": "theorem expected_visit_cost {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) :\n    (∫ ω, ∑ k ∈ range K, (∑ h ∈ range H, ∫ p, 1 / Real.sqrt ((stageVisits (x ω) (a ω) h k p : ℝ) + 1)\n          ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h) ∂μ) ≤\n      2 * H * Real.sqrt ((S:ℝ)*A*K)",
+      "sha256": "e0797cdfc29df13ede005897196d34eebe955e936d10cbb0a4e83e16b30afbbe"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeOccupancy.lean": "e52dc61e7229931195605a4e645e9e1c6bf95e6bdc5d3d313df874803a6b9973"
+  },
+  "blind_packet_sha256": "f13e3844221f8c275cde7a412434ad34715ccc1dd6fd0976c4b9af38c2d3989c",
+  "packet_digests": [
+    "f13e3844221f8c275cde7a412434ad34715ccc1dd6fd0976c4b9af38c2d3989c"
+  ],
+  "reviewed_statement": "theorem pair_occupancy {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h < H)\n    (f : Ω → Fin S × Fin A → ℝ) (hf : knownBefore H k x a π f) :\n    (∫ ω, f ω (x ω k h,a ω k h) ∂μ) =\n      ∫ ω, ∫ p, f ω p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h ∂μ\n\ntheorem visits_known {S A : ℕ} {Ω : Type*} (H k h : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A) (hh : h < H) :\n    knownBefore H k x a π (fun ω p => stageVisits (x ω) (a ω) h k p)\n\ntheorem occupancy_price {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h < H) :\n    (∫ ω, ∫ p, 1 / Real.sqrt ((stageVisits (x ω) (a ω) h k p : ℝ) + 1)\n      ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h ∂μ) =\n      ∫ ω, 1 / Real.sqrt ((stageVisits (x ω) (a ω) h k (x ω k h,a ω k h) : ℝ) + 1) ∂μ\n\ntheorem expected_visit_cost {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) :\n    (∫ ω, ∑ k ∈ range K, (∑ h ∈ range H, ∫ p, 1 / Real.sqrt ((stageVisits (x ω) (a ω) h k p : ℝ) + 1)\n          ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h) ∂μ) ≤\n      2 * H * Real.sqrt ((S:ℝ)*A*K)",
+  "correspondence": "The only counting estimate needed here is Lemma 6.6."
+}

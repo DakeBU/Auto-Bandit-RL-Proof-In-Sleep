@@ -667,7 +667,25 @@
       }
       return { source: ids[row[0]], target: ids[row[1]], relation: row[2] };
     });
+    const { node_fields: layouts, ...slice } = payload;
+    if (layouts !== undefined && (!Array.isArray(layouts) || layouts.some((keys) =>
+      !Array.isArray(keys) || !keys.length || new Set(keys).size !== keys.length ||
+      keys.some((key) => typeof key !== "string" || !key || ["id", "kind", "values"].includes(key))
+    ))) {
+      throw new Error("Invalid graph node fields");
+    }
     const nodes = payload.nodes.map((node) => {
+      if (layouts && "values" in node) {
+        const row = node.values;
+        const index = Array.isArray(row) ? row[0] : undefined;
+        const keys = Number.isInteger(index) ? layouts[index] : undefined;
+        if (!keys || row.length !== keys.length + 1 || !("id" in node) ||
+            !("kind" in node) || Object.keys(node).length !== 3) {
+          throw new Error("Invalid graph node values");
+        }
+        const fields = Object.fromEntries(keys.map((key, i) => [key, row[i + 1]]));
+        node = { id: node.id, kind: node.kind, ...fields };
+      }
       if (node.module_route === true) {
         const match = /^module:([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)$/.exec(node.id);
         if (node.kind !== "Lean module" || !match || match[0] !== node.id ||
@@ -697,7 +715,7 @@
       const subtitle = node.id.slice("module:".length);
       return { ...node, label: subtitle.replace(/^BanditRLProof\./, ""), subtitle };
     });
-    return { ...payload, schema_version: 1, nodes, edges };
+    return { ...slice, schema_version: 1, nodes, edges };
   };
 
   const initialize = (payload, view = "overview") => {

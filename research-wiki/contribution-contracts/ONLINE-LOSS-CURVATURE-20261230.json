@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOSS-CURVATURE-20261230",
+  "route": "online-learning/chapter-7/loss-curvature",
+  "frontier_cell": "online-loss-curvature",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.25 on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "target": "Restrict the actual losses and compute the curvature of every prefix.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLossCurvature.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.curved_restrict",
+    "BanditRL.OnlineLearning.Leader.positive_totals",
+    "BanditRL.OnlineLearning.Leader.curved_total",
+    "BanditRL.OnlineLearning.Leader.chord_restriction"
+  ],
+  "source_assumptions": [
+    "On a convex set V the actual losses admit nonnegative moduli for a common norm. Each loss is proper and closed. It is finite on V and has a global support at every feasible point.",
+    "The denominator uses the prefix ending at the current loss."
+  ],
+  "representation": [
+    "A valid modulus need not be the largest possible one.",
+    "Check finiteness on the comparison set."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Start with any feasible point. Sum the moduli, control one step by a supporting functional, and use the comparator for the last step."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.curved_restrict",
+      "BanditRL.OnlineLearning.Leader.positive_totals",
+      "BanditRL.OnlineLearning.Leader.curved_total"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.curved_restrict",
+      "BanditRL.OnlineLearning.Leader.positive_totals",
+      "BanditRL.OnlineLearning.Leader.curved_total",
+      "BanditRL.OnlineLearning.Leader.chord_restriction",
+      "BanditRL.OnlineLearning.Leader.curvedLosses"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLossCurvatureCanary.restrict_first",
+      "Tests.OnlineLossCurvatureCanary.restrict_later",
+      "Tests.OnlineLossCurvatureCanary.totals_first",
+      "Tests.OnlineLossCurvatureCanary.totals_later",
+      "Tests.OnlineLossCurvatureCanary.curved_first",
+      "Tests.OnlineLossCurvatureCanary.curved_later",
+      "Tests.OnlineLossCurvatureCanary.chord_first",
+      "Tests.OnlineLossCurvatureCanary.chord_later"
+    ],
+    "planned_consumers": [
+      "Use the summed curvature to prove existence."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "One positive first contribution suffices."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-loss-curvature",
+    "blind_decoder": "The independent reading recovered the possible tie at the first decision, uniqueness after positive prefixes, and the bound for every choice of global subgradients. Packet SHA256 values 5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba",
+    "source_reviewer": "The real fractions require positive cumulative moduli. Definition 4.1 permits a specified modulus of zero. A linear example shows both the missing minimum and the failure of assigning zero to the first quotient.",
+    "remaining_semantic_delta": "A valid modulus need not be the largest possible one. Check finiteness on the comparison set."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The learner can minimize the losses it has actually observed. The proof uses the curvature of one more loss than the learner has seen at prediction time.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.curved_restrict",
+      "BanditRL.OnlineLearning.Leader.positive_totals",
+      "BanditRL.OnlineLearning.Leader.curved_total",
+      "BanditRL.OnlineLearning.Leader.chord_restriction"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which curvature belongs in the denominator?",
+    "banditrlwiki": "no-change-with-reason: Any feasible point can be the first decision. For a fixed loss sequence the later minimizers are unique under positive cumulative moduli. Compare with every feasible point and any global subgradients. The chosen first modulus must be positive when the horizon is nonempty for all real quotients to exist. Later moduli may vanish.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Later zero moduli can coexist with positive totals.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLossCurvature",
+      "python -B -m unittest tools.test_book_registry",
+      "Can the cumulative modulus stay positive when the current loss is linear?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLossCurvature.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-loss-curvature:5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+      ],
+      "expected_information_gain": "Restrict the actual losses and compute the curvature of every prefix.",
+      "shared_verified_context_digest": "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Let a be the weight on the first point.",
+      "selection_reason": "One positive first contribution suffices."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 7.25 on printed page 119",
+        "Strong convexity on a set",
+        "Adding the moduli"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.curved_restrict",
+        "BanditRL.OnlineLearning.Leader.positive_totals",
+        "BanditRL.OnlineLearning.Leader.curved_total",
+        "BanditRL.OnlineLearning.Leader.chord_restriction"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

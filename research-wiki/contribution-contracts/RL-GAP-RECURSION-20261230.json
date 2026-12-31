@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-GAP-RECURSION-20261230",
+  "route": "reinforcement-learning/chapter-6/gap-recursion",
+  "frontier_cell": "rl-gap-recursion",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The recursion and its two consequences in Lemma 6.10 on printed page 82, printed p. 82 / PDF p. 94",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94"
+  },
+  "target": "Compare greedy and optimal values, iterate the inequality and obtain both bounds in Lemma 6.10.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/GapRecursion.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.gap_step",
+    "BanditRLProof.RL.TabularExploration.gap_iteration",
+    "BanditRLProof.RL.TabularExploration.gap_estimate",
+    "BanditRLProof.RL.TabularExploration.lemma_6_10"
+  ],
+  "source_assumptions": [
+    "Fix one episode on the model event and assume the uniform function estimate. At each state the policy maximizes the raw optimistic action score. Expectations after a restart follow the same policy under the true transitions.",
+    "The model event and the uniform function bound hold at the same time."
+  ],
+  "representation": [
+    "The bonus logarithm uses S and the remainder logarithm uses the square of S. Neither logarithm is changed when restarting at a later date.",
+    "Use the planned value minus the true optimum."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Keep the date of the transition fixed. Split the empirical continuation into an optimal part and a gap. Bound the gap under the true law and sum along the original policy after a restart."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.gap_step",
+      "BanditRLProof.RL.TabularExploration.refined_charge",
+      "BanditRLProof.RL.TabularExploration.gap_iteration",
+      "BanditRLProof.RL.TabularExploration.gap_estimate"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.gap_step",
+      "BanditRLProof.RL.TabularExploration.gap_iteration",
+      "BanditRLProof.RL.TabularExploration.gap_estimate",
+      "BanditRLProof.RL.TabularExploration.lemma_6_10"
+    ],
+    "known_consumers": [
+      "Tests.GapRecursionCanary.action_bound_unit",
+      "Tests.GapRecursionCanary.action_bound_later",
+      "Tests.GapRecursionCanary.recursive_bound_unit",
+      "Tests.GapRecursionCanary.recursive_bound_later",
+      "Tests.GapRecursionCanary.restart_bound_unit",
+      "Tests.GapRecursionCanary.restart_bound_later",
+      "Tests.GapRecursionCanary.combined_bound_unit",
+      "Tests.GapRecursionCanary.combined_bound_later"
+    ],
+    "planned_consumers": [
+      "Sum the errors over the dates of a single episode."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The constants in both inequalities are retained."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-gap-recursion",
+    "blind_decoder": "The independent reading recovered the time reversal in the empirical rows, the direction of the error, the policy used after restarting and the range of exponents. Packet SHA256 values 1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd",
+    "source_reviewer": "The last line on page 82 needs the finite horizon restriction on the exponent. The recursion and both expected cost bounds retain their printed coefficients.",
+    "remaining_semantic_delta": "The bonus logarithm uses S and the remainder logarithm uses the square of S. Neither logarithm is changed when restarting at a later date. Use the planned value minus the true optimum."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The model estimate is applied twice, first to a fixed optimal value and then to a gap chosen from observations. The second use creates the factor on the next gap.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.gap_step",
+      "BanditRLProof.RL.TabularExploration.gap_iteration",
+      "BanditRLProof.RL.TabularExploration.gap_estimate",
+      "BanditRLProof.RL.TabularExploration.lemma_6_10"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does a local error affect earlier decisions?",
+    "banditrlwiki": "no-change-with-reason: Prove the second bonus exactly using the remaining value span on capped and empty rows. Restart the true dynamics from any state. Restrict the exponential comparison to indices within the horizon.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The example illustrates the order of maximization and clipping.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.GapRecursion",
+      "python -B -m unittest tools.test_book_registry",
+      "Which action does Algorithm 6 select when clipping creates a tie?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/GapRecursion.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-gap-recursion:1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd"
+      ],
+      "expected_information_gain": "Compare greedy and optimal values, iterate the inequality and obtain both bounds in Lemma 6.10.",
+      "shared_verified_context_digest": "1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the same action on both sides.",
+      "selection_reason": "The constants in both inequalities are retained."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The recursion and its two consequences in Lemma 6.10 on printed page 82",
+        "The empirical rule in Algorithm 6",
+        "Single episode regret in Lemma 6.11"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.gap_step",
+        "BanditRLProof.RL.TabularExploration.gap_iteration",
+        "BanditRLProof.RL.TabularExploration.gap_estimate",
+        "BanditRLProof.RL.TabularExploration.lemma_6_10"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}
