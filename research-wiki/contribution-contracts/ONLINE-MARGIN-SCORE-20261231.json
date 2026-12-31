@@ -1,0 +1,184 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-MARGIN-SCORE-20261231",
+  "route": "online-learning/chapter-7/margin-score",
+  "frontier_cell": "online-margin-score",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Scalar calculation for Example 7.37 on printed page 125, printed p. 125 / PDF p. 137",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=137"
+  },
+  "target": "Differentiate the transformed scalar logistic loss and bound its curvature on a left half-line.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineMarginScore.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv",
+    "BanditRL.OnlineLearning.ExpConcavity.margin_rate_deriv",
+    "BanditRL.OnlineLearning.ExpConcavity.margin_sigmoid_bound",
+    "BanditRL.OnlineLearning.ExpConcavity.margin_score_concave"
+  ],
+  "source_assumptions": [
+    "SOURCE. The logistic exponent uses the negative inner product.",
+    "TYPING. The auxiliary derivatives hold for arbitrary real a and t.",
+    "The auxiliary sufficient condition assumes positive a at most exp(−U). The ball theorem proves the comparison when U is nonnegative."
+  ],
+  "representation": [
+    "This step proves a scalar sufficient condition. The feature vector has not yet been introduced.",
+    "On a left ray the smallest allowed upper bound on a comes from the right endpoint."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the scalar logarithmic derivative and the linear pullback of exponential concavity. Compare extended values by their exponential scores and use the affine score on the ray."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.log_sum_exp_slope"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv",
+      "BanditRL.OnlineLearning.ExpConcavity.margin_rate_deriv",
+      "BanditRL.OnlineLearning.ExpConcavity.margin_sigmoid_bound",
+      "BanditRL.OnlineLearning.ExpConcavity.margin_score_concave",
+      "BanditRL.OnlineLearning.ExpConcavity.marginScore",
+      "BanditRL.OnlineLearning.ExpConcavity.marginRate"
+    ],
+    "known_consumers": [
+      "Tests.OnlineMarginScoreCanary.verify_margin_score_deriv_smooth",
+      "Tests.OnlineMarginScoreCanary.verify_margin_score_deriv_zero",
+      "Tests.OnlineMarginScoreCanary.verify_margin_rate_deriv_smooth",
+      "Tests.OnlineMarginScoreCanary.verify_margin_rate_deriv_zero",
+      "Tests.OnlineMarginScoreCanary.verify_margin_sigmoid_bound_edge",
+      "Tests.OnlineMarginScoreCanary.verify_margin_sigmoid_bound_fail",
+      "Tests.OnlineMarginScoreCanary.verify_margin_score_concave_edge",
+      "Tests.OnlineMarginScoreCanary.verify_margin_score_concave_zero"
+    ],
+    "planned_consumers": [
+      "Compose the scalar score with the negative inner product."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the signed scalar input so the largest permitted value of t controls the condition."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-margin-score",
+    "blind_decoder": "Independent AI reviewer dec31_blind_p. The independent reconstruction identified the printed logistic parameter for every real radius, including the empty case. The global constant may be infinite. The nonconstant example has a finite extension to the real line. Packet SHA256 values 068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7",
+    "source_reviewer": "Independent AI reviewer dec31_source_m. Problem 7.7 asks for the proof of Example 7.37. Both positions share a single argument. Proposition 7.38 uses a finite extrapolation weight. In Remark 7.40 the value zero on negative inputs is one choice extending the printed formula.",
+    "remaining_semantic_delta": "This step proves a scalar sufficient condition. The feature vector has not yet been introduced. On a left ray the smallest allowed upper bound on a comes from the right endpoint."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A scalar sigmoid calculation covers every signed prediction below an upper bound. Comparing a ray with the whole line then distinguishes two different roles of the domain.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv",
+      "BanditRL.OnlineLearning.ExpConcavity.margin_rate_deriv",
+      "BanditRL.OnlineLearning.ExpConcavity.margin_sigmoid_bound",
+      "BanditRL.OnlineLearning.ExpConcavity.margin_score_concave"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why does an upper margin bound help?",
+    "banditrlwiki": "no-change-with-reason: The exercise asks for the proof of Example 7.37. Both positions use one theorem. The full-space result allows the constant infinite loss. The ray example has an explicit finite extension by zero outside the nonnegative ray.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The derivative identities allow any real a. The concavity argument here requires a positive parameter.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineMarginScore",
+      "python -B -m unittest tools.test_book_registry"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineMarginScore.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-margin-score:068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7"
+      ],
+      "expected_information_gain": "Differentiate the transformed scalar logistic loss and bound its curvature on a left half-line.",
+      "shared_verified_context_digest": "068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Differentiate both A and s.",
+      "selection_reason": "Use the signed scalar input so the largest permitted value of t controls the condition."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Scalar calculation for Example 7.37 on printed page 125",
+        "The exponential score",
+        "Proof requested in Problem 7.7"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_rate_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_sigmoid_bound",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_concave"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

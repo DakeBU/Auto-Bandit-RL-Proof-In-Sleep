@@ -1823,3 +1823,7 @@ import BanditRLProof.OnlineWeightPath
 import BanditRLProof.OnlineWeightCurvature
 import BanditRLProof.OnlineExpHessian
 import BanditRLProof.OnlineSquareExp
+import BanditRLProof.OnlineMarginScore
+import BanditRLProof.OnlineLogisticExp
+import BanditRLProof.OnlineExpConstant
+import BanditRLProof.OnlineExpRay

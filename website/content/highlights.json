@@ -71343,6 +71343,304 @@
         "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff",
         "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one"
       ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv",
+      "title": "Derivative of the scalar score",
+      "chapter": "online-margin-score",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "The derivative of the transformed scalar logistic loss is minus the parameter times the score times the sigmoid.",
+      "math": "A'=-aAs",
+      "intuition": "Use the derivative of log of one plus the exponential and the chain rule.",
+      "why": "The derivative of the loss is a sigmoid. In the second derivative of the transformed score, a single linear expression in the sigmoid decides the sign.",
+      "position": "Derivative of the scalar score",
+      "proof_idea": "Use the derivative of log of one plus the exponential and the chain rule.",
+      "lean_notes": "The parameter need not be positive for differentiation.",
+      "dependencies": [
+        "BanditRL.OnlineTraining.log_sum_exp_slope",
+        "BanditRL.OnlineLearning.ExpConcavity.marginScore",
+        "BanditRL.OnlineLearning.ExpConcavity.marginRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.margin_rate_deriv",
+      "title": "Derivative of the rate",
+      "chapter": "online-margin-score",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The derivative of the score rate factors into the parameter, the score, the sigmoid and one sign factor.",
+      "math": "A''=aAs((1+a)s-1)",
+      "intuition": "Apply the product rule and factor the two resulting terms.",
+      "why": "The derivative of the loss is a sigmoid. In the second derivative of the transformed score, a single linear expression in the sigmoid decides the sign.",
+      "position": "Derivative of the rate",
+      "proof_idea": "Apply the product rule and factor the two resulting terms.",
+      "lean_notes": "Both the score and the sigmoid stay positive.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.marginRate"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.margin_sigmoid_bound",
+      "title": "A scalar inequality",
+      "chapter": "online-margin-score",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "The sign factor is nonpositive exactly when the parameter is at most the exponential of minus the input.",
+      "math": "(1+a)s(t)\\le1\\iff a\\le e^{-t}",
+      "intuition": "Multiply by the positive sigmoid denominator and subtract one.",
+      "why": "The derivative of the loss is a sigmoid. In the second derivative of the transformed score, a single linear expression in the sigmoid decides the sign.",
+      "position": "A scalar inequality",
+      "proof_idea": "Multiply by the positive sigmoid denominator and subtract one.",
+      "lean_notes": "No domain restriction is needed for the equivalence.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.margin_score_concave",
+      "title": "Concavity on a left ray",
+      "chapter": "online-margin-score",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "consumer",
+      "plain": "The exponential score is concave on the entire ray ending at U under the stated positive parameter bound.",
+      "math": "0<a\\le e^{-U},\\quad t\\le U",
+      "intuition": "Apply the scalar derivative test using the upper endpoint to bound the sign factor.",
+      "why": "The derivative of the loss is a sigmoid. In the second derivative of the transformed score, a single linear expression in the sigmoid decides the sign.",
+      "position": "Concavity on a left ray",
+      "proof_idea": "Apply the scalar derivative test using the upper endpoint to bound the sign factor.",
+      "lean_notes": "The interval can be unbounded below.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_rate_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_sigmoid_bound"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_concave_subset",
+      "title": "Convex restriction",
+      "chapter": "online-logistic-exp",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "An exponentially concave loss keeps its parameter on any convex subset.",
+      "math": "W\\subseteq V",
+      "intuition": "Restrict the concavity inequality to the smaller convex set.",
+      "why": "First prove concavity of the score on a half-space. A norm estimate places the ball inside this half-space, giving the parameter stated in the example.",
+      "position": "Convex restriction",
+      "proof_idea": "Restrict the concavity inequality to the smaller convex set.",
+      "lean_notes": "The global exclusion of negative infinity is unchanged.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.IsExpConcaveOn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.margin_halfspace",
+      "title": "Negative inner product",
+      "chapter": "online-logistic-exp",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The logistic loss is exponentially concave on this half-space for each positive parameter at most the exponential of minus U.",
+      "math": "-\\langle z,x\\rangle\\le U",
+      "intuition": "Use the linear pullback of the scalar score.",
+      "why": "First prove concavity of the score on a half-space. A norm estimate places the ball inside this half-space, giving the parameter stated in the example.",
+      "position": "Negative inner product",
+      "proof_idea": "Use the linear pullback of the scalar score.",
+      "lean_notes": "The feature need not have bounded norm here.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_concave",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_linear_shift",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_real"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.margin_score_ball",
+      "title": "A stronger sufficient bound",
+      "chapter": "online-logistic-exp",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "consumer",
+      "plain": "With feature norm at most one, the logistic loss is exponentially concave on the closed ball for this range of parameters.",
+      "math": "0<a\\le e^{-U}",
+      "intuition": "Place every feasible predictor in the half-space and restrict the score.",
+      "why": "First prove concavity of the score on a half-space. A norm estimate places the ball inside this half-space, giving the parameter stated in the example.",
+      "position": "A stronger sufficient bound",
+      "proof_idea": "Place every feasible predictor in the half-space and restrict the score.",
+      "lean_notes": "This is an intermediate bound for the example.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_subset",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_halfspace"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.logistic_exp_ball",
+      "title": "The parameter in Example 7.37",
+      "chapter": "online-logistic-exp",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The logistic loss with negative inner product in the exponent is exponentially concave on the stated ball with the printed parameter.",
+      "math": "a=\\tfrac12 e^{-2U}",
+      "intuition": "Compare the two bounds for nonnegative radius and check the empty case directly.",
+      "why": "First prove concavity of the score on a half-space. A norm estimate places the ball inside this half-space, giving the parameter stated in the example.",
+      "position": "The parameter in Example 7.37",
+      "proof_idea": "Compare the two bounds for nonnegative radius and check the empty case directly.",
+      "lean_notes": "This theorem also answers Problem 7.7 on printed page 139.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_ball"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.exp_weight_injective",
+      "title": "Recover an extended value",
+      "chapter": "online-exp-constant",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "Equal scores imply equal extended losses when negative infinity is excluded and the parameter is positive.",
+      "math": "T_a(s)=T_a(t)\\implies s=t",
+      "intuition": "Handle positive infinity separately and cancel the nonzero exponent coefficient for finite values.",
+      "why": "If two scores differed, extending their chord past the lower point would violate concavity or nonnegativity. Equality of all scores gives equality of all losses.",
+      "position": "Recover an extended value",
+      "proof_idea": "Handle positive infinity separately and cancel the nonzero exponent coefficient for finite values.",
+      "lean_notes": "The transform assigns zero to positive infinity.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.expWeight",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_top"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.global_concave_nonneg",
+      "title": "Nonnegative concavity",
+      "chapter": "online-exp-constant",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "A globally nonnegative real function that is concave on an entire real vector space is constant.",
+      "math": "g(u)=g(v)",
+      "intuition": "If one value were higher, extend the chord through the lower value with the selected weight.",
+      "why": "If two scores differed, extending their chord past the lower point would violate concavity or nonnegativity. Equality of all scores gives equality of all losses.",
+      "position": "Nonnegative concavity",
+      "proof_idea": "If one value were higher, extend the chord through the lower value with the selected weight.",
+      "lean_notes": "No smoothness or norm is needed.",
+      "dependencies": []
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.global_exp_constant",
+      "title": "Equality of all losses",
+      "chapter": "online-exp-constant",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "An exponentially concave loss on the entire space has equal values at any two points.",
+      "math": "f(x)=f(y)",
+      "intuition": "First show that all scores agree. Then use injectivity on the allowed values.",
+      "why": "If two scores differed, extending their chord past the lower point would violate concavity or nonnegativity. Equality of all scores gives equality of all losses.",
+      "position": "Equality of all losses",
+      "proof_idea": "First show that all scores agree. Then use injectivity on the allowed values.",
+      "lean_notes": "The proof works on a real vector space.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.global_concave_nonneg",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_nonneg",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_injective"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.global_exp_cases",
+      "title": "Finite or infinite",
+      "chapter": "online-exp-constant",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "The global loss is either everywhere positive infinity or everywhere equal to a single real number.",
+      "math": "f\\equiv+\\infty\\quad\\text{or}\\quad f\\equiv c\\in\\mathbb R",
+      "intuition": "Inspect the value at zero and use constancy to propagate it.",
+      "why": "If two scores differed, extending their chord past the lower point would violate concavity or nonnegativity. Equality of all scores gives equality of all losses.",
+      "position": "Finite or infinite",
+      "proof_idea": "Inspect the value at zero and use constancy to propagate it.",
+      "lean_notes": "The second case uses real projection only after excluding both infinities.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.global_exp_constant"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.ray_log_value",
+      "title": "Loss on the ray",
+      "chapter": "online-exp-ray",
+      "featured": true,
+      "teaching_order": 1,
+      "source_match": "consumer",
+      "plain": "On nonnegative inputs the finite extension agrees with the source formula.",
+      "math": "x\\ge0\\implies f(x)=-\\log(1+x)",
+      "intuition": "Use the nonnegative branch of the definition.",
+      "why": "The exponential score with parameter one is affine on the ray. The loss varies there even though the domain has no upper bound.",
+      "position": "Loss on the ray",
+      "proof_idea": "Use the nonnegative branch of the definition.",
+      "lean_notes": "The alternative branch is zero.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.rayLogLoss"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.ray_log_weight",
+      "title": "An affine score",
+      "chapter": "online-exp-ray",
+      "featured": true,
+      "teaching_order": 2,
+      "source_match": "consumer",
+      "plain": "The transformed loss has value one plus the input at each point of the ray.",
+      "math": "e^{-f(x)}=1+x",
+      "intuition": "Use the finite score formula and positivity of the logarithm argument.",
+      "why": "The exponential score with parameter one is affine on the ray. The loss varies there even though the domain has no upper bound.",
+      "position": "An affine score",
+      "proof_idea": "Use the finite score formula and positivity of the logarithm argument.",
+      "lean_notes": "The value at zero equals one.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.ray_log_value",
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_real"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.ray_log_exp_concave",
+      "title": "Concavity on the ray",
+      "chapter": "online-exp-ray",
+      "featured": true,
+      "teaching_order": 3,
+      "source_match": "closest-source",
+      "plain": "The finite loss is exponentially concave on the closed nonnegative ray with parameter one.",
+      "math": "A(bx+cy)=bA(x)+cA(y)",
+      "intuition": "Feasible averages stay on the ray. Substitute the affine score at all three points.",
+      "why": "The exponential score with parameter one is affine on the ray. The loss varies there even though the domain has no upper bound.",
+      "position": "Concavity on the ray",
+      "proof_idea": "Feasible averages stay on the ray. Substitute the affine score at all three points.",
+      "lean_notes": "The two weights are nonnegative and sum to one.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.ray_log_weight",
+        "BanditRL.OnlineLearning.ExpConcavity.IsExpConcaveOn"
+      ]
+    },
+    {
+      "full_name": "BanditRL.OnlineLearning.ExpConcavity.ray_log_example",
+      "title": "Unbounded and nonconstant",
+      "chapter": "online-exp-ray",
+      "featured": true,
+      "teaching_order": 4,
+      "source_match": "closest-source",
+      "plain": "There is a proper convex domain unbounded above on which a finite loss varies and is exponentially concave.",
+      "math": "V=[0,\\infty),\\quad f(0)\\ne f(1)",
+      "intuition": "Use the ray and compare the transformed values at zero and one.",
+      "why": "The exponential score with parameter one is affine on the ray. The loss varies there even though the domain has no upper bound.",
+      "position": "Unbounded and nonconstant",
+      "proof_idea": "Use the ray and compare the transformed values at zero and one.",
+      "lean_notes": "The function is defined on the whole real line.",
+      "dependencies": [
+        "BanditRL.OnlineLearning.ExpConcavity.ray_log_exp_concave",
+        "BanditRL.OnlineLearning.ExpConcavity.ray_log_weight"
+      ]
     }
   ]
 }
