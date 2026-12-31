@@ -1,0 +1,50 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 7.40 on printed page 126, printed p. 126 / PDF p. 138",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=138"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "TYPING. The real line supplies an existential witness.",
+    "SOURCE. The loss is finite everywhere and the exponential concavity claim concerns a proper unbounded convex subset.",
+    "The example has no additional hypothesis."
+  ],
+  "representation": [
+    "The example proves existence on one unbounded convex set. It gives no general criterion for unbounded domains.",
+    "The ray extends indefinitely in one direction, yet a chord can encounter the other endpoint at zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.ray_log_value": {
+      "header": "theorem ray_log_value {x : ℝ} (hx : 0 ≤ x) : rayLogLoss x = -Real.log (1 + x)",
+      "sha256": "42400e45d0fe8352812eb5b4cbc831156a324f96382aec59f845da969f03cc2d"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.ray_log_weight": {
+      "header": "theorem ray_log_weight {x : ℝ} (hx : 0 ≤ x) :\n    expWeight 1 (rayLogLoss x : EReal) = 1 + x",
+      "sha256": "e6bca3c03507e27fc2c7b7d2b18d10f79e8e240e77bbc9834471e21125d7e2b4"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.ray_log_exp_concave": {
+      "header": "theorem ray_log_exp_concave : IsExpConcaveOn (Ici (0 : ℝ)) 1\n    (fun x : ℝ => ((rayLogLoss x : ℝ) : EReal))",
+      "sha256": "0fb237d1d0f526520d89ca3c337e97740ce9e0b4a9eea62a72fdd7d578c20d77"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.ray_log_example": {
+      "header": "theorem ray_log_example :\n    ∃ (V : Set ℝ) (f : ℝ → ℝ), Convex ℝ V ∧ V ⊂ Set.univ ∧ ¬ BddAbove V ∧\n      (∃ x ∈ V, ∃ y ∈ V, f x ≠ f y) ∧\n      IsExpConcaveOn V 1 (fun x => (f x : EReal))",
+      "sha256": "d3ef69db5d84aaf72c227c7727eb4854975a1f57361b01bc66d002135d668372"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExpRay.lean": "6e30bb6659a4ba43e90e63cac9b834ecfc2cbb542ac9d57fea98f569d91c9753"
+  },
+  "blind_packet_sha256": "068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7",
+  "packet_digests": [
+    "068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7"
+  ],
+  "reviewed_statement": "theorem ray_log_value {x : ℝ} (hx : 0 ≤ x) : rayLogLoss x = -Real.log (1 + x)\n\ntheorem ray_log_weight {x : ℝ} (hx : 0 ≤ x) :\n    expWeight 1 (rayLogLoss x : EReal) = 1 + x\n\ntheorem ray_log_exp_concave : IsExpConcaveOn (Ici (0 : ℝ)) 1\n    (fun x : ℝ => ((rayLogLoss x : ℝ) : EReal))\n\ntheorem ray_log_example :\n    ∃ (V : Set ℝ) (f : ℝ → ℝ), Convex ℝ V ∧ V ⊂ Set.univ ∧ ¬ BddAbove V ∧\n      (∃ x ∈ V, ∃ y ∈ V, f x ≠ f y) ∧\n      IsExpConcaveOn V 1 (fun x => (f x : EReal))",
+  "correspondence": "The finite values assigned on negative inputs are one explicit extension. Exponential concavity is required only on the ray.",
+  "definition_kind": {
+    "rayLogLoss": "literal"
+  },
+  "binding_scope": "The source premises above apply to the endpoint. Intermediate lemmas use their displayed local assumptions. No stochastic model or feedback is involved."
+}

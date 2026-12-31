@@ -1,0 +1,51 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Scalar calculation for Example 7.37 on printed page 125, printed p. 125 / PDF p. 137",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=137"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "SOURCE. The logistic exponent uses the negative inner product.",
+    "TYPING. The auxiliary derivatives hold for arbitrary real a and t.",
+    "The auxiliary sufficient condition assumes positive a at most exp(−U). The ball theorem proves the comparison when U is nonnegative."
+  ],
+  "representation": [
+    "This step proves a scalar sufficient condition. The feature vector has not yet been introduced.",
+    "On a left ray the smallest allowed upper bound on a comes from the right endpoint."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv": {
+      "header": "theorem margin_score_deriv (a t : ℝ) :\n    HasDerivAt (marginScore a) (marginRate a t) t",
+      "sha256": "2fcee59cb69ce207bc5bf0fb5b4d78375beaa8e65708b31dc5ed6e8feb9a4caa"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.margin_rate_deriv": {
+      "header": "theorem margin_rate_deriv (a t : ℝ) :\n    HasDerivAt (marginRate a)\n      (a * marginScore a t * Real.sigmoid t * ((1 + a) * Real.sigmoid t - 1)) t",
+      "sha256": "b5d47a51476c88cdb5a6bf1ee6fcbffa160c30ab678cf6e659399a64e7c73f3d"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.margin_sigmoid_bound": {
+      "header": "theorem margin_sigmoid_bound {a t : ℝ} :\n    (1 + a) * Real.sigmoid t ≤ 1 ↔ a ≤ Real.exp (-t)",
+      "sha256": "cbcde23c3ad7551099d23466a62dfa192b289d42c3dbd8de6f5525caa9b350ba"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.margin_score_concave": {
+      "header": "theorem margin_score_concave {a U : ℝ} (ha : 0 < a) (hb : a ≤ Real.exp (-U)) :\n    ConcaveOn ℝ (Iic U) (marginScore a)",
+      "sha256": "ff8edda58f841a174b324b6af3830bc2ae196f4bb18fcfbdc918e9fceb71c50a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMarginScore.lean": "4c32c6a802fdae5c1a50b2c511d6853f35f11e673bde43ace057f60037f45195"
+  },
+  "blind_packet_sha256": "068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7",
+  "packet_digests": [
+    "068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7"
+  ],
+  "reviewed_statement": "theorem margin_score_deriv (a t : ℝ) :\n    HasDerivAt (marginScore a) (marginRate a t) t\n\ntheorem margin_rate_deriv (a t : ℝ) :\n    HasDerivAt (marginRate a)\n      (a * marginScore a t * Real.sigmoid t * ((1 + a) * Real.sigmoid t - 1)) t\n\ntheorem margin_sigmoid_bound {a t : ℝ} :\n    (1 + a) * Real.sigmoid t ≤ 1 ↔ a ≤ Real.exp (-t)\n\ntheorem margin_score_concave {a U : ℝ} (ha : 0 < a) (hb : a ≤ Real.exp (-U)) :\n    ConcaveOn ℝ (Iic U) (marginScore a)",
+  "correspondence": "The derivative identities allow any real a. The concavity argument here requires a positive parameter.",
+  "definition_kind": {
+    "marginScore": "literal",
+    "marginRate": "literal"
+  },
+  "binding_scope": "The source premises above apply to the endpoint. Intermediate lemmas use their displayed local assumptions. No stochastic model or feedback is involved."
+}

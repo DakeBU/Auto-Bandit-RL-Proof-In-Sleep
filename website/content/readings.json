@@ -207996,6 +207996,898 @@
           "sections": "The definition of exponential concavity"
         }
       ]
+    },
+    {
+      "slug": "online-margin-score",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Scalar calculation for Example 7.37 on printed page 125"
+      },
+      "notation": [
+        {
+          "term": "t",
+          "meaning": "Negative signed prediction."
+        },
+        {
+          "term": "s",
+          "meaning": "Sigmoid evaluated at t."
+        },
+        {
+          "term": "A",
+          "meaning": "Transformed scalar loss."
+        },
+        {
+          "term": "U",
+          "meaning": "Upper bound on t."
+        }
+      ],
+      "algorithm": {
+        "title": "Compare a with the exponential of minus t",
+        "kind": "The scalar logistic score",
+        "steps": [
+          {
+            "title": "Take the derivative of the loss",
+            "detail": "Reuse the logarithmic derivative from the earlier chapter.",
+            "math": "s(t)=(1+e^{-t})^{-1}",
+            "fallback": "The sigmoid is positive."
+          },
+          {
+            "title": "Differentiate the score",
+            "detail": "Let the loss be ℓ and keep its derivative as a factor.",
+            "math": "A=e^{-a\\ell},\\quad A'=-aAs",
+            "fallback": "For positive a the score is decreasing."
+          },
+          {
+            "title": "Check the sign",
+            "detail": "The remaining factor must be nonpositive.",
+            "math": "(1+a)s(t)\\le1",
+            "fallback": "This is equivalent to an exponential parameter bound."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_rate_deriv",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_sigmoid_bound",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_concave"
+      ],
+      "source_theorems": [
+        {
+          "label": "Derivative of the scalar score",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "A'=-aAs",
+          "fallback": "The derivative of the transformed scalar logistic loss is minus the parameter times the score times the sigmoid.",
+          "plain": "The derivative of the transformed scalar logistic loss is minus the parameter times the score times the sigmoid.",
+          "relationship": "Use the derivative of log of one plus the exponential and the chain rule.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the negative signed prediction as the scalar argument t. The loss is the natural logarithm of one plus the exponential of t. Let A denote the score after applying the negative exponential with parameter a.",
+            "assumptions": "Use a real scalar input.",
+            "parameters": "Take any real a and t.",
+            "guarantee": "The derivative of the transformed scalar logistic loss is minus the parameter times the score times the sigmoid.",
+            "evaluation": "Which endpoint of the lower ray gives the strongest restriction on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The parameter need not be positive for differentiation."
+          }
+        },
+        {
+          "label": "Derivative of the rate",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "A''=aAs((1+a)s-1)",
+          "fallback": "The derivative of the score rate factors into the parameter, the score, the sigmoid and one sign factor.",
+          "plain": "The derivative of the score rate factors into the parameter, the score, the sigmoid and one sign factor.",
+          "relationship": "Apply the product rule and factor the two resulting terms.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the negative signed prediction as the scalar argument t. The loss is the natural logarithm of one plus the exponential of t. Let A denote the score after applying the negative exponential with parameter a.",
+            "assumptions": "Use the full exponential transform of the logistic loss.",
+            "parameters": "Take any real a and t.",
+            "guarantee": "The derivative of the score rate factors into the parameter, the score, the sigmoid and one sign factor.",
+            "evaluation": "Which endpoint of the lower ray gives the strongest restriction on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "Both the score and the sigmoid stay positive."
+          }
+        },
+        {
+          "label": "A scalar inequality",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "(1+a)s(t)\\le1\\iff a\\le e^{-t}",
+          "fallback": "The sign factor is nonpositive exactly when the parameter is at most the exponential of minus the input.",
+          "plain": "The sign factor is nonpositive exactly when the parameter is at most the exponential of minus the input.",
+          "relationship": "Multiply by the positive sigmoid denominator and subtract one.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the negative signed prediction as the scalar argument t. The loss is the natural logarithm of one plus the exponential of t. Let A denote the score after applying the negative exponential with parameter a.",
+            "assumptions": "Use the usual real sigmoid.",
+            "parameters": "Take any real a and t.",
+            "guarantee": "The sign factor is nonpositive exactly when the parameter is at most the exponential of minus the input.",
+            "evaluation": "Which endpoint of the lower ray gives the strongest restriction on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No domain restriction is needed for the equivalence."
+          }
+        },
+        {
+          "label": "Concavity on a left ray",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "0<a\\le e^{-U},\\quad t\\le U",
+          "fallback": "The exponential score is concave on the entire ray ending at U under the stated positive parameter bound.",
+          "plain": "The exponential score is concave on the entire ray ending at U under the stated positive parameter bound.",
+          "relationship": "Apply the scalar derivative test using the upper endpoint to bound the sign factor.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use the negative signed prediction as the scalar argument t. The loss is the natural logarithm of one plus the exponential of t. Let A denote the score after applying the negative exponential with parameter a.",
+            "assumptions": "Choose a finite upper endpoint for the scalar argument.",
+            "parameters": "Use a positive parameter at most the exponential of minus U.",
+            "guarantee": "The exponential score is concave on the entire ray ending at U under the stated positive parameter bound.",
+            "evaluation": "Which endpoint of the lower ray gives the strongest restriction on the parameter?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The interval can be unbounded below."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The left ray ending at zero",
+        "intro": "Take U equal to zero and a equal to one. The endpoint has zero second derivative.",
+        "steps": [
+          {
+            "title": "Evaluate the sigmoid",
+            "detail": "At zero the exponential in the denominator is one.",
+            "math": "s(0)=\\tfrac12",
+            "fallback": "The sign factor vanishes."
+          },
+          {
+            "title": "Move left",
+            "detail": "Take the negative logarithm of two.",
+            "math": "s(-\\log 2)=\\tfrac13",
+            "fallback": "The sigmoid is now smaller."
+          },
+          {
+            "title": "Check the sign factor",
+            "detail": "With a equal to one, double the sigmoid and subtract one.",
+            "math": "2s(-\\log 2)-1=-\\tfrac13",
+            "fallback": "The score curves down at this point."
+          }
+        ],
+        "takeaway": "On a left ray the smallest allowed upper bound on a comes from the right endpoint.",
+        "boundary": "The derivative identities allow any real a. The concavity argument here requires a positive parameter."
+      },
+      "proof_bridge": {
+        "title": "The sigmoid decides the sign",
+        "summary": "The derivative of the sigmoid is its product with one minus itself. Differentiate the score rate and factor out three positive quantities.",
+        "steps": [
+          {
+            "title": "Use the product rule",
+            "detail": "Differentiate both A and s.",
+            "math": "A''=aAs\\big((1+a)s-1\\big)",
+            "fallback": "The remaining factor controls the sign."
+          },
+          {
+            "title": "Clear the denominator",
+            "detail": "The denominator is strictly positive.",
+            "math": "1+a\\le 1+e^{-t}",
+            "fallback": "The parameter must be at most the exponential of minus t."
+          },
+          {
+            "title": "Use the endpoint",
+            "detail": "The exponential of minus t decreases as t increases.",
+            "math": "a\\le e^{-U}\\le e^{-t}",
+            "fallback": "The second derivative is nonpositive everywhere on the ray."
+          }
+        ],
+        "boundary": "This step proves a scalar sufficient condition. The feature vector has not yet been introduced."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "The exponential score"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 139 / PDF p. 151",
+          "pdf_page": 151,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=151",
+          "sections": "Proof requested in Problem 7.7"
+        }
+      ]
+    },
+    {
+      "slug": "online-logistic-exp",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Example 7.37 and Problem 7.7 on printed pages 125 and 139"
+      },
+      "notation": [
+        {
+          "term": "z",
+          "meaning": "Feature vector."
+        },
+        {
+          "term": "x",
+          "meaning": "Predictor."
+        },
+        {
+          "term": "U",
+          "meaning": "Radius in the source example."
+        },
+        {
+          "term": "a",
+          "meaning": "Exponential concavity parameter."
+        }
+      ],
+      "algorithm": {
+        "title": "Use the scalar test on a linear image",
+        "kind": "Logistic loss on a ball",
+        "steps": [
+          {
+            "title": "Choose the linear input",
+            "detail": "Take the negative of the signed prediction.",
+            "math": "t=-\\langle z,x\\rangle",
+            "fallback": "The sign matches the exponent in the logistic loss."
+          },
+          {
+            "title": "Limit the input",
+            "detail": "Apply Cauchy–Schwarz and the feature norm bound.",
+            "math": "t\\le\\|z\\|\\|x\\|\\le U",
+            "fallback": "The prediction lies in the required half-space."
+          },
+          {
+            "title": "Insert the printed value",
+            "detail": "For nonnegative radius the source value satisfies the stronger bound.",
+            "math": "\\tfrac12 e^{-2U}\\le e^{-U}",
+            "fallback": "An empty ball is handled separately."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_concave_subset",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_halfspace",
+        "BanditRL.OnlineLearning.ExpConcavity.margin_score_ball",
+        "BanditRL.OnlineLearning.ExpConcavity.logistic_exp_ball"
+      ],
+      "source_theorems": [
+        {
+          "label": "Convex restriction",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "W\\subseteq V",
+          "fallback": "An exponentially concave loss keeps its parameter on any convex subset.",
+          "plain": "An exponentially concave loss keeps its parameter on any convex subset.",
+          "relationship": "Restrict the concavity inequality to the smaller convex set.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a feature z of norm at most one in a real finite-dimensional inner product space. The predictor x ranges over the closed ball about zero of radius U. The loss is log of one plus the exponential of the negative inner product.",
+            "assumptions": "Assume exponential concavity on the larger set and convexity of the smaller one.",
+            "parameters": "Keep the same positive parameter.",
+            "guarantee": "An exponentially concave loss keeps its parameter on any convex subset.",
+            "evaluation": "At which step does the proof use the feature norm bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The global exclusion of negative infinity is unchanged."
+          }
+        },
+        {
+          "label": "Negative inner product",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "-\\langle z,x\\rangle\\le U",
+          "fallback": "The logistic loss is exponentially concave on this half-space for each positive parameter at most the exponential of minus U.",
+          "plain": "The logistic loss is exponentially concave on this half-space for each positive parameter at most the exponential of minus U.",
+          "relationship": "Use the linear pullback of the scalar score.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a feature z of norm at most one in a real finite-dimensional inner product space. The predictor x ranges over the closed ball about zero of radius U. The loss is log of one plus the exponential of the negative inner product.",
+            "assumptions": "Take a finite-dimensional real inner product space.",
+            "parameters": "Choose any feature and positive a at most the exponential of minus U.",
+            "guarantee": "The logistic loss is exponentially concave on this half-space for each positive parameter at most the exponential of minus U.",
+            "evaluation": "At which step does the proof use the feature norm bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The feature need not have bounded norm here."
+          }
+        },
+        {
+          "label": "A stronger sufficient bound",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "0<a\\le e^{-U}",
+          "fallback": "With feature norm at most one, the logistic loss is exponentially concave on the closed ball for this range of parameters.",
+          "plain": "With feature norm at most one, the logistic loss is exponentially concave on the closed ball for this range of parameters.",
+          "relationship": "Place every feasible predictor in the half-space and restrict the score.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Use a feature z of norm at most one in a real finite-dimensional inner product space. The predictor x ranges over the closed ball about zero of radius U. The loss is log of one plus the exponential of the negative inner product.",
+            "assumptions": "Require a feature of norm at most one and a ball centered at zero.",
+            "parameters": "Use a positive parameter satisfying the displayed upper bound.",
+            "guarantee": "With feature norm at most one, the logistic loss is exponentially concave on the closed ball for this range of parameters.",
+            "evaluation": "At which step does the proof use the feature norm bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This is an intermediate bound for the example."
+          }
+        },
+        {
+          "label": "The parameter in Example 7.37",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "a=\\tfrac12 e^{-2U}",
+          "fallback": "The logistic loss with negative inner product in the exponent is exponentially concave on the stated ball with the printed parameter.",
+          "plain": "The logistic loss with negative inner product in the exponent is exponentially concave on the stated ball with the printed parameter.",
+          "relationship": "Compare the two bounds for nonnegative radius and check the empty case directly.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Use a feature z of norm at most one in a real finite-dimensional inner product space. The predictor x ranges over the closed ball about zero of radius U. The loss is log of one plus the exponential of the negative inner product.",
+            "assumptions": "The feature has norm at most one. The predictor has norm at most U.",
+            "parameters": "Take any real U, including zero.",
+            "guarantee": "The logistic loss with negative inner product in the exponent is exponentially concave on the stated ball with the printed parameter.",
+            "evaluation": "At which step does the proof use the feature norm bound?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "This theorem also answers Problem 7.7 on printed page 139."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "A feature of norm one",
+        "intro": "Work on the real line and use the feature one. Let the radius be one.",
+        "steps": [
+          {
+            "title": "Choose the left endpoint",
+            "detail": "The negative prediction takes its largest value.",
+            "math": "x=-1,\\qquad t=1",
+            "fallback": "This is the most restrictive point for the scalar bound."
+          },
+          {
+            "title": "Choose the right endpoint",
+            "detail": "The signed input changes sign.",
+            "math": "x=1,\\qquad t=-1",
+            "fallback": "The exponential bound is now larger."
+          },
+          {
+            "title": "Check both with one value",
+            "detail": "Use the parameter given by the example.",
+            "math": "\\tfrac12 e^{-2}\\le e^{-1}\\le e",
+            "fallback": "The same value also works between the endpoints."
+          }
+        ],
+        "takeaway": "The norm assumption turns the scalar condition into a guarantee that works for every feasible feature.",
+        "boundary": "If U is zero the ball contains just the origin. If U is negative the set is empty and the chord inequalities are vacuous."
+      },
+      "proof_bridge": {
+        "title": "Separate the geometric and scalar restrictions",
+        "summary": "Exponential concavity survives restriction to a convex subset. Pull the scalar loss back through the negative inner product, then restrict the resulting half-space to the ball.",
+        "steps": [
+          {
+            "title": "Take the preimage",
+            "detail": "The feature can be arbitrary at this stage.",
+            "math": "-\\langle z,x\\rangle\\le U",
+            "fallback": "An affine pullback preserves the parameter."
+          },
+          {
+            "title": "Restrict the set",
+            "detail": "The closed ball is convex.",
+            "math": "\\|z\\|\\le1,\\qquad\\|x\\|\\le U",
+            "fallback": "The feature bound is needed for this inclusion."
+          },
+          {
+            "title": "Solve the exercise",
+            "detail": "For nonnegative U use the sufficient bound. For negative U use the empty set.",
+            "math": "a=e^{-2U}/2",
+            "fallback": "Example 7.37 and Problem 7.7 share this proof."
+          }
+        ],
+        "boundary": "The stronger sufficient bound on a is auxiliary. Neither statement asserts a best parameter."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 139 / PDF p. 151",
+          "pdf_page": 151,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=151",
+          "sections": "Problem 7.7 asks for this proof"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 124 / PDF p. 136",
+          "pdf_page": 136,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=136",
+          "sections": "Restriction by affine maps"
+        }
+      ]
+    },
+    {
+      "slug": "online-exp-constant",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 125 / PDF p. 137",
+        "pdf_page": 137,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Proposition 7.38 on printed page 125"
+      },
+      "notation": [
+        {
+          "term": "g",
+          "meaning": "Nonnegative transformed score."
+        },
+        {
+          "term": "u, v",
+          "meaning": "Two points with hypothetically different scores."
+        },
+        {
+          "term": "b",
+          "meaning": "Weight given to the higher score."
+        },
+        {
+          "term": "z",
+          "meaning": "Extension of the chord past u."
+        }
+      ],
+      "algorithm": {
+        "title": "Force an impossible convex combination",
+        "kind": "Global constancy",
+        "steps": [
+          {
+            "title": "Suppose the scores differ",
+            "detail": "Put the lower score first.",
+            "math": "0\\le g(u)<g(v)",
+            "fallback": "The higher score must be positive."
+          },
+          {
+            "title": "Choose a weight",
+            "detail": "Average one with the ratio of the scores.",
+            "math": "b=\\tfrac12(1+g(u)/g(v))",
+            "fallback": "The weighted higher score exceeds the lower one."
+          },
+          {
+            "title": "Extend the chord",
+            "detail": "Solve for the missing endpoint.",
+            "math": "z=(u-bv)/(1-b)",
+            "fallback": "This point exists in the whole vector space."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_injective",
+        "BanditRL.OnlineLearning.ExpConcavity.global_concave_nonneg",
+        "BanditRL.OnlineLearning.ExpConcavity.global_exp_constant",
+        "BanditRL.OnlineLearning.ExpConcavity.global_exp_cases"
+      ],
+      "source_theorems": [
+        {
+          "label": "Recover an extended value",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "T_a(s)=T_a(t)\\implies s=t",
+          "fallback": "Equal scores imply equal extended losses when negative infinity is excluded and the parameter is positive.",
+          "plain": "Equal scores imply equal extended losses when negative infinity is excluded and the parameter is positive.",
+          "relationship": "Handle positive infinity separately and cancel the nonzero exponent coefficient for finite values.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive parameter turns an extended loss into a nonnegative real score. Assume the score is concave on the entire real vector space. Negative infinity is excluded, but positive infinity is allowed.",
+            "assumptions": "Exclude negative infinity at both arguments.",
+            "parameters": "Use a strictly positive parameter.",
+            "guarantee": "Equal scores imply equal extended losses when negative infinity is excluded and the parameter is positive.",
+            "evaluation": "What guarantees that the extrapolated point is feasible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The transform assigns zero to positive infinity."
+          }
+        },
+        {
+          "label": "Nonnegative concavity",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "g(u)=g(v)",
+          "fallback": "A globally nonnegative real function that is concave on an entire real vector space is constant.",
+          "plain": "A globally nonnegative real function that is concave on an entire real vector space is constant.",
+          "relationship": "If one value were higher, extend the chord through the lower value with the selected weight.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "A positive parameter turns an extended loss into a nonnegative real score. Assume the score is concave on the entire real vector space. Negative infinity is excluded, but positive infinity is allowed.",
+            "assumptions": "Require concavity and nonnegativity on the full space.",
+            "parameters": "Use arbitrary pairs of points.",
+            "guarantee": "A globally nonnegative real function that is concave on an entire real vector space is constant.",
+            "evaluation": "What guarantees that the extrapolated point is feasible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "No smoothness or norm is needed."
+          }
+        },
+        {
+          "label": "Equality of all losses",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "f(x)=f(y)",
+          "fallback": "An exponentially concave loss on the entire space has equal values at any two points.",
+          "plain": "An exponentially concave loss on the entire space has equal values at any two points.",
+          "relationship": "First show that all scores agree. Then use injectivity on the allowed values.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive parameter turns an extended loss into a nonnegative real score. Assume the score is concave on the entire real vector space. Negative infinity is excluded, but positive infinity is allowed.",
+            "assumptions": "Require exponential concavity on the whole space.",
+            "parameters": "Take any two points.",
+            "guarantee": "An exponentially concave loss on the entire space has equal values at any two points.",
+            "evaluation": "What guarantees that the extrapolated point is feasible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The proof works on a real vector space."
+          }
+        },
+        {
+          "label": "Finite or infinite",
+          "pages": "printed 125 / PDF 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "math": "f\\equiv+\\infty\\quad\\text{or}\\quad f\\equiv c\\in\\mathbb R",
+          "fallback": "The global loss is either everywhere positive infinity or everywhere equal to a single real number.",
+          "plain": "The global loss is either everywhere positive infinity or everywhere equal to a single real number.",
+          "relationship": "Inspect the value at zero and use constancy to propagate it.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "A positive parameter turns an extended loss into a nonnegative real score. Assume the score is concave on the entire real vector space. Negative infinity is excluded, but positive infinity is allowed.",
+            "assumptions": "Require global exponential concavity for an extended loss.",
+            "parameters": "The parameter is positive by definition.",
+            "guarantee": "The global loss is either everywhere positive infinity or everywhere equal to a single real number.",
+            "evaluation": "What guarantees that the extrapolated point is feasible?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The second case uses real projection only after excluding both infinities."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "Try two unequal scores",
+        "intro": "Suppose a nonnegative concave function on the line takes value one at zero and value two at one.",
+        "steps": [
+          {
+            "title": "Choose the weight",
+            "detail": "The score ratio is one half.",
+            "math": "b=\\tfrac34",
+            "fallback": "Three quarters of two exceeds one."
+          },
+          {
+            "title": "Find the third point",
+            "detail": "Solve for the other endpoint.",
+            "math": "0=\\tfrac14(-3)+\\tfrac34(1)",
+            "fallback": "The missing point is minus three."
+          },
+          {
+            "title": "Use nonnegativity",
+            "detail": "The contribution at minus three cannot be negative.",
+            "math": "1\\ge\\tfrac14g(-3)+\\tfrac32",
+            "fallback": "This is impossible."
+          }
+        ],
+        "takeaway": "On the whole line the third point cannot be excluded. Restricting the domain can change the conclusion.",
+        "boundary": "If the score vanishes everywhere, the loss is positive infinity everywhere. Projecting to real numbers first would miss this case."
+      },
+      "proof_bridge": {
+        "title": "A single finite choice of weight suffices",
+        "summary": "The source lets one weight tend to zero. Choosing a specific ratio already contradicts the nonnegative lower bound for the score.",
+        "steps": [
+          {
+            "title": "Use concavity at u",
+            "detail": "Recover u as an average of z and v.",
+            "math": "g(u)\\ge(1-b)g(z)+bg(v)",
+            "fallback": "Both weights are positive."
+          },
+          {
+            "title": "Drop the first term",
+            "detail": "Its contribution is nonnegative.",
+            "math": "g(u)\\ge bg(v)>g(u)",
+            "fallback": "Thus no two scores can differ."
+          },
+          {
+            "title": "Recover the loss",
+            "detail": "Only positive infinity has zero score on the permitted values.",
+            "math": "e^{-ac}>0\\quad(c\\in\\mathbb R)",
+            "fallback": "The finite exponential transformation is injective."
+          }
+        ],
+        "boundary": "The proof needs the point obtained by extending the chord. Unboundedness alone does not guarantee its presence."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "The extended exponential score"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 126 / PDF p. 138",
+          "pdf_page": 138,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=138",
+          "sections": "An unbounded proper subset"
+        }
+      ]
+    },
+    {
+      "slug": "online-exp-ray",
+      "primary": {
+        "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+        "authors": "Francesco Orabona",
+        "pages": "printed p. 126 / PDF p. 138",
+        "pdf_page": 138,
+        "url": "https://arxiv.org/pdf/1912.13213v10#page=138",
+        "edition": "arXiv 1912.13213v10",
+        "sections": "Remark 7.40 on printed page 126"
+      },
+      "notation": [
+        {
+          "term": "V",
+          "meaning": "All nonnegative real numbers."
+        },
+        {
+          "term": "f",
+          "meaning": "Finite loss with zero extension on negative inputs."
+        },
+        {
+          "term": "A",
+          "meaning": "Exponential score with parameter one."
+        },
+        {
+          "term": "b",
+          "meaning": "Weight on the second endpoint."
+        }
+      ],
+      "algorithm": {
+        "title": "Build a nonconstant example",
+        "kind": "An unbounded domain",
+        "steps": [
+          {
+            "title": "Define the loss on the ray",
+            "detail": "The logarithm has a strictly positive argument.",
+            "math": "f(x)=-\\log(1+x)",
+            "fallback": "Extend by zero for negative arguments."
+          },
+          {
+            "title": "Apply the exponential",
+            "detail": "Choose a equal to one.",
+            "math": "A(x)=e^{-f(x)}=1+x",
+            "fallback": "The score is affine on the entire ray."
+          },
+          {
+            "title": "Compare two values",
+            "detail": "Use zero and one as feasible inputs.",
+            "math": "A(0)=1,\\quad A(1)=2",
+            "fallback": "Distinct scores imply distinct losses."
+          }
+        ]
+      },
+      "teaching_route": [
+        "BanditRL.OnlineLearning.ExpConcavity.ray_log_value",
+        "BanditRL.OnlineLearning.ExpConcavity.ray_log_weight",
+        "BanditRL.OnlineLearning.ExpConcavity.ray_log_exp_concave",
+        "BanditRL.OnlineLearning.ExpConcavity.ray_log_example"
+      ],
+      "source_theorems": [
+        {
+          "label": "Loss on the ray",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=138",
+          "math": "x\\ge0\\implies f(x)=-\\log(1+x)",
+          "fallback": "On nonnegative inputs the finite extension agrees with the source formula.",
+          "plain": "On nonnegative inputs the finite extension agrees with the source formula.",
+          "relationship": "Use the nonnegative branch of the definition.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work on the nonnegative real ray. On it the loss is minus the logarithm of one plus the input. Define the loss to be zero for negative inputs to give a finite function on all of the real line.",
+            "assumptions": "Take a nonnegative real input.",
+            "parameters": "No parameter is needed for the loss itself.",
+            "guarantee": "On nonnegative inputs the finite extension agrees with the source formula.",
+            "evaluation": "Can the extrapolated point from the global argument still be used for zero and one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The alternative branch is zero."
+          }
+        },
+        {
+          "label": "An affine score",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=138",
+          "math": "e^{-f(x)}=1+x",
+          "fallback": "The transformed loss has value one plus the input at each point of the ray.",
+          "plain": "The transformed loss has value one plus the input at each point of the ray.",
+          "relationship": "Use the finite score formula and positivity of the logarithm argument.",
+          "statement_provenance": "derived-support",
+          "contract": {
+            "model": "Work on the nonnegative real ray. On it the loss is minus the logarithm of one plus the input. Define the loss to be zero for negative inputs to give a finite function on all of the real line.",
+            "assumptions": "Use a nonnegative real input.",
+            "parameters": "Set the exponential parameter to one.",
+            "guarantee": "The transformed loss has value one plus the input at each point of the ray.",
+            "evaluation": "Can the extrapolated point from the global argument still be used for zero and one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The value at zero equals one."
+          }
+        },
+        {
+          "label": "Concavity on the ray",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=138",
+          "math": "A(bx+cy)=bA(x)+cA(y)",
+          "fallback": "The finite loss is exponentially concave on the closed nonnegative ray with parameter one.",
+          "plain": "The finite loss is exponentially concave on the closed nonnegative ray with parameter one.",
+          "relationship": "Feasible averages stay on the ray. Substitute the affine score at all three points.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Work on the nonnegative real ray. On it the loss is minus the logarithm of one plus the input. Define the loss to be zero for negative inputs to give a finite function on all of the real line.",
+            "assumptions": "Use the real-valued loss with a finite extension to the line.",
+            "parameters": "Choose parameter one and the nonnegative ray.",
+            "guarantee": "The finite loss is exponentially concave on the closed nonnegative ray with parameter one.",
+            "evaluation": "Can the extrapolated point from the global argument still be used for zero and one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The two weights are nonnegative and sum to one."
+          }
+        },
+        {
+          "label": "Unbounded and nonconstant",
+          "pages": "printed 126 / PDF 138",
+          "pdf_page": 138,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=138",
+          "math": "V=[0,\\infty),\\quad f(0)\\ne f(1)",
+          "fallback": "There is a proper convex domain unbounded above on which a finite loss varies and is exponentially concave.",
+          "plain": "There is a proper convex domain unbounded above on which a finite loss varies and is exponentially concave.",
+          "relationship": "Use the ray and compare the transformed values at zero and one.",
+          "statement_provenance": "source-restatement",
+          "contract": {
+            "model": "Work on the nonnegative real ray. On it the loss is minus the logarithm of one plus the input. Define the loss to be zero for negative inputs to give a finite function on all of the real line.",
+            "assumptions": "Exhibit two distinct loss values within the chosen domain.",
+            "parameters": "The witness uses parameter one.",
+            "guarantee": "There is a proper convex domain unbounded above on which a finite loss varies and is exponentially concave.",
+            "evaluation": "Can the extrapolated point from the global argument still be used for zero and one?"
+          },
+          "local_status": {
+            "status": "compiled",
+            "label": "Reviewed statement",
+            "boundary": "The function is defined on the whole real line."
+          }
+        }
+      ],
+      "worked_example": {
+        "title": "The missing endpoint",
+        "intro": "Reuse the points zero and one with the same scores as in the full-space contradiction.",
+        "steps": [
+          {
+            "title": "Choose the two points",
+            "detail": "Both belong to the domain.",
+            "math": "u=0,\\quad v=1",
+            "fallback": "Their scores differ."
+          },
+          {
+            "title": "Calculate the extension",
+            "detail": "Use weight three quarters on one.",
+            "math": "z=(0-3/4)/(1-3/4)=-3",
+            "fallback": "The other point is negative."
+          },
+          {
+            "title": "Check feasibility",
+            "detail": "The ray starts at zero.",
+            "math": "-3\\notin [0,\\infty)",
+            "fallback": "Concavity on this ray places no constraint on the score at minus three."
+          }
+        ],
+        "takeaway": "The ray extends indefinitely in one direction, yet a chord can encounter the other endpoint at zero.",
+        "boundary": "The finite values assigned on negative inputs are one explicit extension. Exponential concavity is required only on the ray."
+      },
+      "proof_bridge": {
+        "title": "Verify the affine score",
+        "summary": "A nonnegative input makes the logarithm well defined. Cancelling the exponential and logarithm reduces the concavity inequality to equality.",
+        "steps": [
+          {
+            "title": "Keep the argument positive",
+            "detail": "For nonnegative x the argument is at least one.",
+            "math": "1+x\\ge1",
+            "fallback": "This allows cancellation."
+          },
+          {
+            "title": "Average two inputs",
+            "detail": "Use nonnegative weights adding to one.",
+            "math": "1+bx+cy=b(1+x)+c(1+y)",
+            "fallback": "The score satisfies the concavity inequality with equality."
+          },
+          {
+            "title": "Check the domain",
+            "detail": "Every real upper bound is exceeded somewhere in the ray.",
+            "math": "\\max(0,M)+1>M",
+            "fallback": "The ray is an unbounded proper convex subset."
+          }
+        ],
+        "boundary": "The example proves existence on one unbounded convex set. It gives no general criterion for unbounded domains."
+      },
+      "companions": [
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 125 / PDF p. 137",
+          "pdf_page": 137,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=137",
+          "sections": "Global constancy in Proposition 7.38"
+        },
+        {
+          "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+          "authors": "Francesco Orabona",
+          "pages": "printed p. 123 / PDF p. 135",
+          "pdf_page": 135,
+          "url": "https://arxiv.org/pdf/1912.13213v10#page=135",
+          "sections": "The parameter in the definition"
+        }
+      ]
     }
   ]
 }

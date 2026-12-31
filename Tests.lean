@@ -1202,3 +1202,7 @@ import Tests.OnlineWeightPath
 import Tests.OnlineWeightCurvature
 import Tests.OnlineExpHessian
 import Tests.OnlineSquareExp
+import Tests.OnlineMarginScore
+import Tests.OnlineLogisticExp
+import Tests.OnlineExpConstant
+import Tests.OnlineExpRay

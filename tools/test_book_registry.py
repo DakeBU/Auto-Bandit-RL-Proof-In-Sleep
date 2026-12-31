@@ -55,6 +55,7 @@ ONLINE_LEARNING_ROUTES = {
     "online-newton-comparison", "online-exp-concavity", "online-exp-concavity-rules", "online-exp-convexity",
     "online-normal-segment", "online-normal-loss", "online-normal-obstruction",
     "online-weight-path", "online-weight-curvature", "online-exp-hessian", "online-square-exp",
+    "online-margin-score", "online-logistic-exp", "online-exp-constant", "online-exp-ray",
     "online-scalar-charge", "online-charge-ball", "online-truncated-penalty",
     "online-signed-step", "online-mirror-displacement",
     "online-hint-path", "online-hint-round", "online-hint-regret",
@@ -7303,6 +7304,35 @@ class BookRegistryTests(unittest.TestCase):
             ("online-square-exp", (
                 "square_loss_chord", "square_loss_rank_one", "square_loss_exp_iff",
                 "square_loss_exp_ball",
+            )),
+        ):
+            chapter = "teaching:" + slug
+            for name in names:
+                key = "declaration:BanditRL.OnlineLearning.ExpConcavity." + name
+                self.assertIn(key, by_id[chapter])
+                self.assertEqual([chapter], nodes[key]["chapters"])
+                self.assertEqual(["online-learning"], nodes[key]["books"])
+
+    def test_exp_logistic_ownership(self):
+        registry = self.registry(verified=True)
+        nodes = membership_index(registry)
+        by_id = {c["id"]: set(c["node_ids"]) for c in registry["chapters"]}
+        for slug, names in (
+            ("online-margin-score", (
+                "margin_score_deriv", "margin_rate_deriv", "margin_sigmoid_bound",
+                "margin_score_concave", "marginScore", "marginRate",
+            )),
+            ("online-logistic-exp", (
+                "exp_concave_subset", "margin_halfspace", "margin_score_ball",
+                "logistic_exp_ball",
+            )),
+            ("online-exp-constant", (
+                "exp_weight_injective", "global_concave_nonneg", "global_exp_constant",
+                "global_exp_cases",
+            )),
+            ("online-exp-ray", (
+                "ray_log_value", "ray_log_weight", "ray_log_exp_concave",
+                "ray_log_example", "rayLogLoss",
             )),
         ):
             chapter = "teaching:" + slug
