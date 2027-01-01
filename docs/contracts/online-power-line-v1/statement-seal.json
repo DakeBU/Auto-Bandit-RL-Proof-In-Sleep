@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Directional identities used to prove Corollary 7.22, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite real exponent at least two and two real vectors on the same finite coordinate set.",
+    "Every real line parameter is allowed, including a zero coordinate at the evaluation point."
+  ],
+  "representation": [
+    "S denotes the power sum. Its derivative is p times a signed directional sum.",
+    "At p equal to two every zeroth power has value one. The derivative at a zero coordinate follows by a separate quotient."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.absolute_square_power": {
+      "header": "theorem absolute_square_power (p x : ℝ) : |x| ^ p = (x^2) ^ (p/2)",
+      "sha256": "06004e9cebeff092a2d611ef629212fc84e09c01dab0857f06d5b10dcf0c3837"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.absolute_power_derivative": {
+      "header": "theorem absolute_power_derivative {p : ℝ} (hp : 2 ≤ p) (x : ℝ) :\n    HasDerivAt (fun z : ℝ => |z| ^ p) (p * (|x| ^ (p-2) * x)) x",
+      "sha256": "aacf64fa75ad5ca1e1a870933f5a130e14e3772781079616532ccd7234653d8f"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.origin_weight": {
+      "header": "theorem origin_weight {r : ℝ} (hr : 0 ≤ r) :\n    HasDerivAt (fun z : ℝ => |z| ^ r * z) ((r+1) * |(0:ℝ)| ^ r) 0",
+      "sha256": "8025e0b72482879aa385ec1a86de13eceabcca63b8b9a24ebcb32f6de5061241"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.weight_derivative": {
+      "header": "theorem weight_derivative {p : ℝ} (hp : 2 ≤ p) (x : ℝ) :\n    HasDerivAt (fun z : ℝ => |z| ^ (p-2) * z) ((p-1) * |x| ^ (p-2)) x",
+      "sha256": "91f44f9d7e26c258319460ad008be4a005d2412664f5fc7d6ca607588468009a"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.line_power": {
+      "header": "theorem line_power :\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p → ∀ (x h : I → ℝ) (t : ℝ),\n    HasDerivAt (fun s : ℝ => powerEnergy p (x + s • h))\n      (p * powerSlope p (x + t • h) h) t ∧\n    HasDerivAt (fun s : ℝ => powerSlope p (x + s • h) h)\n      ((p-1) * powerCharge p (x + t • h) h) t",
+      "sha256": "bc8d623378ef8dee255228ad64c377e7782999dee622b91fb3866cf037448238"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePowerLine.lean": "f04c7868e020d2fdb011a18d4753acc90c8d14801ed235e02172c8447aca3286"
+  },
+  "blind_packet_sha256": "eccb1911bcab7c8f7cb322ed807ad66869b78801221a46dfc803930d95932872",
+  "packet_digests": [
+    "eccb1911bcab7c8f7cb322ed807ad66869b78801221a46dfc803930d95932872"
+  ],
+  "reviewed_statement": "def powerSlope {I : Type*} [Fintype I] (p : ℝ) (x h : I → ℝ) : ℝ :=\n  ∑ i, |x i| ^ (p-2) * x i * h i\n\ndef powerCharge {I : Type*} [Fintype I] (p : ℝ) (x h : I → ℝ) : ℝ :=\n  ∑ i, |x i| ^ (p-2) * (h i)^2\n\ndef linePowerTarget : Prop :=\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p → ∀ (x h : I → ℝ) (t : ℝ),\n    HasDerivAt (fun s : ℝ => powerEnergy p (x + s • h))\n      (p * powerSlope p (x + t • h) h) t ∧\n    HasDerivAt (fun s : ℝ => powerSlope p (x + s • h) h)\n      ((p-1) * powerCharge p (x + t • h) h) t",
+  "correspondence": "Derived directional identities for the power sum used in the proof of Corollary 7.22."
+}

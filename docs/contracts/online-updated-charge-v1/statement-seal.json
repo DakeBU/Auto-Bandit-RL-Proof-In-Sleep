@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.29 on printed pages 122 and 123, printed p. 123 / PDF p. 135",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=135"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let ρ and μ be positive. Start at ρI. Add μ times the outer product of each observed real vector. Use indices starting at zero.",
+    "Apply the determinant formula to the matrix that includes the current observation. Subtract the latest outer product to recover its predecessor."
+  ],
+  "representation": [
+    "Each observation is arbitrary. Turning the sum into a dimension bound using a uniform size limit needs an additional assumption.",
+    "An observation can be large in the old inverse and small in the updated one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.slope_det_step": {
+      "header": "theorem slope_det_step {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    (slopeMatrix ρ μ g t).det = (slopeMatrix ρ μ g (t+1)).det *\n      (1 - μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)))",
+      "sha256": "efc9395c7176bd76de8a91d4da159dae325969e9794d12f2f95e9ed081bb38f2"
+    },
+    "BanditRL.OnlineLearning.Leader.updated_charge_identity": {
+      "header": "theorem updated_charge_identity {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)) =\n      1 - (slopeMatrix ρ μ g t).det / (slopeMatrix ρ μ g (t+1)).det",
+      "sha256": "c126bcbb4f917b6e82e652be2228ae8d07e08671facad9bada7cf79ae30a2aaa"
+    },
+    "BanditRL.OnlineLearning.Leader.updated_charge_range": {
+      "header": "theorem updated_charge_range {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    0 ≤ μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)) ∧\n    μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)) < 1",
+      "sha256": "841d6e3b67a05cbe4b137c39338d44b844e425a919ab38f53f5baf413c736c82"
+    },
+    "BanditRL.OnlineLearning.Leader.updated_charge_log": {
+      "header": "theorem updated_charge_log {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)) ≤\n      Real.log (slopeMatrix ρ μ g (t+1)).det - Real.log (slopeMatrix ρ μ g t).det",
+      "sha256": "941a8d7362a078473850a1af1d79afd713356de7f7757a5b351a5fea66c6dd95"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineUpdatedCharge.lean": "f9883ac2955987812fd844d00521cef87ecfb36124ba572cd51982e7f669093d"
+  },
+  "blind_packet_sha256": "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba",
+  "packet_digests": [
+    "72797857657579f3c4861a660745f7adbc26f22d127ffd24728bb18e2a814eba"
+  ],
+  "reviewed_statement": "theorem slope_det_step {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    (slopeMatrix ρ μ g t).det = (slopeMatrix ρ μ g (t+1)).det *\n      (1 - μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)))\n\ntheorem updated_charge_identity {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)) =\n      1 - (slopeMatrix ρ μ g t).det / (slopeMatrix ρ μ g (t+1)).det\n\ntheorem updated_charge_range {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    0 ≤ μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)) ∧\n    μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)) < 1\n\ntheorem updated_charge_log {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ μ : ℝ} (hρ : 0 < ρ) (hμ : 0 < μ) (g : ℕ → ι → ℝ) (t : ℕ) :\n    μ * (g t ⬝ᵥ (slopeMatrix ρ μ g (t+1))⁻¹.mulVec (g t)) ≤\n      Real.log (slopeMatrix ρ μ g (t+1)).det - Real.log (slopeMatrix ρ μ g t).det",
+  "correspondence": "A zero observation leaves both determinants equal. The charge and the logarithmic increment then vanish."
+}

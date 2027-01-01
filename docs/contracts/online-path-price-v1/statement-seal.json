@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.6, the price of imbalance, printed p. 56 / PDF p. 68",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=68"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For a legal sequence of length T write S for the sum and F* for its best fixed-fraction factor. Put P(s) = (3/2)(1 + |s|/(L√T)) and E(q) = exp(T D(1/2 + q/T)), with D the divergence from a fair coin.",
+    "Positive T and L, legal outcomes, absolute sum at least 2qL and ε ≥ 0."
+  ],
+  "representation": [
+    "These pathwise comparisons assume the threshold. The existence argument also requires the hypotheses of Theorem 5.5.",
+    "Zero initial wealth is allowed in this algebraic step."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.path_exponential": {
+      "header": "theorem path_exponential (T q : ℕ) (ht : 1 ≤ T) (L : ℝ) (hL : 0 < L)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L)\n    (hg : 2*(q:ℝ)*L ≤ |ktPrefix c T|) :\n    Real.exp ((T:ℝ)*bernoulliKLCore (1/2+(q:ℝ)/T) (1/2)) ≤\n      fixedFactor c T (empiricalRate c T L)",
+      "sha256": "18a1d16d57640564ce7e2e9e0ca9b5d2516293956f15be9cb007aa85cb573106"
+    },
+    "BanditRL.OnlineLower.imbalance_price_bound": {
+      "header": "theorem imbalance_price_bound (T : ℕ) (ht : 1 ≤ T) (q : ℕ) (L s : ℝ)\n    (hL : 0 < L) (hg : 2*(q:ℝ)*L ≤ |s|) :\n    3/2 * (2*(q:ℝ)/Real.sqrt T+1) ≤ imbalancePrice T L s",
+      "sha256": "a6e197621249b1244232430cb9d54f5b695fc29f39f2841b0b1a4c78c35e5e21"
+    },
+    "BanditRL.OnlineLower.path_wealth_comparison": {
+      "header": "theorem path_wealth_comparison (T q : ℕ) (ht : 1 ≤ T) (L : ℝ) (hL : 0 < L)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L)\n    (hg : 2*(q:ℝ)*L ≤ |ktPrefix c T|) (ε : ℝ) (he : 0 ≤ ε) :\n    3*ε/2 * (2*(q:ℝ)/Real.sqrt T+1) * Real.exp ((T:ℝ)*bernoulliKLCore (1/2+(q:ℝ)/T) (1/2)) ≤\n      imbalancePrice T L (ktPrefix c T) * (ε * fixedFactor c T (empiricalRate c T L))",
+      "sha256": "6fbf72354064ebfe7c5b61b06fbc5cc1570c2fe0b97fa9d536e7082005d1f898"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePathPrice.lean": "1f75ee6a8f50904f501783d12d37357e3ff1b60a3ebfa301e5ba91708007e1c1"
+  },
+  "blind_packet_sha256": "6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1",
+  "packet_digests": [
+    "6e9de0edeb547aba58624d8accf3fd2488b24c0349b9e5f9b145c6d1e64b2ca1"
+  ],
+  "reviewed_statement": "theorem path_exponential (T q : ℕ) (ht : 1 ≤ T) (L : ℝ) (hL : 0 < L)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L)\n    (hg : 2*(q:ℝ)*L ≤ |ktPrefix c T|) :\n    Real.exp ((T:ℝ)*bernoulliKLCore (1/2+(q:ℝ)/T) (1/2)) ≤\n      fixedFactor c T (empiricalRate c T L)\n\ntheorem imbalance_price_bound (T : ℕ) (ht : 1 ≤ T) (q : ℕ) (L s : ℝ)\n    (hL : 0 < L) (hg : 2*(q:ℝ)*L ≤ |s|) :\n    3/2 * (2*(q:ℝ)/Real.sqrt T+1) ≤ imbalancePrice T L s\n\ntheorem path_wealth_comparison (T q : ℕ) (ht : 1 ≤ T) (L : ℝ) (hL : 0 < L)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L)\n    (hg : 2*(q:ℝ)*L ≤ |ktPrefix c T|) (ε : ℝ) (he : 0 ≤ ε) :\n    3*ε/2 * (2*(q:ℝ)/Real.sqrt T+1) * Real.exp ((T:ℝ)*bernoulliKLCore (1/2+(q:ℝ)/T) (1/2)) ≤\n      imbalancePrice T L (ktPrefix c T) * (ε * fixedFactor c T (empiricalRate c T L))",
+  "correspondence": "Both inequalities concern a given sequence. The existence claim is proved separately."
+}

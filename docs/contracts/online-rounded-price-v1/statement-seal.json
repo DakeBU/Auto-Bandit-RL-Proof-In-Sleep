@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the exponential estimate, printed p. 57 / PDF p. 69",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=69"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let x be the real target and q its floor. Write r = 2x/√T, E = exp(2x²/T) and H = exp(2q²/T + 3.1q⁴/T³). The discrete price is P = (3ε/2)(2q/√T + 1)H.",
+    "The closed window 1 ≤ A ≤ √T/2 and ε nonnegative."
+  ],
+  "representation": [
+    "The price inequality assumes a nonnegative initial balance. Its later use in the Lambert W parameter requires strict positivity.",
+    "The result is a price bound. Later the price enters regret with a minus sign."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.quartic_cap": {
+      "header": "theorem quartic_cap (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) :\n    (roundedBias T A:ℝ)^4/(T:ℝ)^3 ≤ 1/16",
+      "sha256": "660502462a1fe9768cef6053a34e207313c9eafa79f446b972afc7e10d81cf45"
+    },
+    "BanditRL.OnlineLower.exp_correction": {
+      "header": "theorem exp_correction : Real.exp ((31/10:ℝ)/16) ≤ 4/3",
+      "sha256": "045eddd71a1067caac4fd982f93c43555b4e384d6f06d26e85a988183dd8d3cc"
+    },
+    "BanditRL.OnlineLower.rounded_exponential": {
+      "header": "theorem rounded_exponential (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) :\n    Real.exp (2*(roundedBias T A:ℝ)^2/T + 31/10*(roundedBias T A:ℝ)^4/(T:ℝ)^3) ≤\n      4/3 * Real.exp (2*targetBias T A^2/T)",
+      "sha256": "e162f026836bb5207fb45cdce3dacfd23444d1dc87b1591e97370b80d6127935"
+    },
+    "BanditRL.OnlineLower.rounded_price": {
+      "header": "theorem rounded_price (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) (ε : ℝ) (he : 0 ≤ ε) :\n    3*ε/2 * (2*(roundedBias T A:ℝ)/Real.sqrt T+1) *\n      Real.exp (2*(roundedBias T A:ℝ)^2/T + 31/10*(roundedBias T A:ℝ)^4/(T:ℝ)^3) ≤\n        4*ε * (2*targetBias T A/Real.sqrt T) * Real.exp (2*targetBias T A^2/T)",
+      "sha256": "e9d0e7f75d87d7748c742d4da48f82544b5a1cd6cad15f9340a84dc6a7ddb8d4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRoundedPrice.lean": "e7c30908221d0db79b916b13a2aea2bc3171770711880607bf985118bb07bbd5"
+  },
+  "blind_packet_sha256": "44aaeab941e391ae8ba4a1cdbfc11bc4ee5432cf82109756736b4be6648224ad",
+  "packet_digests": [
+    "44aaeab941e391ae8ba4a1cdbfc11bc4ee5432cf82109756736b4be6648224ad"
+  ],
+  "reviewed_statement": "theorem quartic_cap (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) :\n    (roundedBias T A:ℝ)^4/(T:ℝ)^3 ≤ 1/16\n\ntheorem exp_correction : Real.exp ((31/10:ℝ)/16) ≤ 4/3\n\ntheorem rounded_exponential (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) :\n    Real.exp (2*(roundedBias T A:ℝ)^2/T + 31/10*(roundedBias T A:ℝ)^4/(T:ℝ)^3) ≤\n      4/3 * Real.exp (2*targetBias T A^2/T)\n\ntheorem rounded_price (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) (ε : ℝ) (he : 0 ≤ ε) :\n    3*ε/2 * (2*(roundedBias T A:ℝ)/Real.sqrt T+1) *\n      Real.exp (2*(roundedBias T A:ℝ)^2/T + 31/10*(roundedBias T A:ℝ)^4/(T:ℝ)^3) ≤\n        4*ε * (2*targetBias T A/Real.sqrt T) * Real.exp (2*targetBias T A^2/T)",
+  "correspondence": "The estimate is the scalar step between the wealth bound on printed page 57 and the bracket on printed page 58."
+}

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the common witness, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For a fixed learner let R(g,u) be the sum of gₜ(xₜ−u) over t < T. Here xₜ uses the gradients strictly before t. Put x = √T √(2A−1)/2, z = 2x/√T and a = √T UL/(4ε).",
+    "Even T, 1 ≤ A ≤ √T/2, positive L and ε, nonnegative U and the universal terminal cap at zero."
+  ],
+  "representation": [
+    "Both witnesses may depend on the fixed learner and parameters. One fixed value of A is used at a time. The result allows U = 0.",
+    "Here a = √T UL/(4ε) and z = 2x/√T. A need not yet be a Lambert W value."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.bracket_witness": {
+      "header": "theorem bracket_witness (P : LinearPolicy (E := ℝ)) (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) (hev : Even T)\n    (U L ε : ℝ) (hU : 0 ≤ U) (hL : 0 < L) (he : 0 < ε)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost P g 0 T ≤ ε) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| = L) ∧ ∃ u : ℝ, |u| = U ∧\n      lowerBracket T U L ε A ≤ ∑ t ∈ range T, g t * (linearRun P g t - u)",
+      "sha256": "4130f1e05e342c08f733847054df729bf3188c23a549d441c3b3f27fec82a8c0"
+    },
+    "BanditRL.OnlineLower.eq_5_2": {
+      "header": "theorem eq_5_2 (P : LinearPolicy (E := ℝ)) (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) (hev : Even T)\n    (U L ε : ℝ) (hU : 0 ≤ U) (hL : 0 < L) (he : 0 < ε)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost P g 0 T ≤ ε) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| = L) ∧ ∃ u : ℝ, |u| = U ∧\n      4*ε * ((Real.sqrt T*U*L/(4*ε)) * (2*targetBias T A/Real.sqrt T) -\n        (2*targetBias T A/Real.sqrt T) * Real.exp (2*targetBias T A^2/T)) - 2*U*L + ε ≤\n        ∑ t ∈ range T, g t * (linearRun P g t - u)",
+      "sha256": "b0015bda35887564f678016c67bb9e43b31466fa11e457133c7d30277af705a4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTargetWitness.lean": "e32207b3990f07d4d221856b542aaf16a91c0f63e9a2b4389eb915b4002f016d"
+  },
+  "blind_packet_sha256": "5982f25bc641b5afbcf00cdaa1f7f4b47126159d0eca64deafa82321a68eacf9",
+  "packet_digests": [
+    "5982f25bc641b5afbcf00cdaa1f7f4b47126159d0eca64deafa82321a68eacf9"
+  ],
+  "reviewed_statement": "theorem bracket_witness (P : LinearPolicy (E := ℝ)) (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) (hev : Even T)\n    (U L ε : ℝ) (hU : 0 ≤ U) (hL : 0 < L) (he : 0 < ε)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost P g 0 T ≤ ε) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| = L) ∧ ∃ u : ℝ, |u| = U ∧\n      lowerBracket T U L ε A ≤ ∑ t ∈ range T, g t * (linearRun P g t - u)\n\ntheorem eq_5_2 (P : LinearPolicy (E := ℝ)) (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) (hev : Even T)\n    (U L ε : ℝ) (hU : 0 ≤ U) (hL : 0 < L) (he : 0 < ε)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost P g 0 T ≤ ε) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| = L) ∧ ∃ u : ℝ, |u| = U ∧\n      4*ε * ((Real.sqrt T*U*L/(4*ε)) * (2*targetBias T A/Real.sqrt T) -\n        (2*targetBias T A/Real.sqrt T) * Real.exp (2*targetBias T A^2/T)) - 2*U*L + ε ≤\n        ∑ t ∈ range T, g t * (linearRun P g t - u)",
+  "correspondence": "The book specifies its Lambert W level on page 57. The argument on page 58 evaluates the bracket and explains optimality for that choice."
+}

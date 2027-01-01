@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.3, averaging a rule at a fixed history, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "One seed may determine every subsequent choice. For each time and each fixed strict history, take the integral of the action over the seed law. The resulting rule is deterministic.",
+    "The envelope argument uses a bounded feasible set and a probability measure."
+  ],
+  "representation": [
+    "The action must have the stated measurability at each fixed history. Independence between rounds is unnecessary.",
+    "The evaluation identity itself just unfolds the mean rule."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.mean_linear_run": {
+      "header": "theorem mean_linear_run {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (A : Ω → LinearPolicy (E := E)) (g : ℕ → E) (t : ℕ) :\n    linearRun (meanLinearPolicy μ A) g t = ∫ ω, linearRun (A ω) g t ∂μ",
+      "sha256": "912ab8b2662b15cf5ed83d44712622319565971d4fd27934b71f10c3e957e1a5"
+    },
+    "BanditRL.OnlineLower.policy_seed_integrable": {
+      "header": "theorem policy_seed_integrable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (V : Domain (E := E)) (hb : Bornology.IsBounded V.carrier)\n    (A : Ω → LinearPolicy (E := E)) (hm : ∀ t u, AEStronglyMeasurable (fun ω => A ω t u) μ)\n    (ha : ∀ t u, ∀ᵐ ω ∂μ, A ω t u ∈ V.carrier) (t : ℕ) (u : Fin t → E) :\n    Integrable (fun ω => A ω t u) μ",
+      "sha256": "cc333a82d331cc21e01c23a80f53d0e5fce54822e633aab7308076c19c4a1142"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSeedPolicy.lean": "8ceda7f6026d6fd107d840fa1b4adb2df3a72083e2076f6f3e8f7d967b9bb4fb"
+  },
+  "blind_packet_sha256": "d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522",
+  "packet_digests": [
+    "d9f2cf7a7e8c50cc765d3310457cb7453deab1582ebb4694258700e35da4d522"
+  ],
+  "reviewed_statement": "theorem mean_linear_run {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (A : Ω → LinearPolicy (E := E)) (g : ℕ → E) (t : ℕ) :\n    linearRun (meanLinearPolicy μ A) g t = ∫ ω, linearRun (A ω) g t ∂μ\n\ntheorem policy_seed_integrable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (V : Domain (E := E)) (hb : Bornology.IsBounded V.carrier)\n    (A : Ω → LinearPolicy (E := E)) (hm : ∀ t u, AEStronglyMeasurable (fun ω => A ω t u) μ)\n    (ha : ∀ t u, ∀ᵐ ω ∂μ, A ω t u ∈ V.carrier) (t : ℕ) (u : Fin t → E) :\n    Integrable (fun ω => A ω t u) μ",
+  "correspondence": "Each fixed history determines one integrable action under the stated assumptions."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem A.7, the two bounds on the conjugate, printed p. 293 / PDF p. 305",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a and b strictly positive and let θ be real. The conjugate v is the supremum of θx minus b times the exponential of x squared divided by twice a over real x.",
+    "Positive b and nonnegative c and w, with w at most L.",
+    "Positive scales a and b."
+  ],
+  "representation": [
+    "The lower and upper inequalities retain their original domains and constants. Only the separate quotient identity needs a correction.",
+    "The fraction 6321/10000 is inside the lower radical. The subtraction by one is outside that radical and inside the multiplier. Both endpoints include minus b."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.square_penalty": {
+      "header": "theorem square_penalty (b c w : ℝ) (hb : 0 < b) (hc : 0 ≤ c) (hw : 0 ≤ w)\n    (h : w ≤ Real.log (c^2/b^2+1)) :\n    b ≤ b * Real.exp (w/2) ∧ b * Real.exp (w/2) ≤ Real.sqrt (c^2+b^2) ∧\n      Real.sqrt (c^2+b^2) ≤ c+b",
+      "sha256": "e91da4a4f48c4a8fdf2145af14f988f85484c049f62e8c18be220b6a4170b78d"
+    },
+    "BanditRL.OnlineConvex.square_window": {
+      "header": "theorem square_window :\n  ∀ (a b θ : ℝ), 0 < a → 0 < b →\n    let L := Real.log (a*θ^2/b^2 + 1)\n    let c := Real.sqrt a * |θ|\n    let v := fenchelConjugate (fun x : ℝ => ((b*Real.exp (x^2/(2*a)) : ℝ) : EReal)) θ\n    ((c * (Real.sqrt (6321/10000 * L) - 1) - b : ℝ) : EReal) ≤ v ∧\n    v ≤ ((c * Real.sqrt L - b : ℝ) : EReal)",
+      "sha256": "8434b3c026db1dff5e10e11bd6aec21445a5b3a4b9145ce1560b2b6b29b9f7e0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSquareWindow.lean": "5c2ddc4f63f8bfbfb99a8d9878498cc5228d7a01392415adba4d3cdb819f1b00"
+  },
+  "blind_packet_sha256": "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61",
+  "packet_digests": [
+    "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61"
+  ],
+  "reviewed_statement": "def windowTarget : Prop :=\n  ∀ (a b θ : ℝ), 0 < a → 0 < b →\n    let L := Real.log (a*θ^2/b^2 + 1)\n    let c := Real.sqrt a * |θ|\n    let v := fenchelConjugate (fun x : ℝ => ((b*Real.exp (x^2/(2*a)) : ℝ) : EReal)) θ\n    ((c * (Real.sqrt (6321/10000 * L) - 1) - b : ℝ) : EReal) ≤ v ∧\n    v ≤ ((c * Real.sqrt L - b : ℝ) : EReal)",
+  "correspondence": "The bounds hold for all real dual inputs including zero. The separate restriction on the quotient does not affect them."
+}

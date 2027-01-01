@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The sufficient direction of Theorem 7.35 on printed page 124, printed p. 124 / PDF p. 136",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=136"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a convex feasible set and a positive parameter. On that set let the extended loss agree with a real function. Assume that the function and its gradient are differentiable there in the ambient space.",
+    "Replace the extended score by the real one on the domain. Then use the chord criterion. Squared distance provides explicit derivatives for the next example."
+  ],
+  "representation": [
+    "The ambient Hessian test is sufficient. The converse fails in general on a segment in the plane. The open-chord equivalence is a separate correction.",
+    "Only the feasible values of the extended loss enter the score comparison. Differentiation is applied to the real representative."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_chords": {
+      "header": "theorem exp_concave_chords {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {f : E → ℝ} (hd : ∀ z ∈ V, DifferentiableAt ℝ f z)\n    (hg : ∀ z ∈ V, DifferentiableAt ℝ (gradient f) z)\n    {F : E → EReal} (hb : ∀ z, F z ≠ ⊥) (he : ∀ z ∈ V, F z = (f z : EReal)) :\n    IsExpConcaveOn V a F ↔ ∀ x ∈ V, ∀ y ∈ V, ∀ t ∈ Ioo (0 : ℝ) 1,\n      a * (weightSlope f x y t)^2 ≤ weightBend f x y t",
+      "sha256": "09d59105134ffd99bfb3a0aa66c129a47817ef361dcf5a65ba1f6468fa12dde8"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_of_hessian": {
+      "header": "theorem exp_concave_of_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {f : E → ℝ} (hd : ∀ z ∈ V, DifferentiableAt ℝ f z)\n    (hg : ∀ z ∈ V, DifferentiableAt ℝ (gradient f) z)\n    {F : E → EReal} (hb : ∀ z, F z ≠ ⊥) (he : ∀ z ∈ V, F z = (f z : EReal))\n    (hh : ∀ z ∈ V, ∀ u : E, a * (inner ℝ (gradient f z) u)^2 ≤\n      inner ℝ (fderiv ℝ (gradient f) z u) u) :\n    IsExpConcaveOn V a F",
+      "sha256": "f9f6109658a8a01787bbe0319dbec05a9fd9d30bc3d80ee03173d7fa71db5d39"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_gradient": {
+      "header": "theorem square_loss_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (y x : E) : HasGradientAt (fun z : E => ‖z - y‖^2) ((2:ℝ) • (x - y)) x",
+      "sha256": "8b78f3b8582d6b0f38e286071d241020d70c17ecea256b09f859b5efad1655a7"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_hessian": {
+      "header": "theorem square_loss_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (y x : E) : HasFDerivAt (gradient (fun z : E => ‖z - y‖^2))\n      ((2:ℝ) • (ContinuousLinearMap.id ℝ E)) x",
+      "sha256": "22869850f42857e5ffe46b8907cc2c0e58c53fd4b64c8d3f14f6d44243ef1d8f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExpHessian.lean": "838c95ff3c8ee6e0441aea1c989da31509f28bf37bc51c7d0bb5fdd770d0942c"
+  },
+  "blind_packet_sha256": "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9",
+  "packet_digests": [
+    "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9"
+  ],
+  "reviewed_statement": "theorem exp_concave_chords {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {f : E → ℝ} (hd : ∀ z ∈ V, DifferentiableAt ℝ f z)\n    (hg : ∀ z ∈ V, DifferentiableAt ℝ (gradient f) z)\n    {F : E → EReal} (hb : ∀ z, F z ≠ ⊥) (he : ∀ z ∈ V, F z = (f z : EReal)) :\n    IsExpConcaveOn V a F ↔ ∀ x ∈ V, ∀ y ∈ V, ∀ t ∈ Ioo (0 : ℝ) 1,\n      a * (weightSlope f x y t)^2 ≤ weightBend f x y t\n\ntheorem exp_concave_of_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {f : E → ℝ} (hd : ∀ z ∈ V, DifferentiableAt ℝ f z)\n    (hg : ∀ z ∈ V, DifferentiableAt ℝ (gradient f) z)\n    {F : E → EReal} (hb : ∀ z, F z ≠ ⊥) (he : ∀ z ∈ V, F z = (f z : EReal))\n    (hh : ∀ z ∈ V, ∀ u : E, a * (inner ℝ (gradient f z) u)^2 ≤\n      inner ℝ (fderiv ℝ (gradient f) z u) u) :\n    IsExpConcaveOn V a F\n\ntheorem square_loss_gradient {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (y x : E) : HasGradientAt (fun z : E => ‖z - y‖^2) ((2:ℝ) • (x - y)) x\n\ntheorem square_loss_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (y x : E) : HasFDerivAt (gradient (fun z : E => ‖z - y‖^2))\n      ((2:ℝ) • (ContinuousLinearMap.id ℝ E)) x",
+  "correspondence": "An extension by positive infinity just outside the interval illustrates the more general transfer lemma. The printed theorem assumes finiteness in an open neighborhood."
+}

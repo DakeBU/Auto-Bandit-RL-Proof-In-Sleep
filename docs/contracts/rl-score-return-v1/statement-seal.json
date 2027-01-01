@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, Theorem 9.4 and Lemma 9.5 in the continuous dual, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finite states and actions with measurable singletons. Fix the initial state distribution, dynamics and a nonnegative discount below one. The objective uses unit-interval rewards and all entries have derivatives at the reference point.",
+    "Real normed parameter space and finite stationary tables with entry derivatives at a single point."
+  ],
+  "representation": [
+    "Finite tables make the supported score bounded at a fixed parameter. No uniform bound over all parameters is needed.",
+    "A continuous linear functional is an element of a complete normed space. Its expected value uses the existing vector occupation identity."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.score_advantage_derivative": {
+      "header": "theorem score_advantage_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x, planMass P γ μ (π θ) x •\n        (advantage P r γ (π θ) x • supportedScore π θ x)) θ",
+      "sha256": "38a716caf2854b27f6b87f8b92178f89c26b3750fab009d880e98f3fc81c63e0"
+    },
+    "BanditRLProof.PolicyGradient.score_path_derivative": {
+      "header": "theorem score_path_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      (∫ ω, ∑' t : ℕ, γ^t • (actionValue P (π θ) r γ (ω t) • supportedScore π θ (ω t)) ∂ν) θ",
+      "sha256": "4a77eb76685178f037c6ce262007093f6bf6b9de16ecfa02c241da2cb93d0f6a"
+    },
+    "BanditRLProof.PolicyGradient.score_return_derivative": {
+      "header": "theorem score_return_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      (∫ ω, ∑' t : ℕ, γ^t • (futurePay r γ t ω • supportedScore π θ (ω t)) ∂ν) θ",
+      "sha256": "d03449b54d985e8d45bf93d40e28b95037901a33f997e1eea66b21aef2dc1d3f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScoreReturn.lean": "37d30b990640b00794a13960ffaf4ecf2829ab5e4e166c294b5f1d1762f02f25"
+  },
+  "blind_packet_sha256": "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985",
+  "packet_digests": [
+    "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+  ],
+  "reviewed_statement": "theorem score_advantage_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x, planMass P γ μ (π θ) x •\n        (advantage P r γ (π θ) x • supportedScore π θ x)) θ\n\ntheorem score_path_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      (∫ ω, ∑' t : ℕ, γ^t • (actionValue P (π θ) r γ (ω t) • supportedScore π θ (ω t)) ∂ν) θ\n\ntheorem score_return_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      (∫ ω, ∑' t : ℕ, γ^t • (futurePay r γ t ω • supportedScore π θ (ω t)) ∂ν) θ",
+  "correspondence": "This does not validate an unweighted series of all log scores or identify a finite episode bias."
+}

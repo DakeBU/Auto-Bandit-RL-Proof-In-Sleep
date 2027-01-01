@@ -1,0 +1,167 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-EPISODE-PROJECTION-20261226",
+  "route": "reinforcement-learning/chapter-8/episode-projection",
+  "frontier_cell": "rl-episode-projection",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "After Corollary 8.8, The law of a recorded triple, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "target": "The episode has a probability law. For every active date its triple follows the Q observation law with the same policy for roll-in and action selection.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/EpisodeProjection.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.episode_projection"
+  ],
+  "source_assumptions": [
+    "Choose any initial probability law, a dated transition model, a deterministic measurable policy and a finite horizon.",
+    "A probability starting law, a deterministic policy measurable at every date and the given Markov model."
+  ],
+  "representation": [
+    "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate.",
+    "Any natural horizon, including zero. The coordinate quantifier runs over Fin H."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Check the prefix map and chronological state marginal before identifying the existing observationLaw."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.episodeLaw",
+      "BanditRLProof.RL.BellmanRank.dated_state_law",
+      "BanditRLProof.RL.BellmanRank.prefix_transition",
+      "BanditRLProof.RL.BellmanRank.observationLaw"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.episode_projection",
+      "BanditRLProof.RL.BellmanRank.episodeLaw"
+    ],
+    "known_consumers": [
+      "Tests.EpisodeProjectionCanary.empty_episode",
+      "Tests.EpisodeProjectionCanary.final_successor"
+    ],
+    "planned_consumers": [
+      "Project complete episode batches for every active date."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Map the last prefix state to its state and action pair, keep the successor, and substitute the chronological state marginal."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-episode-projection",
+    "blind_decoder": "The independent blind decoder reconstructed the following claim. A finite episode has a probability law with the Q triple law at every active coordinate. Packet SHA256 values b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150",
+    "source_reviewer": "Two independent reviewers checked the episode sampling paragraph and accepted the stated numerical and run qualifications. The last active observation includes its successor.",
+    "remaining_semantic_delta": "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate. Any natural horizon, including zero. The coordinate quantifier runs over Fin H."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The measured prefix and coordinate projections preserve the same Q observations and recorded history.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.episode_projection"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Does an episode supply the required transition?",
+    "banditrlwiki": "no-change-with-reason: the dated trajectory marginal and batch projections stay within the same Q sampling model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Distinct coordinates of an episode can be dependent. Equality here concerns the distribution of each coordinate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.EpisodeProjection",
+      "python -B -m unittest tools.test_book_registry",
+      "Test the empty episode and the final successor distribution."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/EpisodeProjection.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-episode-projection:b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150"
+      ],
+      "expected_information_gain": "The episode has a probability law. For every active date its triple follows the Q observation law with the same policy for roll-in and action selection.",
+      "shared_verified_context_digest": "b4522793c5e210fffe202188841c68ad171423e9b0d5c8bf1b1df845e0678150"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Taking a coordinate of the finite record is measurable.",
+      "selection_reason": "Map the last prefix state to its state and action pair, keep the successor, and substitute the chronological state marginal."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "After Corollary 8.8, The law of a recorded triple",
+        "The observed triple"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.episode_projection"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

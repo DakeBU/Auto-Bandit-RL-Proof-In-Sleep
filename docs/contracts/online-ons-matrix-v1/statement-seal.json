@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 7.6 and Equation (7.12) on printed page 122, printed p. 122 / PDF p. 134",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=134"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a real Euclidean space with finitely many coordinates. Let g be a slope at the current prediction x, and multiply its outer product by a nonnegative scalar μ.",
+    "The shared Gram matrix identity gives the quadratic form as a square. Multiplication by μ preserves nonnegativity."
+  ],
+  "representation": [
+    "The outer product alone can be singular. A positive initial term guarantees invertibility at every prefix, including the empty one.",
+    "A single observation can leave part of the space completely unmeasured."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.ons_psd": {
+      "header": "theorem ons_psd {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 ≤ μ) (g : EuclideanSpace ℝ ι) : (onsIncrement μ g).PosSemidef",
+      "sha256": "6b7954d6e9ef0d344b47159ccce97d434b8bcadaf48cb3cde22a655d026f72ea"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_square": {
+      "header": "theorem ons_square {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 ≤ μ) (g z : EuclideanSpace ℝ ι) :\n    matrixNorm (onsIncrement μ g) z ^ 2 = μ * (inner ℝ g z)^2",
+      "sha256": "b186829f6b3ba4b84ed168965ccdc27eb1602dabaf462a02bc1b65e127db196d"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_zero_direction": {
+      "header": "theorem ons_zero_direction {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 < μ) (g z : EuclideanSpace ℝ ι) :\n    matrixNorm (onsIncrement μ g) z = 0 ↔ inner ℝ g z = 0",
+      "sha256": "6654c1017449780b4015d976a507d36e0f443e9326ee97d7dc4999c4059d702b"
+    },
+    "BanditRL.OnlineLearning.Leader.ons_model": {
+      "header": "theorem ons_model {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 ≤ μ) (x g z : EuclideanSpace ℝ ι) :\n    matrixModel (onsIncrement μ g) x g z =\n      inner ℝ g z + μ / 2 * (inner ℝ g (z-x))^2",
+      "sha256": "11bcbbdbbcd5bb22ad9617c4378b8f7cd594c24146c60b0ee17f58f43add5bee"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineONSMatrix.lean": "d5fccde473caedcf84d0bc21e2a9b075c81e5e7f95af842336b3f4849fa63446"
+  },
+  "blind_packet_sha256": "e40185ad42ae3a8c4f9752dd5cb2c13391d4d44b09223a4727eb5f6a06756d6f",
+  "packet_digests": [
+    "e40185ad42ae3a8c4f9752dd5cb2c13391d4d44b09223a4727eb5f6a06756d6f"
+  ],
+  "reviewed_statement": "theorem ons_psd {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 ≤ μ) (g : EuclideanSpace ℝ ι) : (onsIncrement μ g).PosSemidef\n\ntheorem ons_square {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 ≤ μ) (g z : EuclideanSpace ℝ ι) :\n    matrixNorm (onsIncrement μ g) z ^ 2 = μ * (inner ℝ g z)^2\n\ntheorem ons_zero_direction {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 < μ) (g z : EuclideanSpace ℝ ι) :\n    matrixNorm (onsIncrement μ g) z = 0 ↔ inner ℝ g z = 0\n\ntheorem ons_model {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {μ : ℝ} (hμ : 0 ≤ μ) (x g z : EuclideanSpace ℝ ι) :\n    matrixModel (onsIncrement μ g) x g z =\n      inner ℝ g z + μ / 2 * (inner ℝ g (z-x))^2",
+  "correspondence": "When μ is zero the update vanishes in every direction. The equivalence with orthogonality needs positive μ."
+}

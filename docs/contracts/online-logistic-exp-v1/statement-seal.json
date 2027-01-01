@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 7.37 and Problem 7.7 on printed pages 125 and 139, printed p. 125 / PDF p. 137",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=137"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "TYPING. A real finite-dimensional inner product space represents Euclidean space.",
+    "SOURCE. The feature z satisfies ‖z‖ ≤ 1.",
+    "SOURCE. The domain consists of the points with ‖x‖ ≤ U. The statement imposes no sign on U."
+  ],
+  "representation": [
+    "The stronger sufficient bound on a is auxiliary. Neither statement asserts a best parameter.",
+    "The norm assumption turns the scalar condition into a guarantee that works for every feasible feature."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_subset": {
+      "header": "theorem exp_concave_subset {E : Type*} [AddCommGroup E] [Module ℝ E]\n    {a : ℝ} {V W : Set E} {f : E → EReal}\n    (hf : IsExpConcaveOn V a f) (hw : Convex ℝ W) (hs : W ⊆ V) :\n    IsExpConcaveOn W a f",
+      "sha256": "7f9bc601af093ef8341407d4613526138146a540efb60821902a11dd27c4d4f5"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.margin_halfspace": {
+      "header": "theorem margin_halfspace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {a U : ℝ} (ha : 0 < a) (hb : a ≤ Real.exp (-U)) (z : E) :\n    IsExpConcaveOn {x : E | -inner ℝ z x ≤ U} a\n      (fun x => ((Real.log (1 + Real.exp (-inner ℝ z x)) : ℝ) : EReal))",
+      "sha256": "7d64f3d815ebaf8633ab69440278f5ec1e720787937f1d905d78de1dff666b1f"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.margin_score_ball": {
+      "header": "theorem margin_score_ball {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {a U : ℝ} (ha : 0 < a) (hb : a ≤ Real.exp (-U)) {z : E} (hz : ‖z‖ ≤ 1) :\n    IsExpConcaveOn {x : E | ‖x‖ ≤ U} a\n      (fun x => ((Real.log (1 + Real.exp (-inner ℝ z x)) : ℝ) : EReal))",
+      "sha256": "244724a7f50e5f9be0a041bc0fd7f95e4a02cabd8a38b18ff0c0439d950d190d"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.logistic_exp_ball": {
+      "header": "theorem logistic_exp_ball {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (U : ℝ) {z : E} (hz : ‖z‖ ≤ 1) :\n    IsExpConcaveOn {x : E | ‖x‖ ≤ U} (Real.exp (-2 * U) / 2)\n      (fun x => ((Real.log (1 + Real.exp (-inner ℝ z x)) : ℝ) : EReal))",
+      "sha256": "8f38ce25feae622f5481f4e777977aff4bb956e5f1beb3dc6dd8bca5e165ea89"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogisticExp.lean": "3ec188ba09ae1656f003066eac90360924a3372cf0b8c2430ddcfdafab097c11"
+  },
+  "blind_packet_sha256": "068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7",
+  "packet_digests": [
+    "068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7"
+  ],
+  "reviewed_statement": "theorem exp_concave_subset {E : Type*} [AddCommGroup E] [Module ℝ E]\n    {a : ℝ} {V W : Set E} {f : E → EReal}\n    (hf : IsExpConcaveOn V a f) (hw : Convex ℝ W) (hs : W ⊆ V) :\n    IsExpConcaveOn W a f\n\ntheorem margin_halfspace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {a U : ℝ} (ha : 0 < a) (hb : a ≤ Real.exp (-U)) (z : E) :\n    IsExpConcaveOn {x : E | -inner ℝ z x ≤ U} a\n      (fun x => ((Real.log (1 + Real.exp (-inner ℝ z x)) : ℝ) : EReal))\n\ntheorem margin_score_ball {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {a U : ℝ} (ha : 0 < a) (hb : a ≤ Real.exp (-U)) {z : E} (hz : ‖z‖ ≤ 1) :\n    IsExpConcaveOn {x : E | ‖x‖ ≤ U} a\n      (fun x => ((Real.log (1 + Real.exp (-inner ℝ z x)) : ℝ) : EReal))\n\ntheorem logistic_exp_ball {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (U : ℝ) {z : E} (hz : ‖z‖ ≤ 1) :\n    IsExpConcaveOn {x : E | ‖x‖ ≤ U} (Real.exp (-2 * U) / 2)\n      (fun x => ((Real.log (1 + Real.exp (-inner ℝ z x)) : ℝ) : EReal))",
+  "correspondence": "If U is zero the ball contains just the origin. If U is negative the set is empty and the chord inequalities are vacuous.",
+  "definition_kind": {},
+  "binding_scope": "The source premises above apply to the endpoint. Intermediate lemmas use their displayed local assumptions. No stochastic model or feedback is involved."
+}

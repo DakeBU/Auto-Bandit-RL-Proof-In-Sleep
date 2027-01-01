@@ -1,0 +1,101 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft of June 27, 2026, SHA-256 0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+    "anchor": "Section 1.1.2, Lemma 1.4, Corollary 1.5 and Lemma 1.6, printed pp. 5–6. Model and values on pp. 3–4.",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=17"
+  },
+  "signatures": {
+    "BanditRLProof.DiscountedRL.stationary_consistency": {
+      "header": "theorem stationary_consistency (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    (∀ s, stateValue P π r γ s = ∫ a, actionValue P π r γ (s, a) ∂(π s)) ∧\n    (∀ x, actionValue P π r γ x = r x + γ * ∫ s, stateValue P π r γ s ∂(P x))",
+      "sha256": "9f7a66d3ca79988f1ef1fe7c035b029a55f06c9fb98df24a1930ba9ffb191d58"
+    },
+    "BanditRLProof.DiscountedRL.deterministic_consistency": {
+      "header": "theorem deterministic_consistency (f : S → A) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) :\n    stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ s =\n      actionValue P (Kernel.deterministic f (measurable_of_countable f)) r γ (s, f s)",
+      "sha256": "2e4d1005bb9db57b3f368b58f5b4b1edb1426316e72d22ac412d0c195581cfb7"
+    },
+    "BanditRLProof.DiscountedRL.stationary_resolvent": {
+      "header": "theorem stationary_resolvent {r : S × A → ℝ} {γ : ℝ}\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    actionValue P π r γ = (1 - γ • policyMatrix P π)⁻¹ *ᵥ r",
+      "sha256": "30e52ebb8fd2ca60abecc35b72cffba86468cc0422bcade5aceb5c0835d5cb2e"
+    },
+    "BanditRLProof.DiscountedRL.countable_stationary_resolvent": {
+      "header": "theorem countable_stationary_resolvent {r : S × A → ℝ}\n    (hr : ∀ z, r z ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1) :\n    IsUnit (1 - γ • averageOp (transition P π)) ∧\n    ∀ x, actionValue P π r γ x =\n      ((1 - γ • averageOp (transition P π))⁻¹ʳ (boundedPay hr)) x",
+      "sha256": "79decfad914c8d94ea6397c541bc25e0ba31c86725b00fe2de9d0da8e87d11f5"
+    },
+    "BanditRLProof.DiscountedRL.finite_stationary_occupation": {
+      "header": "theorem finite_stationary_occupation\n    (hγ : 0 ≤ γ) (hlt : γ < 1) (x y : S × A) :\n    IsProbabilityMeasure (occupancy (transition P π) γ x) ∧\n    (1 - γ) * ((1 - γ • policyMatrix P π)⁻¹ x y) =\n      (occupancy (transition P π) γ x).real {y} ∧\n    (occupancy (transition P π) γ x).real {y} =\n      (1 - γ) * ∑' n : ℕ, γ ^ n *\n        (marginal (transition P π) (Measure.dirac x) n).real {y}",
+      "sha256": "0a8167443bbab0fe0c4e88653c84ab20121f40a42718ab1aba69174bd898e6da"
+    },
+    "BanditRLProof.DiscountedRL.countable_stationary_occupation": {
+      "header": "theorem countable_stationary_occupation\n    (hγ : 0 ≤ γ) (hlt : γ < 1) (x y : S × A) :\n    IsProbabilityMeasure (occupancy (transition P π) γ x) ∧\n    (1 - γ) * (((1 - γ • averageOp (transition P π))⁻¹ʳ\n        (boundedPay (eventPay_bounds {y}))) x) =\n      (occupancy (transition P π) γ x).real {y} ∧\n    (occupancy (transition P π) γ x).real {y} =\n      (1 - γ) * ∑' n : ℕ, γ ^ n *\n        (marginal (transition P π) (Measure.dirac x) n).real {y}",
+      "sha256": "18bbcd6ab70e670fb8aed0be1303fc59556b2b1be04be837d1290b6491843bb3"
+    }
+  },
+  "assumptions": [
+    "S is countable.",
+    "A is finite.",
+    "State and action singletons are measurable.",
+    "P is a Markov kernel from pairs to states.",
+    "The policy is a stationary Markov kernel from states to actions.",
+    "The deterministic pair reward is nonnegative.",
+    "The reward is at most one.",
+    "The discount is nonnegative.",
+    "The discount is strictly below one."
+  ],
+  "representation": [
+    "Finite matrices require finite S and decidable equality on the factors.",
+    "On countable pair spaces use discrete topology to present all bounded real functions."
+  ],
+  "source_notes": "Templates for the three source-facing groups were fixed before their proofs. Digests below were rechecked after the production port. The executable files supply all scoped instances and implementation details.",
+  "formal_scopes": {
+    "BanditRLProof/RL/DiscountedPath.lean": [
+      "variable {X : Type*} [MeasurableSpace X] (K : Kernel X X) [IsMarkovKernel K]",
+      "variable (μ : Measure X) [IsProbabilityMeasure μ]"
+    ],
+    "BanditRLProof/RL/DiscountedReturn.lean": [
+      "variable {X : Type*} {r : X → ℝ} {γ : ℝ}",
+      "variable [MeasurableSpace X]",
+      "variable (K : Kernel X X) [IsMarkovKernel K] (μ : Measure X) [IsProbabilityMeasure μ]"
+    ],
+    "BanditRLProof/RL/DiscountedResolvent.lean": [
+      "variable {ι : Type*} [Fintype ι] [DecidableEq ι] {P : Matrix ι ι ℝ} {γ : ℝ}"
+    ],
+    "BanditRLProof/RL/StationaryValues.lean": [
+      "variable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (π : Kernel S A) [IsMarkovKernel π]",
+      "variable [Countable S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {r : S × A → ℝ} {γ : ℝ}"
+    ],
+    "BanditRLProof/RL/FiniteStationary.lean": [
+      "variable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (π : Kernel S A) [IsMarkovKernel π]",
+      "variable [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]",
+      "variable [DecidableEq S] [DecidableEq A]"
+    ],
+    "BanditRLProof/RL/BoundedChain.lean": [
+      "variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [DiscreteTopology X]\n  [Countable X] [MeasurableSingletonClass X] (K : Kernel X X) [IsMarkovKernel K]"
+    ],
+    "BanditRLProof/RL/DiscountedOccupancy.lean": [
+      "variable {X : Type*} [MeasurableSpace X] (K : Kernel X X) [IsMarkovKernel K]",
+      "variable {γ : ℝ}",
+      "variable [TopologicalSpace X] [DiscreteTopology X] [Countable X] [MeasurableSingletonClass X]"
+    ],
+    "BanditRLProof/RL/StationaryOccupancy.lean": [
+      "variable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n  [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Fintype A]\n  (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π] {γ : ℝ}",
+      "variable [Countable S] [TopologicalSpace (S × A)] [DiscreteTopology (S × A)]",
+      "variable [Fintype S] [DecidableEq S] [DecidableEq A]"
+    ]
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DiscountedPath.lean": "7fe63819c944c4df2a8fcd993023a1fbe5f8c7bdcd4656a427cb7d2414d5b940",
+    "BanditRLProof/RL/DiscountedReturn.lean": "bb574ee787d58a600f0a588262bf519c271309c10dbc3e84f52607a57127824c",
+    "BanditRLProof/RL/DiscountedResolvent.lean": "039b1f2dff272e9a078b11a04a614615d7952af2d87d7aad1f9f1311fd9efcee",
+    "BanditRLProof/RL/StationaryValues.lean": "ea820f907451273df99d85b0b771f0c6de684590c33a2dde977698bc76d440ce",
+    "BanditRLProof/RL/FiniteStationary.lean": "8f46b7392021811c7dfdccad42145cd4d4b3f9457996d92dc6b85f7553129927",
+    "BanditRLProof/RL/BoundedChain.lean": "213e2c0766e6dc10b379982dc8383a2c8afe56ce8fb8740a5fe98dfbefebd1e3",
+    "BanditRLProof/RL/DiscountedOccupancy.lean": "f126137678971961fd502a7080c1c2db965f29c788dbf696979dda295e07c34f",
+    "BanditRLProof/RL/StationaryOccupancy.lean": "e2df9ea39c43ca3be910d57e5efcb92e8a48f8bd44cd0eb0dca060ca916ef203"
+  },
+  "blind_packets_sha256": [
+    "3f00819c7fb484e78703899cfd4d7f5bbedd1e046d0b853b299aef780acbe584",
+    "2c55faa52b4d83f3db031c08c88e76e62e7fe0014c8f502c4024307659b5c0e5"
+  ]
+}

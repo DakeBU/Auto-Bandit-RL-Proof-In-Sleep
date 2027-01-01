@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.16, the mean return of the policy, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The same dated policy induces a state law at each date and a pair law when the current action is added.",
+    "Measurable deterministic actions.",
+    "A probability start, measurable policy and integrable successor observable.",
+    "A probability start and measurable actions."
+  ],
+  "representation": [
+    "Score integrability requires a different argument because the score class need not share this bound.",
+    "Use a probability initial law and integrate the date-wise value equation against its induced current state distribution. The pair law supplies the reward mean."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.return_measurable": {
+      "header": "theorem return_measurable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H : ℕ) (π : ℕ → S → A) (hp : ∀ i, Measurable (π i)) (h : ℕ) :\n    Measurable (returnAt M H π hp h)",
+      "sha256": "74a9b7961722f6b78b67b99528cd90950e383630689598cd10a5f41004f74342"
+    },
+    "BanditRLProof.RL.BellmanRank.next_mean": {
+      "header": "theorem next_mean {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (π : ℕ → S → A) (hp : ∀ i, Measurable (π i)) (h : ℕ) (v : S → ℝ)\n    (hi : Integrable v (stateLaw M μ π (h+1))) :\n    (∫ y, v y ∂stateLaw M μ π (h+1)) =\n      ∫ x, ∫ y, v y ∂M.P h x ∂pairLaw M μ π h",
+      "sha256": "e46c91549e97b2bd8485d66c675953e96f50803494e072ac715fe5f44e5985b5"
+    },
+    "BanditRLProof.RL.BellmanRank.policy_mean": {
+      "header": "theorem policy_mean :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H : ℕ)\n    (π : ℕ → S → A) (hp : ∀ i, Measurable (π i)), ∀ h < H,\n    (∫ x, returnAt M H π hp h x ∂stateLaw M μ π h) =\n      (∫ z, M.r h z ∂pairLaw M μ π h) +\n        ∫ y, returnAt M H π hp (h+1) y ∂stateLaw M μ π (h+1)",
+      "sha256": "693c62b39c0e590b66e5da24cf9eb97779a1c80b2e2aaaf1c94261b753157e43"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PolicyMean.lean": "df4743f13ebbf33a4577b62fc2191408926cb7a0fd36f5a82110e7b6751e980c"
+  },
+  "blind_packet_sha256": "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c",
+  "packet_digests": [
+    "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c"
+  ],
+  "reviewed_statement": "def policyMeanTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (H : ℕ)\n    (π : ℕ → S → A) (hp : ∀ i, Measurable (π i)), ∀ h < H,\n    (∫ x, returnAt M H π hp h x ∂stateLaw M μ π h) =\n      (∫ z, M.r h z ∂pairLaw M μ π h) +\n        ∫ y, returnAt M H π hp (h+1) y ∂stateLaw M μ π (h+1)",
+  "correspondence": "One-step policy expectation equation for measurable deterministic actions and an arbitrary probability start."
+}

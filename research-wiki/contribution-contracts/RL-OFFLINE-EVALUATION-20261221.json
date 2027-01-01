@@ -1,0 +1,205 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-OFFLINE-EVALUATION-20261221",
+  "route": "reinforcement-learning/chapter-3/offline-evaluation",
+  "frontier_cell": "rl-offline-evaluation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 3.3.3, Definition 3.6, Algorithm 2, Lemma 3.7 and Theorem 3.8, printed p. 44 / PDF p. 56",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=56"
+  },
+  "target": "Verify existence of the backward fits and prove uniform and expected accuracy under the fixed policy and sampling assumptions.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/OfflineEvaluation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.FixedRegression.complete_split",
+    "BanditRLProof.FixedRegression.lspe",
+    "BanditRLProof.FixedRegression.evaluation_error",
+    "BanditRLProof.FixedRegression.evaluation_average",
+    "BanditRLProof.FixedRegression.read_measurable",
+    "BanditRLProof.FixedRegression.read_compatible",
+    "BanditRLProof.FixedRegression.evaluation_unique",
+    "BanditRLProof.FixedRegression.evaluation_rate"
+  ],
+  "source_assumptions": [
+    "The policy is deterministic, measurable and fixed before sampling. At the terminal date continuation is zero. Earlier state estimates equal fitted action values at the policy action.",
+    "Regression minimizers exist for arbitrary finite batches. For the rate use a positive horizon and dimension, measurable features, rewards in the unit interval and policy completeness.",
+    "Fixed date-specific inputs with covariance coverage relative to a positive definite reference with leverage bounded by d. Independent successors within and across dates. Accuracy and failure probability in the open unit interval."
+  ],
+  "representation": [
+    "Use the next policy at nonterminal successors. The last decision only requires linear reward because Algorithm 2 initializes terminal continuation to zero.",
+    "The residual lemma treats arbitrary measurable linked state estimates without linearity, at every date and history. The detached version fails in a one-state model.",
+    "The sampling guarantee holds on one event for all fits and initial laws for this fixed policy. No union over policies is asserted."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the least squares minimizer, residual comparison for one date and common event for measurable continuations."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.FixedRegression.fit_exists",
+      "BanditRLProof.FixedRegression.fit_iff",
+      "BanditRLProof.FixedRegression.offline_uniform",
+      "BanditRLProof.FixedRegression.offline_residual",
+      "BanditRLProof.FixedRegression.coverage_cap",
+      "BanditRLProof.StageControl.residual_step"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.FixedRegression.complete_split",
+      "BanditRLProof.FixedRegression.lspe",
+      "BanditRLProof.FixedRegression.evaluation_error",
+      "BanditRLProof.FixedRegression.evaluation_average",
+      "BanditRLProof.FixedRegression.read_measurable",
+      "BanditRLProof.FixedRegression.read_compatible",
+      "BanditRLProof.FixedRegression.evaluation_unique",
+      "BanditRLProof.FixedRegression.evaluation_rate",
+      "BanditRLProof.FixedRegression.policyRead",
+      "BanditRLProof.FixedRegression.evaluates",
+      "BanditRLProof.FixedRegression.completeFor"
+    ],
+    "known_consumers": [
+      "BanditRLProof.FixedRegression.evaluation_rate",
+      "BanditRLProof.FixedRegression.evaluation_unique",
+      "Tests.EvalCanary.terminal_irrelevant"
+    ],
+    "planned_consumers": [
+      "Use the fixed-policy residual comparison with other sources of uniform regression error."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Make the state and action link explicit and give no meaning to a terminal policy choice beyond the zero continuation."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-offline-evaluation",
+    "blind_decoder": "Independent neutral_b reconstructed both packets and distinguished the detached formulation, the fixed design and the event quantifiers. Packet SHA256 values 62578f69e7cd852f62c9fedf14476e17a020d56e0598e0404cc7a45f4ec7dfec, e283e68f263055bb4d81bb0b8eecffafe8eef833227382437c07da2ff009777f",
+    "source_reviewer": "Independent rl_source checked printed pages 43 to 45. Algorithm 2 supplies the link for Lemma 3.7. The counterexample only addresses a detached reading. At the last decision Definition 3.6 is interpreted with the zero terminal value. The product sampling and fixed policy qualifications remain explicit.",
+    "remaining_semantic_delta": "Use the next policy at nonterminal successors. The last decision only requires linear reward because Algorithm 2 initializes terminal continuation to zero. The residual lemma treats arbitrary measurable linked state estimates without linearity, at every date and history. The detached version fails in a one-state model. The sampling guarantee holds on one event for all fits and initial laws for this fixed policy. No union over policies is asserted."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Changing the continuation rule to policy evaluation reuses the joint regression event directly. No categorical construction is needed.",
+    "focus_targets": [
+      "BanditRLProof.FixedRegression.complete_split",
+      "BanditRLProof.FixedRegression.lspe",
+      "BanditRLProof.FixedRegression.evaluation_error",
+      "BanditRLProof.FixedRegression.evaluation_average",
+      "BanditRLProof.FixedRegression.read_measurable",
+      "BanditRLProof.FixedRegression.read_compatible",
+      "BanditRLProof.FixedRegression.evaluation_unique",
+      "BanditRLProof.FixedRegression.evaluation_rate"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How accurate is the value of a fixed policy?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Definition 3.6 with the terminal convention of Algorithm 2. Lemma 3.7 under the linked estimates specified in the surrounding text. Theorem 3.8 for a fixed measurable deterministic policy, fixed covered designs and independent successors within and across dates. The constant c can be any real at least 32. General measurable action spaces are allowed.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OfflineEvaluation",
+      "python -B -m unittest tools.test_book_registry",
+      "Detach the state estimate in a one-state example. The residual vanishes and the value error is one. Arbitrary terminal actions leave the zero continuation unchanged."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OfflineEvaluation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-offline-evaluation:62578f69e7cd852f62c9fedf14476e17a020d56e0598e0404cc7a45f4ec7dfec",
+        "rl-offline-evaluation:e283e68f263055bb4d81bb0b8eecffafe8eef833227382437c07da2ff009777f"
+      ],
+      "expected_information_gain": "Verify existence of the backward fits and prove uniform and expected accuracy under the fixed policy and sampling assumptions.",
+      "shared_verified_context_digest": "62578f69e7cd852f62c9fedf14476e17a020d56e0598e0404cc7a45f4ec7dfec"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Split closure into the terminal reward condition and earlier policy backups. Construct a least squares trajectory.",
+      "selection_reason": "Make the state and action link explicit and give no meaning to a terminal policy choice beyond the zero continuation."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 8,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Definition 3.6, linear completeness for a fixed policy",
+        "Algorithm 2, least squares policy evaluation",
+        "Lemma 3.7, linked residuals",
+        "Theorem 3.8, uniform and expected evaluation error"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.FixedRegression.complete_split",
+        "BanditRLProof.FixedRegression.lspe",
+        "BanditRLProof.FixedRegression.evaluation_error",
+        "BanditRLProof.FixedRegression.evaluation_average",
+        "BanditRLProof.FixedRegression.read_measurable",
+        "BanditRLProof.FixedRegression.read_compatible",
+        "BanditRLProof.FixedRegression.evaluation_unique",
+        "BanditRLProof.FixedRegression.evaluation_rate"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

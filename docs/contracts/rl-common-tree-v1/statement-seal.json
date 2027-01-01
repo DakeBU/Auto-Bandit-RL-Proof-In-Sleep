@@ -1,0 +1,57 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, alternative stopping rule after Lemma B.4, printed p. 204 / PDF p. 216",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty actions and separated unit directions as in the printed construction. Where an estimate only uses an action or a list, no unnecessary finiteness or separation assumption is imposed.",
+    "At a queried date the state is terminal or a duplicate-free history of exactly that length."
+  ],
+  "representation": [
+    "Store histories in reverse chronological order. An optional list represents the terminal or nonterminal input.",
+    "Rewards here are signed expectations. The unit-variance noise and the adaptive sampling law are separate from these identities."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.live_iff": {
+      "header": "theorem live_iff {A : Type*} (k : A) (h : ℕ) (s : Option (List A)) :\n    live k h s ↔ listed h s ∧ k ∉ s.getD []",
+      "sha256": "722a8918e4bccee3cfb9b7490165e0ead5cf3f9db65e696f684dfeda4cd53272"
+    },
+    "BanditRLProof.LinearTree.preserved_path": {
+      "header": "theorem preserved_path :\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (H h : ℕ) (k : A) (s : Option (List A)) (a : A), live k h s →\n    completeNext k s a = treeNext k s a ∧\n    completeMean ρ v k H h s a = treeMean ρ v k H h s a ∧\n    live k (h+1) (completeNext k s a)",
+      "sha256": "fce1619328f4ddc3683c703d6afa438a8779341fab7e5152e5656aa2b397066c"
+    },
+    "BanditRLProof.LinearTree.terminal_max": {
+      "header": "theorem terminal_max {A : Type*} [DecidableEq A] [Nonempty A] {d : ℕ}\n    (ρ : ℝ) (v : A → Fin d → ℝ) (k : A) :\n    envelope (treeScore ρ v k) none = 0",
+      "sha256": "a1ee27ed9eea16c028872bb209dd8b080f082fd86c9f3a5939e51947fddb5beb"
+    },
+    "BanditRLProof.LinearTree.complete_equation": {
+      "header": "theorem complete_equation :\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → listed h s →\n      listed (h+1) (completeNext k s a) ∧\n        treeScore ρ v k (s,a) = completeMean ρ v k H h s a +\n          if h+1 = H then 0 else envelope (treeScore ρ v k) (completeNext k s a)",
+      "sha256": "d62d08059a8d5040d657eb693a83b67976bec6b198108d112fb3ccff18bb9daa"
+    },
+    "BanditRLProof.LinearTree.stopping_test": {
+      "header": "theorem stopping_test {A : Type*} [DecidableEq A] (k a : A)\n    (s : List A) (ha : a ∉ s) :\n    completeNext k (some s) a = none ↔ k ∈ a :: s",
+      "sha256": "198588bc570b0bce5defc89827904bb567fc8716a615b432494bca8f0c4c9330"
+    },
+    "BanditRLProof.LinearTree.quiet_query": {
+      "header": "theorem quiet_query :\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → listed h s → k ∉ a :: s.getD [] →\n      completeNext k s a = referenceNext s a ∧\n        |completeMean ρ v k H h s a - referenceMean ρ H h s a| ≤\n          if h+1 = H then decay ρ H / 2 else 0",
+      "sha256": "1b5b4b53637693faebcebec77e0e87ee0e6c1302596a875754cc303b87e66acc"
+    },
+    "BanditRLProof.LinearTree.probe_means": {
+      "header": "theorem probe_means :\n  let v := testPair\n  let s := some ([0] : List (Fin 2))\n  listed 1 s ∧\n    completeNext 0 s 1 = none ∧ completeNext 1 s 1 = none ∧\n    completeMean (1/6) v 0 3 1 s 1 = 1/9 ∧\n    completeMean (1/6) v 1 3 1 s 1 = 2/3",
+      "sha256": "79838e9094ec5e91614dea4a3d53b5abcd7b857a51dd6b577ffb6ca363e0b584"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CommonTree.lean": "e3eac8ccd60341006dd3cc83d4126bfe4529a9cfbddf48b22c165d8c9844ed2b"
+  },
+  "blind_packet_sha256": "9b9262136e0e108d72919f70bf026d3e82e039067c7a08df436a009485348a31",
+  "packet_digests": [
+    "9b9262136e0e108d72919f70bf026d3e82e039067c7a08df436a009485348a31"
+  ],
+  "reviewed_statement": "def listed {A : Type*} (h : ℕ) (s : Option (List A)) : Prop :=\n  match s with\n  | none => True\n  | some l => l.length = h ∧ l.Nodup\n\ndef completeNext {A : Type*} [DecidableEq A] (k : A) (s : Option (List A)) (a : A) :=\n  if k ∈ s.getD [] then none else treeNext k s a\n\ndef completeMean {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (k : A) (H h : ℕ) (s : Option (List A)) (a : A) : ℝ :=\n  if k ∈ s.getD [] then treeScore ρ v k (s,a) else treeMean ρ v k H h s a\n\ndef referenceNext {A : Type*} [DecidableEq A] (s : Option (List A)) (a : A) : Option (List A) :=\n  match s with\n  | none => none\n  | some l => if a ∈ l then none else some (a::l)\n\ndef referenceMean {A : Type*} [DecidableEq A] (ρ : ℝ) (H h : ℕ)\n    (s : Option (List A)) (a : A) : ℝ :=\n  if h+1 = H ∨ referenceNext s a = none then 0 else -decay ρ (h+1)\n\ndef preserveTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (H h : ℕ) (k : A) (s : Option (List A)) (a : A), live k h s →\n    completeNext k s a = treeNext k s a ∧\n    completeMean ρ v k H h s a = treeMean ρ v k H h s a ∧\n    live k (h+1) (completeNext k s a)\n\ndef completeTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → listed h s →\n      listed (h+1) (completeNext k s a) ∧\n        treeScore ρ v k (s,a) = completeMean ρ v k H h s a +\n          if h+1 = H then 0 else envelope (treeScore ρ v k) (completeNext k s a)\n\ndef queryTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → listed h s → k ∉ a :: s.getD [] →\n      completeNext k s a = referenceNext s a ∧\n        |completeMean ρ v k H h s a - referenceMean ρ H h s a| ≤\n          if h+1 = H then decay ρ H / 2 else 0\n\ndef probeTarget : Prop :=\n  let v := testPair\n  let s := some ([0] : List (Fin 2))\n  listed 1 s ∧\n    completeNext 0 s 1 = none ∧ completeNext 1 s 1 = none ∧\n    completeMean (1/6) v 0 3 1 s 1 = 1/9 ∧\n    completeMean (1/6) v 1 3 1 s 1 = 2/3",
+  "correspondence": "This changes transitions outside the live set. It supplies an alternative Bellman equation with an explicit disclosure of the extra signal."
+}

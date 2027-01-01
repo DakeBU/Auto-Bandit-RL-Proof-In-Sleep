@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, Corollary A.17 and its finite-sample entropy estimate, printed p. 195 / PDF p. 207",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a standard Borel probability space. Equip the state set with the discrete topology. The optimistic class uses one feasible weight, coefficient and matrix across all states, with a common offset and attained action maxima. Each function has a fixed linear conditional mean along the observed features.",
+    "A pseudometric space with positive finite internal covering number at the chosen radius.",
+    "A natural episode budget of at least two.",
+    "K ≥ 2 and λ ≥ 1.",
+    "Unit-ball features. Weights of length at most L, coefficients in [0,B], design matrices at least λI and attained action maxima. Each next value has linear conditional mean with coefficient of length at most H√d. Features are measurable at i and observations at i+1."
+  ],
+  "representation": [
+    "This is a fixed-stage statement. The filtration must make each observed feature available at i and the next evaluated value at i+1. The coefficient of f is shared across all observation times. A bound across several stages needs its own probability allocation.",
+    "Use a standard Borel probability space and positive dimension. Any filtration with the indicated observation times suffices. The discrete topology represents arbitrary bounded state functions. Fixed common offsets and attained maxima follow the A.15 contract. The coefficient function encodes a choice of witnesses on the class."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.StageConfidence.minimum_net": {
+      "header": "theorem minimum_net {T : Type*} [PseudoMetricSpace T] (C : Set T) (r : ℝ≥0)\n    (hp : 0 < coveringNumber r C) (hf : coveringNumber r C ≠ ⊤) :\n    ∃ N : Finset T, N.Nonempty ∧ (N : Set T) ⊆ C ∧ IsCover r C (N : Set T) ∧\n      N.card = (coveringNumber r C).toNat",
+      "sha256": "eab00ac85d69d9eb454c65cbed09368ea474156d899da961511d62d4400ff85c"
+    },
+    "BanditRLProof.RL.StageConfidence.scale_bounds": {
+      "header": "theorem scale_bounds (K : ℕ) (hK : 2 ≤ K) : 0 < scale K ∧ scale K ≤ 1",
+      "sha256": "9a00c36a7322b1b54b3a22654e1da107dac971280d4b49c21c2df366761b5d6e"
+    },
+    "BanditRLProof.RL.StageConfidence.entropy_scale": {
+      "header": "theorem entropy_scale (d K : ℕ) (L B l : ℝ) (hK : 2 ≤ K) (hl : 1 ≤ l) :\n    d * Real.log (1 + 6 * L / (scale K : ℝ)) +\n      Real.log (1 + 6 * B / (Real.sqrt l * (scale K : ℝ))) +\n      ((d : ℝ) * (d + 1) / 2) *\n        Real.log (1 + 18 * B^2 * Real.sqrt d / (l * (scale K : ℝ)^2)) =\n    d * Real.log (1 + 6 * L * Real.sqrt K) +\n      Real.log (1 + 6 * B * Real.sqrt K / Real.sqrt l) +\n      ((d : ℝ) * (d + 1) / 2) *\n        Real.log (1 + 18 * B^2 * Real.sqrt d * K / l)",
+      "sha256": "0d4caf3566e1b9c8c916fd279c091066e54c04bf62e58afdf94969ffd35fbae5"
+    },
+    "BanditRLProof.RL.StageConfidence.stage_confidence": {
+      "header": "theorem stage_confidence :\n  ∀ {Ω S A : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    [TopologicalSpace S] [DiscreteTopology S] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {d : ℕ} (F : Filtration ℕ m) (φ : S → A → EuclideanSpace ℝ (Fin d))\n    (v : S → A → ℝ) (L B l H p : ℝ) (K : ℕ)\n    (s : ℕ → Ω → S) (a : ℕ → Ω → A) (y : ℕ → Ω → S)\n    (u : BoundedContinuousFunction S ℝ → Fin d → ℝ),\n    0 < d → 2 ≤ K → 1 ≤ l → 1 ≤ H → 0 < L → 0 < B → 0 < p → p < 1 →\n    (∀ b c, ‖φ b c‖ ≤ 1) →\n    (∀ (q : EuclideanSpace ℝ (Fin d)) (b : ℝ) (V : Matrix (Fin d) (Fin d) ℝ),\n      ‖q‖ ≤ L → b ∈ Icc 0 B → (V - Matrix.scalar (Fin d) l).PosSemidef →\n      ∀ t, ∃ r : ℝ, IsGreatest (range fun c => v t c + optimisticScore q V b (φ t c)) r) →\n    let C := valueSet φ v L B l H\n    let x := fun i w => (φ (s i w) (a i w)).ofLp\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    (∀ f ∈ C, ∀ i, StronglyMeasurable[F (i+1)] (fun w => f (y i w))) →\n    (∀ f ∈ C, euclideanLength (u f) ≤ H * Real.sqrt d ∧\n      ∀ i, μ[fun w => f (y i w) | F i] =ᵐ[μ] fun w => u f ⬝ᵥ x i w) →\n    let N := coveringNumber (scale K) C\n    0 < N ∧ N ≠ ⊤ ∧\n    Real.log (N.toNat : ℝ) ≤\n      d * Real.log (1 + 6 * L * Real.sqrt K) +\n      Real.log (1 + 6 * B * Real.sqrt K / Real.sqrt l) +\n      ((d : ℝ) * (d + 1) / 2) *\n        Real.log (1 + 18 * B^2 * Real.sqrt d * K / l) ∧\n    ∃ E : Set Ω, MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n    ∀ w ∈ E, ∀ n : ℕ, n ≤ K → ∀ f ∈ C, ∀ t c,\n      let V := Matrix.scalar (Fin d) l\n      let M := V + finiteHorizonFeatureGram x n w\n      let est := finiteHorizonRidgeEstimate V x (fun i z => f (y i z)) n w\n      |est ⬝ᵥ (φ t c).ofLp - u f ⬝ᵥ (φ t c).ofLp| ≤\n        radius d K l H p N.toNat * confidenceWidth M (φ t c).ofLp",
+      "sha256": "93b438d2879f14d95170b756eb4d1f5705c69dae5d5ad0ab2ac856a78c8f5476"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StageConfidence.lean": "c424a360f4fb6b6327f8c43f7d72086ba77087dc1ea2710801c812f57a3915cf"
+  },
+  "blind_packet_sha256": "b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c",
+  "packet_digests": [
+    "b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c"
+  ],
+  "reviewed_statement": "def scale (K : ℕ) : ℝ≥0 := ⟨1 / Real.sqrt K, by positivity⟩\n\ndef stageTarget : Prop :=\n  ∀ {Ω S A : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    [TopologicalSpace S] [DiscreteTopology S] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {d : ℕ} (F : Filtration ℕ m) (φ : S → A → EuclideanSpace ℝ (Fin d))\n    (v : S → A → ℝ) (L B l H p : ℝ) (K : ℕ)\n    (s : ℕ → Ω → S) (a : ℕ → Ω → A) (y : ℕ → Ω → S)\n    (u : BoundedContinuousFunction S ℝ → Fin d → ℝ),\n    0 < d → 2 ≤ K → 1 ≤ l → 1 ≤ H → 0 < L → 0 < B → 0 < p → p < 1 →\n    (∀ b c, ‖φ b c‖ ≤ 1) →\n    (∀ (q : EuclideanSpace ℝ (Fin d)) (b : ℝ) (V : Matrix (Fin d) (Fin d) ℝ),\n      ‖q‖ ≤ L → b ∈ Icc 0 B → (V - Matrix.scalar (Fin d) l).PosSemidef →\n      ∀ t, ∃ r : ℝ, IsGreatest (range fun c => v t c + optimisticScore q V b (φ t c)) r) →\n    let C := valueSet φ v L B l H\n    let x := fun i w => (φ (s i w) (a i w)).ofLp\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    (∀ f ∈ C, ∀ i, StronglyMeasurable[F (i+1)] (fun w => f (y i w))) →\n    (∀ f ∈ C, euclideanLength (u f) ≤ H * Real.sqrt d ∧\n      ∀ i, μ[fun w => f (y i w) | F i] =ᵐ[μ] fun w => u f ⬝ᵥ x i w) →\n    let N := coveringNumber (scale K) C\n    0 < N ∧ N ≠ ⊤ ∧\n    Real.log (N.toNat : ℝ) ≤\n      d * Real.log (1 + 6 * L * Real.sqrt K) +\n      Real.log (1 + 6 * B * Real.sqrt K / Real.sqrt l) +\n      ((d : ℝ) * (d + 1) / 2) *\n        Real.log (1 + 18 * B^2 * Real.sqrt d * K / l) ∧\n    ∃ E : Set Ω, MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n    ∀ w ∈ E, ∀ n : ℕ, n ≤ K → ∀ f ∈ C, ∀ t c,\n      let V := Matrix.scalar (Fin d) l\n      let M := V + finiteHorizonFeatureGram x n w\n      let est := finiteHorizonRidgeEstimate V x (fun i z => f (y i z)) n w\n      |est ⬝ᵥ (φ t c).ofLp - u f ⬝ᵥ (φ t c).ofLp| ≤\n        radius d K l H p N.toNat * confidenceWidth M (φ t c).ofLp",
+  "correspondence": "The nonasymptotic conclusions of Corollary A.17 at one fixed stage, with the common offset extension and the empty prefix. The order statement requires a separate bound."
+}

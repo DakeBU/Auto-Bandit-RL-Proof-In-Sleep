@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A direct proof of the fixed-size estimate on printed page 77, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a stage and a positive sample size n at most K. Each row contains independent samples with its own true successor law. Dependence across rows is allowed. The action and state sets are nonempty. H and K are positive, and the failure parameter lies strictly between zero and one.",
+    "A row has one sign choice per state coordinate."
+  ],
+  "representation": [
+    "The event here controls one stage and one fixed sample size. Choosing the sample size from the data requires a further union.",
+    "Control a fixed direction before choosing the maximizing signs."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.visit_log_split": {
+      "header": "theorem visit_log_split {S A : ℕ} (H K : ℕ) (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    Real.log (2 * ((S:ℝ) * A * H * K) / (δ/2)) ≤ 2 * tabularLog S A H K δ",
+      "sha256": "247d8d0cfde0d5bd95748c0c7b8f7ebca9c2018da4e1163a559111649d502e78"
+    },
+    "BanditRLProof.RL.TabularExploration.prefix_sign_budget": {
+      "header": "theorem prefix_sign_budget {S A : ℕ} (H K : ℕ) (δ : ℝ) (n : ℕ) (hn : 0 < n)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    (S:ℝ) * A * 2^S * Real.exp (-(n:ℝ) * (visitRadius S (tabularLog S A H K δ) n)^2 / 2) ≤\n      (δ/2) / ((H:ℝ)*K)",
+      "sha256": "c74d52ac277a9d6ac45983af8088a50a674bdcc4f0f98ad937ad591ac2a104cf"
+    },
+    "BanditRLProof.RL.TabularExploration.fixed_row_event": {
+      "header": "theorem fixed_row_event {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p)\n    (h n : ℕ) (hh : h < H) (hn : 0 < n) (hu' : n ≤ K) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - (δ/2) / ((H:ℝ)*K) ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ p, (∑ z, |(M.P h p).real {z} - streamWeight (fun i => X h p i ω) n z|) ≤\n          visitRadius S (tabularLog S A H K δ) n",
+      "sha256": "dada6a3461a42548059eb83800c8593acf65aaca872b686dc7f11331f73c0c47"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VisitDeviation.lean": "a143adfa84d3f0bba0d75189a474b76d4b20e47b14274f188c7a5e152c8cd5d7"
+  },
+  "blind_packet_sha256": "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea",
+  "packet_digests": [
+    "16332f95b86183a67b2b0c01c14285ffe35583611d8ea8bd023fe125ac2447ea"
+  ],
+  "reviewed_statement": "theorem visit_log_split {S A : ℕ} (H K : ℕ) (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    Real.log (2 * ((S:ℝ) * A * H * K) / (δ/2)) ≤ 2 * tabularLog S A H K δ\n\ntheorem prefix_sign_budget {S A : ℕ} (H K : ℕ) (δ : ℝ) (n : ℕ) (hn : 0 < n)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    (S:ℝ) * A * 2^S * Real.exp (-(n:ℝ) * (visitRadius S (tabularLog S A H K δ) n)^2 / 2) ≤\n      (δ/2) / ((H:ℝ)*K)\n\ntheorem fixed_row_event {S A : ℕ} (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A))\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p)\n    (h n : ℕ) (hh : h < H) (hn : 0 < n) (hu' : n ≤ K) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - (δ/2) / ((H:ℝ)*K) ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ p, (∑ z, |(M.P h p).real {z} - streamWeight (fun i => X h p i ω) n z|) ≤\n          visitRadius S (tabularLog S A H K δ) n",
+  "correspondence": "This derivation uses the shared signed statistic bound in place of the failed appendix estimate."
+}

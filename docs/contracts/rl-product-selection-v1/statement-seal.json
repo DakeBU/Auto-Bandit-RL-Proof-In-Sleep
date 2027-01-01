@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Deferred sampling in the proof on printed page 77, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A table has independent entries, each with its own distribution. A rule chooses a position. The proof asks a concrete question. Would changing the chosen value change the position or the test we use to read the result?",
+    "Product probabilities and pointwise selection and test invariance."
+  ],
+  "representation": [
+    "This result concerns a finite product and a rule satisfying two invariance conditions. The history argument checks them for a learning process.",
+    "Exchange a fixed coordinate with an independent draw, then sum over the possible choices."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.cell_exchange_mass": {
+      "header": "theorem cell_exchange_mass {ι V : Type*} [Fintype ι] [DecidableEq ι] [Fintype V]\n    [MeasurableSpace V] [MeasurableSingletonClass V] (ν : ι → Measure V) [∀ i, IsProbabilityMeasure (ν i)]\n    (i : ι) (ω : ι → V) (z : V) :\n    (Measure.pi ν).real {Function.update ω i z} * (ν i).real {ω i} =\n      (Measure.pi ν).real {ω} * (ν i).real {z}",
+      "sha256": "3b54c422541f548778601c54d647c50d1dfd12a2ca40054d0a6fe896528acfbe"
+    },
+    "BanditRLProof.RL.TabularExploration.refresh_integral": {
+      "header": "theorem refresh_integral {ι V : Type*} [Fintype ι] [DecidableEq ι] [Fintype V]\n    [MeasurableSpace V] [MeasurableSingletonClass V] (ν : ι → Measure V) [∀ i, IsProbabilityMeasure (ν i)]\n    (i : ι) (f : (ι → V) → ℝ) :\n    (∫ ω, f ω ∂Measure.pi ν) = ∫ ω, ∫ z, f (Function.update ω i z) ∂ν i ∂Measure.pi ν",
+      "sha256": "40d705e25ea33917d3017298a6bc7fe71e220350601164ffe477ef0892761f46"
+    },
+    "BanditRLProof.RL.TabularExploration.branch_preserved": {
+      "header": "theorem branch_preserved {ι V : Type*} [DecidableEq ι]\n    (J : (ι → V) → ι) (hj : ∀ ω z, J (Function.update ω (J ω) z) = J ω)\n    (ω : ι → V) (i : ι) (z : V) :\n    J (Function.update ω i z) = i ↔ J ω = i",
+      "sha256": "44fae69663bdb4587a9061580fb8c6f5b60b2e691633e7f717c09b5e9ff0c53a"
+    },
+    "BanditRLProof.RL.TabularExploration.selected_integral": {
+      "header": "theorem selected_integral {ι V : Type*} [Fintype ι] [DecidableEq ι] [Fintype V]\n    [MeasurableSpace V] [MeasurableSingletonClass V] (ν : ι → Measure V) [∀ i, IsProbabilityMeasure (ν i)]\n    (J : (ι → V) → ι) (hj : ∀ ω z, J (Function.update ω (J ω) z) = J ω)\n    (f : (ι → V) → V → ℝ) (hf : ∀ ω z, f (Function.update ω (J ω) z) = f ω) :\n    (∫ ω, f ω (ω (J ω)) ∂Measure.pi ν) = ∫ ω, ∫ z, f ω z ∂ν (J ω) ∂Measure.pi ν",
+      "sha256": "a6569b55a3753499ceadf07b4cf6c231bfaee53c5bdfbfd3329fd0c66b58338d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ProductSelection.lean": "c78cbbe35461f943e973cd2b34e13296d75baae82f701baedb7e9907e9e022b5"
+  },
+  "blind_packet_sha256": "b79aed399fa3b6af330c76f34a39ecb2a28ddaec8b8b2c9a86bfc937279dd12a",
+  "packet_digests": [
+    "b79aed399fa3b6af330c76f34a39ecb2a28ddaec8b8b2c9a86bfc937279dd12a"
+  ],
+  "reviewed_statement": "theorem cell_exchange_mass {ι V : Type*} [Fintype ι] [DecidableEq ι] [Fintype V]\n    [MeasurableSpace V] [MeasurableSingletonClass V] (ν : ι → Measure V) [∀ i, IsProbabilityMeasure (ν i)]\n    (i : ι) (ω : ι → V) (z : V) :\n    (Measure.pi ν).real {Function.update ω i z} * (ν i).real {ω i} =\n      (Measure.pi ν).real {ω} * (ν i).real {z}\n\ntheorem refresh_integral {ι V : Type*} [Fintype ι] [DecidableEq ι] [Fintype V]\n    [MeasurableSpace V] [MeasurableSingletonClass V] (ν : ι → Measure V) [∀ i, IsProbabilityMeasure (ν i)]\n    (i : ι) (f : (ι → V) → ℝ) :\n    (∫ ω, f ω ∂Measure.pi ν) = ∫ ω, ∫ z, f (Function.update ω i z) ∂ν i ∂Measure.pi ν\n\ntheorem branch_preserved {ι V : Type*} [DecidableEq ι]\n    (J : (ι → V) → ι) (hj : ∀ ω z, J (Function.update ω (J ω) z) = J ω)\n    (ω : ι → V) (i : ι) (z : V) :\n    J (Function.update ω i z) = i ↔ J ω = i\n\ntheorem selected_integral {ι V : Type*} [Fintype ι] [DecidableEq ι] [Fintype V]\n    [MeasurableSpace V] [MeasurableSingletonClass V] (ν : ι → Measure V) [∀ i, IsProbabilityMeasure (ν i)]\n    (J : (ι → V) → ι) (hj : ∀ ω z, J (Function.update ω (J ω) z) = J ω)\n    (f : (ι → V) → V → ℝ) (hf : ∀ ω z, f (Function.update ω (J ω) z) = f ω) :\n    (∫ ω, f ω (ω (J ω)) ∂Measure.pi ν) = ∫ ω, ∫ z, f ω z ∂ν (J ω) ∂Measure.pi ν",
+  "correspondence": "The bit example fails the selection check and the means differ."
+}

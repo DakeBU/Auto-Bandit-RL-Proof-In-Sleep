@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The comparator inside the KL sum, printed p. 127 / PDF p. 139",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Choose a nonempty finite action set, real logits z and weights u. The denominator of each ratio is the softmax probability at that action.",
+    "A softmax reference is strictly positive."
+  ],
+  "representation": [
+    "The expression has a probability interpretation when the weights are nonnegative and have sum one.",
+    "The coordinate formula also makes sense before imposing a simplex constraint."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.actionKL_fin": {
+      "header": "theorem actionKL_fin {d : ℕ} [Nonempty (Fin d)] (u z : Fin d → ℝ) :\n    actionKL u z = BanditRL.OnlineEntropy.KLBoundary.finiteKL u (softmaxProbability z)",
+      "sha256": "64893d54a8e4dd919f206cbb41c78cf1b2d2045617ce09b8fa4f48cade202bd7"
+    },
+    "BanditRLProof.PolicyGradient.actionKL_uniform": {
+      "header": "theorem actionKL_uniform {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    actionKL (fun _ => 1 / (Fintype.card A : ℝ)) z = uniformRowKL z",
+      "sha256": "f7e52491416d0de93afdbdda46cada345407f360c8602a76880f11ab25edfb23"
+    },
+    "BanditRLProof.PolicyGradient.actionKL_self": {
+      "header": "theorem actionKL_self {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    actionKL (softmaxProbability z) z = 0",
+      "sha256": "14b32f790dccdda01394e1e85d0ae1e9f71ca5cfd1218ea36a0b06c70ba1324d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ActionKL.lean": "015ed580953a9ad27704f052db253d8ca36682461ed3d019838425655e689a4e"
+  },
+  "blind_packet_sha256": "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac",
+  "packet_digests": [
+    "b658e9dbeb4be38016ba35f8687795e1cddee44a5951a5225d5a565bd5a67dac"
+  ],
+  "reviewed_statement": "theorem actionKL_fin {d : ℕ} [Nonempty (Fin d)] (u z : Fin d → ℝ) :\n    actionKL u z = BanditRL.OnlineEntropy.KLBoundary.finiteKL u (softmaxProbability z)\n\ntheorem actionKL_uniform {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    actionKL (fun _ => 1 / (Fintype.card A : ℝ)) z = uniformRowKL z\n\ntheorem actionKL_self {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    actionKL (softmaxProbability z) z = 0",
+  "correspondence": "This identifies expressions and proves the self case."
+}

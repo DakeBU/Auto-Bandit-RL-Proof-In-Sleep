@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Examples 3.2 and 3.3, printed p. 25 / PDF p. 37",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The training set consists of N indexed examples.",
+    "Samples are drawn uniformly and independently with replacement.",
+    "The learner starts at zero and predicts before the new observation.",
+    "The losses are real and measurable and admit a global support at every point.",
+    "Positive weights appear in both the losses and the reported average."
+  ],
+  "representation": [
+    "The conversion alone uses neither the step sign nor feedback legality. The regret estimate needs a positive step and legal feedback on the sampled paths.",
+    "All trajectories have finite length. Every random variable of the finite sample sequence used in a scalar expectation is integrable.",
+    "The final estimate requires a uniform support norm bound, a positive step and legal feedback on actual histories."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.positive_rescale": {
+      "header": "theorem positive_rescale (g : E → ℝ) (a : ℝ) (ha : 0 < a)\n    (hg : SubdifferentiableOn fullSpace (fun x => (g x : EReal))) :\n    SubdifferentiableOn fullSpace (fun x => ((a * g x : ℝ) : EReal)) ∧\n    ∀ x, SourceSubdifferential (fun v => ((a * g v : ℝ) : EReal)) x =\n      (fun b : E => a • b) '' SourceSubdifferential (fun v => (g v : EReal)) x",
+      "sha256": "548ab64591d5ffe32ac07a465468506c3d057e9db95763a72f4870d6668b55ae"
+    },
+    "BanditRL.OnlineTraining.tape_conversion": {
+      "header": "theorem tape_conversion [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (f : E → Fin N → ℝ)\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2))\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (α : ℕ → ℝ) (hα : ∀ t < T, 0 < α t) (η : ℝ) (p : SupportPolicy (E := E)) (u : E) :\n    trainingGap f α α η p T u ≤\n      (∫ ω : Fin T → Fin N, regret fullSpace (fun _ => η) (tapeLoss f α ω) 0 p u T\n        ∂Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure)) /\n        (∑ t ∈ range T, α t)",
+      "sha256": "9b1185fd402b1473c7039c055318a69290437d1fe7a9b386d5df524f2b859994"
+    },
+    "BanditRL.OnlineTraining.training_bound": {
+      "header": "theorem training_bound [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (f : E → Fin N → ℝ)\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2))\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (R : ℝ) (hbound : ∀ i x b, b ∈ SourceSubdifferential (fun v => (f v i : EReal)) x → ‖b‖ ≤ R)\n    (α : ℕ → ℝ) (hα : ∀ t < T, 0 < α t) (η : ℝ) (hη : 0 < η)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => η) (tapeLoss f α ω) 0 p T)\n    (u : E) :\n    trainingGap f α α η p T u ≤\n      (‖u‖ ^ 2 / (2 * η) + η / 2 * (∑ t ∈ range T, (α t * R) ^ 2)) /\n        (∑ t ∈ range T, α t)",
+      "sha256": "3e5d21120ac41214aebe3647ccfd010dd6e6655622c6d5c97495215b74461c03"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTrainingTransfer.lean": "68d5208467dc9af11af19e7a6595398e654e6be398039eca5721afd3ac9c0d5f"
+  },
+  "blind_packet_sha256": "269b7c58df451db884a882ce8c360329758ef75e5a34279656b531294b1754aa",
+  "packet_digests": [
+    "269b7c58df451db884a882ce8c360329758ef75e5a34279656b531294b1754aa"
+  ],
+  "reviewed_statement": "theorem positive_rescale (g : E → ℝ) (a : ℝ) (ha : 0 < a)\n    (hg : SubdifferentiableOn fullSpace (fun x => (g x : EReal))) :\n    SubdifferentiableOn fullSpace (fun x => ((a * g x : ℝ) : EReal)) ∧\n    ∀ x, SourceSubdifferential (fun v => ((a * g v : ℝ) : EReal)) x =\n      (fun b : E => a • b) '' SourceSubdifferential (fun v => (g v : EReal)) x\n\ntheorem tape_conversion [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (f : E → Fin N → ℝ)\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2))\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (α : ℕ → ℝ) (hα : ∀ t < T, 0 < α t) (η : ℝ) (p : SupportPolicy (E := E)) (u : E) :\n    trainingGap f α α η p T u ≤\n      (∫ ω : Fin T → Fin N, regret fullSpace (fun _ => η) (tapeLoss f α ω) 0 p u T\n        ∂Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure)) /\n        (∑ t ∈ range T, α t)\n\ntheorem training_bound [MeasurableSpace E] [BorelSpace E]\n    {N T : ℕ} [NeZero N] (hT : 0 < T) (f : E → Fin N → ℝ)\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2))\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (R : ℝ) (hbound : ∀ i x b, b ∈ SourceSubdifferential (fun v => (f v i : EReal)) x → ‖b‖ ≤ R)\n    (α : ℕ → ℝ) (hα : ∀ t < T, 0 < α t) (η : ℝ) (hη : 0 < η)\n    (p : SupportPolicy (E := E))\n    (hp : ∀ ω : Fin T → Fin N, LegalFeedback fullSpace (fun _ => η) (tapeLoss f α ω) 0 p T)\n    (u : E) :\n    trainingGap f α α η p T u ≤\n      (‖u‖ ^ 2 / (2 * η) + η / 2 * (∑ t ∈ range T, (α t * R) ^ 2)) /\n        (∑ t ∈ range T, α t)",
+  "correspondence": "The weighted result compares the expected empirical risk of an averaged prediction with the empirical risk of any fixed point. The conversion alone allows even nonlegal feedback."
+}

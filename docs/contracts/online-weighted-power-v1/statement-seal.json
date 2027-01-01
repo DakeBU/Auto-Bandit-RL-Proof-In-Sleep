@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A weighted square estimate for the single-norm calculation in Corollary 7.22, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Two finite vectors with matching coordinate sets. Real exponent at least two.",
+    "No nonzero coordinate or norm premise."
+  ],
+  "representation": [
+    "The energy is the sum of absolute powers. The weighted sum uses exponent p minus two on the base.",
+    "At two the zero powers have value one. Above two use the conjugate pair p divided by p minus two and p divided by two."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.power_pair": {
+      "header": "theorem power_pair {p : ℝ} (hp : 2 < p) :\n    Real.HolderConjugate (p/(p-2)) (p/2)",
+      "sha256": "bdfb0c65b079024e9614abba50dc8a95d2bda80188b9f45920023d31cb42ac38"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_weight_sum": {
+      "header": "theorem power_weight_sum {I : Type*} [Fintype I] {p : ℝ} (hp : 2 < p)\n    (x : I → ℝ) :\n    (∑ i, (|x i| ^ (p-2)) ^ (p/(p-2))) ^ (1/(p/(p-2))) =\n      (powerEnergy p x) ^ (1-2/p)",
+      "sha256": "7cf9c1a1b307f72dc97b976f2a6107a06cee140680a0b3a5f2fb183d82b5af5a"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_increment_sum": {
+      "header": "theorem power_increment_sum {I : Type*} [Fintype I] (p : ℝ) (h : I → ℝ) :\n    (∑ i, ((h i)^2) ^ (p/2)) ^ (1/(p/2)) = (powerSize p h)^2",
+      "sha256": "8599499397b96508c4531fcc7aa53bb014d75fd8f09510ed2389216193afce97"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.weighted_endpoint": {
+      "header": "theorem weighted_endpoint {I : Type*} [Fintype I] (x h : I → ℝ) :\n    (∑ i, |x i| ^ ((2:ℝ)-2) * (h i)^2) =\n      (powerEnergy 2 x) ^ (1 - (2:ℝ)/2) * (powerSize 2 h)^2",
+      "sha256": "e6fff9856ddafb3da0df823c9c00a7a377082ffc69196675bbafe8cd10b4cb84"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.weighted_power": {
+      "header": "theorem weighted_power :\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p → ∀ x h : I → ℝ,\n    (∑ i, |x i| ^ (p-2) * (h i)^2) ≤\n      (powerEnergy p x) ^ (1 - 2/p) * (powerSize p h)^2",
+      "sha256": "78769337a350381466938db190e7e9c91d902e7b409912f058e25e572c7ca5db"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWeightedPower.lean": "5d2977aa664d78c88b09d60d65aee61f1c3638ceac0c8eb79e462ae16824fdc7"
+  },
+  "blind_packet_sha256": "9765b7f6b2ea9b424fe842908b72d6498b1bc2b087ce1bc7b1f4dc71e6ebd017",
+  "packet_digests": [
+    "9765b7f6b2ea9b424fe842908b72d6498b1bc2b087ce1bc7b1f4dc71e6ebd017"
+  ],
+  "reviewed_statement": "def powerEnergy {I : Type*} [Fintype I] (p : ℝ) (x : I → ℝ) : ℝ :=\n  ∑ i, |x i| ^ p\n\ndef weightedPowerTarget : Prop :=\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p → ∀ x h : I → ℝ,\n    (∑ i, |x i| ^ (p-2) * (h i)^2) ≤\n      (powerEnergy p x) ^ (1 - 2/p) * (powerSize p h)^2",
+  "correspondence": "A weighted quadratic estimate for the later smoothness calculation. No smoothness claim follows from this inequality alone."
+}

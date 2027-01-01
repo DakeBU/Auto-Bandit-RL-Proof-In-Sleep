@@ -1,0 +1,184 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-ENSEMBLE-SUPPORT-20261230",
+  "route": "online-learning/chapter-6/ensemble-support",
+  "frontier_cell": "online-ensemble-support",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The proof of Theorem 6.37 on printed page 90, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "target": "Control the linearization error and the size of every charge using one support vector.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineEnsembleSupport.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineEnsemble.ensemble_gap",
+    "BanditRL.OnlineEnsemble.ensemble_norm",
+    "BanditRL.OnlineEnsemble.ensemble_price",
+    "BanditRL.OnlineEnsemble.ensemble_linear"
+  ],
+  "source_assumptions": [
+    "A finite loss on a real inner product space has a global supporting vector g at the played point x. For the size estimates, the space is finite dimensional and the loss is globally L-Lipschitz.",
+    "Every loss is finite at all points used by the support inequality. The norm estimate is finite dimensional."
+  ],
+  "representation": [
+    "The true gap only uses finiteness and a support. Finite dimension and the Lipschitz hypothesis enter the norm and fee estimates.",
+    "The extended real representation requires finite values before reading a loss as a real number."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Keep the same vector and the same expert index in the two sums. Use the library’s full-space support and local Lipschitz estimate."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineEnsemble.SourceSubdifferential",
+      "BanditRL.OnlineEnsemble.SourceLipschitzOn",
+      "BanditRL.OnlineEnsemble.subgradient_norm_le_lipschitz_ball"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineEnsemble.ensemble_gap",
+      "BanditRL.OnlineEnsemble.ensemble_norm",
+      "BanditRL.OnlineEnsemble.ensemble_price",
+      "BanditRL.OnlineEnsemble.ensemble_linear"
+    ],
+    "known_consumers": [
+      "Tests.OnlineEnsembleSupportCanary.kink_finite",
+      "Tests.OnlineEnsembleSupportCanary.kink_left",
+      "Tests.OnlineEnsembleSupportCanary.kink_lipschitz",
+      "Tests.OnlineEnsembleSupportCanary.kink_gap",
+      "Tests.OnlineEnsembleSupportCanary.kink_norm",
+      "Tests.OnlineEnsembleSupportCanary.kink_price",
+      "Tests.OnlineEnsembleSupportCanary.kink_strict",
+      "Tests.OnlineEnsembleSupportCanary.kink_constant"
+    ],
+    "planned_consumers": [
+      "Derive the individual scales from the projected experts’ radii."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain a signed charge and a single supporting vector."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-ensemble-support",
+    "blind_decoder": "The blind reconstruction recovered the signed fees, finite values, arbitrary real weights, a fixed index and the full-space support condition. Packet SHA256 values 7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240",
+    "source_reviewer": "The source comparison confirmed both subtractions, the order of summation and the scope of the algebraic extension. It found no guarantee about the number of oracle calls.",
+    "remaining_semantic_delta": "The true gap only uses finiteness and a support. Finite dimension and the Lipschitz hypothesis enter the norm and fee estimates. The extended real representation requires finite values before reading a loss as a real number."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A single supporting vector at the mixture prices every action. Linearity then identifies exactly what the controller pays.",
+    "focus_targets": [
+      "BanditRL.OnlineEnsemble.ensemble_gap",
+      "BanditRL.OnlineEnsemble.ensemble_norm",
+      "BanditRL.OnlineEnsemble.ensemble_price",
+      "BanditRL.OnlineEnsemble.ensemble_linear"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does one supporting vector price every action?",
+    "banditrlwiki": "no-change-with-reason: The decomposition uses a single vector per round at the mixture and any fixed expert index. Algebraic identities allow arbitrary real weights. The loss inequality requires finite losses and a global support at the mixture. The update, the grid and the final rate are separate.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The cumulative gap and the parameterized price estimate restate steps on page 90. The other two lemmas support them.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineEnsembleSupport",
+      "python -B -m unittest tools.test_book_registry",
+      "Why can the linearized comparison be strict even when the fee bound is tight?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineEnsembleSupport.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-ensemble-support:7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240"
+      ],
+      "expected_information_gain": "Control the linearization error and the size of every charge using one support vector.",
+      "shared_verified_context_digest": "7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Insert the comparator in the support inequality.",
+      "selection_reason": "Retain a signed charge and a single supporting vector."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The proof of Theorem 6.37 on printed page 90",
+        "The ensemble procedure",
+        "The last step of the rate bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineEnsemble.ensemble_gap",
+        "BanditRL.OnlineEnsemble.ensemble_norm",
+        "BanditRL.OnlineEnsemble.ensemble_price",
+        "BanditRL.OnlineEnsemble.ensemble_linear"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.11, nonincreasing and constant steps, printed p. 67 / PDF p. 79",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Follow a realized trajectory under Lemma 6.10. Each feedback vector supports its loss on V at the prediction. Fix a comparator u in V and a positive number T of rounds, indexed from zero.",
+    "A one-step upper bound, nonnegative nondecreasing weights, played potentials at most M and a nonnegative last potential.",
+    "A constant nonnegative weight and a nonnegative terminal potential.",
+    "The realized mirror model with a support of each loss at its prediction."
+  ],
+  "representation": [
+    "The terminal divergence is nonnegative and drops out with a minus sign. No upper bound at the final update is assumed.",
+    "The maximum is over the nonempty range from zero through T minus one. Final divergence is nonnegative and never needs an upper bound."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.mirror_weighted_sum": {
+      "header": "theorem mirror_weighted_sum (a w c r : ℕ → ℝ) (M : ℝ) (T : ℕ) (hT : 0 < T)\n    (hw : ∀ t < T, 0 ≤ w t) (hmono : ∀ t, t+1 < T → w t ≤ w (t+1))\n    (hb : ∀ t < T, a t ≤ M) (hend : 0 ≤ a T)\n    (h : ∀ t < T, c t ≤ (a t - a (t+1)) * w t + r t) :\n    ∑ t ∈ range T, c t ≤ M * w (T-1) + ∑ t ∈ range T, r t",
+      "sha256": "abc87ac2a80e4056a6c522e2b705638ef73689ff14f47cc253a20033d5d2ef42"
+    },
+    "BanditRL.OnlineConvex.mirror_constant_sum": {
+      "header": "theorem mirror_constant_sum (a c r : ℕ → ℝ) (w : ℝ) (T : ℕ)\n    (hw : 0 ≤ w) (hend : 0 ≤ a T)\n    (h : ∀ t < T, c t ≤ (a t - a (t+1)) * w + r t) :\n    ∑ t ∈ range T, c t ≤ a 0 * w + ∑ t ∈ range T, r t",
+      "sha256": "b792779d3befe19738421335d1984a04dfc21be3b0a3d3e497f2b4d8c7445f9e"
+    },
+    "BanditRL.OnlineConvex.trace_regret": {
+      "header": "theorem trace_regret :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ (x₀ : E) (η : ℕ → ℝ) (g x : ℕ → E) (T : ℕ) (hT : 0 < T),\n    (∀ t < T, 0 < η t) → mirrorPlays ψ X V x₀ η g x T →\n    ∀ ℓ : ℕ → E → ℝ, (∀ t < T,\n      g t ∈ SourceSubdifferential (restrictedPenalty V (ℓ t)) (x t)) →\n    ∀ u ∈ V,\n      let R := ∑ t ∈ range T, (ℓ t (x t) - ℓ t u)\n      let M := (range T).sup' (nonempty_range_iff.mpr (Nat.ne_of_gt hT)) (fun t => divergence ψ u (x t))\n      ((∀ t, t + 1 < T → η (t+1) ≤ η t) →\n        R ≤ M / η (T-1) + (1/(2*μ)) * ∑ t ∈ range T, η t * (dualSize p (g t))^2) ∧\n      (∀ h : ℝ, 0 < h → (∀ t < T, η t = h) →\n        R ≤ divergence ψ u x₀ / h + h/(2*μ) * ∑ t ∈ range T, (dualSize p (g t))^2)",
+      "sha256": "80e7bcf0ec49a72c13b90014b7d2cc636f1ef440a0eb2987da77809e883f6098"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorRegret.lean": "c693a535f84b6120cdc8cb591b7f9b25f35aa64a8d440088391a9f30a8622e3d"
+  },
+  "blind_packet_sha256": "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627",
+  "packet_digests": [
+    "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627"
+  ],
+  "reviewed_statement": "def traceRegretTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ (x₀ : E) (η : ℕ → ℝ) (g x : ℕ → E) (T : ℕ) (hT : 0 < T),\n    (∀ t < T, 0 < η t) → mirrorPlays ψ X V x₀ η g x T →\n    ∀ ℓ : ℕ → E → ℝ, (∀ t < T,\n      g t ∈ SourceSubdifferential (restrictedPenalty V (ℓ t)) (x t)) →\n    ∀ u ∈ V,\n      let R := ∑ t ∈ range T, (ℓ t (x t) - ℓ t u)\n      let M := (range T).sup' (nonempty_range_iff.mpr (Nat.ne_of_gt hT)) (fun t => divergence ψ u (x t))\n      ((∀ t, t + 1 < T → η (t+1) ≤ η t) →\n        R ≤ M / η (T-1) + (1/(2*μ)) * ∑ t ∈ range T, η t * (dualSize p (g t))^2) ∧\n      (∀ h : ℝ, 0 < h → (∀ t < T, η t = h) →\n        R ≤ divergence ψ u x₀ / h + h/(2*μ) * ∑ t ∈ range T, (dualSize p (g t))^2)",
+  "correspondence": "Both inequalities of Theorem 6.11 on an actual run, positive horizon and pointwise supported losses. The run is provided by mirror_plays."
+}

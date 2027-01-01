@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Policy improvement used in Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+    "Use common dynamics and rewards for both policies."
+  ],
+  "representation": [
+    "Nonnegative gains are sufficient for weak improvement. This result gives no speed of convergence.",
+    "Apply the existing performance difference to stationary kernels only."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.state_gain": {
+      "header": "theorem state_gain {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (σ : Kernel S A) [IsMarkovKernel σ]\n    (hgain : ∀ u, 0 ≤ ∑ a, (σ u).real {a} * advantage P r γ π (u,a)) (s : S) :\n    stateValue P π r γ s ≤ stateValue P σ r γ s",
+      "sha256": "ddc1cfda3ff98563c91e64d6bbd3953440730c6d74b1c0c53bb9f76ee804c91c"
+    },
+    "BanditRLProof.PolicyGradient.state_ceiling": {
+      "header": "theorem state_ceiling {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (s : S) :\n    stateValue P π r γ s ≤ topV P r γ s",
+      "sha256": "124c23dfc308a359a0261ff03f436c40b887e485f0d23357d5a9927b706cd077"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PolicyImprovement.lean": "d31487ee85280d188bde2338a6f226ddca34b355333fadbaf6a19099c049ea20"
+  },
+  "blind_packet_sha256": "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047",
+  "packet_digests": [
+    "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047"
+  ],
+  "reviewed_statement": "theorem state_gain {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (σ : Kernel S A) [IsMarkovKernel σ]\n    (hgain : ∀ u, 0 ≤ ∑ a, (σ u).real {a} * advantage P r γ π (u,a)) (s : S) :\n    stateValue P π r γ s ≤ stateValue P σ r γ s\n\ntheorem state_ceiling {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (s : S) :\n    stateValue P π r γ s ≤ topV P r γ s",
+  "correspondence": "Both comparisons concern a single state chosen arbitrarily."
+}

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.37 on printed pages 90 and 91, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let T, R and L be positive. In a finite-dimensional real inner product space take losses that are globally L-Lipschitz. Write Reg for the sum over rounds of the loss at the mixture minus the loss at u.",
+    "The positive-parameter rate uses a valid run. The existence statement assumes global supports."
+  ],
+  "representation": [
+    "The rate assumes the displayed parameters and a valid run. Constructing a common run here uses the additional availability of supports at every point.",
+    "The controller and expert estimates apply to the same feedback and index."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.doubling_zero": {
+      "header": "theorem doubling_zero {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {T : ℕ} (f : ℕ → E → EReal) (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ 0)\n    (x : ℕ → E) (u : E) :\n    (∑ t ∈ range T, ((f t (x t)).toReal - (f t u).toReal)) = 0",
+      "sha256": "9c3fa689270ae0a66669d35dd05dcb00a118e2cd1dc502d5b6abcaa3ab268104"
+    },
+    "BanditRL.OnlineEnsemble.doubling_rate": {
+      "header": "theorem doubling_rate {T : ℕ} (hT : 0 < T) {a : ℝ}\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1)) :\n    0 < Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ)) ∧\n      Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ)) ≤ 1/5",
+      "sha256": "ff8632991f78860551f5eaa9c8e17421f180ea59483dcd30469fd8a39895cfa0"
+    },
+    "BanditRL.OnlineEnsemble.theorem_6_37": {
+      "header": "theorem theorem_6_37 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {T : ℕ} (hT : 0 < T)\n    {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L) {a : ℝ}\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1))\n    (f : ℕ → E → EReal) (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    {p : ℕ → Fin (gridDepth T + 1) → ℝ} {y : ℕ → Fin (gridDepth T + 1) → E} {g : ℕ → E}\n    (run : doublingRun R hR L\n      (fun i : Fin (gridDepth T + 1) => gridRadius R i.val / ((L : ℝ) * Real.sqrt (T : ℝ)))\n      (Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))) f p y g T)\n    (u : E) (hu : ‖u‖ ≤ R * Real.sqrt (T : ℝ)) :\n    (∑ t ∈ range T, ((f t (ensembleMix (p t) (y t))).toReal - (f t u).toReal)) ≤\n      max (2 * ‖u‖) R * (L : ℝ) *\n        (Real.sqrt (T : ℝ) * (1 + 2 * Real.sqrt (3 + Real.log (Real.sqrt (T : ℝ)))) +\n         15 + 5 * Real.log (Real.sqrt (T : ℝ)))",
+      "sha256": "a1f6d8a985701eb243d47819b268fc2429f7e1932cc98f49cbd31ab839ff4b0c"
+    },
+    "BanditRL.OnlineEnsemble.doubling_guarantee": {
+      "header": "theorem doubling_guarantee {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {T : ℕ} (hT : 0 < T)\n    {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L) {a : ℝ}\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1))\n    (f : ℕ → E → EReal) (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (hs : ∀ t < T, ∀ x, (SourceSubdifferential (f t) x).Nonempty) :\n    ∃ p y g, doublingRun R hR L\n      (fun i : Fin (gridDepth T + 1) => gridRadius R i.val / ((L : ℝ) * Real.sqrt (T : ℝ)))\n      (Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))) f p y g T ∧\n      (∀ t < T, g t = currentSubgradient (f t) (ensembleMix (p t) (y t))) ∧\n      ∀ u : E, ‖u‖ ≤ R * Real.sqrt (T : ℝ) →\n      (∑ t ∈ range T, ((f t (ensembleMix (p t) (y t))).toReal - (f t u).toReal)) ≤\n      max (2 * ‖u‖) R * (L : ℝ) *\n        (Real.sqrt (T : ℝ) * (1 + 2 * Real.sqrt (3 + Real.log (Real.sqrt (T : ℝ)))) +\n         15 + 5 * Real.log (Real.sqrt (T : ℝ)))",
+      "sha256": "6a2cbe8c2f5290b68b20f987163bcbd83e5ca7abc0228204039f91fbf69f0bed"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDoublingGuarantee.lean": "88dfe7c0849524cdd68a09d0417baadf6404513a2e67ae15536cb02864851e7e"
+  },
+  "blind_packet_sha256": "daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3",
+  "packet_digests": [
+    "daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3"
+  ],
+  "reviewed_statement": "theorem doubling_zero {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {T : ℕ} (f : ℕ → E → EReal) (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ 0)\n    (x : ℕ → E) (u : E) :\n    (∑ t ∈ range T, ((f t (x t)).toReal - (f t u).toReal)) = 0\n\ntheorem doubling_rate {T : ℕ} (hT : 0 < T) {a : ℝ}\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1)) :\n    0 < Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ)) ∧\n      Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ)) ≤ 1/5\n\ntheorem theorem_6_37 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {T : ℕ} (hT : 0 < T)\n    {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L) {a : ℝ}\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1))\n    (f : ℕ → E → EReal) (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    {p : ℕ → Fin (gridDepth T + 1) → ℝ} {y : ℕ → Fin (gridDepth T + 1) → E} {g : ℕ → E}\n    (run : doublingRun R hR L\n      (fun i : Fin (gridDepth T + 1) => gridRadius R i.val / ((L : ℝ) * Real.sqrt (T : ℝ)))\n      (Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))) f p y g T)\n    (u : E) (hu : ‖u‖ ≤ R * Real.sqrt (T : ℝ)) :\n    (∑ t ∈ range T, ((f t (ensembleMix (p t) (y t))).toReal - (f t u).toReal)) ≤\n      max (2 * ‖u‖) R * (L : ℝ) *\n        (Real.sqrt (T : ℝ) * (1 + 2 * Real.sqrt (3 + Real.log (Real.sqrt (T : ℝ)))) +\n         15 + 5 * Real.log (Real.sqrt (T : ℝ)))\n\ntheorem doubling_guarantee {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E] {T : ℕ} (hT : 0 < T)\n    {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L) {a : ℝ}\n    (ha : a = 1 + Real.log ((2:ℝ) ^ (gridDepth T + 1) - 1))\n    (f : ℕ → E → EReal) (hl : ∀ t < T, SourceLipschitzOn (f t) Set.univ L)\n    (hs : ∀ t < T, ∀ x, (SourceSubdifferential (f t) x).Nonempty) :\n    ∃ p y g, doublingRun R hR L\n      (fun i : Fin (gridDepth T + 1) => gridRadius R i.val / ((L : ℝ) * Real.sqrt (T : ℝ)))\n      (Real.sqrt a / (5 * Real.sqrt a + Real.sqrt (T : ℝ))) f p y g T ∧\n      (∀ t < T, g t = currentSubgradient (f t) (ensembleMix (p t) (y t))) ∧\n      ∀ u : E, ‖u‖ ≤ R * Real.sqrt (T : ℝ) →\n      (∑ t ∈ range T, ((f t (ensembleMix (p t) (y t))).toReal - (f t u).toReal)) ≤\n      max (2 * ‖u‖) R * (L : ℝ) *\n        (Real.sqrt (T : ℝ) * (1 + 2 * Real.sqrt (3 + Real.log (Real.sqrt (T : ℝ)))) +\n         15 + 5 * Real.log (Real.sqrt (T : ℝ)))",
+  "correspondence": "The estimate restates Theorem 6.37. The rate range, zero case and construction make its use precise."
+}

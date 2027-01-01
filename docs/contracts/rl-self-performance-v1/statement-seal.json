@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.16, policy performance via the self Bellman error, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A fixed start, a positive horizon, consistent candidates, a realized member and the rank condition for one of the two action conventions.",
+    "Exact realization and the corresponding Bellman rank bound at a fixed start.",
+    "Consistency and the selected rank assumption.",
+    "Positive horizon, consistency, realization, mode-specific rank, simultaneous accuracy and attained optimistic choices."
+  ],
+  "representation": [
+    "A separate argument must find a round with a small sum of absolute inner products.",
+    "The mode selects exactly one rank assumption. Expose the consistent action family to the evaluator. Centered factors exist and every exact factorization gives the same diagonal sum."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.mode_centered": {
+      "header": "theorem mode_centered {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H d : ℕ) (q : G → ℕ → S × A → ℝ)\n    (π : G → ℕ → S → A) (z : G) (hz : realizes M H (q z))\n    (hr : modeRank useV M s H d q π) :\n    centeredBound H d (modeError useV M s H q π) z",
+      "sha256": "10781b147287dbc371817b627220580c2bc977b5467546b31dd3c2db924b1de2"
+    },
+    "BanditRLProof.RL.BellmanRank.mode_signed": {
+      "header": "theorem mode_signed {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H d : ℕ) (q : G → ℕ → S × A → ℝ)\n    (π : G → ℕ → S → A) (g : G) (hc : consistent H (q g) (π g))\n    (hr : modeRank useV M s H d q π) :\n    predicted H (q g) 0 s - returnAt M H (π g) hc.1 0 s =\n      ∑ h ∈ Finset.range H, modeError useV M s H q π h g g",
+      "sha256": "2fdeab85df9fe5af821650c2feed2395be242a95311645fdfd38efbc4e47b74c"
+    },
+    "BanditRLProof.RL.BellmanRank.self_performance": {
+      "header": "theorem self_performance :\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H T d : ℕ) (ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (f : ℕ → G)\n    (e : ℕ → ℕ → G → ℝ) (z : G) (hc : ∀ g, consistent H (q g) (π g)),\n    0 < H → realizes M H (q z) → modeRank useV M s H d q π →\n    accurate H T ε e (modeError useV M s H q π) f →\n    (∀ t < T, optimistic H (Real.sqrt T * ε) (fun g => predicted H (q g) 0 s) e t (f t)) →\n    let E := modeError useV M s H q π\n    centeredBound H d E z ∧\n    ∀ t < T, envelope (atStage M H 0) s - returnAt M H (π (f t)) (hc (f t)).1 0 s ≤\n      diagonalSum H E (f t) ∧\n    ∀ X W : ℕ → G → EuclideanSpace ℝ (Fin d),\n      (∀ h < H, ∀ a b, E h a b = ⟪X h a,W h b⟫) →\n      diagonalSum H E (f t) = ∑ h ∈ Finset.range H, |⟪X h (f t),W h (f t)⟫|",
+      "sha256": "c9f4cfbc3e95cf1d40793dcbc5b13fe2574c7100e3c494f276353640eeb4ad81"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SelfPerformance.lean": "c31f721a1b4996cd4e1221a484a6f7af57762043dcb8f80ad5d1e7037a757a44"
+  },
+  "blind_packet_sha256": "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c",
+  "packet_digests": [
+    "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c"
+  ],
+  "reviewed_statement": "def modeRank {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (useV : Bool) (M : Model S A) (s : S) (H d : ℕ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) : Prop :=\n  if useV then vRank M (Measure.dirac s) H d q π\n  else qRank M (Measure.dirac s) H d q π\n\ndef performanceTarget : Prop :=\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H T d : ℕ) (ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (f : ℕ → G)\n    (e : ℕ → ℕ → G → ℝ) (z : G) (hc : ∀ g, consistent H (q g) (π g)),\n    0 < H → realizes M H (q z) → modeRank useV M s H d q π →\n    accurate H T ε e (modeError useV M s H q π) f →\n    (∀ t < T, optimistic H (Real.sqrt T * ε) (fun g => predicted H (q g) 0 s) e t (f t)) →\n    let E := modeError useV M s H q π\n    centeredBound H d E z ∧\n    ∀ t < T, envelope (atStage M H 0) s - returnAt M H (π (f t)) (hc (f t)).1 0 s ≤\n      diagonalSum H E (f t) ∧\n    ∀ X W : ℕ → G → EuclideanSpace ℝ (Fin d),\n      (∀ h < H, ∀ a b, E h a b = ⟪X h a,W h b⟫) →\n      diagonalSum H E (f t) = ∑ h ∈ Finset.range H, |⟪X h (f t),W h (f t)⟫|",
+  "correspondence": "Lemma 8.16 for the stated conditional run. The event probability and a small comparison round are still needed for a PAC bound."
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-NOISE-DIAGONAL-20261222",
+  "route": "reinforcement-learning/appendix-a/noise-diagonal",
+  "frontier_cell": "rl-noise-diagonal",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, the order of quantifiers in (A.2) and A.16, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "target": "Prove that the pairwise hypotheses hold and that the uniform success event at time 64 has probability zero.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/NoiseDiagonal.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.UniformNoise.spike_null",
+    "BanditRLProof.RL.UniformNoise.diagonal_excess",
+    "BanditRLProof.RL.UniformNoise.diagonal_failure"
+  ],
+  "source_assumptions": [
+    "Draw w uniformly from the unit interval with full information at every time. Use one state, a scalar feature equal to one, regularizer one and noise bound one. Index constant functions by their value z in [0,1/16].",
+    "Uniform measure on the real unit interval.",
+    "Unit feature and regularizer with a one-center net.",
+    "Scalar unit features, one state, full filtration and constant functions with values in [0,1/16]."
+  ],
+  "representation": [
+    "A single probability-one event for all pairs excludes this construction. For countable classes, countably many null sets suffice to recover such an event.",
+    "Use a single draw from normalized Lebesgue measure on the unit interval. All coordinates of the noise sequence use the same indicator of a singleton. The class contains every value from zero to one sixteenth on a one-point state space."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing predictable A.9, internal net definition, OFUL score identities, matrix norm comparisons, bounded centered moment estimates and conditional expectation kernels. Use the original net convention and OFUL score. A singleton is null under restricted Lebesgue measure. The one-dimensional design and score can be evaluated at 64 exactly."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.Covering.internal_cover",
+      "BanditRLProof.OFUL.finiteHorizonFeatureGram",
+      "BanditRLProof.OFUL.finiteHorizonNoiseScore",
+      "BanditRLProof.OFUL.matrixNorm",
+      "Real.log_le_sub_one_of_pos"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.UniformNoise.spike_null",
+      "BanditRLProof.RL.UniformNoise.diagonal_excess",
+      "BanditRLProof.RL.UniformNoise.diagonal_failure",
+      "BanditRLProof.RL.UniformNoise.spike"
+    ],
+    "known_consumers": [
+      "Tests.NoiseDiagonalCanary.center_null",
+      "Tests.NoiseDiagonalCanary.endpoint_hits"
+    ],
+    "planned_consumers": [
+      "Check whether any proposed uniform concentration theorem allows exceptional sets depending on the function."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Test the weaker pairwise reading alone. On each outcome choose a function that hits it at all 64 observations. Check both radius and score by explicit real inequalities."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-noise-diagonal",
+    "blind_decoder": "Independent neutral_o reconstructed all four targets using only the neutral packet AD21, its definitions and notation. Every fixed noise vanishes almost everywhere under the full filtration. The success event at time 64 for all functions has measure zero with a single net point. Packet SHA256 values 11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc",
+    "source_reviewer": "Independent dual_source reconstructed the book on pp. 194–195 before seeing the signatures, then compared the packet and blind reading. Accepted the counterexample. All printed numerical conditions are met, including the feature norm and range. The example only refutes the pairwise reading.",
+    "remaining_semantic_delta": "A single probability-one event for all pairs excludes this construction. For countable classes, countably many null sets suffice to recover such an event. Use a single draw from normalized Lebesgue measure on the unit interval. All coordinates of the noise sequence use the same indicator of a singleton. The class contains every value from zero to one sixteenth on a one-point state space."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "These proofs concern measurable events and deterministic matrix comparisons inside one filtration. There is no transfer between learning models.",
+    "focus_targets": [
+      "BanditRLProof.RL.UniformNoise.spike_null",
+      "BanditRLProof.RL.UniformNoise.diagonal_excess",
+      "BanditRLProof.RL.UniformNoise.diagonal_failure"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When an exceptional set depends on the function",
+    "banditrlwiki": "no-change-with-reason: these estimates concern conditional noise in RL Appendix A, with no change to the bandit model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Derived counterexample to the implication from pairwise almost sure (A.2) to the uniform radius in A.16. A simultaneous almost sure premise excludes it.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.NoiseDiagonal",
+      "python -B -m unittest tools.test_book_registry",
+      "The zero center has a null spike. The rightmost function hits the right endpoint exactly."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/NoiseDiagonal.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-noise-diagonal:11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc"
+      ],
+      "expected_information_gain": "Prove that the pairwise hypotheses hold and that the uniform success event at time 64 has probability zero.",
+      "shared_verified_context_digest": "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the elementary logarithm bound and the fact that the square root of 65 is at most nine.",
+      "selection_reason": "Test the weaker pairwise reading alone. On each outcome choose a function that hits it at all 64 observations. Check both radius and score by explicit real inequalities."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.1, the order of quantifiers in (A.2) and A.16",
+        "Extending beyond a finite net",
+        "Internal covers in A.12"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.UniformNoise.spike_null",
+        "BanditRLProof.RL.UniformNoise.diagonal_excess",
+        "BanditRLProof.RL.UniformNoise.diagonal_failure"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

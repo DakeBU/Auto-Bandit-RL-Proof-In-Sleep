@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 10.5, the parameter space, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The parameters are real tables with a finite state axis and a finite action axis. Flatten each pair to one coordinate in Euclidean space. No transition law is needed for these identities.",
+    "All components are real and the axes are finite."
+  ],
+  "representation": [
+    "The raw sup norm cannot be substituted for the Euclidean norm in the later gradient estimate.",
+    "Use Euclidean space on the pair type and reuse the existing sum of squares."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.table_vector_norm": {
+      "header": "theorem table_vector_norm {S A : Type*} [Fintype S] [Fintype A] (θ : S → A → ℝ) :\n    ‖tableVector θ‖ = tableMagnitude θ",
+      "sha256": "0e9f0c8c6ddceb1d3987fe965ff550dde60f977244484db5f253a8f897141088"
+    },
+    "BanditRLProof.PolicyGradient.vector_coordinate_line": {
+      "header": "theorem vector_coordinate_line {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (s : S) (a : A) (t : ℝ) :\n    tableVector (θ + t • logitUnit s a) =\n      tableVector θ + t • EuclideanSpace.single (s,a) (1 : ℝ)",
+      "sha256": "60a0e01f61ca49f9a1f5c7554a7a398148c0d35694e4115b3c3ef7a74aec3a5b"
+    },
+    "BanditRLProof.PolicyGradient.table_objective_range": {
+      "header": "theorem table_objective_range {S A : Type*} [Fintype S] [Fintype A] (J : (S → A → ℝ) → ℝ) :\n    Set.range (tableObjective J) = Set.range J",
+      "sha256": "8b3b756337db72e669365772ffc9e1b3e910943149ef799c20a2316289c88dcf"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TableVector.lean": "024e1db02fa7342077941d352e52b158c01f6d9fdbc5ec3bbbc5d5025330ff73"
+  },
+  "blind_packet_sha256": "5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e",
+  "packet_digests": [
+    "5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e"
+  ],
+  "reviewed_statement": "theorem table_vector_norm {S A : Type*} [Fintype S] [Fintype A] (θ : S → A → ℝ) :\n    ‖tableVector θ‖ = tableMagnitude θ\n\ntheorem vector_coordinate_line {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (θ : S → A → ℝ) (s : S) (a : A) (t : ℝ) :\n    tableVector (θ + t • logitUnit s a) =\n      tableVector θ + t • EuclideanSpace.single (s,a) (1 : ℝ)\n\ntheorem table_objective_range {S A : Type*} [Fintype S] [Fintype A] (J : (S → A → ℝ) → ℝ) :\n    Set.range (tableObjective J) = Set.range J",
+  "correspondence": "The vector space has exactly as many coordinates as table entries."
+}

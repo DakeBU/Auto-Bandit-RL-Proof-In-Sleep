@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FORWARD-CHAIN-20261228",
+  "route": "reinforcement-learning/chapter-10/forward-chain",
+  "frontier_cell": "rl-forward-chain",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1 and the value comparison in Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "target": "Evaluate the forward recurrence, bound its discount from below and recover the numerical comparison.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ForwardChain.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.chain_forward_return",
+    "BanditRLProof.PolicyGradient.chain_discount_lower",
+    "BanditRLProof.PolicyGradient.chain_forward_lower",
+    "BanditRLProof.PolicyGradient.chain_recurrence_gap"
+  ],
+  "source_assumptions": [
+    "Suppose H is positive, c = H/(H+1) and D is the value sequence for a comparison that moves right until H+1, then stays there earning one per step. Let J be any upper bound on D₀.",
+    "The comparison return is only a lower witness for J."
+  ],
+  "representation": [
+    "The result assumes the recurrences and J at least as large as the always-forward value. It leaves the kernel connection and higher derivatives open.",
+    "The terminal equation for D is exact while V needs only an upper cap."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "The shared library defines discounted path values and stationary Bellman equations. Use a finite maximum principle for the separate scalar comparison, then estimate a reciprocal power using the real exponential."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.chain_value_upper",
+      "BanditRLProof.PolicyGradient.chain_forward_lower"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.chain_forward_return",
+      "BanditRLProof.PolicyGradient.chain_discount_lower",
+      "BanditRLProof.PolicyGradient.chain_forward_lower",
+      "BanditRLProof.PolicyGradient.chain_recurrence_gap"
+    ],
+    "known_consumers": [
+      "Tests.ForwardChainCanary.straight_step",
+      "Tests.ForwardChainCanary.terminal_four",
+      "Tests.ForwardChainCanary.straight_initial",
+      "Tests.ForwardChainCanary.discount_one_bound",
+      "Tests.ForwardChainCanary.zero_is_excluded",
+      "Tests.ForwardChainCanary.forward_four",
+      "Tests.ForwardChainCanary.gap_at_four"
+    ],
+    "planned_consumers": [
+      "Derive the recurrences for an actual policy law."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the derivative question separate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-forward-chain",
+    "blind_decoder": "Independent decoder neutral_o reconstructed all twelve statements, the empty interior, the general forcing bound, the homogeneous specialization and comparison against any real upper bound on the forward return. Packet SHA256 values becd34ffae91385347c1b6ddfd0096384bdc01cc1ab033f7acaf1eb096ca5819",
+    "source_reviewer": "Independent reviewer repair_source found no mismatch in the scalar claims. The four-action representation needs three free coordinates and a nonnegative residual. The two endpoints have distinct roles and the numerical estimate alone does not prove a derivative bound.",
+    "remaining_semantic_delta": "The result assumes the recurrences and J at least as large as the always-forward value. It leaves the kernel connection and higher derivatives open. The terminal equation for D is exact while V needs only an upper cap."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A short proof of the scalar value estimate exposes both endpoint conventions before the high-order question arises. A geometric weight with a constant shift handles the forced first step.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.chain_forward_return",
+      "BanditRLProof.PolicyGradient.chain_discount_lower",
+      "BanditRLProof.PolicyGradient.chain_forward_lower",
+      "BanditRLProof.PolicyGradient.chain_recurrence_gap"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does always moving right buy?",
+    "banditrlwiki": "no-change-with-reason: The two recurrences and a terminal cap suffice for the scalar comparison. The link to the actual MDP and the high-order derivative bound remain separate.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This is the numerical part of the value comparison and leaves Proposition 10.1 open.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ForwardChain",
+      "python -B -m unittest tools.test_book_registry",
+      "Why can the comparison use an upper bound J on the forward path's return?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ForwardChain.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-forward-chain:becd34ffae91385347c1b6ddfd0096384bdc01cc1ab033f7acaf1eb096ca5819"
+      ],
+      "expected_information_gain": "Evaluate the forward recurrence, bound its discount from below and recover the numerical comparison.",
+      "shared_verified_context_digest": "becd34ffae91385347c1b6ddfd0096384bdc01cc1ab033f7acaf1eb096ca5819"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The reciprocal is one plus one over H.",
+      "selection_reason": "Keep the derivative question separate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Figure 10.1 and the value comparison in Proposition 10.1",
+        "The discount parameter",
+        "Source notes"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.chain_forward_return",
+        "BanditRLProof.PolicyGradient.chain_discount_lower",
+        "BanditRLProof.PolicyGradient.chain_forward_lower",
+        "BanditRLProof.PolicyGradient.chain_recurrence_gap"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

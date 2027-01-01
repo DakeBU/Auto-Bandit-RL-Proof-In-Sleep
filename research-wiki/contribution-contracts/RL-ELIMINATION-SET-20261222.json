@@ -1,0 +1,167 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-ELIMINATION-SET-20261222",
+  "route": "reinforcement-learning/chapter-8/elimination-set",
+  "frontier_cell": "rl-elimination-set",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 8, constraints at the start of each round, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "target": "Show that a later table entry cannot change an earlier decision set.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/EliminationSet.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.prefix_sets"
+  ],
+  "source_assumptions": [
+    "A real table of estimates indexed by round, stage and candidate. There are H stages and the same radius R is used at each stage.",
+    "A real estimate table with a fixed radius and H active stages."
+  ],
+  "representation": [
+    "The result uses no probability assumption and does not require a finite class.",
+    "Zero-based date and round indices. An arbitrary table is supplied on all natural indices, with constraints restricted to valid earlier rows and dates."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the realized score and policy results, finite extrema, strict-prefix finite sums and square comparisons. Use nonnegative finite sums and congruence on the strict range."
+    ],
+    "reused_declarations": [
+      "Finset.sum_le_sum_of_subset_of_nonneg",
+      "Finset.sum_congr"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.prefix_sets",
+      "BanditRLProof.RL.BellmanRank.survivors"
+    ],
+    "known_consumers": [
+      "Tests.EliminationSetCanary.strict_history",
+      "Tests.EliminationSetCanary.each_stage",
+      "BanditRLProof.RL.BellmanRank.optimistic_selection",
+      "BanditRLProof.RL.BellmanRank.open_scores"
+    ],
+    "planned_consumers": [
+      "Support any method that maximizes a predicted value subject to the confidence tests."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the feasibility test independent of the mechanism generating later observations."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-elimination-set",
+    "blind_decoder": "Independent neutral_o reconstructed the seven expanded targets in AZ43 without the pages or the proposed verdict. The initial feasible set is universal and later sets are nested. Two tables equal on the strict history give the same feasible set. Packet SHA256 values f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3",
+    "source_reviewer": "Independent dual_source read the book before comparing the packet and reconstruction. Independent repair_source also checked the choice issue and the finite alternative. Accepted. Each date is tested separately. The update after the final observation is also defined.",
+    "remaining_semantic_delta": "The result uses no probability assumption and does not require a finite class. Zero-based date and round indices. An arbitrary table is supplied on all natural indices, with constraints restricted to valid earlier rows and dates."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The common objects are empirical and population tables at a fixed stage. Deterministic comparisons apply to either sampling convention once its error law is supplied.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.prefix_sets"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which estimates can eliminate a candidate?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Deterministic feasible-set logic in Algorithm 8. No sampling or optimization guarantee.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.EliminationSet",
+      "python -B -m unittest tools.test_book_registry",
+      "Use an unseen estimate of 99 and a two-stage example that survives exactly one row."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/EliminationSet.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-elimination-set:f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3"
+      ],
+      "expected_information_gain": "Show that a later table entry cannot change an earlier decision set.",
+      "shared_verified_context_digest": "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "An empty sum is zero.",
+      "selection_reason": "Keep the feasibility test independent of the mechanism generating later observations."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 8, constraints at the start of each round",
+        "Feasibility of the realized candidate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.prefix_sets"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

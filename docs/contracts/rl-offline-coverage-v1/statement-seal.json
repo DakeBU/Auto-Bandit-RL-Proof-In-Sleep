@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumption 3.4, coverage and the offline leverage inequality, printed p. 42 / PDF p. 54",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=54"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A positive definite reference with leverage at most the positive feature dimension. Each empirical moment dominates that reference divided by a common factor at least one.",
+    "The fixed single-stage regression requires positive count, full rank, the implied leverage bound, independent successors, a bounded measurable continuation and a linear backup."
+  ],
+  "representation": [
+    "Parameterize coverage by its witness kappa. The book uses the moment of an optimal distribution. The implication uses only positive definiteness and the reference leverage cap.",
+    "Use the empirical average at each date with its own fixed rows. No rounding factors are needed."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.scale_cap": {
+      "header": "theorem scale_cap {d : ℕ} (D : Matrix (Fin d) (Fin d) ℝ) (hd : D.PosDef)\n    (κ : ℝ) (hk : 0 < κ) (v : Fin d → ℝ) (b : ℝ) (h : v ⬝ᵥ (D⁻¹ *ᵥ v) ≤ b) :\n    v ⬝ᵥ ((κ⁻¹ • D)⁻¹ *ᵥ v) ≤ κ * b",
+      "sha256": "1fef302b068e84ff2dad247618749a8e7019ddfdc233652e0216b7406c5c0a5d"
+    },
+    "BanditRLProof.FixedRegression.coverage_cap": {
+      "header": "theorem coverage_cap :\n  ∀ {X : Type*} {d n : ℕ} [NeZero d] (φ : X → Fin d → ℝ)\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (H : ℕ) (a : ℕ → Fin n → X),\n    D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) → covered φ D κ H a →\n    ∀ h < H,\n      let G := moment (φ ∘ a h)\n      G.PosDef ∧ ∀ z,\n        φ z ⬝ᵥ (G⁻¹ *ᵥ φ z) ≤ κ * d ∧\n        ∀ u : Fin d → ℝ, (u ⬝ᵥ φ z)^2 ≤ κ * d * (u ⬝ᵥ (G *ᵥ u))",
+      "sha256": "967264aba4d724fe842bd21b73bea0e6553bd63ab4d09f09cf2bddedfc9bbb06"
+    },
+    "BanditRLProof.FixedRegression.offline_fit": {
+      "header": "theorem offline_fit :\n  ∀ {X S : Type*} [MeasurableSpace S] {d n : ℕ} [NeZero d]\n    (φ : X → Fin d → ℝ) (P : X → Measure S) [∀ z, IsProbabilityMeasure (P z)]\n    (r : X → ℝ) (a : Fin n → X) (V : S → ℝ) (l : ℝ) (σ : ℝ≥0) (δ κ : ℝ),\n    0 < n → 1 ≤ κ → (moment (φ ∘ a)).PosDef →\n    (∀ z, φ z ⬝ᵥ ((moment (φ ∘ a))⁻¹ *ᵥ φ z) ≤ κ * d) →\n    Measurable V → (∀ y, V y ∈ Set.Icc l (l+2*σ)) →\n    (∃ θ, ∀ z, θ ⬝ᵥ φ z = backup P r V z) → 0 < δ → δ < 1 →\n    1 - δ ≤ (rowLaw P a).real {ω | accurate φ P r a V ω\n      (κ * d * (σ:ℝ)^2 * (Real.sqrt d + Real.sqrt (2 * Real.log (1/δ)))^2 / n)}",
+      "sha256": "8f52427a8e9769575a11a12544f7e2593cacd1614f07dfa7f97ca180322e7553"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OfflineCoverage.lean": "9f4cb81bfbbc5742304bfd37310833ff1ae5a2c0d82baacc896a7c8e90e71e27"
+  },
+  "blind_packet_sha256": "11aa0db2f4ed605b05632f4680ce108ee33e5db86be681fb4cecb9d4edf5433a",
+  "packet_digests": [
+    "11aa0db2f4ed605b05632f4680ce108ee33e5db86be681fb4cecb9d4edf5433a"
+  ],
+  "reviewed_statement": "def covered (φ : X → Fin d → ℝ) (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ)\n    (H : ℕ) (a : ℕ → Fin n → X) : Prop :=\n  1 ≤ κ ∧ ∀ h < H, (moment (φ ∘ a h) - κ⁻¹ • D).PosSemidef\n\ndef coverTarget : Prop :=\n  ∀ {X : Type*} {d n : ℕ} [NeZero d] (φ : X → Fin d → ℝ)\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (H : ℕ) (a : ℕ → Fin n → X),\n    D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) → covered φ D κ H a →\n    ∀ h < H,\n      let G := moment (φ ∘ a h)\n      G.PosDef ∧ ∀ z,\n        φ z ⬝ᵥ (G⁻¹ *ᵥ φ z) ≤ κ * d ∧\n        ∀ u : Fin d → ℝ, (u ⬝ᵥ φ z)^2 ≤ κ * d * (u ⬝ᵥ (G *ᵥ u))\n\ndef offlineFitTarget : Prop :=\n  ∀ {X S : Type*} [MeasurableSpace S] {d n : ℕ} [NeZero d]\n    (φ : X → Fin d → ℝ) (P : X → Measure S) [∀ z, IsProbabilityMeasure (P z)]\n    (r : X → ℝ) (a : Fin n → X) (V : S → ℝ) (l : ℝ) (σ : ℝ≥0) (δ κ : ℝ),\n    0 < n → 1 ≤ κ → (moment (φ ∘ a)).PosDef →\n    (∀ z, φ z ⬝ᵥ ((moment (φ ∘ a))⁻¹ *ᵥ φ z) ≤ κ * d) →\n    Measurable V → (∀ y, V y ∈ Set.Icc l (l+2*σ)) →\n    (∃ θ, ∀ z, θ ⬝ᵥ φ z = backup P r V z) → 0 < δ → δ < 1 →\n    1 - δ ≤ (rowLaw P a).real {ω | accurate φ P r a V ω\n      (κ * d * (σ:ℝ)^2 * (Real.sqrt d + Real.sqrt (2 * Real.log (1/δ)))^2 / n)}",
+  "correspondence": "Assumption 3.4 with a specified witness and its leverage consequence for any reference satisfying the design bound. One-stage regression with independent successors for a fixed continuation. No multistage conclusion is inferred from within-batch independence."
+}

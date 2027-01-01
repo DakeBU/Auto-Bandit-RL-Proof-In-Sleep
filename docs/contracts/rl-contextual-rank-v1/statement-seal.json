@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.3, contextual linear bandits, printed p. 97 / PDF p. 109",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A context drawn from a probability distribution, one decision, measurable features of norm at most one, a linear mean reward and candidate vectors of norm at most R. Each candidate supplies a consistent measurable greedy policy.",
+    "Consistent one-stage scores and a real reward kernel with integrable rewards and the specified mean.",
+    "One stage, measurable unit-bounded features, probability context law, linear mean reward, bounded candidate parameters and consistent selectors."
+  ],
+  "representation": [
+    "The general index type includes the full parameter ball with supplied measurable actions. A separate test uses this exact subtype.",
+    "Use the model reward as a conditional mean. Supply an iterated expectation identity for every real reward kernel whose identity variable is integrable at each pair and has this mean."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.reward_kernel": {
+      "header": "theorem reward_kernel {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Nonempty A] (M : Model S A) (μ : Measure S) (q : ℕ → S × A → ℝ)\n    (π ρ : ℕ → S → A) (hp : ∀ h, Measurable (π h)) (hc : consistent 1 q ρ)\n    (K : Kernel (S × A) ℝ) [IsMarkovKernel K]\n    (hi : ∀ x, Integrable (fun r => r) (K x))\n    (hm : ∀ x, (∫ r, r ∂K x) = M.r 0 x) :\n    qError M μ 1 0 π q = ∫ s, (∫ r, q 0 (s,π 0 s) - r ∂K (s,π 0 s)) ∂μ",
+      "sha256": "36d6cdd07da54a1da7793841275e39a8406708247e2f9c468d48b97b816e7059"
+    },
+    "BanditRLProof.RL.BellmanRank.contextual_rank": {
+      "header": "theorem contextual_rank :\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (u : EuclideanSpace ℝ (Fin d))\n    (θ : F → EuclideanSpace ℝ (Fin d)) (π : F → ℕ → S → A) (R : ℝ),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → (∀ x, M.r 0 x = ⟪u,φ x⟫) →\n    (∀ g, ‖θ g‖ ≤ R) →\n    let Q := fun g (_ : ℕ) => table (fun y => (φ y).ofLp) (θ g).ofLp\n    (∀ g, consistent 1 (Q g) (π g)) →\n    qRank M μ 1 d Q π ∧\n    factors (fun f g => qError M μ 1 0 (π f) (Q g))\n      (fun f => ∫ s, φ (s,π f 0 s) ∂μ) (fun g => θ g - u) 1 (max 1 (R+‖u‖)) ∧\n    ∀ (K : Kernel (S × A) ℝ) [IsMarkovKernel K],\n      (∀ x, Integrable (fun r => r) (K x)) →\n      (∀ x, (∫ r, r ∂K x) = M.r 0 x) →\n      ∀ f g, qError M μ 1 0 (π f) (Q g) =\n        ∫ s, (∫ r, Q g 0 (s,π f 0 s) - r ∂K (s,π f 0 s)) ∂μ",
+      "sha256": "7971f32670e4cd0c0437f762947366d225c1f481838fe1c044760158bfea9a78"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ContextualRank.lean": "a1da634853b05e0bad862feb88307b7ec4e45a77a5782880b428c2067754e610"
+  },
+  "blind_packet_sha256": "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a",
+  "packet_digests": [
+    "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+  ],
+  "reviewed_statement": "def contextualTarget : Prop :=\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ] (d : ℕ)\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (u : EuclideanSpace ℝ (Fin d))\n    (θ : F → EuclideanSpace ℝ (Fin d)) (π : F → ℕ → S → A) (R : ℝ),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) → (∀ x, M.r 0 x = ⟪u,φ x⟫) →\n    (∀ g, ‖θ g‖ ≤ R) →\n    let Q := fun g (_ : ℕ) => table (fun y => (φ y).ofLp) (θ g).ofLp\n    (∀ g, consistent 1 (Q g) (π g)) →\n    qRank M μ 1 d Q π ∧\n    factors (fun f g => qError M μ 1 0 (π f) (Q g))\n      (fun f => ∫ s, φ (s,π f 0 s) ∂μ) (fun g => θ g - u) 1 (max 1 (R+‖u‖)) ∧\n    ∀ (K : Kernel (S × A) ℝ) [IsMarkovKernel K],\n      (∀ x, Integrable (fun r => r) (K x)) →\n      (∀ x, (∫ r, r ∂K x) = M.r 0 x) →\n      ∀ f g, qError M μ 1 0 (π f) (Q g) =\n        ∫ s, (∫ r, Q g 0 (s,π f 0 s) - r ∂K (s,π f 0 s)) ∂μ",
+  "correspondence": "Proposition 8.3 with explicit norm budgets and a separate iterated reward identity."
+}

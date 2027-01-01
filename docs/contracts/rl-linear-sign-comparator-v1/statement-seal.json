@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using the best feasible linear mean, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take a generated parameter w in dimension at least two and a deterministic policy choosing feasible actions at every sign history. Let G be expected cumulative gap with comparator c per round.",
+    "Use the actual optimum to obtain the interval bound."
+  ],
+  "representation": [
+    "This result concerns the risk at a fixed generated parameter. A lower bound after averaging over parameters is a separate step.",
+    "Risk is the expectation of the sum of mean gaps along the sign path."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.vector_shift": {
+      "header": "theorem vector_shift (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (c : ℝ) (n : ℕ) :\n    vectorRisk d X w c n =\n      (n:ℝ)*c - ∑ h : List.Vector Bool n, vectorMass d X w h.toList * vectorPay d X w h.toList",
+      "sha256": "5079818f82516bc4a65abc1ce1d0eb6e6d26cf2154b281b5d99bcbcabad3ce8f"
+    },
+    "BanditRLProof.RL.AngularLower.vector_risk_range": {
+      "header": "theorem vector_risk_range (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (n : ℕ) :\n    vectorRisk d X w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∈ Set.Icc (0:ℝ) (n:ℝ)",
+      "sha256": "79ba37e30cf1d48d5b186f201105b1f82264077cdf2e86ad68a16cfbd3acd07e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearSignComparator.lean": "dac1a05bf27ca9d1f826a8e89bf4282ea580fa103015d66e074da6b42ea1c5d3"
+  },
+  "blind_packet_sha256": "30750382a242077ca51738a7a6166e30322b8ea486b57604bd0b7e3a9d5252cf",
+  "packet_digests": [
+    "30750382a242077ca51738a7a6166e30322b8ea486b57604bd0b7e3a9d5252cf"
+  ],
+  "reviewed_statement": "theorem vector_shift (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (c : ℝ) (n : ℕ) :\n    vectorRisk d X w c n =\n      (n:ℝ)*c - ∑ h : List.Vector Bool n, vectorMass d X w h.toList * vectorPay d X w h.toList\n\ntheorem vector_risk_range (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (n : ℕ) :\n    vectorRisk d X w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∈ Set.Icc (0:ℝ) (n:ℝ)",
+  "correspondence": "Changing c changes G by n times the change in c."
+}

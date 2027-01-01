@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.4.2, Corollary 2.14, printed p. 32 / PDF p. 44",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=44"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite nonempty state and action sets, deterministic rewards in [0,1] and discount in [0,1).",
+    "A positive number N of independent draws from each row law and a failure budget strictly between zero and one."
+  ],
+  "representation": [
+    "Finite discrete measurable tables. Each sample is measurable. The iid assumption is within a row. Dependence across rows is allowed.",
+    "The displayed directions use true optimal values defined by a supremum over history-dependent policies."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.empirical_budget": {
+      "header": "theorem empirical_budget {v w z B : ℝ} (hz : 0 ≤ z) (hb : 1 ≤ B)\n    (h : v ≤ 2*w + (B^2 * Real.sqrt (18*z) + B^4 * (4*z))) :\n    Real.sqrt (2*z) * Real.sqrt v + B * (2*z/3) ≤\n      12 * Real.sqrt (w*z) + (12*B*z^((3:ℝ)/4) + 12*B^2*z)",
+      "sha256": "74479c406164e9c04c22e166168cd3623482cd49d84aed2a4535826e3cd18ba2"
+    },
+    "BanditRLProof.DiscountedRL.empirical_results": {
+      "header": "theorem empirical_results :\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let H := sampledKernel X ω\n    let z := Real.log (12 * Fintype.card S * Fintype.card A / δ) / N\n    let D := 12 / (1-γ) * z ^ ((3:ℝ)/4) + 12 / (1-γ)^2 * z\n    let bound := fun w : S → ℝ => ∀ x, |rowShift P H (topV P r γ) x| ≤\n      12 * Real.sqrt (rowVariance H w x * z) + D\n    (∀ f : S → A,\n      stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ →\n      bound (stateValue H (Kernel.deterministic f (measurable_of_countable f)) r γ)) ∧\n    bound (topV H r γ)",
+      "sha256": "6c1844c357ef4134d4bd48260319f57d3d4cfffe50d2095e214294813f9f9c49"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EmpiricalDirection.lean": "c2da734672592e466e024f376acc970fdfb50e6324a5c479ecf786fdd5462274"
+  },
+  "blind_packet_sha256": "787a1d7b0621ac17569f460c3653e18a1365fc5be6c476d8be4a7664c26a24c2",
+  "packet_digests": [
+    "787a1d7b0621ac17569f460c3653e18a1365fc5be6c476d8be4a7664c26a24c2"
+  ],
+  "reviewed_statement": "def empiricalTarget : Prop :=\n  Nonempty S → Nonempty A →\n  (∀ x i, Measurable (X x i)) → (∀ x, iIndepFun (X x) μ) →\n  (∀ x i, μ.map (X x i) = P x) →\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → 0 < δ → δ < 1 →\n  ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧ ∀ ω ∈ E,\n    let H := sampledKernel X ω\n    let z := Real.log (12 * Fintype.card S * Fintype.card A / δ) / N\n    let D := 12 / (1-γ) * z ^ ((3:ℝ)/4) + 12 / (1-γ)^2 * z\n    let bound := fun w : S → ℝ => ∀ x, |rowShift P H (topV P r γ) x| ≤\n      12 * Real.sqrt (rowVariance H w x * z) + D\n    (∀ f : S → A,\n      stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ →\n      bound (stateValue H (Kernel.deterministic f (measurable_of_countable f)) r γ)) ∧\n    bound (topV H r γ)",
+  "correspondence": "Reconstruct the sealed guarantees with the exported declarations. Each of the three directional comparisons has its own frozen statement and independent review."
+}

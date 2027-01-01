@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.4, assumptions on the Bellman operator, printed p. 98 / PDF p. 110",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Nonempty actions and unit-bounded features. Every linear score has a measurable action envelope attained at each state. At each date an operator represents the backup for every weight and maps the prescribed radius ball into itself.",
+    "Nonempty actions.",
+    "Unit feature bound, measurable attained envelopes and the stated operator conditions."
+  ],
+  "representation": [
+    "The passage is from the operator assumptions on p. 98 to the earlier closure property. No converse is proved.",
+    "Represent every linear score by the existing table. Require measurable attained maxima at all weights and a ball-preserving operator satisfying the identity for every input weight."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.zero_table": {
+      "header": "theorem zero_table {S A : Type*} [Nonempty A] {d : ℕ}\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) :\n    envelope (table (fun y => (φ y).ofLp) (0 : EuclideanSpace ℝ (Fin d)).ofLp) =\n      fun _ => 0",
+      "sha256": "bcd7b6e94f105c600b2346596f0059b7470c0eef47146b18916bafcb8a457e8f"
+    },
+    "BanditRLProof.RL.BellmanRank.complete_operator": {
+      "header": "theorem complete_operator :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)),\n    (∀ x, ‖φ x‖ ≤ 1) → boundedBackups M H φ R T →\n    closedBackups M H (fun y => (φ y).ofLp) ∧\n    (∀ w : EuclideanSpace ℝ (Fin d), ∀ ν : Measure S, IsProbabilityMeasure ν →\n      Integrable (envelope (table (fun y => (φ y).ofLp) w.ofLp)) ν) ∧\n    ∀ h < H, ∀ x, ⟪T h 0,φ x⟫ = M.r h x",
+      "sha256": "49ec13f6107a99e13f45e254c530dcb82b4a90397c3310dcaee67cccc5c0d44d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CompleteOperator.lean": "c9c0da6fd6b87e101aaefa3ecf022b4f2580204c40393e29eeda9493f350292f"
+  },
+  "blind_packet_sha256": "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a",
+  "packet_digests": [
+    "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+  ],
+  "reviewed_statement": "def boundedBackups {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) : Prop :=\n  (∀ w : EuclideanSpace ℝ (Fin d),\n    let q := table (fun y => (φ y).ofLp) w.ofLp\n    Measurable (envelope q) ∧ ∀ s, ∃ a, ∀ b, q (s,b) ≤ q (s,a)) ∧\n  ∀ h < H, ∀ w : EuclideanSpace ℝ (Fin d),\n    (∀ x, ⟪T h w,φ x⟫ = M.r h x +\n      ∫ s, envelope (table (fun y => (φ y).ofLp) w.ofLp) s ∂M.P h x) ∧\n    (‖w‖ ≤ R → ‖T h w‖ ≤ R)\n\ndef operatorTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)),\n    (∀ x, ‖φ x‖ ≤ 1) → boundedBackups M H φ R T →\n    closedBackups M H (fun y => (φ y).ofLp) ∧\n    (∀ w : EuclideanSpace ℝ (Fin d), ∀ ν : Measure S, IsProbabilityMeasure ν →\n      Integrable (envelope (table (fun y => (φ y).ofLp) w.ofLp)) ν) ∧\n    ∀ h < H, ∀ x, ⟪T h 0,φ x⟫ = M.r h x",
+  "correspondence": "One direction from the stronger operator condition to closure. No converse to radius invariance is asserted."
+}

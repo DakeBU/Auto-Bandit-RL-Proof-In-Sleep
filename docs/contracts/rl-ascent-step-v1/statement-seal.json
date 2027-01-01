@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.8, improvement in one step, printed p. 116 / PDF p. 128",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A differentiable real objective on a finite-dimensional real inner product space. The gradient is β-Lipschitz with β nonnegative. The reciprocal step uses β strictly positive.",
+    "The general direction and gradient comparisons allow β equal to zero. The reciprocal comparison needs a positive modulus."
+  ],
+  "representation": [
+    "This lower bound concerns one move. The finite-time guarantee also uses the objective upper bound.",
+    "The linear prediction is the inner product of the gradient with the signed displacement."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.direction_lower": {
+      "header": "theorem direction_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 ≤ β) (hs : gradientSmooth J β) (x g : E) (η : ℝ) :\n    J x + η * inner ℝ (gradient J x) g - β * η^2 / 2 * ‖g‖^2 ≤ J (x + η • g)",
+      "sha256": "bbbfa29d6f1951225e4d3c2fd42deaf509aaf3be5ac6d2dd329ae4a3a513ea6d"
+    },
+    "BanditRLProof.PolicyGradient.ascent_gain": {
+      "header": "theorem ascent_gain {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 ≤ β) (hs : gradientSmooth J β) (x : E) (η : ℝ) :\n    J x + η * ‖gradient J x‖^2 - β * η^2 / 2 * ‖gradient J x‖^2 ≤\n      J (x + η • gradient J x)",
+      "sha256": "869df877d0d5d15befd8b1ebd499b297c63553572690e415addaf830591f1943"
+    },
+    "BanditRLProof.PolicyGradient.reciprocal_gain": {
+      "header": "theorem reciprocal_gain {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β) (x : E) :\n    J x + 1/(2*β) * ‖gradient J x‖^2 ≤ J (x + (1/β) • gradient J x)",
+      "sha256": "cc6122854f20328c4e5c11183b9d8bf32281520dd65a26aa08d9628073d321df"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AscentStep.lean": "e83aa4e6a100e89371386778c29b5e604ff8951ba5450f3cb9766559c4f74970"
+  },
+  "blind_packet_sha256": "d9b3c4a47b176365b02bcd51e56054f5b41efaadd09d6a66788ee3ce896e3a58",
+  "packet_digests": [
+    "d9b3c4a47b176365b02bcd51e56054f5b41efaadd09d6a66788ee3ce896e3a58"
+  ],
+  "reviewed_statement": "theorem direction_lower {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 ≤ β) (hs : gradientSmooth J β) (x g : E) (η : ℝ) :\n    J x + η * inner ℝ (gradient J x) g - β * η^2 / 2 * ‖g‖^2 ≤ J (x + η • g)\n\ntheorem ascent_gain {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 ≤ β) (hs : gradientSmooth J β) (x : E) (η : ℝ) :\n    J x + η * ‖gradient J x‖^2 - β * η^2 / 2 * ‖gradient J x‖^2 ≤\n      J (x + η • gradient J x)\n\ntheorem reciprocal_gain {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [CompleteSpace E] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β) (x : E) :\n    J x + 1/(2*β) * ‖gradient J x‖^2 ≤ J (x + (1/β) • gradient J x)",
+  "correspondence": "This is a deterministic bound evaluated at the current point."
+}

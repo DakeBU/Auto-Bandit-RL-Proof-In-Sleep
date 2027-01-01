@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1, constructing a comparison for the optimal value, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Assume the terminal reward for the first action equals one. Use the deterministic policy choosing this action at every state. Its value along the chain is D. The library defines the optimal value as a supremum over history-dependent policies.",
+    "The optimal value permits all history-dependent policies."
+  ],
+  "representation": [
+    "The final result provides a sequence witnessing a lower bound. It does not assert uniqueness of the sequence or optimality of this policy.",
+    "The existential conclusion records the equations and initial ordering."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_right_step": {
+      "header": "theorem chain_right_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (i : ℕ) (hi : i ≤ H) :\n    let D := stateValue P (Kernel.deterministic (fun _ : Fin (H+2) => (0 : Fin 4)) (measurable_of_countable _))\n      (chainPayoff H q) γ\n    D (chainIndex H i) = γ * D (chainIndex H (i+1))",
+      "sha256": "eff7ea6684cbd6ae9e6e1b7ba55862fb71b25d3e6255f4c955fc7537dc9f020e"
+    },
+    "BanditRLProof.PolicyGradient.chain_right_end": {
+      "header": "theorem chain_right_end (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (hone : q 0 = 1) :\n    stateValue P (Kernel.deterministic (fun _ : Fin (H+2) => (0 : Fin 4)) (measurable_of_countable _))\n      (chainPayoff H q) γ (chainIndex H (H+1)) = (1-γ)⁻¹",
+      "sha256": "b91a36d451874bf61fdca794c367a182635f001d498e0e9c27c19746088d7376"
+    },
+    "BanditRLProof.PolicyGradient.chain_right_comparator": {
+      "header": "theorem chain_right_comparator (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (hone : q 0 = 1) :\n    ∃ D : ℕ → ℝ, (∀ i ≤ H, D i = γ * D (i+1)) ∧ D (H+1) = (1-γ)⁻¹ ∧\n      D 0 ≤ topV P (chainPayoff H q) γ (chainIndex H 0)",
+      "sha256": "0081b97a2b81019c5244641bf0df8ba56d188af28a1beb84b86877495092eba9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainWitness.lean": "a450e0258219290a62359034f5a22cea5cef035f3b4d74b0d70bbb088abb124e"
+  },
+  "blind_packet_sha256": "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b",
+  "packet_digests": [
+    "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b"
+  ],
+  "reviewed_statement": "theorem chain_right_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (i : ℕ) (hi : i ≤ H) :\n    let D := stateValue P (Kernel.deterministic (fun _ : Fin (H+2) => (0 : Fin 4)) (measurable_of_countable _))\n      (chainPayoff H q) γ\n    D (chainIndex H i) = γ * D (chainIndex H (i+1))\n\ntheorem chain_right_end (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (hone : q 0 = 1) :\n    stateValue P (Kernel.deterministic (fun _ : Fin (H+2) => (0 : Fin 4)) (measurable_of_countable _))\n      (chainPayoff H q) γ (chainIndex H (H+1)) = (1-γ)⁻¹\n\ntheorem chain_right_comparator (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (hone : q 0 = 1) :\n    ∃ D : ℕ → ℝ, (∀ i ≤ H, D i = γ * D (i+1)) ∧ D (H+1) = (1-γ)⁻¹ ∧\n      D 0 ≤ topV P (chainPayoff H q) γ (chainIndex H 0)",
+  "correspondence": "A legal comparison path supplies the benchmark needed for the numerical lower estimate."
+}

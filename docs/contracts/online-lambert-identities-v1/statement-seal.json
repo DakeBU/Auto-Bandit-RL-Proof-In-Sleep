@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Appendix A.2.1, equations (A.2) and (A.3), printed p. 292 / PDF p. 304",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a positive real input x and write w for its nonnegative Lambert value. All logarithms are natural. The adjustable parameter a is positive.",
+    "Positive argument.",
+    "Positive input and positive parameter."
+  ],
+  "representation": [
+    "The lower estimate is used in the proof of Theorem A.6. The global lower estimate on the later page uses a different argument.",
+    "Use the nonnegative inverse already defined by infimum. The input and the real parameter are strictly positive. The two powers are real powers."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.lambert_identities": {
+      "header": "theorem lambert_identities :\n  ∀ x : ℝ≥0, 0 < x →\n    let w : ℝ := lambertW x\n    0 < w ∧ Real.exp (w/2) = Real.sqrt ((x:ℝ)/w) ∧\n    w = Real.log ((x:ℝ)/w) ∧ Real.log x = w + Real.log w",
+      "sha256": "c0279540e7ff42aa1e946a81be65fcc559beac6c45e1fbf57d5294ffe742149c"
+    },
+    "BanditRL.OnlineConvex.lambert_powers": {
+      "header": "theorem lambert_powers :\n  ∀ (x : ℝ≥0) (a : ℝ), 0 < x → 0 < a →\n    let w : ℝ := lambertW x\n    w ≤ (1/(a*Real.exp 1))^(1/(1+a)) * (x:ℝ)^(a/(1+a)) ∧\n      1/(1+a) * Real.log (a*Real.exp 1*x) ≤ w",
+      "sha256": "0cb9bdaa635d06ca925fbd5743a9a1d0a70c152177636401cc39ac5cec228a87"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLambertIdentities.lean": "bd28d8c71773ccaa324b1b7b85e5c33e16fd7075daab67bce50af20748f30434"
+  },
+  "blind_packet_sha256": "ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588",
+  "packet_digests": [
+    "ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588"
+  ],
+  "reviewed_statement": "def identityTarget : Prop :=\n  ∀ x : ℝ≥0, 0 < x →\n    let w : ℝ := lambertW x\n    0 < w ∧ Real.exp (w/2) = Real.sqrt ((x:ℝ)/w) ∧\n    w = Real.log ((x:ℝ)/w) ∧ Real.log x = w + Real.log w\n\ndef powerTarget : Prop :=\n  ∀ (x : ℝ≥0) (a : ℝ), 0 < x → 0 < a →\n    let w : ℝ := lambertW x\n    w ≤ (1/(a*Real.exp 1))^(1/(1+a)) * (x:ℝ)^(a/(1+a)) ∧\n      1/(1+a) * Real.log (a*Real.exp 1*x) ≤ w",
+  "correspondence": "The quotient and the logarithmic decomposition use positive inputs. No division by a zero inverse is needed."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.6, failure under the integrable-limit interpretation, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The current action at each round is a fair bit independent of its strict past. The discount is one half. Use the baseline that stops after the first positive sign.",
+    "Use the fair independent stream with its exact prefix filtration. Each displayed series is interpreted almost surely."
+  ],
+  "representation": [
+    "The tests supply the countable product law and a zero-reward estimate. The one-state self-loop interpretation makes the action sequence the random part of a path.",
+    "In a self-loop with zero reward, both the return estimate and the true derivative vanish. The product-law test also checks integrability after subtraction."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.no_action_probability": {
+      "header": "theorem no_action_probability {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ) (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ) (n : ℕ) :\n    μ.real {ω | ∀ i < n, c i ω = false} = ((1:ℝ)/2)^n",
+      "sha256": "8524c8f33a251b956488c3992d4b8dbb7a76d6a88d1cea95c29b99d8d0552c04"
+    },
+    "BanditRLProof.PolicyGradient.eventual_charge": {
+      "header": "theorem eventual_charge {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ) (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ) :\n    ∀ᵐ ω ∂μ, (∀ᶠ t in atTop, charge c t ω = 0) ∧ HasSum (fun t => charge c t ω) 1",
+      "sha256": "6aea994bec0c4e7856e9a2a8b3db1d0f242850996b8a74353d3c88d60a85674b"
+    },
+    "BanditRLProof.PolicyGradient.baseline_witness": {
+      "header": "theorem baseline_witness {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ) (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ) :\n    (∀ t, Measurable[F t] (fun ω => stakeBefore t (past c t ω)) ∧\n      Integrable (charge c t) μ ∧ (∫ ω, charge c t ω ∂μ) = 0) ∧\n    (∀ᵐ ω ∂μ, HasSum (fun t => charge c t ω) 1) ∧\n    Integrable (fun ω => ∑' t, charge c t ω) μ ∧\n    (∫ ω, ∑' t, charge c t ω ∂μ) = 1 ∧\n    (∫ ω, ∑' t, -charge c t ω ∂μ) = -1 ∧\n    ¬ Summable (fun t => ∫ ω, ‖charge c t ω‖ ∂μ)",
+      "sha256": "c59231a2314a024e8c4a2699bc569cfcb16bd879a54d99fd89dea1870a67d8eb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BaselineSeries.lean": "739c2513ec36c0dae361b9dd435b03049bd917c734b78ea29b5a7b06e04b9417"
+  },
+  "blind_packet_sha256": "330cf02bdbc600e7f408f94ff880d452589bf53fe3e1561cf6d950ee7d208c99",
+  "packet_digests": [
+    "330cf02bdbc600e7f408f94ff880d452589bf53fe3e1561cf6d950ee7d208c99"
+  ],
+  "reviewed_statement": "theorem no_action_probability {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ) (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ) (n : ℕ) :\n    μ.real {ω | ∀ i < n, c i ω = false} = ((1:ℝ)/2)^n\n\ntheorem eventual_charge {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ) (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ) :\n    ∀ᵐ ω ∂μ, (∀ᶠ t in atTop, charge c t ω = 0) ∧ HasSum (fun t => charge c t ω) 1\n\ntheorem baseline_witness {Ω : Type*} [mΩ : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (c : ℕ → Ω → Bool) (hc : ∀ i, Measurable (c i))\n    (F : Filtration ℕ mΩ) (hp : ∀ i, F i = MeasurableSpace.comap (past c i) inferInstance)\n    (hfair : ∀ i, μ.real {ω | c i ω = true} = 1/2)\n    (hind : ∀ i, Indep (MeasurableSpace.comap (c i) inferInstance) (F i) μ) :\n    (∀ t, Measurable[F t] (fun ω => stakeBefore t (past c t ω)) ∧\n      Integrable (charge c t) μ ∧ (∫ ω, charge c t ω ∂μ) = 0) ∧\n    (∀ᵐ ω ∂μ, HasSum (fun t => charge c t ω) 1) ∧\n    Integrable (fun ω => ∑' t, charge c t ω) μ ∧\n    (∫ ω, ∑' t, charge c t ω ∂μ) = 1 ∧\n    (∫ ω, ∑' t, -charge c t ω ∂μ) = -1 ∧\n    ¬ Summable (fun t => ∫ ω, ‖charge c t ω‖ ∂μ)",
+  "correspondence": "Counterexample to both conclusions of Lemma 9.6 under the ordinary integrability reading. Does not contradict a reading that already requires valid interchange."
+}

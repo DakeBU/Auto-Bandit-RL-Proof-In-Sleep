@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.13, a sufficient batch for the weighted radius, printed p. 104 / PDF p. 116",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a positive action count and support size. Include all scale factors from the assumed rate in the prefactor K.",
+    "Nonnegative prefactor and weight bound, positive numbers of actions and selected coordinates and positive tolerance."
+  ],
+  "representation": [
+    "The prefactor can include the action count and horizon. Its dependence must be fixed before comparing different support families.",
+    "Put the full nonnegative rate prefactor into K. Bound each logarithm using the same argument multiplier and use twice the support size as slope."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.support_radius": {
+      "header": "theorem support_radius :\n  ∀ (K W : ℝ) (A s m : ℕ) (ε p R : ℝ),\n    0 ≤ K → 0 ≤ W → 0 < A → 0 < s → 0 < ε → 0 < p → p < 1 →\n    Real.log (1/p) ≤ R → supportBatch K W A s ε R ≤ m →\n      0 < m ∧ supportRadius K W A s m p ≤ ε",
+      "sha256": "9999032f896627cf2f9cf2221ad450c004aa86e9b036e83d34d06aa3479be4e7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SupportRadius.lean": "8e69e7faed2f2968894441acd8c91ac56cc6d68c7ddb9831a2be5610e3abc844"
+  },
+  "blind_packet_sha256": "3c8fb13d4d3929a0fa677dc19cb8c311fef1508d8fc8ce0795021c548f06b40d",
+  "packet_digests": [
+    "3c8fb13d4d3929a0fa677dc19cb8c311fef1508d8fc8ce0795021c548f06b40d"
+  ],
+  "reviewed_statement": "def supportRadius (K W : ℝ) (A s m : ℕ) (p : ℝ) : ℝ :=\n  K * Real.sqrt (((s:ℝ)*Real.log (1 + A*W*m) +\n    s*Real.log (Real.exp 1*m*A) + Real.log (1/p))/m)\n\ndef supportBatch (K W : ℝ) (A s : ℕ) (ε R : ℝ) : ℕ :=\n  logBatch K (2*s) ((1+A*W)*Real.exp 1*A) ε R\n\ndef supportRadiusTarget : Prop :=\n  ∀ (K W : ℝ) (A s m : ℕ) (ε p R : ℝ),\n    0 ≤ K → 0 ≤ W → 0 < A → 0 < s → 0 < ε → 0 < p → p < 1 →\n    Real.log (1/p) ≤ R → supportBatch K W A s ε R ≤ m →\n      0 < m ∧ supportRadius K W A s m p ≤ ε",
+  "correspondence": "No assertion that every greedy tie convention admits such a uniform rate."
+}

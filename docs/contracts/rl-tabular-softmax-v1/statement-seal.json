@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, Example 9.1 and equation (9.1), printed p. 111 / PDF p. 123",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=123"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a table of real scores with one row per state and a finite nonempty action set. Normalize the exponentials in each row.",
+    "Choose one action at every state. The finite action type has decidable equality in the sequence and limit statements."
+  ],
+  "representation": [
+    "The limit proof also works for an arbitrary set of states with the product topology. It makes no claim about a restricted parameterization.",
+    "The closure is in the ambient product of real tables. On a finite state and action set this agrees with Euclidean closure."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.action_law": {
+      "header": "theorem action_law {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    (∀ a, softmaxProbability z a = Real.exp (z a) / (∑ b, Real.exp (z b))) ∧\n    (∀ a, 0 < softmaxProbability z a) ∧ (∑ a, softmaxProbability z a) = 1",
+      "sha256": "9210a691c6ce1cc430cbcc2b4e89345a4a6eed248b96b0ecd6e85256bc57db9e"
+    },
+    "BanditRLProof.PolicyGradient.favor_limit": {
+      "header": "theorem favor_limit {S A : Type*} [Fintype A] [DecidableEq A] (u : S → A) :\n    Tendsto (fun n : ℕ => fun s a => softmaxProbability (favor u n s) a) atTop\n      (𝓝 (fun s a => if a = u s then (1:ℝ) else 0))",
+      "sha256": "db52eaf936bef65928ce1a51394f0275d503a31faed2398876caca6415cc8e48"
+    },
+    "BanditRLProof.PolicyGradient.deterministic_in_closure": {
+      "header": "theorem deterministic_in_closure {S A : Type*} [Fintype A] [DecidableEq A] (u : S → A) :\n    (fun s a => if a = u s then (1:ℝ) else 0) ∈\n      closure (Set.range (fun θ : S → A → ℝ => fun s a => softmaxProbability (θ s) a))",
+      "sha256": "eb18852f88a366d38d30c5f7942f352fd006f2bf3e98a42c02c29ee7c4c12b51"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularSoftmax.lean": "2d7a17da195dfcc3c2312b6da39f9de1210c5bea0a9d4baf97c0e739f3be77a2"
+  },
+  "blind_packet_sha256": "5f2d2a7d34370a70ec4324755c52ee8938d5859427831567de873201726c047e",
+  "packet_digests": [
+    "5f2d2a7d34370a70ec4324755c52ee8938d5859427831567de873201726c047e"
+  ],
+  "reviewed_statement": "theorem action_law {A : Type*} [Fintype A] [Nonempty A] (z : A → ℝ) :\n    (∀ a, softmaxProbability z a = Real.exp (z a) / (∑ b, Real.exp (z b))) ∧\n    (∀ a, 0 < softmaxProbability z a) ∧ (∑ a, softmaxProbability z a) = 1\n\ntheorem favor_limit {S A : Type*} [Fintype A] [DecidableEq A] (u : S → A) :\n    Tendsto (fun n : ℕ => fun s a => softmaxProbability (favor u n s) a) atTop\n      (𝓝 (fun s a => if a = u s then (1:ℝ) else 0))\n\ntheorem deterministic_in_closure {S A : Type*} [Fintype A] [DecidableEq A] (u : S → A) :\n    (fun s a => if a = u s then (1:ℝ) else 0) ∈\n      closure (Set.range (fun θ : S → A → ℝ => fun s a => softmaxProbability (θ s) a))",
+  "correspondence": "Equation (9.1) and the deterministic-policy closure in Example 9.1. Pointwise convergence extends the result to arbitrary states. No closure statement for restricted families."
+}

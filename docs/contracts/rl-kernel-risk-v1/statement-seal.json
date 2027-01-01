@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a finite sum of weighted payoffs, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix w with all feasible means of magnitude at most one half and supremum one half. A jointly measurable sampler realizes the action kernel at each state. Kernel risk sums branch integrals of the terminal pseudo-regret over length n sign paths.",
+    "All feasible means have magnitude at most one half and their supremum is one half."
+  ],
+  "representation": [
+    "The identity is at a fixed parameter. A prior average requires a separate integrability argument.",
+    "A branch weights the terminal score before it is added to the sum."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.kernel_term_integrable": {
+      "header": "theorem kernel_term_integrable {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (ht : sSup ((fun x => w ⬝ᵥ x) '' D) = 1/2) (n : ℕ) (h : List.Vector Bool n) :\n    Integrable (fun ω => prefixWeight x₀ f w ω h.toList * ((n:ℝ)*(sSup ((fun x => w ⬝ᵥ x) '' D)) - vectorPay d (fun k => (tapedAction x₀ f ω k).val) w h.toList)) (seedCube (n+1))",
+      "sha256": "f18fa94c13c023438cc31206050009101e051c7f889f3608beb19c5a412667e1"
+    },
+    "BanditRLProof.RL.AngularLower.kernel_term_tape": {
+      "header": "theorem kernel_term_tape {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (ht : sSup ((fun x => w ⬝ᵥ x) '' D) = 1/2) (n : ℕ) (h : List.Vector Bool n) :\n    signBranch x₀ κ w h.toList (terminalValue (D := D) w n) =\n      ∫ ω, prefixWeight x₀ f w ω h.toList * ((n:ℝ)*(sSup ((fun x => w ⬝ᵥ x) '' D)) - vectorPay d (fun k => (tapedAction x₀ f ω k).val) w h.toList) ∂seedCube (n+1)",
+      "sha256": "62a99c30e5520b045caf523be19d200319f3cf814ee258217d58a5eff5223c48"
+    },
+    "BanditRLProof.RL.AngularLower.kernel_risk_tape": {
+      "header": "theorem kernel_risk_tape {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (ht : sSup ((fun x => w ⬝ᵥ x) '' D) = 1/2) (n : ℕ) :\n    kernelRisk x₀ κ w n = ∫ ω, vectorRisk d (fun k => (tapedAction x₀ f ω k).val) w (sSup ((fun x => w ⬝ᵥ x) '' D)) n ∂seedCube (n+1)",
+      "sha256": "1fdd63fec7f5ab5375305a29c0995d0c5c86b1bc842bcd5dc460f3e964d45963"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/KernelRisk.lean": "604946f0944c64e26263ca451a5f2381ad87a9749f502fd52e766f2b9f7fdca1"
+  },
+  "blind_packet_sha256": "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007",
+  "packet_digests": [
+    "003d8c2ecf956408a7cf19bf325bdc4e959b339c8c8644110b6a15d33446b007"
+  ],
+  "reviewed_statement": "theorem kernel_term_integrable {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (ht : sSup ((fun x => w ⬝ᵥ x) '' D) = 1/2) (n : ℕ) (h : List.Vector Bool n) :\n    Integrable (fun ω => prefixWeight x₀ f w ω h.toList * ((n:ℝ)*(sSup ((fun x => w ⬝ᵥ x) '' D)) - vectorPay d (fun k => (tapedAction x₀ f ω k).val) w h.toList)) (seedCube (n+1))\n\ntheorem kernel_term_tape {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (ht : sSup ((fun x => w ⬝ᵥ x) '' D) = 1/2) (n : ℕ) (h : List.Vector Bool n) :\n    signBranch x₀ κ w h.toList (terminalValue (D := D) w n) =\n      ∫ ω, prefixWeight x₀ f w ω h.toList * ((n:ℝ)*(sSup ((fun x => w ⬝ᵥ x) '' D)) - vectorPay d (fun k => (tapedAction x₀ f ω k).val) w h.toList) ∂seedCube (n+1)\n\ntheorem kernel_risk_tape {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (ht : sSup ((fun x => w ⬝ᵥ x) '' D) = 1/2) (n : ℕ) :\n    kernelRisk x₀ κ w n = ∫ ω, vectorRisk d (fun k => (tapedAction x₀ f ω k).val) w (sSup ((fun x => w ⬝ᵥ x) '' D)) n ∂seedCube (n+1)",
+  "correspondence": "Kernel risk and the tape average of vector risk agree at each legal parameter with the indicated comparator."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 8.1, state and action distributions, printed p. 95 / PDF p. 107",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=107"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A measurable state space and action space, time-dependent Markov kernels and a deterministic measurable policy. The initial distribution is a probability measure.",
+    "A deterministic policy with a measurable selector at stage h.",
+    "Probability initialization and a deterministic measurable policy."
+  ],
+  "representation": [
+    "These results apply on arbitrary measurable spaces. The first projection identity alone also holds without normalizing the initial measure.",
+    "Use recursive measures for measurable deterministic selectors. The initial law includes a point mass and the marginal is a pushforward by the first projection."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.pair_marginal": {
+      "header": "theorem pair_marginal {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) (π : ℕ → S → A) (h : ℕ)\n    (hm : Measurable (π h)) :\n    (pairLaw M μ π h).map Prod.fst = stateLaw M μ π h",
+      "sha256": "0ed4f1e4b3e67712678ece2e05ff22144e7805ab3897d58e5bd41b080eccbad0"
+    },
+    "BanditRLProof.RL.BellmanRank.occupancy_laws": {
+      "header": "theorem occupancy_laws :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (π : ℕ → S → A), (∀ h, Measurable (π h)) → ∀ h,\n    IsProbabilityMeasure (stateLaw M μ π h) ∧\n    IsProbabilityMeasure (pairLaw M μ π h) ∧\n    (pairLaw M μ π h).map Prod.fst = stateLaw M μ π h",
+      "sha256": "80831f25a49ea39118324e04c57c9a91e7b6612348403c4ac9eec8e913b553dd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RollInLaw.lean": "102344a0dafaff646a5073ec9587ef1fc6f65d9c23efe4483a2baa51d9cd2321"
+  },
+  "blind_packet_sha256": "445e69496b8600e9a1eca64e29a13bfe391463f5d7a07700c4088225dd8fe615",
+  "packet_digests": [
+    "445e69496b8600e9a1eca64e29a13bfe391463f5d7a07700c4088225dd8fe615"
+  ],
+  "reviewed_statement": "def stateLaw {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) (π : ℕ → S → A) : ℕ → Measure S\n  | 0 => μ\n  | h+1 => M.P h ∘ₘ (stateLaw M μ π h).map (fun s => (s,π h s))\n\ndef pairLaw {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) (π : ℕ → S → A) (h : ℕ) : Measure (S × A) :=\n  (stateLaw M μ π h).map (fun s => (s,π h s))\n\ndef occupancyTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (π : ℕ → S → A), (∀ h, Measurable (π h)) → ∀ h,\n    IsProbabilityMeasure (stateLaw M μ π h) ∧\n    IsProbabilityMeasure (pairLaw M μ π h) ∧\n    (pairLaw M μ π h).map Prod.fst = stateLaw M μ π h",
+  "correspondence": "A restricted occupancy construction sufficient for the greedy roll-in in both formulas."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A sufficient replacement for exact round compatibility, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix positive horizon, dimension and sample count, unit or larger norm budgets, an interior failure probability and any real-valued rate.",
+    "Positive horizon and dimension, with ordered positive tolerances.",
+    "Positive horizon, dimension and batch size, norm budgets at least one and failure probability strictly between zero and one."
+  ],
+  "representation": [
+    "This gives compatible numerical parameters. Applying a policy theorem still requires a valid statistical rate and an appropriate run.",
+    "Keep the source count with multiplier eight and replace the equality by a sufficient dominance relation. Enumerate all possible indices up to the count at tolerance one."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.rounds_antitone": {
+      "header": "theorem rounds_antitone (H d : ℕ) (B C : ℝ) (hh : 0 < H) (hd : 0 < d)\n    (x y : ℝ) (hx : 0 < x) (hxy : x ≤ y) :\n    rankRounds H d B C y ≤ rankRounds H d B C x",
+      "sha256": "90bb62a79b9e6f3799e70a8605ed5db757590e2f45106138538f55867d80ff87"
+    },
+    "BanditRLProof.RL.BellmanRank.compatible_tolerance": {
+      "header": "theorem compatible_tolerance :\n  ∀ (H d m : ℕ) (B C δ : ℝ) (rate : ℕ → ℝ → ℝ),\n    0 < H → 0 < d → 0 < m → 1 ≤ B → 1 ≤ C → 0 < δ → δ < 1 →\n    ∃ ε : ℝ, 0 < ε ∧\n      let T := rankRounds H d B C ε\n      0 < T ∧ T ≤ rankRounds H d B C 1 ∧\n      0 < δ / (T * (H:ℝ)) ∧ δ / (T * (H:ℝ)) < 1 ∧\n      rate m (δ / (T * (H:ℝ))) ≤ ε",
+      "sha256": "b236be32e659162fac7125c2c6a2c85d6b7c9ca1b52b8a0959cb3cae5876b594"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CompatibleTolerance.lean": "9645dfb6c0b26c92c72438166c38353221df4ccb4f93072c2871fb502c99a444"
+  },
+  "blind_packet_sha256": "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465",
+  "packet_digests": [
+    "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465"
+  ],
+  "reviewed_statement": "def compatibleTarget : Prop :=\n  ∀ (H d m : ℕ) (B C δ : ℝ) (rate : ℕ → ℝ → ℝ),\n    0 < H → 0 < d → 0 < m → 1 ≤ B → 1 ≤ C → 0 < δ → δ < 1 →\n    ∃ ε : ℝ, 0 < ε ∧\n      let T := rankRounds H d B C ε\n      0 < T ∧ T ≤ rankRounds H d B C 1 ∧\n      0 < δ / (T * (H:ℝ)) ∧ δ / (T * (H:ℝ)) < 1 ∧\n      rate m (δ / (T * (H:ℝ))) ≤ ε",
+  "correspondence": "No small-error conclusion, fixed point, run construction or efficiency guarantee follows."
+}

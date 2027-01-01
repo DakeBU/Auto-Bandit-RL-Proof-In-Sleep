@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-DOUBLING-FEEDBACK-20261230",
+  "route": "online-learning/chapter-6/doubling-feedback",
+  "frontier_cell": "online-doubling-feedback",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.5 on printed page 89, printed p. 89 / PDF p. 101",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=101"
+  },
+  "target": "Realize the ensemble with a fixed support rule and prove that predictions use past losses only.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineDoublingFeedback.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineEnsemble.algorithm_6_5",
+    "BanditRL.OnlineEnsemble.doubling_prefix",
+    "BanditRL.OnlineEnsemble.doubling_controller"
+  ],
+  "source_assumptions": [
+    "Give each expert a fixed step. Form a prediction from the current probabilities and actions. The current loss provides a supporting vector at that prediction.",
+    "Assume finite dimension and positive R and L. Existence uses supports everywhere. Global Lipschitz control bounds the fees. A positive controller rate is also required for an admissible play."
+  ],
+  "representation": [
+    "The construction is mathematical. It does not give a method for computing an arbitrary supporting vector.",
+    "The signed costs use the old actions."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Recover the scale prior, synchronize the feedback and combine both linear comparisons on the smallest covering ball. Track round-dependent steps separately."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineEnsemble.ensemble_exists",
+      "BanditRL.OnlineEnsemble.ensemble_prefix",
+      "BanditRL.OnlineEnsemble.ensemble_admissible"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineEnsemble.algorithm_6_5",
+      "BanditRL.OnlineEnsemble.doubling_prefix",
+      "BanditRL.OnlineEnsemble.doubling_controller"
+    ],
+    "known_consumers": [
+      "Tests.OnlineDoublingFeedbackCanary.line_support",
+      "Tests.OnlineDoublingFeedbackCanary.line_lipschitz",
+      "Tests.OnlineDoublingFeedbackCanary.line_pair_run",
+      "Tests.OnlineDoublingFeedbackCanary.same_first_action",
+      "Tests.OnlineDoublingFeedbackCanary.legal_line_fees",
+      "Tests.OnlineDoublingFeedbackCanary.charge_before_update"
+    ],
+    "planned_consumers": [
+      "Apply the multiscale regret estimate with the prescribed controller rate."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate the state before feedback from the updated state."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-doubling-feedback",
+    "blind_decoder": "Independent reconstruction separated the schedule, fixed steps, strict past, existence of a run and the bound for each eligible comparator. Packet SHA256 values daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3",
+    "source_reviewer": "The source check verified both indices on the expert step and the scope of the rate. The support selector is needed for the construction and the comparison of two histories.",
+    "remaining_semantic_delta": "The construction is mathematical. It does not give a method for computing an arbitrary supporting vector. The signed costs use the old actions."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "One prediction sequence can compete with many comparators. The same expert can cover several comparator norms.",
+    "focus_targets": [
+      "BanditRL.OnlineEnsemble.algorithm_6_5",
+      "BanditRL.OnlineEnsemble.doubling_prefix",
+      "BanditRL.OnlineEnsemble.doubling_controller"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When does the current loss enter the prediction?",
+    "banditrlwiki": "no-change-with-reason: Algorithm 6.5 allows each expert’s step to depend on the round. With a fixed support selector, past losses and past step rows determine the next state. For the theorem’s prescribed rates, a single trajectory satisfies the bound for every comparator of norm at most R times the square root of T. The construction assumes global availability of supports. Zero Lipschitz loss differences are handled separately.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "All three claims justify the fixed-step implementation of Algorithm 6.5.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineDoublingFeedback",
+      "python -B -m unittest tools.test_book_registry",
+      "Can two different first losses cause different predictions at time zero?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineDoublingFeedback.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-doubling-feedback:daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3"
+      ],
+      "expected_information_gain": "Realize the ensemble with a fixed support rule and prove that predictions use past losses only.",
+      "shared_verified_context_digest": "daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Take the selected support at each mixture.",
+      "selection_reason": "Separate the state before feedback from the updated state."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 6.5 on printed page 89",
+        "The choice of rates",
+        "The multiscale prior"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineEnsemble.algorithm_6_5",
+        "BanditRL.OnlineEnsemble.doubling_prefix",
+        "BanditRL.OnlineEnsemble.doubling_controller"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 7.8 and Example 7.9 on proximal regularization, printed p. 103 / PDF p. 115",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=115"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "With a fixed penalty compare the two step expressions at the same modulus. The equality of the corrections is algebraic.",
+    "The centered penalty uses one half of the sum of squared norms over the strict history in a real inner product space. The curvature statement holds on any convex carrier.",
+    "For trajectories and regret assume a closed convex set in finite dimension and continuous linear losses. Initialize at a feasible point for prefix uniqueness. The regret theorem requires only the actual plays and a feasible comparator."
+  ],
+  "representation": [
+    "A zero increment gives a minimum comparison at any point. Membership must be checked separately for a feasible minimum. Equality of the two step expressions does not identify all existence assumptions.",
+    "At zero-based round i there are i earlier centers. After including the latest center the next modulus is i plus one.",
+    "The first decision may be any feasible point. Once it is fixed, paths with identical earlier linear feedback agree at the current date."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.fixed_bounds": {
+      "header": "theorem fixed_bounds :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (f : E → ℝ) (ℓ : ℕ → E → EReal) (i : ℕ)\n    (x y : E) (μ : ℝ) (g : E →L[ℝ] ℝ),\n    let ψ := fun _ : ℕ => f\n    IsMinOn (fun z => ψ (i+1) z - ψ i z) V x ∧\n    (∀ z, obj ψ ℓ (i+1) z = obj ψ ℓ i z + ℓ i z) ∧\n    (stepBounds ψ ℓ i x y y μ g ↔ stepBounds ψ ℓ i x y x μ g)",
+      "sha256": "c455fe0160ea758d4a85357b7636b02cb73563097bb4b0806efb77d0cb3e8a6c"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_succ": {
+      "header": "theorem centers_succ (x : ℕ → E) (i : ℕ) (z : E) :\n    centers x (i+1) z = centers x i z + ‖x i-z‖^2 / 2",
+      "sha256": "2680c34444eec12586ef6ac48cb3afa3f7a26c783cfeee52c92916b01fc3cf4a"
+    },
+    "BanditRL.OnlineLearning.Leader.distance_curvature": {
+      "header": "theorem distance_curvature (hv : Convex ℝ V) (p : E) :\n    StrongConvexOn V 1 (fun z => ‖p-z‖^2 / 2)",
+      "sha256": "ee43baf296da71145e924e29d56db3e986cffd40e98011a3b541d0c748ff76f3"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_geometry": {
+      "header": "theorem centers_geometry :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (x : ℕ → E) (i : ℕ), Convex ℝ V →\n    StrongConvexOn V (i:ℝ) (centers x i) ∧\n    IsMinOn (fun z => centers x (i+1) z - centers x i z) V (x i)",
+      "sha256": "84ebb7ec4cd6cd89b05a28de0bef1084c2ded6e6d587ba514f4be06533bf7e23"
+    },
+    "BanditRL.OnlineLearning.Leader.linear_supported": {
+      "header": "theorem linear_supported {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    (g : ℕ → X →L[ℝ] ℝ) (V : Set X) (T : ℕ) : supportedLosses V (linear g) T",
+      "sha256": "6501ef91fda278b262e755c1a634738da45f74ac35df75d1d8cc073d940d6a86"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_regular": {
+      "header": "theorem centers_regular [FiniteDimensional ℝ E] (hv : IsClosed V) (hc : Convex ℝ V)\n    (hn : V.Nonempty) (g : ℕ → E →L[ℝ] ℝ) (x : ℕ → E) (i : ℕ) :\n    regularOn V (obj (centers x) (linear g) (i+1)) ((i:ℝ)+1)",
+      "sha256": "8a9caed6173254a73fbdc9c918a54c1ea15ef041a4eb4e9d3e852770aa04aebf"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_initial": {
+      "header": "theorem centers_initial (x : ℕ → E) (V : Set E) (ℓ : ℕ → E → EReal) :\n    choices V (centers x) ℓ 0 = V",
+      "sha256": "1c6c6335b4597949bda2f535bb4afab26049cc1adcdf7cb0da7adede4cd1fc67"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_history": {
+      "header": "theorem centers_history {ℓ k : ℕ → E → EReal}\n    (hx : ∀ j < i, x j = y j) (hl : ∀ j < i, ℓ j = k j) :\n    choices V (centers x) ℓ i = choices V (centers y) k i",
+      "sha256": "a60186ac83058db989f9b507d476dff440c055f6e56bedfa57342931fbc00f23"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_extend": {
+      "header": "theorem centers_extend [FiniteDimensional ℝ E] (hv : IsClosed V) (hc : Convex ℝ V)\n    (hn : V.Nonempty) (hx : play V (centers x) (linear g) x T) :\n    ∃ y, play V (centers y) (linear g) y (T+1) ∧ ∀ j < T, y j = x j",
+      "sha256": "7401e73c098320571a99f1b864e763655cc0817fb9f585cdf91c8b36648e737a"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_past": {
+      "header": "theorem centers_past [FiniteDimensional ℝ E] {k : ℕ → E →L[ℝ] ℝ}\n    (hv : IsClosed V) (hc : Convex ℝ V) (hx : play V (centers x) (linear g) x T)\n    (hy : play V (centers y) (linear k) y T) (h0 : x 0 = y 0)\n    (hi : i < T) (hg : ∀ j < i, g j = k j) : x i = y i",
+      "sha256": "b4da0c9ea03d6223c539fd8906f01275f7eddd0f029373f6a31d4604c394b19b"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_path": {
+      "header": "theorem centers_path :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (g : ℕ → E →L[ℝ] ℝ) (p : E) (T : ℕ),\n    IsClosed V → Convex ℝ V → p ∈ V →\n    ∃ x : ℕ → E, x 0 = p ∧ play V (centers x) (linear g) x (T+1) ∧\n      ∀ y : ℕ → E, y 0 = p → play V (centers y) (linear g) y (T+1) →\n        ∀ i ≤ T, x i = y i",
+      "sha256": "46fdbee5ca294396dd54dc23dc06337df429670806ad71f4b89b7f79ac1878c0"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_cost": {
+      "header": "theorem centers_cost [FiniteDimensional ℝ E] (hv : IsClosed V) (hc : Convex ℝ V)\n    (hx : x i ∈ choices V (centers x) (linear g) i) {z : E} (hz : z ∈ V) :\n    let F := fun t u => centers x t u + ∑ j ∈ range t, g j u\n    F i (x i) - F (i+1) z + g i (x i) ≤ ‖g i‖^2/(2*((i:ℝ)+1))",
+      "sha256": "e87cccd476aba8c92d8fd6cbdc7c1ed85ac253238c00fcf23ea4a08aeaef89ed"
+    },
+    "BanditRL.OnlineLearning.Leader.centers_regret": {
+      "header": "theorem centers_regret :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (g : ℕ → E →L[ℝ] ℝ) (x : ℕ → E) (T : ℕ) (u : E),\n    IsClosed V → Convex ℝ V → play V (centers x) (linear g) x T → u ∈ V →\n    comparatorRegret (fun i z => g i z) x u T ≤\n      (∑ i ∈ range T, ‖x i - u‖^2) / 2 + ∑ i ∈ range T, ‖g i‖^2/(2*((i:ℝ)+1))",
+      "sha256": "6bf5c75b12f622fdc95d46e00fd82d8537c2a6136f323ee15f876d67510c03b6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProximalLeader.lean": "714000d4f2e808260ea3e9abf2b7b76c11b2ca37d0c4cf67fa46ee5067dfc82f"
+  },
+  "blind_packet_sha256": "bac997213ced247f1e64de14847b4044d0fe66830213d9448b9a05e87dc68aa3",
+  "packet_digests": [
+    "bac997213ced247f1e64de14847b4044d0fe66830213d9448b9a05e87dc68aa3"
+  ],
+  "reviewed_statement": "def centers {E : Type*} [NormedAddCommGroup E] (x : ℕ → E) (i : ℕ) (z : E) : ℝ :=\n  (∑ j ∈ range i, ‖x j - z‖^2) / 2\n\ndef fixedTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (f : E → ℝ) (ℓ : ℕ → E → EReal) (i : ℕ)\n    (x y : E) (μ : ℝ) (g : E →L[ℝ] ℝ),\n    let ψ := fun _ : ℕ => f\n    IsMinOn (fun z => ψ (i+1) z - ψ i z) V x ∧\n    (∀ z, obj ψ ℓ (i+1) z = obj ψ ℓ i z + ℓ i z) ∧\n    (stepBounds ψ ℓ i x y y μ g ↔ stepBounds ψ ℓ i x y x μ g)\n\ndef geometryTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (x : ℕ → E) (i : ℕ), Convex ℝ V →\n    StrongConvexOn V (i:ℝ) (centers x i) ∧\n    IsMinOn (fun z => centers x (i+1) z - centers x i z) V (x i)\n\ndef trajectoryTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (g : ℕ → E →L[ℝ] ℝ) (p : E) (T : ℕ),\n    IsClosed V → Convex ℝ V → p ∈ V →\n    ∃ x : ℕ → E, x 0 = p ∧ play V (centers x) (linear g) x (T+1) ∧\n      ∀ y : ℕ → E, y 0 = p → play V (centers y) (linear g) y (T+1) →\n        ∀ i ≤ T, x i = y i\n\ndef proximalRegretTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (g : ℕ → E →L[ℝ] ℝ) (x : ℕ → E) (T : ℕ) (u : E),\n    IsClosed V → Convex ℝ V → play V (centers x) (linear g) x T → u ∈ V →\n    comparatorRegret (fun i z => g i z) x u T ≤\n      (∑ i ∈ range T, ‖x i - u‖^2) / 2 + ∑ i ∈ range T, ‖g i‖^2/(2*((i:ℝ)+1))",
+  "correspondence": "Remark 7.8 concerns the zero correction and the objective recursion. Example 7.9 supplies the penalty, curvature and distance term. The trajectory and regret bounds for linear losses are derived results. Qualitative comparisons with mirror descent and nonsmooth variants remain outside this statement."
+}

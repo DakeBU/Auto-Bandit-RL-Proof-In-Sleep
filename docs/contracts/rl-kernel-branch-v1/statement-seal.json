@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using recursion on the most recent sign, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let L be the recursive action integral for a fixed path h and terminal score F. Let R be the tape expectation of the prefix weight times that score on the reconstructed sequence. Signs are listed latest first.",
+    "Each feasible action has a linear mean of magnitude at most one half in the tape comparison."
+  ],
+  "representation": [
+    "Longer paths would reuse the last input. The induction gives no independent new draw after n plus one observations.",
+    "The operator for the latest sign uses the history preceding that sign."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.sign_branch_step": {
+      "header": "theorem sign_branch_step {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D)\n    (w : Fin d → ℝ) (b : Bool) (h : List Bool) (F : (ℕ → ↥D) → ℝ) :\n    signBranch x₀ κ w (b::h) F =\n      signBranch x₀ κ w h (fun s => ∫ x, nextValue w b F s x ∂κ h s)",
+      "sha256": "fd4591a455642596be4a80fad53ea8fae4f3211c21af05a59cb6a3875b5c9a0d"
+    },
+    "BanditRLProof.RL.AngularLower.tape_branch_step": {
+      "header": "theorem tape_branch_step {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (b : Bool) (h : List Bool) (hl : h.length ≤ n)\n    (F : (ℕ → ↥D) → ℝ) (hF : Measurable F)\n    (C : ℝ) (hC : ∀ s, |F s| ≤ C) :\n    (∫ ω, prefixWeight x₀ f w ω (b::h) * F (pastActions x₀ f ω (b::h)) ∂seedCube (n+1)) =\n      ∫ ω, prefixWeight x₀ f w ω h *\n        (∫ x, nextValue w b F (pastActions x₀ f ω h) x ∂κ h (pastActions x₀ f ω h))\n        ∂seedCube (n+1)",
+      "sha256": "ebb9cc11df8978292985aee4fec7d9d891b66d8dea045a187ddbda06b591400a"
+    },
+    "BanditRLProof.RL.AngularLower.branch_tape": {
+      "header": "theorem branch_tape {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (h : List Bool) (hl : h.length ≤ n+1)\n    (F : (ℕ → ↥D) → ℝ) (hF : Measurable F)\n    (C : ℝ) (hC : ∀ s, |F s| ≤ C) :\n    signBranch x₀ κ w h F =\n      ∫ ω, prefixWeight x₀ f w ω h * F (pastActions x₀ f ω h) ∂seedCube (n+1)",
+      "sha256": "6a3dd07e845dbb27d8e016e40928cbbfab881a7648caf52520983cce6b2fae1b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/KernelBranch.lean": "ac16109f32f8b15b0fb1c3d78ccaaf207d7d65c549beb0ac576646f11b8a3915"
+  },
+  "blind_packet_sha256": "e734414d673f478793291d941f50b46201841ed5e61eb6c6f2086cbe59cfd7ed",
+  "packet_digests": [
+    "e734414d673f478793291d941f50b46201841ed5e61eb6c6f2086cbe59cfd7ed"
+  ],
+  "reviewed_statement": "theorem sign_branch_step {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D)\n    (w : Fin d → ℝ) (b : Bool) (h : List Bool) (F : (ℕ → ↥D) → ℝ) :\n    signBranch x₀ κ w (b::h) F =\n      signBranch x₀ κ w h (fun s => ∫ x, nextValue w b F s x ∂κ h s)\n\ntheorem tape_branch_step {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (b : Bool) (h : List Bool) (hl : h.length ≤ n)\n    (F : (ℕ → ↥D) → ℝ) (hF : Measurable F)\n    (C : ℝ) (hC : ∀ s, |F s| ≤ C) :\n    (∫ ω, prefixWeight x₀ f w ω (b::h) * F (pastActions x₀ f ω (b::h)) ∂seedCube (n+1)) =\n      ∫ ω, prefixWeight x₀ f w ω h *\n        (∫ x, nextValue w b F (pastActions x₀ f ω h) x ∂κ h (pastActions x₀ f ω h))\n        ∂seedCube (n+1)\n\ntheorem branch_tape {d : ℕ} {D : Set (Fin d → ℝ)} (x₀ : ↥D)\n    (f : List Bool → (ℕ → ↥D) → I → ↥D) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (κ : List Bool → Kernel (ℕ → ↥D) ↥D) [∀ h, IsMarkovKernel (κ h)]\n    (he : ∀ h s, (volume : Measure I).map (f h s) = κ h s)\n    (w : Fin d → ℝ) (hu : ∀ x ∈ D, |w ⬝ᵥ x| ≤ 1/2)\n    (n : ℕ) (h : List Bool) (hl : h.length ≤ n+1)\n    (F : (ℕ → ↥D) → ℝ) (hF : Measurable F)\n    (C : ℝ) (hC : ∀ s, |F s| ≤ C) :\n    signBranch x₀ κ w h F =\n      ∫ ω, prefixWeight x₀ f w ω h * F (pastActions x₀ f ω h) ∂seedCube (n+1)",
+  "correspondence": "The two procedures agree even on the final available decision."
+}

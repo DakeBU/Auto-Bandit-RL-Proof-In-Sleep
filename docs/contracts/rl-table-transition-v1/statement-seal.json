@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A finite-table version of the coupling on printed page 77, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Make all cells independent, with each cell drawn from its own transition row. Run a given history-based policy on the table. An observer may choose a test of the next state using all observations through the current action.",
+    "The cells are independent with the true row marginals and the execution uses only past information."
+  ],
+  "representation": [
+    "The theorem starts with an execution satisfying the stated rules. A construction for a planner, a proof of greedy choice and a regret bound require additional arguments.",
+    "Apply the average identity at the selected location and restrict the product to a row."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.history_transition": {
+      "header": "theorem history_transition {S A H K : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (h : Fin H)\n    (f : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → Fin S → ℝ)\n    (hf : ∀ ω v, pastAgrees H k.val (x ω) (a ω) (x v) (a v) →\n      (∀ l < H, π ω k.val l = π v k.val l) →\n      (∀ j < h.val, x ω k.val j = x v k.val j ∧ a ω k.val j = a v k.val j ∧\n      x ω k.val (j+1) = x v k.val (j+1)) →\n      x ω k.val h.val = x v k.val h.val ∧ a ω k.val h.val = a v k.val h.val → f ω = f v) :\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    (∫ ω, f ω (x ω k.val (h.val+1)) ∂μ) =\n      ∫ ω, ∫ z, f ω z ∂M.P h.val (x ω k.val h.val,a ω k.val h.val) ∂μ",
+      "sha256": "fa54989d9a637619eb7d223426ba4921c4c35de24632caed4ea2531f21044512"
+    },
+    "BanditRLProof.RL.TabularExploration.product_follows_model": {
+      "header": "theorem product_follows_model {S A H K : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) :\n    followsModel (Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)) M s₀ H K x a π",
+      "sha256": "e45c4a0ccefe633d86cdaef02bb4912432cc1730546fb197036d8503ff77eb29"
+    },
+    "BanditRLProof.RL.TabularExploration.product_experiment": {
+      "header": "theorem product_experiment {S A H K : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) :\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    let X := fun (h : ℕ) (p : Fin S × Fin A) (i : ℕ) (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) =>\n      if hh : h < H then (if hi : i < K then ω (⟨h,hh⟩,p,⟨i,hi⟩) else s₀) else s₀\n    followsModel μ M s₀ H K x a π ∧\n    (∀ h < H, ∀ p i, i < K → Measurable (X h p i)) ∧\n    (∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ) ∧\n    (∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) ∧\n    ∀ ω, readsRows H K (fun j u i => X j u i ω) (x ω) (a ω)",
+      "sha256": "68660be908c424f44d09d5c7556a4cae62c104195a99fec7fd43d389c1b6ecd2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TableTransition.lean": "89f5c1fa20972fc530692122c80443582618f1b105ef9c9ab9579351c46d3ef9"
+  },
+  "blind_packet_sha256": "b79aed399fa3b6af330c76f34a39ecb2a28ddaec8b8b2c9a86bfc937279dd12a",
+  "packet_digests": [
+    "b79aed399fa3b6af330c76f34a39ecb2a28ddaec8b8b2c9a86bfc937279dd12a"
+  ],
+  "reviewed_statement": "theorem history_transition {S A H K : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (h : Fin H)\n    (f : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → Fin S → ℝ)\n    (hf : ∀ ω v, pastAgrees H k.val (x ω) (a ω) (x v) (a v) →\n      (∀ l < H, π ω k.val l = π v k.val l) →\n      (∀ j < h.val, x ω k.val j = x v k.val j ∧ a ω k.val j = a v k.val j ∧\n      x ω k.val (j+1) = x v k.val (j+1)) →\n      x ω k.val h.val = x v k.val h.val ∧ a ω k.val h.val = a v k.val h.val → f ω = f v) :\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    (∫ ω, f ω (x ω k.val (h.val+1)) ∂μ) =\n      ∫ ω, ∫ z, f ω z ∂M.P h.val (x ω k.val h.val,a ω k.val h.val) ∂μ\n\ntheorem product_follows_model {S A H K : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) :\n    followsModel (Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)) M s₀ H K x a π\n\ntheorem product_experiment {S A H K : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) :\n    let μ := Measure.pi (fun i : Fin H × (Fin S × Fin A) × Fin K => M.P i.1.val i.2.1)\n    let X := fun (h : ℕ) (p : Fin S × Fin A) (i : ℕ) (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) =>\n      if hh : h < H then (if hi : i < K then ω (⟨h,hh⟩,p,⟨i,hi⟩) else s₀) else s₀\n    followsModel μ M s₀ H K x a π ∧\n    (∀ h < H, ∀ p i, i < K → Measurable (X h p i)) ∧\n    (∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ) ∧\n    (∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) ∧\n    ∀ ω, readsRows H K (fun j u i => X j u i ω) (x ω) (a ω)",
+  "correspondence": "A rule that chooses after inspecting the potential next state can invalidate the conditional mean."
+}

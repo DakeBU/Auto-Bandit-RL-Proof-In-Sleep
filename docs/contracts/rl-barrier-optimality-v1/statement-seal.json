@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 10.4 under finite distribution mismatch, printed p. 122 / PDF p. 134",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=134"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite discounted model with unit-range rewards. The regularized gradient for the training law meets the Euclidean threshold. A comparator is evaluated from a potentially different initial law.",
+    "Use finite mismatch for a specified comparator. Full training support is sufficient for all targets."
+  ],
+  "representation": [
+    "For a given target, coverage of comparator visits is sufficient. The proof handles zero coefficient without claiming a probability floor.",
+    "The top value is the history-policy supremum. The comparison uses a stationary policy that attains it."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.barrier_comparison": {
+      "header": "theorem barrier_comparison {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ ε : ℝ) (θ : S → A → ℝ)\n    (hg : tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) θ) ≤ ε)\n    (he : ε ≤ κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))\n    (ρ : Measure S) [IsProbabilityMeasure ρ]\n    (σ : Kernel S A) [IsMarkovKernel σ]\n    (hcover : ∀ u, μ.real {u} = 0 → visits (planMass P γ ρ σ) u = 0) :\n    letI := softmax_table_markov θ\n    primalCost ρ (stateValue P σ r γ) - primalCost ρ (stateValue P (softmaxTable θ) r γ) ≤\n      2 * κ / (1-γ) * stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ))",
+      "sha256": "f50e7d6192020a7fd38971e9335d4c7cf8d6d237ff198123d6c7399b41c4afb8"
+    },
+    "BanditRLProof.PolicyGradient.theorem_10_4": {
+      "header": "theorem theorem_10_4 {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ ε : ℝ) (θ : S → A → ℝ)\n    (hg : tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) θ) ≤ ε)\n    (he : ε ≤ κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))\n    (ρ : Measure S) [IsProbabilityMeasure ρ]\n    (σ : Kernel S A) [IsMarkovKernel σ]\n    (hopt : stateValue P σ r γ = topV P r γ)\n    (hcover : ∀ u, μ.real {u} = 0 → visits (planMass P γ ρ σ) u = 0) :\n    letI := softmax_table_markov θ\n    primalCost ρ (topV P r γ) - 2 * κ / (1-γ) * stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ)) ≤\n      primalCost ρ (stateValue P (softmaxTable θ) r γ)",
+      "sha256": "134d6c82bf0cebc7fff00ec3157c464a99bb397ecf997c3db4b9ad6e006ae082"
+    },
+    "BanditRLProof.PolicyGradient.barrier_full_support": {
+      "header": "theorem barrier_full_support {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ ε : ℝ) (θ : S → A → ℝ)\n    (hg : tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) θ) ≤ ε)\n    (he : ε ≤ κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))\n    (hfull : ∀ u, 0 < μ.real {u}) :\n    ∃ σ : Kernel S A, ∃ inst : IsMarkovKernel σ,\n      letI := inst\n      letI := softmax_table_markov θ\n      stateValue P σ r γ = topV P r γ ∧\n        ∀ (ρ : Measure S) [IsProbabilityMeasure ρ],\n          primalCost ρ (topV P r γ) - 2 * κ / (1-γ) * stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ)) ≤\n            primalCost ρ (stateValue P (softmaxTable θ) r γ)",
+      "sha256": "9d7bc79c2c3ac421d28e5775c2d28b1aaa69a5c27dbc9d79461364b4ddf155af"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BarrierOptimality.lean": "48ab278bc62e901e38ad569b9e6cb2779ab908fd2fdc06323d9634eefeaa1da7"
+  },
+  "blind_packet_sha256": "67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba",
+  "packet_digests": [
+    "67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba"
+  ],
+  "reviewed_statement": "theorem barrier_comparison {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ ε : ℝ) (θ : S → A → ℝ)\n    (hg : tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) θ) ≤ ε)\n    (he : ε ≤ κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))\n    (ρ : Measure S) [IsProbabilityMeasure ρ]\n    (σ : Kernel S A) [IsMarkovKernel σ]\n    (hcover : ∀ u, μ.real {u} = 0 → visits (planMass P γ ρ σ) u = 0) :\n    letI := softmax_table_markov θ\n    primalCost ρ (stateValue P σ r γ) - primalCost ρ (stateValue P (softmaxTable θ) r γ) ≤\n      2 * κ / (1-γ) * stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ))\n\ntheorem theorem_10_4 {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ ε : ℝ) (θ : S → A → ℝ)\n    (hg : tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) θ) ≤ ε)\n    (he : ε ≤ κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))\n    (ρ : Measure S) [IsProbabilityMeasure ρ]\n    (σ : Kernel S A) [IsMarkovKernel σ]\n    (hopt : stateValue P σ r γ = topV P r γ)\n    (hcover : ∀ u, μ.real {u} = 0 → visits (planMass P γ ρ σ) u = 0) :\n    letI := softmax_table_markov θ\n    primalCost ρ (topV P r γ) - 2 * κ / (1-γ) * stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ)) ≤\n      primalCost ρ (stateValue P (softmaxTable θ) r γ)\n\ntheorem barrier_full_support {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ ε : ℝ) (θ : S → A → ℝ)\n    (hg : tableMagnitude (tableGradient (barrierObjective (logitReturn P μ γ r) κ) θ) ≤ ε)\n    (he : ε ≤ κ / (2 * (Fintype.card S : ℝ) * (Fintype.card A : ℝ)))\n    (hfull : ∀ u, 0 < μ.real {u}) :\n    ∃ σ : Kernel S A, ∃ inst : IsMarkovKernel σ,\n      letI := inst\n      letI := softmax_table_markov θ\n      stateValue P σ r γ = topV P r γ ∧\n        ∀ (ρ : Measure S) [IsProbabilityMeasure ρ],\n          primalCost ρ (topV P r γ) - 2 * κ / (1-γ) * stateMismatch (fun u => μ.real {u}) (visits (planMass P γ ρ σ)) ≤\n            primalCost ρ (stateValue P (softmaxTable θ) r γ)",
+  "correspondence": "No rate or uniqueness assertion follows."
+}

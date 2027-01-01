@@ -1,0 +1,48 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 4.15, Remark 4.16, Example 4.17 and Lemma 4.20, printed p. 41 / PDF p. 53",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let p be any norm on a finite-dimensional real inner product space. The pairing uses the ambient inner product. The ball is defined by p, which can differ from the ambient norm.",
+    "The function p satisfies the four norm axioms.",
+    "Norm p.",
+    "The primal norm is the ambient Euclidean norm.",
+    "A norm p and nonnegative radius a."
+  ],
+  "representation": [
+    "The exact radius criterion states the dimension condition suppressed in Lemma 4.20. Example 4.17 holds in dimension zero as well.",
+    "The ambient inner product supplies the pairing. The independent real function p satisfies all four norm axioms. Signed support is the existing real supremum over its closed unit ball and is attained by finite-dimensional compactness."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.dual_bounds": {
+      "header": "theorem dual_bounds {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {p : E → ℝ} (hp : normLaw p) (u : E) :\n    (∃ x, p x ≤ 1 ∧ inner ℝ u x = dualSize p u) ∧ 0 ≤ dualSize p u ∧\n    ∀ x, |inner ℝ u x| ≤ dualSize p u * p x",
+      "sha256": "2cb89c8fcd21ccd25947b2556e39c53bf4587e0fde710518d85f4f78df5cb21d"
+    },
+    "BanditRL.OnlineConvex.dual_norm_law": {
+      "header": "theorem dual_norm_law :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → normLaw (dualSize p)",
+      "sha256": "685b65db00f2bbec7b8ecde5e00450954663f6fe4b09d3e90d603421108891a9"
+    },
+    "BanditRL.OnlineConvex.euclidean_dual": {
+      "header": "theorem euclidean_dual :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (u : E), dualSize (fun x => ‖x‖) u = ‖u‖",
+      "sha256": "32637a57695f9be9629ab088e01751754642139efc9c9d8d9659ac2a7529a7f9"
+    },
+    "BanditRL.OnlineConvex.prescribed_radius": {
+      "header": "theorem prescribed_radius :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (u : E) (a : ℝ), 0 ≤ a →\n    ((∃ x, p x = a ∧ inner ℝ u x = dualSize p u * p x) ↔ a = 0 ∨ Nontrivial E)",
+      "sha256": "5ae418c717c57c59bb287579bf2a219417b342166e5ce35a58f0046b4caa589f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualSize.lean": "76bad04b969eb4bcdbbde577ed396bfb75e3dd202285bef06b31624af3060b6d"
+  },
+  "blind_packet_sha256": "1cc7b194cfb9b563663ac88a5e5c451bd799ba29a412688fe054da4446b536a7",
+  "packet_digests": [
+    "1cc7b194cfb9b563663ac88a5e5c451bd799ba29a412688fe054da4446b536a7"
+  ],
+  "reviewed_statement": "def dualSize {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (p : E → ℝ) (u : E) : ℝ := supportValue p (fun x => inner ℝ u x)\n\ndef dualLawTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → normLaw (dualSize p)\n\ndef euclideanTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (u : E), dualSize (fun x => ‖x‖) u = ‖u‖\n\ndef radiusTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (u : E) (a : ℝ), 0 ≤ a →\n    ((∃ x, p x = a ∧ inner ℝ u x = dualSize p u * p x) ↔ a = 0 ∨ Nontrivial E)",
+  "correspondence": "Example 4.17 holds in every finite dimension. Equality at radius a at least zero holds exactly when a is zero or the space is nontrivial. In a zero-dimensional space the unit ball still contains its maximizer."
+}

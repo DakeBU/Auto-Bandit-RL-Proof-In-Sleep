@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 10.5, initial improvement, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite discounted dynamics with rewards in the unit interval. The training distribution is a probability law. For the improvement bound take a nonnegative barrier weight and an initial policy uniform at every state.",
+    "The reward interval controls the ordinary return and the sign controls the subtraction."
+  ],
+  "representation": [
+    "An arbitrary nonuniform starting table can have negative regularized value.",
+    "Keep the log normalization constant from the KL formula."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.logit_return_bounds": {
+      "header": "theorem logit_return_bounds {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (θ : S → A → ℝ) :\n    logitReturn P μ γ r θ ∈ Set.Icc 0 (1 / (1-γ))",
+      "sha256": "fd29095c4fb36cb6e4f60564026e12a0e9849359561b481cfd7db3d10ec5dd7e"
+    },
+    "BanditRLProof.PolicyGradient.uniform_penalty_zero": {
+      "header": "theorem uniform_penalty_zero {S A : Type*} [Fintype S] [Fintype A] [Nonempty S] [Nonempty A]\n    (J : (S → A → ℝ) → ℝ) (κ : ℝ) (θ : S → A → ℝ)\n    (hu : ∀ s a, softmaxProbability (θ s) a = 1 / (Fintype.card A : ℝ)) :\n    barrierObjective J κ θ = J θ",
+      "sha256": "0efc893e2289e4325c81e064a1f57d9bfa4b7ab2b104c1378c564fa900bd7757"
+    },
+    "BanditRLProof.PolicyGradient.uniform_barrier_gap": {
+      "header": "theorem uniform_barrier_gap {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ : ℝ) (hk : 0 ≤ κ) (θ : S → A → ℝ)\n    (hu : ∀ s a, softmaxProbability (θ s) a = 1 / (Fintype.card A : ℝ)) (z : S → A → ℝ) :\n    barrierObjective (logitReturn P μ γ r) κ z - barrierObjective (logitReturn P μ γ r) κ θ ≤\n      1 / (1-γ)",
+      "sha256": "8d6ecbfeb2813d09461418fbf1a0a46568ea4ea2ee63c041b44711f9a4da6ed3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UniformBarrierGap.lean": "f272cc1207af9335cac00aeddaf300ff0aff7d8745d560c786770bfa96c8f097"
+  },
+  "blind_packet_sha256": "3d1ce7b5a4e8a649b0cbb505bb91ef48574a745b9e7bb2be2be165ec5f1d6519",
+  "packet_digests": [
+    "3d1ce7b5a4e8a649b0cbb505bb91ef48574a745b9e7bb2be2be165ec5f1d6519"
+  ],
+  "reviewed_statement": "theorem logit_return_bounds {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (θ : S → A → ℝ) :\n    logitReturn P μ γ r θ ∈ Set.Icc 0 (1 / (1-γ))\n\ntheorem uniform_penalty_zero {S A : Type*} [Fintype S] [Fintype A] [Nonempty S] [Nonempty A]\n    (J : (S → A → ℝ) → ℝ) (κ : ℝ) (θ : S → A → ℝ)\n    (hu : ∀ s a, softmaxProbability (θ s) a = 1 / (Fintype.card A : ℝ)) :\n    barrierObjective J κ θ = J θ\n\ntheorem uniform_barrier_gap {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (κ : ℝ) (hk : 0 ≤ κ) (θ : S → A → ℝ)\n    (hu : ∀ s a, softmaxProbability (θ s) a = 1 / (Fintype.card A : ℝ)) (z : S → A → ℝ) :\n    barrierObjective (logitReturn P μ γ r) κ z - barrierObjective (logitReturn P μ γ r) κ θ ≤\n      1 / (1-γ)",
+  "correspondence": "Uniformity of the probabilities suffices for exact cancellation."
+}

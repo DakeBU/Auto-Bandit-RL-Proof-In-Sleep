@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The role of visitation, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The chosen direction is the Moore–Penrose inverse times the return gradient. A state weight d is its normalized discounted visitation under the same start and policy.",
+    "The supported formula uses the actual return equation."
+  ],
+  "representation": [
+    "The minimum-norm solution vanishes on unvisited rows. Other exact solutions can also vanish there, but the equation alone leaves those rows free.",
+    "Each table coordinate is an ordinary Euclidean axis."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.natural_direction_supported": {
+      "header": "theorem natural_direction_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) (hs : 0 < policyVisits P ρ γ θ s) (a : A) :\n    naturalDirection P ρ γ r θ (s,a) =\n      discountedAdvantage P γ r θ (s,a) + logitRowMean θ (naturalDirection P ρ γ r θ) s",
+      "sha256": "f17f92b3cd03ceb26da8e2234f001ef89669c36c44e798dbc67651093f74cd21"
+    },
+    "BanditRLProof.PolicyGradient.natural_direction_unvisited": {
+      "header": "theorem natural_direction_unvisited {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (θ : S → A → ℝ)\n    (s : S) (hs : policyVisits P ρ γ θ s = 0) (a : A) :\n    naturalDirection P ρ γ r θ (s,a) = 0",
+      "sha256": "a135c42ef47f7a2f5e8794023bf15ffdb870cd26c09d76bb01d3ff4fecd397dd"
+    },
+    "BanditRLProof.PolicyGradient.natural_step_unvisited": {
+      "header": "theorem natural_step_unvisited {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) (θ : S → A → ℝ)\n    (s : S) (hs : policyVisits P ρ γ θ s = 0) :\n    naturalStep P ρ γ r η θ s = θ s ∧\n      softmaxProbability (naturalStep P ρ γ r η θ s) = softmaxProbability (θ s)",
+      "sha256": "44a67d7d5e537a10dffa5b8fb7b1e2abcc7336793acaa2ea449dd53aa001fa9f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalRows.lean": "23206c65643fead1232f7428b7baaae74755923d79988109a86203ad661ef192"
+  },
+  "blind_packet_sha256": "ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72",
+  "packet_digests": [
+    "ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72"
+  ],
+  "reviewed_statement": "theorem natural_direction_supported {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (θ : S → A → ℝ) (s : S) (hs : 0 < policyVisits P ρ γ θ s) (a : A) :\n    naturalDirection P ρ γ r θ (s,a) =\n      discountedAdvantage P γ r θ (s,a) + logitRowMean θ (naturalDirection P ρ γ r θ) s\n\ntheorem natural_direction_unvisited {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (θ : S → A → ℝ)\n    (s : S) (hs : policyVisits P ρ γ θ s = 0) (a : A) :\n    naturalDirection P ρ γ r θ (s,a) = 0\n\ntheorem natural_step_unvisited {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (r : S × A → ℝ) (η : ℝ) (θ : S → A → ℝ)\n    (s : S) (hs : policyVisits P ρ γ θ s = 0) :\n    naturalStep P ρ γ r η θ s = θ s ∧\n      softmaxProbability (naturalStep P ρ γ r η θ s) = softmaxProbability (θ s)",
+  "correspondence": "The all-row formula requires additional coverage or a different statement."
+}

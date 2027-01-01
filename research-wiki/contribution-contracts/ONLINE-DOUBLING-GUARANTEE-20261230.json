@@ -1,0 +1,184 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-DOUBLING-GUARANTEE-20261230",
+  "route": "online-learning/chapter-6/doubling-guarantee",
+  "frontier_cell": "online-doubling-guarantee",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.37 on printed pages 90 and 91, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "target": "Combine the controller and projected experts to obtain the simultaneous comparator bound.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineDoublingGuarantee.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineEnsemble.doubling_zero",
+    "BanditRL.OnlineEnsemble.doubling_rate",
+    "BanditRL.OnlineEnsemble.theorem_6_37",
+    "BanditRL.OnlineEnsemble.doubling_guarantee"
+  ],
+  "source_assumptions": [
+    "Let T, R and L be positive. In a finite-dimensional real inner product space take losses that are globally L-Lipschitz. Write Reg for the sum over rounds of the loss at the mixture minus the loss at u.",
+    "The positive-parameter rate uses a valid run. The existence statement assumes global supports."
+  ],
+  "representation": [
+    "The rate assumes the displayed parameters and a valid run. Constructing a common run here uses the additional availability of supports at every point.",
+    "The controller and expert estimates apply to the same feedback and index."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Recover the scale prior, synchronize the feedback and combine both linear comparisons on the smallest covering ball. Track round-dependent steps separately."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineEnsemble.grid_finish",
+      "BanditRL.OnlineEnsemble.ensemble_comparison",
+      "BanditRL.OnlineEnsemble.doubling_controller"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineEnsemble.doubling_zero",
+      "BanditRL.OnlineEnsemble.doubling_rate",
+      "BanditRL.OnlineEnsemble.theorem_6_37",
+      "BanditRL.OnlineEnsemble.doubling_guarantee"
+    ],
+    "known_consumers": [
+      "Tests.OnlineDoublingGuaranteeCanary.flat_lipschitz",
+      "Tests.OnlineDoublingGuaranteeCanary.flat_loss_gap",
+      "Tests.OnlineDoublingGuaranteeCanary.first_grid_log",
+      "Tests.OnlineDoublingGuaranteeCanary.first_rate_allowed",
+      "Tests.OnlineDoublingGuaranteeCanary.first_rate_exact",
+      "Tests.OnlineDoublingGuaranteeCanary.first_comparator",
+      "Tests.OnlineDoublingGuaranteeCanary.unit_grid_rate_bound",
+      "Tests.OnlineDoublingGuaranteeCanary.simultaneous_grid_test"
+    ],
+    "planned_consumers": [
+      "Compare the fixed steps with the full step table in the algorithm."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the selected trajectory independent of the comparator."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-doubling-guarantee",
+    "blind_decoder": "Independent reconstruction separated the schedule, fixed steps, strict past, existence of a run and the bound for each eligible comparator. Packet SHA256 values daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3",
+    "source_reviewer": "The source check verified both indices on the expert step and the scope of the rate. The support selector is needed for the construction and the comparison of two histories.",
+    "remaining_semantic_delta": "The rate assumes the displayed parameters and a valid run. Constructing a common run here uses the additional availability of supports at every point. The controller and expert estimates apply to the same feedback and index."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "One prediction sequence can compete with many comparators. The same expert can cover several comparator norms.",
+    "focus_targets": [
+      "BanditRL.OnlineEnsemble.doubling_zero",
+      "BanditRL.OnlineEnsemble.doubling_rate",
+      "BanditRL.OnlineEnsemble.theorem_6_37",
+      "BanditRL.OnlineEnsemble.doubling_guarantee"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How can one run compete at many radii?",
+    "banditrlwiki": "no-change-with-reason: Algorithm 6.5 allows each expert’s step to depend on the round. With a fixed support selector, past losses and past step rows determine the next state. For the theorem’s prescribed rates, a single trajectory satisfies the bound for every comparator of norm at most R times the square root of T. The construction assumes global availability of supports. Zero Lipschitz loss differences are handled separately.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The estimate restates Theorem 6.37. The rate range, zero case and construction make its use precise.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineDoublingGuarantee",
+      "python -B -m unittest tools.test_book_registry",
+      "Why is it safe to choose the comparison expert after all predictions have been made?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineDoublingGuarantee.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-doubling-guarantee:daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3"
+      ],
+      "expected_information_gain": "Combine the controller and projected experts to obtain the simultaneous comparator bound.",
+      "shared_verified_context_digest": "daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Choose the first ball containing u.",
+      "selection_reason": "Keep the selected trajectory independent of the comparator."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 6.37 on printed pages 90 and 91",
+        "The doubling update",
+        "Finishing the estimate"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineEnsemble.doubling_zero",
+        "BanditRL.OnlineEnsemble.doubling_rate",
+        "BanditRL.OnlineEnsemble.theorem_6_37",
+        "BanditRL.OnlineEnsemble.doubling_guarantee"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

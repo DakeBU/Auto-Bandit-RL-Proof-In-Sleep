@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Distribution mismatch in Theorem 10.4, printed p. 123 / PDF p. 135",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=135"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Two finite nonnegative state weights m and d. Target mass d vanishes wherever the reference mass m is zero.",
+    "Require nonnegative state and action weights, nonnegative coefficient and support containment."
+  ],
+  "representation": [
+    "Only nonnegative weights and support containment are required. Individual advantages may be negative.",
+    "Use the finite maximum of absolute ratios and consider zero denominators only on common zeros."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.finite_mismatch": {
+      "header": "theorem finite_mismatch {S : Type*} [Fintype S] [Nonempty S]\n    (m d : S → ℝ) (hm : ∀ u, 0 ≤ m u) (hd : ∀ u, 0 ≤ d u)\n    (hcover : ∀ u, m u = 0 → d u = 0) (c : ℝ) (hpos : 0 ≤ c) :\n    stateMismatch m d ≤ c ↔ ∀ u, d u ≤ c * m u",
+      "sha256": "c5a505a7eef8e02c2331e31b467301197a7d46adec6a11c8d1a289c4a43c607c"
+    },
+    "BanditRLProof.PolicyGradient.weighted_advantage": {
+      "header": "theorem weighted_advantage {S A : Type*} [Fintype S] [Fintype A] [Nonempty S]\n    (m : S → ℝ) (hm : ∀ s, 0 ≤ m s)\n    (d : S × A → ℝ) (hd : ∀ x, 0 ≤ d x)\n    (hc : ∀ u, m u = 0 → visits d u = 0)\n    (B : S × A → ℝ) (κ : ℝ) (hk : 0 ≤ κ)\n    (hb : ∀ s a, m s * B (s,a) ≤ 2 * κ / (Fintype.card S : ℝ)) :\n    ∑ x, d x * B x ≤ 2 * κ * stateMismatch m (visits d)",
+      "sha256": "cc3deeea2933ab2e50de32cb7b53b4fe330feba6403c81a99bfb5e0143b32b8f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StateMismatch.lean": "27f82399b2d54542678f582cfb79a0045f1f8e3af739d0013bbeb5c12f3f442b"
+  },
+  "blind_packet_sha256": "67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba",
+  "packet_digests": [
+    "67dd9975daa0f2987523c42a68dfc0815d9ba89a8bb8fcde78ab3e91c449dcba"
+  ],
+  "reviewed_statement": "theorem finite_mismatch {S : Type*} [Fintype S] [Nonempty S]\n    (m d : S → ℝ) (hm : ∀ u, 0 ≤ m u) (hd : ∀ u, 0 ≤ d u)\n    (hcover : ∀ u, m u = 0 → d u = 0) (c : ℝ) (hpos : 0 ≤ c) :\n    stateMismatch m d ≤ c ↔ ∀ u, d u ≤ c * m u\n\ntheorem weighted_advantage {S A : Type*} [Fintype S] [Fintype A] [Nonempty S]\n    (m : S → ℝ) (hm : ∀ s, 0 ≤ m s)\n    (d : S × A → ℝ) (hd : ∀ x, 0 ≤ d x)\n    (hc : ∀ u, m u = 0 → visits d u = 0)\n    (B : S × A → ℝ) (κ : ℝ) (hk : 0 ≤ κ)\n    (hb : ∀ s a, m s * B (s,a) ≤ 2 * κ / (Fintype.card S : ℝ)) :\n    ∑ x, d x * B x ≤ 2 * κ * stateMismatch m (visits d)",
+  "correspondence": "A signed maximum would disagree with the literal infinity norm off the nonnegative domain."
+}

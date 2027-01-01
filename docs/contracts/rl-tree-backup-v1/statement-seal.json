@@ -1,0 +1,63 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, Lemma B.4 and the role of reachability in Lemma B.3, printed p. 204 / PDF p. 216",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite action set, separated directions as in Appendix B and the specified deterministic successor with the stated mean reward.",
+    "For the general strict gap take a nonfinal decision and a fresh action after a legal history containing the distinguished action.",
+    "The restricted equation uses a terminal state or a distinct list of the given depth without the distinguished action."
+  ],
+  "representation": [
+    "Represent the candidate by the shared regression table and the next maximum by the shared action envelope.",
+    "A deterministic successor makes its continuation expectation an evaluation. Keep the negative mean directly. The nonnegative reward model is not applicable.",
+    "Only the mean equation is tested. The Gaussian observation law does not enter the one-step value."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.repeated_score": {
+      "header": "theorem repeated_score {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (s : List A) (k a : A) (ha : a ∈ s) :\n    treeScore ρ v k (some s,a) = 0",
+      "sha256": "a5edca8d9efeb20b6ff775027d1845216ba97064a5ec50d15490f1926910f4b8"
+    },
+    "BanditRLProof.LinearTree.repeat_failure": {
+      "header": "theorem repeat_failure :\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (k : A),\n      s.length < H → s.Nodup → k ∈ s →\n      treeScore ρ v k (some s,k) = 0 ∧ treeScore ρ v k (some s,k) < decay ρ s.length / 2",
+      "sha256": "a35836dfd2d20b19193cff70325cf5ab17d9bca97a5f1651404a1ba9a1e37274"
+    },
+    "BanditRLProof.LinearTree.off_path_upper": {
+      "header": "theorem off_path_upper {A : Type*} [DecidableEq A] {d : ℕ} {ρ : ℝ} {v : A → Fin d → ℝ}\n    (hv : separated ρ v) (s : List A) (k : A) (hk : k ∈ s) :\n    envelope (treeScore ρ v k) (some s) ≤ decay ρ s.length / 4",
+      "sha256": "bf86c34b3204be32d3ecb7b211bdb7aeafdc46bfee1e9859a4263071a08c6698"
+    },
+    "BanditRLProof.LinearTree.off_gap": {
+      "header": "theorem off_gap :\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (k a : A),\n      s.length+1 < H → s.Nodup → k ∈ s → a ∉ s →\n      treeBackup ρ v k H s.length (some s) a ≤ -(3/4) * decay ρ (s.length+1) ∧\n        -(decay ρ (s.length+1))/2 ≤ treeScore ρ v k (some s,a) ∧\n        treeBackup ρ v k H s.length (some s) a < treeScore ρ v k (some s,a)",
+      "sha256": "ea15009ce6bb1d974fcc2b1ba4be9856d0f0a8dec9daefc87c532752d405628e"
+    },
+    "BanditRLProof.LinearTree.backup_failure": {
+      "header": "theorem backup_failure :\n  let s : List (Fin 2) := [0]\n  let q := treeScore (1/6) testPair 0\n  separated (1/6) testPair ∧ s.Nodup ∧ s.length+1 < 3 ∧\n    treeNext 0 (some s) 1 = some [1,0] ∧ treeBackup (1/6) testPair 0 3 1 (some s) 1 = -1/4 ∧\n    q (some s,1) = 1/9",
+      "sha256": "a734e87cfd0148d45ccc38d965e8c0d07573cf89225ec9ce097e39aa67738fd2"
+    },
+    "BanditRLProof.LinearTree.live_value": {
+      "header": "theorem live_value {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} {ρ : ℝ} {v : A → Fin d → ℝ}\n    (hv : separated ρ v) (h : ℕ) (k : A) (s : Option (List A)) (hs : live k h s) :\n    envelope (treeScore ρ v k) s = treeScore ρ v k (s,k)",
+      "sha256": "3be38e0f3a32ff63800f95c9df6e3baf7a5c418d1615b09338afb1eb8de1b656"
+    },
+    "BanditRLProof.LinearTree.live_next": {
+      "header": "theorem live_next {A : Type*} [DecidableEq A] (h : ℕ) (k a : A) (s : Option (List A))\n    (hs : live k h s) : live k (h+1) (treeNext k s a)",
+      "sha256": "f413790df221b9a1dbf789f61ff675874237bbebb93a24d0d6bbcef3b5c017a6"
+    },
+    "BanditRLProof.LinearTree.live_backup": {
+      "header": "theorem live_backup :\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → live k h s →\n      live k (h+1) (treeNext k s a) ∧\n        treeScore ρ v k (s,a) = treeBackup ρ v k H h s a ∧\n        envelope (treeScore ρ v k) s = treeScore ρ v k (s,k)",
+      "sha256": "62619bf5c735c3fa568faa85988ae1c6a9b162d80ae3d40b8e319258f40b0c93"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TreeBackup.lean": "bfcd3d7acb9a4bbadf5685088ff2cbf41a4765389e1fcdf17cc35462f2dd9266"
+  },
+  "blind_packet_sha256": "58e79334fbce93c6d6a48d83487aedada7b8c96a56608f9d2ff272894df470fc",
+  "packet_digests": [
+    "58e79334fbce93c6d6a48d83487aedada7b8c96a56608f9d2ff272894df470fc"
+  ],
+  "reviewed_statement": "def treeNext {A : Type*} [DecidableEq A] (k : A)\n    (s : Option (List A)) (a : A) : Option (List A) :=\n  match s with\n  | none => none\n  | some l => if a ∈ l ∨ a = k then none else some (a :: l)\n\ndef treeMean {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (k : A) (H h : ℕ) (s : Option (List A)) (a : A) : ℝ :=\n  if h+1 = H ∨ treeNext k s a = none then treeScore ρ v k (s,a) else -decay ρ (h+1)\n\ndef treeBackup {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (k : A) (H h : ℕ) (s : Option (List A)) (a : A) : ℝ :=\n  treeMean ρ v k H h s a +\n    if h+1 = H then 0 else envelope (treeScore ρ v k) (treeNext k s a)\n\ndef live {A : Type*} (k : A) (h : ℕ) (s : Option (List A)) : Prop :=\n  match s with\n  | none => True\n  | some l => l.length = h ∧ l.Nodup ∧ k ∉ l\n\ndef repeatTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (k : A),\n      s.length < H → s.Nodup → k ∈ s →\n      treeScore ρ v k (some s,k) = 0 ∧ treeScore ρ v k (some s,k) < decay ρ s.length / 2\n\ndef offTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (k a : A),\n      s.length+1 < H → s.Nodup → k ∈ s → a ∉ s →\n      treeBackup ρ v k H s.length (some s) a ≤ -(3/4) * decay ρ (s.length+1) ∧\n        -(decay ρ (s.length+1))/2 ≤ treeScore ρ v k (some s,a) ∧\n        treeBackup ρ v k H s.length (some s) a < treeScore ρ v k (some s,a)\n\ndef witnessTarget : Prop :=\n  let s : List (Fin 2) := [0]\n  let q := treeScore (1/6) testPair 0\n  separated (1/6) testPair ∧ s.Nodup ∧ s.length+1 < 3 ∧\n    treeNext 0 (some s) 1 = some [1,0] ∧ treeBackup (1/6) testPair 0 3 1 (some s) 1 = -1/4 ∧\n    q (some s,1) = 1/9\n\ndef liveTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Finite A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H h : ℕ) (k : A) (s : Option (List A)) (a : A),\n      h < H → live k h s →\n      live k (h+1) (treeNext k s a) ∧\n        treeScore ρ v k (s,a) = treeBackup ρ v k H h s a ∧\n        envelope (treeScore ρ v k) s = treeScore ρ v k (s,k)",
+  "correspondence": "All-state B.4 fails for the displayed construction. The candidate Bellman equality and greedy maximum hold on the restricted domain. No full-domain realization, global optimal table or sample lower bound is asserted."
+}

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.10) and Remark 7.27 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Work in a finite dimensional real Euclidean space. Choose a feasible point and a global supporting slope of a proper loss. Test a symmetric positive semidefinite matrix against every feasible comparison point.",
+    "Define a model q as the linear score plus half the squared size of the displacement from x. Its additive constant has no effect on a difference."
+  ],
+  "representation": [
+    "For the real differences, properness and existence of global supports at every feasible point guarantee finite values. No invertibility of the local matrix is assumed.",
+    "The comparison point enters only after the choice of the matrix."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.semidefinite_square": {
+      "header": "theorem semidefinite_square {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef) (x : EuclideanSpace ℝ ι) :\n    matrixNorm A x ^ 2 = x.ofLp ⬝ᵥ A.mulVec x",
+      "sha256": "b63c849c037fe6df51bea46b242533fa93f2dd5ff8d9acbcfc20ae886e71875c"
+    },
+    "BanditRL.OnlineLearning.Leader.semidefinite_reverse": {
+      "header": "theorem semidefinite_reverse {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (x y : EuclideanSpace ℝ ι) :\n    matrixNorm A (x-y) = matrixNorm A (y-x)",
+      "sha256": "0103ef29af8d566aaefd17d8cacc424fbc084bfb0fd624c261f988ed81ad5744"
+    },
+    "BanditRL.OnlineLearning.Leader.equation_7_10": {
+      "header": "theorem equation_7_10 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    (hf : SourceProper f) (hs : ∀ y ∈ V, (SourceSubdifferential f y).Nonempty)\n    (x g : EuclideanSpace ℝ ι) (A : Matrix ι ι ℝ) :\n    matrixLower V f x g A ↔\n      x ∈ V ∧ g ∈ SourceSubdifferential f x ∧ A.PosSemidef ∧ ∀ y ∈ V,\n      (f x).toReal - (f y).toReal ≤ matrixModel A x g x - matrixModel A x g y",
+      "sha256": "bd9d13605db246d506cf9f89f7a2958e2a8a4a58df40d421070c6e9388ff8d89"
+    },
+    "BanditRL.OnlineLearning.Leader.zero_local_matrix": {
+      "header": "theorem zero_local_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    (x g : EuclideanSpace ℝ ι) (hx : x ∈ V) (hg : g ∈ SourceSubdifferential f x) :\n    matrixLower V f x g 0",
+      "sha256": "02f5abe05063b7973acab0b926180aa53357b78c85f3890f26f6a133fdb49f93"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLocalMatrix.lean": "ea8ea4917e1278031769e992f166dc685c5e36237eca255efd599235fce3fc1e"
+  },
+  "blind_packet_sha256": "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65",
+  "packet_digests": [
+    "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65"
+  ],
+  "reviewed_statement": "theorem semidefinite_square {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef) (x : EuclideanSpace ℝ ι) :\n    matrixNorm A x ^ 2 = x.ofLp ⬝ᵥ A.mulVec x\n\ntheorem semidefinite_reverse {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (x y : EuclideanSpace ℝ ι) :\n    matrixNorm A (x-y) = matrixNorm A (y-x)\n\ntheorem equation_7_10 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    (hf : SourceProper f) (hs : ∀ y ∈ V, (SourceSubdifferential f y).Nonempty)\n    (x g : EuclideanSpace ℝ ι) (A : Matrix ι ι ℝ) :\n    matrixLower V f x g A ↔\n      x ∈ V ∧ g ∈ SourceSubdifferential f x ∧ A.PosSemidef ∧ ∀ y ∈ V,\n      (f x).toReal - (f y).toReal ≤ matrixModel A x g x - matrixModel A x g y\n\ntheorem zero_local_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (V : Set (EuclideanSpace ℝ ι)) (f : EuclideanSpace ℝ ι → EReal)\n    (x g : EuclideanSpace ℝ ι) (hx : x ∈ V) (hg : g ∈ SourceSubdifferential f x) :\n    matrixLower V f x g 0",
+  "correspondence": "The zero matrix always works for a valid supporting slope. Existence of a matrix alone implies no positive curvature."
+}

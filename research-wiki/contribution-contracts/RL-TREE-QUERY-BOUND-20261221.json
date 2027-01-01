@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TREE-QUERY-BOUND-20261221",
+  "route": "reinforcement-learning/appendix-b/tree-query-bound",
+  "frontier_cell": "rl-tree-query-bound",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, a fixed-budget identification bound for the adjusted model, printed p. 205 / PDF p. 217",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+  },
+  "target": "Verify the reply model and prove an explicit finite budget requirement for uniform identification on the repaired family.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TreeQueryBound.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.LinearTree.model_reply",
+    "BanditRLProof.LinearTree.tree_total",
+    "BanditRLProof.LinearTree.budget_arithmetic",
+    "BanditRLProof.LinearTree.tree_budget"
+  ],
+  "source_assumptions": [
+    "Finite discrete actions, discrete path states, legal date and history pairs, and the adjusted mean model.",
+    "The sum and budget bounds require separated unit directions, measurable queries, a common rule and initial law, and a positive cutoff at most H.",
+    "For the budget assume at least twenty actions and at least two to the cutoff, with success at least one tenth on every key."
+  ],
+  "representation": [
+    "Encode all matching histories, including unreachable lists and the absorbing state, into a finite domain.",
+    "Return the exact next state and a scalar with the adjusted expectation and independent unit normal noise. The final output is a single guess."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the adjusted finite MDP, the exposed set bound and the independent adaptive comparison."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.LinearTree.adjustedMDP",
+      "BanditRLProof.LinearTree.outside_exposed",
+      "BanditRLProof.LinearTree.referenceMean",
+      "BanditRLProof.LinearTree.referenceNext",
+      "BanditRLProof.LowerBounds.seeded_sum"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.LinearTree.model_reply",
+      "BanditRLProof.LinearTree.tree_total",
+      "BanditRLProof.LinearTree.budget_arithmetic",
+      "BanditRLProof.LinearTree.tree_budget",
+      "BanditRLProof.LinearTree.LayerQuery",
+      "BanditRLProof.LinearTree.nextReply",
+      "BanditRLProof.LinearTree.meanReply"
+    ],
+    "known_consumers": [
+      "BanditRLProof.LinearTree.tree_budget",
+      "Tests.TreeQueryBoundCanary.small_budget",
+      "Tests.TreeQueryBoundCanary.visible_stop"
+    ],
+    "planned_consumers": [
+      "Prove the separated packing and a measurable reduction from successful policy outputs to a single action guess."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Require uniform success over the family and retain a conservative numerical constant. Preserve the distinction between the repaired family and the printed construction."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-tree-query-bound",
+    "blind_decoder": "Independent neutral_b recovered the point-mass link, mean identity, adaptive sum, action count requirements and fixed-query success implication. Packet SHA256 values 4296b838e3999aebcef9d349350de3f991f5dcd637599ad9c6bcf6fb48adec68",
+    "source_reviewer": "Independent rl_source accepted the bound with constant forty and confirmed that the vector family and the policy decoder remain separate.",
+    "remaining_semantic_delta": "Encode all matching histories, including unreachable lists and the absorbing state, into a finite domain. Return the exact next state and a scalar with the adjusted expectation and independent unit normal noise. The final output is a single guess."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The public query subtype rules out inconsistent dates while admitting all listed states. The comparison uses the deterministic transition signal even at the final date.",
+    "focus_targets": [
+      "BanditRLProof.LinearTree.model_reply",
+      "BanditRLProof.LinearTree.tree_total",
+      "BanditRLProof.LinearTree.budget_arithmetic",
+      "BanditRLProof.LinearTree.tree_budget"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How many calls does identification require?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This proves a finite identification bound for the adjusted means. It does not certify the original policy-learning theorem, packing or stronger intermediate rate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TreeQueryBound",
+      "python -B -m unittest tools.test_book_registry",
+      "Contrapositive, a concrete sixteen-step cutoff, a visible final hit and the terminal input."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TreeQueryBound.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-tree-query-bound:4296b838e3999aebcef9d349350de3f991f5dcd637599ad9c6bcf6fb48adec68"
+      ],
+      "expected_information_gain": "Verify the reply model and prove an explicit finite budget requirement for uniform identification on the repaired family.",
+      "shared_verified_context_digest": "4296b838e3999aebcef9d349350de3f991f5dcd637599ad9c6bcf6fb48adec68"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Link each query to the model transition and expected reward.",
+      "selection_reason": "Require uniform success over the family and retain a conservative numerical constant. Preserve the distinction between the repaired family and the printed construction."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem B.1"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.LinearTree.model_reply",
+        "BanditRLProof.LinearTree.tree_total",
+        "BanditRLProof.LinearTree.budget_arithmetic",
+        "BanditRLProof.LinearTree.tree_budget"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

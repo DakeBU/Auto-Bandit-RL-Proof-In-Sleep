@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-BERNSTEIN-SUM-20261222",
+  "route": "reinforcement-learning/appendix-a/bernstein-sum",
+  "frontier_cell": "rl-bernstein-sum",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.6, concentration of a centered average, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "target": "Obtain the one-sided exponential bound when the second-moment budget is positive.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/BernsteinSum.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.ScalarConcentration.third_choice",
+    "BanditRLProof.RL.ScalarConcentration.bernstein_sum"
+  ],
+  "source_assumptions": [
+    "Use n independent measurable real observations of mean zero, each bounded in magnitude by b almost surely and with second moment at most a common positive v.",
+    "Nonnegative b, positive v and positive e.",
+    "Joint independence, zero means, common absolute bound and a positive upper bound on each second moment."
+  ],
+  "representation": [
+    "This step assumes positive v. The source statement for a general common mean follows by centering and an explicit argument at zero variance.",
+    "Use centered variables with joint independence and a positive common second-moment cap."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the finite-law RL Bernstein direction estimates, the Exp3 scalar bound, UCBVI bounds and Mathlib variance, exponential series and moment estimates. Use the product identity for independent moment generating functions on the original probability space."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.bernstein_moment",
+      "ProbabilityTheory.iIndepFun.mgf_sum",
+      "ProbabilityTheory.iIndepFun.integrable_exp_mul_sum",
+      "ProbabilityTheory.measure_ge_le_exp_mul_mgf",
+      "Finset.prod_le_prod"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.third_choice",
+      "BanditRLProof.RL.ScalarConcentration.bernstein_sum"
+    ],
+    "known_consumers": [
+      "Tests.BernsteinSumCanary.tilt_above_two",
+      "Tests.BernsteinSumCanary.three_centered",
+      "BanditRLProof.RL.ScalarConcentration.bernstein_upper"
+    ],
+    "planned_consumers": [
+      "Apply to the variables obtained by subtracting the common mean."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Choose the positive parameter e divided by v plus be over three. Its product with b is strictly below three when v is positive."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-bernstein-sum",
+    "blind_decoder": "Independent neutral_o reconstructed AS36 without the source or implementation. For independent centered bounded observations with a positive common second-moment budget the upper event for the mean has exponent minus n times threshold squared divided by twice v plus two thirds b times threshold. Packet SHA256 values 4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532",
+    "source_reviewer": "Independent dual_source compared the June 27, 2026 draft p. 190 with the packet and reconstruction. Accepted with the positive budget restricted to this supporting statement.",
+    "remaining_semantic_delta": "This step assumes positive v. The source statement for a general common mean follows by centering and an explicit argument at zero variance. Use centered variables with joint independence and a positive common second-moment cap."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The scalar argument uses the same probability space throughout and makes no reduction between learning models.",
+    "focus_targets": [
+      "BanditRLProof.RL.ScalarConcentration.third_choice",
+      "BanditRLProof.RL.ScalarConcentration.bernstein_sum"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Choose the exponential parameter",
+    "banditrlwiki": "no-change-with-reason: the scalar estimates reuse concentration bounds on the original probability space without a change of learning model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The variance-zero case is discharged separately in the source-level result.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.BernsteinSum",
+      "python -B -m unittest tools.test_book_registry",
+      "Check an admissible tilt above two and the upper probability for three variables."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/BernsteinSum.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-bernstein-sum:4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532"
+      ],
+      "expected_information_gain": "Obtain the one-sided exponential bound when the second-moment budget is positive.",
+      "shared_verified_context_digest": "4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The denominator is positive.",
+      "selection_reason": "Choose the positive parameter e divided by v plus be over three. Its product with b is strictly below three when v is positive."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma A.6, concentration of a centered average",
+        "The size of the radius in Lemma A.6"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.ScalarConcentration.third_choice",
+        "BanditRLProof.RL.ScalarConcentration.bernstein_sum"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

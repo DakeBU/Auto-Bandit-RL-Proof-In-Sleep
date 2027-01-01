@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1.2, unnumbered consequence after Theorem 3.10, printed p. 29 / PDF p. 41",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=41"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The first T decisions lie in a convex domain. Their population risk is convex on that domain.",
+    "The horizon is positive. The measurable construction uses a normed real space with a second countable topology and its Borel measurable structure."
+  ],
+  "representation": [
+    "The deterministic comparison uses a real vector space. The measurable construction uses a second countable normed space with the Borel measurable structure. The feasible set may be open.",
+    "The feasible set carries the trace sigma algebra. The pathwise Jensen step needs only a real vector space."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.decision_jensen": {
+      "header": "theorem decision_jensen {E : Type*} [AddCommGroup E] [Module ℝ E]\n    (V : Set E) (F : E → ℝ) (hc : ConvexOn ℝ V F)\n    (xs : ℕ → E) (T : ℕ) (hT : 0 < T) (hx : ∀ t < T, xs t ∈ V) :\n    let a := (T : ℝ)⁻¹ • ∑ t ∈ range T, xs t\n    a ∈ V ∧ F a ≤ (∑ t ∈ range T, F (xs t)) / (T : ℝ)",
+      "sha256": "8309684e1aa3a5c0b13da5661f5fe71734ab9526dd3c280d2dd7e856b60dad3f"
+    },
+    "BanditRL.OnlineRisk.decision_average": {
+      "header": "theorem decision_average {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n    (V : Set E) (hc : Convex ℝ V)\n    (X : ℕ → Ω → V) (T : ℕ) (hT : 0 < T)\n    (hx : ∀ t < T, Measurable (X t)) :\n    ∃ A : Ω → V, Measurable A ∧ (∀ ω, (A ω : E) = (T : ℝ)⁻¹ • ∑ t ∈ range T, (X t ω : E))",
+      "sha256": "bce46bb3de0753fb4aedb61318cf8b6ba44a6fca181187bcb5e0ca0236cbeb63"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDecisionAverage.lean": "f8d946becbc95f7c22e1db87c3f39a7329102d161657e22d4d0c2dc36408bd58"
+  },
+  "blind_packet_sha256": "69bd001266385572db77f6a451aa12f5c8c764a3e576d8d6ac3f00f497b0610f",
+  "packet_digests": [
+    "69bd001266385572db77f6a451aa12f5c8c764a3e576d8d6ac3f00f497b0610f"
+  ],
+  "reviewed_statement": "theorem decision_jensen {E : Type*} [AddCommGroup E] [Module ℝ E]\n    (V : Set E) (F : E → ℝ) (hc : ConvexOn ℝ V F)\n    (xs : ℕ → E) (T : ℕ) (hT : 0 < T) (hx : ∀ t < T, xs t ∈ V) :\n    let a := (T : ℝ)⁻¹ • ∑ t ∈ range T, xs t\n    a ∈ V ∧ F a ≤ (∑ t ∈ range T, F (xs t)) / (T : ℝ)\n\ntheorem decision_average {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n    (V : Set E) (hc : Convex ℝ V)\n    (X : ℕ → Ω → V) (T : ℕ) (hT : 0 < T)\n    (hx : ∀ t < T, Measurable (X t)) :\n    ∃ A : Ω → V, Measurable A ∧ (∀ ω, (A ω : E) = (T : ℝ)⁻¹ • ∑ t ∈ range T, (X t ω : E))",
+  "correspondence": "Unnumbered Jensen statement on page 29 with feasibility and a measurable version for random predictions. A finite prefix suffices."
+}

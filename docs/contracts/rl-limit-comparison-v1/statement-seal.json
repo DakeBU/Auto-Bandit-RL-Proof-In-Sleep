@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Optimality in the proof of Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+    "Finite state and action spaces allow finite sums at the limit."
+  ],
+  "representation": [
+    "The sign of every limiting advantage is a premise here. Its proof for gradient updates uses the row dynamics.",
+    "The benchmark is the existing supremum over randomized history-dependent policies."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.limiting_difference": {
+      "header": "theorem limiting_difference {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : ℕ → Kernel S A) [∀ t, IsMarkovKernel (π t)]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (v : S → ℝ) (hv : ∀ s, Tendsto (fun t => stateValue P (π t) r γ s) atTop (𝓝 (v s)))\n    (b : S × A → ℝ) (hb : ∀ x, Tendsto (fun t => advantage P r γ (π t) x) atTop (𝓝 (b x)))\n    (σ : Kernel S A) [IsMarkovKernel σ] (s : S) :\n    stateValue P σ r γ s - v s =\n      (∑ x, planMass P γ (Measure.dirac s) σ x * b x) / (1-γ)",
+      "sha256": "f23b4c2cbc7ac647a57702d5e31a170e809ecd201e23c9cd7ff5cf1a1afb4773"
+    },
+    "BanditRLProof.PolicyGradient.limiting_optimality": {
+      "header": "theorem limiting_optimality {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : ℕ → Kernel S A) [∀ t, IsMarkovKernel (π t)]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (v : S → ℝ) (hv : ∀ s, Tendsto (fun t => stateValue P (π t) r γ s) atTop (𝓝 (v s)))\n    (b : S × A → ℝ) (hb : ∀ x, Tendsto (fun t => advantage P r γ (π t) x) atTop (𝓝 (b x)))\n    (hn : ∀ x, b x ≤ 0) :\n    v = topV P r γ",
+      "sha256": "5f3ebe1026af2f33fe80bb86077283e2921701680fc25bbf38cd9a90edee344a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LimitComparison.lean": "5be3dbb9af84fb6e736b5d0c58cb3be6f8b82a8196cd61d0e9dac466751b66ff"
+  },
+  "blind_packet_sha256": "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047",
+  "packet_digests": [
+    "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047"
+  ],
+  "reviewed_statement": "theorem limiting_difference {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : ℕ → Kernel S A) [∀ t, IsMarkovKernel (π t)]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (v : S → ℝ) (hv : ∀ s, Tendsto (fun t => stateValue P (π t) r γ s) atTop (𝓝 (v s)))\n    (b : S × A → ℝ) (hb : ∀ x, Tendsto (fun t => advantage P r γ (π t) x) atTop (𝓝 (b x)))\n    (σ : Kernel S A) [IsMarkovKernel σ] (s : S) :\n    stateValue P σ r γ s - v s =\n      (∑ x, planMass P γ (Measure.dirac s) σ x * b x) / (1-γ)\n\ntheorem limiting_optimality {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : ℕ → Kernel S A) [∀ t, IsMarkovKernel (π t)]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (v : S → ℝ) (hv : ∀ s, Tendsto (fun t => stateValue P (π t) r γ s) atTop (𝓝 (v s)))\n    (b : S × A → ℝ) (hb : ∀ x, Tendsto (fun t => advantage P r γ (π t) x) atTop (𝓝 (b x)))\n    (hn : ∀ x, b x ≤ 0) :\n    v = topV P r γ",
+  "correspondence": "No convergence of policies or parameters is assumed."
+}

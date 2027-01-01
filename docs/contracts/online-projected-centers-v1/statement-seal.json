@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Uniform and linear prediction averages, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+    "The two algebraic identities apply to arbitrary point sequences. The risk result uses the stipulated sampling law."
+  ],
+  "representation": [
+    "For one round the uniform bound is G squared divided by twice the curvature. An asymptotic expression containing only log T would vanish at this horizon.",
+    "Formal index zero represents the first point. Normalization uses the first T indices."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.uniform_center": {
+      "header": "theorem uniform_center {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (T : ℕ) (X : ℕ → E) :\n    (range T).centerMass (fun _ => (1:ℝ)) X = (T:ℝ)⁻¹ • (∑ t ∈ range T, X t)",
+      "sha256": "4e946399d6d611f9eec95d861ea4aa98993887b31fee8db2abe2aea24c2be633"
+    },
+    "BanditRL.OnlineTraining.weighted_center": {
+      "header": "theorem weighted_center {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (T : ℕ) (X : ℕ → E) :\n    (range T).centerMass indexWeight X =\n      ((2:ℝ) / ((T:ℝ)*((T:ℝ)+1))) • (∑ t ∈ range T, ((t:ℝ)+1) • X t)",
+      "sha256": "5343822eeb29f8e8db15e6743eb5119a7bfdc78d106b9178ed0113ed699e7b34"
+    },
+    "BanditRL.OnlineTraining.uniform_expected": {
+      "header": "theorem uniform_expected {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f (fun _ => 1) (fun t => 1 / (μ * ((t:ℝ)+1))) x₁ p T u ≤\n      G^2 * (1 + Real.log T) / (2*μ*T)",
+      "sha256": "0461be5a63294f4360b47b38064c103795fa92c0fd9fc7c0c8f898e205248749"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProjectedCenters.lean": "df2413886fe39ccee0c64cf70df683430c043fbfadd7c6f74118fe92af07c6d1"
+  },
+  "blind_packet_sha256": "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f",
+  "packet_digests": [
+    "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f"
+  ],
+  "reviewed_statement": "theorem uniform_center {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (T : ℕ) (X : ℕ → E) :\n    (range T).centerMass (fun _ => (1:ℝ)) X = (T:ℝ)⁻¹ • (∑ t ∈ range T, X t)\n\ntheorem weighted_center {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (T : ℕ) (X : ℕ → E) :\n    (range T).centerMass indexWeight X =\n      ((2:ℝ) / ((T:ℝ)*((T:ℝ)+1))) • (∑ t ∈ range T, ((t:ℝ)+1) • X t)\n\ntheorem uniform_expected {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f (fun _ => 1) (fun t => 1 / (μ * ((t:ℝ)+1))) x₁ p T u ≤\n      G^2 * (1 + Real.log T) / (2*μ*T)",
+  "correspondence": "A different step schedule can change the whole sequence."
+}

@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, a bounded-test alternative for the Gaussian observation in Step 4, printed p. 205 / PDF p. 217",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Two nonnegative integrable densities of mass one on a common measure space.",
+    "The test is measurable with values in the unit interval. For the normal identities both variances equal one."
+  ],
+  "representation": [
+    "Use explicit density functions and the Lebesgue integral for the Gaussian specialization.",
+    "The integral of the absolute density difference is twice the conventional total variation distance."
+  ],
+  "signatures": {
+    "BanditRLProof.LowerBounds.density_contrast": {
+      "header": "theorem density_contrast :\n  ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X) (p q : X → ℝ),\n    Integrable p μ → Integrable q μ → (∀ x, 0 ≤ p x) → (∀ x, 0 ≤ q x) →\n    (∫ x, p x ∂μ) = 1 → (∫ x, q x ∂μ) = 1 →\n    (∫ x, |p x - q x| ∂μ)^2 ≤ 4 * (1 - affinity μ p q ^ 2)",
+      "sha256": "fa763223e13094d0619937e749b4cd11c8836f42fc0a5f28c9729878d1d18b8f"
+    },
+    "BanditRLProof.LowerBounds.midpoint_product": {
+      "header": "theorem midpoint_product (r t x : ℝ) :\n    Real.sqrt (gaussianPDFReal r 1 x * gaussianPDFReal t 1 x) =\n      Real.exp (-((r-t)^2)/8) * gaussianPDFReal ((r+t)/2) 1 x",
+      "sha256": "16d8b361d2bb538eb5320550e2e3f6ea7dd16e181f5f4a055a04a86b96a955d8"
+    },
+    "BanditRLProof.LowerBounds.unit_affinity": {
+      "header": "theorem unit_affinity :\n  ∀ (r t : ℝ), affinity volume (gaussianPDFReal r 1) (gaussianPDFReal t 1) =\n    Real.exp (-((r-t)^2)/8)",
+      "sha256": "98244a857baf9dc0acf7bc7dc7bfdf4a3fa8067cb4fa263496a4b2a0dde9bfa6"
+    },
+    "BanditRLProof.LowerBounds.bounded_contrast": {
+      "header": "theorem bounded_contrast :\n  ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X) (p q f : X → ℝ),\n    Integrable p μ → Integrable q μ → (∀ x, 0 ≤ p x) → (∀ x, 0 ≤ q x) →\n    (∫ x, p x ∂μ) = 1 → (∫ x, q x ∂μ) = 1 →\n    Measurable f → (∀ x, f x ∈ Set.Icc (0:ℝ) 1) →\n    ((∫ x, p x * f x ∂μ) - ∫ x, q x * f x ∂μ)^2 ≤ 1 - affinity μ p q ^ 2",
+      "sha256": "35d594a5d0926d4ec33add922d6bf7e574f32660a6668478fcc36a7d9b85e90d"
+    },
+    "BanditRLProof.LowerBounds.unit_test": {
+      "header": "theorem unit_test :\n  ∀ (r t : ℝ) (f : ℝ → ℝ), Measurable f → (∀ x, f x ∈ Set.Icc (0:ℝ) 1) →\n    |(∫ x, f x ∂gaussianReal r 1) - ∫ x, f x ∂gaussianReal t 1| ≤ |r-t| / 2",
+      "sha256": "cff08ef280a140da1bcacf4ba517d20cf363dbcf12d1a324c94f948d88e4af1f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/LowerBounds/GaussianTest.lean": "c152694f4cf79b0a0017d88434c0a7f1d000446cb8921a1b2a995b06efd0cb4f"
+  },
+  "blind_packet_sha256": "4ae3f42daf15794a4dc39d8ff2abb222a75cd972866257cc6eb0c3d013874185",
+  "packet_digests": [
+    "4ae3f42daf15794a4dc39d8ff2abb222a75cd972866257cc6eb0c3d013874185"
+  ],
+  "reviewed_statement": "def affinity {X : Type*} [MeasurableSpace X] (μ : Measure X) (p q : X → ℝ) :=\n  ∫ x, Real.sqrt (p x * q x) ∂μ\n\ndef contrastTarget : Prop :=\n  ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X) (p q : X → ℝ),\n    Integrable p μ → Integrable q μ → (∀ x, 0 ≤ p x) → (∀ x, 0 ≤ q x) →\n    (∫ x, p x ∂μ) = 1 → (∫ x, q x ∂μ) = 1 →\n    (∫ x, |p x - q x| ∂μ)^2 ≤ 4 * (1 - affinity μ p q ^ 2)\n\ndef testTarget : Prop :=\n  ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X) (p q f : X → ℝ),\n    Integrable p μ → Integrable q μ → (∀ x, 0 ≤ p x) → (∀ x, 0 ≤ q x) →\n    (∫ x, p x ∂μ) = 1 → (∫ x, q x ∂μ) = 1 →\n    Measurable f → (∀ x, f x ∈ Set.Icc (0:ℝ) 1) →\n    ((∫ x, p x * f x ∂μ) - ∫ x, q x * f x ∂μ)^2 ≤ 1 - affinity μ p q ^ 2\n\ndef normalTarget : Prop :=\n  ∀ (r t : ℝ), affinity volume (gaussianPDFReal r 1) (gaussianPDFReal t 1) =\n    Real.exp (-((r-t)^2)/8)\n\ndef smoothTarget : Prop :=\n  ∀ (r t : ℝ) (f : ℝ → ℝ), Measurable f → (∀ x, f x ∈ Set.Icc (0:ℝ) 1) →\n    |(∫ x, f x ∂gaussianReal r 1) - ∫ x, f x ∂gaussianReal t 1| ≤ |r-t| / 2",
+  "correspondence": "Single-call scalar comparison for a separate argument. No comparison conditional on future events and no KL chain rule are asserted."
+}

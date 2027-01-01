@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TABLE-ASCENT-20261227",
+  "route": "reinforcement-learning/chapter-10/table-ascent",
+  "frontier_cell": "rl-table-ascent",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 10.5, the call to Lemma 9.8, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "target": "Find an iterate before T with the requested gradient tolerance.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TableAscent.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.tabular_ascent_minimum",
+    "BanditRLProof.PolicyGradient.tabular_ascent_witness",
+    "BanditRLProof.PolicyGradient.tabular_ascent_threshold"
+  ],
+  "source_assumptions": [
+    "Assume the Euclidean version of the table objective is differentiable and its gradient is β-Lipschitz with β positive. Use the reciprocal step and a positive integer horizon T.",
+    "No concavity or optimizer is required."
+  ],
+  "representation": [
+    "The specialized barrier objective still needs its improvement bound and the stated smoothness assumption before this gives a value guarantee.",
+    "Use a finite minimum over the first T input points of the actual table recursion."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse tableMagnitude, logitUnit, tableGradient, gradientTrajectory and lemma_9_8. Express single-coordinate lines with EuclideanSpace.single and pull the objective back to the space indexed by pairs."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.lemma_9_8"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.tabular_ascent_minimum",
+      "BanditRLProof.PolicyGradient.tabular_ascent_witness",
+      "BanditRLProof.PolicyGradient.tabular_ascent_threshold"
+    ],
+    "known_consumers": [
+      "Tests.TableAscentCanary.bowl_smooth",
+      "Tests.TableAscentCanary.bowl_bound",
+      "Tests.TableAscentCanary.prefix_at_zero",
+      "Tests.TableAscentCanary.exact_cutoff",
+      "Tests.TableAscentCanary.better_next",
+      "Tests.TableAscentCanary.witness_four",
+      "Tests.TableAscentCanary.zero_gap"
+    ],
+    "planned_consumers": [
+      "Evaluate the gap at the uniform policy and substitute the barrier tolerance."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the deterministic calculation separate from the performance comparison."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-table-ascent",
+    "blind_decoder": "Independent neutral_o reconstructed both transformations, exact equality of gradients, the true index range and the threshold with equality. Empty axes reduce to a zero-dimensional deterministic instance. Packet SHA256 values 5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e",
+    "source_reviewer": "Independent dual_source checked pp. 116 and 121–124 and both local recursions. The deterministic support is valid with no dimension factor. The barrier objective and its value guarantee remain separate.",
+    "remaining_semantic_delta": "The specialized barrier objective still needs its improvement bound and the stated smoothness assumption before this gives a value guarantee. Use a finite minimum over the first T input points of the actual table recursion."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The raw table space and the Euclidean parameter space use different norms. A gradient estimate needs an exact coordinate identity before it can control the tabular update.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.tabular_ascent_minimum",
+      "BanditRLProof.PolicyGradient.tabular_ascent_witness",
+      "BanditRLProof.PolicyGradient.tabular_ascent_threshold"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which iterate has a small gradient?",
+    "banditrlwiki": "no-change-with-reason: Lift the existing derivative table to Euclidean space before applying the smooth ascent guarantee. The minimum includes the initial point and excludes the terminal update.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A prefix witness alone does not imply that every later iterate meets the tolerance.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TableAscent",
+      "python -B -m unittest tools.test_book_registry",
+      "Test horizon one, exact threshold equality, the next update and zero initial gap."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TableAscent.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-table-ascent:5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e"
+      ],
+      "expected_information_gain": "Find an iterate before T with the requested gradient tolerance.",
+      "shared_verified_context_digest": "5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the converted trajectory, its true gradient and the identical objective range.",
+      "selection_reason": "Keep the deterministic calculation separate from the performance comparison."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Corollary 10.5, the call to Lemma 9.8",
+        "The parent ascent lemma",
+        "Smoothness in Corollary 10.5"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.tabular_ascent_minimum",
+        "BanditRLProof.PolicyGradient.tabular_ascent_witness",
+        "BanditRLProof.PolicyGradient.tabular_ascent_threshold"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

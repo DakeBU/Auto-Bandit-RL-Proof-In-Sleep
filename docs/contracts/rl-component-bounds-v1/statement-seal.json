@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.2, Lemma 2.5, printed p. 25 / PDF p. 37",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=37"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite discrete state and nonempty action sets. Common deterministic reward in [0,1] and discount in [0,1).",
+    "Two deterministic stationary selectors, each optimal in its respective model. Any tie choice is allowed."
+  ],
+  "representation": [
+    "Measurable singletons and decidable equality support kernels and finite matrices. Any second kernel includes the empirical realization.",
+    "State optimality suffices by optimal_pair. The optimal tables retain the suprema over history policies."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.optimal_pair": {
+      "header": "theorem optimal_pair [Nonempty A] (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (f : S → A)\n    (hf : stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ) :\n    evalQ P r γ f = topQ P r γ",
+      "sha256": "1a87bfcc87e0f8343905e74dfe9fb3c7c0e42fe9ceb6cb4cacbe8ce32f8d5aaa"
+    },
+    "BanditRLProof.DiscountedRL.shift_step": {
+      "header": "theorem shift_step (hγ : 0 ≤ γ) (hlt : γ < 1) (v : S → ℝ) (f : S → A) (x : S × A) :\n    propagatedShift P H γ v f x = γ * rowShift P H v x +\n      γ * ∫ s, propagatedShift P H γ v f (s,f s) ∂H x",
+      "sha256": "0c182f62cbf3dff2d02fde2119fa105474d3dac6f8b5ab85d386418033fe48bc"
+    },
+    "BanditRLProof.DiscountedRL.component_bounds": {
+      "header": "theorem component_bounds (r : S × A → ℝ) (γ : ℝ) :\n  Nonempty A → (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  ∀ f g : S → A,\n    stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ →\n    stateValue H (Kernel.deterministic g (measurable_of_countable g)) r γ = topV H r γ →\n    topQ P r γ - topQ H r γ ≤ propagatedShift P H γ (topV P r γ) f ∧\n    propagatedShift P H γ (topV P r γ) g ≤ topQ P r γ - topQ H r γ",
+      "sha256": "33ac22b8c7eff48c4f9ae2dcd8b85125072221925bcebd545d4af4f1ee070616"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ComponentBounds.lean": "cf41a02a36500b737d991ec0b2c22d67ede9a61944b3d9720c850b40f319110e"
+  },
+  "blind_packet_sha256": "f4ef126d5f0ec2478444df90563ed876b5825477b008e58065c6b7e41962766d",
+  "packet_digests": [
+    "f4ef126d5f0ec2478444df90563ed876b5825477b008e58065c6b7e41962766d"
+  ],
+  "reviewed_statement": "def compareTarget : Prop :=\n  Nonempty A → (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  ∀ f g : S → A,\n    stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ = topV P r γ →\n    stateValue H (Kernel.deterministic g (measurable_of_countable g)) r γ = topV H r γ →\n    topQ P r γ - topQ H r γ ≤ propagatedShift P H γ (topV P r γ) f ∧\n    propagatedShift P H γ (topV P r γ) g ≤ topQ P r γ - topQ H r γ",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The deterministic comparison and probabilistic guarantee have independently reviewed interfaces."
+}

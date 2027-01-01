@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.9, concatenating the two representations, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use two Euclidean vectors of length d in each row and each column.",
+    "Two equally sized blocks on each side.",
+    "Euclidean norm and real inner product."
+  ],
+  "representation": [
+    "The algebra holds also in dimension zero.",
+    "Use finite coordinate concatenation with the Euclidean norm. The dimension is the sum of the two input dimensions."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.blocks_inner": {
+      "header": "theorem blocks_inner {d : ℕ} (x y u v : EuclideanSpace ℝ (Fin d)) :\n    ⟪featureBlocks x y,featureBlocks u v⟫ = ⟪x,u⟫ + ⟪y,v⟫",
+      "sha256": "0adae1774bc5fe20a6c862c52835f4513d209c163c22e3fbc9375402bf9158b5"
+    },
+    "BanditRLProof.RL.BellmanRank.feature_blocks": {
+      "header": "theorem feature_blocks :\n  ∀ {d : ℕ} (x y u v : EuclideanSpace ℝ (Fin d)),\n    ⟪featureBlocks x y,featureBlocks u v⟫ = ⟪x,u⟫ + ⟪y,v⟫ ∧\n    ‖featureBlocks x y‖ ≤ ‖x‖ + ‖y‖",
+      "sha256": "a5678188c3c60ad81973de278dc4cba68da0c8f3de9488ff9a9b27ac92b3160e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FeatureBlocks.lean": "0f086aa5699ca52a4f288ba19e1d5c05bbdd3c2c665538e642ee3383cc5aecd9"
+  },
+  "blind_packet_sha256": "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee",
+  "packet_digests": [
+    "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee"
+  ],
+  "reviewed_statement": "def featureBlocks {d : ℕ} (u v : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin (d+d)) :=\n  WithLp.toLp 2 (Fin.append u.ofLp v.ofLp)\n\ndef featureBlocksTarget : Prop :=\n  ∀ {d : ℕ} (x y u v : EuclideanSpace ℝ (Fin d)),\n    ⟪featureBlocks x y,featureBlocks u v⟫ = ⟪x,u⟫ + ⟪y,v⟫ ∧\n    ‖featureBlocks x y‖ ≤ ‖x‖ + ‖y‖",
+  "correspondence": "No minimal dimension or independence of the blocks is asserted."
+}

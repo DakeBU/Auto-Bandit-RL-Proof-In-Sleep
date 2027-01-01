@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The scalar optimality condition in Example 7.24 on printed page 118, printed p. 118 / PDF p. 130",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=130"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Write F for the sum of a quadratic with curvature a, an absolute value weighted by b, and a linear term with coefficient theta. Take a supporting slope v of the absolute value at x.",
+    "Separate the algebraic remainder from the use of its sign."
+  ],
+  "representation": [
+    "The first algebraic estimate alone permits a negative quadratic coefficient. The minimum and uniqueness statements in this argument use positive curvature.",
+    "Use strict growth to transfer the certificate to any minimizer."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.abs_cost_growth": {
+      "header": "theorem abs_cost_growth {a b θ x v : ℝ} (hb : 0 ≤ b)\n    (hv : v ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) x)\n    (hz : a * x + b * v + θ = 0) (y : ℝ) :\n    absCost a b θ x + a / 2 * (y-x)^2 ≤ absCost a b θ y",
+      "sha256": "9fd126fdd3384e3a8e9244abaa7843f61f73e3f7e3fed1279393cb5bdf2e5a1f"
+    },
+    "BanditRL.OnlineLearning.Leader.threshold_growth": {
+      "header": "theorem threshold_growth {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (θ y : ℝ) :\n    let x := softThreshold a b θ\n    absCost a b θ x + a / 2 * (y-x)^2 ≤ absCost a b θ y",
+      "sha256": "3f3c150c4adc579602b35fe18238bde160d5b73aba7f63d3c2acd453a4eda542"
+    },
+    "BanditRL.OnlineLearning.Leader.threshold_characterization": {
+      "header": "theorem threshold_characterization {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (θ x : ℝ) :\n    (∀ y, absCost a b θ x ≤ absCost a b θ y) ↔ x = softThreshold a b θ",
+      "sha256": "4c488495bf32d58290ed678a57ac2ff5d63920ddd1463dd2969838bf17eea997"
+    },
+    "BanditRL.OnlineLearning.Leader.threshold_optimality": {
+      "header": "theorem threshold_optimality {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (θ x : ℝ) :\n    (∀ y, absCost a b θ x ≤ absCost a b θ y) ↔\n      ∃ v ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) x,\n        a * x + b * v + θ = 0",
+      "sha256": "6290584bd0d8e81a89d82efac5a257d791eb1d529e7f4002eeb7a9441909d3b9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineThresholdMinimum.lean": "1593faf6e8d1fa92c0143466f4f561f94a8fd7d36f619be576c072f7ed51f083"
+  },
+  "blind_packet_sha256": "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c",
+  "packet_digests": [
+    "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c"
+  ],
+  "reviewed_statement": "theorem abs_cost_growth {a b θ x v : ℝ} (hb : 0 ≤ b)\n    (hv : v ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) x)\n    (hz : a * x + b * v + θ = 0) (y : ℝ) :\n    absCost a b θ x + a / 2 * (y-x)^2 ≤ absCost a b θ y\n\ntheorem threshold_growth {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (θ y : ℝ) :\n    let x := softThreshold a b θ\n    absCost a b θ x + a / 2 * (y-x)^2 ≤ absCost a b θ y\n\ntheorem threshold_characterization {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (θ x : ℝ) :\n    (∀ y, absCost a b θ x ≤ absCost a b θ y) ↔ x = softThreshold a b θ\n\ntheorem threshold_optimality {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (θ x : ℝ) :\n    (∀ y, absCost a b θ x ≤ absCost a b θ y) ↔\n      ∃ v ∈ SourceSubdifferential (fun y : ℝ => ((|y| : ℝ) : EReal)) x,\n        a * x + b * v + θ = 0",
+  "correspondence": "A zero slope alone need not give a unique minimum without strict curvature."
+}

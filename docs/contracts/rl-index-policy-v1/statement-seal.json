@@ -1,0 +1,55 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.1.2, Algorithm 4 and the optimism step, printed p. 65 / PDF p. 77",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "K is positive for the recursive policy.",
+    "Each observation consumes the next reward of the selected arm.",
+    "At a decision after initialization and before T, every score error in its mean estimate is bounded by the corresponding radius for the conditional gap claim."
+  ],
+  "representation": [
+    "Zero-based arms and dates with earlier pulls only. The implementation retains the first maximizer. The specification permits all maximizing ties.",
+    "The recursion extends to all dates. If T is smaller than K, initialization extends beyond the budget. The statistical theorem requires T at least K.",
+    "One-step accuracy is a premise of the deterministic implication. The final probability theorem discharges it using observed confidence."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Exploration.run_counts": {
+      "header": "theorem run_counts :\n  ∀ {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K) (t : ℕ) (a : Fin K),\n    ucbState hK T δ ω t a = pullCount (ucbRun hK T δ ω) a t",
+      "sha256": "36097562df4d2f0bff74b92a910f7439d67dd2fd309dd290fb05abf1ecc49c50"
+    },
+    "BanditRLProof.RL.Exploration.index_prefix": {
+      "header": "theorem index_prefix {K : ℕ} (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K)\n    (x : ActionTrace (Fin K)) (t : ℕ) :\n    indexAt T δ ω x t = confidenceScore\n      (fun a => armPrefixEmpiricalMean a (pullCount x a t) ω)\n      (fun a => bookRadius (T*K) δ (pullCount x a t))",
+      "sha256": "d65c22a9ea9c67ded304688ebff582a3f1f9e9ef05f45f8f9cb3f178dc1cbf6b"
+    },
+    "BanditRLProof.RL.Exploration.initial_play": {
+      "header": "theorem initial_play {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K)\n    (a : Fin K) : ucbRun hK T δ ω a.val = a",
+      "sha256": "4245ec754d68e692d88c9a747581d7e3c901337883f489c72edc115a8bf1bc78"
+    },
+    "BanditRLProof.RL.Exploration.maximizing_play": {
+      "header": "theorem maximizing_play {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K)\n    {t : ℕ} (ht : K ≤ t) :\n    ucbRun hK T δ ω t = scoreArgmax hK (indexAt T δ ω (ucbRun hK T δ ω) t)",
+      "sha256": "729b07ded0b83fd4a079144a4e8a7b313d0b275a232554843f6bd31e6336b71d"
+    },
+    "BanditRLProof.RL.Exploration.run_policy": {
+      "header": "theorem run_policy :\n  ∀ {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K),\n    followsIndex T δ ω (ucbRun hK T δ ω)",
+      "sha256": "b763926211864409a0ae4575ad1461ba663a0fc8c98f0db8e827c92804d722c4"
+    },
+    "BanditRLProof.RL.Exploration.optimistic_gap": {
+      "header": "theorem optimistic_gap :\n  ∀ {K T : ℕ} {δ : ℝ} (ω : ArmRewardStream K) (x : ActionTrace (Fin K))\n    (μ : Fin K → ℝ), followsIndex T δ ω x →\n    ∀ t, K ≤ t → t < T →\n    (∀ a, |realEmpiricalMean x (rewardFromArmStream (fun _ => x) id ω) a t - μ a| ≤\n      bookRadius (T*K) δ (pullCount x a t)) →\n    realMeanGap μ (x t) ≤ 2 * bookRadius (T*K) δ (pullCount x (x t) t)",
+      "sha256": "72546c368fe9604f35121fbd9105ca510c55073a58b0ce590bc8ac341dc10fbf"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RLIndexPolicy.lean": "278827ebffadf226f4341a3f5b1da7f28da5f209670f111b77213c7b972a519c"
+  },
+  "blind_packet_sha256": "7b2a39f468296946d692a907d2fa1b74d591651a35152a49fbe45043929709ba",
+  "packet_digests": [
+    "7b2a39f468296946d692a907d2fa1b74d591651a35152a49fbe45043929709ba"
+  ],
+  "reviewed_statement": "def ucbStep {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K)\n    (t : ℕ) (N : Fin K → ℕ) : Fin K :=\n  if ht : t < K then ⟨t, ht⟩\n  else scoreArgmax hK (confidenceScore (fun a => armPrefixEmpiricalMean a (N a) ω)\n    (fun a => bookRadius (T*K) δ (N a)))\n\ndef ucbState {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K) :\n    ℕ → Fin K → ℕ\n  | 0 => fun _ => 0\n  | t+1 => fun a => ucbState hK T δ ω t a +\n      if ucbStep hK T δ ω t (ucbState hK T δ ω t) = a then 1 else 0\n\ndef ucbRun {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K)\n    (t : ℕ) : Fin K :=\n  ucbStep hK T δ ω t (ucbState hK T δ ω t)\n\ndef indexAt {K : ℕ} (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K)\n    (x : ActionTrace (Fin K)) (t : ℕ) :=\n  confidenceScore (fun a => realEmpiricalMean x (rewardFromArmStream (fun _ => x) id ω) a t)\n    (fun a => bookRadius (T*K) δ (pullCount x a t))\n\ndef followsIndex {K : ℕ} (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K)\n    (x : ActionTrace (Fin K)) : Prop :=\n  (∀ a : Fin K, x a.val = a) ∧\n    ∀ t, K ≤ t → t < T → ∀ a, indexAt T δ ω x t a ≤ indexAt T δ ω x t (x t)\n\ndef stateTarget : Prop :=\n  ∀ {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K) (t : ℕ) (a : Fin K),\n    ucbState hK T δ ω t a = pullCount (ucbRun hK T δ ω) a t\n\ndef policyTarget : Prop :=\n  ∀ {K : ℕ} (hK : 0 < K) (T : ℕ) (δ : ℝ) (ω : ArmRewardStream K),\n    followsIndex T δ ω (ucbRun hK T δ ω)\n\ndef optimismTarget : Prop :=\n  ∀ {K T : ℕ} {δ : ℝ} (ω : ArmRewardStream K) (x : ActionTrace (Fin K))\n    (μ : Fin K → ℝ), followsIndex T δ ω x →\n    ∀ t, K ≤ t → t < T →\n    (∀ a, |realEmpiricalMean x (rewardFromArmStream (fun _ => x) id ω) a t - μ a| ≤\n      bookRadius (T*K) δ (pullCount x a t)) →\n    realMeanGap μ (x t) ≤ 2 * bookRadius (T*K) δ (pullCount x (x t) t)",
+  "correspondence": "Algorithm 4 with a concrete tie rule. The deterministic gap inequality assumes one-step accuracy. No standalone measurability theorem or probability guarantee is attached here."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (8.3), the importance-weighted loss, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite horizon with a measurable score and a measurable maximizing action at each active date. The nonempty finite action set has measurable singletons.",
+    "A consistent score on a nonempty action space, at an active date.",
+    "Consistent score and measurable greedy policy with nonempty finite actions and measurable singletons."
+  ],
+  "representation": [
+    "A fixed measurable greedy choice is supplied. No tie-breaking procedure is constructed.",
+    "Use real multiplication of the signed residual by the real value of the finite density. Require consistency and a measurable maximizing policy."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.residual_measurable": {
+      "header": "theorem residual_measurable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Nonempty A] (M : Model S A) {H : ℕ} (h : ℕ) (hh : h < H)\n    {ρ : ℕ → S → A} {q : ℕ → S × A → ℝ} (hc : consistent H q ρ) :\n    Measurable (Function.uncurry (residual M H h q))",
+      "sha256": "bfb1ceb0f4e7736d6fcc41eb794ff84f5b5a8971ed16e29cb157fd4f6c6dff1c"
+    },
+    "BanditRLProof.RL.BellmanRank.importance_formula": {
+      "header": "theorem importance_formula :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] (M : Model S A) (H h : ℕ), h < H →\n    ∀ (ρ : ℕ → S → A) (q : ℕ → S × A → ℝ), consistent H q ρ →\n    Measurable (importanceLoss M H h ρ q) ∧\n    ∀ (s : S) (a : A) (y : S),\n    importanceLoss M H h ρ q ((s,a),y) =\n      Set.indicator {ρ h s} (fun _ => (1:ℝ)) a / (1 / (Fintype.card A : ℝ)) *\n        residual M H h q (s,a) y",
+      "sha256": "896d3d25f80f1e3894ccbfa9a286ae14806d767b4fb82163be68af3dc32739ca"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ImportanceResidual.lean": "d2eb7f1379dccc2234d93d5c6cfa0825230064c056e50912545ea52d222b3f42"
+  },
+  "blind_packet_sha256": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+  "packet_digests": [
+    "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+  ],
+  "reviewed_statement": "def importanceLoss {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Fintype A]\n    (M : Model S A) (H h : ℕ) (ρ : ℕ → S → A) (q : ℕ → S × A → ℝ)\n    (z : (S × A) × S) : ℝ :=\n  (propensityWeight h ρ z).toReal * residual M H h q z.1 z.2\n\ndef importanceTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] (M : Model S A) (H h : ℕ), h < H →\n    ∀ (ρ : ℕ → S → A) (q : ℕ → S × A → ℝ), consistent H q ρ →\n    Measurable (importanceLoss M H h ρ q) ∧\n    ∀ (s : S) (a : A) (y : S),\n    importanceLoss M H h ρ q ((s,a),y) =\n      Set.indicator {ρ h s} (fun _ => (1:ℝ)) a / (1 / (Fintype.card A : ℝ)) *\n        residual M H h q (s,a) y",
+  "correspondence": "Equation (8.3) with an explicit finite measurable action interface."
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CONDITIONAL-RETURN-20261226",
+  "route": "reinforcement-learning/chapter-9/conditional-return",
+  "frontier_cell": "rl-conditional-return",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, conditional return in the proof of Lemma 9.5, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "target": "Derive the almost sure conditional action-value identity on the stationary state-action trajectory from an arbitrary initial law.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ConditionalReturn.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.prefix_pay",
+    "BanditRLProof.PolicyGradient.conditional_pay",
+    "BanditRLProof.PolicyGradient.conditional_action_value"
+  ],
+  "source_assumptions": [
+    "A stationary policy samples an action after each state. Given a pair, the transition kernel samples the next state. Start from any initial state distribution.",
+    "Start from any probability. A smaller sigma algebra must still reveal the current point."
+  ],
+  "representation": [
+    "The stationary specialization has countable states, finite actions, measurable singletons, deterministic rewards in the unit interval and discount in [0,1).",
+    "The forced value uses a point mass even at unreachable pairs. Conditional equality is almost sure."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Searched the shared library and its memory for pathReturn. DiscountedPath supplies the trajectory law, DiscountedReturn the geometric bound, and DiscountedComparison the forced Bellman recursion. The reward split and conditional test at positive times require new arguments."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.residual_step",
+      "BanditRLProof.PolicyGradient.future_control",
+      "BanditRLProof.DiscountedRL.point_bounds",
+      "BanditRLProof.DiscountedRL.transition",
+      "BanditRLProof.DiscountedRL.choose",
+      "BanditRLProof.DiscountedRL.actionValue",
+      "MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.prefix_pay",
+      "BanditRLProof.PolicyGradient.conditional_pay",
+      "BanditRLProof.PolicyGradient.conditional_action_value"
+    ],
+    "known_consumers": [
+      "Tests.ConditionalReturnCanary.prefix_price",
+      "Tests.ConditionalReturnCanary.zero_mass",
+      "Tests.ConditionalReturnCanary.history_value",
+      "Tests.ConditionalReturnCanary.action_now"
+    ],
+    "planned_consumers": [
+      "Multiply by a measurable score of the observed pair and justify the outer discounted sum."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use all prefix events, then specialize to the information in the current pair. This treats null events without division."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-conditional-return",
+    "blind_decoder": "Independent neutral_o reconstructed all eight frozen statements and the seven underlying or shifted definitions, including the same event on both sides of the residual recursion and the almost sure interpretation. Packet SHA256 values 2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5",
+    "source_reviewer": "Independent dual_source compared the original pages, definitions and reconstruction. The assumptions for a countable chain and the finite action specialization are explicit. The present action is known in the conditional value calculation.",
+    "remaining_semantic_delta": "The stationary specialization has countable states, finite actions, measurable singletons, deterministic rewards in the unit interval and discount in [0,1). The forced value uses a point mass even at unreachable pairs. Conditional equality is almost sure."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The proof identifies a conditional expectation within one discounted trajectory model. No change of learning problem is used.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.prefix_pay",
+      "BanditRLProof.PolicyGradient.conditional_pay",
+      "BanditRLProof.PolicyGradient.conditional_action_value"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why is the conditional return the action value?",
+    "banditrlwiki": "no-change-with-reason: The new reader pages derive the conditional return used in Chapter 9. They do not resolve another setting or a frontier problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The conditional-value step on pages 113 and 114. The identities for differentiated objectives and infinite estimators remain separate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ConditionalReturn",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a known current point, a history event of zero probability, an alternating kernel and the immediate reward at discount zero."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ConditionalReturn.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-conditional-return:2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5"
+      ],
+      "expected_information_gain": "Derive the almost sure conditional action-value identity on the stationary state-action trajectory from an arbitrary initial law.",
+      "shared_verified_context_digest": "2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "On the same event the two future values are at most one over one minus the discount.",
+      "selection_reason": "Use all prefix events, then specialize to the information in the current pair. This treats null events without division."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, conditional return in the proof of Lemma 9.5",
+        "Trajectory distribution",
+        "Proof of Theorem 9.4"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.prefix_pay",
+        "BanditRLProof.PolicyGradient.conditional_pay",
+        "BanditRLProof.PolicyGradient.conditional_action_value"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

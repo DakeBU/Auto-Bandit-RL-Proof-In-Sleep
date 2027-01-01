@@ -1,0 +1,39 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Examples 3.2 and 3.3, printed p. 25 / PDF p. 37",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=37"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The training set consists of N indexed examples.",
+    "Samples are drawn uniformly and independently with replacement.",
+    "The learner starts at zero and predicts before the new observation."
+  ],
+  "representation": [
+    "The rule used for both runs must be the same. An arbitrary rule selected after seeing the whole sample sequence could encode information about future observations.",
+    "Fin N preserves repeated positions. Zero-based t denotes prediction t plus one in the book.",
+    "A default index after the horizon makes the loss stream total."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.uniform_mean": {
+      "header": "theorem uniform_mean {N : ℕ} [NeZero N] (g : Fin N → ℝ) :\n    (∫ i, g i ∂(PMF.uniformOfFintype (Fin N)).toMeasure) = (∑ i, g i) / (N : ℝ)",
+      "sha256": "e222c5d56f3ed769671c57f822401ec58841e73c5d7170e908c93301502045dc"
+    },
+    "BanditRL.OnlineTraining.tape_prefix": {
+      "header": "theorem tape_prefix {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ) (α : ℕ → ℝ)\n    (η : ℝ) (p : SupportPolicy (E := E)) (t : ℕ) (ht : t ≤ T)\n    (ω ω' : Fin T → Fin N) (heq : ∀ j : Fin T, j.val < t → ω j = ω' j) :\n    output fullSpace (fun _ => η) (tapeLoss f α ω) 0 p t =\n      output fullSpace (fun _ => η) (tapeLoss f α ω') 0 p t",
+      "sha256": "db8fec5991d149b10df9846324f1fdb96b718f65f710b14a6b9530a73945214a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTrainingSample.lean": "151f624d04e4aa617934cc6a07cb40e1b01015de0830b18bebd5ccc04987acf4"
+  },
+  "blind_packet_sha256": "269b7c58df451db884a882ce8c360329758ef75e5a34279656b531294b1754aa",
+  "packet_digests": [
+    "269b7c58df451db884a882ce8c360329758ef75e5a34279656b531294b1754aa"
+  ],
+  "reviewed_statement": "theorem uniform_mean {N : ℕ} [NeZero N] (g : Fin N → ℝ) :\n    (∫ i, g i ∂(PMF.uniformOfFintype (Fin N)).toMeasure) = (∑ i, g i) / (N : ℝ)\n\ntheorem tape_prefix {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ) (α : ℕ → ℝ)\n    (η : ℝ) (p : SupportPolicy (E := E)) (t : ℕ) (ht : t ≤ T)\n    (ω ω' : Fin T → Fin N) (heq : ∀ j : Fin T, j.val < t → ω j = ω' j) :\n    output fullSpace (fun _ => η) (tapeLoss f α ω) 0 p t =\n      output fullSpace (fun _ => η) (tapeLoss f α ω') 0 p t",
+  "correspondence": "The uniform integral is the indexed average. Predictions agree whenever strictly earlier samples agree. Independence among predictions is unnecessary."
+}

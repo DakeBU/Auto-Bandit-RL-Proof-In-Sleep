@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, varying the policy in the objective on page 112, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one. The parameter belongs to a topological space and each action probability is continuous at the reference point.",
+    "All probability entries have a limit at the reference parameter. Other points need no regularity."
+  ],
+  "representation": [
+    "The proof needs continuity only at the chosen parameter. No norm on the parameter space is needed in this step.",
+    "Indicator rewards translate the mixed planning masses into normalized values."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.objective_continuous": {
+      "header": "theorem objective_continuous {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [TopologicalSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hc : ∀ s a, ContinuousAt (fun u => (π u s).real {a}) θ)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) :\n    ContinuousAt (fun u => primalCost μ (stateValue P (π u) r γ)) θ",
+      "sha256": "79b2a5ea6499822f25d9f9cdbeabce4e8892596a789bae3a02292606dc097249"
+    },
+    "BanditRLProof.PolicyGradient.masses_continuous": {
+      "header": "theorem masses_continuous {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [TopologicalSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hc : ∀ s a, ContinuousAt (fun u => (π u s).real {a}) θ) (x : S × A) :\n    ContinuousAt (fun u => planMass P γ μ (π u) x) θ",
+      "sha256": "5278be2fe6ed8c47bf5ea4c2d3898171249d051979af9bfb92040bef4c6bda52"
+    },
+    "BanditRLProof.PolicyGradient.visits_continuous": {
+      "header": "theorem visits_continuous {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [TopologicalSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hc : ∀ s a, ContinuousAt (fun u => (π u s).real {a}) θ) (s : S) :\n    ContinuousAt (fun u => visits (planMass P γ μ (π u)) s) θ",
+      "sha256": "e0f4c4be7964e89e475cbc2b2cad9319e9b122dc021d4d75dd8621dbf3fde928"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OccupationContinuity.lean": "0dc8c1ff739525163bf4442834f05f14445a8c8ac2203167ca2922e9f0169a94"
+  },
+  "blind_packet_sha256": "ffb5411c2648de227cce2898a6357d438731c683aeae11aca905b19bb251599c",
+  "packet_digests": [
+    "ffb5411c2648de227cce2898a6357d438731c683aeae11aca905b19bb251599c"
+  ],
+  "reviewed_statement": "theorem objective_continuous {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [TopologicalSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hc : ∀ s a, ContinuousAt (fun u => (π u s).real {a}) θ)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) :\n    ContinuousAt (fun u => primalCost μ (stateValue P (π u) r γ)) θ\n\ntheorem masses_continuous {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [TopologicalSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hc : ∀ s a, ContinuousAt (fun u => (π u s).real {a}) θ) (x : S × A) :\n    ContinuousAt (fun u => planMass P γ μ (π u) x) θ\n\ntheorem visits_continuous {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [TopologicalSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hc : ∀ s a, ContinuousAt (fun u => (π u s).real {a}) θ) (s : S) :\n    ContinuousAt (fun u => visits (planMass P γ μ (π u)) s) θ",
+  "correspondence": "This proof is local and finite. It supplies continuity for the derivative calculation."
+}

@@ -1,0 +1,99 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.10, Equation (7.2) and Remark 7.11, printed p. 105 / PDF p. 117",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=117"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A real inner product space, real penalties, linear losses and minimizers through index T inclusive. The comparator is feasible.",
+    "The extended generalized divergence uses a proper function. Ordinary divergence is recovered for a real convex function differentiable at the base point in finite dimension.",
+    "For the corrected display require equal finite endpoint infima. The initial minimizer gives boundedness below at the first date."
+  ],
+  "representation": [
+    "The negative sum of vectors strictly before i is the dual state. The constraint is an extended-real indicator. A supplied minimizing decision realizes a finite supremum.",
+    "The dual identity retains a nonpositive signed residual. Changing the terminal penalty preserves the legal actual prefixes, including ties.",
+    "The zero-state gap at the final date uses a finite infimum. Boundedness below guards the real infimum operation."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.restricted_eq": {
+      "header": "theorem restricted_eq {E : Type*} (V : Set E) (ψ : E → ℝ) {z : E} (hz : z ∈ V) :\n    restrictedPenalty V ψ z = (ψ z : EReal)",
+      "sha256": "c20024a9730e8a096547b4c3c4fb24b7eea37a18e301c242e4ef06273f93385f"
+    },
+    "BanditRL.OnlineLearning.Leader.linear_objective": {
+      "header": "theorem linear_objective {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (ψ : ℕ → E → ℝ) (g : ℕ → E) (i : ℕ) (z : E) :\n    obj ψ (fun j y => (inner ℝ (g j) y : EReal)) i z =\n      ((ψ i z + ∑ j ∈ range i, inner ℝ (g j) z : ℝ) : EReal)",
+      "sha256": "16fce04c9d7a6e03da7d427bd336ffb1d1da7d71b89065594ac1fde1ffcd9144"
+    },
+    "BanditRL.OnlineLearning.Leader.dual_value": {
+      "header": "theorem dual_value :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g : ℕ → E) (i : ℕ) (z : E),\n    z ∈ choices V ψ (fun j y => (inner ℝ (g j) y : EReal)) i →\n    dualValue V ψ g i = ((-(ψ i z + ∑ j ∈ range i, inner ℝ (g j) z) : ℝ) : EReal)",
+      "sha256": "4381bcee29af76530315f86e7aa0a60324d3ab52f48ee52cf6478036cf3801b5"
+    },
+    "BanditRL.OnlineLearning.Leader.dual_real": {
+      "header": "theorem dual_real (hx : play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1))\n    (i : ℕ) (hi : i ≤ T) :\n    (dualValue V ψ g i).toReal = -(ψ i (x i) + ∑ j ∈ range i, inner ℝ (g j) (x i)) ∧\n    ((dualValue V ψ g i).toReal : EReal) = dualValue V ψ g i",
+      "sha256": "6f88df04a28d13041f6fdad41d408ed7871b6f14c8c9f26c088f60810fed9a32"
+    },
+    "BanditRL.OnlineLearning.Leader.dual_residual": {
+      "header": "theorem dual_residual (hx : play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1))\n    (u : E) (hu : u ∈ V) :\n    -(dualValue V ψ g T).toReal - ψ T u - inner ℝ (∑ i ∈ range T, g i) u ≤ 0",
+      "sha256": "17bf591338a856f659cd114ed8906e729beeee35bec332dbbb66bfe4088d1982"
+    },
+    "BanditRL.OnlineLearning.Leader.dual_identity": {
+      "header": "theorem dual_identity :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g x : ℕ → E) (T : ℕ) (u : E),\n    play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1) → u ∈ V →\n    let P := fun i => (dualValue V ψ g i).toReal\n    let D := -P T - ψ T u - inner ℝ (∑ i ∈ range T, g i) u\n    (∑ i ∈ range T, inner ℝ (g i) (x i-u)) =\n      ψ T u + P 0 + (∑ i ∈ range T, (P (i+1) - P i + inner ℝ (g i) (x i))) + D ∧\n    D ≤ 0 ∧\n    ∀ φ : ℕ → E → ℝ, (∀ i < T, ψ i = φ i) →\n      ∀ y, play V ψ (fun j z => (inner ℝ (g j) z : EReal)) y T ↔\n        play V φ (fun j z => (inner ℝ (g j) z : EReal)) y T",
+      "sha256": "f6c4b316a113fd7782253750191e0ba9e5310c8f4e440a06ceca9bd523692610"
+    },
+    "BanditRL.OnlineLearning.Leader.gap_nonneg": {
+      "header": "theorem gap_nonneg :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (u θ : E), SourceProper f → 0 ≤ generalGap f u θ",
+      "sha256": "f3b07092760e4ed4001aecdade22c6d8c11db676937573172b8d625ab59cb9e6"
+    },
+    "BanditRL.OnlineLearning.Leader.smooth_gap": {
+      "header": "theorem smooth_gap :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (u y : E), ConvexOn ℝ univ ψ → DifferentiableAt ℝ ψ y →\n    generalGap (fun z => (ψ z : EReal)) u (gradient ψ y) = (divergence ψ u y : EReal)",
+      "sha256": "b0b1b74017f2ce88a00789f49875b921a7114a683d62b56ec78be5a10022d502"
+    },
+    "BanditRL.OnlineLearning.Leader.zero_value": {
+      "header": "theorem zero_value (V : Set E) (ψ : E → ℝ) (hn : V.Nonempty) (hb : BddBelow (ψ '' V)) :\n    fenchelConjugate (restrictedPenalty V ψ) 0 = ((-sInf (ψ '' V) : ℝ) : EReal)",
+      "sha256": "1fd917147464f77a06b3b1cbbac7f0267ca48f1caace80da344f8f9849013099"
+    },
+    "BanditRL.OnlineLearning.Leader.zero_gap": {
+      "header": "theorem zero_gap (V : Set E) (ψ : E → ℝ) (u : E) (hu : u ∈ V)\n    (hb : BddBelow (ψ '' V)) :\n    generalGap (restrictedPenalty V ψ) u 0 = ((ψ u - sInf (ψ '' V) : ℝ) : EReal)",
+      "sha256": "f28a764e9e4c97eacf3e34e51011dec2806d242028637ab1d30264052f99bffd"
+    },
+    "BanditRL.OnlineLearning.Leader.singleton_gap": {
+      "header": "theorem singleton_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (ψ : E → ℝ) (u θ : E) : generalGap (restrictedPenalty {u} ψ) u θ = 0",
+      "sha256": "0a8c057953b84c8dd3cd975438be8aa25e6b249c4b4c827e2201383f1202245d"
+    },
+    "BanditRL.OnlineLearning.Leader.singleton_failure": {
+      "header": "theorem singleton_failure :\n  let V : Set ℝ := {1}\n  let ψ := fun (_ : ℕ) (_ : ℝ) => (0:ℝ)\n  let g := fun _ : ℕ => (1:ℝ)\n  let x := fun _ : ℕ => (1:ℝ)\n  let u := (1:ℝ)\n  let B := fun i θ => (generalGap (restrictedPenalty V (ψ i)) u θ).toReal\n  play V ψ (fun j z => (inner ℝ (g j) z : EReal)) x (1+1) ∧\n    u ∈ V ∧ (⨅ z : V, ψ 0 z) = (⨅ z : V, ψ 1 z) ∧\n    (∑ i ∈ range 1, inner ℝ (g i) (x i-u)) = 0 ∧\n    B 1 0 + (∑ i ∈ range 1,\n      (B (i+1) (dualState g (i+1)) - B i (dualState g i) + inner ℝ (g i) (x i))) -\n      B 1 (dualState g 1) = 1",
+      "sha256": "bb47e34c7b56915c65daafdd2044141cda4e7ba9a4a66d001c0bfb74190947c6"
+    },
+    "BanditRL.OnlineLearning.Leader.played_gap": {
+      "header": "theorem played_gap (hx : play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1))\n    (u : E) (hu : u ∈ V) (i : ℕ) (hi : i ≤ T) :\n    generalGap (restrictedPenalty V (ψ i)) u (dualState g i) =\n      ((ψ i u + (dualValue V ψ g i).toReal + ∑ j ∈ range i, inner ℝ (g j) u : ℝ) : EReal)",
+      "sha256": "cf2f49ba4839bdfd2cbd3c24791e554beb1f895274f408832fae289a8de0703f"
+    },
+    "BanditRL.OnlineLearning.Leader.initial_minimum": {
+      "header": "theorem initial_minimum (hx : play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1)) :\n    IsLeast (ψ 0 '' V) (ψ 0 (x 0))",
+      "sha256": "5176ade945b18a309dc43586cd3b4009834613820ef8024c1a58df1c68b69c52"
+    },
+    "BanditRL.OnlineLearning.Leader.endpoint_change": {
+      "header": "theorem endpoint_change (hx : play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1))\n    (u : E) (hu : u ∈ V) (he : sInf (ψ 0 '' V) = sInf (ψ T '' V))\n    (hb : BddBelow (ψ T '' V)) :\n    (generalGap (restrictedPenalty V (ψ T)) u 0).toReal -\n      (generalGap (restrictedPenalty V (ψ 0)) u (dualState g 0)).toReal =\n      ψ T u - ψ 0 u",
+      "sha256": "d6de8c4ae4fad6958bcde36ec3f973587e26e9475c93ff664733c63018877e12"
+    },
+    "BanditRL.OnlineLearning.Leader.gap_discrepancy": {
+      "header": "theorem gap_discrepancy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g x : ℕ → E) (T : ℕ) (u : E)\n    (hx : play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1)) (hu : u ∈ V)\n    (he : sInf (ψ 0 '' V) = sInf (ψ T '' V)) (hb : BddBelow (ψ T '' V)) :\n    let B := fun i θ => (generalGap (restrictedPenalty V (ψ i)) u θ).toReal\n    B T 0 + (∑ i ∈ range T,\n      (B (i+1) (dualState g (i+1)) - B i (dualState g i) + inner ℝ (g i) (x i))) -\n      B T (dualState g T) - (∑ i ∈ range T, inner ℝ (g i) (x i-u)) =\n      ψ T u - ψ 0 u + inner ℝ (∑ i ∈ range T, g i) u",
+      "sha256": "0580cd77cff9a1e543ca92d9822d5fecfcd670302a9b507d50a4af07d63caef9"
+    },
+    "BanditRL.OnlineLearning.Leader.gap_repair": {
+      "header": "theorem gap_repair :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g x : ℕ → E) (T : ℕ) (u : E),\n    play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1) → u ∈ V →\n    sInf (ψ 0 '' V) = sInf (ψ T '' V) → BddBelow (ψ T '' V) →\n    let B := fun i θ => (generalGap (restrictedPenalty V (ψ i)) u θ).toReal\n    (∑ i ∈ range T, inner ℝ (g i) (x i-u)) =\n      B T 0 + (∑ i ∈ range T, (B (i+1) (dualState g (i+1)) - B i (dualState g i) -\n        (ψ (i+1) u - ψ i u) + inner ℝ (g i) (x i-u))) - B T (dualState g T)",
+      "sha256": "178d14a6f420b9d3ab0f97d365b71dea029e126bc2112f4f0ac05e470ae0cade"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLeaderPotential.lean": "2bfbcb6651b9fed76ae47eff868f1ad608b40b018dd115b4c58e5843a16206e1"
+  },
+  "blind_packet_sha256": "087fb0442dcbf7f4839c71018f7943110c7a6a0b9a3165b2d40b380bcf568e0c",
+  "packet_digests": [
+    "087fb0442dcbf7f4839c71018f7943110c7a6a0b9a3165b2d40b380bcf568e0c"
+  ],
+  "reviewed_statement": "def dualState {E : Type*} [NormedAddCommGroup E] (g : ℕ → E) (i : ℕ) : E :=\n  -(∑ j ∈ range i, g j)\n\ndef restrictedPenalty {E : Type*} (V : Set E) (ψ : E → ℝ) (z : E) : EReal :=\n  (ψ z : EReal) + extendedIndicator V z\n\ndef dualValue {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g : ℕ → E) (i : ℕ) : EReal :=\n  fenchelConjugate (restrictedPenalty V (ψ i)) (dualState g i)\n\ndef generalGap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (u θ : E) : EReal :=\n  f u + fenchelConjugate f θ - (inner ℝ θ u : EReal)\n\ndef valueTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g : ℕ → E) (i : ℕ) (z : E),\n    z ∈ choices V ψ (fun j y => (inner ℝ (g j) y : EReal)) i →\n    dualValue V ψ g i = ((-(ψ i z + ∑ j ∈ range i, inner ℝ (g j) z) : ℝ) : EReal)\n\ndef identityTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g x : ℕ → E) (T : ℕ) (u : E),\n    play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1) → u ∈ V →\n    let P := fun i => (dualValue V ψ g i).toReal\n    let D := -P T - ψ T u - inner ℝ (∑ i ∈ range T, g i) u\n    (∑ i ∈ range T, inner ℝ (g i) (x i-u)) =\n      ψ T u + P 0 + (∑ i ∈ range T, (P (i+1) - P i + inner ℝ (g i) (x i))) + D ∧\n    D ≤ 0 ∧\n    ∀ φ : ℕ → E → ℝ, (∀ i < T, ψ i = φ i) →\n      ∀ y, play V ψ (fun j z => (inner ℝ (g j) z : EReal)) y T ↔\n        play V φ (fun j z => (inner ℝ (g j) z : EReal)) y T\n\ndef gapTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (u θ : E), SourceProper f → 0 ≤ generalGap f u θ\n\ndef smoothTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (u y : E), ConvexOn ℝ univ ψ → DifferentiableAt ℝ ψ y →\n    generalGap (fun z => (ψ z : EReal)) u (gradient ψ y) = (divergence ψ u y : EReal)\n\ndef singletonTarget : Prop :=\n  let V : Set ℝ := {1}\n  let ψ := fun (_ : ℕ) (_ : ℝ) => (0:ℝ)\n  let g := fun _ : ℕ => (1:ℝ)\n  let x := fun _ : ℕ => (1:ℝ)\n  let u := (1:ℝ)\n  let B := fun i θ => (generalGap (restrictedPenalty V (ψ i)) u θ).toReal\n  play V ψ (fun j z => (inner ℝ (g j) z : EReal)) x (1+1) ∧\n    u ∈ V ∧ (⨅ z : V, ψ 0 z) = (⨅ z : V, ψ 1 z) ∧\n    (∑ i ∈ range 1, inner ℝ (g i) (x i-u)) = 0 ∧\n    B 1 0 + (∑ i ∈ range 1,\n      (B (i+1) (dualState g (i+1)) - B i (dualState g i) + inner ℝ (g i) (x i))) -\n      B 1 (dualState g 1) = 1\n\ndef repairTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g x : ℕ → E) (T : ℕ) (u : E),\n    play V ψ (fun j y => (inner ℝ (g j) y : EReal)) x (T+1) → u ∈ V →\n    sInf (ψ 0 '' V) = sInf (ψ T '' V) → BddBelow (ψ T '' V) →\n    let B := fun i θ => (generalGap (restrictedPenalty V (ψ i)) u θ).toReal\n    (∑ i ∈ range T, inner ℝ (g i) (x i-u)) =\n      B T 0 + (∑ i ∈ range T, (B (i+1) (dualState g (i+1)) - B i (dualState g i) -\n        (ψ (i+1) u - ψ i u) + inner ℝ (g i) (x i-u))) - B T (dualState g T)",
+  "correspondence": "Lemma 7.10 and Equation (7.2) hold given the minimizing decisions. The gap is nonnegative for proper functions. Smooth specialization assumes a globally convex real penalty. The displayed divergence rewrite of Remark 7.11 fails on a singleton. The corrected version subtracts the penalty change at the comparator and centers the linear charge there. The qualitative comparison is separate."
+}

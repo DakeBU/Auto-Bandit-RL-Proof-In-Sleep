@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-REFINED-OCCUPANCY-20261230",
+  "route": "reinforcement-learning/chapter-6/refined-occupancy",
+  "frontier_cell": "rl-refined-occupancy",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The expectation argument on printed page 84, printed p. 84 / PDF p. 96",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96"
+  },
+  "target": "Average the costs along the actual run and pay for the complement of the common event.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/RefinedOccupancy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.refined_occupancy",
+    "BanditRLProof.RL.TabularExploration.mean_refined_charge",
+    "BanditRLProof.RL.TabularExploration.charged_expectation",
+    "BanditRLProof.RL.TabularExploration.refined_comparison"
+  ],
+  "source_assumptions": [
+    "The policy for each episode and the row costs use the history available at its start. The occupancy law is the distribution of the state and action at a given date under that policy, the fixed start and the true transitions.",
+    "Use unconditional expectations for the cost identity."
+  ],
+  "representation": [
+    "The run must satisfy the true conditional transition identities. Marginal frequencies alone cannot justify the occupancy replacement.",
+    "Separate the indicator from the nonnegative costs."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the fixed value bound with its spare half of the failure probability. Apply the uniform estimate with the remaining half. Sum on the true paths after removing the indicator from the nonnegative upper bound."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.pair_occupancy",
+      "BanditRLProof.RL.TabularExploration.visits_known",
+      "BanditRLProof.RL.TabularExploration.charged_expectation"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.refined_occupancy",
+      "BanditRLProof.RL.TabularExploration.mean_refined_charge",
+      "BanditRLProof.RL.TabularExploration.charged_expectation",
+      "BanditRLProof.RL.TabularExploration.refined_comparison",
+      "BanditRLProof.RL.TabularExploration.occupiedCosts"
+    ],
+    "known_consumers": [
+      "Tests.RefinedOccupancyCanary.occupancy_unit",
+      "Tests.RefinedOccupancyCanary.occupancy_larger",
+      "Tests.RefinedOccupancyCanary.expected_unit",
+      "Tests.RefinedOccupancyCanary.expected_larger",
+      "Tests.RefinedOccupancyCanary.no_failure",
+      "Tests.RefinedOccupancyCanary.all_failure",
+      "Tests.RefinedOccupancyCanary.comparison_unit",
+      "Tests.RefinedOccupancyCanary.comparison_larger"
+    ],
+    "planned_consumers": [
+      "Construct a run satisfying all the hypotheses."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Conditional selection may change a state law."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-refined-occupancy",
+    "blind_decoder": "The independent reading recovered the order of quantifiers over paths and policies, the separate true transition condition and the finite table used to generate the run. Packet SHA256 values 52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5",
+    "source_reviewer": "The corrected harmonic comparison gives a uniform constant even for one episode. The inverse budget requires more than one step in total.",
+    "remaining_semantic_delta": "The run must satisfy the true conditional transition identities. Marginal frequencies alone cannot justify the occupancy replacement. Separate the indicator from the nonnegative costs."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A concentration estimate for the optimal value keeps the original bonus. A second estimate controls the random continuation used in planning.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.refined_occupancy",
+      "BanditRLProof.RL.TabularExploration.mean_refined_charge",
+      "BanditRLProof.RL.TabularExploration.charged_expectation",
+      "BanditRLProof.RL.TabularExploration.refined_comparison"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When may we average over the states we actually visited?",
+    "banditrlwiki": "no-change-with-reason: Keep the planning confidence parameter unchanged. Allocate half the failure probability to each estimate, remove the event indicator before applying the occupancy identity, and use the harmonic estimate with the factor one over ln 2. The explicit universal constant is 16e.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A full path can reveal the very transition under study.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.RefinedOccupancy",
+      "python -B -m unittest tools.test_book_registry",
+      "Why could restricting the sample space to the good event change the occupancy calculation?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/RefinedOccupancy.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-refined-occupancy:52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5"
+      ],
+      "expected_information_gain": "Average the costs along the actual run and pay for the complement of the common event.",
+      "shared_verified_context_digest": "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Move the finite sums through the integral.",
+      "selection_reason": "Conditional selection may change a state law."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "The expectation argument on printed page 84",
+        "The policy value gap",
+        "Execution in the real model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.refined_occupancy",
+        "BanditRLProof.RL.TabularExploration.mean_refined_charge",
+        "BanditRLProof.RL.TabularExploration.charged_expectation",
+        "BanditRLProof.RL.TabularExploration.refined_comparison"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

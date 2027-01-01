@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, return split in the proof of Theorem 9.4, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A path has one reward between zero and one at each natural time. The discount lies between zero inclusive and one exclusive.",
+    "The return split uses no probability assumption. Measurability of rewards is required for integrability."
+  ],
+  "representation": [
+    "The split holds path by path. Measurability of the reward enters only for a random path.",
+    "The path consists of successive points and the reward is a deterministic function of a point."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.future_step": {
+      "header": "theorem future_step {X : Type*} (r : X → ℝ) (γ : ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ) (ω : ℕ → X) :\n    futurePay r γ t ω = r (ω t) + γ * futurePay r γ (t + 1) ω",
+      "sha256": "fb30605516a4d3851bd08f8fc2305bfa5d8c8ce200d45260ffbfb31997793efb"
+    },
+    "BanditRLProof.PolicyGradient.split_return": {
+      "header": "theorem split_return {X : Type*} (r : X → ℝ) (γ : ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ) (ω : ℕ → X) :\n    pathReturn r γ ω = (∑ i ∈ Finset.range t, γ ^ i * r (ω i)) + γ ^ t * futurePay r γ t ω",
+      "sha256": "630932958c813a8af06f5deefa4384a24d337e51aa80208ef9aa8bea868f2df2"
+    },
+    "BanditRLProof.PolicyGradient.future_control": {
+      "header": "theorem future_control {X : Type*} [MeasurableSpace X] (r : X → ℝ) (γ : ℝ)\n    (hm : Measurable r) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (ν : Measure (ℕ → X)) [IsProbabilityMeasure ν] (t : ℕ) :\n    Measurable (futurePay r γ t) ∧ (∀ ω, futurePay r γ t ω ∈ Set.Icc 0 ((1 - γ)⁻¹)) ∧\n      Integrable (futurePay r γ t) ν",
+      "sha256": "ec32208e0ef2207917abcb3821d05faf0e01640d30545d9d9d910ea8e5a72bf6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FutureReturn.lean": "cc6921e78a1e35b4736b934e2318cfd874223575d30e4b9e35950967fd776e29"
+  },
+  "blind_packet_sha256": "2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5",
+  "packet_digests": [
+    "2e7b1659975bd238bb9eae8f4f0402c5e267027cc34fe480b900984b6f2b1ed5"
+  ],
+  "reviewed_statement": "theorem future_step {X : Type*} (r : X → ℝ) (γ : ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ) (ω : ℕ → X) :\n    futurePay r γ t ω = r (ω t) + γ * futurePay r γ (t + 1) ω\n\ntheorem split_return {X : Type*} (r : X → ℝ) (γ : ℝ)\n    (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (t : ℕ) (ω : ℕ → X) :\n    pathReturn r γ ω = (∑ i ∈ Finset.range t, γ ^ i * r (ω i)) + γ ^ t * futurePay r γ t ω\n\ntheorem future_control {X : Type*} [MeasurableSpace X] (r : X → ℝ) (γ : ℝ)\n    (hm : Measurable r) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (ν : Measure (ℕ → X)) [IsProbabilityMeasure ν] (t : ℕ) :\n    Measurable (futurePay r γ t) ∧ (∀ ω, futurePay r γ t ω ∈ Set.Icc 0 ((1 - γ)⁻¹)) ∧\n      Integrable (futurePay r γ t) ν",
+  "correspondence": "The printed return split and the bound needed for integration. The gradient formulas require additional steps."
+}

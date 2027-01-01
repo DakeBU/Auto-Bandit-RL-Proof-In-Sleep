@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma A.17, the first probability identity in the proof, printed p. 298 / PDF p. 310",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let X be a natural-valued random variable with the fair binomial law for n trials in any probability space. The event includes equality at a natural threshold k.",
+    "A natural n and an index in the finite support.",
+    "Any probability space and a natural-valued X of the fair binomial law."
+  ],
+  "representation": [
+    "The probability identity holds for every natural n and k. The final lower bounds on the next page have a smaller domain.",
+    "The finite binomial probability mass function is mapped by Fin.val to the natural numbers. HasLaw supplies equality of the induced probability measure with this law on any probability space."
+  ],
+  "signatures": {
+    "BanditRL.OnlineBinomial.fair_atom": {
+      "header": "theorem fair_atom (n : ℕ) (i : Fin (n+1)) :\n    ((PMF.binomial (1/2:ℝ≥0) (by norm_num) n) i).toReal =\n      (1/2:ℝ)^n * (n.choose i:ℝ)",
+      "sha256": "13ea2363c07ba9299ec5e38af215fef46c5bd3ad6aa82d372189f3e8eb3f5875"
+    },
+    "BanditRL.OnlineBinomial.fair_tail_sum": {
+      "header": "theorem fair_tail_sum :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Ω → ℕ) (n k : ℕ), HasLaw X (fairBinomial n) P →\n    P.real {ω | k ≤ X ω} = (1/2:ℝ)^n * chooseTail n k",
+      "sha256": "cddb8fff160a923a876f52a4bf039c5573d4caa0535eb18c79bf7d575849dc0e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBinomialLaw.lean": "6aa3cfe8e247f6cc23d12f843b4fdbe12c24bdfa61cc18c28c84be5f13629378"
+  },
+  "blind_packet_sha256": "d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc",
+  "packet_digests": [
+    "d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc"
+  ],
+  "reviewed_statement": "def fairBinomial (n : ℕ) : Measure ℕ :=\n  (PMF.binomial (1/2 : ℝ≥0) (by norm_num) n).toMeasure.map Fin.val\n\ndef massTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Ω → ℕ) (n k : ℕ), HasLaw X (fairBinomial n) P →\n    P.real {ω | k ≤ X ω} = (1/2:ℝ)^n * chooseTail n k",
+  "correspondence": "The full probability equality is unconditional on parity and includes thresholds outside the support."
+}

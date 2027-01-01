@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-GUESSING-LEADER-20261230",
+  "route": "online-learning/chapter-7/guessing-leader",
+  "frontier_cell": "online-guessing-leader",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 7.26, with Corollary 7.25 on the preceding page, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "target": "Derive a residual bound and logarithmic regret for the guessing game from exact leader stability.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineGuessingLeader.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.guess_charge",
+    "BanditRL.OnlineLearning.Leader.guess_adaptive",
+    "BanditRL.OnlineLearning.Leader.guess_log",
+    "BanditRL.OnlineLearning.Leader.example_7_26"
+  ],
+  "source_assumptions": [
+    "Predict in the unit interval by minimizing earlier square losses. The targets also lie in the interval. Each actual loss has modulus two and the learner uses no regularization.",
+    "The comparison point is chosen in hindsight."
+  ],
+  "representation": [
+    "Example 7.26 states the logarithmic order. The explicit bound below is a consequence of the preceding corollary. Theorem 1.3 uses its own initialization and constant.",
+    "The numerator uses a dual norm. Its square is four times the incurred loss."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Recover the existing square losses, certify their curvature, identify all exact leaders and compare the cumulative bound with the change in the best fitted cost."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.guess_charge",
+      "BanditRL.OnlineLearning.Leader.guess_adaptive",
+      "BanditRL.OnlineLearning.Leader.guess_log",
+      "BanditRL.OnlineLearning.Leader.example_7_26"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.guess_charge",
+      "BanditRL.OnlineLearning.Leader.guess_adaptive",
+      "BanditRL.OnlineLearning.Leader.guess_log",
+      "BanditRL.OnlineLearning.Leader.example_7_26"
+    ],
+    "known_consumers": [
+      "Tests.OnlineGuessingLeaderCanary.charge_first",
+      "Tests.OnlineGuessingLeaderCanary.charge_later",
+      "Tests.OnlineGuessingLeaderCanary.adaptive_first",
+      "Tests.OnlineGuessingLeaderCanary.adaptive_later",
+      "Tests.OnlineGuessingLeaderCanary.logarithm_first",
+      "Tests.OnlineGuessingLeaderCanary.logarithm_later",
+      "Tests.OnlineGuessingLeaderCanary.example_first",
+      "Tests.OnlineGuessingLeaderCanary.example_later"
+    ],
+    "planned_consumers": [
+      "Check when the residual estimate is exact."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Apply the exact leader corollary to the original losses."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-guessing-leader",
+    "blind_decoder": "The independent reading recovered the arbitrary first guess, positive-prefix mean, logarithmic rate and the negative correction for a fixed comparator. Packet SHA256 values 7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f",
+    "source_reviewer": "Example 7.26 asserts logarithmic regret. The explicit constant follows from Corollary 7.25. The residual identities are separate deductions. Theorem 1.3 keeps its half start and its own bound.",
+    "remaining_semantic_delta": "Example 7.26 states the logarithmic order. The explicit bound below is a consequence of the preceding corollary. Theorem 1.3 uses its own initialization and constant. The numerator uses a dual norm. Its square is four times the incurred loss."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The square loss gives an exact test of the leader analysis. Its cumulative minimizer is the empirical mean, and the per-round stability charges add up to the regret against the best constant.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.guess_charge",
+      "BanditRL.OnlineLearning.Leader.guess_adaptive",
+      "BanditRL.OnlineLearning.Leader.guess_log",
+      "BanditRL.OnlineLearning.Leader.example_7_26"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How large can the regret be?",
+    "banditrlwiki": "no-change-with-reason: Minimize the actual squared errors on the unit interval. From any feasible initial choice, every nonempty history has a unique empirical mean as leader. Corollary 7.25 gives the explicit logarithmic bound. The best-constant regret is also exactly the sum of the squared errors divided by their round numbers.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The constant one comes from the ratio of the norm bound squared to twice the modulus.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineGuessingLeader",
+      "python -B -m unittest tools.test_book_registry",
+      "Which step uses bounded targets and which step only needs a legal trajectory?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineGuessingLeader.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-guessing-leader:7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f"
+      ],
+      "expected_information_gain": "Derive a residual bound and logarithmic regret for the guessing game from exact leader stability.",
+      "shared_verified_context_digest": "7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "First bound the signed difference.",
+      "selection_reason": "Apply the exact leader corollary to the original losses."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Example 7.26, with Corollary 7.25 on the preceding page",
+        "The exact leader estimate",
+        "Theorem 1.3"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.guess_charge",
+        "BanditRL.OnlineLearning.Leader.guess_adaptive",
+        "BanditRL.OnlineLearning.Leader.guess_log",
+        "BanditRL.OnlineLearning.Leader.example_7_26"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The proof of Theorem 6.37 on printed page 90, printed p. 90 / PDF p. 102",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=102"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A finite loss on a real inner product space has a global supporting vector g at the played point x. For the size estimates, the space is finite dimensional and the loss is globally L-Lipschitz.",
+    "Every loss is finite at all points used by the support inequality. The norm estimate is finite dimensional."
+  ],
+  "representation": [
+    "The true gap only uses finiteness and a support. Finite dimension and the Lipschitz hypothesis enter the norm and fee estimates.",
+    "The extended real representation requires finite values before reading a loss as a real number."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.ensemble_gap": {
+      "header": "theorem ensemble_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {f : E → EReal} {x g : E} (hf : ∀ z, ∃ a : ℝ, f z = (a : EReal))\n    (hg : g ∈ SourceSubdifferential f x) (u : E) :\n    (f x).toReal - (f u).toReal ≤ inner ℝ g (x - u)",
+      "sha256": "5cbefff65eee57c95c92bd0f5621fec47e932e46497d6b71d9256a02f9563cc2"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_norm": {
+      "header": "theorem ensemble_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {f : E → EReal} {x g : E} {L : ℝ≥0} (hl : SourceLipschitzOn f Set.univ L)\n    (hg : g ∈ SourceSubdifferential f x) : ‖g‖ ≤ (L : ℝ)",
+      "sha256": "95cb3e051920fad980ad7a5b0018d7ab2746fc5f40af121265bd0b42bb4a9fe4"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_price": {
+      "header": "theorem ensemble_price {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {f : E → EReal} {x g : E} {L : ℝ≥0} (hl : SourceLipschitzOn f Set.univ L)\n    (hg : g ∈ SourceSubdifferential f x) {y : E} {D : ℝ} (hy : ‖y‖ ≤ D) :\n    |inner ℝ g y| ≤ (L : ℝ) * D",
+      "sha256": "44aa7c02600fe5acbbb3c8fa8ef20715fea33a13a1ddfe9431dca5442c9de369"
+    },
+    "BanditRL.OnlineEnsemble.ensemble_linear": {
+      "header": "theorem ensemble_linear {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {T : ℕ} (f : ℕ → E → EReal) (x g : ℕ → E) (u : E)\n    (hf : ∀ t < T, ∀ z, ∃ a : ℝ, f t z = (a : EReal))\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential (f t) (x t)) :\n    (∑ t ∈ range T, ((f t (x t)).toReal - (f t u).toReal)) ≤\n      ∑ t ∈ range T, inner ℝ (g t) (x t - u)",
+      "sha256": "788e86014e9f2bcc72cc32d93bce4f9a523b4e8bfb11da63797728da2fabc29a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEnsembleSupport.lean": "069bbd4536321616f432d2ee4a24a222b4cc4c45eb7747baf3bfeb0423e7b261"
+  },
+  "blind_packet_sha256": "7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240",
+  "packet_digests": [
+    "7b388d3c9383622b5218d3057a3e073d1c4938cd89fac00a24734c49482cb240"
+  ],
+  "reviewed_statement": "theorem ensemble_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {f : E → EReal} {x g : E} (hf : ∀ z, ∃ a : ℝ, f z = (a : EReal))\n    (hg : g ∈ SourceSubdifferential f x) (u : E) :\n    (f x).toReal - (f u).toReal ≤ inner ℝ g (x - u)\n\ntheorem ensemble_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {f : E → EReal} {x g : E} {L : ℝ≥0} (hl : SourceLipschitzOn f Set.univ L)\n    (hg : g ∈ SourceSubdifferential f x) : ‖g‖ ≤ (L : ℝ)\n\ntheorem ensemble_price {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {f : E → EReal} {x g : E} {L : ℝ≥0} (hl : SourceLipschitzOn f Set.univ L)\n    (hg : g ∈ SourceSubdifferential f x) {y : E} {D : ℝ} (hy : ‖y‖ ≤ D) :\n    |inner ℝ g y| ≤ (L : ℝ) * D\n\ntheorem ensemble_linear {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {T : ℕ} (f : ℕ → E → EReal) (x g : ℕ → E) (u : E)\n    (hf : ∀ t < T, ∀ z, ∃ a : ℝ, f t z = (a : EReal))\n    (hg : ∀ t < T, g t ∈ SourceSubdifferential (f t) (x t)) :\n    (∑ t ∈ range T, ((f t (x t)).toReal - (f t u).toReal)) ≤\n      ∑ t ∈ range T, inner ℝ (g t) (x t - u)",
+  "correspondence": "The cumulative gap and the parameterized price estimate restate steps on page 90. The other two lemmas support them."
+}

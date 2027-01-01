@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.2, error from a stopped episode, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "An episode of length T contains state-action pairs at times zero through T minus one. A retained return includes the current reward and ends at the last observed time. For the error bounds rewards lie in the unit interval and the discount lies between zero inclusive and one exclusive.",
+    "For a norm bound take M nonnegative. The standalone numerical limit accepts any real scale."
+  ],
+  "representation": [
+    "The complete-space hypothesis belongs to the infinite vector series. The other estimates use only finite sums, scalar returns and norms.",
+    "The two radii correspond to distinct differences of trajectories' weighted sums."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.episode_inner_bound": {
+      "header": "theorem episode_inner_bound {X : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (w : X → E) (M : ℝ) (hM : 0 ≤ M) (hw : ∀ x, ‖w x‖ ≤ M) (T : ℕ) (ω : ℕ → X) :\n    ‖(∑ t ∈ range T, γ ^ t • (futurePay r γ t ω • w (ω t))) - episodeVector r γ w T ω‖ ≤\n      (T:ℝ) * (γ ^ T * M / (1 - γ))",
+      "sha256": "54b92e9b6389bb0234da2e29a82e827d93af30698a2dc3724755a1e9777e7339"
+    },
+    "BanditRLProof.PolicyGradient.episode_path_bound": {
+      "header": "theorem episode_path_bound {X : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (w : X → E) (M : ℝ) (hM : 0 ≤ M) (hw : ∀ x, ‖w x‖ ≤ M) (T : ℕ) (ω : ℕ → X) :\n    ‖(∑' t : ℕ, γ ^ t • (futurePay r γ t ω • w (ω t))) - episodeVector r γ w T ω‖ ≤\n      γ ^ T * M / (1 - γ)^2 + (T:ℝ) * (γ ^ T * M / (1 - γ))",
+      "sha256": "bec6fec73a1027cd850cfe7fa534f8d9ea82a9d0e974c187ca4dc31988e6c5e8"
+    },
+    "BanditRLProof.PolicyGradient.episode_decay": {
+      "header": "theorem episode_decay (γ M : ℝ) (hg : 0 ≤ γ) (hl : γ < 1) :\n    Tendsto (fun T : ℕ => γ ^ T * M / (1 - γ)^2 + (T:ℝ) * (γ ^ T * M / (1 - γ))) atTop (𝓝 0)",
+      "sha256": "104b95c8943b0053c8302ae67f504d2da2df28c30522f99c1ebb44513315bbf9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeRemainder.lean": "b92b7fca3e9837fbaa41e76b575944f55ce58da49f07fde02321786fb33425a1"
+  },
+  "blind_packet_sha256": "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e",
+  "packet_digests": [
+    "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e"
+  ],
+  "reviewed_statement": "theorem episode_inner_bound {X : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (w : X → E) (M : ℝ) (hM : 0 ≤ M) (hw : ∀ x, ‖w x‖ ≤ M) (T : ℕ) (ω : ℕ → X) :\n    ‖(∑ t ∈ range T, γ ^ t • (futurePay r γ t ω • w (ω t))) - episodeVector r γ w T ω‖ ≤\n      (T:ℝ) * (γ ^ T * M / (1 - γ))\n\ntheorem episode_path_bound {X : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (r : X → ℝ) (γ : ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (w : X → E) (M : ℝ) (hM : 0 ≤ M) (hw : ∀ x, ‖w x‖ ≤ M) (T : ℕ) (ω : ℕ → X) :\n    ‖(∑' t : ℕ, γ ^ t • (futurePay r γ t ω • w (ω t))) - episodeVector r γ w T ω‖ ≤\n      γ ^ T * M / (1 - γ)^2 + (T:ℝ) * (γ ^ T * M / (1 - γ))\n\ntheorem episode_decay (γ M : ℝ) (hg : 0 ≤ γ) (hl : γ < 1) :\n    Tendsto (fun T : ℕ => γ ^ T * M / (1 - γ)^2 + (T:ℝ) * (γ ^ T * M / (1 - γ))) atTop (𝓝 0)",
+  "correspondence": "The extra factor T comes from a pathwise triangle inequality. It does not prove or refute a sharper bias order."
+}

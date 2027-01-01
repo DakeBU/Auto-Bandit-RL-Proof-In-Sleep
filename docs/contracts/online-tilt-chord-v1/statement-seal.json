@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of the exponential chord, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At time t the sum s contains the t earlier scalar gradients. With slope a, initial amount b and discount d = (aL)²/2, write Vₜ(s) = b exp(as − td). The next gradient g is unknown when xₜ is chosen.",
+    "L is positive and b is nonnegative in the step inequality. The shift and time identities need no sign assumptions."
+  ],
+  "representation": [
+    "The estimate controls one round for one side. A bound against a nonzero comparator requires further steps.",
+    "The state s can be any real number. It will later be the sum of a strict prefix of gradients."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.tilt_shift": {
+      "header": "theorem tilt_shift (L ε a : ℝ) (t : ℕ) (s g : ℝ) :\n    tiltLevel L ε a (t+1) (s+g) = tiltLevel L ε a (t+1) s * Real.exp (a*g)",
+      "sha256": "78b1bd9e78ac147bf46423a3c311f591d16a3adf79d71ddb31ebfe02d221a712"
+    },
+    "BanditRL.OnlineLower.tilt_time": {
+      "header": "theorem tilt_time (L ε a : ℝ) (t : ℕ) (s : ℝ) :\n    tiltLevel L ε a (t+1) s * Real.exp ((a*L)^2/2) = tiltLevel L ε a t s",
+      "sha256": "a9cdac43e5729163211c870d93574ec903bc30ab6e84d71f55c43caf1442f788"
+    },
+    "BanditRL.OnlineLower.tilt_step": {
+      "header": "theorem tilt_step (L ε a : ℝ) (hL : 0 < L) (he : 0 ≤ ε) (t : ℕ) (s g : ℝ) (hg : |g| ≤ L) :\n    tiltLevel L ε a (t+1) (s+g) + g * tiltAction L ε a t s ≤ tiltLevel L ε a t s",
+      "sha256": "a1d5998302f446e509463206a0aa3dd2432ce80ce6623cde81fadaff1912bca8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTiltChord.lean": "ba7e851e42ca87bbf129fc5d47cc9a9738cb2b40ba659bc9e9330fdfce2f4bde"
+  },
+  "blind_packet_sha256": "23fc318d21913160dee3047eadd57f600eefac9bf9bc21ba723e48a7c196922d",
+  "packet_digests": [
+    "23fc318d21913160dee3047eadd57f600eefac9bf9bc21ba723e48a7c196922d"
+  ],
+  "reviewed_statement": "theorem tilt_shift (L ε a : ℝ) (t : ℕ) (s g : ℝ) :\n    tiltLevel L ε a (t+1) (s+g) = tiltLevel L ε a (t+1) s * Real.exp (a*g)\n\ntheorem tilt_time (L ε a : ℝ) (t : ℕ) (s : ℝ) :\n    tiltLevel L ε a (t+1) s * Real.exp ((a*L)^2/2) = tiltLevel L ε a t s\n\ntheorem tilt_step (L ε a : ℝ) (hL : 0 < L) (he : 0 ≤ ε) (t : ℕ) (s g : ℝ) (hg : |g| ≤ L) :\n    tiltLevel L ε a (t+1) (s+g) + g * tiltAction L ε a t s ≤ tiltLevel L ε a t s",
+  "correspondence": "This chord construction is an independent scalar upper estimate."
+}

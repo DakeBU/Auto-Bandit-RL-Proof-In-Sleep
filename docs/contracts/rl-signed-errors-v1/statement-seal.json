@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.16, equality with the signed diagonal sum, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a fixed start and a consistent score function. Under the associated policy each dated observation has an integrable residual.",
+    "Probability start, consistency and integrable diagonal losses at all preterminal dates.",
+    "A fixed start, consistent candidate and integrable diagonal residuals."
+  ],
+  "representation": [
+    "The optimal policy value enters later through optimism of the chosen prediction.",
+    "Take the difference of state expectations at every date and telescope over the finite horizon, with probability initialization specialized to a point for the final equality."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.prediction_integrable": {
+      "header": "theorem prediction_integrable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Nonempty A] (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    {H : ℕ} {π : ℕ → S → A} {q : ℕ → S × A → ℝ} (hc : consistent H q π)\n    (hi : ∀ h < H, Integrable (Function.uncurry (residual M H h q))\n      (observationLaw M μ h π π)) (h : ℕ) (hh : h ≤ H) :\n    Integrable (predicted H q h) (stateLaw M μ π h)",
+      "sha256": "58e2295b2ac23f1bfcb2441b95bc0ec65e161b54c8d49f2c49395a1edb541e25"
+    },
+    "BanditRLProof.RL.BellmanRank.signed_errors": {
+      "header": "theorem signed_errors :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (s : S) (H : ℕ) (π : ℕ → S → A)\n    (q : ℕ → S × A → ℝ) (hc : consistent H q π),\n    (∀ h < H, Integrable (Function.uncurry (residual M H h q))\n      (observationLaw M (Measure.dirac s) h π π)) →\n    let gap := predicted H q 0 s - returnAt M H π hc.1 0 s\n    gap = (∑ h ∈ Finset.range H, qError M (Measure.dirac s) H h π q) ∧\n    gap = (∑ h ∈ Finset.range H, vError M (Measure.dirac s) H h π π q)",
+      "sha256": "70080d7d69c4db05a4efebfeb347d2003c0d7210ded69dff9bbb197efdcbb3ea"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SignedErrors.lean": "fdd966239ee5d2208e2974c73c74ff679ba8bc81a079eaa20ff1784316254bfd"
+  },
+  "blind_packet_sha256": "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c",
+  "packet_digests": [
+    "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c"
+  ],
+  "reviewed_statement": "def signedTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (s : S) (H : ℕ) (π : ℕ → S → A)\n    (q : ℕ → S × A → ℝ) (hc : consistent H q π),\n    (∀ h < H, Integrable (Function.uncurry (residual M H h q))\n      (observationLaw M (Measure.dirac s) h π π)) →\n    let gap := predicted H q 0 s - returnAt M H π hc.1 0 s\n    gap = (∑ h ∈ Finset.range H, qError M (Measure.dirac s) H h π q) ∧\n    gap = (∑ h ∈ Finset.range H, vError M (Measure.dirac s) H h π π q)",
+  "correspondence": "The signed equality in the proof of Lemma 8.16. No uniform bound on the score family, optimism, or factorization is needed here."
+}

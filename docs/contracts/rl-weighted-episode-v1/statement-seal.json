@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Finite powers in the proof of Lemma 6.10 on printed page 82, printed p. 82 / PDF p. 94",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A process has a positive integer horizon H. One step multiplies the next value by one plus the reciprocal of H. Each remaining date has a nonnegative mean cost.",
+    "Bound the powers only up to the horizon."
+  ],
+  "representation": [
+    "A negative cost reverses the direction of the comparison when multiplied by a larger weight.",
+    "Use weights that depend on the number of elapsed transitions."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.horizon_power": {
+      "header": "theorem horizon_power (H m : ℕ) (hH : 0 < H) (hm : m ≤ H) :\n    (1 + (H:ℝ)⁻¹)^m ≤ Real.exp 1",
+      "sha256": "84bbceef1fa5f6b3b0d925e3ae46dd18ef7960575cc2b3eb7eaef79bf487eb1d"
+    },
+    "BanditRLProof.RL.TabularExploration.power_cost_sum": {
+      "header": "theorem power_cost_sum (H T : ℕ) (hH : 0 < H) (hT : T ≤ H)\n    (a : ℕ → ℝ) (ha : ∀ j < T, 0 ≤ a j) :\n    (∑ j ∈ range T, (1 + (H:ℝ)⁻¹)^j * a j) ≤ Real.exp 1 * ∑ j ∈ range T, a j",
+      "sha256": "e8ec8b3e197a7873785d113ed8198f339d68cf1d54d7b6a6d8a3bd1a1e1ef0fe"
+    },
+    "BanditRLProof.RL.TabularExploration.scaled_step": {
+      "header": "theorem scaled_step {S A : ℕ} (M : Model (Fin S) (Fin A)) (π : ℕ → Fin S → Fin A)\n    (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ) (u : ℝ) (hu : 0 ≤ u) (j : ℕ) (s : Fin S)\n    (hs : v j s ≤ c j (s,π j s) + u * ∫ z, v (j+1) z ∂M.P j (s,π j s)) :\n    u^j * v j s ≤ u^j * c j (s,π j s) + ∫ z, u^(j+1) * v (j+1) z ∂M.P j (s,π j s)",
+      "sha256": "557aebefcdfd445f38ce530cf22578d62ae03e1529146812eeeb7b8bc55617d4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/WeightedEpisode.lean": "c78f0e6f34fe6a532e159596e3a509525c8874e02bae2afc782261b1b69ab5ff"
+  },
+  "blind_packet_sha256": "1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd",
+  "packet_digests": [
+    "1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd"
+  ],
+  "reviewed_statement": "theorem horizon_power (H m : ℕ) (hH : 0 < H) (hm : m ≤ H) :\n    (1 + (H:ℝ)⁻¹)^m ≤ Real.exp 1\n\ntheorem power_cost_sum (H T : ℕ) (hH : 0 < H) (hT : T ≤ H)\n    (a : ℕ → ℝ) (ha : ∀ j < T, 0 ≤ a j) :\n    (∑ j ∈ range T, (1 + (H:ℝ)⁻¹)^j * a j) ≤ Real.exp 1 * ∑ j ∈ range T, a j\n\ntheorem scaled_step {S A : ℕ} (M : Model (Fin S) (Fin A)) (π : ℕ → Fin S → Fin A)\n    (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ) (u : ℝ) (hu : 0 ≤ u) (j : ℕ) (s : Fin S)\n    (hs : v j s ≤ c j (s,π j s) + u * ∫ z, v (j+1) z ∂M.P j (s,π j s)) :\n    u^j * v j s ≤ u^j * c j (s,π j s) + ∫ z, u^(j+1) * v (j+1) z ∂M.P j (s,π j s)",
+  "correspondence": "The comparison with e uses nonnegative costs."
+}

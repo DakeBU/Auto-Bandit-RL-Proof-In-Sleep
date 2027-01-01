@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.9) on printed page 120, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a finite dimensional real inner product space, a nonempty closed convex feasible set and zero regularization. Identify each linear functional with its representing vector.",
+    "The denominator includes strictly earlier observations."
+  ],
+  "representation": [
+    "Uniqueness holds for the specified past. Different earlier supports can lead to different centers.",
+    "Use the Riesz representative for each linear functional."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.quad_expand": {
+      "header": "theorem quad_expand {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (z : E) :\n    ∑ j ∈ range i, (g j z + μ j / 2 * ‖z-x j‖^2) =\n      (∑ j ∈ range i, μ j) / 2 * ‖z‖^2 -\n        inner ℝ (∑ j ∈ range i, (μ j • x j - vec (g j))) z +\n        ∑ j ∈ range i, μ j / 2 * ‖x j‖^2",
+      "sha256": "f97f2038afd362d2dadf4cafae724416aae17c7d1af9010e14bbc3efb3a48170"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_square": {
+      "header": "theorem quad_square {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ)\n    (hp : 0 < ∑ j ∈ range i, μ j) (z : E) :\n    let c := quadCenter μ x g i\n    ∑ j ∈ range i, (g j z + μ j / 2 * ‖z-x j‖^2) =\n      (∑ j ∈ range i, μ j) / 2 * (‖c-z‖^2 - ‖c‖^2) +\n        ∑ j ∈ range i, μ j / 2 * ‖x j‖^2",
+      "sha256": "01acf9c5c6ebbb4ce68c278d2433cdc587872133fe9b00de569f60fca1894522"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_order": {
+      "header": "theorem quad_order {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ)\n    (hp : 0 < ∑ j ∈ range i, μ j) (z y : E) :\n    obj 0 (quadLoss μ x g) i z ≤ obj 0 (quadLoss μ x g) i y ↔\n      ‖quadCenter μ x g i-z‖ ≤ ‖quadCenter μ x g i-y‖",
+      "sha256": "85385232bb7290edbf2f623de02ab597d76b47aafa4e5a0211ef495e75eb41f0"
+    },
+    "BanditRL.OnlineLearning.Leader.equation_7_9": {
+      "header": "theorem equation_7_9 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain E) (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ)\n    (hp : 0 < ∑ j ∈ range i, μ j) :\n    choices V.carrier 0 (quadLoss μ x g) i = {project V (quadCenter μ x g i)}",
+      "sha256": "6f60fe819fc42a5176fae32e462fd75e4394a12ec0b9a2071d06adebde2d1f7d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWeightedProjection.lean": "0293959258b1d3dbc7caabdc5da77be24cae9c54506799e92d4f66620f59f7ef"
+  },
+  "blind_packet_sha256": "0678d8650449ce7a29e09ce6977227ae5a60f740b319626cedd51e23ed9fb80e",
+  "packet_digests": [
+    "0678d8650449ce7a29e09ce6977227ae5a60f740b319626cedd51e23ed9fb80e"
+  ],
+  "reviewed_statement": "theorem quad_expand {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (z : E) :\n    ∑ j ∈ range i, (g j z + μ j / 2 * ‖z-x j‖^2) =\n      (∑ j ∈ range i, μ j) / 2 * ‖z‖^2 -\n        inner ℝ (∑ j ∈ range i, (μ j • x j - vec (g j))) z +\n        ∑ j ∈ range i, μ j / 2 * ‖x j‖^2\n\ntheorem quad_square {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ)\n    (hp : 0 < ∑ j ∈ range i, μ j) (z : E) :\n    let c := quadCenter μ x g i\n    ∑ j ∈ range i, (g j z + μ j / 2 * ‖z-x j‖^2) =\n      (∑ j ∈ range i, μ j) / 2 * (‖c-z‖^2 - ‖c‖^2) +\n        ∑ j ∈ range i, μ j / 2 * ‖x j‖^2\n\ntheorem quad_order {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ)\n    (hp : 0 < ∑ j ∈ range i, μ j) (z y : E) :\n    obj 0 (quadLoss μ x g) i z ≤ obj 0 (quadLoss μ x g) i y ↔\n      ‖quadCenter μ x g i-z‖ ≤ ‖quadCenter μ x g i-y‖\n\ntheorem equation_7_9 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain E) (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ)\n    (hp : 0 < ∑ j ∈ range i, μ j) :\n    choices V.carrier 0 (quadLoss μ x g) i = {project V (quadCenter μ x g i)}",
+  "correspondence": "A zero modulus removes the quadratic part alone."
+}

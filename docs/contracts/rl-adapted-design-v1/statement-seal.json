@@ -1,0 +1,55 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix A.5, timing in Lemma A.9, printed p. 191 / PDF p. 203",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The noise is adapted, conditionally centered and conditionally sub-Gaussian with scale one.",
+    "The feature can be measurable at the same stage as the noise.",
+    "The initial matrix is positive definite and the failure parameter is between zero and one."
+  ],
+  "representation": [
+    "Two independent fair bits give two signs, followed by zeros. The initial information is trivial. After one round only the first bit is known. After two both are known.",
+    "Time i in the Lean draws denotes printed round i plus one. The feature equals the contemporaneous noise. It is adapted and the first feature is not initially measurable.",
+    "Dimension one reduces the inverse quadratic form to the squared score divided by the design. The initial design is two and the failure level is 24/25."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AdaptedDesign.fresh_second": {
+      "header": "theorem fresh_second (f : Bool → ℝ) :\n    (fairBit.prod fairBit)[fun w => f w.2 | MeasurableSpace.comap Prod.fst inferInstance]\n      =ᵐ[fairBit.prod fairBit] fun _ => ∫ y, f y ∂fairBit",
+      "sha256": "9f775b38d097356da4b23b8edbb1d9739e27027a16e792825afdadb3e35af9e4"
+    },
+    "BanditRLProof.RL.AdaptedDesign.sign_law": {
+      "header": "theorem sign_law (m : MeasurableSpace (Bool × Bool)) (y : Bool × Bool → Bool)\n    (hf : ∀ f : Bool → ℝ, (fairBit.prod fairBit)[fun w => f (y w) | m]\n      =ᵐ[fairBit.prod fairBit] fun _ => ∫ i, f i ∂fairBit) :\n    let μ := fairBit.prod fairBit\n    (μ[fun w => (if y w then (1:ℝ) else -1) | m] =ᵐ[μ] fun _ => 0) ∧\n    ∀ u : ℝ, ∀ᵐ w ∂μ,\n      μ[fun z => Real.exp (u * (if y z then 1 else -1)) | m] w ≤ Real.exp (u^2 / 2)",
+      "sha256": "9864d2615befc5d7ede91af052b2e6fa68705cc245dc7f03dbd55b187699d941"
+    },
+    "BanditRLProof.RL.AdaptedDesign.timing": {
+      "header": "theorem timing :\n  let μ := fairBit.prod fairBit\n  IsProbabilityMeasure μ ∧\n  ∃ F : Filtration ℕ (inferInstance : MeasurableSpace (Bool × Bool)),\n    F 0 = ⊥ ∧ F 1 = MeasurableSpace.comap Prod.fst inferInstance ∧\n    (∀ k : ℕ, F (k+2) = (inferInstance : MeasurableSpace (Bool × Bool))) ∧\n    ¬ Measurable[F 0] (direction 0) ∧\n    ∀ t : ℕ, Measurable[F (t+1)] (direction t) ∧ Measurable[F (t+1)] (draw t) ∧\n      (μ[draw t | F t] =ᵐ[μ] fun _ => 0) ∧\n      ∀ u : ℝ, ∀ᵐ w ∂μ,\n        μ[fun z => Real.exp (u * draw t z) | F t] w ≤ Real.exp (u^2 / 2)",
+      "sha256": "812398b8715bf08cbcfd1ae2ab27731a32714a534967bd10cda917e6464d5fd1"
+    },
+    "BanditRLProof.RL.AdaptedDesign.threshold": {
+      "header": "theorem threshold : ceilingAt 4 < 1",
+      "sha256": "922e26c6337ed42cda7a01d5bb2b75f789432a5ac9481603d7347050f25789fd"
+    },
+    "BanditRLProof.RL.AdaptedDesign.excess": {
+      "header": "theorem excess :\n  ∀ w, energy 2 w = 4 ∧ paired 2 w = 2 ∧\n    ceilingAt (energy 2 w) < (paired 2 w)^2 / energy 2 w ∧\n    Real.sqrt (ceilingAt (energy 2 w)) < Real.sqrt ((paired 2 w)^2 / energy 2 w)",
+      "sha256": "b545776ab6e90f43cb9e7034b8b591fa43ebf40b15fe84c28bd05f3b4e8aaeba"
+    },
+    "BanditRLProof.RL.AdaptedDesign.failure": {
+      "header": "theorem failure :\n  let μ := fairBit.prod fairBit\n  (0:ℝ) < 24/25 ∧ (24:ℝ)/25 < 1 ∧\n  μ {w | ∀ n : ℕ, 0 < n → (paired n w)^2 / energy n w ≤ ceilingAt (energy n w)} = 0 ∧\n  μ {w | ∀ n : ℕ, 0 < n → Real.sqrt ((paired n w)^2 / energy n w) ≤\n    Real.sqrt (ceilingAt (energy n w))} = 0",
+      "sha256": "e66fbd50c8e2214ebb286216e0a5f88ae963ce289a2fdc41e1194c72c0de9d04"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AdaptedDesign.lean": "462132b72e471dd9cd17bcf31ebcc0291f8e2ef55f396815951f0f4233bdd991"
+  },
+  "blind_packet_sha256": "e3dee9b3d26de9950bf7cabc659b787cd2254679b796ff7feea58ae78c575e54",
+  "packet_digests": [
+    "e3dee9b3d26de9950bf7cabc659b787cd2254679b796ff7feea58ae78c575e54"
+  ],
+  "reviewed_statement": "def draw (t : ℕ) (w : Bool × Bool) : ℝ :=\n  match t with\n  | 0 => if w.1 then 1 else -1\n  | 1 => if w.2 then 1 else -1\n  | _ => 0\n\ndef direction (t : ℕ) (w : Bool × Bool) : ℝ := draw t w\n\ndef energy (n : ℕ) (w : Bool × Bool) : ℝ :=\n  2 + ∑ t ∈ Finset.range n, (direction t w)^2\n\ndef paired (n : ℕ) (w : Bool × Bool) : ℝ :=\n  ∑ t ∈ Finset.range n, direction t w * draw t w\n\ndef ceilingAt (v : ℝ) : ℝ :=\n  2 * Real.log (Real.sqrt v / Real.sqrt 2 / (24/25))\n\ndef adaptedTarget : Prop :=\n  let μ := fairBit.prod fairBit\n  IsProbabilityMeasure μ ∧\n  ∃ F : Filtration ℕ (inferInstance : MeasurableSpace (Bool × Bool)),\n    F 0 = ⊥ ∧ F 1 = MeasurableSpace.comap Prod.fst inferInstance ∧\n    (∀ k : ℕ, F (k+2) = (inferInstance : MeasurableSpace (Bool × Bool))) ∧\n    ¬ Measurable[F 0] (direction 0) ∧\n    ∀ t : ℕ, Measurable[F (t+1)] (direction t) ∧ Measurable[F (t+1)] (draw t) ∧\n      (μ[draw t | F t] =ᵐ[μ] fun _ => 0) ∧\n      ∀ u : ℝ, ∀ᵐ w ∂μ,\n        μ[fun z => Real.exp (u * draw t z) | F t] w ≤ Real.exp (u^2 / 2)\n\ndef excessTarget : Prop :=\n  ∀ w, energy 2 w = 4 ∧ paired 2 w = 2 ∧\n    ceilingAt (energy 2 w) < (paired 2 w)^2 / energy 2 w ∧\n    Real.sqrt (ceilingAt (energy 2 w)) < Real.sqrt ((paired 2 w)^2 / energy 2 w)\n\ndef simultaneousTarget : Prop :=\n  let μ := fairBit.prod fairBit\n  (0:ℝ) < 24/25 ∧ (24:ℝ)/25 < 1 ∧\n  μ {w | ∀ n : ℕ, 0 < n → (paired n w)^2 / energy n w ≤ ceilingAt (energy n w)} = 0 ∧\n  μ {w | ∀ n : ℕ, 0 < n → Real.sqrt ((paired n w)^2 / energy n w) ≤\n    Real.sqrt (ceilingAt (energy n w))} = 0",
+  "correspondence": "Refutes both forms as printed if adapted permits observing the current noise. This leaves predictable features, the cited primary paper and Proposition 5.7 outside the refutation."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.4, the coefficient of the mean residual, printed p. 98 / PDF p. 110",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=110"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Nonempty actions, features of norm at most one and the all-weight operator identity with measurable attained action maxima. The operator preserves the ball of nonnegative radius R. All earlier weights lie in the ball and the terminal weight is zero.",
+    "Nonempty actions and a zero terminal weight.",
+    "Nonnegative radius, unit-bounded features, bounded backup condition, preterminal weights in the ball and zero terminal weight."
+  ],
+  "representation": [
+    "This identity needs no initial law or roll-in policy. It holds pointwise before averaging over pairs.",
+    "The terminal coefficient is fixed to zero. This supplies the continuation convention while allowing a nonzero final reward."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.terminal_envelope": {
+      "header": "theorem terminal_envelope {S A : Type*} [Nonempty A] {d : ℕ}\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (H : ℕ)\n    (w : ℕ → EuclideanSpace ℝ (Fin d)) (h0 : w H = 0) (i : ℕ) (hi : i ≤ H) :\n    predicted H (fun j => table (fun y => (φ y).ofLp) (w j).ofLp) i =\n      envelope (table (fun y => (φ y).ofLp) (w i).ofLp)",
+      "sha256": "56664e8d11d6a393255b81f3be01c873430f904cff4177000e5c296f0e0904cf"
+    },
+    "BanditRLProof.RL.BellmanRank.backup_weights": {
+      "header": "theorem backup_weights :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n    (w : ℕ → EuclideanSpace ℝ (Fin d)),\n    0 ≤ R → (∀ x, ‖φ x‖ ≤ 1) → boundedBackups M H φ R T →\n    w H = 0 → (∀ h < H, ‖w h‖ ≤ R) →\n    let q := fun h => table (fun y => (φ y).ofLp) (w h).ofLp\n    ∀ h < H, ‖w h - T h (w (h+1))‖ ≤ 2*R ∧\n      ∀ x, stepMean M H h q x = ⟪w h - T h (w (h+1)),φ x⟫",
+      "sha256": "f5b511b5ca47bd0a0cb4dc822087fac007e09d71561fe183e878d024e5792ce9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BackupWeights.lean": "f3164caa66ffc717966fc11d6651ce30c663f3a5f3cd748ada961b2524558348"
+  },
+  "blind_packet_sha256": "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a",
+  "packet_digests": [
+    "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+  ],
+  "reviewed_statement": "def weightTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (R : ℝ)\n    (T : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n    (w : ℕ → EuclideanSpace ℝ (Fin d)),\n    0 ≤ R → (∀ x, ‖φ x‖ ≤ 1) → boundedBackups M H φ R T →\n    w H = 0 → (∀ h < H, ‖w h‖ ≤ R) →\n    let q := fun h => table (fun y => (φ y).ofLp) (w h).ofLp\n    ∀ h < H, ‖w h - T h (w (h+1))‖ ≤ 2*R ∧\n      ∀ x, stepMean M H h q x = ⟪w h - T h (w (h+1)),φ x⟫",
+  "correspondence": "The coefficient identity and its norm estimate in the proof of Proposition 8.4."
+}

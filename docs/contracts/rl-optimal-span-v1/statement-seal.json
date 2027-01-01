@@ -1,0 +1,50 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 3.4.1, Assumption 3.9 and the distinction from Bellman completeness, printed p. 45 / PDF p. 57",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=57"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Stage-indexed Markov kernels and measurable rewards in the unit interval. Each decision date uses a single coefficient covering all inputs.",
+    "Finite nonempty actions for the attained optimum interpretation. The backward implication from closure is for the recursive tables on nonempty action spaces.",
+    "The separation uses two states, one action, two decision dates and a positive scalar feature."
+  ],
+  "representation": [
+    "Represent the recursive optimal table by a dot product at every date. The finite-action characterization quantifies over every forced history and input pair.",
+    "A one-action reset model separates this assumption from both optimal and fixed-policy closure at the first decision."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.optimal_meaning": {
+      "header": "theorem optimal_meaning :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Finite A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ),\n    optimalSpan M H φ ↔\n      ∀ h < H, ∃ w, ∀ p z, IsGreatest\n        (Set.range fun π => runQ (reverseData M H) π (H-h) p z) (table φ w z)",
+      "sha256": "2dec4c283e8d3ce245eeaa3876fae7069fbe06bbc96dedd7663082b3e2fc28ff"
+    },
+    "BanditRLProof.FixedRegression.closure_span": {
+      "header": "theorem closure_span :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ),\n    closedBackups M H φ → optimalSpan M H φ",
+      "sha256": "a53c24ccaef93fd7b1a24f209c972c27bc3464632a731313b4f299cba26e7e99"
+    },
+    "BanditRLProof.FixedRegression.pair_tables": {
+      "header": "theorem pair_tables (z : Bool × Unit) :\n    atStage resetPair 2 0 z = scalarPair z 0 ∧ atStage resetPair 2 1 z = 0",
+      "sha256": "36ecbdd7b81f82340bf990f8850a912ad22cd2fae787754fcf34184dc8cd1ed6"
+    },
+    "BanditRLProof.FixedRegression.pair_shift": {
+      "header": "theorem pair_shift :\n    ¬ ∃ w, ∀ z, table scalarPair w z =\n      backup (resetPair.P 0) (resetPair.r 0) (fun y => scalarPair (y,()) 0) z",
+      "sha256": "239804b4eb36b6fd7fed9b3c9cb88f136478cbc568c43cf3a27504e01fb79ada"
+    },
+    "BanditRLProof.FixedRegression.span_gap": {
+      "header": "theorem span_gap :\n  ∃ (M : Model Bool Unit) (φ : Bool × Unit → Fin 1 → ℝ),\n    Measurable φ ∧ (∀ z, φ z 0 ∈ Set.Icc (1/2 : ℝ) 1) ∧\n    (∀ z, 0 < atStage M 2 0 z) ∧ optimalSpan M 2 φ ∧\n    ¬ closedBackups M 2 φ ∧ ¬ completeFor M 2 φ (fun _ _ => ())",
+      "sha256": "5babbb0afe8050db4d422ee0f496f3bf2b6eb2f9f869d53bcdca28a0e46dd105"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OptimalSpan.lean": "db773aab44146c687c8a8995b68023a7291704aa02a25e7fb6d67aeba892212a"
+  },
+  "blind_packet_sha256": "16137ca1fb0ff6a04a036ae2c8778f034243942042ae9e41ce6cf08fa8553159",
+  "packet_digests": [
+    "16137ca1fb0ff6a04a036ae2c8778f034243942042ae9e41ce6cf08fa8553159"
+  ],
+  "reviewed_statement": "def optimalSpan (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ) : Prop :=\n  ∀ h < H, ∃ w, ∀ z, atStage M H h z = table φ w z\n\ndef spanMeaningTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Finite A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ),\n    optimalSpan M H φ ↔\n      ∀ h < H, ∃ w, ∀ p z, IsGreatest\n        (Set.range fun π => runQ (reverseData M H) π (H-h) p z) (table φ w z)\n\ndef spanImplicationTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ),\n    closedBackups M H φ → optimalSpan M H φ\n\ndef spanGapTarget : Prop :=\n  ∃ (M : Model Bool Unit) (φ : Bool × Unit → Fin 1 → ℝ),\n    Measurable φ ∧ (∀ z, φ z 0 ∈ Set.Icc (1/2 : ℝ) 1) ∧\n    (∀ z, 0 < atStage M 2 0 z) ∧ optimalSpan M 2 φ ∧\n    ¬ closedBackups M 2 φ ∧ ¬ completeFor M 2 φ (fun _ _ => ())",
+  "correspondence": "Assumption 3.9 as a recursive-table property. Its interpretation via actual greatest forced returns is established for finite nonempty actions. The example separates hypotheses. It makes no claim for the query lower bound of Theorem 3.10."
+}

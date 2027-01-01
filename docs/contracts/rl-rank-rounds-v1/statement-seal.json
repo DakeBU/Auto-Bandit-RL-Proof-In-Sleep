@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 8.6, choosing a whole number of rounds, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Positive horizon, dimension and supplied tolerance. Both norm budgets are at least one. Use eight as the universal round coefficient.",
+    "Positive horizon, dimension and tolerance, with both budgets at least one."
+  ],
+  "representation": [
+    "This calculation by itself cannot solve an implicit equation in the error and round count.",
+    "Use a natural ceiling with the explicit coefficient eight. Retain both inequalities after casting the count to a real number."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.rank_rounds": {
+      "header": "theorem rank_rounds :\n  ∀ (H d : ℕ) (B C ε : ℝ), 0 < H → 0 < d → 1 ≤ B → 1 ≤ C → 0 < ε →\n    let T := rankRounds H d B C ε\n    let L := rankLog H d B C ε\n    0 < T ∧ 8 * (H:ℝ) * d * L ≤ T ∧ (T:ℝ) ≤ 9 * (H:ℝ) * d * L",
+      "sha256": "99844be42c9170d14fc74567d0274af107b2de4040a317b612cb6b8b23e7b5a6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RankRounds.lean": "0dce453d7fbb26a65b71a98917a8c1b3c514b49d6425675c72d6a16d5b754cf2"
+  },
+  "blind_packet_sha256": "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703",
+  "packet_digests": [
+    "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+  ],
+  "reviewed_statement": "def rankRounds (H d : ℕ) (B C ε : ℝ) : ℕ :=\n  ⌈8 * (H:ℝ) * d * rankLog H d B C ε⌉₊\n\ndef roundsTarget : Prop :=\n  ∀ (H d : ℕ) (B C ε : ℝ), 0 < H → 0 < d → 1 ≤ B → 1 ≤ C → 0 < ε →\n    let T := rankRounds H d B C ε\n    let L := rankLog H d B C ε\n    0 < T ∧ 8 * (H:ℝ) * d * L ≤ T ∧ (T:ℝ) ≤ 9 * (H:ℝ) * d * L",
+  "correspondence": "The source also feeds T into the statistical rate. That separate equation is not solved by this ceiling."
+}

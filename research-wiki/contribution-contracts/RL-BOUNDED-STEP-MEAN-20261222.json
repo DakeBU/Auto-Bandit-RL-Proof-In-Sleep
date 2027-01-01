@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-BOUNDED-STEP-MEAN-20261222",
+  "route": "reinforcement-learning/chapter-8/bounded-step-mean",
+  "frontier_cell": "rl-bounded-step-mean",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.10 and 8.11, controlling the integrands, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "target": "Every conditional mean has absolute value at most twice the score bound plus one.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/BoundedStepMean.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.bounded_step_mean"
+  ],
+  "source_assumptions": [
+    "Fix an active stage, a consistent score and a common absolute bound on the preterminal scores.",
+    "Measurable spaces, nonempty action space, a consistent score and its preterminal bound."
+  ],
+  "representation": [
+    "The stage must precede the horizon. This lemma does not obtain a score budget from the reward range.",
+    "Apply the pointwise residual bound before integration at a fixed pair. The terminal continuation vanishes."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the Q and V definitions, realization and occupancy laws, observation integrability, linear algebra on finite-dimensional ranges and finite integrals. Use the existing loss bound and the probability version of the integral norm estimate."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.loss_integrable",
+      "norm_integral_le_of_norm_le_const",
+      "BanditRLProof.RL.BellmanRank.stepMean"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.bounded_step_mean"
+    ],
+    "known_consumers": [
+      "Tests.BoundedStepMeanCanary.zero_score",
+      "Tests.BoundedStepMeanCanary.last_reward",
+      "BanditRLProof.RL.BellmanRank.pair_occupancy_rank",
+      "BanditRLProof.RL.BellmanRank.state_occupancy_rank"
+    ],
+    "planned_consumers": [
+      "Supply the conditional cap in the normalized transition calculation."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain the reward term even for a zero score budget."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-bounded-step-mean",
+    "blind_decoder": "Independent neutral_o verified the BI52 digest and reconstructed the seven statements from the packet alone. Every conditional mean has magnitude at most twice the given preterminal score bound plus one at an active date. Packet SHA256 values 86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5",
+    "source_reviewer": "Independent dual_source read pp. 95 to 97, 100 and 102 before comparing the packet and reconstruction. Independent repair_source checked the unrestricted claims and the proposed sufficient conditions. Accepted. The bound is on each tested candidate, and a common score bound makes the conclusion uniform.",
+    "remaining_semantic_delta": "The stage must precede the horizon. This lemma does not obtain a score budget from the reward range. Apply the pointwise residual bound before integration at a fixed pair. The terminal continuation vanishes."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Separate the finite algebraic identities from the two bounded rank conclusions. Supply a sufficient uniform score bound and check an unrestricted realizable counterexample.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.bounded_step_mean"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How large can the mean residual be?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "No score restriction follows from bounded rewards alone.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.BoundedStepMean",
+      "python -B -m unittest tools.test_book_registry",
+      "At horizon one check the bound of one on the zero score and the exact negative reward identity."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/BoundedStepMean.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-bounded-step-mean:86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+      ],
+      "expected_information_gain": "Every conditional mean has absolute value at most twice the score bound plus one.",
+      "shared_verified_context_digest": "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Invoke the established one-step residual lemma.",
+      "selection_reason": "Retain the reward term even for a zero score budget."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Propositions 8.10 and 8.11, controlling the integrands",
+        "Scores and greedy policies",
+        "One-step errors",
+        "A bounded class in the chapter"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.bounded_step_mean"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

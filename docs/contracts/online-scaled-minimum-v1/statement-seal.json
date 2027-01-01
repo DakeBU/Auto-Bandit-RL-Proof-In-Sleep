@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.4 with the interior condition on the current point, printed p. 87 / PDF p. 99",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=99"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The current distribution has strictly positive coordinates and each scale is positive. Minimize the weighted entropy divergence from the current point plus the rate times the corrected linear fee over the closed simplex.",
+    "The input line in Algorithm 6.4 needs the positive base required by Definition 6.4."
+  ],
+  "representation": [
+    "The existence proof uses continuity. It gives no numerical procedure with a specified approximation error.",
+    "The step is a minimum over the full closed simplex. No positivity requirement is placed on its output in the definition."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.scale_normalizer": {
+      "header": "theorem scale_normalizer {d : ℕ} (η : ℝ) (c g x : Fin d → ℝ)\n    (hc : ∀ i, 0 < c i) (hxs : x ∈ nonnegativeMassSimplex d 1) (hx : ∀ i, 0 < x i) :\n    ∃ y ∈ nonnegativeMassSimplex d 1, (∀ i, 0 < y i) ∧\n      ∃ r : ℝ, ∀ i, c i * Real.log (y i / x i) + η * scaledFee η (c i) (g i) = r",
+      "sha256": "c0f1a1fe1475a03a5e923d051ad7c147f25871912da7b8b74744e0d98ffe942e"
+    },
+    "BanditRL.OnlineEntropy.scale_step_exact": {
+      "header": "theorem scale_step_exact {d : ℕ} (η : ℝ) (c g x y : Fin d → ℝ)\n    (hc : ∀ i, 0 < c i) (hxs : x ∈ nonnegativeMassSimplex d 1) (hx : ∀ i, 0 < x i) :\n    scaleStep η c g x y ↔\n      y ∈ nonnegativeMassSimplex d 1 ∧ (∀ i, 0 < y i) ∧\n      ∃ r : ℝ, ∀ i, c i * Real.log (y i / x i) + η * scaledFee η (c i) (g i) = r",
+      "sha256": "cce745e8a3c83423948b1038241479a89633bfb28d007d3f9dd908c38d49a048"
+    },
+    "BanditRL.OnlineEntropy.scale_step_unique": {
+      "header": "theorem scale_step_unique {d : ℕ} (η : ℝ) (c g x : Fin d → ℝ)\n    (hc : ∀ i, 0 < c i) (hxs : x ∈ nonnegativeMassSimplex d 1) (hx : ∀ i, 0 < x i) :\n    ∃! y, scaleStep η c g x y",
+      "sha256": "d47eeb5805ac053997d6bdc9a197dc0a25e5550b27062ddac459f08bf19d11de"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledMinimum.lean": "83f6115332a9d68044a0c35ff2667ad911059f803b95d88c9156bd927bcc4e61"
+  },
+  "blind_packet_sha256": "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f",
+  "packet_digests": [
+    "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f"
+  ],
+  "reviewed_statement": "theorem scale_normalizer {d : ℕ} (η : ℝ) (c g x : Fin d → ℝ)\n    (hc : ∀ i, 0 < c i) (hxs : x ∈ nonnegativeMassSimplex d 1) (hx : ∀ i, 0 < x i) :\n    ∃ y ∈ nonnegativeMassSimplex d 1, (∀ i, 0 < y i) ∧\n      ∃ r : ℝ, ∀ i, c i * Real.log (y i / x i) + η * scaledFee η (c i) (g i) = r\n\ntheorem scale_step_exact {d : ℕ} (η : ℝ) (c g x y : Fin d → ℝ)\n    (hc : ∀ i, 0 < c i) (hxs : x ∈ nonnegativeMassSimplex d 1) (hx : ∀ i, 0 < x i) :\n    scaleStep η c g x y ↔\n      y ∈ nonnegativeMassSimplex d 1 ∧ (∀ i, 0 < y i) ∧\n      ∃ r : ℝ, ∀ i, c i * Real.log (y i / x i) + η * scaledFee η (c i) (g i) = r\n\ntheorem scale_step_unique {d : ℕ} (η : ℝ) (c g x : Fin d → ℝ)\n    (hc : ∀ i, 0 < c i) (hxs : x ∈ nonnegativeMassSimplex d 1) (hx : ∀ i, 0 < x i) :\n    ∃! y, scaleStep η c g x y",
+  "correspondence": "The derivation proves the equivalence and uniqueness from the minimization rule under the explicit base condition."
+}

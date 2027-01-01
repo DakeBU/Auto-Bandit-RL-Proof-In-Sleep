@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.3, Proposition 9.7, printed p. 116 / PDF p. 128",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+    "A positive discount and a positive reward produce the strict inequality. The reward also respects the MDP bound."
+  ],
+  "representation": [
+    "The proposition gives a concrete witness on the full real parameter table. It does not require an optimizing parameter to exist.",
+    "The statement includes the Markov action rule at every table and uses the actual trajectory value."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.fork_gap": {
+      "header": "theorem fork_gap (r c : ℝ) :\n    (1/2) * (c * twoMoveMean r (pairedLogits (Real.log 3))) +\n      (1/2) * (c * twoMoveMean r (pairedLogits (-Real.log 3))) -\n      c * twoMoveMean r (pairedLogits 0) = c * r / 16",
+      "sha256": "719de0205a86a2a5150cbe506b6aae1447e4d7d38b859f98242453139aaad714"
+    },
+    "BanditRLProof.PolicyGradient.positive_fork_gap": {
+      "header": "theorem positive_fork_gap (r c : ℝ) (hr : 0 < r) (hc : 0 < c) :\n    ¬ ConcaveOn ℝ Set.univ (fun θ => c * twoMoveMean r θ)",
+      "sha256": "19066b41f0e5935dedccdacc116bf869b40fa10baf36a94d448f3c7c1d5ebef0"
+    },
+    "BanditRLProof.PolicyGradient.fork_discounted": {
+      "header": "theorem fork_discounted (r γ : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (θ : Fin 5 → Bool → ℝ) [IsMarkovKernel (softmaxTable θ)] :\n    stateValue (Kernel.deterministic forkStep (measurable_of_countable _)) (softmaxTable θ) (forkPay r) γ 0 =\n      γ * twoMoveMean r θ",
+      "sha256": "34731f4e9bc493c20bd29836a38e2a3744f66d99120a4f3d5c4997ad0dec4e3f"
+    },
+    "BanditRLProof.PolicyGradient.proposition_9_7": {
+      "header": "theorem proposition_9_7 (r γ : ℝ) (hr : r ∈ Set.Ioc (0:ℝ) 1) (hg : γ ∈ Set.Ioo (0:ℝ) 1) :\n    ∃ h : ∀ θ : Fin 5 → Bool → ℝ, IsMarkovKernel (softmaxTable θ),\n      ¬ ConcaveOn ℝ Set.univ (fun θ =>\n        letI := h θ\n        stateValue (Kernel.deterministic forkStep (measurable_of_countable _)) (softmaxTable θ) (forkPay r) γ 0)",
+      "sha256": "9c72772ad4c7f73f30ae7952c011c98c725f7b4ee5437df113ebbfeab9d7b411"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NonconcaveSoftmax.lean": "e9df84ecdcc0e6df4f1a3787dcea1a0d81666b476842d127c393582508452d9e"
+  },
+  "blind_packet_sha256": "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0",
+  "packet_digests": [
+    "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+  ],
+  "reviewed_statement": "theorem fork_gap (r c : ℝ) :\n    (1/2) * (c * twoMoveMean r (pairedLogits (Real.log 3))) +\n      (1/2) * (c * twoMoveMean r (pairedLogits (-Real.log 3))) -\n      c * twoMoveMean r (pairedLogits 0) = c * r / 16\n\ntheorem positive_fork_gap (r c : ℝ) (hr : 0 < r) (hc : 0 < c) :\n    ¬ ConcaveOn ℝ Set.univ (fun θ => c * twoMoveMean r θ)\n\ntheorem fork_discounted (r γ : ℝ) (hr : r ∈ Set.Icc (0:ℝ) 1) (hg : 0 ≤ γ) (hl : γ < 1)\n    (θ : Fin 5 → Bool → ℝ) [IsMarkovKernel (softmaxTable θ)] :\n    stateValue (Kernel.deterministic forkStep (measurable_of_countable _)) (softmaxTable θ) (forkPay r) γ 0 =\n      γ * twoMoveMean r θ\n\ntheorem proposition_9_7 (r γ : ℝ) (hr : r ∈ Set.Ioc (0:ℝ) 1) (hg : γ ∈ Set.Ioo (0:ℝ) 1) :\n    ∃ h : ∀ θ : Fin 5 → Bool → ℝ, IsMarkovKernel (softmaxTable θ),\n      ¬ ConcaveOn ℝ Set.univ (fun θ =>\n        letI := h θ\n        stateValue (Kernel.deterministic forkStep (measurable_of_countable _)) (softmaxTable θ) (forkPay r) γ 0)",
+  "correspondence": "This is one explicit nonconcave objective. No claim about the convergence of a chosen optimizer follows."
+}

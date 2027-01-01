@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 8.6, common rank bounds under the actual sampling laws, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The score functions have measurable greedy policies. Each stage admits a factorization with the same two norm budgets. The selected loss family has a uniform rate.",
+    "Measurable greedy policies, common norm bounds at least one and a distribution-free rate. V also needs a finite action set with measurable singletons."
+  ],
+  "representation": [
+    "The V statement uses finite nonempty actions and measurable singletons. Q can use general nonempty measurable action spaces.",
+    "Use common supplied row and column budgets with the existing mode errors. Unpack integrability from the rate separately under each observation law."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.budgeted_rank": {
+      "header": "theorem budgeted_rank :\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (s : S) (H d : ℕ) (B C : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (rate : ℕ → ℝ → ℝ),\n    (∀ g, consistent H (q g) (π g)) →\n    (budgeted H d B C (modeError false M s H q π) → uniformRate H (scoreFamily M H q) rate →\n      qRank M (Measure.dirac s) H d q π) ∧\n    ∀ [MeasurableSingletonClass A] [Fintype A],\n      budgeted H d B C (modeError true M s H q π) →\n      uniformRate H (weightedFamily M H q π) rate → vRank M (Measure.dirac s) H d q π",
+      "sha256": "129d5692f41a00a588ee6d7bdfee599a9b2d4cac25bb8e53dec27a20bc33a71c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BudgetedRank.lean": "b4d02f02a82bccca989c0a0953067b9cea1c940b68e618ea8c40ee47c2faaf40"
+  },
+  "blind_packet_sha256": "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f",
+  "packet_digests": [
+    "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f"
+  ],
+  "reviewed_statement": "def budgeted {G : Type*} (H d : ℕ) (B C : ℝ) (E : ℕ → G → G → ℝ) : Prop :=\n  1 ≤ B ∧ 1 ≤ C ∧\n    ∀ h < H, ∃ X W : G → EuclideanSpace ℝ (Fin d), factors (E h) X W B C\n\ndef budgetedRankTarget : Prop :=\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (s : S) (H d : ℕ) (B C : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (rate : ℕ → ℝ → ℝ),\n    (∀ g, consistent H (q g) (π g)) →\n    (budgeted H d B C (modeError false M s H q π) → uniformRate H (scoreFamily M H q) rate →\n      qRank M (Measure.dirac s) H d q π) ∧\n    ∀ [MeasurableSingletonClass A] [Fintype A],\n      budgeted H d B C (modeError true M s H q π) →\n      uniformRate H (weightedFamily M H q π) rate → vRank M (Measure.dirac s) H d q π",
+  "correspondence": "Distribution-free uniform rate for the selected losses and exact factors with common budgets."
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-PLANNING-FLOW-20261221",
+  "route": "reinforcement-learning/chapter-1/occupancy-flow",
+  "frontier_cell": "rl-planning-flow",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.4, equations (1.9)–(1.11) and Proposition 1.15, printed pp. 16–17 / PDF pp. 28–29",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=28"
+  },
+  "target": "Prove the series, both balance laws, return identity and both directions of Proposition 1.15.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/PlanningFlow.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.start_series",
+    "BanditRLProof.DiscountedRL.start_flow",
+    "BanditRLProof.DiscountedRL.average_flow",
+    "BanditRLProof.DiscountedRL.poly_iff"
+  ],
+  "source_assumptions": [
+    "Finite states with measurable singletons.",
+    "Finite nonempty actions with measurable singletons.",
+    "Stationary Markov transition probabilities.",
+    "Rewards between zero and one.",
+    "Discount at least zero and strictly less than one.",
+    "An initial state probability for the averaged statements.",
+    "Stationary Markov policies can randomize. The polytope does not assume unit mass separately."
+  ],
+  "representation": [
+    "Real tables in the finite model. Analytic results extend rational data without claiming bit complexity.",
+    "Optimal values are suprema over randomized history policies. The first forced pair is retained and rewarded.",
+    "Time zero samples the first action. A singleton reward measures pair visits. Markov instances are explicit in the two occupancy definitions and bound by dependent existence in the converse.",
+    "Only the return clause needs a reward. The series and moment identities hold for every policy. No division on zero rows."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "StationaryValues, StationaryOccupancy, PlanningBackup, PlanningPrimal, DiscountedPath, finite integrals and PMF.ofFintype."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.expected_hasSum",
+      "BanditRLProof.DiscountedRL.eventPay_bounds",
+      "BanditRLProof.DiscountedRL.expected_step",
+      "BanditRLProof.DiscountedRL.marginal_succ",
+      "BanditRLProof.DiscountedRL.marginal_shift",
+      "BanditRLProof.DiscountedRL.integral_after_kernel",
+      "BanditRLProof.DiscountedRL.stationary_consistency",
+      "BanditRLProof.DiscountedRL.table_integrable",
+      "BanditRLProof.DiscountedRL.primalCost"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.planMass",
+      "BanditRLProof.DiscountedRL.inPoly",
+      "BanditRLProof.DiscountedRL.visits",
+      "BanditRLProof.DiscountedRL.average_flow",
+      "BanditRLProof.DiscountedRL.disintegrate_table",
+      "BanditRLProof.DiscountedRL.flow_weight",
+      "BanditRLProof.DiscountedRL.flow_identify",
+      "BanditRLProof.DiscountedRL.poly_iff"
+    ],
+    "known_consumers": [
+      "BanditRLProof.DiscountedRL.gap_identity",
+      "BanditRLProof.DiscountedRL.recover_random",
+      "Tests.RouteCheck.impossible",
+      "Tests.FlowCanary.two_laws"
+    ],
+    "planned_consumers": [
+      "Comparisons between different policies via discounted occupancy."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the path law, pair process and existing stationary return. Derive balance by indicator tests and identify a feasible table using arbitrary bounded rewards."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-planning-flow",
+    "blind_decoder": "Independent neutral_b reconstructed the fixed and averaged mass, the two flow laws, the moment identity, unit mass and both directions of the stationary characterization. Packet SHA256 values 67a17f45b8bbdcad6b4d59639d1a4ee9137f0da74a0a4b1eb02ef1c8bad8b478",
+    "source_reviewer": "Independent rl_source checked equations (1.9) through (1.11), Proposition 1.15 and the following return identity. Markov binders in the private packet are made explicit as typeclass arguments in Lean.",
+    "remaining_semantic_delta": "Real tables in the finite model. Analytic results extend rational data without claiming bit complexity. Optimal values are suprema over randomized history policies. The first forced pair is retained and rewarded. Time zero samples the first action. A singleton reward measures pair visits. Markov instances are explicit in the two occupancy definitions and bound by dependent existence in the converse. Only the return clause needs a reward. The series and moment identities hold for every policy. No division on zero rows."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The characterization relates a table and a stationary law within one finite model. Empty rows prevent a canonical inverse policy.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.start_series",
+      "BanditRLProof.DiscountedRL.start_flow",
+      "BanditRLProof.DiscountedRL.average_flow",
+      "BanditRLProof.DiscountedRL.poly_iff"
+    ],
+    "visual_review": "Checked the signatures, selected teaching edges and all formulas at widths 390 and 1366 in the chapter preview.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Which tables can a stationary policy produce?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Finite spaces, real data and stationary policies. A zero row permits arbitrary action probabilities. A feasible table need not identify a unique policy.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.PlanningFlow Tests.PlanningRoute",
+      "python -B -m unittest tools.test_book_registry",
+      "Tests.PlanningFlow checks two policies differing at an unreachable state at discount 0 and 1/2. Tests.PlanningRoute rejects an impossible unit table."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/PlanningFlow.lean",
+      "Tests/PlanningRoute.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-planning-flow:67a17f45b8bbdcad6b4d59639d1a4ee9137f0da74a0a4b1eb02ef1c8bad8b478"
+      ],
+      "expected_information_gain": "Prove the series, both balance laws, return identity and both directions of Proposition 1.15.",
+      "shared_verified_context_digest": "67a17f45b8bbdcad6b4d59639d1a4ee9137f0da74a0a4b1eb02ef1c8bad8b478"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Evaluate pair indicators under the stationary path law.",
+      "selection_reason": "Keep the path law, pair process and existing stationary return. Derive balance by indicator tests and identify a feasible table using arbitrary bounded rewards."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked the signatures, selected teaching edges and all formulas at widths 390 and 1366 in the chapter preview. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Equation (1.9)",
+        "Equation (1.10)",
+        "Equation (1.11)",
+        "Proposition 1.15",
+        "Return as an occupancy expectation"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.start_series",
+        "BanditRLProof.DiscountedRL.start_flow",
+        "BanditRLProof.DiscountedRL.average_flow",
+        "BanditRLProof.DiscountedRL.poly_iff"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

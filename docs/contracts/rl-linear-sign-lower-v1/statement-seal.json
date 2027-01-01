@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using the quantifiers for measurable seeded decisions, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "In dimension d at least two choose the paired action set D and prior ρ. Then allow any independent seed law ν and any rule X measurable in the seed at each sign history, with values in D at every seed and history.",
+    "The fixed prior concerns the parameter. The seed has its own independent probability law."
+  ],
+  "representation": [
+    "The statement assumes the specified seed representation and d at least two. General policy kernels and the scalar case require separate arguments.",
+    "The theorem uses sign histories with measurable seed input and pointwise feasibility."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.sign_bound_rate": {
+      "header": "theorem sign_bound_rate {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d) (n : ℕ) (hn : max (256:ℝ) ((d:ℝ)^2/16) ≤ n) :\n    (d:ℝ)*Real.sqrt n/2500 ≤\n      ∫ w, ∫ ω, vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∂ν ∂pairPrior d",
+      "sha256": "66b613a77f99337fdde4c9a1f6f6e2a716cff8d9d3bd5e2b0557d37bc6218d31"
+    },
+    "BanditRLProof.RL.AngularLower.pair_sign_policy": {
+      "header": "theorem pair_sign_policy {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d) (n : ℕ) (hn : max (256:ℝ) ((d:ℝ)^2/16) ≤ n) :\n    signPolicyBound d (pairChoices d) (pairPrior d) ν X n",
+      "sha256": "83555b56443d5484b7933a25fa206e444e435a1540d26f444d57553d671ac62a"
+    },
+    "BanditRLProof.RL.AngularLower.seeded_vector_lower": {
+      "header": "theorem seeded_vector_lower (d : ℕ) (hd : 2 ≤ d) :\n    ∃ (D : Set (Fin d → ℝ)) (ρ : Measure (Fin d → ℝ)), signInstance d D ρ ∧\n      ∀ (Ω : Type*) [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]\n        (X : Ω → List Bool → Fin d → ℝ), (∀ h, Measurable (fun ω => X ω h)) →\n        (∀ ω h, X ω h ∈ D) → ∀ n : ℕ, max (256:ℝ) ((d:ℝ)^2/16) ≤ n →\n          signPolicyBound d D ρ ν X n",
+      "sha256": "5267e9a144a6f20d054fc753c427216555d81463fa455eaa8211b94dfb5a83ce"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearSignLower.lean": "124972b389bc928c1b4442c44463d3d42bdf5baf071c0ec4a5ae857f5a1fd914"
+  },
+  "blind_packet_sha256": "4986c220a134748c73815717bab698734c3d0318d7a3cf2b516797b4326b2cca",
+  "packet_digests": [
+    "4986c220a134748c73815717bab698734c3d0318d7a3cf2b516797b4326b2cca"
+  ],
+  "reviewed_statement": "theorem sign_bound_rate {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d) (n : ℕ) (hn : max (256:ℝ) ((d:ℝ)^2/16) ≤ n) :\n    (d:ℝ)*Real.sqrt n/2500 ≤\n      ∫ w, ∫ ω, vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∂ν ∂pairPrior d\n\ntheorem pair_sign_policy {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d) (n : ℕ) (hn : max (256:ℝ) ((d:ℝ)^2/16) ≤ n) :\n    signPolicyBound d (pairChoices d) (pairPrior d) ν X n\n\ntheorem seeded_vector_lower (d : ℕ) (hd : 2 ≤ d) :\n    ∃ (D : Set (Fin d → ℝ)) (ρ : Measure (Fin d → ℝ)), signInstance d D ρ ∧\n      ∀ (Ω : Type*) [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]\n        (X : Ω → List Bool → Fin d → ℝ), (∀ h, Measurable (fun ω => X ω h)) →\n        (∀ ω h, X ω h ∈ D) → ∀ n : ℕ, max (256:ℝ) ((d:ℝ)^2/16) ≤ n →\n          signPolicyBound d D ρ ν X n",
+  "correspondence": "This derived lower bound retains the dimension and strategy restrictions of the construction."
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CHAIN-DERIVATIVE-PROFILE-20261228",
+  "route": "reinforcement-learning/chapter-10/chain-derivative-profile",
+  "frontier_cell": "rl-chain-derivative-profile",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "target": "Produce the initial-state operator norm estimate at order k and keep its growth factor explicit.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ChainDerivativeProfile.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.chain_derivative_profile",
+    "BanditRLProof.PolicyGradient.chain_derivative_start"
+  ],
+  "source_assumptions": [
+    "Use the chosen extension on the open strip with positive H. Each interior first probability is at most one quarter. Fix a target order k and write M = H+1. Set Wᵢ = 2H+3ⁱ and Aₘ = (M/3ᴹ)(4Mk)ᵐ.",
+    "The first coordinate at each interior position is at most one quarter. All first entries lie in the open strip."
+  ],
+  "representation": [
+    "Large k can make this bound uninformative. The order threshold and exponential decay need an additional estimate.",
+    "The bounds refer to the Euclidean operator norm for the explicit smooth extension."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the original weighted comparison, local derivative estimates at all state types and the discount gap. Apply the spatial comparison once per derivative order."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.chain_comparison",
+      "BanditRLProof.PolicyGradient.chain_scale_forcing",
+      "BanditRLProof.PolicyGradient.chain_sensitivity_middle"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.chain_derivative_profile",
+      "BanditRLProof.PolicyGradient.chain_derivative_start"
+    ],
+    "known_consumers": [
+      "Tests.ChainDerivativeProfileCanary.strip",
+      "Tests.ChainDerivativeProfileCanary.order_0",
+      "Tests.ChainDerivativeProfileCanary.order_1",
+      "Tests.ChainDerivativeProfileCanary.order_2",
+      "Tests.ChainDerivativeProfileCanary.simultaneous",
+      "Tests.ChainDerivativeProfileCanary.terminal_high"
+    ],
+    "planned_consumers": [
+      "Use the order restriction to estimate the growth factor."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Order zero uses the natural power convention."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-chain-derivative-profile",
+    "blind_decoder": "Blind reader neutral_o reconstructed the neighbor inequality, the scale identity and endpoint bounds, the induction through order k and the starting-state specialization. Packet SHA256 values 3c07a3b15d69ef5fd50b299c7474875afeee5c61ce1793d9483d152c6de60ea9",
+    "source_reviewer": "Independent reviewer dual_source checked eight statements, one definition, fifteen tests and the frozen prior statements. A vanishing scale at positive m when k is zero does not occur in the range of the derivative profile.",
+    "remaining_semantic_delta": "Large k can make this bound uninformative. The order threshold and exponential decay need an additional estimate. The bounds refer to the Euclidean operator norm for the explicit smooth extension."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The differentiated recurrence still has the unknown norm on neighboring positions. Fixing the final order allows a single family of spatial estimates to be propagated by induction.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.chain_derivative_profile",
+      "BanditRLProof.PolicyGradient.chain_derivative_start"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How do local estimates control the start?",
+    "banditrlwiki": "no-change-with-reason: Use the spatial comparison at each order through k for the specified extension. Keep the interior quarter cap explicit. The initial-state estimate still needs a separate calculation for the restricted exponential rate.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The starting profile is derived support for the exponential specialization.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ChainDerivativeProfile",
+      "python -B -m unittest tools.test_book_registry",
+      "Why must the induction hypothesis hold at every position instead of just at position zero?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ChainDerivativeProfile.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-chain-derivative-profile:3c07a3b15d69ef5fd50b299c7474875afeee5c61ce1793d9483d152c6de60ea9"
+      ],
+      "expected_information_gain": "Produce the initial-state operator norm estimate at order k and keep its growth factor explicit.",
+      "shared_verified_context_digest": "3c07a3b15d69ef5fd50b299c7474875afeee5c61ce1793d9483d152c6de60ea9"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "At a positive order use the terminal derivative bound.",
+      "selection_reason": "Order zero uses the natural power convention."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Supporting derivative estimates for Proposition 10.1",
+        "Three free coordinates per policy row"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.chain_derivative_profile",
+        "BanditRLProof.PolicyGradient.chain_derivative_start"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

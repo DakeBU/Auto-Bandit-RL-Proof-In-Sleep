@@ -1,0 +1,187 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-KERNEL-POLICY-TRANSFER-20261229",
+  "route": "reinforcement-learning/chapter-5/kernel-policy-transfer",
+  "frontier_cell": "rl-kernel-policy-transfer",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using equality of risks almost everywhere, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Transfer the seed lower bound to a measurable policy on full finite histories.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/KernelPolicyTransfer.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.kernel_paths_ae",
+    "BanditRLProof.RL.AngularLower.kernel_seed_ae",
+    "BanditRLProof.RL.AngularLower.kernel_seed_integrable",
+    "BanditRLProof.RL.AngularLower.kernel_seed_rate",
+    "BanditRLProof.RL.AngularLower.kernel_policy_transfer"
+  ],
+  "source_assumptions": [
+    "Fix a compact sign instance with prior ρ and a feasible padding action. For each sign history a jointly measurable sampler has the prescribed Markov law at every sequence. Let A be the tape average of vector risk and B the kernel risk, both functions of the parameter.",
+    "The action sampler has the exact kernel law for every state at each fixed history."
+  ],
+  "representation": [
+    "This transfer fixes the sampler and instance. Choosing an instance before all kernel policies is a further step.",
+    "The event of legal means and the correct maximum has prior probability one."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use almost everywhere equality to transfer integrability and the integral bound separately, then specialize a universal seed guarantee to the sampler."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.kernel_paths_ae",
+      "BanditRLProof.RL.AngularLower.kernel_seed_ae",
+      "BanditRLProof.RL.AngularLower.kernel_seed_integrable",
+      "BanditRLProof.RL.AngularLower.kernel_seed_rate",
+      "BanditRLProof.RL.AngularLower.kernel_policy_transfer"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.kernel_paths_ae",
+      "BanditRLProof.RL.AngularLower.kernel_seed_ae",
+      "BanditRLProof.RL.AngularLower.kernel_seed_integrable",
+      "BanditRLProof.RL.AngularLower.kernel_seed_rate",
+      "BanditRLProof.RL.AngularLower.kernel_policy_transfer",
+      "BanditRLProof.RL.AngularLower.signKernelBound"
+    ],
+    "known_consumers": [
+      "Tests.KernelPolicyTransferCanary.dirac_paths",
+      "Tests.KernelPolicyTransferCanary.mean_integral_equal",
+      "Tests.KernelPolicyTransferCanary.finite_from_seed",
+      "Tests.KernelPolicyTransferCanary.lower_from_seed",
+      "Tests.KernelPolicyTransferCanary.normalized_from_seed"
+    ],
+    "planned_consumers": [
+      "Apply a uniform seed guarantee to one realization of any given policy."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate integrability from equality of integrals."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-kernel-policy-transfer",
+    "blind_decoder": "The reconstruction distinguished a transfer for a fixed sampler from existence of one instance valid for all the stated kernels and horizons. Packet SHA256 values 4bb41e2c3632764b8fd8ff556c032fb9b9fc53629764ccd0943aa6f5801c69a1",
+    "source_reviewer": "The review checked the common prior, the factor 2500, the dimension restriction and the absence of a general policy representation theorem.",
+    "remaining_semantic_delta": "This transfer fixes the sampler and instance. Choosing an instance before all kernel policies is a further step. The event of legal means and the correct maximum has prior probability one."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The instance must be chosen before the learner. Its seed result can be applied to the measurable realization of a particular kernel policy.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.kernel_paths_ae",
+      "BanditRLProof.RL.AngularLower.kernel_seed_ae",
+      "BanditRLProof.RL.AngularLower.kernel_seed_integrable",
+      "BanditRLProof.RL.AngularLower.kernel_seed_rate",
+      "BanditRLProof.RL.AngularLower.kernel_policy_transfer"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How can a lower bound pass from a sampled policy to its kernel?",
+    "banditrlwiki": "no-change-with-reason: For every d at least two one compact sign instance works for all feasible padding actions and Markov action kernels indexed by past signs and acting on past actions. At horizons n at least the larger of 256 and d squared over 16 the prior mean pseudo-regret is at least d times the square root of n divided by 2500.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A bound already established for the sampled policy passes to the kernel at the same prior.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.KernelPolicyTransfer",
+      "python -B -m unittest tools.test_book_registry",
+      "Which part of the transfer needs an integrability premise?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/KernelPolicyTransfer.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-kernel-policy-transfer:4bb41e2c3632764b8fd8ff556c032fb9b9fc53629764ccd0943aa6f5801c69a1"
+      ],
+      "expected_information_gain": "Transfer the seed lower bound to a measurable policy on full finite histories.",
+      "shared_verified_context_digest": "4bb41e2c3632764b8fd8ff556c032fb9b9fc53629764ccd0943aa6f5801c69a1"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "For almost every parameter apply the finite distribution theorem.",
+      "selection_reason": "Separate integrability from equality of integrals."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument using equality of risks almost everywhere",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.kernel_paths_ae",
+        "BanditRLProof.RL.AngularLower.kernel_seed_ae",
+        "BanditRLProof.RL.AngularLower.kernel_seed_integrable",
+        "BanditRLProof.RL.AngularLower.kernel_seed_rate",
+        "BanditRLProof.RL.AngularLower.kernel_policy_transfer"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

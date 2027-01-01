@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Starting policy and large tolerances, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite discounted control with rewards between zero and one. The evaluation law is fixed. An optimal stationary comparator attains the unrestricted benchmark at every state.",
+    "The comparator represents the actual optimum."
+  ],
+  "representation": [
+    "A smaller tolerance can require an optimization argument.",
+    "The evaluation uses unpenalized returns."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.zero_table_uniform": {
+      "header": "theorem zero_table_uniform {S A : Type*} [Fintype A] [Nonempty A] (s : S) (a : A) :\n    softmaxProbability ((0 : S → A → ℝ) s) a = 1 / (Fintype.card A : ℝ)",
+      "sha256": "fcec81bec734efcecd61dc275527dcdd28929e386ddddddbc82f2371b4c96d1d"
+    },
+    "BanditRLProof.PolicyGradient.optimal_return_ceiling": {
+      "header": "theorem optimal_return_ceiling {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (σ : Kernel S A) [IsMarkovKernel σ] (hopt : stateValue P σ r γ = topV P r γ) :\n    primalCost ρ (topV P r γ) ≤ 1 / (1-γ)",
+      "sha256": "d03e90ef40a7594a47a38e5e535c7f54358b1f0736cc64aa88604f9c97a3706f"
+    },
+    "BanditRLProof.PolicyGradient.large_tolerance_gap": {
+      "header": "theorem large_tolerance_gap {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (σ : Kernel S A) [IsMarkovKernel σ] (hopt : stateValue P σ r γ = topV P r γ)\n    (ε : ℝ) (he : 1 / (1-γ) ≤ ε) (θ : S → A → ℝ) :\n    primalCost ρ (topV P r γ) - logitReturn P ρ γ r θ ≤ ε",
+      "sha256": "74502816e47c443982eb683c84447882608e197d54f1e5ce4bc4a2f0c1f3f502"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BarrierReturnCeiling.lean": "67410f4b7270c6a27d712c49d667ad35f3a09adafbae0a9bebc74c27e98b69a4"
+  },
+  "blind_packet_sha256": "4564392dc7cf241a0fa8348970b0541f3be28cc4e26d28f801e53cdd84109c9e",
+  "packet_digests": [
+    "4564392dc7cf241a0fa8348970b0541f3be28cc4e26d28f801e53cdd84109c9e"
+  ],
+  "reviewed_statement": "theorem zero_table_uniform {S A : Type*} [Fintype A] [Nonempty A] (s : S) (a : A) :\n    softmaxProbability ((0 : S → A → ℝ) s) a = 1 / (Fintype.card A : ℝ)\n\ntheorem optimal_return_ceiling {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (σ : Kernel S A) [IsMarkovKernel σ] (hopt : stateValue P σ r γ = topV P r γ) :\n    primalCost ρ (topV P r γ) ≤ 1 / (1-γ)\n\ntheorem large_tolerance_gap {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty S] [Nonempty A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (σ : Kernel S A) [IsMarkovKernel σ] (hopt : stateValue P σ r γ = topV P r γ)\n    (ε : ℝ) (he : 1 / (1-γ) ≤ ε) (θ : S → A → ℝ) :\n    primalCost ρ (topV P r γ) - logitReturn P ρ γ r θ ≤ ε",
+  "correspondence": "This case works without bounding the size of the tuned weight."
+}

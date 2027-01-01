@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the occupation expression in Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finite states and actions with measurable singletons. Fix the initial state distribution, dynamics and a nonnegative discount below one. The objective uses unit-interval rewards and all entries have derivatives at the reference point.",
+    "The signed derivative is taken in the real normed parameter space. The scalar action value uses the reference policy."
+  ],
+  "representation": [
+    "The derivative is evaluated under fixed dynamics and a fixed initial state law. The first action follows the moving policy.",
+    "The state weight times the action probability is the normalized pair mass."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.change_to_pair": {
+      "header": "theorem change_to_pair {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) (x : S × A) :\n    (visits (planMass P γ μ (π θ)) x.1 * actionValue P (π θ) r γ x) • D x =\n      planMass P γ μ (π θ) x • (actionValue P (π θ) r γ x • supportedScore π θ x)",
+      "sha256": "4e7d3db33c16b56e3d017921c042c1f923c72e616cb78e851746bc84f743e688"
+    },
+    "BanditRLProof.PolicyGradient.score_occupation_derivative": {
+      "header": "theorem score_occupation_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x, planMass P γ μ (π θ) x •\n        (actionValue P (π θ) r γ x • supportedScore π θ x)) θ",
+      "sha256": "e3231b946b09dc75a9d34cc8d70a44235b4aecf2ad2bc306441511de9abf8e74"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScoreOccupation.lean": "9f1319b415d8b693a13cc7a7b8fc9b3359f935d356b9228296307c661fe085f4"
+  },
+  "blind_packet_sha256": "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985",
+  "packet_digests": [
+    "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+  ],
+  "reviewed_statement": "theorem change_to_pair {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) (x : S × A) :\n    (visits (planMass P γ μ (π θ)) x.1 * actionValue P (π θ) r γ x) • D x =\n      planMass P γ μ (π θ) x • (actionValue P (π θ) r γ x • supportedScore π θ x)\n\ntheorem score_occupation_derivative {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (D : S × A → Θ →L[ℝ] ℝ)\n    (hd : ∀ x, HasFDerivAt (fun u => (π u x.1).real {x.2}) (D x) θ) :\n    HasFDerivAt (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ)\n      ((1-γ)⁻¹ • ∑ x, planMass P γ μ (π θ) x •\n        (actionValue P (π θ) r γ x • supportedScore π θ x)) θ",
+  "correspondence": "The result is in the continuous dual and bypasses any raw trajectory log-score series."
+}

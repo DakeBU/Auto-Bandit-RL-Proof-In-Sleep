@@ -1,0 +1,87 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.5, the auxiliary exponential update and Equation (7.5), printed p. 110 / PDF p. 122",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=122"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite real coordinates and a positive base on the nonnegative orthant. The scale is positive.",
+    "The curvature comparison needs a probability base and nonnegative loss coordinates.",
+    "The linear regret estimate uses a positive horizon, a nonempty action set and nondecreasing scales positive on the played prefix."
+  ],
+  "representation": [
+    "The auxiliary point minimizes over the entire nonnegative orthant. Its coordinates need not sum to one.",
+    "The derivative of the coordinate slope represents the Hessian under the dot pairing. The inverse acts on coordinates by multiplication.",
+    "The segment bound holds at every point. A scalar remainder gives the regret estimate directly."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.KLBoundary.atom_positive": {
+      "header": "theorem atom_positive (u v : ℝ) (hu : 0 ≤ u) (hv : 0 < v) (hne : u ≠ v) :\n    0 < u * Real.log (u/v) - u + v",
+      "sha256": "449687a60bd16176ca29e6defcb533e600741fffe48320b6d8799319d32901dc"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.orthant_gap": {
+      "header": "theorem orthant_gap {d : ℕ} (u v : Fin d → ℝ) (hu : ∀ i, 0 ≤ u i)\n    (hv : ∀ i, 0 < v i) :\n    0 ≤ divergence u v ∧ (divergence u v = 0 ↔ u = v)",
+      "sha256": "6c5109f38f08eb1d1933d32a0190bb794d180ec2d7ea33234b2c302b3c06d2e6"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.slope_formula": {
+      "header": "theorem slope_formula {d : ℕ} (z : Fin d → ℝ) (hz : ∀ i, 0 < z i) :\n    DifferentiableAt ℝ entropy z ∧\n      (∀ v, fderiv ℝ entropy z v = ∑ i, entropySlope z i * v i) ∧\n      DifferentiableAt ℝ entropySlope z ∧\n      ∀ v i, fderiv ℝ entropySlope z v i = v i / z i",
+      "sha256": "462639806d034528157b2daa82fcf840c293d75a951c847b0931d2fd2b1d836b"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.slope_inverse": {
+      "header": "theorem slope_inverse {d : ℕ} (z : Fin d → ℝ) (hz : ∀ i, 0 < z i) :\n    (fderiv ℝ entropySlope z).IsInvertible ∧\n    ∀ v i, (fderiv ℝ entropySlope z).inverse v i = v i * z i",
+      "sha256": "333c0ea225fa6a535b4cfe3c932b75c6e27bb6ce4888448c7b28eabb8bf006c3"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.tilt_positive": {
+      "header": "theorem tilt_positive {d : ℕ} (x g : Fin d → ℝ) (a : ℝ) (hx : ∀ i, 0 < x i) :\n    ∀ i, 0 < rawTilt x g a i",
+      "sha256": "f3373ae940869b6edf7f84db65569746fc517b747e9ec3204c9f262d0d90208a"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.tilt_identity": {
+      "header": "theorem tilt_identity {d : ℕ} (x g u : Fin d → ℝ) (a : ℝ) (hx : ∀ i, 0 < x i)\n    (ha : 0 < a) (hu : ∀ i, 0 ≤ u i) :\n    (∑ i, g i * u i) + a * divergence u x =\n      a * divergence u (rawTilt x g a) + a * ∑ i, (x i - rawTilt x g a i)",
+      "sha256": "addc6e939072f63bbbab3f02d4d9f87ba742429d10f7fe8599bbede9a391fe1f"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.raw_minimum": {
+      "header": "theorem raw_minimum :\n  ∀ {d : ℕ} (x g : Fin d → ℝ) (a : ℝ), (∀ i, 0 < x i) → 0 < a →\n    let V := {z : Fin d → ℝ | ∀ i, 0 ≤ z i}\n    let F := fun z => (∑ i, g i * z i) + a * divergence z x\n    {z | z ∈ V ∧ IsMinOn F V z} = {rawTilt x g a}",
+      "sha256": "316112610accc759abf2fdeb8e5eb6d96cd0fe1a43e246bf6e3463c79048b98f"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.tilt_segment": {
+      "header": "theorem tilt_segment {d : ℕ} (x g : Fin d → ℝ) (a : ℝ) (hx : ∀ i, 0 < x i)\n    (hg : ∀ i, 0 ≤ g i) (ha : 0 < a) (z : Fin d → ℝ)\n    (hz : z ∈ segment ℝ x (rawTilt x g a)) :\n    ∀ i, 0 < z i ∧ z i ≤ x i",
+      "sha256": "0fec4ede132d61a5e21129f900c6bed643536fa00e165e8990ea85c8a81f6395"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.weighted_square": {
+      "header": "theorem weighted_square {d : ℕ} (g x : Fin d → ℝ)\n    (hx : ∀ i, 0 ≤ x i) (sx : (∑ i, x i) = 1) :\n    (∑ i, g i ^ 2 * x i) ≤ ‖g‖^2",
+      "sha256": "165470f6153882899a3e8c9e8c474ea65494a67a584acd80112c5c2f90cf3956"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.entropy_curvature": {
+      "header": "theorem entropy_curvature :\n  ∀ {d : ℕ} (x g : Fin d → ℝ) (a : ℝ), (∀ i, 0 < x i) →\n    (∑ i, x i) = 1 → (∀ i, 0 ≤ g i) → 0 < a →\n    ∀ z ∈ segment ℝ x (rawTilt x g a), (∀ i, 0 < z i) ∧\n      DifferentiableAt ℝ entropy z ∧\n      (∀ v, fderiv ℝ entropy z v = ∑ i, entropySlope z i * v i) ∧\n      DifferentiableAt ℝ entropySlope z ∧\n      (∀ v i, fderiv ℝ entropySlope z v i = v i / z i) ∧\n      (fderiv ℝ entropySlope z).IsInvertible ∧\n      (∑ i, g i * (fderiv ℝ entropySlope z).inverse g i) = (∑ i, g i ^ 2 * z i) ∧\n      (∑ i, g i ^ 2 * z i) ≤ (∑ i, g i ^ 2 * x i) ∧\n      (∑ i, g i ^ 2 * x i) ≤ ‖g‖^2",
+      "sha256": "67bb2638e746203d1b8915762f35dec9629e3e774238f56d62fa83d809eeeff7"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.exponential_remainder": {
+      "header": "theorem exponential_remainder (b : ℝ) (hb : 0 ≤ b) :\n    Real.exp (-b) ≤ 1 - b + b^2 / 2",
+      "sha256": "122d136b63d5c622980fa96523fb04f810d9baddf7d1481ad61cb5c182f58dbe"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.tilt_cost": {
+      "header": "theorem tilt_cost (x g a : ℝ) (hx : 0 ≤ x) (hg : 0 ≤ g) (ha : 0 < a) :\n    g*x - a*(x-x*Real.exp (-g/a)) ≤ g^2*x/(2*a)",
+      "sha256": "93a402a9fdd1a27e7d7b86ba52c12cb0eeb3ac443869408aaef0f7d30d46afda"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.weighted_cost": {
+      "header": "theorem weighted_cost {d : ℕ} (u p g : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1)\n    (hp : ∀ j, 0 < p j) (sp : (∑ j, p j) = 1) (a : ℝ) (ha : 0 < a)\n    (hg : ∀ j, 0 ≤ g j) :\n    (∑ j, g j * (p j-u j)) - a * finiteKL u p ≤ (∑ j, g j ^ 2 * p j) / (2*a)",
+      "sha256": "353d864922b15b112b204b369bf0e529e76448edc9c0c89ba9aae8be5bc14e28"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.weighted_regret": {
+      "header": "theorem weighted_regret :\n  ∀ {d : ℕ} [NeZero d] (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ),\n    0 < T → (∀ i < T, 0 < a i) → Monotone a → (∀ i < T, ∀ j, 0 ≤ g i j) →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      (∑ i ∈ range T, ∑ j, g i j * (egPredict a g i j - u j)) ≤\n        a (T-1) * (entropy u + Real.log d) +\n          ∑ i ∈ range T, (∑ j, (g i j)^2 * egPredict a g i j) / (2*a i)",
+      "sha256": "a7d59d00d03168a0b0988f189cf87e799dbab5f426f67ce3e2ad3ef9cf35ce23"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWeightedLeader.lean": "0a1c13d83e2ebef3b9a2574933d14d6ea72c23aa5e0e536bc81f337d39bd1914"
+  },
+  "blind_packet_sha256": "ea8c451028a57e1ac8e645799eec74a98913addddf0124aec7bf49a329b9a17f",
+  "packet_digests": [
+    "ea8c451028a57e1ac8e645799eec74a98913addddf0124aec7bf49a329b9a17f"
+  ],
+  "reviewed_statement": "def rawTilt {d : ℕ} (x g : Fin d → ℝ) (a : ℝ) (j : Fin d) : ℝ :=\n  x j * Real.exp (-(g j) / a)\n\ndef entropySlope {d : ℕ} (x : Fin d → ℝ) (i : Fin d) : ℝ := Real.log (x i) + 1\n\ndef tiltTarget : Prop :=\n  ∀ {d : ℕ} (x g : Fin d → ℝ) (a : ℝ), (∀ i, 0 < x i) → 0 < a →\n    let V := {z : Fin d → ℝ | ∀ i, 0 ≤ z i}\n    let F := fun z => (∑ i, g i * z i) + a * divergence z x\n    {z | z ∈ V ∧ IsMinOn F V z} = {rawTilt x g a}\n\ndef curvatureTarget : Prop :=\n  ∀ {d : ℕ} (x g : Fin d → ℝ) (a : ℝ), (∀ i, 0 < x i) →\n    (∑ i, x i) = 1 → (∀ i, 0 ≤ g i) → 0 < a →\n    ∀ z ∈ segment ℝ x (rawTilt x g a), (∀ i, 0 < z i) ∧\n      DifferentiableAt ℝ entropy z ∧\n      (∀ v, fderiv ℝ entropy z v = ∑ i, entropySlope z i * v i) ∧\n      DifferentiableAt ℝ entropySlope z ∧\n      (∀ v i, fderiv ℝ entropySlope z v i = v i / z i) ∧\n      (fderiv ℝ entropySlope z).IsInvertible ∧\n      (∑ i, g i * (fderiv ℝ entropySlope z).inverse g i) = (∑ i, g i ^ 2 * z i) ∧\n      (∑ i, g i ^ 2 * z i) ≤ (∑ i, g i ^ 2 * x i) ∧\n      (∑ i, g i ^ 2 * x i) ≤ ‖g‖^2\n\ndef weightedTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ),\n    0 < T → (∀ i < T, 0 < a i) → Monotone a → (∀ i < T, ∀ j, 0 ≤ g i j) →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      (∑ i ∈ range T, ∑ j, g i j * (egPredict a g i j - u j)) ≤\n        a (T-1) * (entropy u + Real.log d) +\n          ∑ i ∈ range T, (∑ j, (g i j)^2 * egPredict a g i j) / (2*a i)",
+  "correspondence": "Equation (7.5) at every point of the segment and a derived weighted regret bound for nonnegative linear feedback. No assertion that an arbitrary point gives the earlier local regret formula."
+}

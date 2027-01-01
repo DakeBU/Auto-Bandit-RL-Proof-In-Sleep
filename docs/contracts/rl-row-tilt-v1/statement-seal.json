@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Translation and reweighting, printed p. 125 / PDF p. 137",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "On a finite nonempty action set add a multiple of a signal and a constant to each logit. Take a fresh softmax of the shifted row.",
+    "The row has finitely many actions and is nonempty."
+  ],
+  "representation": [
+    "A valid softmax identity alone does not establish that a particular gradient has this form.",
+    "The signal can later be instantiated by the advantage."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.row_partition_positive": {
+      "header": "theorem row_partition_positive {A : Type*} [Fintype A] [Nonempty A]\n    (z Q : A → ℝ) (c : ℝ) :\n    0 < rowPartition z Q c",
+      "sha256": "50fe5461568087e3eb55b0a242254cad575f1b14a6ed8981b27e51fb8c14cada"
+    },
+    "BanditRLProof.PolicyGradient.partition_as_ratio": {
+      "header": "theorem partition_as_ratio {A : Type*} [Fintype A] [Nonempty A]\n    (z Q : A → ℝ) (c : ℝ) (t : ℝ) :\n    softmaxDenominator (fun a => z a + c * Q a + t) =\n      softmaxDenominator z * rowPartition z Q c * Real.exp t",
+      "sha256": "ce85f09014421790aa77915f39f84e789e5057f1df8445b664d821212472ca00"
+    },
+    "BanditRLProof.PolicyGradient.probability_tilt": {
+      "header": "theorem probability_tilt {A : Type*} [Fintype A] [Nonempty A]\n    (z Q : A → ℝ) (c : ℝ) (t : ℝ) (a : A) :\n    softmaxProbability (fun b => z b + c * Q b + t) a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c",
+      "sha256": "8b475d532a74bb1636fd8c6d5b2764fea86531e8f3850e8a819284fb107b81cd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RowTilt.lean": "9bd3c53be3019a4ff1ae0d009fe82409bd639237a5d4df696a7897a5c11be59e"
+  },
+  "blind_packet_sha256": "ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72",
+  "packet_digests": [
+    "ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72"
+  ],
+  "reviewed_statement": "theorem row_partition_positive {A : Type*} [Fintype A] [Nonempty A]\n    (z Q : A → ℝ) (c : ℝ) :\n    0 < rowPartition z Q c\n\ntheorem partition_as_ratio {A : Type*} [Fintype A] [Nonempty A]\n    (z Q : A → ℝ) (c : ℝ) (t : ℝ) :\n    softmaxDenominator (fun a => z a + c * Q a + t) =\n      softmaxDenominator z * rowPartition z Q c * Real.exp t\n\ntheorem probability_tilt {A : Type*} [Fintype A] [Nonempty A]\n    (z Q : A → ℝ) (c : ℝ) (t : ℝ) (a : A) :\n    softmaxProbability (fun b => z b + c * Q b + t) a =\n      softmaxProbability z a * Real.exp (c * Q a) / rowPartition z Q c",
+  "correspondence": "This is a normalization calculation."
+}

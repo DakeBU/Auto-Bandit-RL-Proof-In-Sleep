@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using updates of individual tape entries, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For a fixed sign list h of length t, write s and x for the earlier actions and current action reconstructed from ω. Slot i can be replaced by a unit interval value z.",
+    "The rule is jointly measurable at each sign history for the measurability claims."
+  ],
+  "representation": [
+    "No fresh input is guaranteed beyond the final slot. These update identities do not require independent random variables.",
+    "The update arguments only use position and recursion."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.past_measurable": {
+      "header": "theorem past_measurable {α : Type*} [MeasurableSpace α] (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (n : ℕ) (h : List Bool) :\n    Measurable (fun ω : Fin (n+1) → I => pastActions x₀ f ω h)",
+      "sha256": "bc6ef1db77535757a05604d2b9c2370113e8186db0b91687cd4145e1dee4f60d"
+    },
+    "BanditRLProof.RL.AngularLower.taped_measurable": {
+      "header": "theorem taped_measurable {α : Type*} [MeasurableSpace α] (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (n : ℕ) (h : List Bool) :\n    Measurable (fun ω : Fin (n+1) → I => tapedAction x₀ f ω h)",
+      "sha256": "6a3ded4620d035b2bcd1566d555a58714f48ad9e2e77cf8016aecf64ef6f57ff"
+    },
+    "BanditRLProof.RL.AngularLower.past_update": {
+      "header": "theorem past_update {α : Type*} (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) {n : ℕ} (ω : Fin (n+1) → I)\n    (h : List Bool) (i : Fin (n+1)) (hi : h.length ≤ i.val) (z : I) :\n    pastActions x₀ f (Function.update ω i z) h = pastActions x₀ f ω h",
+      "sha256": "c2e31ddd5fb9406121a488c0df3f10bec9f21087cd3b8141cea8bb4b11c39e02"
+    },
+    "BanditRLProof.RL.AngularLower.taped_update_later": {
+      "header": "theorem taped_update_later {α : Type*} (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) {n : ℕ} (ω : Fin (n+1) → I)\n    (h : List Bool) (i : Fin (n+1)) (hi : h.length < i.val) (z : I) :\n    tapedAction x₀ f (Function.update ω i z) h = tapedAction x₀ f ω h",
+      "sha256": "b4e89f712b60088cc1a1f87e18db61b526dfd8928b2807734e34d02a85abac7e"
+    },
+    "BanditRLProof.RL.AngularLower.taped_update_now": {
+      "header": "theorem taped_update_now {α : Type*} (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) {n : ℕ} (ω : Fin (n+1) → I)\n    (h : List Bool) (hl : h.length ≤ n) (z : I) :\n    tapedAction x₀ f (Function.update ω (tapeSlot n h) z) h =\n      f h (pastActions x₀ f ω h) z",
+      "sha256": "084c6dd49c64e0222f4af3fdb2f0b8d9a08521445935447d3bf8b8241b53bb7a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HistoryRandomness.lean": "bd0b461cc48ea0fd5b9e735aab9b3426c65e7f996c9eb4fd90f6d4fea0f9c8e6"
+  },
+  "blind_packet_sha256": "4bd2935ee25e99fd32a3b937f691d99023cfb7c37d57c8c4dc22df3c5049cf62",
+  "packet_digests": [
+    "4bd2935ee25e99fd32a3b937f691d99023cfb7c37d57c8c4dc22df3c5049cf62"
+  ],
+  "reviewed_statement": "theorem past_measurable {α : Type*} [MeasurableSpace α] (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (n : ℕ) (h : List Bool) :\n    Measurable (fun ω : Fin (n+1) → I => pastActions x₀ f ω h)\n\ntheorem taped_measurable {α : Type*} [MeasurableSpace α] (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) (hf : ∀ h, Measurable (Function.uncurry (f h)))\n    (n : ℕ) (h : List Bool) :\n    Measurable (fun ω : Fin (n+1) → I => tapedAction x₀ f ω h)\n\ntheorem past_update {α : Type*} (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) {n : ℕ} (ω : Fin (n+1) → I)\n    (h : List Bool) (i : Fin (n+1)) (hi : h.length ≤ i.val) (z : I) :\n    pastActions x₀ f (Function.update ω i z) h = pastActions x₀ f ω h\n\ntheorem taped_update_later {α : Type*} (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) {n : ℕ} (ω : Fin (n+1) → I)\n    (h : List Bool) (i : Fin (n+1)) (hi : h.length < i.val) (z : I) :\n    tapedAction x₀ f (Function.update ω i z) h = tapedAction x₀ f ω h\n\ntheorem taped_update_now {α : Type*} (x₀ : α)\n    (f : List Bool → (ℕ → α) → I → α) {n : ℕ} (ω : Fin (n+1) → I)\n    (h : List Bool) (hl : h.length ≤ n) (z : I) :\n    tapedAction x₀ f (Function.update ω (tapeSlot n h) z) h =\n      f h (pastActions x₀ f ω h) z",
+  "correspondence": "When the history length is at most n, replacing the current input leaves the earlier action sequence unchanged."
+}

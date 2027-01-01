@@ -1,0 +1,51 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, Theorem 3.1 and the weighted Jensen step, printed p. 24 / PDF p. 36",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The data are independent and identically distributed.",
+    "The internal randomness of the learner is independent of the sample vector.",
+    "Predictions are chosen before seeing the current example.",
+    "The decision set is nonempty, closed and convex in Euclidean space.",
+    "Each loss is convex and subdifferentiable on that domain.",
+    "Every prediction is feasible.",
+    "The weights are positive and deterministic.",
+    "The comparator is fixed and feasible."
+  ],
+  "representation": [
+    "The proof assumes joint measurability after real conversion, integrability at all fixed feasible points, integrable realized losses and integrable risk at the average. The scalar risk is controlled. No claim about vector measurability under arbitrary sigma algebras is needed.",
+    "A positive horizon makes the denominator positive.",
+    "The loss is proper with global supporting subgradients at the feasible points.",
+    "Each fixed feasible loss section has a finite absolute first moment.",
+    "Feasibility of the whole played prefix holds almost surely.",
+    "The seed is independent of the full data vector. A measurable rule only receives this seed and past observations."
+  ],
+  "signatures": {
+    "BanditRL.OnlineToBatch.population_convex": {
+      "header": "theorem population_convex {D E : Type*} [MeasurableSpace D]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (V : BanditRL.OnlineGradientDescent.Domain E) (f : E → D → EReal)\n    (hsub : ∀ z, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (fun x => f x z))\n    (hint : ∀ x ∈ V.carrier, Integrable (fun z => (f x z).toReal) ρ) :\n    ConvexOn ℝ V.carrier (fun x => ∫ z, (f x z).toReal ∂ρ)",
+      "sha256": "9469afd926c17f31882437be378d7d25c4c59f3d64e11003091cf2fd3c046816"
+    },
+    "BanditRL.OnlineToBatch.weighted_conversion": {
+      "header": "theorem weighted_conversion {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace E]\n    {P : Measure Ω} [IsProbabilityMeasure P] {ρ : Measure D} [IsProbabilityMeasure ρ]\n    [AddCommGroup E] [Module ℝ E]\n    (f : E → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (Z : ℕ → Ω → D) (X : ℕ → Ω → E) (α : ℕ → ℝ) (T : ℕ)\n    (hz : ∀ t < T, Measurable (Z t)) (hlaw : ∀ t < T, P.map (Z t) = ρ)\n    (hx : ∀ t < T, Measurable (X t)) (hind : ∀ t < T, IndepFun (X t) (Z t) P)\n    (hi : ∀ t < T, Integrable (fun ω => f (X t ω) (Z t ω)) P)\n    (V : Set E) (hconv : ConvexOn ℝ V (fun x => ∫ z, f x z ∂ρ))\n    (hT : 0 < T) (hα : ∀ t < T, 0 < α t)\n    (hplay : ∀ᵐ ω ∂P, ∀ t < T, X t ω ∈ V)\n    (havg : Integrable (fun ω => ∫ z, f ((range T).centerMass α (fun t => X t ω)) z ∂ρ) P)\n    (hint : ∀ x ∈ V, Integrable (f x) ρ)\n    (u : E) (hu : u ∈ V) :\n    (∀ᵐ ω ∂P, (range T).centerMass α (fun t => X t ω) ∈ V) ∧\n    Integrable (fun ω => comparatorRegret (fun t x => α t * f x (Z t ω)) (fun t => X t ω) u T) P ∧\n    (∫ ω, ∫ z, f ((range T).centerMass α (fun t => X t ω)) z ∂ρ ∂P) ≤\n      (∫ z, f u z ∂ρ) + (∫ ω, comparatorRegret (fun t x => α t * f x (Z t ω)) (fun t => X t ω) u T ∂P) /\n      (∑ t ∈ range T, α t)",
+      "sha256": "20aa8bca17049cfb94259b2559cad1d424032de267dec65a4e5dc5bfb26c6ee8"
+    },
+    "BanditRL.OnlineToBatch.theorem_3_1": {
+      "header": "theorem theorem_3_1 {Ω R D E : Type*} [MeasurableSpace Ω] [MeasurableSpace R]\n    [MeasurableSpace D] [MeasurableSpace E]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {P : Measure Ω} [IsProbabilityMeasure P] {ρ : Measure D} [IsProbabilityMeasure ρ]\n    (V : BanditRL.OnlineGradientDescent.Domain E) (f : E → D → EReal)\n    (hsub : ∀ z, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (fun x => f x z))\n    (hf : Measurable (fun p : E × D => (f p.1 p.2).toReal))\n    (hint : ∀ x ∈ V.carrier, Integrable (fun z => (f x z).toReal) ρ)\n    {T : ℕ} (U : Ω → R) (Z : ℕ → Ω → D) (X : ℕ → Ω → E)\n    (hseed_meas : Measurable U) (hz : ∀ t < T, Measurable (Z t))\n    (hdraw : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hseed : IndepFun U (fun ω (i : Fin T) => Z i.val ω) P)\n    (hpast : ∀ t < T, ∃ A : R × (Fin t → D) → E, Measurable A ∧\n      ∀ ω, X t ω = A (U ω, fun j => Z j.val ω))\n    (hlaw : ∀ t < T, P.map (Z t) = ρ)\n    (α : ℕ → ℝ) (hT : 0 < T) (hα : ∀ t < T, 0 < α t)\n    (hplay : ∀ᵐ ω ∂P, ∀ t < T, X t ω ∈ V.carrier)\n    (hi : ∀ t < T, Integrable (fun ω => (f (X t ω) (Z t ω)).toReal) P)\n    (havg : Integrable (fun ω => ∫ z, (f ((range T).centerMass α (fun t => X t ω)) z).toReal ∂ρ) P)\n    (u : E) (hu : u ∈ V.carrier) :\n    (∀ᵐ ω ∂P, (range T).centerMass α (fun t => X t ω) ∈ V.carrier) ∧\n    Integrable (fun ω => comparatorRegret (fun t x => α t * (f x (Z t ω)).toReal) (fun t => X t ω) u T) P ∧\n    (∫ ω, ∫ z, (f ((range T).centerMass α (fun t => X t ω)) z).toReal ∂ρ ∂P) ≤\n      (∫ z, (f u z).toReal ∂ρ) +\n      (∫ ω, comparatorRegret (fun t x => α t * (f x (Z t ω)).toReal) (fun t => X t ω) u T ∂P) /\n      (∑ t ∈ range T, α t)",
+      "sha256": "c90a5f972238c4257975442a42c3a569745acb7468310db03476577d31439fe5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineToBatch.lean": "3b2336942a138b24dadc6215ee7f142f720c69fd808e405ea6dd4f253a247649"
+  },
+  "blind_packet_sha256": "5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4",
+  "packet_digests": [
+    "5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4"
+  ],
+  "reviewed_statement": "theorem population_convex {D E : Type*} [MeasurableSpace D]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (V : BanditRL.OnlineGradientDescent.Domain E) (f : E → D → EReal)\n    (hsub : ∀ z, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (fun x => f x z))\n    (hint : ∀ x ∈ V.carrier, Integrable (fun z => (f x z).toReal) ρ) :\n    ConvexOn ℝ V.carrier (fun x => ∫ z, (f x z).toReal ∂ρ)\n\ntheorem weighted_conversion {Ω D E : Type*} [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace E]\n    {P : Measure Ω} [IsProbabilityMeasure P] {ρ : Measure D} [IsProbabilityMeasure ρ]\n    [AddCommGroup E] [Module ℝ E]\n    (f : E → D → ℝ) (hf : Measurable (Function.uncurry f))\n    (Z : ℕ → Ω → D) (X : ℕ → Ω → E) (α : ℕ → ℝ) (T : ℕ)\n    (hz : ∀ t < T, Measurable (Z t)) (hlaw : ∀ t < T, P.map (Z t) = ρ)\n    (hx : ∀ t < T, Measurable (X t)) (hind : ∀ t < T, IndepFun (X t) (Z t) P)\n    (hi : ∀ t < T, Integrable (fun ω => f (X t ω) (Z t ω)) P)\n    (V : Set E) (hconv : ConvexOn ℝ V (fun x => ∫ z, f x z ∂ρ))\n    (hT : 0 < T) (hα : ∀ t < T, 0 < α t)\n    (hplay : ∀ᵐ ω ∂P, ∀ t < T, X t ω ∈ V)\n    (havg : Integrable (fun ω => ∫ z, f ((range T).centerMass α (fun t => X t ω)) z ∂ρ) P)\n    (hint : ∀ x ∈ V, Integrable (f x) ρ)\n    (u : E) (hu : u ∈ V) :\n    (∀ᵐ ω ∂P, (range T).centerMass α (fun t => X t ω) ∈ V) ∧\n    Integrable (fun ω => comparatorRegret (fun t x => α t * f x (Z t ω)) (fun t => X t ω) u T) P ∧\n    (∫ ω, ∫ z, f ((range T).centerMass α (fun t => X t ω)) z ∂ρ ∂P) ≤\n      (∫ z, f u z ∂ρ) + (∫ ω, comparatorRegret (fun t x => α t * f x (Z t ω)) (fun t => X t ω) u T ∂P) /\n      (∑ t ∈ range T, α t)\n\ntheorem theorem_3_1 {Ω R D E : Type*} [MeasurableSpace Ω] [MeasurableSpace R]\n    [MeasurableSpace D] [MeasurableSpace E]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {P : Measure Ω} [IsProbabilityMeasure P] {ρ : Measure D} [IsProbabilityMeasure ρ]\n    (V : BanditRL.OnlineGradientDescent.Domain E) (f : E → D → EReal)\n    (hsub : ∀ z, BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (fun x => f x z))\n    (hf : Measurable (fun p : E × D => (f p.1 p.2).toReal))\n    (hint : ∀ x ∈ V.carrier, Integrable (fun z => (f x z).toReal) ρ)\n    {T : ℕ} (U : Ω → R) (Z : ℕ → Ω → D) (X : ℕ → Ω → E)\n    (hseed_meas : Measurable U) (hz : ∀ t < T, Measurable (Z t))\n    (hdraw : iIndepFun (fun i : Fin T => Z i.val) P)\n    (hseed : IndepFun U (fun ω (i : Fin T) => Z i.val ω) P)\n    (hpast : ∀ t < T, ∃ A : R × (Fin t → D) → E, Measurable A ∧\n      ∀ ω, X t ω = A (U ω, fun j => Z j.val ω))\n    (hlaw : ∀ t < T, P.map (Z t) = ρ)\n    (α : ℕ → ℝ) (hT : 0 < T) (hα : ∀ t < T, 0 < α t)\n    (hplay : ∀ᵐ ω ∂P, ∀ t < T, X t ω ∈ V.carrier)\n    (hi : ∀ t < T, Integrable (fun ω => (f (X t ω) (Z t ω)).toReal) P)\n    (havg : Integrable (fun ω => ∫ z, (f ((range T).centerMass α (fun t => X t ω)) z).toReal ∂ρ) P)\n    (u : E) (hu : u ∈ V.carrier) :\n    (∀ᵐ ω ∂P, (range T).centerMass α (fun t => X t ω) ∈ V.carrier) ∧\n    Integrable (fun ω => comparatorRegret (fun t x => α t * (f x (Z t ω)).toReal) (fun t => X t ω) u T) P ∧\n    (∫ ω, ∫ z, (f ((range T).centerMass α (fun t => X t ω)) z).toReal ∂ρ ∂P) ≤\n      (∫ z, (f u z).toReal ∂ρ) +\n      (∫ ω, comparatorRegret (fun t x => α t * (f x (Z t ω)).toReal) (fun t => X t ω) u T ∂P) /\n      (∑ t ∈ range T, α t)",
+  "correspondence": "For each fixed comparator, expected risk at the average is at most comparator risk plus expected regret divided by total weight. High-probability bounds, a rate and arbitrary output sigma algebra measurability are outside this theorem."
+}

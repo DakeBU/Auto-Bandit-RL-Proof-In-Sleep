@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.32 and the signed comparison (6.9), printed p. 77 / PDF p. 89",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=89"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let X be closed and convex, with a strictly convex generator twice differentiable in its interior and a positive definite Hessian there. The nonempty closed convex set V lies in X. Assume (6.5) or (6.6) and an admissible base x. Both steps attain their minima.",
+    "Interior differentiability with positive definite Hessian and the stated Taylor identity.",
+    "An attained mirror minimum on X and positive step.",
+    "The stated closed convex domains, interior regularity, positive definite Hessian and one of the domain alternatives."
+  ],
+  "representation": [
+    "The two attained solutions are hypotheses, as in the book. The constrained solution is the Algorithm 6.1 update on V. The second solution is over X. The proof uses no interior assumption at that second endpoint.",
+    "The first optimizer follows Algorithm 6.1 over V and the second is over X. Use the operator local cost with the factor one half already included. Both interior witnesses precede all comparators."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.local_charge": {
+      "header": "theorem local_charge {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {U : Set E} (ho : IsOpen U) (hd : DifferentiableOn ℝ ψ U)\n    (hd' : DifferentiableOn ℝ (gradient ψ) U)\n    (hp : ∀ z ∈ U, ∀ d : E, d ≠ 0 → 0 < inner ℝ d (fderiv ℝ (gradient ψ) z d))\n    (η : ℝ) (g : E) {x y z : E} (hz : z ∈ U)\n    (he : divergence ψ y x = inner ℝ (y-x) (fderiv ℝ (gradient ψ) z (y-x)) / 2) :\n    inner ℝ (η • g) (x-y) - divergence ψ y x ≤ η^2 * localCost ψ g z",
+      "sha256": "179e9719bdd495b11e3d57dd8dadb4790dc4236009848170340e0cb478e3ee17"
+    },
+    "BanditRL.OnlineConvex.mirror_gain_on": {
+      "header": "theorem mirror_gain_on {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {ψ : E → ℝ} {X : Set E} {η : ℝ} (hη : 0 < η) {g x y w : E}\n    (hy : y ∈ X) (hw : w ∈ mirrorCandidates ψ X η g x) :\n    inner ℝ (η • g) (x-y) - divergence ψ y x ≤\n      inner ℝ (η • g) (x-w) - divergence ψ w x",
+      "sha256": "64865c3dbf3fd62beeffc367acde1084176b76ded1e6b46bfa483496fb4ef7de"
+    },
+    "BanditRL.OnlineConvex.local_mirror": {
+      "header": "theorem local_mirror :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E), IsClosed X → mirrorDomain ψ X V →\n    DifferentiableOn ℝ (gradient ψ) (interior X) →\n    (∀ z ∈ interior X, ∀ d : E, d ≠ 0 → 0 < inner ℝ d (fderiv ℝ (gradient ψ) z d)) →\n    ∀ x ∈ V ∩ interior X, ∀ η : ℝ, 0 < η → ∀ g : E,\n    ∀ y ∈ mirrorCandidates ψ V η g x, ∀ w ∈ mirrorCandidates ψ X η g x,\n    ∃ z ∈ openSegment ℝ x y, ∃ z' ∈ openSegment ℝ x w,\n      z ∈ interior X ∧ z' ∈ interior X ∧\n      ∀ u ∈ V,\n        let Δ := divergence ψ u x - divergence ψ u y\n        η * inner ℝ g (x-u) ≤ Δ - divergence ψ y x + inner ℝ (η • g) (x-y) ∧\n        η * inner ℝ g (x-u) ≤ Δ + η^2 * min (localCost ψ g z) (localCost ψ g z')",
+      "sha256": "d56279dec96ad50ee5793c947a344857d8c20342b701f8edaf3fc80d7c79bae9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorLocal.lean": "dba89ebc2bc2751976aa5e584b7717282e71ed7fd07bdfffb1373e9a77aab020"
+  },
+  "blind_packet_sha256": "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76",
+  "packet_digests": [
+    "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76"
+  ],
+  "reviewed_statement": "def localMirrorTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E), IsClosed X → mirrorDomain ψ X V →\n    DifferentiableOn ℝ (gradient ψ) (interior X) →\n    (∀ z ∈ interior X, ∀ d : E, d ≠ 0 → 0 < inner ℝ d (fderiv ℝ (gradient ψ) z d)) →\n    ∀ x ∈ V ∩ interior X, ∀ η : ℝ, 0 < η → ∀ g : E,\n    ∀ y ∈ mirrorCandidates ψ V η g x, ∀ w ∈ mirrorCandidates ψ X η g x,\n    ∃ z ∈ openSegment ℝ x y, ∃ z' ∈ openSegment ℝ x w,\n      z ∈ interior X ∧ z' ∈ interior X ∧\n      ∀ u ∈ V,\n        let Δ := divergence ψ u x - divergence ψ u y\n        η * inner ℝ g (x-u) ≤ Δ - divergence ψ y x + inner ℝ (η • g) (x-y) ∧\n        η * inner ℝ g (x-u) ≤ Δ + η^2 * min (localCost ψ g z) (localCost ψ g z')",
+  "correspondence": "Lemma 6.32 and (6.9) under the two stated domain alternatives. The proof repairs the interior inference without strengthening the assumptions. The final statement is about the two inequalities."
+}

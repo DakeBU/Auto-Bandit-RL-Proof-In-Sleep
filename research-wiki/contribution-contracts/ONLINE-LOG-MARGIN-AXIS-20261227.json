@@ -1,0 +1,172 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOG-MARGIN-AXIS-20261227",
+  "route": "online-learning/chapter-4/log-margin-axis",
+  "frontier_cell": "online-log-margin-axis",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.4, a sharpness argument beyond the requested bound, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "target": "Derive a necessary lower bound and match it to the sufficient one.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLogMarginAxis.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineTraining.log_margin_axis",
+    "BanditRL.OnlineTraining.log_margin_modulus"
+  ],
+  "source_assumptions": [
+    "Fix v and put a = ‖v‖². A global parameter s for the smoothness of F(w) = log(1+exp(⟨v,w⟩)) controls pairs of points along every line.",
+    "The argument compares any two points on the feature line."
+  ],
+  "representation": [
+    "Sharpness follows from a derivative at zero. The proof makes no claim that two different inputs attain the best ratio.",
+    "At the zero vector use the nonnegativity built into smoothness."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the sigmoid derivative, the mean value inequality, the inner product derivative and the shared equivalence between Euclidean gradient smoothness and the source convention."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineTraining.log_margin_axis",
+      "BanditRL.OnlineTraining.log_margin_upper"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineTraining.log_margin_axis",
+      "BanditRL.OnlineTraining.log_margin_modulus"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLogMarginAxisCanary.axis_two",
+      "Tests.OnlineLogMarginAxisCanary.axis_zero",
+      "Tests.OnlineLogMarginAxisCanary.all_moduli",
+      "Tests.OnlineLogMarginAxisCanary.excludes_half",
+      "Tests.OnlineLogMarginAxisCanary.constant_modulus",
+      "Tests.OnlineLogMarginAxisCanary.constant_excludes_negative"
+    ],
+    "planned_consumers": [
+      "Restore the original label and feature."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "State sharpness separately from the assigned exercise."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-log-margin-axis",
+    "blind_decoder": "The blind reconstruction by neutral_n identifies the single-example loss, sign constraint, quarter bound and separate least parameter on a real Euclidean space. Packet SHA256 values b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33",
+    "source_reviewer": "The independent comparison by dual_source confirmed the gradient convention, both norm factors, scaling along a line and the nonnegative parameter at the zero feature.",
+    "remaining_semantic_delta": "Sharpness follows from a derivative at zero. The proof makes no claim that two different inputs attain the best ratio. At the zero vector use the nonnegativity built into smoothness."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A change in margin and a change in the gradient vector each contribute one feature norm. Keeping both factors explains the constant on the unit ball and its scaling away from the ball.",
+    "focus_targets": [
+      "BanditRL.OnlineTraining.log_margin_axis",
+      "BanditRL.OnlineTraining.log_margin_modulus"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Could a smaller constant work?",
+    "banditrlwiki": "no-change-with-reason: Use the gradient norm of Definition 4.22. For either sign the least nonnegative parameter for one example is the squared feature norm divided by four. The exercise asks only for the uniform quarter bound.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This extra result gives a global least parameter even if there is no maximizing pair of distinct inputs.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLogMarginAxis",
+      "python -B -m unittest tools.test_book_registry",
+      "Which two factors cancel when one restricts the smoothness inequality to the feature line?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLogMarginAxis.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-log-margin-axis:b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33"
+      ],
+      "expected_information_gain": "Derive a necessary lower bound and match it to the sufficient one.",
+      "shared_verified_context_digest": "b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Anchor one coefficient at zero.",
+      "selection_reason": "State sharpness separately from the assigned exercise."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Problem 4.4, a sharpness argument beyond the requested bound",
+        "Smoothness in a norm"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineTraining.log_margin_axis",
+        "BanditRL.OnlineTraining.log_margin_modulus"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

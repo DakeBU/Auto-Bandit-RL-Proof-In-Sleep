@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-EXP-CONSTANT-20261231",
+  "route": "online-learning/chapter-7/exp-constant",
+  "frontier_cell": "online-exp-constant",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Proposition 7.38 on printed page 125, printed p. 125 / PDF p. 137",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=137"
+  },
+  "target": "Extend chords to prove constancy on the whole space, including the infinite loss.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineExpConstant.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.ExpConcavity.exp_weight_injective",
+    "BanditRL.OnlineLearning.ExpConcavity.global_concave_nonneg",
+    "BanditRL.OnlineLearning.ExpConcavity.global_exp_constant",
+    "BanditRL.OnlineLearning.ExpConcavity.global_exp_cases"
+  ],
+  "source_assumptions": [
+    "TYPING. A real vector space suffices for the whole-space proof.",
+    "SOURCE. The loss takes values in the extended reals excluding negative infinity.",
+    "SOURCE. The parameter is positive and the exponential score is concave on the entire space."
+  ],
+  "representation": [
+    "The proof needs the point obtained by extending the chord. Unboundedness alone does not guarantee its presence.",
+    "On the whole line the third point cannot be excluded. Restricting the domain can change the conclusion."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the scalar logarithmic derivative and the linear pullback of exponential concavity. Compare extended values by their exponential scores and use the affine score on the ray."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.ExpConcavity.IsExpConcaveOn",
+      "BanditRL.OnlineLearning.ExpConcavity.expWeight",
+      "BanditRL.OnlineLearning.ExpConcavity.exp_weight_nonneg",
+      "BanditRL.OnlineLearning.ExpConcavity.exp_weight_top"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.ExpConcavity.exp_weight_injective",
+      "BanditRL.OnlineLearning.ExpConcavity.global_concave_nonneg",
+      "BanditRL.OnlineLearning.ExpConcavity.global_exp_constant",
+      "BanditRL.OnlineLearning.ExpConcavity.global_exp_cases"
+    ],
+    "known_consumers": [
+      "Tests.OnlineExpConstantCanary.verify_exp_weight_injective_infinite",
+      "Tests.OnlineExpConstantCanary.verify_exp_weight_injective_real",
+      "Tests.OnlineExpConstantCanary.verify_global_concave_nonneg_origin",
+      "Tests.OnlineExpConstantCanary.verify_global_concave_nonneg_equal",
+      "Tests.OnlineExpConstantCanary.verify_global_exp_constant_top",
+      "Tests.OnlineExpConstantCanary.verify_global_exp_constant_finite",
+      "Tests.OnlineExpConstantCanary.verify_global_exp_cases_one_finite",
+      "Tests.OnlineExpConstantCanary.verify_global_exp_cases_no_real"
+    ],
+    "planned_consumers": [
+      "Use the nonnegative ray to see where the extrapolation argument can fail."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Distinguish a constant infinite loss from a finite constant before projecting values to the reals."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-exp-constant",
+    "blind_decoder": "Independent AI reviewer dec31_blind_p. The independent reconstruction identified the printed logistic parameter for every real radius, including the empty case. The global constant may be infinite. The nonconstant example has a finite extension to the real line. Packet SHA256 values 068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7",
+    "source_reviewer": "Independent AI reviewer dec31_source_m. Problem 7.7 asks for the proof of Example 7.37. Both positions share a single argument. Proposition 7.38 uses a finite extrapolation weight. In Remark 7.40 the value zero on negative inputs is one choice extending the printed formula.",
+    "remaining_semantic_delta": "The proof needs the point obtained by extending the chord. Unboundedness alone does not guarantee its presence. On the whole line the third point cannot be excluded. Restricting the domain can change the conclusion."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A scalar sigmoid calculation covers every signed prediction below an upper bound. Comparing a ray with the whole line then distinguishes two different roles of the domain.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.ExpConcavity.exp_weight_injective",
+      "BanditRL.OnlineLearning.ExpConcavity.global_concave_nonneg",
+      "BanditRL.OnlineLearning.ExpConcavity.global_exp_constant",
+      "BanditRL.OnlineLearning.ExpConcavity.global_exp_cases"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can the score vary on the whole space?",
+    "banditrlwiki": "no-change-with-reason: The exercise asks for the proof of Example 7.37. Both positions use one theorem. The full-space result allows the constant infinite loss. The ray example has an explicit finite extension by zero outside the nonnegative ray.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "If the score vanishes everywhere, the loss is positive infinity everywhere. Projecting to real numbers first would miss this case.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineExpConstant",
+      "python -B -m unittest tools.test_book_registry"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineExpConstant.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-exp-constant:068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7"
+      ],
+      "expected_information_gain": "Extend chords to prove constancy on the whole space, including the infinite loss.",
+      "shared_verified_context_digest": "068460505f795852add3a4b10a44cc4b6c78e3af37489be8346f05d8ed0358f7"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Recover u as an average of z and v.",
+      "selection_reason": "Distinguish a constant infinite loss from a finite constant before projecting values to the reals."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proposition 7.38 on printed page 125",
+        "The extended exponential score",
+        "An unbounded proper subset"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.ExpConcavity.exp_weight_injective",
+        "BanditRL.OnlineLearning.ExpConcavity.global_concave_nonneg",
+        "BanditRL.OnlineLearning.ExpConcavity.global_exp_constant",
+        "BanditRL.OnlineLearning.ExpConcavity.global_exp_cases"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

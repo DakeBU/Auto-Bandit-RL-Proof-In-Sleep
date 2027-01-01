@@ -1,0 +1,39 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (5.1), the support identity and Lemma 5.9, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A real positive definite design matrix in finite dimension.",
+    "The projected parameter belongs to the ellipsoid for the deviation inequality.",
+    "The squared radius is nonnegative for the attained maximum."
+  ],
+  "representation": [
+    "The confidence ellipsoid uses the difference of center and parameter as in Equation (5.1). A negative squared radius makes the membership premise impossible.",
+    "The fixed matrix, center and direction can be arbitrary. The direction need not be in a particular action set. The statement includes zero dimensions and zero width.",
+    "The maximum is the greatest member of the image of the ellipsoid under a linear functional. The maximizing point can vary with the direction."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.LinUCB.band": {
+      "header": "theorem band :\n  ∀ {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ), V.PosDef →\n    ∀ (m u x : Fin d → ℝ) (b : ℝ), u ∈ region V m b →\n      |(u-m) ⬝ᵥ x| ≤ Real.sqrt b * confidenceWidth V x",
+      "sha256": "633b40ef76f66397a5887189d1eb6dbc74b929b7ce21496a597326f68d4beafb"
+    },
+    "BanditRLProof.RL.LinUCB.attain": {
+      "header": "theorem attain :\n  ∀ {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ), V.PosDef →\n    ∀ (m x : Fin d → ℝ) (b : ℝ), 0 ≤ b →\n      IsGreatest ((fun u => u ⬝ᵥ x) '' region V m b)\n        (optimisticScore m V (Real.sqrt b) x)",
+      "sha256": "06faa6a16d12d9fdf872798809ef6b159bd2bc11a120466248e159e0a91ef58f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinUCBRegion.lean": "715782b0f7410d531fe77f751fb26bb9659273f2fc332b298108063fe2891d4e"
+  },
+  "blind_packet_sha256": "9e399cba27a92ea8005751cae266dbbbb3dfc735594601b156ef886fc1e35ca6",
+  "packet_digests": [
+    "9e399cba27a92ea8005751cae266dbbbb3dfc735594601b156ef886fc1e35ca6"
+  ],
+  "reviewed_statement": "def region {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ) (m : Fin d → ℝ) (b : ℝ) :\n    Set (Fin d → ℝ) :=\n  {u | (m-u) ⬝ᵥ (V *ᵥ (m-u)) ≤ b}\n\ndef bandTarget : Prop :=\n  ∀ {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ), V.PosDef →\n    ∀ (m u x : Fin d → ℝ) (b : ℝ), u ∈ region V m b →\n      |(u-m) ⬝ᵥ x| ≤ Real.sqrt b * confidenceWidth V x\n\ndef attainTarget : Prop :=\n  ∀ {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ), V.PosDef →\n    ∀ (m x : Fin d → ℝ) (b : ℝ), 0 ≤ b →\n      IsGreatest ((fun u => u ⬝ᵥ x) '' region V m b)\n        (optimisticScore m V (Real.sqrt b) x)",
+  "correspondence": "Pointwise geometry of a real ellipsoid. Neither simultaneous stochastic coverage nor a universal optimizing parameter is claimed."
+}

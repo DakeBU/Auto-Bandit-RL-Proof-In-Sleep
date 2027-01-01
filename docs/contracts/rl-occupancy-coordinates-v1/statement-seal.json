@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.10 and 8.11, a bound on the row coordinates, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a finite occupied space and a family of probability laws whose singleton evaluations are linear in supplied coordinates.",
+    "Finite occupied space and probability laws with the supplied singleton representations."
+  ],
+  "representation": [
+    "This first algebraic statement preserves singleton evaluations. Later integral identities explicitly assume measurable singletons.",
+    "Use the measurement map into the finite vector of singleton weights. A continuous right inverse on the image supplies a bounded choice, without a measurability assumption on singletons at this step."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.occupancy_coordinates": {
+      "header": "theorem occupancy_coordinates :\n  ∀ {F X : Type*} [MeasurableSpace X] [Fintype X] {d : ℕ}\n    (ν : F → Measure X) (β : F → EuclideanSpace ℝ (Fin d))\n    (ψ : X → EuclideanSpace ℝ (Fin d)),\n    (∀ f, IsProbabilityMeasure (ν f)) → representsLaw ν β ψ →\n      ∃ (u : F → EuclideanSpace ℝ (Fin d)) (B : ℝ),\n        1 ≤ B ∧ (∀ f, ‖u f‖ ≤ B) ∧ representsLaw ν u ψ",
+      "sha256": "56ac24bc4bb38e940b51b6582f3765f75dd1bef736ebfc51e720c6eba3cbdda3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OccupancyCoordinates.lean": "2374ea466a5d6c0fa6b0da8e61f0f639142267151028b4c347d7ea7b3f2adaf1"
+  },
+  "blind_packet_sha256": "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5",
+  "packet_digests": [
+    "86c8f951d217e3b77091e30012e7d73af0eb89d164d01a707ecdcb226f1722a5"
+  ],
+  "reviewed_statement": "def representsLaw {F X : Type*} [MeasurableSpace X] {d : ℕ}\n    (ν : F → Measure X) (β : F → EuclideanSpace ℝ (Fin d))\n    (ψ : X → EuclideanSpace ℝ (Fin d)) : Prop :=\n  ∀ f x, (ν f).real {x} = ⟪β f,ψ x⟫\n\ndef occupancyCoordinatesTarget : Prop :=\n  ∀ {F X : Type*} [MeasurableSpace X] [Fintype X] {d : ℕ}\n    (ν : F → Measure X) (β : F → EuclideanSpace ℝ (Fin d))\n    (ψ : X → EuclideanSpace ℝ (Fin d)),\n    (∀ f, IsProbabilityMeasure (ν f)) → representsLaw ν β ψ →\n      ∃ (u : F → EuclideanSpace ℝ (Fin d)) (B : ℝ),\n        1 ≤ B ∧ (∀ f, ‖u f‖ ≤ B) ∧ representsLaw ν u ψ",
+  "correspondence": "This preserves singleton values. General measures need not be determined by such values."
+}

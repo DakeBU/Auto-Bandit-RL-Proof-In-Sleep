@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Additional sufficient condition for Lemma 9.6, exchange of expectation and summation, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a real Banach space, a probability measure and integrable vector terms. For a single action, the real multiplier is strongly measurable before sampling.",
+    "A strongly pre-action measurable factor, integrable score and product, and conditional centering suffice at one time. Exchange needs summable expected vector norms."
+  ],
+  "representation": [
+    "This is a proposed sufficient condition, recorded separately from the original lemma.",
+    "The sequence result uses a complete real normed space and counts every term."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.centered_product": {
+      "header": "theorem centered_product {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (t : ℕ) (b : Ω → ℝ) (s : Ω → E)\n    (hb : StronglyMeasurable[F t] b) (hs : Integrable s μ)\n    (hz : μ[s | F t] =ᵐ[μ] (fun _ => 0)) (hi : Integrable (fun ω => b ω • s ω) μ) :\n    μ[(fun ω => b ω • s ω) | F t] =ᵐ[μ] (fun _ => 0) ∧\n    (∫ ω, b ω • s ω ∂μ) = 0",
+      "sha256": "77e2629fdb547096a4107225df38063ab1acdd67d96fc31dc52c5d88c912748a"
+    },
+    "BanditRLProof.PolicyGradient.absolute_exchange": {
+      "header": "theorem absolute_exchange {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (v : ℕ → Ω → E) (hi : ∀ t, Integrable (v t) μ)\n    (ha : Summable (fun t => ∫ ω, ‖v t ω‖ ∂μ))\n    (hz : ∀ t, (∫ ω, v t ω ∂μ) = 0) :\n    (∀ᵐ ω ∂μ, Summable (fun t => ‖v t ω‖)) ∧\n    Integrable (fun ω => ∑' t, v t ω) μ ∧ (∫ ω, ∑' t, v t ω ∂μ) = 0",
+      "sha256": "e0d5582e831ec4441d260d63459c6e4c671faa59fe1009f6ce46f09fcb05711c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BaselineExchange.lean": "e192f3dc2bf70bca4d9ce7246bd090f94b553af8fe67ffc000e123a7e82b94bf"
+  },
+  "blind_packet_sha256": "4b619cd70bc3ae62108b8a1b61318454b856c2387a7a7616d5e5ed077427f241",
+  "packet_digests": [
+    "4b619cd70bc3ae62108b8a1b61318454b856c2387a7a7616d5e5ed077427f241"
+  ],
+  "reviewed_statement": "theorem centered_product {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℕ mΩ) (t : ℕ) (b : Ω → ℝ) (s : Ω → E)\n    (hb : StronglyMeasurable[F t] b) (hs : Integrable s μ)\n    (hz : μ[s | F t] =ᵐ[μ] (fun _ => 0)) (hi : Integrable (fun ω => b ω • s ω) μ) :\n    μ[(fun ω => b ω • s ω) | F t] =ᵐ[μ] (fun _ => 0) ∧\n    (∫ ω, b ω • s ω ∂μ) = 0\n\ntheorem absolute_exchange {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (v : ℕ → Ω → E) (hi : ∀ t, Integrable (v t) μ)\n    (ha : Summable (fun t => ∫ ω, ‖v t ω‖ ∂μ))\n    (hz : ∀ t, (∫ ω, v t ω ∂μ) = 0) :\n    (∀ᵐ ω ∂μ, Summable (fun t => ‖v t ω‖)) ∧\n    Integrable (fun ω => ∑' t, v t ω) μ ∧ (∫ ω, ∑' t, v t ω ∂μ) = 0",
+  "correspondence": "Finite conditional centering and a separate valid exchange theorem supporting the proposed repair of Lemma 9.6."
+}

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 9.4, convergence question for the first identity, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "One state, two actions with logits x and minus x, unit rewards and discount one half. Evaluate the log derivatives at zero.",
+    "The score is evaluated at parameter zero. The term test is pathwise for every Boolean sequence."
+  ],
+  "representation": [
+    "The production result proves non-summability. The accompanying tests prove the stronger failure of ordinary ordered convergence directly.",
+    "Rewards equal one at all times and the objective is a constant real function. A self-loop makes the action sequence the only random part."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.binary_score": {
+      "header": "theorem binary_score :\n    (∀ x, (∀ a, 0 < binaryPolicy x a) ∧ (∑ a, binaryPolicy x a) = 1) ∧\n    (∀ a, Differentiable ℝ (fun x => binaryPolicy x a)) ∧\n    (∀ a, binaryPolicy 0 a = 1/2 ∧ rowScore a = signedOutcome a)",
+      "sha256": "7202213e9dd56d2fbcc5fb21152a6e0abfe6b12e6aacbdbd1df17e1b9c4a5a7d"
+    },
+    "BanditRLProof.PolicyGradient.full_score_fails": {
+      "header": "theorem full_score_fails (a : ℕ → Bool) :\n    HasSum (fun t : ℕ => ((1:ℝ)/2)^t * 1) 2 ∧\n    HasDerivAt (fun _ : ℝ => ∑' t : ℕ, ((1:ℝ)/2)^t * 1) 0 0 ∧\n    (¬ Summable (fun t => rowScore (a t))) ∧\n    (¬ Summable (fun t => (2:ℝ) * rowScore (a t)))",
+      "sha256": "0c5e086ccf4b54c77335032bfedaf37ed35b0f2c57d94ba9bc37ec7abacc2142"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BinaryPolicyScore.lean": "bd040dd3bd76e3d39f1cf42ca72f21936e6bef578859e407b062d16a26f3e08f"
+  },
+  "blind_packet_sha256": "330cf02bdbc600e7f408f94ff880d452589bf53fe3e1561cf6d950ee7d208c99",
+  "packet_digests": [
+    "330cf02bdbc600e7f408f94ff880d452589bf53fe3e1561cf6d950ee7d208c99"
+  ],
+  "reviewed_statement": "theorem binary_score :\n    (∀ x, (∀ a, 0 < binaryPolicy x a) ∧ (∑ a, binaryPolicy x a) = 1) ∧\n    (∀ a, Differentiable ℝ (fun x => binaryPolicy x a)) ∧\n    (∀ a, binaryPolicy 0 a = 1/2 ∧ rowScore a = signedOutcome a)\n\ntheorem full_score_fails (a : ℕ → Bool) :\n    HasSum (fun t : ℕ => ((1:ℝ)/2)^t * 1) 2 ∧\n    HasDerivAt (fun _ : ℝ => ∑' t : ℕ, ((1:ℝ)/2)^t * 1) 0 0 ∧\n    (¬ Summable (fun t => rowScore (a t))) ∧\n    (¬ Summable (fun t => (2:ℝ) * rowScore (a t)))",
+  "correspondence": "Smoothness alone does not ensure existence of the first series in Theorem 9.4. This is a qualification of the premise, without resolving the other formulas."
+}

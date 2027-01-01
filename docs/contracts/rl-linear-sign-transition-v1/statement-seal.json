@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a conditional probability on sign histories, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let d be at least two. Fix a parameter w in the range of W and a deterministic rule X that chooses an action in the paired set at every history. Write Q for the next sign law at h.",
+    "The parameter lies in the image and the policy stays feasible for all histories."
+  ],
+  "representation": [
+    "The result supplies finite distributions for each length and a one-step identity. An infinite sample space is unnecessary for these statements.",
+    "The experiment has two possible observations at each decision."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.vector_mass_pos": {
+      "header": "theorem vector_mass_pos (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (h : List Bool) : 0 < vectorMass d X w h",
+      "sha256": "d9f97545b0ea331565b89828d640e072eb0b8535e86fe9fdf264694bb05dc3da"
+    },
+    "BanditRLProof.RL.AngularLower.vector_mass_one": {
+      "header": "theorem vector_mass_one (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (n : ℕ) :\n    ∑ h : List.Vector Bool n, vectorMass d X w h.toList = 1",
+      "sha256": "3fadef96eaf59d4acdf94fbefaa272a7994290ea1a2537f6470bbd3ce4300572"
+    },
+    "BanditRLProof.RL.AngularLower.vector_mass_next": {
+      "header": "theorem vector_mass_next (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (h : List Bool) (b : Bool) :\n    vectorMass d X w (b::h) / vectorMass d X w h = (signExperiment (w ⬝ᵥ X h)).real {b}",
+      "sha256": "7efc615ebf59b6083c619ae910deb9752c0b6ee24a2528c2ea54077414690c8c"
+    },
+    "BanditRLProof.RL.AngularLower.vector_mass_distribution": {
+      "header": "theorem vector_mass_distribution (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (n : ℕ) :\n    BanditRLProof.Exp3.FiniteActionDistribution (univ : Finset (List.Vector Bool n))\n      (fun h => vectorMass d X w h.toList)",
+      "sha256": "947bc34eb553ee5ffcba1b6f3a83c803ef833bceb2a2e135187dc27eabc5eca3"
+    },
+    "BanditRLProof.RL.AngularLower.vector_conditional": {
+      "header": "theorem vector_conditional (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (h : List Bool) (f : Bool → ℝ) :\n    ∑ b, vectorMass d X w (b::h) * f b =\n      vectorMass d X w h * ∫ b, f b ∂signExperiment (w ⬝ᵥ X h)",
+      "sha256": "e0f7d9e4a15b5a25d35b4916593c41a20dd4c3e5e64347ac9a37edc57cbee0d4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearSignTransition.lean": "d767c4063103fdba7db549100f4b3e3766aac06c518447535372092077f5d587"
+  },
+  "blind_packet_sha256": "30750382a242077ca51738a7a6166e30322b8ea486b57604bd0b7e3a9d5252cf",
+  "packet_digests": [
+    "30750382a242077ca51738a7a6166e30322b8ea486b57604bd0b7e3a9d5252cf"
+  ],
+  "reviewed_statement": "theorem vector_mass_pos (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (h : List Bool) : 0 < vectorMass d X w h\n\ntheorem vector_mass_one (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (n : ℕ) :\n    ∑ h : List.Vector Bool n, vectorMass d X w h.toList = 1\n\ntheorem vector_mass_next (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (h : List Bool) (b : Bool) :\n    vectorMass d X w (b::h) / vectorMass d X w h = (signExperiment (w ⬝ᵥ X h)).real {b}\n\ntheorem vector_mass_distribution (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (n : ℕ) :\n    BanditRLProof.Exp3.FiniteActionDistribution (univ : Finset (List.Vector Bool n))\n      (fun h => vectorMass d X w h.toList)\n\ntheorem vector_conditional (d : ℕ) (hd : 2 ≤ d) (X : List Bool → Fin d → ℝ) (hx : ∀ h, X h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (h : List Bool) (f : Bool → ℝ) :\n    ∑ b, vectorMass d X w (b::h) * f b =\n      vectorMass d X w h * ∫ b, f b ∂signExperiment (w ⬝ᵥ X h)",
+  "correspondence": "These finite path distributions realize the chosen conditional sign law."
+}

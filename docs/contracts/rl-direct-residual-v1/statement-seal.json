@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 10.1, recovering the free probabilities, printed p. 119 / PDF p. 131",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let p be a probability law on the four actions. Extract its first three probabilities z and form R(z). We also examine triples supplied without a probability law.",
+    "Completion is injective before imposing probability constraints."
+  ],
+  "representation": [
+    "An infeasible row is outside the proposition's policy domain. This witness only concerns sufficiency of the isolated coordinate bounds.",
+    "The witness uses strict bounds on all three input numbers."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.direct_unique": {
+      "header": "theorem direct_unique (z : Fin 3 → ℝ) (p : Fin 4 → ℝ) (hp : p ∈ stdSimplex ℝ (Fin 4))\n    (h : ∀ i : Fin 3, p i.castSucc = z i) :\n    p = directRow z",
+      "sha256": "cb0ed93e97ee86e70771651868a8f407cfa0875ca4551d2e46e665827233b767"
+    },
+    "BanditRLProof.PolicyGradient.direct_recover": {
+      "header": "theorem direct_recover (p : Fin 4 → ℝ) (hp : p ∈ stdSimplex ℝ (Fin 4)) :\n    directRow (fun i : Fin 3 => p i.castSucc) = p",
+      "sha256": "b9a46e9f5c89239d9943a62ccc3f9b86e9bec44bb911a7c96d81794069c69d20"
+    },
+    "BanditRLProof.PolicyGradient.direct_injective": {
+      "header": "theorem direct_injective :\n    Function.Injective directRow",
+      "sha256": "6aa27e95d85ff623e6d41dfc3843a3524703caf9828aad623b42f5f60296f69b"
+    },
+    "BanditRLProof.PolicyGradient.direct_small_counter": {
+      "header": "theorem direct_small_counter :\n    ∃ z : Fin 3 → ℝ, (∀ i, z i ∈ Set.Ioo (0:ℝ) 1) ∧ z 0 < 1/4 ∧\n      directRow z ∉ stdSimplex ℝ (Fin 4)",
+      "sha256": "9aaa1be9de1fc8e81bd5b78410861b42086ee32efdeea7322b58b12420921928"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DirectResidual.lean": "ef7387f9948cd87a7833862a167af5af4aaaab53bf98fa3b85adb30688de1ffd"
+  },
+  "blind_packet_sha256": "57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba",
+  "packet_digests": [
+    "57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba"
+  ],
+  "reviewed_statement": "theorem direct_unique (z : Fin 3 → ℝ) (p : Fin 4 → ℝ) (hp : p ∈ stdSimplex ℝ (Fin 4))\n    (h : ∀ i : Fin 3, p i.castSucc = z i) :\n    p = directRow z\n\ntheorem direct_recover (p : Fin 4 → ℝ) (hp : p ∈ stdSimplex ℝ (Fin 4)) :\n    directRow (fun i : Fin 3 => p i.castSucc) = p\n\ntheorem direct_injective :\n    Function.Injective directRow\n\ntheorem direct_small_counter :\n    ∃ z : Fin 3 → ℝ, (∀ i, z i ∈ Set.Ioo (0:ℝ) 1) ∧ z 0 < 1/4 ∧\n      directRow z ∉ stdSimplex ℝ (Fin 4)",
+  "correspondence": "Uniqueness holds on triples and recovery holds on the full simplex."
+}

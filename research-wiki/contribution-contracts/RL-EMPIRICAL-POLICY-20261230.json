@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-EMPIRICAL-POLICY-20261230",
+  "route": "reinforcement-learning/chapter-6/empirical-policy",
+  "frontier_cell": "rl-empirical-policy",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Planning in Algorithm 6 on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "target": "Show that the raw-score planning rule depends only on earlier observations and is greedy.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/EmpiricalPolicy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.counts_agree",
+    "BanditRLProof.RL.TabularExploration.empirical_agrees",
+    "BanditRLProof.RL.TabularExploration.empirical_policy_causal",
+    "BanditRLProof.RL.TabularExploration.empirical_policy_greedy"
+  ],
+  "source_assumptions": [
+    "A record contains a state and an action for every date of every episode, including slots that have yet to be filled. In episode k the planner counts only observations from episodes with index below k.",
+    "Earlier triples agree and the same fixed rule resolves ties."
+  ],
+  "representation": [
+    "An independently randomized choice among ties would require its own source of randomness. The construction uses the existing deterministic selection function.",
+    "Use a count for visits and a count for each possible successor."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Read the initialization, execution and update lines of Algorithm 6 on page 75. First grow a single path. Then append that path and prove that recomputing an earlier decision gives the original answer."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.counts_agree",
+      "BanditRLProof.RL.TabularExploration.empirical_agrees",
+      "BanditRLProof.RL.TabularExploration.selected_episode"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.counts_agree",
+      "BanditRLProof.RL.TabularExploration.empirical_agrees",
+      "BanditRLProof.RL.TabularExploration.empirical_policy_causal",
+      "BanditRLProof.RL.TabularExploration.empirical_policy_greedy",
+      "BanditRLProof.RL.TabularExploration.empiricalPolicy"
+    ],
+    "known_consumers": [
+      "Tests.EmpiricalPolicyCanary.first_counter_query",
+      "Tests.EmpiricalPolicyCanary.later_counter_query",
+      "Tests.EmpiricalPolicyCanary.first_estimate_query",
+      "Tests.EmpiricalPolicyCanary.later_estimate_query",
+      "Tests.EmpiricalPolicyCanary.first_policy_query",
+      "Tests.EmpiricalPolicyCanary.later_policy_query",
+      "Tests.EmpiricalPolicyCanary.first_greedy_query",
+      "Tests.EmpiricalPolicyCanary.later_greedy_query"
+    ],
+    "planned_consumers": [
+      "Use the planner on a growing record."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "A common past determines a common policy function."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-empirical-policy",
+    "blind_decoder": "The independent reading identified the two recursions, the use of earlier visits at the same date, the terminal state and the fixed choice of a maximizing action. Packet SHA256 values fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0",
+    "source_reviewer": "The construction gives the expected regret bound for a fixed start, known rewards, predetermined fallback distributions and one fixed choice among maximizing actions. The two-episode example checks the update at the first visit.",
+    "remaining_semantic_delta": "An independently randomized choice among ties would require its own source of randomness. The construction uses the existing deterministic selection function. Use a count for visits and a count for each possible successor."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The regret proof needs an actual run. A growing record determines each episode policy and tells the learner exactly which sample to use next.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.counts_agree",
+      "BanditRLProof.RL.TabularExploration.empirical_agrees",
+      "BanditRLProof.RL.TabularExploration.empirical_policy_causal",
+      "BanditRLProof.RL.TabularExploration.empirical_policy_greedy"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What can a planner learn before episode k?",
+    "banditrlwiki": "no-change-with-reason: Build the learner from its initial state and an independent table. Earlier observations determine each policy. The recorded next states satisfy the row law and the generated policies obey the regret estimate of Theorem 6.1. A fixed choice resolves ties and each fallback distribution is chosen in advance.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A fallback is needed even in the first episode.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.EmpiricalPolicy",
+      "python -B -m unittest tools.test_book_registry",
+      "Could changing an unwritten action change a decision in the current episode?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/EmpiricalPolicy.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-empirical-policy:fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0"
+      ],
+      "expected_information_gain": "Show that the raw-score planning rule depends only on earlier observations and is greedy.",
+      "shared_verified_context_digest": "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The counter reads only pairs at the chosen date.",
+      "selection_reason": "A common past determines a common policy function."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Planning in Algorithm 6 on printed page 75",
+        "Interaction protocol",
+        "Expected regret",
+        "The regret theorem"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.counts_agree",
+        "BanditRLProof.RL.TabularExploration.empirical_agrees",
+        "BanditRLProof.RL.TabularExploration.empirical_policy_causal",
+        "BanditRLProof.RL.TabularExploration.empirical_policy_greedy"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

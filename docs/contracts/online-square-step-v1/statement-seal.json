@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equations (6.2) and (6.3), completing the square in a penalized update, printed p. 62 / PDF p. 74",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=74"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use the Euclidean norm on a finite-dimensional real inner product space. For projection take a nonempty closed convex set V and a positive step size η.",
+    "The generator is half the squared norm.",
+    "V nonempty, closed and convex in a finite-dimensional Euclidean space."
+  ],
+  "representation": [
+    "The result applies for any additive constant and direction. When the direction is a loss subgradient the affine term has the intended lower-model interpretation.",
+    "The linear coefficient and additive constant are arbitrary. A loss subgradient and the loss at the base give the exact source instance."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.half_square_gap": {
+      "header": "theorem half_square_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (x y : E) :\n    divergence (fun z => ‖z‖^2 / 2) x y = ‖x-y‖^2 / 2",
+      "sha256": "6f388958a8638cc07b3db733f0380f6047a9894c45dc8ff2bcb11d7e2935ee51"
+    },
+    "BanditRL.OnlineConvex.square_step": {
+      "header": "theorem square_step :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E],\n    let ψ := fun z : E => ‖z‖^2 / 2\n    (∀ x y : E, divergence ψ x y = ‖x-y‖^2 / 2) ∧\n    ∀ (V : Set E), V.Nonempty → IsClosed V → Convex ℝ V →\n    ∀ (x g : E) (c η : ℝ), 0 < η →\n      let u := x - η • g\n      let P := {z | z ∈ V ∧ ∀ y ∈ V, ‖u-z‖ ≤ ‖u-y‖}\n      (∃! z, z ∈ P) ∧\n      {z | z ∈ V ∧ IsMinOn\n        (fun y => c + inner ℝ g (y-x) + (1/(2*η)) * ‖x-y‖^2) V z} = P ∧\n      {z | z ∈ V ∧ IsMinOn\n        (fun y => inner ℝ g y + (1/(2*η)) * ‖x-y‖^2) V z} = P ∧\n      {z | z ∈ V ∧ IsMinOn\n        (fun y => inner ℝ g y + (1/η) * divergence ψ y x) V z} = P",
+      "sha256": "269f0db773be4b47574329a2679d45145316f8ed8018361b3665deef6ceea12b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSquareStep.lean": "1c396905d5af3d8bcc8cd050ae37af70bb6099a634fc75a232126a2b4f037ce2"
+  },
+  "blind_packet_sha256": "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca",
+  "packet_digests": [
+    "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+  ],
+  "reviewed_statement": "def squareStepTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E],\n    let ψ := fun z : E => ‖z‖^2 / 2\n    (∀ x y : E, divergence ψ x y = ‖x-y‖^2 / 2) ∧\n    ∀ (V : Set E), V.Nonempty → IsClosed V → Convex ℝ V →\n    ∀ (x g : E) (c η : ℝ), 0 < η →\n      let u := x - η • g\n      let P := {z | z ∈ V ∧ ∀ y ∈ V, ‖u-z‖ ≤ ‖u-y‖}\n      (∃! z, z ∈ P) ∧\n      {z | z ∈ V ∧ IsMinOn\n        (fun y => c + inner ℝ g (y-x) + (1/(2*η)) * ‖x-y‖^2) V z} = P ∧\n      {z | z ∈ V ∧ IsMinOn\n        (fun y => inner ℝ g y + (1/(2*η)) * ‖x-y‖^2) V z} = P ∧\n      {z | z ∈ V ∧ IsMinOn\n        (fun y => inner ℝ g y + (1/η) * divergence ψ y x) V z} = P",
+  "correspondence": "Equations (6.2) and (6.3) starting with a supplied positive step on a nonempty closed convex set and Example 6.5."
+}

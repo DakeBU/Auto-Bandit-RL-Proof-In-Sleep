@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.10, existence, uniqueness and interior membership, printed p. 67 / PDF p. 79",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=79"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a finite-dimensional real inner product space and a norm p. The generator is strictly convex on X, differentiable in its interior, closed when extended by infinity off X, and μ-strongly convex on the nonempty closed convex subset V. Assume (6.5) or (6.6).",
+    "Closed extension from X, strong convexity on V and the domain assumptions of Theorem 6.8."
+  ],
+  "representation": [
+    "Strong convexity is required only on V. The original closed extension is taken from X. No attainment premise or compactness bound on V is added.",
+    "Finite real generator values on X imply properness with an admissible start. Closedness uses extended sublevel sets. The new supporting vector is derived."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.step_ready": {
+      "header": "theorem step_ready :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ x ∈ V ∩ interior X, ∀ η : ℝ, 0 < η → ∀ g : E,\n      ∃ z ∈ V ∩ interior X, mirrorCandidates ψ V η g x = {z}",
+      "sha256": "a223f1f613d6e6a19ea21910bab2e3e960df48c70140edab26f0e6e69c90c6a5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorAttainment.lean": "101efc984dc795e9efacad9742756a4bdc3d3e15a1a1f32212edb86fd99e0b07"
+  },
+  "blind_packet_sha256": "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627",
+  "packet_digests": [
+    "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627"
+  ],
+  "reviewed_statement": "def mirrorModel {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ) : Prop :=\n  mirrorDomain ψ X V ∧ normLaw p ∧ 0 < μ ∧ SourceClosed (restrictedPenalty X ψ) ∧\n    ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2\n\ndef readyTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (p ψ : E → ℝ) (X V : Set E) (μ : ℝ), mirrorModel p ψ X V μ →\n    ∀ x ∈ V ∩ interior X, ∀ η : ℝ, 0 < η → ∀ g : E,\n      ∃ z ∈ V ∩ interior X, mirrorCandidates ψ V η g x = {z}",
+  "correspondence": "First part of Lemma 6.10 at every admissible base. No assumption of step attainment is needed."
+}

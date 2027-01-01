@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the finite conclusion, printed p. 57 / PDF p. 69",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=69"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a real causal policy, positive U, L and ε and even T. Let R(g,u) be the sum of gₜ(xₜ−u) over t < T. Require R(g,0) ≤ ε for every legal path with each gradient of magnitude at most L. Define c = UL√T, A = W(c√e/(8ε)) and B = W(c/(5ε)).",
+    "Even T, positive U, L and ε, 1 ≤ A ≤ √T/2 and terminal cumulative regret at zero at most ε for all legal sequences."
+  ],
+  "representation": [
+    "This part supplies the bound for the fixed even horizon under the stated window. It does not imply a limit for any learner’s realized regret.",
+    "Here c = UL√T and B = W(c/(5ε)). The window uses A = W(c√e/(8ε))."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.finite_rate_witness": {
+      "header": "theorem finite_rate_witness (P : LinearPolicy (E := ℝ)) (T : ℕ) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε)\n    (ha : 1 ≤ biasLevel T U L ε) (hu : biasLevel T U L ε ≤ Real.sqrt T/2) (hev : Even T)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost P g 0 T ≤ ε) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| = L) ∧ ∃ u : ℝ, |u| = U ∧\n      unconstrainedRate T U L ε ≤ ∑ t ∈ range T, g t * (linearRun P g t - u)",
+      "sha256": "bc582a563981a161310dd856c41a3636dfd4edcf5685ace8c89f4177bf56482b"
+    },
+    "BanditRL.OnlineLower.theorem_5_8_finite": {
+      "header": "theorem theorem_5_8_finite (P : LinearPolicy (E := ℝ)) (T : ℕ) (hev : Even T) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε)\n    (ha : 1 ≤ (lambertW (Real.sqrt (Real.exp 1*T)*U*L/(8*ε)).toNNReal : ℝ)) (hu : (lambertW (Real.sqrt (Real.exp 1*T)*U*L/(8*ε)).toNNReal : ℝ) ≤ Real.sqrt T/2)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost P g 0 T ≤ ε) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| ≤ L) ∧ ∃ u : ℝ, |u| = U ∧\n      U*L*Real.sqrt T * (Real.sqrt (2*(lambertW (Real.sqrt T*U*L/(5*ε)).toNNReal : ℝ))-1) - 2*U*L + ε ≤\n        ∑ t ∈ range T, g t * (linearRun P g t - u)",
+      "sha256": "db64613b44c0127fa790a300d24df0fbd6857187f6139dae0b92058d8acbf0cf"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineUnconstrainedRate.lean": "2517b928f080cd24f9483a037f23543e8aefea2a54c40d37df14edb964496da2"
+  },
+  "blind_packet_sha256": "38a1f96e45dcc9f88f2427d30b43d897adf6f90166fc06b474c84945c282304f",
+  "packet_digests": [
+    "38a1f96e45dcc9f88f2427d30b43d897adf6f90166fc06b474c84945c282304f"
+  ],
+  "reviewed_statement": "theorem finite_rate_witness (P : LinearPolicy (E := ℝ)) (T : ℕ) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε)\n    (ha : 1 ≤ biasLevel T U L ε) (hu : biasLevel T U L ε ≤ Real.sqrt T/2) (hev : Even T)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost P g 0 T ≤ ε) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| = L) ∧ ∃ u : ℝ, |u| = U ∧\n      unconstrainedRate T U L ε ≤ ∑ t ∈ range T, g t * (linearRun P g t - u)\n\ntheorem theorem_5_8_finite (P : LinearPolicy (E := ℝ)) (T : ℕ) (hev : Even T) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε)\n    (ha : 1 ≤ (lambertW (Real.sqrt (Real.exp 1*T)*U*L/(8*ε)).toNNReal : ℝ)) (hu : (lambertW (Real.sqrt (Real.exp 1*T)*U*L/(8*ε)).toNNReal : ℝ) ≤ Real.sqrt T/2)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost P g 0 T ≤ ε) :\n    ∃ g : ℕ → ℝ, (∀ t < T, |g t| ≤ L) ∧ ∃ u : ℝ, |u| = U ∧\n      U*L*Real.sqrt T * (Real.sqrt (2*(lambertW (Real.sqrt T*U*L/(5*ε)).toNNReal : ℝ))-1) - 2*U*L + ε ≤\n        ∑ t ∈ range T, g t * (linearRun P g t - u)",
+  "correspondence": "This is the finite conclusion on printed page 57 with the parameter window from page 56. The final limit has its own derivation."
+}

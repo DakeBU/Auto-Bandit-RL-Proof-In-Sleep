@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proof of Theorem 8.6, the logarithmic estimate for one stage, printed p. 106 / PDF p. 118",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=118"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "One fixed stage with bounded Euclidean rows, positive dimension and positive regularization.",
+    "Positive dimension and regularization, bounded rows at the indices used."
+  ],
+  "representation": [
+    "A stage bound on a sum of logs does not imply the same bound on a sum of untruncated squared widths.",
+    "Use the earlier linear bandit width with rows in Euclidean coordinates."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.stage_potential": {
+      "header": "theorem stage_potential :\n  ∀ {d : ℕ} (l B : ℝ) (x : ℕ → EuclideanSpace ℝ (Fin d)) (T : ℕ),\n    0 < d → 0 < l → (∀ t < T, ‖x t‖ ≤ B) →\n    let z := fun i => (x i).ofLp\n    let V := regularizedPrefixFeatureGram l z\n    let a := Real.log ((V T).det / (V 0).det)\n    (∑ t ∈ Finset.range T, Real.log (1 + (widthAt l z t)^2)) = a ∧\n      a ≤ logCost d T l B",
+      "sha256": "66048a096c0db3f2c4d464f3ea9184e30f8dc6ffabe805d23e4a37cbabe643e0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StagePotential.lean": "49e8bcc09a0b9f7c87d09c1e382973acd95d315b69d180ccc7106c8865f703cd"
+  },
+  "blind_packet_sha256": "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda",
+  "packet_digests": [
+    "a322feacefeb3b761b530eb02ac88ba0b3b5a02063b81f2793eb459085333cda"
+  ],
+  "reviewed_statement": "def stagePotentialTarget : Prop :=\n  ∀ {d : ℕ} (l B : ℝ) (x : ℕ → EuclideanSpace ℝ (Fin d)) (T : ℕ),\n    0 < d → 0 < l → (∀ t < T, ‖x t‖ ≤ B) →\n    let z := fun i => (x i).ofLp\n    let V := regularizedPrefixFeatureGram l z\n    let a := Real.log ((V T).det / (V 0).det)\n    (∑ t ∈ Finset.range T, Real.log (1 + (widthAt l z t)^2)) = a ∧\n      a ≤ logCost d T l B",
+  "correspondence": "Positive dimension and regularization, any round count."
+}

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The zero endpoint of the displayed step bound in Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The one-state process with one paying action, initial mass one, discount one half, zero initial logits and step size zero.",
+    "The step has only the printed upper bound in this endpoint test."
+  ],
+  "representation": [
+    "Only the interpretation admitting zero is refuted. The positive-step result is a separate statement.",
+    "Use a full-support singleton and the real objective trajectory."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.better_paying_action": {
+      "header": "theorem better_paying_action (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    2 ≤ topV P payingReward (1/2) ()",
+      "sha256": "e66e1557443f7c7ebb541c37024c6d11428590f970405f97780b17a32037e5a1"
+    },
+    "BanditRLProof.PolicyGradient.zero_step_failure": {
+      "header": "theorem zero_step_failure (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    let μ := Measure.dirac ()\n    let z := gradientTrajectory (logitReturn P μ (1/2) payingReward) 0 0\n    letI := (show ∀ y : Unit → Bool → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    (∀ s, 0 < μ.real {s}) ∧ (0:ℝ) ≤ (1-1/2)^3/8 ∧\n      ¬ Tendsto (fun t => stateValue P (softmaxTable (z t)) payingReward (1/2) ()) atTop\n        (𝓝 (topV P payingReward (1/2) ()))",
+      "sha256": "39bba6299c9f2241e9529a2ebdba13ba2ef29c6d6f9ce86bd541ffd8945f00e5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ZeroAscent.lean": "5ab2b6fa7a22bfc3db27f3c0fced721ded97266ca6b3587aa2ae9e6dcec48284"
+  },
+  "blind_packet_sha256": "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0",
+  "packet_digests": [
+    "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0"
+  ],
+  "reviewed_statement": "theorem better_paying_action (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    2 ≤ topV P payingReward (1/2) ()\n\ntheorem zero_step_failure (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    let μ := Measure.dirac ()\n    let z := gradientTrajectory (logitReturn P μ (1/2) payingReward) 0 0\n    letI := (show ∀ y : Unit → Bool → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    (∀ s, 0 < μ.real {s}) ∧ (0:ℝ) ≤ (1-1/2)^3/8 ∧\n      ¬ Tendsto (fun t => stateValue P (softmaxTable (z t)) payingReward (1/2) ()) atTop\n        (𝓝 (topV P payingReward (1/2) ()))",
+  "correspondence": "The example leaves the usual positive-step convention intact."
+}

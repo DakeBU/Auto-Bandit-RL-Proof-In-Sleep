@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Definition 8.2, Q-Bellman rank, printed p. 97 / PDF p. 109",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Nonempty actions and a nonempty class of hypotheses. The initial measure is a probability. Each candidate has measurable scores and a supplied measurable greedy selector. Each loss is integrable under the appropriate roll-in observation law.",
+    "Nonempty actions and hypotheses, measurable greedy choices, probability initialization and integrable losses."
+  ],
+  "representation": [
+    "This represents Definition 8.2 with explicit measurability and integrability. It makes no assumption on the existence of a V factorization.",
+    "The current pair comes from the roll-in policy. The evaluated scores still determine the sample residual. The domain records probability initialization, consistency and integrability."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.action_rank": {
+      "header": "theorem action_rank :\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Nonempty F]\n    (M : Model S A) (μ : Measure S) (H d : ℕ) (Q : F → ℕ → S × A → ℝ)\n    (π : F → ℕ → S → A),\n    qRank M μ H d Q π ↔ IsProbabilityMeasure μ ∧ (∀ f, consistent H (Q f) (π f)) ∧\n    ∀ h < H, ∃ (X W : F → EuclideanSpace ℝ (Fin d)) (B C : ℝ),\n      1 ≤ B ∧ 1 ≤ C ∧ normBudget X B ∧ normBudget W C ∧\n      ∀ f g, let ν := observationLaw M μ h (π f) (π f)\n             let L := Function.uncurry (residual M H h (Q g))\n             Integrable L ν ∧ (∫ z, L z ∂ν) = ⟪X f,W g⟫",
+      "sha256": "02cce76a18c7ee2d3f9cf7564f285037314a876d4f369d68701abf2821e985d3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ActionBellmanRank.lean": "2e13332a398c00415873e3e643f412b2d1bee3159c920b1b1255b992a0fcf9a8"
+  },
+  "blind_packet_sha256": "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738",
+  "packet_digests": [
+    "057c78da76f28f32f4ef20632e7e76a70cea8994f767ce4173bf6a164f381738"
+  ],
+  "reviewed_statement": "def qRank {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) (H d : ℕ) (Q : F → ℕ → S × A → ℝ)\n    (π : F → ℕ → S → A) : Prop :=\n  IsProbabilityMeasure μ ∧ (∀ f, consistent H (Q f) (π f)) ∧\n    (∀ h < H, ∀ f g, Integrable (Function.uncurry (residual M H h (Q g)))\n      (observationLaw M μ h (π f) (π f))) ∧\n    rankBound H d (fun h f g => qError M μ H h (π f) (Q g))\n\ndef actionTarget : Prop :=\n  ∀ {S A F : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Nonempty F]\n    (M : Model S A) (μ : Measure S) (H d : ℕ) (Q : F → ℕ → S × A → ℝ)\n    (π : F → ℕ → S → A),\n    qRank M μ H d Q π ↔ IsProbabilityMeasure μ ∧ (∀ f, consistent H (Q f) (π f)) ∧\n    ∀ h < H, ∃ (X W : F → EuclideanSpace ℝ (Fin d)) (B C : ℝ),\n      1 ≤ B ∧ 1 ≤ C ∧ normBudget X B ∧ normBudget W C ∧\n      ∀ f g, let ν := observationLaw M μ h (π f) (π f)\n             let L := Function.uncurry (residual M H h (Q g))\n             Integrable L ν ∧ (∫ z, L z ∂ν) = ⟪X f,W g⟫",
+  "correspondence": "Definition 8.2 with explicit probability and measurable-choice requirements."
+}

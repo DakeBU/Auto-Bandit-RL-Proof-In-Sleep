@@ -1,0 +1,121 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 3.2, least squares value iteration with a generative model, printed p. 39 / PDF p. 51",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+  },
+  "source_regions": [
+    {
+      "page": 39,
+      "role": "NODE",
+      "content": "Algorithm 1 uses unconstrained ordinary least squares. Theorem 3.2 gives a sixth-power per-date budget."
+    },
+    {
+      "page": 40,
+      "role": "NODE",
+      "content": "The total over dates includes the rounding overhead. Convert residuals to performance and fix the later data before each new regression."
+    },
+    {
+      "page": 41,
+      "role": "NODE",
+      "content": "Use independent centered successor values on each fixed successful suffix. The regression bound is simultaneous over inputs."
+    },
+    {
+      "page": 42,
+      "role": "NODE",
+      "content": "Combine all date events and conclude the expected performance guarantee."
+    }
+  ],
+  "lean_proof_parents": {
+    "BanditRLProof.FixedRegression.fresh_product": [],
+    "BanditRLProof.FixedRegression.write_measurable": [],
+    "BanditRLProof.FixedRegression.fitted_terminal": [
+      "BanditRLProof.FixedRegression.fittedAt"
+    ],
+    "BanditRLProof.FixedRegression.fitted_at_step": [
+      "BanditRLProof.FixedRegression.fittedAt",
+      "BanditRLProof.FixedRegression.datedFit_step"
+    ],
+    "BanditRLProof.FixedRegression.update_future": [
+      "BanditRLProof.FixedRegression.fitted_terminal",
+      "BanditRLProof.FixedRegression.fitted_at_step"
+    ],
+    "BanditRLProof.FixedRegression.stage_insert": [
+      "BanditRLProof.FixedRegression.update_future",
+      "BanditRLProof.FixedRegression.stageSuccess"
+    ],
+    "BanditRLProof.FixedRegression.joint_envelope": [
+      "BanditRLProof.FixedRegression.table"
+    ],
+    "BanditRLProof.FixedRegression.measurable_fit": [
+      "BanditRLProof.FixedRegression.joint_envelope",
+      "BanditRLProof.FixedRegression.measurable_update",
+      "BanditRLProof.FixedRegression.fitted_at_step",
+      "BanditRLProof.FixedRegression.fitted_terminal"
+    ],
+    "BanditRLProof.FixedRegression.stage_measurable": [
+      "BanditRLProof.FixedRegression.joint_envelope",
+      "BanditRLProof.FixedRegression.measurable_fit",
+      "BanditRLProof.FixedRegression.measurable_accurate",
+      "BanditRLProof.FixedRegression.closedBackups"
+    ],
+    "BanditRLProof.FixedRegression.suffix_residual": [
+      "BanditRLProof.FixedRegression.stageSuccess",
+      "BanditRLProof.FixedRegression.fitted_at_step"
+    ],
+    "BanditRLProof.FixedRegression.suffix_range": [
+      "BanditRLProof.FixedRegression.suffix_residual",
+      "BanditRLProof.FixedRegression.fitted_terminal"
+    ],
+    "BanditRLProof.FixedRegression.interval_suffix": [
+      "BanditRLProof.FixedRegression.suffix_range"
+    ],
+    "BanditRLProof.FixedRegression.budget_positive": [],
+    "BanditRLProof.FixedRegression.budget_radius": [],
+    "BanditRLProof.FixedRegression.conditional_stage": [
+      "BanditRLProof.FixedRegression.interval_suffix",
+      "BanditRLProof.FixedRegression.budget_radius",
+      "BanditRLProof.FixedRegression.budget_positive",
+      "BanditRLProof.FixedRegression.fresh_fit",
+      "BanditRLProof.FixedRegression.stage_insert"
+    ],
+    "BanditRLProof.FixedRegression.all_stages": [
+      "BanditRLProof.FixedRegression.fresh_product",
+      "BanditRLProof.FixedRegression.write_measurable",
+      "BanditRLProof.FixedRegression.stage_measurable",
+      "BanditRLProof.FixedRegression.conditional_stage",
+      "BanditRLProof.FixedRegression.calibration",
+      "BanditRLProof.FixedRegression.batchLaw"
+    ],
+    "BanditRLProof.FixedRegression.trajectory_eq": [
+      "BanditRLProof.FixedRegression.inverse_run",
+      "BanditRLProof.FixedRegression.fitted_at_step",
+      "BanditRLProof.FixedRegression.fitted_terminal",
+      "BanditRLProof.FixedRegression.observations"
+    ],
+    "BanditRLProof.FixedRegression.policy_average": [
+      "BanditRLProof.FixedRegression.suffix_residual",
+      "BanditRLProof.StageControl.residual_bound"
+    ],
+    "BanditRLProof.FixedRegression.efficient_lsvi": [
+      "BanditRLProof.FixedRegression.budget_positive",
+      "BanditRLProof.FixedRegression.calibration",
+      "BanditRLProof.FixedRegression.all_stages",
+      "BanditRLProof.FixedRegression.fitted",
+      "BanditRLProof.FixedRegression.trajectory_eq",
+      "BanditRLProof.FixedRegression.policy_average"
+    ],
+    "BanditRLProof.FixedRegression.generative_lsvi": [
+      "BanditRLProof.FixedRegression.efficient_lsvi"
+    ]
+  },
+  "spine": [
+    "Show that writing a new batch keeps the later coefficients unchanged. Pull back the closed single-stage error event by measurable fits.",
+    "Bound the fitted range on successful suffixes by induction. The last decision uses zero future noise. No clipping is needed.",
+    "Integrate the fresh batch bound over each successful suffix, losing at most delta over H per date.",
+    "Use uniqueness at full rank and the linear residual bound to control every measurable greedy choice. Integrate under any initial probability and specialize the budget."
+  ],
+  "functor": "none-found-with-reason. The new argument composes the fixed continuation event with backward induction and the earlier linear comparison. No general transfer principle is claimed."
+}

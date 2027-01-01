@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LAMBERT-LIMIT-20261222",
+  "route": "online-learning/appendix-a/lambert-limit",
+  "frontier_cell": "online-lambert-limit",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem A.4 in Appendix A.2.1, printed p. 291 / PDF p. 303",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=303"
+  },
+  "target": "Prove the ratio limit in Theorem A.4 using the previously defined inverse on the nonnegative reals.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLambertLimit.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.lambert_unbounded",
+    "BanditRL.OnlineConvex.lambert_limit"
+  ],
+  "source_assumptions": [
+    "Let the nonnegative real argument x tend to positive infinity. Write w for the nonnegative Lambert inverse of x.",
+    "Input tending to positive infinity."
+  ],
+  "representation": [
+    "This proof supplies the omitted argument on the nonnegative branch. No pointwise equality with log x at finite inputs is asserted.",
+    "The ratio is evaluated on the nonnegative reals with the filter at positive infinity. No finite-input equality is assumed."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing OnlineLambert definitions, the two parts of lambertW_spec, lambertW_le_log, the exponential-square conjugate and real exponential and logarithmic bounds in mathlib. Use the real small-o estimate for the logarithm composed with the divergence of the inverse."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.lambertW_spec",
+      "BanditRL.OnlineConvex.lambert_identities",
+      "NNReal.tendsto_coe_atTop",
+      "Real.isLittleO_log_id_atTop"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.lambert_unbounded",
+      "BanditRL.OnlineConvex.lambert_limit"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLambertLimitCanary.eventually_large",
+      "Tests.OnlineLambertLimitCanary.eventual_ratio"
+    ],
+    "planned_consumers": [
+      "Compare rates containing the inverse with leading logarithmic terms at infinity."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the inverse equation to transport arbitrary thresholds, then normalize the logarithmic identity by w."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-lambert-limit",
+    "blind_decoder": "Independent neutral_o reconstructed all seven claims in the frozen packet AK28 before seeing the source or proof. As the nonnegative argument tends to infinity the real ratio of the Lambert inverse to the log of that argument tends to one. Packet SHA256 values ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588",
+    "source_reviewer": "Independent dual_source checked the typeset pp. 291–292 of Orabona v10 before comparing the statements with the blind reading. Theorem A.4 is an asymptotic equivalence. The text omits its proof. The divergence claim supplies a reusable intermediate step.",
+    "remaining_semantic_delta": "This proof supplies the omitted argument on the nonnegative branch. No pointwise equality with log x at finite inputs is asserted. The ratio is evaluated on the nonnegative reals with the filter at positive infinity. No finite-input equality is assumed."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "All statements concern a single real inverse function. The estimates require no map between two learning models.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.lambert_unbounded",
+      "BanditRL.OnlineConvex.lambert_limit"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why the inverse grows like a logarithm",
+    "banditrlwiki": "no-change-with-reason: these analytic estimates concern the same nonnegative real inverse and use no learning model reduction.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This is the ratio limit in Theorem A.4. No effective convergence threshold is supplied.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLambertLimit",
+      "python -B -m unittest tools.test_book_registry",
+      "Check eventual growth past any real threshold and an eventual ratio above nine tenths."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLambertLimit.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-lambert-limit:ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588"
+      ],
+      "expected_information_gain": "Prove the ratio limit in Theorem A.4 using the previously defined inverse on the nonnegative reals.",
+      "shared_verified_context_digest": "ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Once the input exceeds the forward value, the inverse exceeds the threshold.",
+      "selection_reason": "Use the inverse equation to transport arbitrary thresholds, then normalize the logarithmic identity by w."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem A.4 in Appendix A.2.1",
+        "Definition of the inverse",
+        "Logarithmic form in equation (A.2)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.lambert_unbounded",
+        "BanditRL.OnlineConvex.lambert_limit"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

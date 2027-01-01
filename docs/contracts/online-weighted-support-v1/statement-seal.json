@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Scaling a loss in Example 4.12, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Real finite component losses on a Euclidean space. The feasible set is closed, nonempty and convex. Global supports exist on the whole space, and their size is bounded on the feasible set.",
+    "Sample losses are finite, globally subdifferentiable and evaluated on a closed convex carrier."
+  ],
+  "representation": [
+    "The support inequality remains global. Only the points at which a size bound is requested are restricted.",
+    "Use the whole-space positive scaling identity before restricting the test locations."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.curvature_scale": {
+      "header": "theorem curvature_scale {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → ℝ)\n    (μ : ℝ) (hc : curvature (fun x => (f x : EReal)) V.carrier μ)\n    (a : ℝ) (ha : 0 < a) :\n    curvature (fun x => ((a*f x : ℝ) : EReal)) V.carrier (a*μ)",
+      "sha256": "cc155b8db42bffc98867e8263c952447d7ffa965c09a8903a36a6414589c9e32"
+    },
+    "BanditRL.OnlineTraining.feasible_rescale": {
+      "header": "theorem feasible_rescale {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → ℝ)\n    (hs : SubdifferentiableOn fullSpace (fun x => (f x : EReal)))\n    (a : ℝ) (ha : 0 < a) :\n    SubdifferentiableOn V (fun x => ((a*f x : ℝ) : EReal))",
+      "sha256": "670a6ea987d9c58285e2a2f18b233fe2afda3251f9c2661ae033ca616f5200a4"
+    },
+    "BanditRL.OnlineTraining.scaled_support": {
+      "header": "theorem scaled_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → ℝ)\n    (hs : SubdifferentiableOn fullSpace (fun x => (f x : EReal)))\n    (a : ℝ) (ha : 0 < a) (x : E) (hx : x ∈ V.carrier)\n    (G : ℝ) (hb : ∀ z ∈ V.carrier, ∀ b ∈ SourceSubdifferential (fun v => (f v : EReal)) z, ‖b‖ ≤ G)\n    (g : E) (hg : g ∈ SourceSubdifferential (fun v => ((a*f v : ℝ) : EReal)) x) :\n    ‖g‖ ≤ a*G",
+      "sha256": "d789890e6ed82bdd991ff6f8f70a3a1f06062c0cafc8c08e39ac30e8feab298d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWeightedSupport.lean": "f497a5bf76e0d564f57de1423cd01d8aa765f514e538fa835e78d67a1772d572"
+  },
+  "blind_packet_sha256": "a69f939f40981f8ebf2066d34cf15030fbb76085eb8ed64b12e73f024dbb4afe",
+  "packet_digests": [
+    "a69f939f40981f8ebf2066d34cf15030fbb76085eb8ed64b12e73f024dbb4afe"
+  ],
+  "reviewed_statement": "theorem curvature_scale {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → ℝ)\n    (μ : ℝ) (hc : curvature (fun x => (f x : EReal)) V.carrier μ)\n    (a : ℝ) (ha : 0 < a) :\n    curvature (fun x => ((a*f x : ℝ) : EReal)) V.carrier (a*μ)\n\ntheorem feasible_rescale {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → ℝ)\n    (hs : SubdifferentiableOn fullSpace (fun x => (f x : EReal)))\n    (a : ℝ) (ha : 0 < a) :\n    SubdifferentiableOn V (fun x => ((a*f x : ℝ) : EReal))\n\ntheorem scaled_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → ℝ)\n    (hs : SubdifferentiableOn fullSpace (fun x => (f x : EReal)))\n    (a : ℝ) (ha : 0 < a) (x : E) (hx : x ∈ V.carrier)\n    (G : ℝ) (hb : ∀ z ∈ V.carrier, ∀ b ∈ SourceSubdifferential (fun v => (f v : EReal)) z, ‖b‖ ≤ G)\n    (g : E) (hg : g ∈ SourceSubdifferential (fun v => ((a*f v : ℝ) : EReal)) x) :\n    ‖g‖ ≤ a*G",
+  "correspondence": "The algebraic scaling rule alone does not supply a finite uniform bound."
+}

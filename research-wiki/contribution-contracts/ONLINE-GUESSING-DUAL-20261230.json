@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-GUESSING-DUAL-20261230",
+  "route": "online-learning/chapter-7/guessing-dual",
+  "frontier_cell": "online-guessing-dual",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 7.26 and the game on printed page 1, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "target": "Connect the scalar square loss to the dual support and curvature conditions of Corollary 7.25.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineGuessingDual.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.Leader.guess_support",
+    "BanditRL.OnlineLearning.Leader.guess_norm",
+    "BanditRL.OnlineLearning.Leader.guess_dual_bound",
+    "BanditRL.OnlineLearning.Leader.guess_losses"
+  ],
+  "source_assumptions": [
+    "In the guessing game one predicts a point in the unit interval before seeing the next target in that interval. Loss is the squared distance to the target. The loss function itself is defined on the whole real line.",
+    "The loss is a square without a factor of one half."
+  ],
+  "representation": [
+    "A target outside the interval still defines a closed square with modulus two. Its supporting slope on the interval can have larger norm.",
+    "Represent the existing slope in the continuous dual."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Recover the existing square losses, certify their curvature, identify all exact leaders and compare the cumulative bound with the change in the best fitted cost."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.Leader.guess_support",
+      "BanditRL.OnlineLearning.Leader.guess_norm",
+      "BanditRL.OnlineLearning.Leader.guess_dual_bound",
+      "BanditRL.OnlineLearning.Leader.guess_losses"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.Leader.guess_support",
+      "BanditRL.OnlineLearning.Leader.guess_norm",
+      "BanditRL.OnlineLearning.Leader.guess_dual_bound",
+      "BanditRL.OnlineLearning.Leader.guess_losses",
+      "BanditRL.OnlineLearning.Leader.guessDual"
+    ],
+    "known_consumers": [
+      "Tests.OnlineGuessingDualCanary.support_first",
+      "Tests.OnlineGuessingDualCanary.support_later",
+      "Tests.OnlineGuessingDualCanary.norm_first",
+      "Tests.OnlineGuessingDualCanary.norm_later",
+      "Tests.OnlineGuessingDualCanary.maximal_first",
+      "Tests.OnlineGuessingDualCanary.maximal_later",
+      "Tests.OnlineGuessingDualCanary.curvature_first",
+      "Tests.OnlineGuessingDualCanary.curvature_later"
+    ],
+    "planned_consumers": [
+      "Sum the per-round charges on an exact trajectory."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the existing square stream."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-guessing-dual",
+    "blind_decoder": "The independent reading recovered the arbitrary first guess, positive-prefix mean, logarithmic rate and the negative correction for a fixed comparator. Packet SHA256 values 7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f",
+    "source_reviewer": "Example 7.26 asserts logarithmic regret. The explicit constant follows from Corollary 7.25. The residual identities are separate deductions. Theorem 1.3 keeps its half start and its own bound.",
+    "remaining_semantic_delta": "A target outside the interval still defines a closed square with modulus two. Its supporting slope on the interval can have larger norm. Represent the existing slope in the continuous dual."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The square loss gives an exact test of the leader analysis. Its cumulative minimizer is the empirical mean, and the per-round stability charges add up to the regret against the best constant.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.Leader.guess_support",
+      "BanditRL.OnlineLearning.Leader.guess_norm",
+      "BanditRL.OnlineLearning.Leader.guess_dual_bound",
+      "BanditRL.OnlineLearning.Leader.guess_losses"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does a square loss contribute?",
+    "banditrlwiki": "no-change-with-reason: Minimize the actual squared errors on the unit interval. From any feasible initial choice, every nonempty history has a unique empirical mean as leader. Corollary 7.25 gives the explicit logarithmic bound. The best-constant regret is also exactly the sum of the squared errors divided by their round numbers.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The unit interval controls the slope bound.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineGuessingDual",
+      "python -B -m unittest tools.test_book_registry",
+      "Where does the unit interval enter the analysis?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineGuessingDual.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-guessing-dual:7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f"
+      ],
+      "expected_information_gain": "Connect the scalar square loss to the dual support and curvature conditions of Corollary 7.25.",
+      "shared_verified_context_digest": "7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The real inner product is multiplication.",
+      "selection_reason": "Use the existing square stream."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Example 7.26 and the game on printed page 1",
+        "The guessing game",
+        "Exact leader guarantee"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.Leader.guess_support",
+        "BanditRL.OnlineLearning.Leader.guess_norm",
+        "BanditRL.OnlineLearning.Leader.guess_dual_bound",
+        "BanditRL.OnlineLearning.Leader.guess_losses"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

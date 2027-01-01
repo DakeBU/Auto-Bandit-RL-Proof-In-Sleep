@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1, a deterministic kernel with random actions, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For state s and action a, let F(s,a) be the deterministic successor. Give a reward q(a) at the terminal state and zero elsewhere. The four numbers q(a) belong to the unit interval.",
+    "The kernel is deterministic given both state and action."
+  ],
+  "representation": [
+    "Two outcomes suffice when the three other actions have a common value. At a terminal point their rewards can differ.",
+    "Action probabilities are properties of the policy."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_kernel_realized": {
+      "header": "theorem chain_kernel_realized (H : ℕ) :\n    ∃ P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2)), IsMarkovKernel P ∧ ∀ x, P x = Measure.dirac (chainMove H x)",
+      "sha256": "9cae40c16c7b9de67e40cae4da7ed892b51cce8dd2a3ab59c9df1afbddbbe821"
+    },
+    "BanditRLProof.PolicyGradient.chain_payoff_range": {
+      "header": "theorem chain_payoff_range (H : ℕ) (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (x : (Fin (H+2) × Fin 4)) :\n    chainPayoff H q x ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "94a8eaec03629682beedc4330c1d024e6510b1088dd568fab54fdb6d028b1156"
+    },
+    "BanditRLProof.PolicyGradient.chain_expected_split": {
+      "header": "theorem chain_expected_split (μ : Measure (Fin 4)) [IsProbabilityMeasure μ] (u v : ℝ) :\n    (∫ a, if a = (0:Fin 4) then u else v ∂μ) = μ.real {0} * u + (1-μ.real {0}) * v",
+      "sha256": "279474c21fd0177b684097f927ef986c868abed3f85cccbe3aaf343b39e0ea42"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainRealization.lean": "0ac4d61b66a9c5035da4c741f4854f3000d1b42e0002b18e06ed56b6d68d194d"
+  },
+  "blind_packet_sha256": "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b",
+  "packet_digests": [
+    "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b"
+  ],
+  "reviewed_statement": "theorem chain_kernel_realized (H : ℕ) :\n    ∃ P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2)), IsMarkovKernel P ∧ ∀ x, P x = Measure.dirac (chainMove H x)\n\ntheorem chain_payoff_range (H : ℕ) (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (x : (Fin (H+2) × Fin 4)) :\n    chainPayoff H q x ∈ Set.Icc (0:ℝ) 1\n\ntheorem chain_expected_split (μ : Measure (Fin 4)) [IsProbabilityMeasure μ] (u v : ℝ) :\n    (∫ a, if a = (0:Fin 4) then u else v ∂μ) = μ.real {0} * u + (1-μ.real {0}) * v",
+  "correspondence": "The kernel exists and the expectation identity is valid for any probability on the action set."
+}

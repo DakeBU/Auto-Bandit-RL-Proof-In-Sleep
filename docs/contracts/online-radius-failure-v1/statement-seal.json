@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Two qualifications to the discussion before equation (6.2), printed p. 62 / PDF p. 74",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=74"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For base x and direction g, compare a linear cost on a distance-constrained subset of V with that same cost plus a positive quadratic penalty over V.",
+    "A unit vector z in a subset W of the closed unit ball.",
+    "A minimum comparison for a positive quadratic penalty on V.",
+    "A scalar half-line and a two-dimensional closed unit disk."
+  ],
+  "representation": [
+    "The actual radius may be zero. The implication preserves a chosen minimizer and does not assert equality of the two solution sets.",
+    "Radius two is the squared cutoff four. In the reverse direction the actual displacement can be zero and only the chosen minimizer is transferred."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.disk_linear_optimum": {
+      "header": "theorem disk_linear_optimum {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (x z : E) (hz : ‖z‖ = 1) {W : Set E} (hw : z ∈ W) (hb : ∀ w ∈ W, ‖w‖ ≤ 1) :\n    {w | w ∈ W ∧ IsMinOn (fun y => inner ℝ (-z) (y-x)) W w} = {z}",
+      "sha256": "743dcfefe70f66e922d59e6228cc72bb968c03d4affc8ee5e578c4cb59fcfb72"
+    },
+    "BanditRL.OnlineConvex.actual_radius": {
+      "header": "theorem actual_radius {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (V : Set E) (x g z : E) (η : ℝ) (hη : 0 < η)\n    (hm : IsMinOn (fun y => inner ℝ g (y-x) + (1/(2*η)) * ‖x-y‖^2) V z) :\n    IsMinOn (fun y => inner ℝ g (y-x)) {y | y ∈ V ∧ ‖x-y‖ ≤ ‖x-z‖} z",
+      "sha256": "591eea25f684be06e200a3351e48b9ea7d14deeba4a0fc184d92213039ecc987"
+    },
+    "BanditRL.OnlineConvex.radius_failure": {
+      "header": "theorem radius_failure :\n  (¬ Bornology.IsBounded (Set.Ici (0:ℝ))) ∧\n  IsMinOn (fun z : ℝ => z) (Set.Ici 0) 0 ∧\n  (∃ x g z : EuclideanSpace ℝ (Fin 2),\n    let V : Set (EuclideanSpace ℝ (Fin 2)) := {y | ‖y‖ ≤ 1}\n    let W := {y | y ∈ V ∧ ‖x-y‖ ≤ 2}\n    x ∈ V ∧ g ≠ 0 ∧ ‖x-z‖ < 2 ∧\n    {w | w ∈ W ∧ IsMinOn (fun y => inner ℝ g (y-x)) W w} = {z} ∧\n    ∀ η : ℝ, 0 < η →\n      ¬ IsMinOn (fun y => inner ℝ g (y-x) + (1/(2*η)) * ‖x-y‖^2) V z) ∧\n  (∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n     (V : Set E) (x g z : E) (η : ℝ), 0 < η → z ∈ V →\n     IsMinOn (fun y => inner ℝ g (y-x) + (1/(2*η)) * ‖x-y‖^2) V z →\n     IsMinOn (fun y => inner ℝ g (y-x)) {y | y ∈ V ∧ ‖x-y‖ ≤ ‖x-z‖} z)",
+      "sha256": "ebb4d129d00665b0f78106b74bd17781e112c869be3b8ef37b83c93eddf1c7e7"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineRadiusFailure.lean": "bf9cdfd7753cc8fa2d36b94359030675e23d7f9fc6b314ccc2d0594cff7cea5e"
+  },
+  "blind_packet_sha256": "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca",
+  "packet_digests": [
+    "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+  ],
+  "reviewed_statement": "def radiusTarget : Prop :=\n  (¬ Bornology.IsBounded (Set.Ici (0:ℝ))) ∧\n  IsMinOn (fun z : ℝ => z) (Set.Ici 0) 0 ∧\n  (∃ x g z : EuclideanSpace ℝ (Fin 2),\n    let V : Set (EuclideanSpace ℝ (Fin 2)) := {y | ‖y‖ ≤ 1}\n    let W := {y | y ∈ V ∧ ‖x-y‖ ≤ 2}\n    x ∈ V ∧ g ≠ 0 ∧ ‖x-z‖ < 2 ∧\n    {w | w ∈ W ∧ IsMinOn (fun y => inner ℝ g (y-x)) W w} = {z} ∧\n    ∀ η : ℝ, 0 < η →\n      ¬ IsMinOn (fun y => inner ℝ g (y-x) + (1/(2*η)) * ‖x-y‖^2) V z) ∧\n  (∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n     (V : Set E) (x g z : E) (η : ℝ), 0 < η → z ∈ V →\n     IsMinOn (fun y => inner ℝ g (y-x) + (1/(2*η)) * ‖x-y‖^2) V z →\n     IsMinOn (fun y => inner ℝ g (y-x)) {y | y ∈ V ∧ ‖x-y‖ ≤ ‖x-z‖} z)",
+  "correspondence": "Two qualifications to the prose before (6.2). Valid penalized identities are unaffected. No general equality of solution sets at the actual radius is asserted."
+}

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 7.26, with Corollary 7.25 on the preceding page, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Predict in the unit interval by minimizing earlier square losses. The targets also lie in the interval. Each actual loss has modulus two and the learner uses no regularization.",
+    "The comparison point is chosen in hindsight."
+  ],
+  "representation": [
+    "Example 7.26 states the logarithmic order. The explicit bound below is a consequence of the preceding corollary. Theorem 1.3 uses its own initialization and constant.",
+    "The numerator uses a dual norm. Its square is four times the incurred loss."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.guess_charge": {
+      "header": "theorem guess_charge (y : ℕ → ℝ) (i : ℕ) (p : ℝ) :\n    1/2 * (‖guessDual y i p‖^2 / (∑ _j ∈ range (i+1), (2:ℝ))) =\n      (p-y i)^2 / ((i:ℝ)+1)",
+      "sha256": "4f7836cddf6fe58ca248841a6d48bf3e54c0269c1c0879a33bbcc6d3c7e6b52d"
+    },
+    "BanditRL.OnlineLearning.Leader.guess_adaptive": {
+      "header": "theorem guess_adaptive (y : ℕ → ℝ) (T : ℕ) {x : ℕ → ℝ}\n    (hx : play (Icc (0:ℝ) 1) 0 (squareStream y) x T) {u : ℝ} (hu : u ∈ (Icc (0:ℝ) 1)) :\n    comparatorRegret (fun i z => (z-y i)^2) x u T ≤\n      ∑ i ∈ range T, (x i-y i)^2 / ((i:ℝ)+1)",
+      "sha256": "81ec87ee1a8cd66f8f858b5d955f7337e84f0e882fab1715e911850f05b1e2d2"
+    },
+    "BanditRL.OnlineLearning.Leader.guess_log": {
+      "header": "theorem guess_log (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1))\n    {x : ℕ → ℝ} (hx : play (Icc (0:ℝ) 1) 0 (squareStream y) x T) {u : ℝ} (hu : u ∈ (Icc (0:ℝ) 1)) :\n    comparatorRegret (fun i z => (z-y i)^2) x u T ≤ 1 + Real.log T",
+      "sha256": "355d44aa7d949950959205ad1228b53bb5844c4c4fd3a363652bdcb08689fadb"
+    },
+    "BanditRL.OnlineLearning.Leader.example_7_26": {
+      "header": "theorem example_7_26 (y : ℕ → ℝ) (T : ℕ) (hT : 0 < T)\n    (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1)) {p : ℝ} (hp : p ∈ (Icc (0:ℝ) 1)) :\n    play (Icc (0:ℝ) 1) 0 (squareStream y) (ftlPredict p y) T ∧\n    squaredBestRegret y (ftlPredict p y) T ≤ 1 + Real.log T ∧\n    ∀ x, play (Icc (0:ℝ) 1) 0 (squareStream y) x T → squaredBestRegret y x T ≤ 1 + Real.log T",
+      "sha256": "ccc52691b75270f61275c8458eef76b38ea45c617b8067209db2d7d86b642fdf"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGuessingLeader.lean": "e5f83646858fb1dafabf391532fabd8986c0055f129d5029093140362097aa84"
+  },
+  "blind_packet_sha256": "7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f",
+  "packet_digests": [
+    "7cca1362750b66399542b93e283c470f148c46128861cfde4a77d16f9dab1a6f"
+  ],
+  "reviewed_statement": "theorem guess_charge (y : ℕ → ℝ) (i : ℕ) (p : ℝ) :\n    1/2 * (‖guessDual y i p‖^2 / (∑ _j ∈ range (i+1), (2:ℝ))) =\n      (p-y i)^2 / ((i:ℝ)+1)\n\ntheorem guess_adaptive (y : ℕ → ℝ) (T : ℕ) {x : ℕ → ℝ}\n    (hx : play (Icc (0:ℝ) 1) 0 (squareStream y) x T) {u : ℝ} (hu : u ∈ (Icc (0:ℝ) 1)) :\n    comparatorRegret (fun i z => (z-y i)^2) x u T ≤\n      ∑ i ∈ range T, (x i-y i)^2 / ((i:ℝ)+1)\n\ntheorem guess_log (y : ℕ → ℝ) (T : ℕ) (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1))\n    {x : ℕ → ℝ} (hx : play (Icc (0:ℝ) 1) 0 (squareStream y) x T) {u : ℝ} (hu : u ∈ (Icc (0:ℝ) 1)) :\n    comparatorRegret (fun i z => (z-y i)^2) x u T ≤ 1 + Real.log T\n\ntheorem example_7_26 (y : ℕ → ℝ) (T : ℕ) (hT : 0 < T)\n    (hy : ∀ i < T, y i ∈ (Icc (0:ℝ) 1)) {p : ℝ} (hp : p ∈ (Icc (0:ℝ) 1)) :\n    play (Icc (0:ℝ) 1) 0 (squareStream y) (ftlPredict p y) T ∧\n    squaredBestRegret y (ftlPredict p y) T ≤ 1 + Real.log T ∧\n    ∀ x, play (Icc (0:ℝ) 1) 0 (squareStream y) x T → squaredBestRegret y x T ≤ 1 + Real.log T",
+  "correspondence": "The constant one comes from the ratio of the norm bound squared to twice the modulus."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.26, forward proof, sign correction, printed p. 73 / PDF p. 85",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=85"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a finite-dimensional real inner product space with an arbitrary norm p, dual norm D and positive curvature μ. The two quadratic lower bounds at the specified endpoints are inputs to this local argument.",
+    "Positive curvature and both quadratic growth inequalities for the chosen endpoints.",
+    "Real half-square function with unit curvature."
+  ],
+  "representation": [
+    "This is a correction to one step on printed page 73. The two real support bounds are explicit assumptions. Neither the gradient map nor global duality is assumed or established.",
+    "The two real values and slopes are local inputs satisfying the two exact growth comparisons. The norm can differ from the ambient one. The separate sign witness uses the scalar half square with its global supports."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.corrected_direction": {
+      "header": "theorem corrected_direction :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ μ : ℝ, 0 < μ → ∀ (x y u v : E) (r s : ℝ),\n    r + inner ℝ u (y-x) + μ/2 * p (y-x)^2 ≤ s →\n    s + inner ℝ v (x-y) + μ/2 * p (x-y)^2 ≤ r →\n    μ * p (x-y)^2 ≤ inner ℝ (u-v) (x-y) ∧\n    p (x-y) ≤ (1/μ) * dualSize p (u-v)",
+      "sha256": "c839086bd3db161c48537d925d5f6325b07c6a3acf8d9cacd8181d9ef7059f64"
+    },
+    "BanditRL.OnlineConvex.reversed_direction_fails": {
+      "header": "theorem reversed_direction_fails :\n  let f := fun x : ℝ => ((x^2 / 2 : ℝ) : EReal)\n  (∀ x y : ℝ, (f x).toReal + inner ℝ x (y-x) + 1/2 * ‖y-x‖^2 ≤ (f y).toReal) ∧\n  (∀ x : ℝ, x ∈ SourceSubdifferential f x) ∧\n  inner ℝ ((0:ℝ)-1) ((1:ℝ)-0) < 1 * ‖(1:ℝ)-0‖^2",
+      "sha256": "b7ffe549706631e0c6bf3b88d008254a37554f2ccd00554c29f750e3bbdcab35"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualDirection.lean": "9f3fd46b0e9711e5a87e42e36f188ef50cc41cdd958693a9df1971fa6386b8c0"
+  },
+  "blind_packet_sha256": "8e783537462ccc65ad367d70257ce8bff4dea2f42dab5d80e7150a44ee215d00",
+  "packet_digests": [
+    "8e783537462ccc65ad367d70257ce8bff4dea2f42dab5d80e7150a44ee215d00"
+  ],
+  "reviewed_statement": "def directionTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ μ : ℝ, 0 < μ → ∀ (x y u v : E) (r s : ℝ),\n    r + inner ℝ u (y-x) + μ/2 * p (y-x)^2 ≤ s →\n    s + inner ℝ v (x-y) + μ/2 * p (x-y)^2 ≤ r →\n    μ * p (x-y)^2 ≤ inner ℝ (u-v) (x-y) ∧\n    p (x-y) ≤ (1/μ) * dualSize p (u-v)\n\ndef orientationTarget : Prop :=\n  let f := fun x : ℝ => ((x^2 / 2 : ℝ) : EReal)\n  (∀ x y : ℝ, (f x).toReal + inner ℝ x (y-x) + 1/2 * ‖y-x‖^2 ≤ (f y).toReal) ∧\n  (∀ x : ℝ, x ∈ SourceSubdifferential f x) ∧\n  inner ℝ ((0:ℝ)-1) ((1:ℝ)-0) < 1 * ‖(1:ℝ)-0‖^2",
+  "correspondence": "Only the corrected local comparison and a counterexample to the reversed proof step of Theorem 6.26. The full theorem remains unresolved."
+}

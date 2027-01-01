@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A check of the sign in the proof of Proposition 8.9, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use two stages, a deterministic self-transition, zero rewards and unit score and value features.",
+    "The specified singleton model with two candidates and unit features."
+  ],
+  "representation": [
+    "This example supplies no lower bound on the required rank.",
+    "Use the deterministic zero-reward model at horizon two with unit features, Boolean candidate indices and the initial point mass."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.continuation_sign": {
+      "header": "theorem continuation_sign :\n  let u : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ => 1)\n  let φ := fun _ : Unit × Unit => u\n  let ψ := fun _ : Unit => u\n  let w := fun (g : Bool) (h : ℕ) => if g = true ∧ h = 1 then u else 0\n  let q := fun (g : Bool) (h : ℕ) (_ : Unit × Unit) => if g = true ∧ h = 1 then (1:ℝ) else 0\n  let π := fun (_ : Bool) (_ : ℕ) (_ : Unit) => ()\n  let μ := Measure.dirac ()\n  let x := ∫ z, φ z ∂pairLaw zeroStage μ (π false) 0\n  let y := ∫ s, ψ s ∂stateLaw zeroStage μ (π false) 1\n  ‖u‖ = 1 ∧ pairedScores 2 φ ψ (atStage zeroStage 2) 0 0 ∧\n    realizes zeroStage 2 (q false) ∧\n    (∀ g, consistent 2 (q g) (π g) ∧ pairedScores 2 φ ψ (q g) (w g) (w g) ∧\n      ∀ h, ‖w g h‖ ≤ 1) ∧\n    qError zeroStage μ 2 0 (π false) (q true) = -1 ∧\n    ⟪featureBlocks x y,featureBlocks (w true 0 - 0) (w true 1 - 0)⟫ = 1",
+      "sha256": "3cb70e18145123f350d93a9c0409fc123593ad7a79fe4e19be1dfbea82d6232b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ContinuationSign.lean": "8b93f3d5f38ca7128e7802bee3e444cc7c45d8b0dab7789e467353dde8f4db3a"
+  },
+  "blind_packet_sha256": "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee",
+  "packet_digests": [
+    "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee"
+  ],
+  "reviewed_statement": "def continuationSignTarget : Prop :=\n  let u : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ => 1)\n  let φ := fun _ : Unit × Unit => u\n  let ψ := fun _ : Unit => u\n  let w := fun (g : Bool) (h : ℕ) => if g = true ∧ h = 1 then u else 0\n  let q := fun (g : Bool) (h : ℕ) (_ : Unit × Unit) => if g = true ∧ h = 1 then (1:ℝ) else 0\n  let π := fun (_ : Bool) (_ : ℕ) (_ : Unit) => ()\n  let μ := Measure.dirac ()\n  let x := ∫ z, φ z ∂pairLaw zeroStage μ (π false) 0\n  let y := ∫ s, ψ s ∂stateLaw zeroStage μ (π false) 1\n  ‖u‖ = 1 ∧ pairedScores 2 φ ψ (atStage zeroStage 2) 0 0 ∧\n    realizes zeroStage 2 (q false) ∧\n    (∀ g, consistent 2 (q g) (π g) ∧ pairedScores 2 φ ψ (q g) (w g) (w g) ∧\n      ∀ h, ‖w g h‖ ≤ 1) ∧\n    qError zeroStage μ 2 0 (π false) (q true) = -1 ∧\n    ⟪featureBlocks x y,featureBlocks (w true 0 - 0) (w true 1 - 0)⟫ = 1",
+  "correspondence": "The counterexample concerns the displayed products in the proof. The rank conclusion survives."
+}

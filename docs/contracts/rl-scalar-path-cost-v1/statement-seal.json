@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Linear mean regret in Section 5.2, printed p. 67 / PDF p. 79",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=79"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a real parameter m, comparator y and horizon n. The action Jᵢ depends on earlier observed rewards. Its mean is represented by mJᵢ. The comparator contributes my on every round.",
+    "Measurable rewards suffice for the two integration statements."
+  ],
+  "representation": [
+    "The calculation alone gives no information about how well the policy performs.",
+    "Each path cost compares linear means evaluated along the sequence of decisions."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.path_cost_sum": {
+      "header": "theorem path_cost_sum {Ω : Type*} (m a l h b y : ℝ) (r : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :\n    pathRegret m a l h b y r n ω =\n      ∑ i ∈ Finset.range n, comparatorCost m a l h b y r i ω",
+      "sha256": "423b26aa43c65b6b8886201cf5d65c04419c6a6b6b6896a6879ca1966f4b0fb6"
+    },
+    "BanditRLProof.RL.FixedPrior.path_integrable": {
+      "header": "theorem path_integrable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m a l h b y : ℝ)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Integrable (pathRegret m a l h b y r n) μ",
+      "sha256": "4bf72101601ed6deaf59fe685f985f69aeb9f4a287b929942e3a4d75af111a7e"
+    },
+    "BanditRLProof.RL.FixedPrior.path_integral": {
+      "header": "theorem path_integral {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m a l h b y : ℝ)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    (∫ ω, pathRegret m a l h b y r n ω ∂μ) =\n      ∑ i ∈ Finset.range n, ∫ ω, comparatorCost m a l h b y r i ω ∂μ",
+      "sha256": "b4e43b82d9f343ac447431d46e615518aa50857eba0441a76c9411d6a6cab147"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarPathCost.lean": "e99388a8182544d591dab67b1463ac653fd712355437a08abc6939c58cfe4f2d"
+  },
+  "blind_packet_sha256": "6edb5aa7ca64102c607c1380e3b2f9296b6470eb01c5fbf16b3f10e242579b2e",
+  "packet_digests": [
+    "6edb5aa7ca64102c607c1380e3b2f9296b6470eb01c5fbf16b3f10e242579b2e"
+  ],
+  "reviewed_statement": "theorem path_cost_sum {Ω : Type*} (m a l h b y : ℝ) (r : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :\n    pathRegret m a l h b y r n ω =\n      ∑ i ∈ Finset.range n, comparatorCost m a l h b y r i ω\n\ntheorem path_integrable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m a l h b y : ℝ)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    Integrable (pathRegret m a l h b y r n) μ\n\ntheorem path_integral {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m a l h b y : ℝ)\n    (r : ℕ → Ω → ℝ) (hr : ∀ i, Measurable (r i)) (n : ℕ) :\n    (∫ ω, pathRegret m a l h b y r n ω ∂μ) =\n      ∑ i ∈ Finset.range n, ∫ ω, comparatorCost m a l h b y r i ω ∂μ",
+  "correspondence": "With an optimal comparator this difference is the pathwise pseudo-regret."
+}

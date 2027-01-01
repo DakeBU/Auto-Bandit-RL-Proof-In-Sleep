@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of a scalar policy with a target time, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix n > 1, L > 0 and ε > 0. Let z = ln n and a = √z/(L√n). Add the two scalar policies with slopes ±a and amounts ε/2. For U > 0 define D = UL√(nz) and c = ln(2UL/ε). Write Bₙ(U) = ε + (UL√n/√z)(z − (ln z)/2 + c − 1).",
+    "In both regret statements require |gᵢ| ≤ L on the prefix being evaluated. The comparison at n also requires u ≠ 0."
+  ],
+  "representation": [
+    "The displayed rate at n applies to every path with its first n gradients bounded. It gives no single-horizon choice that has this formula at all times.",
+    "A single policy is selected from n, L and ε before either the path or the comparator is supplied."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.tuned_bound": {
+      "header": "theorem tuned_bound (n : ℕ) (hn : 1 < n) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε) :\n    ε + U/horizonTilt n L *\n      (n*((horizonTilt n L*L)^2/2) + Real.log (2*U/(ε*horizonTilt n L)) - 1) =\n    tunedRate n U L ε",
+      "sha256": "9b2b17b2650a6692637616acd22b4a0ec64ceba4938fa42e8dcb1842483c8ff1"
+    },
+    "BanditRL.OnlineLower.horizon_guarantee": {
+      "header": "theorem horizon_guarantee (n : ℕ) (hn : 1 < n) (L ε : ℝ) (hL : 0 < L) (he : 0 < ε) :\n    let A := tiltPair L ε (horizonTilt n L)\n    (∀ (g : ℕ → ℝ) (t : ℕ), (∀ i < t, ‖g i‖ ≤ L) → linearCost A g 0 t ≤ ε) ∧\n      ∀ (g : ℕ → ℝ), (∀ i < n, ‖g i‖ ≤ L) → ∀ (u : ℝ), u ≠ 0 →\n        linearCost A g u n ≤ tunedRate n |u| L ε",
+      "sha256": "7ccb3d1574a05a3d70488938410416c92941c3c83fc23f612beb64346396fcd5"
+    },
+    "BanditRL.OnlineLower.tuned_ratio": {
+      "header": "theorem tuned_ratio (n : ℕ) (hn : 1 < n) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) :\n    tunedRate n U L ε / (U*L*Real.sqrt (n*Real.log n)) =\n      1 + ε/(U*L*Real.sqrt (n*Real.log n)) -\n        Real.log (Real.log n)/Real.log n/2 + (Real.log (2*U*L/ε) - 1)/Real.log n",
+      "sha256": "0cbaaa56bb9fe7ec43ba008cd025c3020de32aaef6bec605a3483d33842e616f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTunedRate.lean": "3bfd748d6986176b942a9e08ea072be497258097d22b1c64d413c18737085f25"
+  },
+  "blind_packet_sha256": "7a1a335d2bacbcb57c2e7f88f946fc1c63d0b0a418231db2b4f3226f71434914",
+  "packet_digests": [
+    "7a1a335d2bacbcb57c2e7f88f946fc1c63d0b0a418231db2b4f3226f71434914"
+  ],
+  "reviewed_statement": "theorem tuned_bound (n : ℕ) (hn : 1 < n) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) (he : 0 < ε) :\n    ε + U/horizonTilt n L *\n      (n*((horizonTilt n L*L)^2/2) + Real.log (2*U/(ε*horizonTilt n L)) - 1) =\n    tunedRate n U L ε\n\ntheorem horizon_guarantee (n : ℕ) (hn : 1 < n) (L ε : ℝ) (hL : 0 < L) (he : 0 < ε) :\n    let A := tiltPair L ε (horizonTilt n L)\n    (∀ (g : ℕ → ℝ) (t : ℕ), (∀ i < t, ‖g i‖ ≤ L) → linearCost A g 0 t ≤ ε) ∧\n      ∀ (g : ℕ → ℝ), (∀ i < n, ‖g i‖ ≤ L) → ∀ (u : ℝ), u ≠ 0 →\n        linearCost A g u n ≤ tunedRate n |u| L ε\n\ntheorem tuned_ratio (n : ℕ) (hn : 1 < n) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) :\n    tunedRate n U L ε / (U*L*Real.sqrt (n*Real.log n)) =\n      1 + ε/(U*L*Real.sqrt (n*Real.log n)) -\n        Real.log (Real.log n)/Real.log n/2 + (Real.log (2*U*L/ε) - 1)/Real.log n",
+  "correspondence": "The calculation is a scalar upper guarantee and a separate algebraic identity for its normalization."
+}

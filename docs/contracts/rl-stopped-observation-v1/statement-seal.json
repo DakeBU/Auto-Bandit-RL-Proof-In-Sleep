@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A scalar state s receives an observation z of absolute value at most one. The update moves only while the old state has absolute value strictly below b. Use a nonnegative drift x at most one to evaluate an exponential weight.",
+    "Equality at either endpoint stops the test."
+  ],
+  "representation": [
+    "A pointwise update does not by itself show that the expected weight decreases. That step needs a centered residual with the correct weight.",
+    "A deterministic conditional expression defines the state update."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.barrier_fixed": {
+      "header": "theorem barrier_fixed (b s z : ℝ) (hs : b ≤ |s|) :\n    stoppedAdd b s z = s",
+      "sha256": "435b1c9a29e345be2bfd22d8eda34275ed7bc24b07d5aa3fa7f3d79b23ea1310"
+    },
+    "BanditRLProof.RL.FixedPrior.barrier_overshoot": {
+      "header": "theorem barrier_overshoot (b s z : ℝ) (hs : |s| ≤ b+1) (hz : |z| ≤ 1) :\n    |stoppedAdd b s z| ≤ b+1",
+      "sha256": "a356a54750c8e9c8a52454afa87c966c136c41511e65b6d3be27262283638452"
+    },
+    "BanditRLProof.RL.FixedPrior.barrier_exponential": {
+      "header": "theorem barrier_exponential (b s z x : ℝ) (hx : 0 ≤ x) (hu : x ≤ 1) (hz : |z| ≤ 1) :\n    Real.exp (-x * stoppedAdd b s z) ≤\n      Real.exp (-x*s) * (1 + x*(if |s| < b then x-z else 0))",
+      "sha256": "332955a1455eccb92097cd832bc259a96e9bf5b04c1bf895c6263c06876519a0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StoppedObservation.lean": "7857650e422c618727e6cf8d357ca08588d61ab46c2607eaf81730866953a1f3"
+  },
+  "blind_packet_sha256": "7502c5c7360f42ead2b79bcc0131b083281811716c59d3dbb4ccd0bc074d09cc",
+  "packet_digests": [
+    "7502c5c7360f42ead2b79bcc0131b083281811716c59d3dbb4ccd0bc074d09cc"
+  ],
+  "reviewed_statement": "theorem barrier_fixed (b s z : ℝ) (hs : b ≤ |s|) :\n    stoppedAdd b s z = s\n\ntheorem barrier_overshoot (b s z : ℝ) (hs : |s| ≤ b+1) (hz : |z| ≤ 1) :\n    |stoppedAdd b s z| ≤ b+1\n\ntheorem barrier_exponential (b s z x : ℝ) (hx : 0 ≤ x) (hu : x ≤ 1) (hz : |z| ≤ 1) :\n    Real.exp (-x * stoppedAdd b s z) ≤\n      Real.exp (-x*s) * (1 + x*(if |s| < b then x-z else 0))",
+  "correspondence": "The overshoot and one-step weight estimate hold path by path."
+}

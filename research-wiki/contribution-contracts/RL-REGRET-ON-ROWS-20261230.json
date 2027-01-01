@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-REGRET-ON-ROWS-20261230",
+  "route": "reinforcement-learning/chapter-6/regret-on-rows",
+  "frontier_cell": "rl-regret-on-rows",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Conditional version of Theorem 6.1 on printed page 76, printed p. 76 / PDF p. 88",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=88"
+  },
+  "target": "Prove an explicit regret estimate for greedy episodes under the row and one-step sampling assumptions.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/RegretOnRows.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.TabularExploration.regret_on_rows",
+    "BanditRLProof.RL.TabularExploration.reward_shortfall_on_rows",
+    "BanditRLProof.RL.TabularExploration.inverse_failure_budget",
+    "BanditRLProof.RL.TabularExploration.tuned_regret_on_rows"
+  ],
+  "source_assumptions": [
+    "Consider a finite experiment. The learner uses the next sample of the correct row whenever it visits a state and action at a given date. Within each row, the first K draws are mutually independent and each has the true row law. The observations also satisfy the one-step averaging rule given the earlier records and the selected policy.",
+    "Apply the uniform comparison to the observed record."
+  ],
+  "representation": [
+    "The result assumes a jointly valid table and execution rule. A general construction of the online process from fresh samples remains separate. The guarantee does not bound the cumulative loss on every random path.",
+    "Tune the confidence parameter only in its legal range."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the bounds at the end of page 79. Apply the greedy policy decomposition and optimism on one common event. The comparison on page 80 gives the cumulative estimate after averaging."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.TabularExploration.simultaneous_comparison",
+      "BanditRLProof.RL.TabularExploration.regret_from_comparison",
+      "BanditRLProof.RL.TabularExploration.regret_on_rows",
+      "BanditRLProof.RL.TabularExploration.inverse_failure_budget"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.TabularExploration.regret_on_rows",
+      "BanditRLProof.RL.TabularExploration.reward_shortfall_on_rows",
+      "BanditRLProof.RL.TabularExploration.inverse_failure_budget",
+      "BanditRLProof.RL.TabularExploration.tuned_regret_on_rows"
+    ],
+    "known_consumers": [
+      "Tests.RegretOnRowsCanary.empty_sampled_regret",
+      "Tests.RegretOnRowsCanary.repeat_sampled_regret",
+      "Tests.RegretOnRowsCanary.empty_sampled_rewards",
+      "Tests.RegretOnRowsCanary.repeat_sampled_rewards",
+      "Tests.RegretOnRowsCanary.empty_tuning",
+      "Tests.RegretOnRowsCanary.repeat_tuning",
+      "Tests.RegretOnRowsCanary.empty_tuned_cost",
+      "Tests.RegretOnRowsCanary.repeat_tuned_cost"
+    ],
+    "planned_consumers": [
+      "Construct the general online execution and verify its representation on a table."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "The finite experiment has both a row representation and the one-step law as assumptions."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-regret-on-rows",
+    "blind_decoder": "The independent reconstruction recovered the signed error, the quantifiers on the event and the greedy comparison, the factor under the square root and the restriction on inverse confidence. Packet SHA256 values 144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614",
+    "source_reviewer": "The source check distinguished the sampling table from the one-step transition rule. A separate two-episode experiment verifies both conditions and exhibits a positive expected loss when greedy actions tie.",
+    "remaining_semantic_delta": "The result assumes a jointly valid table and execution rule. A general construction of the online process from fresh samples remains separate. The guarantee does not bound the cumulative loss on every random path. Tune the confidence parameter only in its legal range."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The bonus and the error of a fitted continuation have different radii. Combining them into the same visit price makes it possible to use a single counting argument.",
+    "focus_targets": [
+      "BanditRLProof.RL.TabularExploration.regret_on_rows",
+      "BanditRLProof.RL.TabularExploration.reward_shortfall_on_rows",
+      "BanditRLProof.RL.TabularExploration.inverse_failure_budget",
+      "BanditRLProof.RL.TabularExploration.tuned_regret_on_rows"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does the expected cumulative regret bound guarantee?",
+    "banditrlwiki": "no-change-with-reason: Use a single model event for all compatible histories, take expectations under the true policy occupancies and retain the failure penalty. On a finite experiment assume both the row representation and the one-step sampling rule. A general coupling of an online learner to the preassigned table remains open.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The two-episode example verifies simultaneous compatibility in one concrete experiment.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.RegretOnRows",
+      "python -B -m unittest tools.test_book_registry",
+      "Does independence inside each row alone imply that an adaptively selected next sample has the required conditional law?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/RegretOnRows.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-regret-on-rows:144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614"
+      ],
+      "expected_information_gain": "Prove an explicit regret estimate for greedy episodes under the row and one-step sampling assumptions.",
+      "shared_verified_context_digest": "144deb088f347b3e2616f686a391ef0fa7f06efbccaa8ce742c673bfcb992614"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the actual number of states, actions, dates and episodes.",
+      "selection_reason": "The finite experiment has both a row representation and the one-step law as assumptions."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Conditional version of Theorem 6.1 on printed page 76",
+        "The planning rule",
+        "Expected regret",
+        "End of the proof"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.TabularExploration.regret_on_rows",
+        "BanditRLProof.RL.TabularExploration.reward_shortfall_on_rows",
+        "BanditRLProof.RL.TabularExploration.inverse_failure_budget",
+        "BanditRLProof.RL.TabularExploration.tuned_regret_on_rows"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

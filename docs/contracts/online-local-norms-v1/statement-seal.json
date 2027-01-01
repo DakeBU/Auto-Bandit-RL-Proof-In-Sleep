@@ -1,0 +1,71 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 7.15 with convex feasibility and full-space potentials, printed p. 108 / PDF p. 120",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=120"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A convex feasible set with the leader choices supplied at all dates, including the terminal decision. Feedback is linear.",
+    "Full-space real potentials are differentiable with differentiable gradients and symmetric positive definite Hessians. The last penalty is copied.",
+    "A unit-rate mirror minimizer over the entire space is supplied for each round."
+  ],
+  "representation": [
+    "The library counts decisions from zero. T rounds have T plus one leaders and T mirror points. Natural subtraction also covers zero rounds.",
+    "Both sequences of Taylor points are selected before the comparator. Each round contributes the smaller cost.",
+    "Closedness is unnecessary with given minimizers. The full-space hypothesis avoids assuming differentiability across the boundary of a restricted effective domain."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.line_remainder": {
+      "header": "theorem line_remainder (f p q : ℝ → ℝ) (hp : ∀ t, HasDerivAt f (p t) t)\n    (hq : ∀ t, HasDerivAt p (q t) t) :\n    ∃ t ∈ Set.Ioo (0:ℝ) 1, f 1 - f 0 - p 0 = q t / 2",
+      "sha256": "0c37309c7249ade297a8c6d2a4489f5c5a5629e241997550c6815c119d4274b9"
+    },
+    "BanditRL.OnlineLearning.Leader.invert_positive": {
+      "header": "theorem invert_positive (H : E →L[ℝ] E) (hp : ∀ u, u ≠ 0 → 0 < inner ℝ u (H u)) :\n    H.IsInvertible",
+      "sha256": "e16fed8717f783344be6e237fa752138004e05626833c4522cf80c4052f88402"
+    },
+    "BanditRL.OnlineLearning.Leader.local_square": {
+      "header": "theorem local_square (H : E →L[ℝ] E)\n    (hs : ∀ u v, inner ℝ (H u) v = inner ℝ u (H v))\n    (hp : ∀ u, u ≠ 0 → 0 < inner ℝ u (H u)) (g d : E) :\n    inner ℝ g (-d) - inner ℝ d (H d) / 2 ≤ inner ℝ g (H.inverse g) / 2",
+      "sha256": "4fa8ff32397b59476e6a52eea67804b364d5c90afcfad7843eecad370af71850"
+    },
+    "BanditRL.OnlineLearning.Leader.segment_remainder": {
+      "header": "theorem segment_remainder :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (x y : E), curved ψ →\n    ∃ z ∈ segment ℝ x y,\n      divergence ψ y x = inner ℝ (y-x) (fderiv ℝ (gradient ψ) z (y-x)) / 2",
+      "sha256": "a860ada880798a4b8c762d34fea0030a4dc7bdf838f499dde138905c3f51ef87"
+    },
+    "BanditRL.OnlineLearning.Leader.local_step": {
+      "header": "theorem local_step :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (x y g : E), curved ψ →\n    ∃ z ∈ segment ℝ x y, inner ℝ g (x-y) - divergence ψ y x ≤ localCost ψ g z",
+      "sha256": "0354ff92095d0d6eca3cf31cc9d3aa47bcf1e520ff32f7692567cd2bea93f854"
+    },
+    "BanditRL.OnlineLearning.Leader.constrained_gain": {
+      "header": "theorem constrained_gain (hv : Convex ℝ V) (i : ℕ) (a b : E) (hb : b ∈ V)\n    (ha : a ∈ choices V ψ (fun j z => (inner ℝ (g j) z : EReal)) i)\n    (hd : DifferentiableAt ℝ (ψ i) a) :\n    (ψ i a + ∑ j ∈ range i, inner ℝ (g j) a) -\n      (ψ i b + ∑ j ∈ range i, inner ℝ (g j) b) ≤ -divergence (ψ i) b a",
+      "sha256": "56c9310b2fa41d2505a1fecaa8e0f54f0f666e165fa4493bfc325ed7ad734167"
+    },
+    "BanditRL.OnlineLearning.Leader.mirror_gain": {
+      "header": "theorem mirror_gain (φ : E → ℝ) (a b c v : E) (hc : c ∈ mirrorChoices φ 1 v a) :\n    inner ℝ v (a-b) - divergence φ b a ≤ inner ℝ v (a-c) - divergence φ c a",
+      "sha256": "9c1cc306634be7ab276596239b3c5fb82d92fa7af4213589eb96f6ec25966f56"
+    },
+    "BanditRL.OnlineLearning.Leader.stability_transfer": {
+      "header": "theorem stability_transfer (hx : play V ψ (fun i z => (inner ℝ (g i) z : EReal)) x (T+1))\n    (hT : ψ T = ψ (T-1)) (c : ℕ → ℝ)\n    (hc : ∀ i < T,\n      (ψ i (x i) + ∑ j ∈ range i, inner ℝ (g j) (x i)) -\n      (ψ i (x (i+1)) + ∑ j ∈ range i, inner ℝ (g j) (x (i+1))) +\n        inner ℝ (g i) (x i - x (i+1)) ≤ c i) (u : E) (hu : u ∈ V) :\n    (∑ i ∈ range T, inner ℝ (g i) (x i - u)) ≤\n      ψ (T-1) u - sInf (ψ 0 '' V) +\n      (∑ i ∈ range (T-1), (ψ i (x (i+1)) - ψ (i+1) (x (i+1)))) +\n      ∑ i ∈ range T, c i",
+      "sha256": "ad09b367cad3e1a4eaea475341ec6087f696a4937f65316fb1d392c729e47c55"
+    },
+    "BanditRL.OnlineLearning.Leader.two_segments": {
+      "header": "theorem two_segments (hv : Convex ℝ V) (i : ℕ) (a b c : E) (hb : b ∈ V)\n    (ha : a ∈ choices V ψ (fun j z => (inner ℝ (g j) z : EReal)) i)\n    (hd : curved (ψ i)) (hc : c ∈ mirrorChoices (ψ i) 1 (g i) a) :\n    ∃ z w : E, (z ∈ segment ℝ a b ∧ w ∈ segment ℝ a c) ∧\n      (ψ i a + ∑ j ∈ range i, inner ℝ (g j) a) -\n      (ψ i b + ∑ j ∈ range i, inner ℝ (g j) b) + inner ℝ (g i) (a-b) ≤\n        min (localCost (ψ i) (g i) z) (localCost (ψ i) (g i) w)",
+      "sha256": "25f5baec09e0ad55002a395432d77bd35133b09a4d845696ca6c84e4daf9ceed"
+    },
+    "BanditRL.OnlineLearning.Leader.local_regret": {
+      "header": "theorem local_regret :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g x y : ℕ → E) (T : ℕ),\n    Convex ℝ V → ψ T = ψ (T-1) → (∀ i < T, curved (ψ i)) →\n    play V ψ (fun i z => (inner ℝ (g i) z : EReal)) x (T+1) →\n    (∀ i < T, y i ∈ mirrorChoices (ψ i) 1 (g i) (x i)) →\n    ∃ z w : ℕ → E, (∀ i < T, z i ∈ segment ℝ (x i) (x (i+1)) ∧\n      w i ∈ segment ℝ (x i) (y i)) ∧\n      ∀ u ∈ V, (∑ i ∈ range T, inner ℝ (g i) (x i - u)) ≤\n        ψ (T-1) u - sInf (ψ 0 '' V) +\n        (∑ i ∈ range (T-1), (ψ i (x (i+1)) - ψ (i+1) (x (i+1)))) +\n        ∑ i ∈ range T, min (localCost (ψ i) (g i) (z i)) (localCost (ψ i) (g i) (w i))",
+      "sha256": "5e1e9e77171f800b4f0d80c4de74afe7a96d9bfbe5de38a928047b0e2bf8be5c"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLocalNorms.lean": "71c8a6eeb4865f176a957ad3e97d50513a63a5fe9f2241290e347517c8b4dd01"
+  },
+  "blind_packet_sha256": "7aefdc90ac7b7f632d2f2aa0599239a6ba7ca27bf7b4564c140ab5560067cdd6",
+  "packet_digests": [
+    "7aefdc90ac7b7f632d2f2aa0599239a6ba7ca27bf7b4564c140ab5560067cdd6"
+  ],
+  "reviewed_statement": "def segmentTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (x y : E), curved ψ →\n    ∃ z ∈ segment ℝ x y,\n      divergence ψ y x = inner ℝ (y-x) (fderiv ℝ (gradient ψ) z (y-x)) / 2\n\ndef pointTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (x y g : E), curved ψ →\n    ∃ z ∈ segment ℝ x y, inner ℝ g (x-y) - divergence ψ y x ≤ localCost ψ g z\n\ndef localTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : ℕ → E → ℝ) (g x y : ℕ → E) (T : ℕ),\n    Convex ℝ V → ψ T = ψ (T-1) → (∀ i < T, curved (ψ i)) →\n    play V ψ (fun i z => (inner ℝ (g i) z : EReal)) x (T+1) →\n    (∀ i < T, y i ∈ mirrorChoices (ψ i) 1 (g i) (x i)) →\n    ∃ z w : ℕ → E, (∀ i < T, z i ∈ segment ℝ (x i) (x (i+1)) ∧\n      w i ∈ segment ℝ (x i) (y i)) ∧\n      ∀ u ∈ V, (∑ i ∈ range T, inner ℝ (g i) (x i - u)) ≤\n        ψ (T-1) u - sInf (ψ 0 '' V) +\n        (∑ i ∈ range (T-1), (ψ i (x (i+1)) - ψ (i+1) (x (i+1)))) +\n        ∑ i ∈ range T, min (localCost (ψ i) (g i) (z i)) (localCost (ψ i) (g i) (w i))",
+  "correspondence": "A corrected scope for Lemma 7.15. The feasible set is convex, given minimizers suffice and the potentials are real on the entire space. No assertion for arbitrary closed sets or general restricted effective domains."
+}

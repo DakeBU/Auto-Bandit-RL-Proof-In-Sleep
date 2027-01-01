@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 4.31, constant regret, printed p. 45 / PDF p. 57",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=57"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A projected adaptive subgradient run starts anywhere in a nonempty closed convex domain of diameter at most D. Each label is a unit sign and each feature norm is at most R. Use any actual legal supports.",
+    "The comparator belongs to the play set and satisfies all the margins at once."
+  ],
+  "representation": [
+    "The result controls regret. Counting classification errors would require a prediction rule and a convention for ties.",
+    "Realized legal support choices use the current loss and the history. The formal time index starts at zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSmallLoss.labeled_square": {
+      "header": "theorem labeled_square {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z x : E) (y : ℝ) :\n    squareMargin (y • z) x = max (1 - y * inner ℝ z x) 0 ^ 2",
+      "sha256": "4e248bf256483ddbe055a54bde13f1c973aa7e2cadd721de601c0d6d2ac0d414"
+    },
+    "BanditRL.OnlineSmallLoss.signed_feature_bound": {
+      "header": "theorem signed_feature_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : E) (y R : ℝ)\n    (hy : y = -1 ∨ y = 1) (hz : ‖z‖ ≤ R) :\n    ‖y • z‖ ≤ R",
+      "sha256": "656781ff52659ce713e86d446a19785b5d7546fb8ae6a1de2b549aea7c32c978"
+    },
+    "BanditRL.OnlineSmallLoss.example_4_31": {
+      "header": "theorem example_4_31 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (hD : 0 ≤ D)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x - y‖ ≤ D)\n    (z : ℕ → E) (y : ℕ → ℝ) (R : ℝ) (T : ℕ)\n    (hz : ∀ t < T, ‖z t‖ ≤ R) (hy : ∀ t < T, y t = -1 ∨ y t = 1)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (p : SupportPolicy (E := E))\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D (squareLoss z y) x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) (hm : ∀ t < T, 1 ≤ y t * inner ℝ (z t) u) :\n    regret V (Real.sqrt 2 / 2) D (squareLoss z y) x₁ p u T ≤ 8 * R^2 * D^2",
+      "sha256": "1119187e34305702347f510ae285b5765b4a69f17a2539cc40ef891c7b978e96"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSeparableRegret.lean": "949717ad2b21fc726dbe3b54ed0d83c556986fa741f984928ca064c5db79bab5"
+  },
+  "blind_packet_sha256": "7dbc0ce366eb979e431260d8241a04b37ef4907ab8ce63c5e508509dc8f2d713",
+  "packet_digests": [
+    "7dbc0ce366eb979e431260d8241a04b37ef4907ab8ce63c5e508509dc8f2d713"
+  ],
+  "reviewed_statement": "theorem labeled_square {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z x : E) (y : ℝ) :\n    squareMargin (y • z) x = max (1 - y * inner ℝ z x) 0 ^ 2\n\ntheorem signed_feature_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : E) (y R : ℝ)\n    (hy : y = -1 ∨ y = 1) (hz : ‖z‖ ≤ R) :\n    ‖y • z‖ ≤ R\n\ntheorem example_4_31 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (D : ℝ) (hD : 0 ≤ D)\n    (hd : ∀ x ∈ V.carrier, ∀ y ∈ V.carrier, ‖x - y‖ ≤ D)\n    (z : ℕ → E) (y : ℕ → ℝ) (R : ℝ) (T : ℕ)\n    (hz : ∀ t < T, ‖z t‖ ≤ R) (hy : ∀ t < T, y t = -1 ∨ y t = 1)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (p : SupportPolicy (E := E))\n    (hg : LegalFeedback V (Real.sqrt 2 / 2) D (squareLoss z y) x₁ p T)\n    (u : E) (hu : u ∈ V.carrier) (hm : ∀ t < T, 1 ≤ y t * inner ℝ (z t) u) :\n    regret V (Real.sqrt 2 / 2) D (squareLoss z y) x₁ p u T ≤ 8 * R^2 * D^2",
+  "correspondence": "The comparator term vanishes pointwise even for an empty run."
+}

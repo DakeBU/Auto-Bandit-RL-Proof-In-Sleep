@@ -1,0 +1,192 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CIRCLE-PRIOR-20261229",
+  "route": "reinforcement-learning/chapter-5/circle-prior",
+  "frontier_cell": "rl-circle-prior",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a uniform law on a box, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Put the uniform product law on the angle parameters.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CirclePrior.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.circle_law_probability",
+    "BanditRLProof.RL.AngularLower.circle_law_closed",
+    "BanditRLProof.RL.AngularLower.circle_law_integral",
+    "BanditRLProof.RL.AngularLower.angular_probability",
+    "BanditRLProof.RL.AngularLower.angular_box_ae",
+    "BanditRLProof.RL.AngularLower.angular_integrable"
+  ],
+  "source_assumptions": [
+    "Draw each of m angles independently and uniformly over one turn. The prior is a measure on real vectors of length m.",
+    "Each marginal has the same positive finite normalization."
+  ],
+  "representation": [
+    "The prior averages hidden angles. The sign history has its own probability conditional on those angles.",
+    "The prior is a measure on real tuples with a compact set of full mass."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the probability measure on one full period, finite products and the endpoint identity at a fixed history."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.circleLaw",
+      "BanditRLProof.RL.AngularLower.angularPrior",
+      "BanditRLProof.RL.AngularLower.angular_box_ae"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.circle_law_probability",
+      "BanditRLProof.RL.AngularLower.circle_law_closed",
+      "BanditRLProof.RL.AngularLower.circle_law_integral",
+      "BanditRLProof.RL.AngularLower.angular_probability",
+      "BanditRLProof.RL.AngularLower.angular_box_ae",
+      "BanditRLProof.RL.AngularLower.angular_integrable",
+      "BanditRLProof.RL.AngularLower.circleLaw",
+      "BanditRLProof.RL.AngularLower.angularPrior"
+    ],
+    "known_consumers": [
+      "Tests.CirclePriorCanary.scalar_total",
+      "Tests.CirclePriorCanary.closed_arc_mass",
+      "Tests.CirclePriorCanary.endpoint_atom",
+      "Tests.CirclePriorCanary.normalization_test",
+      "Tests.CirclePriorCanary.empty_product",
+      "Tests.CirclePriorCanary.three_box",
+      "Tests.CirclePriorCanary.unbounded_on_line"
+    ],
+    "planned_consumers": [
+      "Separate one angle for a one-dimensional integral."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the closed box in the integrability proof."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-circle-prior",
+    "blind_decoder": "The reconstruction distinguished the one-dimensional interval integral from the expectation over all angles. Packet SHA256 values 070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa",
+    "source_reviewer": "The reviewer checked the normalization, coordinate order, single likelihood weight and initial gap.",
+    "remaining_semantic_delta": "The prior averages hidden angles. The sign history has its own probability conditional on those angles. The prior is a measure on real tuples with a compact set of full mass."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "For a chosen history, its probability varies with the hidden angles. Averaging one angle transfers the derivative of that probability to a trigonometric factor.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.circle_law_probability",
+      "BanditRLProof.RL.AngularLower.circle_law_closed",
+      "BanditRLProof.RL.AngularLower.circle_law_integral",
+      "BanditRLProof.RL.AngularLower.angular_probability",
+      "BanditRLProof.RL.AngularLower.angular_box_ae",
+      "BanditRLProof.RL.AngularLower.angular_integrable"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How can we average over unknown angles?",
+    "banditrlwiki": "no-change-with-reason: At a fixed history, the prior means of p times the sine times the score and p times the cosine agree in each coordinate. Each term contains the history probability p once. Summing gives an identity for the average reward gap.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The product law belongs to this construction.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CirclePrior",
+      "python -B -m unittest tools.test_book_registry",
+      "Why can we average a continuous function that grows without bound far from the box?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CirclePrior.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-circle-prior:070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa"
+      ],
+      "expected_information_gain": "Put the uniform product law on the angle parameters.",
+      "shared_verified_context_digest": "070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Including zero in the larger set loses no mass.",
+      "selection_reason": "Keep the closed box in the integrability proof."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 6,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument using a uniform law on a box",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.circle_law_probability",
+        "BanditRLProof.RL.AngularLower.circle_law_closed",
+        "BanditRLProof.RL.AngularLower.circle_law_integral",
+        "BanditRLProof.RL.AngularLower.angular_probability",
+        "BanditRLProof.RL.AngularLower.angular_box_ae",
+        "BanditRLProof.RL.AngularLower.angular_integrable"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

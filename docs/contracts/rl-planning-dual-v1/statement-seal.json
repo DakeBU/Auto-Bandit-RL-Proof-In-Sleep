@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.4, the dual LP and policy recovery, printed p. 17 / PDF p. 29",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=29"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite states with measurable singletons.",
+    "Finite nonempty actions with measurable singletons.",
+    "Stationary Markov transition probabilities.",
+    "Rewards between zero and one.",
+    "Discount at least zero and strictly less than one.",
+    "An initial state probability for the averaged statements.",
+    "Only recovery requires positive initial mass at every state. Only agreement of both recovery methods requires the extra uniqueness premise in the theorem."
+  ],
+  "representation": [
+    "Real tables in the finite model. Analytic results extend rational data without claiming bit complexity.",
+    "Optimal values are suprema over randomized history policies. The first forced pair is retained and rewarded.",
+    "The optimal objective is a greatest element. The least primal vector is supplied separately by primal_least. The slack identity allows arbitrary real v.",
+    "Both recovered strategies attain optimal V and Q for every forced first pair, including zero-mass actions. A maximizing deterministic choice can change the optimal table when several optima exist."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.gap_identity": {
+      "header": "theorem gap_identity (hlt : γ < 1) {μ : Measure S} {d : S × A → ℝ}\n    (hd : inPoly P γ μ d) (v : S → ℝ) :\n    primalCost μ v - score r γ d =\n      (∑ x, d x * (v x.1 - (r x + γ * ∫ t, v t ∂P x))) / (1-γ)",
+      "sha256": "1457649cdf4ed2c75c1b6c67f27f3724778bce291bb38794b6dda737f1518c76"
+    },
+    "BanditRLProof.DiscountedRL.dual_optimum": {
+      "header": "theorem dual_optimum (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    IsGreatest {z | ∃ d, inPoly P γ μ d ∧ z = score r γ d}\n      (primalCost μ (topV P r γ))",
+      "sha256": "813ef2a6e9831bf974dcf09fbfa7ad004682decd4370430a6866894f3f6d2959"
+    },
+    "BanditRLProof.DiscountedRL.recover_optimal": {
+      "header": "theorem recover_optimal (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (μ : Measure S) [IsProbabilityMeasure μ] (hs : ∀ s, 0 < μ.real {s}) :\n    ∀ d, bestTable P r γ μ d →\n      (∀ s, 0 < visits d s) ∧\n      (∃ π : Kernel S A, IsMarkovKernel π ∧ normalized d π) ∧\n      (∀ (π : Kernel S A) [IsMarkovKernel π], normalized d π →\n        planMass P γ μ π = d ∧ stateValue P π r γ = topV P r γ ∧ actionValue P π r γ = topQ P r γ) ∧\n      (∃ f : S → A, greedyFor d f) ∧\n      (∀ f : S → A, greedyFor d f →\n        let κ := Kernel.deterministic f (measurable_of_countable f)\n        stateValue P κ r γ = topV P r γ ∧ actionValue P κ r γ = topQ P r γ ∧\n        ((∀ e, bestTable P r γ μ e → e = d) → normalized d κ))",
+      "sha256": "3151b7c92337e196e1a3428e7c959ee251362883d1b3aee7951a3d7ceecfb0d1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PlanningDual.lean": "8f2256004cdbef70fd87031587beae180b2c7ba9ce3777a147e7a9342a3d4082"
+  },
+  "blind_packet_sha256": "dcc60dfc4a78fabc92081ecac54f8094c48e70d69d54edc65a517b565bf3397f",
+  "reviewed_statement": "def dualBoth : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  ∀ (μ : Measure S) [IsProbabilityMeasure μ],\n    (∀ d, inPoly P γ μ d → ∀ v : S → ℝ,\n      primalCost μ v - score r γ d =\n        (∑ x, d x * (v x.1 - (r x + γ * ∫ t, v t ∂P x))) / (1-γ)) ∧\n    IsLeast {z | ∃ v, primalFeasible P r γ v ∧ z = primalCost μ v}\n      (primalCost μ (topV P r γ)) ∧\n    IsGreatest {z | ∃ d, inPoly P γ μ d ∧ z = score r γ d}\n      (primalCost μ (topV P r γ)) ∧\n    ((∀ s, 0 < μ.real {s}) → ∀ d, bestTable P r γ μ d →\n      (∀ s, 0 < visits d s) ∧\n      (∃ π : Kernel S A, IsMarkovKernel π ∧ normalized d π) ∧\n      (∀ (π : Kernel S A) [IsMarkovKernel π], normalized d π →\n        planMass P γ μ π = d ∧ stateValue P π r γ = topV P r γ ∧ actionValue P π r γ = topQ P r γ) ∧\n      (∃ f : S → A, greedyFor d f) ∧\n      (∀ f : S → A, greedyFor d f →\n        let κ := Kernel.deterministic f (measurable_of_countable f)\n        stateValue P κ r γ = topV P r γ ∧ actionValue P κ r γ = topQ P r γ ∧\n        ((∀ e, bestTable P r γ μ e → e = d) → normalized d κ)))",
+  "correspondence": "The integration audit rebuilds the complete reviewed proposition from the exported declarations."
+}

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The row coefficient of (10.3), printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite discounted process, a fixed training law and a stationary policy for the coefficient bound. The iteration uses free logits and the exact training return.",
+    "The coefficient estimate requires a nonnegative step."
+  ],
+  "representation": [
+    "The coefficient floor controls one state. It provides no uniform lower bound for the actions.",
+    "Use the normalized visit mass once and the unnormalized training objective."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.ascent_scale": {
+      "header": "theorem ascent_scale {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (π : Kernel S A) [IsMarkovKernel π] (η : ℝ) (he : 0 ≤ η) (s : S) :\n    η * (1-γ)⁻¹ * visits (planMass P γ μ π) s ∈ Set.Icc (η * μ.real {s}) (η * (1-γ)⁻¹)",
+      "sha256": "2d7fe762fabbc418b788befee37dce2ea935b71bb47745c4b600133f6a44866c"
+    },
+    "BanditRLProof.PolicyGradient.ascent_row_entry": {
+      "header": "theorem ascent_row_entry {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (t : ℕ) (s : S) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    z (t+1) s = ascentRow (z t s) (fun a => advantage P r γ (softmaxTable (z t)) (s,a))\n      (η * (1-γ)⁻¹ * visits (planMass P γ μ (softmaxTable (z t))) s)",
+      "sha256": "cf832a6c1af6cf27c1b66ae3bb5f7f5be7eae3862c605f75aa864108049a2c0a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AscentScale.lean": "0b2c938383c582273e9843943b6b1c040e4982a0fa32c3e9ef718faf9f5877a4"
+  },
+  "blind_packet_sha256": "859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e",
+  "packet_digests": [
+    "859b7ad6646cc7bfe5c58ccdab7fc711f805e95bc8ef962ab50ebabfbf5dbc0e"
+  ],
+  "reviewed_statement": "theorem ascent_scale {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (π : Kernel S A) [IsMarkovKernel π] (η : ℝ) (he : 0 ≤ η) (s : S) :\n    η * (1-γ)⁻¹ * visits (planMass P γ μ π) s ∈ Set.Icc (η * μ.real {s}) (η * (1-γ)⁻¹)\n\ntheorem ascent_row_entry {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A] [Nonempty A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (t : ℕ) (s : S) :\n    let z := gradientTrajectory (logitReturn P μ γ r) η θ\n    letI := (show ∀ y : S → A → ℝ, IsMarkovKernel (softmaxTable y) from softmax_table_markov)\n    z (t+1) s = ascentRow (z t s) (fun a => advantage P r γ (softmaxTable (z t)) (s,a))\n      (η * (1-γ)⁻¹ * visits (planMass P γ μ (softmaxTable (z t))) s)",
+  "correspondence": "The row equality comes directly from the coordinate update."
+}

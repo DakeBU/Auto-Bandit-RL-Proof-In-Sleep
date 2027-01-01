@@ -1,0 +1,79 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.5, exponential weights without knowing the horizon and Equation (7.4), printed p. 109 / PDF p. 121",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=121"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite nonempty action set and closed simplex, with zero contribution to entropy from a zero coordinate.",
+    "Positive nondecreasing scale on the played prefix in the variable bound. The scheduled result assumes positive constants and admits zero rounds.",
+    "At each prediction a chosen vector supports the loss against every feasible comparator. Its sup norm is at most the stated constant."
+  ],
+  "representation": [
+    "The prediction at index i uses the first i observations and the scale for round i plus one.",
+    "The norm of a finite real function is the sup norm. A support inequality suffices in place of a separate convexity hypothesis.",
+    "Use the centered penalty in the induction and display each step of the three-part estimate."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.KLBoundary.eg_mass": {
+      "header": "theorem eg_mass (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (i : ℕ) :\n    egPredict a g i ∈ nonnegativeMassSimplex d 1 ∧ ∀ j, 0 < egPredict a g i j",
+      "sha256": "7c2b415dfd23a035b60d44ca0ccca36b21b02fade7784fef05a904d783c32161"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.history_scores": {
+      "header": "theorem history_scores (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (i : ℕ) (ha : 0 < a i)\n    (u : Fin d → ℝ) :\n    a i * (∑ j, egScores a g i j * u j) = -(∑ k ∈ range i, ∑ j, g k j * u j)",
+      "sha256": "1486b4207d3904b510b783da3a239fa3b5ac20dca5f1e1b791b24c3fae2fcb3d"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.scaled_gap": {
+      "header": "theorem scaled_gap (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (i : ℕ) (ha : 0 < a i)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    a i * finiteKL u (egPredict a g i) =\n      a i * entropy u - a i * entropy (egPredict a g i) -\n        ∑ k ∈ range i, ∑ j, g k j * (egPredict a g i j - u j)",
+      "sha256": "3a68d3cc3873dfd79b898774fcae1a233bf5124ee6d8fb3386ec1d938d0ac9cc"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.entropy_range": {
+      "header": "theorem entropy_range (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    0 ≤ entropy u + Real.log d ∧ entropy u ≤ 0",
+      "sha256": "da50082a7b9ed5e3bdabc1b28900536ef74e6e91049d01acbbafcb7b24bde2bc"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.entropy_cost": {
+      "header": "theorem entropy_cost (u p g : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1)\n    (hp : ∀ j, 0 < p j) (sp : (∑ j, p j) = 1) (a : ℝ) (ha : 0 < a) :\n    (∑ j, g j * (p j-u j)) - a * finiteKL u p ≤ ‖g‖^2 / (2*a)",
+      "sha256": "d1132e4ec8e889f702465ab23d3bd4cce8569c290bdf32265a2a99a74371be09"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.eg_choice": {
+      "header": "theorem eg_choice :\n  ∀ {d : ℕ} [NeZero d] (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (i : ℕ), 0 < a i →\n    choices (nonnegativeMassSimplex d 1) (fun k z => a k * entropy z)\n      (fun k z => ((∑ j, g k j * z j : ℝ) : EReal)) i = {egPredict a g i}",
+      "sha256": "1a94d336e13d1aa794a69f4c58ae16229055317482cdb5c6a222c86f927e6bb6"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.entropy_transfer": {
+      "header": "theorem entropy_transfer :\n  ∀ {d : ℕ} [NeZero d] (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ) (cost : ℕ → ℝ),\n    0 < T → (∀ i < T, 0 < a i) → Monotone a →\n    (∀ i < T, ∀ u ∈ nonnegativeMassSimplex d 1,\n      (∑ j, g i j * (egPredict a g i j - u j)) -\n        a i * finiteKL u (egPredict a g i) ≤ cost i) →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      (∑ i ∈ range T, ∑ j, g i j * (egPredict a g i j - u j)) ≤\n        a (T-1) * (entropy u + Real.log d) +\n          ∑ i ∈ range T, cost i",
+      "sha256": "4794f3e009526a3a914fba699de8fdfa5618f37779a322eff839f278cbca1187"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.variable_entropy": {
+      "header": "theorem variable_entropy :\n  ∀ {d : ℕ} [NeZero d] (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ),\n    0 < T → (∀ i < T, 0 < a i) → Monotone a →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      (∑ i ∈ range T, ∑ j, g i j * (egPredict a g i j - u j)) ≤\n        a (T-1) * (entropy u + Real.log d) +\n          ∑ i ∈ range T, ‖g i‖^2 / (2 * a i)",
+      "sha256": "09efa5753706c43d8c1cf73547a9bd8f3288841f905f796239ac57b962731570"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.scale_pos": {
+      "header": "theorem scale_pos {α L : ℝ} (ha : 0 < α) (hL : 0 < L) (i : ℕ) :\n    0 < egScale α L i",
+      "sha256": "cb6acd941a0010be0f45afeefbb7887d04b01aaa0af91fdce44f747c50cf6854"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.scale_mono": {
+      "header": "theorem scale_mono {α L : ℝ} (ha : 0 < α) (hL : 0 < L) :\n    Monotone (egScale α L)",
+      "sha256": "f0a8c1061d922e2b0c4d79c39dbe0ea9ab0efdc607461ecc39c4b63264656e5f"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.prefix_cost": {
+      "header": "theorem prefix_cost {d : ℕ} (g : ℕ → Fin d → ℝ) (T : ℕ) (L : ℝ)\n    (hg : ∀ i < T, ‖g i‖ ≤ L) :\n    (∑ i ∈ range T, ‖g i‖^2 / Real.sqrt ((i:ℝ)+1)) ≤ L^2 * (2 * Real.sqrt T)",
+      "sha256": "bb2370033d564b7f0ac5057aa109ace7108b7b89ac078f614458f2451da41b67"
+    },
+    "BanditRL.OnlineEntropy.KLBoundary.anytime_entropy": {
+      "header": "theorem anytime_entropy :\n  ∀ {d : ℕ} [NeZero d] (α L : ℝ) (g : ℕ → Fin d → ℝ)\n    (ℓ : ℕ → (Fin d → ℝ) → ℝ) (T : ℕ),\n    0 < α → 0 < L → (∀ i < T, ‖g i‖ ≤ L) →\n    let x := egPredict (egScale α L) g\n    (∀ i < T, ∀ u ∈ nonnegativeMassSimplex d 1,\n      ℓ i (x i) - ℓ i u ≤ ∑ j, g i j * (x i j - u j)) →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      let R := ∑ i ∈ range T, (ℓ i (x i) - ℓ i u)\n      let A := α * (entropy u + Real.log d)\n      R ≤ L * Real.sqrt T * A +\n        1 / (2 * α * L) * ∑ i ∈ range T, ‖g i‖^2 / Real.sqrt ((i:ℝ)+1) ∧\n      R ≤ L * Real.sqrt T * (A + 1/α) ∧\n      R ≤ L * Real.sqrt T * (α * Real.log d + 1/α)",
+      "sha256": "5f5c0e9db0314171f3b3f118f425f1b21189a23d2cada8a2f5770b1adddba367"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineEntropicLeader.lean": "787b957dcea75f7fdfe2be6e505d61b5223d82532fc2dfb3ed95532bf37a168a"
+  },
+  "blind_packet_sha256": "28051ddc3ab01f1575d6b07507b23514f92adb19436fd17d80fe1c949364b33a",
+  "packet_digests": [
+    "28051ddc3ab01f1575d6b07507b23514f92adb19436fd17d80fe1c949364b33a"
+  ],
+  "reviewed_statement": "def egScores {d : ℕ} (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (i : ℕ) (j : Fin d) : ℝ :=\n  -(∑ k ∈ range i, g k j) / a i\n\ndef egPredict {d : ℕ} (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (i : ℕ) : Fin d → ℝ :=\n  softmaxProbability (egScores a g i)\n\ndef egScale (α L : ℝ) (i : ℕ) : ℝ := α * L * Real.sqrt ((i:ℝ)+1)\n\ndef decisionTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (i : ℕ), 0 < a i →\n    choices (nonnegativeMassSimplex d 1) (fun k z => a k * entropy z)\n      (fun k z => ((∑ j, g k j * z j : ℝ) : EReal)) i = {egPredict a g i}\n\ndef variableTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (a : ℕ → ℝ) (g : ℕ → Fin d → ℝ) (T : ℕ),\n    0 < T → (∀ i < T, 0 < a i) → Monotone a →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      (∑ i ∈ range T, ∑ j, g i j * (egPredict a g i j - u j)) ≤\n        a (T-1) * (entropy u + Real.log d) +\n          ∑ i ∈ range T, ‖g i‖^2 / (2 * a i)\n\ndef horizonTarget : Prop :=\n  ∀ {d : ℕ} [NeZero d] (α L : ℝ) (g : ℕ → Fin d → ℝ)\n    (ℓ : ℕ → (Fin d → ℝ) → ℝ) (T : ℕ),\n    0 < α → 0 < L → (∀ i < T, ‖g i‖ ≤ L) →\n    let x := egPredict (egScale α L) g\n    (∀ i < T, ∀ u ∈ nonnegativeMassSimplex d 1,\n      ℓ i (x i) - ℓ i u ≤ ∑ j, g i j * (x i j - u j)) →\n    ∀ u ∈ nonnegativeMassSimplex d 1,\n      let R := ∑ i ∈ range T, (ℓ i (x i) - ℓ i u)\n      let A := α * (entropy u + Real.log d)\n      R ≤ L * Real.sqrt T * A +\n        1 / (2 * α * L) * ∑ i ∈ range T, ‖g i‖^2 / Real.sqrt ((i:ℝ)+1) ∧\n      R ≤ L * Real.sqrt T * (A + 1/α) ∧\n      R ≤ L * Real.sqrt T * (α * Real.log d + 1/α)",
+  "correspondence": "Section 7.5 and Equation (7.4) for bounded chosen support vectors. No implication from simplex-only Lipschitz continuity or optimal tuning is claimed."
+}

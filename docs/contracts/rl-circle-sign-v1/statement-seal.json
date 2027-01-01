@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument on the two sign weights, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A sign is positive with weight (1 + u)/2 and negative with weight (1 − u)/2. Here u is the conditional mean and v is its derivative in one parameter coordinate. On the model range |u| ≤ 1/2 both weights are positive.",
+    "On the model range the two denominators stay away from zero."
+  ],
+  "representation": [
+    "The product formula at p = 0 does not define a logarithm there. The score interpretation as a log derivative requires positive path weight.",
+    "The product identity can hold for zero path weight."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.sign_chance_pos": {
+      "header": "theorem sign_chance_pos (u : ℝ) (hu : |u| ≤ 1/2) (b : Bool) : 0 < BanditRLProof.FixedRegression.signMass u b",
+      "sha256": "c62a043537be05ef0cbc1d73cda86e937bc56616b25960a0696360aa35df7bfa"
+    },
+    "BanditRLProof.RL.AngularLower.sign_chance_law": {
+      "header": "theorem sign_chance_law (u : ℝ) :\n    BanditRLProof.FixedRegression.signMass u true + BanditRLProof.FixedRegression.signMass u false = 1 ∧ BanditRLProof.FixedRegression.signMass u true - BanditRLProof.FixedRegression.signMass u false = u",
+      "sha256": "323891590e582a2d360c37e20ed5815684c58c0e373479e669f4838e12129f28"
+    },
+    "BanditRLProof.RL.AngularLower.jump_center": {
+      "header": "theorem jump_center (u v s : ℝ) (hu : |u| ≤ 1/2) :\n    BanditRLProof.FixedRegression.signMass u true * (s + scoreJump u v true) +\n      BanditRLProof.FixedRegression.signMass u false * (s + scoreJump u v false) = s",
+      "sha256": "13c654319f4d45898e57fefd1fa1f65bf853213a54ebc438941dbe0f6065fbf9"
+    },
+    "BanditRLProof.RL.AngularLower.weighted_chance_derivative": {
+      "header": "theorem weighted_chance_derivative (p f : ℝ → ℝ) (x s v : ℝ) (b : Bool)\n    (hp : HasDerivAt p (p x * s) x) (hf : HasDerivAt f v x) (hu : |f x| ≤ 1/2) :\n    HasDerivAt (fun z => p z * BanditRLProof.FixedRegression.signMass (f z) b)\n      ((p x * BanditRLProof.FixedRegression.signMass (f x) b) * (s + scoreJump (f x) v b)) x",
+      "sha256": "cc6598e667b86bf0cfce5956a7c7b411900c3824cc13e5d9f458f2f0e97d366e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CircleSign.lean": "6b1c2eb302b120db41e7d494b4b47b740ab2b38fef3e3b5467f9b0d6e89a8c21"
+  },
+  "blind_packet_sha256": "6a4b7ac9b4ee8d345ebedc2570dba7be5347cdaf4076fd320b6de1c326ca05bc",
+  "packet_digests": [
+    "6a4b7ac9b4ee8d345ebedc2570dba7be5347cdaf4076fd320b6de1c326ca05bc"
+  ],
+  "reviewed_statement": "theorem sign_chance_pos (u : ℝ) (hu : |u| ≤ 1/2) (b : Bool) : 0 < BanditRLProof.FixedRegression.signMass u b\n\ntheorem sign_chance_law (u : ℝ) :\n    BanditRLProof.FixedRegression.signMass u true + BanditRLProof.FixedRegression.signMass u false = 1 ∧ BanditRLProof.FixedRegression.signMass u true - BanditRLProof.FixedRegression.signMass u false = u\n\ntheorem jump_center (u v s : ℝ) (hu : |u| ≤ 1/2) :\n    BanditRLProof.FixedRegression.signMass u true * (s + scoreJump u v true) +\n      BanditRLProof.FixedRegression.signMass u false * (s + scoreJump u v false) = s\n\ntheorem weighted_chance_derivative (p f : ℝ → ℝ) (x s v : ℝ) (b : Bool)\n    (hp : HasDerivAt p (p x * s) x) (hf : HasDerivAt f v x) (hu : |f x| ≤ 1/2) :\n    HasDerivAt (fun z => p z * BanditRLProof.FixedRegression.signMass (f z) b)\n      ((p x * BanditRLProof.FixedRegression.signMass (f x) b) * (s + scoreJump (f x) v b)) x",
+  "correspondence": "The derivative identity is an auxiliary calculation for the proposed observation law."
+}

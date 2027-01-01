@@ -1,0 +1,52 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.5, equation (1.12) and Lemma 1.16, printed p. 19 / PDF p. 31",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=31"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Markov transitions, probability initial distribution and discount from zero inclusive to one exclusive. Stationary randomized occupancy policy.",
+    "Equation (1.12) admits any signed table. The performance difference identity uses rewards in the unit interval."
+  ],
+  "representation": [
+    "Finite states and actions with measurable singletons. The signed identity does not address nonintegrable functions on countable spaces.",
+    "The valid identity uses a stationary baseline. The separate counterexample reads the universal policy quantifier as admitting history dependence with initial values at empty history.",
+    "A forced initial pair belongs to subsequent history. The example uses a positive-probability starting action."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.signed_moment": {
+      "header": "theorem signed_moment (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) (f : S × A → ℝ) :\n    ∑ x, startMass P γ π s x * f x = (1-γ) * stateValue P π f γ s",
+      "sha256": "0926c00e7b7ad6365df7e559414d5525ad5a5955442a841f578c316002872684"
+    },
+    "BanditRLProof.DiscountedRL.signed_results": {
+      "header": "theorem signed_results :\n  0 ≤ γ → γ < 1 → ∀ (μ : Measure S) [IsProbabilityMeasure μ] (f : S × A → ℝ),\n    primalCost μ (stateValue P π f γ) = (∑ x, planMass P γ μ π x * f x) / (1-γ)",
+      "sha256": "1ca8740b9c07c4cd2fe1f08c7a5a6f63dcf6822a999b96fdcd45013bc8d2ae43"
+    },
+    "BanditRLProof.DiscountedRL.stationary_difference": {
+      "header": "theorem stationary_difference (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    [IsProbabilityMeasure μ] (ρ : Kernel S A) [IsMarkovKernel ρ] :\n    primalCost μ (stateValue P π r γ) - primalCost μ (stateValue P ρ r γ) =\n      (∑ x, planMass P γ μ π x * advantage P r γ ρ x) / (1-γ)",
+      "sha256": "2fe05accfcc112fdd4863fb51ac6f0180a4cc88adee179af5c96d648dbe3acb9"
+    },
+    "BanditRLProof.DiscountedRL.delayed_pair": {
+      "header": "theorem delayed_pair (hk : ∀ x, K x = Measure.dirac ()) (hb : ∀ x, b x = if x.2 then 1 else 0) :\n    ∀ x, historyQ K delayed b (1/2) x = b x + 1",
+      "sha256": "8b78b7c7bb9b6a6b226c102ae6a5ffc0ed6795ed96117e14717c7bda59f32f54"
+    },
+    "BanditRLProof.DiscountedRL.contrast_results": {
+      "header": "theorem contrast_results :\n  ∀ (K : Kernel (Unit × Bool) Unit) [IsMarkovKernel K] (b : Unit × Bool → ℝ),\n    (∀ x, K x = Measure.dirac ()) → (∀ x, b x = if x.2 then 1 else 0) →\n    let σ := Kernel.deterministic (fun _ : Unit => false) measurable_const\n    let ν := Measure.dirac ()\n    stateValue K σ b (1/2) () = 0 ∧\n    historyV K delayed b (1/2) () = 1 ∧\n    historyQ K delayed b (1/2) ((),false) = 1 ∧\n    (∑ x, planMass K (1/2) ν σ x * initialAdv K b (1/2) delayed x) = 0 ∧\n    ¬ generalBaseline K b (1/2) ν σ",
+      "sha256": "1e959fb4dec358559ed7e3a8a0914fe6051a00d0f9bfd85de512764238082c1d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PerformanceDifference.lean": "f7d832cb88c4149700eb6b265fdc5d1efc744efcbe8f24f9ef0cbca91540b61c"
+  },
+  "blind_packet_sha256": "af20f1c7308e9018851eaa609fd1ac4eae88d860071a1b2a30ea7caa6c4ec62a",
+  "packet_digests": [
+    "af20f1c7308e9018851eaa609fd1ac4eae88d860071a1b2a30ea7caa6c4ec62a",
+    "3db4e2f91fabffbd26579f342895b6e386586d364c0c9ae8e89af261b677fa1c",
+    "3d473abc5f4a35f0c7df9387e5ed2a8a9f0684052b25d1ec463c44b67684c5c9"
+  ],
+  "reviewed_statement": "def signedTarget : Prop :=\n  0 ≤ γ → γ < 1 → ∀ (μ : Measure S) [IsProbabilityMeasure μ] (f : S × A → ℝ),\n    primalCost μ (stateValue P π f γ) = (∑ x, planMass P γ μ π x * f x) / (1-γ)\n\ndef stationaryTarget : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 → IsProbabilityMeasure μ →\n    ∀ (ρ : Kernel S A) [IsMarkovKernel ρ],\n      primalCost μ (stateValue P π r γ) - primalCost μ (stateValue P ρ r γ) =\n        (∑ x, planMass P γ μ π x * advantage P r γ ρ x) / (1-γ)\n\ndef contrastTarget : Prop :=\n  ∀ (K : Kernel (Unit × Bool) Unit) [IsMarkovKernel K] (b : Unit × Bool → ℝ),\n    (∀ x, K x = Measure.dirac ()) → (∀ x, b x = if x.2 then 1 else 0) →\n    let σ := Kernel.deterministic (fun _ : Unit => false) measurable_const\n    let ν := Measure.dirac ()\n    stateValue K σ b (1/2) () = 0 ∧\n    historyV K delayed b (1/2) () = 1 ∧\n    historyQ K delayed b (1/2) ((),false) = 1 ∧\n    (∑ x, planMass K (1/2) ν σ x * initialAdv K b (1/2) delayed x) = 0 ∧\n    ¬ generalBaseline K b (1/2) ν σ",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The history counterexample and stationary restriction are separately reconstructed where applicable."
+}

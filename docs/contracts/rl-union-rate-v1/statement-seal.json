@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, Q rate over feature maps in Lemma A.20, printed p. 198 / PDF p. 210",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=210"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At one stage choose a nonempty finite family of unit-bounded feature maps. Each map supplies a class of weights bounded in norm and in absolute prediction. Use the same map at the current and next states.",
+    "Unit-bounded features, rewards in the unit interval, measurable admissible residuals and nonempty actions."
+  ],
+  "representation": [
+    "The additional condition matters for a singleton when the failure probability exceeds one half. Both weights still belong to the same feature class.",
+    "Use the same nonempty finite family and event as the corrected Q bound. Require twice the total failure budget to be no larger than the family size."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.union_rate": {
+      "header": "theorem union_rate :\n  ∀ {S A I : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [Fintype I] [Nonempty I] {d : ℕ}\n    (φ : I → S → A → EuclideanSpace ℝ (Fin d)) (r : S → A → ℝ)\n    (ν : Measure (S × A × S)) [IsProbabilityMeasure ν] (W H p : ℝ) (m : ℕ),\n    0 ≤ W → 1 ≤ H → 0 < p → p < 1 → 2*p ≤ Fintype.card I → 0 < m →\n    (∀ i s a, ‖φ i s a‖ ≤ 1) → (∀ s a, r s a ∈ Icc 0 1) →\n    let C := fun i => weights (φ i) W H\n    (∀ i, ∀ u ∈ C i, ∀ v ∈ C i, Measurable (qLoss (φ i) r u v)) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    ∃ E : Set (Fin m → S × A × S), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ D ∈ E, (⨆ i, ⨆ u : ↥(C i), ⨆ v : ↥(C i),\n        deviation ν (qLoss (φ i) r u.val v.val) D) ≤\n        15 * qScale d m W H (p / Fintype.card I)",
+      "sha256": "27b3c05c5f24ec62ce0f411c7ccaedd7a6be20d40575f8228a3530ff840616be"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UnionRate.lean": "de7e06f0b52bd3196583e3d6d6236eaf3846fff08f290d2103edd84ffc466375"
+  },
+  "blind_packet_sha256": "d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0",
+  "packet_digests": [
+    "d1a3dd05373ea3ba973953e5820878a5143ae1abf20a91ad78b3ebb1e3eda1a0"
+  ],
+  "reviewed_statement": "def unionRateTarget : Prop :=\n  ∀ {S A I : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [Fintype I] [Nonempty I] {d : ℕ}\n    (φ : I → S → A → EuclideanSpace ℝ (Fin d)) (r : S → A → ℝ)\n    (ν : Measure (S × A × S)) [IsProbabilityMeasure ν] (W H p : ℝ) (m : ℕ),\n    0 ≤ W → 1 ≤ H → 0 < p → p < 1 → 2*p ≤ Fintype.card I → 0 < m →\n    (∀ i s a, ‖φ i s a‖ ≤ 1) → (∀ s a, r s a ∈ Icc 0 1) →\n    let C := fun i => weights (φ i) W H\n    (∀ i, ∀ u ∈ C i, ∀ v ∈ C i, Measurable (qLoss (φ i) r u v)) →\n    let μ := Measure.pi (fun _ : Fin m => ν)\n    ∃ E : Set (Fin m → S × A × S), MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E ∧\n      ∀ D ∈ E, (⨆ i, ⨆ u : ↥(C i), ⨆ v : ↥(C i),\n        deviation ν (qLoss (φ i) r u.val v.val) D) ≤\n        15 * qScale d m W H (p / Fintype.card I)",
+  "correspondence": "The stated Q order with an explicit multiplier and a per-feature failure restriction. The scope remains a single stage."
+}

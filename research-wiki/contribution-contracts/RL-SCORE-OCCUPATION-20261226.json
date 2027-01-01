@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SCORE-OCCUPATION-20261226",
+  "route": "reinforcement-learning/chapter-9/score-occupation",
+  "frontier_cell": "rl-score-occupation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the occupation expression in Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "target": "Represent the derivative of the actual trajectory expectation as the normalized pair average of action value times supported score, scaled by the reciprocal of one minus the discount.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ScoreOccupation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.change_to_pair",
+    "BanditRLProof.PolicyGradient.score_occupation_derivative"
+  ],
+  "source_assumptions": [
+    "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finite states and actions with measurable singletons. Fix the initial state distribution, dynamics and a nonnegative discount below one. The objective uses unit-interval rewards and all entries have derivatives at the reference point.",
+    "The signed derivative is taken in the real normed parameter space. The scalar action value uses the reference policy."
+  ],
+  "representation": [
+    "The derivative is evaluated under fixed dynamics and a fixed initial state law. The first action follows the moving policy.",
+    "The state weight times the action probability is the normalized pair mass."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the scalar softmax derivative and counterexample to the raw score series. The shared occupation and action-value results give the finite path laws. The remaining argument uses local minima and row centering for a general normed parameter."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.trajectory_derivative",
+      "BanditRLProof.PolicyGradient.discounted_factor",
+      "BanditRLProof.PolicyGradient.score_recovers_entry"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.change_to_pair",
+      "BanditRLProof.PolicyGradient.score_occupation_derivative"
+    ],
+    "known_consumers": [
+      "Tests.ScoreOccupationCanary.payoff_range",
+      "Tests.ScoreOccupationCanary.single_mass",
+      "Tests.ScoreOccupationCanary.fair_stationary",
+      "Tests.ScoreOccupationCanary.value_gap",
+      "Tests.ScoreOccupationCanary.discounted_response"
+    ],
+    "planned_consumers": [
+      "Use the row mean and vector occupation to obtain the remaining discounted forms."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Recover the derivative on finite tables using the earlier performance identity."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-score-occupation",
+    "blind_decoder": "Independent neutral_o recovered the support extension, finite action normalization, four continuous linear derivatives and both scales. Packet SHA256 values be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985",
+    "source_reviewer": "Independent dual_source verified all eleven declarations and the staged derivative. The early general statements concern singleton outer mass. The later rows and paths have measurable singletons. The extension at an absent action is separate from a log derivative.",
+    "remaining_semantic_delta": "The derivative is evaluated under fixed dynamics and a fixed initial state law. The first action follows the moving policy. The state weight times the action probability is the normalized pair mass."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The action score converts a probability derivative into a pair expectation. Its behavior at zero probability needs to be specified first.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.change_to_pair",
+      "BanditRLProof.PolicyGradient.score_occupation_derivative"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does the policy score turn state weights into pair weights?",
+    "banditrlwiki": "no-change-with-reason: Supported log derivatives convert the finite stationary policy derivative to normalized occupation averages and discounted trajectory expectations.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The result is in the continuous dual and bypasses any raw trajectory log-score series.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ScoreOccupation",
+      "python -B -m unittest tools.test_book_registry",
+      "Compute the derivative of a one-state return for every allowed discount using the actual action scores. Check the action-value gap and the normalized pair masses separately."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ScoreOccupation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-score-occupation:be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+      ],
+      "expected_information_gain": "Represent the derivative of the actual trajectory expectation as the normalized pair average of action value times supported score, scaled by the reciprocal of one minus the discount.",
+      "shared_verified_context_digest": "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Expand both the entry derivative and the pair mass.",
+      "selection_reason": "Recover the derivative on finite tables using the earlier performance identity."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, the occupation expression in Theorem 9.4",
+        "Centering and the path law",
+        "Monte Carlo estimation"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.change_to_pair",
+        "BanditRLProof.PolicyGradient.score_occupation_derivative"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

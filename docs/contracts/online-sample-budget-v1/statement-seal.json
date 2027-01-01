@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, inverting the validation bound of Theorem 3.17, printed p. 32 / PDF p. 44",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use n positive fixed candidates and a positive target accuracy. The allowed failure probability is strictly between zero and one. Observations follow a product probability with a common law.",
+    "The logarithm is positive. The budget is a natural ceiling with a positive lower bound."
+  ],
+  "representation": [
+    "The product law concerns this one fixed list. A random list chosen using the validation sample falls outside the argument.",
+    "The sample is an ordered finite tuple under the product measure."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.sufficient_budget": {
+      "header": "theorem sufficient_budget {n : ℕ} (hn : 0 < n) (ε δ : ℝ) (he : 0 < ε) (hd : 0 < δ) (hlt : δ < 1)\n    (T : ℕ) (ht : finiteSampleBudget n ε δ ≤ T) :\n    0 < T ∧ 2 * Real.sqrt (2 * Real.log (2 * n / δ) / T) ≤ ε",
+      "sha256": "342b141ff766ccd1403d8019f5cd8de470ae8bfb40c81fe5c2197c2f69681e57"
+    },
+    "BanditRL.OnlineRisk.validation_product": {
+      "header": "theorem validation_product {D V : Type*} [MeasurableSpace D]\n    (ρ : Measure D) [IsProbabilityMeasure ρ] (f : V → D → ℝ) (hf : ∀ x, Measurable (f x))\n    (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1) (T : ℕ) (ht : 0 < T) (S : Finset V) (sne : S.Nonempty)\n    (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1) :\n    let ε := 2 * Real.sqrt (2 * Real.log (2 * S.card / δ) / T)\n    ∃ E : Set (Fin T → D), MeasurableSet E ∧\n      1 - δ ≤ (Measure.pi (fun _ : Fin T => ρ)).real E ∧\n      ∀ z ∈ E, ∀ y ∈ S, (∀ x ∈ S, sampleRisk f z y ≤ sampleRisk f z x) →\n        population ρ f y ≤ S.inf' sne (population ρ f) + ε",
+      "sha256": "4cd66728d3c1ffb519e78b242eb37b4bfcc2763a2edc021b16869d2a087a4787"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSampleBudget.lean": "65a00aeca33a6a148cda6ebf088fd313599725fd537d0800a61937f336e3f394"
+  },
+  "blind_packet_sha256": "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907",
+  "packet_digests": [
+    "38d253350ef923d74835f7686d97ca9cf8f3e3560db3c3eb91364775d8b5f907"
+  ],
+  "reviewed_statement": "theorem sufficient_budget {n : ℕ} (hn : 0 < n) (ε δ : ℝ) (he : 0 < ε) (hd : 0 < δ) (hlt : δ < 1)\n    (T : ℕ) (ht : finiteSampleBudget n ε δ ≤ T) :\n    0 < T ∧ 2 * Real.sqrt (2 * Real.log (2 * n / δ) / T) ≤ ε\n\ntheorem validation_product {D V : Type*} [MeasurableSpace D]\n    (ρ : Measure D) [IsProbabilityMeasure ρ] (f : V → D → ℝ) (hf : ∀ x, Measurable (f x))\n    (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1) (T : ℕ) (ht : 0 < T) (S : Finset V) (sne : S.Nonempty)\n    (δ : ℝ) (hd : 0 < δ) (hlt : δ < 1) :\n    let ε := 2 * Real.sqrt (2 * Real.log (2 * S.card / δ) / T)\n    ∃ E : Set (Fin T → D), MeasurableSet E ∧\n      1 - δ ≤ (Measure.pi (fun _ : Fin T => ρ)).real E ∧\n      ∀ z ∈ E, ∀ y ∈ S, (∀ x ∈ S, sampleRisk f z y ≤ sampleRisk f z x) →\n        population ρ f y ≤ S.inf' sne (population ρ f) + ε",
+  "correspondence": "A sufficient budget obtained from Theorem 3.17, with no optimality claim."
+}

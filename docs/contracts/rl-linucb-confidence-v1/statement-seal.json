@@ -1,0 +1,40 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 5.7, simultaneous LinUCB confidence with predictable actions, printed p. 69 / PDF p. 81",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=81"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Positive dimension, positive s and W, and a fixed failure parameter strictly between zero and one. The true coefficient has length at most W.",
+    "The action is chosen before the observation. The noise has a conditional sub-Gaussian MGF with variance proxy s squared and is revealed at the next stage.",
+    "The squared action bound and linear observation identity hold simultaneously almost surely. The rewards are measurable."
+  ],
+  "representation": [
+    "The ambient probability space is standard Borel. Coordinatewise strong measurability of each feature at its decision stage implements the timing condition needed to use Lemma A.9.",
+    "The conditional MGF uses a fixed variance proxy with exponential integrability. The lower bound is for one measurable event covering every natural prefix including zero.",
+    "Each actual reward is measurable in the ambient space. Agreement with the linear model is required almost surely. The norm cap uses the absolute value of B.",
+    "The confidence calculation does not use optimality of the action, compactness, the unit mean bound or a floor on the squared radius. A specific policy would need to meet the information assumptions."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.LinUCB.coverage_measurable": {
+      "header": "theorem coverage_measurable {Ω : Type*} [m : MeasurableSpace Ω] {d : ℕ}\n    (l : ℝ) (b : ℕ → ℝ) (u : Fin d → ℝ) (x : ℕ → Ω → Fin d → ℝ)\n    (r : ℕ → Ω → ℝ) (hx : ∀ i j, Measurable (fun w => x i w j))\n    (hr : ∀ i, Measurable (r i)) :\n    MeasurableSet {w | ∀ n : ℕ, covered l b (fun i => x i w) (fun i => r i w) u n}",
+      "sha256": "7131f20442123d3cdd7f4c50312f53d1aade37add4313d74d5a1bcf59cc53748"
+    },
+    "BanditRLProof.RL.LinUCB.all_coverage": {
+      "header": "theorem all_coverage :\n  ∀ {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (F : Filtration ℕ m)\n    (s W B p : ℝ) (u : Fin d → ℝ) (x : ℕ → Ω → Fin d → ℝ) (r e : ℕ → Ω → ℝ),\n    0 < d → 0 < s → 0 < W → 0 < p → p < 1 → euclideanLength u ≤ W →\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    StronglyAdapted F (fun t w => match t with\n      | 0 => 0\n      | i+1 => e i w) →\n    (∀ i, HasCondSubgaussianMGF (F i) (F.le i) (e i) (constantSquaredVarianceProxy s i) μ) →\n    (∀ i, Measurable (r i)) →\n    (∀ᵐ w ∂μ, ∀ i, x i w ⬝ᵥ x i w ≤ B^2 ∧ r i w = u ⬝ᵥ x i w + e i w) →\n    let E := {w | ∀ n : ℕ,\n      covered (s^2 / W^2) (radiusSq d s W B p) (fun i => x i w) (fun i => r i w) u n}\n    MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E",
+      "sha256": "998e611d61f8239a2e288364c474a94ba0d728783a9c7bde060f59c1caa9289e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinUCBConfidence.lean": "f31dc39e816fa64f787247647d65c2b684f9a9c55b823732947370c58a71a747"
+  },
+  "blind_packet_sha256": "f77fd0bad1cf5e0cf61856916568f76280b400bc0300ee693a416b4571d3c6f4",
+  "packet_digests": [
+    "f77fd0bad1cf5e0cf61856916568f76280b400bc0300ee693a416b4571d3c6f4"
+  ],
+  "reviewed_statement": "def probabilityTarget : Prop :=\n  ∀ {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (F : Filtration ℕ m)\n    (s W B p : ℝ) (u : Fin d → ℝ) (x : ℕ → Ω → Fin d → ℝ) (r e : ℕ → Ω → ℝ),\n    0 < d → 0 < s → 0 < W → 0 < p → p < 1 → euclideanLength u ≤ W →\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    StronglyAdapted F (fun t w => match t with\n      | 0 => 0\n      | i+1 => e i w) →\n    (∀ i, HasCondSubgaussianMGF (F i) (F.le i) (e i) (constantSquaredVarianceProxy s i) μ) →\n    (∀ i, Measurable (r i)) →\n    (∀ᵐ w ∂μ, ∀ i, x i w ⬝ᵥ x i w ≤ B^2 ∧ r i w = u ⬝ᵥ x i w + e i w) →\n    let E := {w | ∀ n : ℕ,\n      covered (s^2 / W^2) (radiusSq d s W B p) (fun i => x i w) (fun i => r i w) u n}\n    MeasurableSet E ∧ ENNReal.ofReal (1-p) ≤ μ E",
+  "correspondence": "Proposition 5.7 with explicit information and probability hypotheses. It does not prove a measurable maximizing policy or remove the unit floor from Proposition 5.8. Separate small-scale obstructions to the regret rates remain."
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SCALAR-ALL-HORIZONS-20261229",
+  "route": "reinforcement-learning/chapter-5/scalar-all-horizons",
+  "frontier_cell": "rl-scalar-all-horizons",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent scalar analysis of all sufficiently large scalar horizons, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Choose a large-horizon threshold before the compatible experiment.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ScalarAllHorizons.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.FixedPrior.all_horizon_envelope",
+    "BanditRLProof.RL.FixedPrior.all_horizon_risk",
+    "BanditRLProof.RL.FixedPrior.prior_all_horizons"
+  ],
+  "source_assumptions": [
+    "Fix a compact nonempty D in ℝ and one probability law π on m. Almost every m satisfies |mz| ≤ 1 for all z in D. Let a maximize absolute value in D and let l and h be the minimum and maximum of D. For target δ > 0 and horizon n set k = ⌊√n⌋ and b = δk/4. Starting at S = 0, play a and add its reward while |S| < b. As soon as |S| ≥ b, freeze S and play h if aS > 0, otherwise l. The expected cumulative pseudo-regret at m is Qₙ(m).",
+    "The reward and conditional-mean assumptions apply under K(m) for almost every m, at every round before n."
+  ],
+  "representation": [
+    "The rule depends on δ and n. The threshold may depend on the prior. This result alone gives no single rule with a vanishing normalized risk, no uniform threshold over priors and no higher-dimensional conclusion.",
+    "The law is a Markov kernel from the slope to trajectories on a measurable space. The fixed common set D is one-dimensional."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Bound n in terms of the rounded index, reuse the bounded error charge and integrate an envelope independent of the observation law."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.FixedPrior.compact_actions",
+      "BanditRLProof.RL.FixedPrior.all_horizon_envelope",
+      "BanditRLProof.RL.FixedPrior.scalar_risk_integrable",
+      "BanditRLProof.RL.FixedPrior.scaled_integrable",
+      "BanditRLProof.RL.FixedPrior.all_horizon_risk"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.FixedPrior.all_horizon_envelope",
+      "BanditRLProof.RL.FixedPrior.all_horizon_risk",
+      "BanditRLProof.RL.FixedPrior.prior_all_horizons"
+    ],
+    "known_consumers": [
+      "Tests.ScalarAllHorizonsCanary.threshold_three",
+      "Tests.ScalarAllHorizonsCanary.prior_target",
+      "Tests.ScalarAllHorizonsCanary.asymmetric",
+      "Tests.ScalarAllHorizonsCanary.only_zero"
+    ],
+    "planned_consumers": [
+      "Separate the scalar comparison from the higher-dimensional construction."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Choose N from the envelope before introducing a compatible experiment."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-scalar-all-horizons",
+    "blind_decoder": "The independent reconstruction retains the full horizon, a fixed prior, the positive target coefficient and a threshold chosen before the trajectory kernel. Packet SHA256 values cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156",
+    "source_reviewer": "The independent review checked the rounding, integrability and order of choices. For each compatible experiment, the conditional risk bound holds for almost every slope. The exceptional set may depend on the experiment.",
+    "remaining_semantic_delta": "The rule depends on δ and n. The threshold may depend on the prior. This result alone gives no single rule with a vanishing normalized risk, no uniform threshold over priors and no higher-dimensional conclusion. The law is a Markov kernel from the slope to trajectories on a measurable space. The fixed common set D is one-dimensional."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "An estimate along squares leaves open the integer horizons between them. The stopping rule can round its barrier while retaining all n observations.",
+    "focus_targets": [
+      "BanditRLProof.RL.FixedPrior.all_horizon_envelope",
+      "BanditRLProof.RL.FixedPrior.all_horizon_risk",
+      "BanditRLProof.RL.FixedPrior.prior_all_horizons"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can one threshold work for every compatible experiment?",
+    "banditrlwiki": "no-change-with-reason: This auxiliary calculation extends the square-horizon argument for one fixed scalar prior. The rule knows the horizon and target coefficient. The eventual threshold can depend on the prior. Higher dimensions, moving priors and the full source claim remain separate.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The strict comparison applies at every sufficiently large integer n for each fixed prior and positive coefficient.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ScalarAllHorizons",
+      "python -B -m unittest tools.test_book_registry",
+      "Which quantities can vary after the large-horizon threshold has been chosen?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ScalarAllHorizons.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-scalar-all-horizons:cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156"
+      ],
+      "expected_information_gain": "Choose a large-horizon threshold before the compatible experiment.",
+      "shared_verified_context_digest": "cf826dc3067106980851257d22901b0dd04d8347f7992b5f3af1aa6ee8fc8156"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use legality for every decision and compatibility at the chosen horizon.",
+      "selection_reason": "Choose N from the envelope before introducing a compatible experiment."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent scalar analysis of all sufficiently large scalar horizons",
+        "Decision set and conditional rewards"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.FixedPrior.all_horizon_envelope",
+        "BanditRLProof.RL.FixedPrior.all_horizon_risk",
+        "BanditRLProof.RL.FixedPrior.prior_all_horizons"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

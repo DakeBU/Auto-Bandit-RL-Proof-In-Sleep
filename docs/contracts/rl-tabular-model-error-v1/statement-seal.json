@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The one-step inequality on printed page 78, printed p. 78 / PDF p. 90",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=90"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Compare the plan with the true return of the policy it selects. At a fixed state and action, apply the estimated and the true transitions to the same planned next value. Use chronological subscripts below.",
+    "Keep the same planned next value in the two model averages."
+  ],
+  "representation": [
+    "A signed difference is an algebraic quantity. Bounding it with high probability requires additional information about the data.",
+    "Use the same action for the plan and the policy equation."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.charge_last": {
+      "header": "theorem charge_last {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (h : ℕ) (hl : h+1 = H) (p : Fin S × Fin A) :\n    modelCharge M H b P h p = b 0 p",
+      "sha256": "4de991eb56157c9dddf22dc744c327adc097a62b578fcd7aea466cc619db2deb"
+    },
+    "BanditRLProof.RL.TabularExploration.charge_gap": {
+      "header": "theorem charge_gap {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (h : ℕ) (hh : h < H) (s : Fin S) (u : Fin A)\n    (hu : ∀ a, tabularQ (reverseData M H).r b P (H-h) (s,a) ≤ tabularQ (reverseData M H).r b P (H-h) (s,u)) :\n    calendarValue M H b P h s ≤ M.r h (s,u) + modelCharge M H b P h (s,u) +\n      ∫ z, calendarValue M H b P (h+1) z ∂M.P h (s,u)",
+      "sha256": "2b4c5f3ff5e7045c86c1f62622b0a6158c9b596db43508a31eec3aa171acac39"
+    },
+    "BanditRLProof.RL.TabularExploration.policy_subtract": {
+      "header": "theorem policy_subtract {S A : ℕ} (M : Model (Fin S) (Fin A)) (H : ℕ) (π : ℕ → Fin S → Fin A) (hp : ∀ i, Measurable (π i)) (h : ℕ) (hh : h < H) (s : Fin S)\n    (u c : ℝ) (v : Fin S → ℝ)\n    (hb : u ≤ M.r h (s,π h s) + c + ∫ z, v z ∂M.P h (s,π h s)) :\n    u - RL.BellmanRank.returnAt M H π hp h s ≤ c +\n      ∫ z, v z - RL.BellmanRank.returnAt M H π hp (h+1) z ∂M.P h (s,π h s)",
+      "sha256": "3839692da8c584720665dde96a2e785facf4691c041d598983a82a3cad739ee4"
+    },
+    "BanditRLProof.RL.TabularExploration.calendar_step": {
+      "header": "theorem calendar_step {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (π : ℕ → Fin S → Fin A) (hp : ∀ i, Measurable (π i)) (h : ℕ) (hh : h < H) (s : Fin S)\n    (hu : ∀ u, tabularQ (reverseData M H).r b P (H-h) (s,u) ≤ tabularQ (reverseData M H).r b P (H-h) (s,π h s)) :\n    calendarValue M H b P h s - RL.BellmanRank.returnAt M H π hp h s ≤ modelCharge M H b P h (s,π h s) +\n      ∫ z, calendarValue M H b P (h+1) z - RL.BellmanRank.returnAt M H π hp (h+1) z ∂M.P h (s,π h s)",
+      "sha256": "a46582f82037440f490aa53e93bc13db0ea7016bd1218f837d5d92bbc6c910b5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularModelError.lean": "3b77fb67513f94c6c058535fde62a676ff09f8ea8d9a58f71b4fe35811aa1c97"
+  },
+  "blind_packet_sha256": "23c6c976f1cf0cbfc8253629789f5a9186fedc88010b3b3f1694ed3ad3bf5a63",
+  "packet_digests": [
+    "23c6c976f1cf0cbfc8253629789f5a9186fedc88010b3b3f1694ed3ad3bf5a63"
+  ],
+  "reviewed_statement": "theorem charge_last {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (h : ℕ) (hl : h+1 = H) (p : Fin S × Fin A) :\n    modelCharge M H b P h p = b 0 p\n\ntheorem charge_gap {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (h : ℕ) (hh : h < H) (s : Fin S) (u : Fin A)\n    (hu : ∀ a, tabularQ (reverseData M H).r b P (H-h) (s,a) ≤ tabularQ (reverseData M H).r b P (H-h) (s,u)) :\n    calendarValue M H b P h s ≤ M.r h (s,u) + modelCharge M H b P h (s,u) +\n      ∫ z, calendarValue M H b P (h+1) z ∂M.P h (s,u)\n\ntheorem policy_subtract {S A : ℕ} (M : Model (Fin S) (Fin A)) (H : ℕ) (π : ℕ → Fin S → Fin A) (hp : ∀ i, Measurable (π i)) (h : ℕ) (hh : h < H) (s : Fin S)\n    (u c : ℝ) (v : Fin S → ℝ)\n    (hb : u ≤ M.r h (s,π h s) + c + ∫ z, v z ∂M.P h (s,π h s)) :\n    u - RL.BellmanRank.returnAt M H π hp h s ≤ c +\n      ∫ z, v z - RL.BellmanRank.returnAt M H π hp (h+1) z ∂M.P h (s,π h s)\n\ntheorem calendar_step {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (π : ℕ → Fin S → Fin A) (hp : ∀ i, Measurable (π i)) (h : ℕ) (hh : h < H) (s : Fin S)\n    (hu : ∀ u, tabularQ (reverseData M H).r b P (H-h) (s,u) ≤ tabularQ (reverseData M H).r b P (H-h) (s,π h s)) :\n    calendarValue M H b P h s - RL.BellmanRank.returnAt M H π hp h s ≤ modelCharge M H b P h (s,π h s) +\n      ∫ z, calendarValue M H b P (h+1) z - RL.BellmanRank.returnAt M H π hp (h+1) z ∂M.P h (s,π h s)",
+  "correspondence": "The local gap inequality appears in the proof of Lemma 6.5."
+}

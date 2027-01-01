@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.6, the value from imbalance, printed p. 56 / PDF p. 68",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=68"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let D(p) be the Bernoulli divergence from a fair coin with natural logs. Write S for the sum and F* for the product at the empirical fraction.",
+    "Positive L and T and outcomes ±L through T."
+  ],
+  "representation": [
+    "The value holds for positive T and binary outcomes. The reflection identity alone is algebraic outside the probability interval.",
+    "This value refers to the factor before the initial capital."
+  ],
+  "signatures": {
+    "BanditRL.OnlineKT.empirical_kl_count": {
+      "header": "theorem empirical_kl_count (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) (ht : 1 ≤ T)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    let k := ((range T).filter (fun i => c i = L)).card\n    empiricalRate c T L = (2*(k:ℝ)-T)/(L*T) ∧\n      fixedFactor c T (empiricalRate c T L) =\n        Real.exp ((T:ℝ)*bernoulliKLCore ((k:ℝ)/T) (1/2))",
+      "sha256": "e69cc2fd330995f49e15657365bfdf2bb99dd40eec98b96e4cd10bd0f5e09507"
+    },
+    "BanditRL.OnlineKT.fair_offset_reflection": {
+      "header": "theorem fair_offset_reflection (x : ℝ) :\n    bernoulliKLCore (1/2+x) (1/2) = bernoulliKLCore (1/2+|x|) (1/2)",
+      "sha256": "0138c3b2c44fcee71b5cc9e060480897f4a5ebd91d47f76eb4209620df4250b1"
+    },
+    "BanditRL.OnlineKT.empirical_kl_abs": {
+      "header": "theorem empirical_kl_abs (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) (ht : 1 ≤ T)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    fixedFactor c T (empiricalRate c T L) =\n      Real.exp ((T:ℝ)*bernoulliKLCore (1/2+|ktPrefix c T|/(2*L*T)) (1/2))",
+      "sha256": "694590c3cb517484626006ba60ef7c17c1c004af3c29a27b50005544918277f1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledPeak.lean": "c411e6a80268dfc40fc728930c07482a94992d4a3c4b5ff2beedf5b5fd626519"
+  },
+  "blind_packet_sha256": "8ab738cdc574ffd2eab3a96ad6ccfdfc6be6ab7a9d916734058a4382abfe092b",
+  "packet_digests": [
+    "8ab738cdc574ffd2eab3a96ad6ccfdfc6be6ab7a9d916734058a4382abfe092b"
+  ],
+  "reviewed_statement": "theorem empirical_kl_count (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) (ht : 1 ≤ T)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    let k := ((range T).filter (fun i => c i = L)).card\n    empiricalRate c T L = (2*(k:ℝ)-T)/(L*T) ∧\n      fixedFactor c T (empiricalRate c T L) =\n        Real.exp ((T:ℝ)*bernoulliKLCore ((k:ℝ)/T) (1/2))\n\ntheorem fair_offset_reflection (x : ℝ) :\n    bernoulliKLCore (1/2+x) (1/2) = bernoulliKLCore (1/2+|x|) (1/2)\n\ntheorem empirical_kl_abs (c : ℕ → ℝ) (T : ℕ) (L : ℝ) (hL : 0 < L) (ht : 1 ≤ T)\n    (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    fixedFactor c T (empiricalRate c T L) =\n      Real.exp ((T:ℝ)*bernoulliKLCore (1/2+|ktPrefix c T|/(2*L*T)) (1/2))",
+  "correspondence": "The count and imbalance formulas are the two presentations of the same fixed-path product in Remark 5.6."
+}

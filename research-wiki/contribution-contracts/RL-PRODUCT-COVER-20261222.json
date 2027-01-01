@@ -1,0 +1,167 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-PRODUCT-COVER-20261222",
+  "route": "reinforcement-learning/appendix-a/product-cover",
+  "frontier_cell": "rl-product-cover",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, the product construction in the proof of Lemma A.15, printed p. 194 / PDF p. 206",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=206"
+  },
+  "target": "Prove the abstract product inequality used in the proof of A.15. The concrete optimistic value function estimates remain separate.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ProductCover.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.Covering.product_cover"
+  ],
+  "source_assumptions": [
+    "Take three arbitrary subsets F, G and H of metric spaces, with a map T from triples into a fourth metric space. Let V be the image of the admissible triples.",
+    "For admissible triples the three input bounds together imply the output bound."
+  ],
+  "representation": [
+    "Only the abstract product step is proved here. The distances on optimistic values and the concrete estimates for weights, coefficients and inverse matrices in A.15 are still needed.",
+    "Use a map between arbitrary metric spaces and assume the distance implication only on admissible triples. Use extended natural multiplication, including zero and infinity."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the project for covering numbers, separated nets, clipping bounds and uniform gaps. Inspected Mathlib metric covering numbers, finite separated sets, min and max inequalities, Haar volume and cardinality of products. The internal characterization supplies three nets. Set.encard_prod and Set.encard_image_le control the output size even with repeated images."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.Covering.internal_cover",
+      "Metric.IsCover.coveringNumber_le_encard",
+      "Set.encard_prod",
+      "Set.encard_image_le"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.Covering.product_cover"
+    ],
+    "known_consumers": [
+      "Tests.ProductCoverCanary.empty_factor",
+      "Tests.ProductCoverCanary.forget_two"
+    ],
+    "planned_consumers": [
+      "Supply the optimistic value map with its specific three radii and derive the three logarithmic terms."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate the image-cover step from the estimates of the three parameter perturbations."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-product-cover",
+    "blind_decoder": "Independent neutral_o reconstructed four propositions from the definitions and types in packet AB19 without access to the source or proof. The product bound is conditional on the three input tolerances jointly implying the output tolerance. No injectivity or finiteness is required. Packet SHA256 values 8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf",
+    "source_reviewer": "Independent dual_source reconstructed printed pp. 193–194 from the June 27 draft before comparing the types and the blind reading. Accepted only as the abstract final step. This type supplies neither the matrix geometry nor the logarithmic bound.",
+    "remaining_semantic_delta": "Only the abstract product step is proved here. The distances on optimistic values and the concrete estimates for weights, coefficients and inverse matrices in A.15 are still needed. Use a map between arbitrary metric spaces and assume the distance implication only on admissible triples. Use extended natural multiplication, including zero and infinity."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This result stays within metric covering and uniform approximation. No change to the observation model or decision process is involved.",
+    "focus_targets": [
+      "BanditRLProof.RL.Covering.product_cover"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Combine three internal nets",
+    "banditrlwiki": "no-change-with-reason: these results supply the metric and volume estimates in Appendix A of the RL book.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Derived product-cover step on p. 194. The specific optimistic class in Lemma A.15 is still open.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ProductCover",
+      "python -B -m unittest tools.test_book_registry",
+      "An empty factor at zero radii. A projection that ignores two of its factors."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ProductCover.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-product-cover:8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf"
+      ],
+      "expected_information_gain": "Prove the abstract product inequality used in the proof of A.15. The concrete optimistic value function estimates remain separate.",
+      "shared_verified_context_digest": "8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Represent the target by a triple in the three original sets.",
+      "selection_reason": "Separate the image-cover step from the estimates of the three parameter perturbations."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.1, the product construction in the proof of Lemma A.15",
+        "Definition A.12 and the two contraction estimates",
+        "The optimistic class and the three logarithmic terms"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.Covering.product_cover"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

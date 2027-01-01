@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-COVERED-ITERATION-20261227",
+  "route": "reinforcement-learning/chapter-10/covered-iteration",
+  "frontier_cell": "rl-covered-iteration",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 10.6 with coverage, printed p. 125 / PDF p. 137",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=137"
+  },
+  "target": "Use a sufficient starting condition and verify the two different probabilities in the same model.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CoveredIteration.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.lemma_10_6_covered",
+    "BanditRLProof.PolicyGradient.lemma_10_6_full_start",
+    "BanditRLProof.PolicyGradient.locked_natural_offset",
+    "BanditRLProof.PolicyGradient.locked_natural_policy"
+  ],
+  "source_assumptions": [
+    "Use a finite discounted control problem with rewards in [0,1]. Apply the Moore–Penrose pseudoinverse of the Fisher operator under the starting law to the true return gradient.",
+    "A full-support probability law is one sufficient condition for the repaired theorem."
+  ],
+  "representation": [
+    "A full-support initial law suffices. A positive visit can also come from a later transition.",
+    "One offset function is shared across actions at each state."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the exact natural direction fit, kernel orthogonality, positivity of softmax probabilities, the time-zero visitation lower bound and the unchanged-gradient example."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.natural_policy_supported",
+      "BanditRLProof.PolicyGradient.visit_positive",
+      "BanditRLProof.PolicyGradient.locked_policy_obstruction"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.lemma_10_6_covered",
+      "BanditRLProof.PolicyGradient.lemma_10_6_full_start",
+      "BanditRLProof.PolicyGradient.locked_natural_offset",
+      "BanditRLProof.PolicyGradient.locked_natural_policy"
+    ],
+    "known_consumers": [
+      "Tests.CoveredIterationCanary.singleton_start",
+      "Tests.CoveredIterationCanary.full_offset",
+      "Tests.CoveredIterationCanary.full_policy",
+      "Tests.CoveredIterationCanary.missing_offset",
+      "Tests.CoveredIterationCanary.missing_paying_probability",
+      "Tests.CoveredIterationCanary.change_initial_law"
+    ],
+    "planned_consumers": [
+      "Determine which evaluation laws permit the improvement lower bound."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Give the restricted identities and the exact failure of the unrestricted version together."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-covered-iteration",
+    "blind_decoder": "Independent neutral_o recovered the two coefficients, the ordinary parameter and probability identities on positive rows, zero updates at missing rows, two sufficient support conditions and the exact Boolean obstruction. Packet SHA256 values ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72",
+    "source_reviewer": "Independent dual_source checked pp. 119, 121, 125 and 126. The proof on p. 126 requires a positive visitation factor to recover a centered direction. Keep the zero case separate and test the actual finite self-loop kernel.",
+    "remaining_semantic_delta": "A full-support initial law suffices. A positive visit can also come from a later transition. One offset function is shared across actions at each state."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A state-wise softmax probability can be positive even when the state receives zero visitation. Test both the printed parameter and probability formulas with the constructed pseudoinverse and separate the two cases.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.lemma_10_6_covered",
+      "BanditRLProof.PolicyGradient.lemma_10_6_full_start",
+      "BanditRLProof.PolicyGradient.locked_natural_offset",
+      "BanditRLProof.PolicyGradient.locked_natural_policy"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When does the row formula hold everywhere?",
+    "banditrlwiki": "no-change-with-reason: The unrestricted all-row offset and tilt fail. A full-support initial distribution suffices for the repaired conclusions. The claims with arbitrary rates are update identities only.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This is a source repair. The bound for improvement and the convergence claim remain distinct.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CoveredIteration",
+      "python -B -m unittest tools.test_book_registry",
+      "Can an unvisited row change just because its actions have unequal advantages?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CoveredIteration.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-covered-iteration:ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72"
+      ],
+      "expected_information_gain": "Use a sufficient starting condition and verify the two different probabilities in the same model.",
+      "shared_verified_context_digest": "ac140cc695dfd5f888f38495c809974219526467c8672fd7eae9e7b1604d1e72"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "All discounted occupancy terms are nonnegative.",
+      "selection_reason": "Give the restricted identities and the exact failure of the unrestricted version together."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 10.6 with coverage",
+        "The factor removed in the proof",
+        "The time-zero contribution"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.lemma_10_6_covered",
+        "BanditRLProof.PolicyGradient.lemma_10_6_full_start",
+        "BanditRLProof.PolicyGradient.locked_natural_offset",
+        "BanditRLProof.PolicyGradient.locked_natural_policy"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

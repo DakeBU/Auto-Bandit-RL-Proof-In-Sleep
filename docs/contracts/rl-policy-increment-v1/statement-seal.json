@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, Theorem 9.4 and the performance comparison from Chapter 1, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons, stationary policies and fixed transition probabilities. Fix an initial state probability, rewards in the unit interval and a nonnegative discount below one.",
+    "Only normalized stationary policies are used. Zero entries are allowed."
+  ],
+  "representation": [
+    "Dynamics and the starting state law are shared by the two policies.",
+    "The mixed planning table gives the state mass by summing a row. The gain uses the previous policy for continuation."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.visit_interval": {
+      "header": "theorem visit_interval {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) :\n    visits (planMass P γ μ π) s ∈ Set.Icc 0 1",
+      "sha256": "511dec6a63051eaa562c75e4c594b1b4fc8b6df88ac2667061d99eaec9c68d00"
+    },
+    "BanditRLProof.PolicyGradient.row_difference": {
+      "header": "theorem row_difference {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (σ : Kernel S A) [IsMarkovKernel σ]\n    (s : S) :\n    (∑ a, (σ s).real {a} * advantage P r γ π (s,a)) =\n      ∑ a, ((σ s).real {a} - (π s).real {a}) * actionValue P π r γ (s,a)",
+      "sha256": "867d57d8d9dd26d2c9ad4e95967a729d577a4d527a0112dbb27c84f59f0ac3f9"
+    },
+    "BanditRLProof.PolicyGradient.policy_increment": {
+      "header": "theorem policy_increment {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (σ : Kernel S A) [IsMarkovKernel σ] :\n    primalCost μ (stateValue P σ r γ) - primalCost μ (stateValue P π r γ) =\n      (∑ x : S × A, visits (planMass P γ μ σ) x.1 *\n        (((σ x.1).real {x.2} - (π x.1).real {x.2}) * actionValue P π r γ x)) / (1-γ)",
+      "sha256": "385e5fe0a6822b8f562a916f8411d3e82699756880a4ac9302aeeda44d8a6af9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PolicyIncrement.lean": "37b291b0796056f64101ded7e4c45e8ca19810f06ed5f29a45a12dc53038f984"
+  },
+  "blind_packet_sha256": "ffb5411c2648de227cce2898a6357d438731c683aeae11aca905b19bb251599c",
+  "packet_digests": [
+    "ffb5411c2648de227cce2898a6357d438731c683aeae11aca905b19bb251599c"
+  ],
+  "reviewed_statement": "theorem visit_interval {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) :\n    visits (planMass P γ μ π) s ∈ Set.Icc 0 1\n\ntheorem row_difference {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (σ : Kernel S A) [IsMarkovKernel σ]\n    (s : S) :\n    (∑ a, (σ s).real {a} * advantage P r γ π (s,a)) =\n      ∑ a, ((σ s).real {a} - (π s).real {a}) * actionValue P π r γ (s,a)\n\ntheorem policy_increment {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (σ : Kernel S A) [IsMarkovKernel σ] :\n    primalCost μ (stateValue P σ r γ) - primalCost μ (stateValue P π r γ) =\n      (∑ x : S × A, visits (planMass P γ μ σ) x.1 *\n        (((σ x.1).real {x.2} - (π x.1).real {x.2}) * actionValue P π r γ x)) / (1-γ)",
+  "correspondence": "This is a supporting identity. A derivative still requires regularity of the parameterization."
+}

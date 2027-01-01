@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 8.6, transferring the rate to the returned policy, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A positive horizon, dimension and prescribed tolerance, common rank bounds and realization. Use the exact iteration count and assume accuracy and attained choices on nonempty sets.",
+    "Consistent policies, realization, rank with common factor bounds, simultaneous accuracy, and maximizing choices when feasible."
+  ],
+  "representation": [
+    "This is a pathwise statement. A measurable success set is still required.",
+    "Use the true return from the start and quantify over all minimizing indices in the recorded list, with separate existence of one minimizer."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.policy_rate": {
+      "header": "theorem policy_rate :\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H d : ℕ) (B C b ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (f : ℕ → G)\n    (e : ℕ → ℕ → G → ℝ) (z : G) (hc : ∀ g, consistent H (q g) (π g)),\n    0 < H → 0 < d → 0 < ε → b ≤ ε → realizes M H (q z) → modeRank useV M s H d q π →\n    let T := rankRounds H d B C ε\n    let E := modeError useV M s H q π\n    budgeted H d B C E → accurate H T b e E f →\n    followsChoices H T ε (fun g => predicted H (q g) 0 s) e f →\n    recommendedValue M s H T q π hc e f\n      (9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)))",
+      "sha256": "5cad35a333c356264b9dd2f8874679357276166435c14d38d11590d34827c819"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PolicyRate.lean": "eecd91abf6e3a902c73ba359ba5ca4ccef94279759da7a3e45c4216b47c4c533"
+  },
+  "blind_packet_sha256": "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f",
+  "packet_digests": [
+    "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f"
+  ],
+  "reviewed_statement": "def recommendedValue {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (s : S) (H T : ℕ) (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A)\n    (hc : ∀ g, consistent H (q g) (π g)) (e : ℕ → ℕ → G → ℝ) (f : ℕ → G) (r : ℝ) : Prop :=\n  let best := fun t => t < T ∧ ∀ j < T, selfEstimate H e f t ≤ selfEstimate H e f j\n  (∃ t, best t) ∧ ∀ t, best t →\n    envelope (atStage M H 0) s - returnAt M H (π (f t)) (hc (f t)).1 0 s ≤ r\n\ndef policyRateTarget : Prop :=\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (useV : Bool) (M : Model S A) (s : S) (H d : ℕ) (B C b ε : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (f : ℕ → G)\n    (e : ℕ → ℕ → G → ℝ) (z : G) (hc : ∀ g, consistent H (q g) (π g)),\n    0 < H → 0 < d → 0 < ε → b ≤ ε → realizes M H (q z) → modeRank useV M s H d q π →\n    let T := rankRounds H d B C ε\n    let E := modeError useV M s H q π\n    budgeted H d B C E → accurate H T b e E f →\n    followsChoices H T ε (fun g => predicted H (q g) 0 s) e f →\n    recommendedValue M s H T q π hc e f\n      (9 * (ε * Real.sqrt ((d:ℝ) * (H:ℝ)^3 * rankLog H d B C ε)))",
+  "correspondence": "The tolerance is supplied and bounds the error on this path. No probability conclusion here."
+}

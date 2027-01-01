@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-GROUPED-SMOOTH-20261221",
+  "route": "online-learning/chapter-7/grouped-smooth",
+  "frontier_cell": "online-grouped-smooth",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 7.21, attributed to Kakade et al. (2009), Theorem 18, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "target": "Prove Theorem 7.21 in finite dimensions with an arbitrary inner norm and verify its specialization to absolutely symmetric coordinate norms.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineGroupedSmooth.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.GroupNorm.square_upper",
+    "BanditRL.OnlineLearning.GroupNorm.weight_tangent",
+    "BanditRL.OnlineLearning.GroupNorm.size_change",
+    "BanditRL.OnlineLearning.GroupNorm.weighted_columns",
+    "BanditRL.OnlineLearning.GroupNorm.group_model",
+    "BanditRL.OnlineLearning.GroupNorm.grouped_smooth"
+  ],
+  "source_assumptions": [
+    "A finite-dimensional real column space and a finite collection of columns. Both functions are norms. The outer norm is absolutely symmetric and its square after coordinate square roots is subadditive on the closed nonnegative orthant.",
+    "Each full square has a global derivative Lipschitz bound relative to its own norm."
+  ],
+  "representation": [
+    "Use Fréchet derivatives and signed unit-ball support as in Definition 4.22. The grouped norm law is proved separately.",
+    "The source requires absolute symmetry of the inner norm. The theorem here allows an arbitrary inner norm. The original coordinate setting is a test."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the existing orthant support, segment theorem, grouped norm law and squared norm criterion."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.orthant_weights",
+      "BanditRL.OnlineLearning.GroupNorm.smooth_remainder",
+      "BanditRL.OnlineLearning.GroupNorm.model_smooth",
+      "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+      "BanditRL.OnlineLearning.GroupNorm.grouped_norm"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.square_upper",
+      "BanditRL.OnlineLearning.GroupNorm.weight_tangent",
+      "BanditRL.OnlineLearning.GroupNorm.size_change",
+      "BanditRL.OnlineLearning.GroupNorm.weighted_columns",
+      "BanditRL.OnlineLearning.GroupNorm.group_model",
+      "BanditRL.OnlineLearning.GroupNorm.grouped_smooth",
+      "BanditRL.OnlineLearning.GroupNorm.squareSmooth"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineLearning.GroupNorm.grouped_smooth",
+      "Tests.OnlineGroupedSmoothCanary.derivative_exists",
+      "Tests.OnlineGroupedSmoothCanary.original_columns"
+    ],
+    "planned_consumers": [
+      "Instantiate the theorem for two finite real powers and then halve the function."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain the complete squared norm and the exact sum of the two smoothness constants."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-grouped-smooth",
+    "blind_decoder": "Independent neutral_b recovered the full derivative condition with sum modulus, arbitrary inner norm and closed orthant. Packet SHA256 values 21594a88887527ad6f59c4472536c9051a0a4d860d70eb4b35552c25f5891b7a",
+    "source_reviewer": "Independent source_review recorded the original theorem first and accepted the generalization of the inner norm with the same conclusion.",
+    "remaining_semantic_delta": "Use Fréchet derivatives and signed unit-ball support as in Definition 4.22. The grouped norm law is proved separately. The source requires absolute symmetry of the inner norm. The theorem here allows an arbitrary inner norm. The original coordinate setting is a test."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The norm itself can fail to be differentiable at a zero column. Positive support avoids that derivative.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.GroupNorm.square_upper",
+      "BanditRL.OnlineLearning.GroupNorm.weight_tangent",
+      "BanditRL.OnlineLearning.GroupNorm.size_change",
+      "BanditRL.OnlineLearning.GroupNorm.weighted_columns",
+      "BanditRL.OnlineLearning.GroupNorm.group_model",
+      "BanditRL.OnlineLearning.GroupNorm.grouped_smooth"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why the two smoothness constants add",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Theorem 7.21 follows by specialization. The proof also applies to inner norms without absolute symmetry.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineGroupedSmooth",
+      "python -B -m unittest tools.test_book_registry",
+      "Zero initial columns, differentiability at arbitrary matrices and specialization to the original coordinate setting."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineGroupedSmooth.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-grouped-smooth:21594a88887527ad6f59c4472536c9051a0a4d860d70eb4b35552c25f5891b7a"
+      ],
+      "expected_information_gain": "Prove Theorem 7.21 in finite dimensions with an arbitrary inner norm and verify its specialization to absolutely symmetric coordinate norms.",
+      "shared_verified_context_digest": "21594a88887527ad6f59c4472536c9051a0a4d860d70eb4b35552c25f5891b7a"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Select a positive support at the initial squared lengths.",
+      "selection_reason": "Retain the complete squared norm and the exact sum of the two smoothness constants."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 6,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 7.21",
+        "Kakade et al. (2009), Theorem 18"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.GroupNorm.square_upper",
+        "BanditRL.OnlineLearning.GroupNorm.weight_tangent",
+        "BanditRL.OnlineLearning.GroupNorm.size_change",
+        "BanditRL.OnlineLearning.GroupNorm.weighted_columns",
+        "BanditRL.OnlineLearning.GroupNorm.group_model",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_smooth"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

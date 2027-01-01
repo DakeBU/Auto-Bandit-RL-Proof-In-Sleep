@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 10.5, identifying the gradient, printed p. 124 / PDF p. 136",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=136"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a real objective J on a finite table and its Euclidean representation. The pointwise identity needs differentiability only at the table in question. The recursion uses differentiability at every point.",
+    "The coordinate derivative is evaluated at displacement zero."
+  ],
+  "representation": [
+    "This equality alone gives no progress estimate. A zero rate is a simple counterexample to that interpretation.",
+    "Keep the original trajectory definition, transferring only its vector form."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.gradient_table_vector": {
+      "header": "theorem gradient_table_vector {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ)\n    (hd : DifferentiableAt ℝ (tableObjective J) (tableVector θ)) :\n    gradient (tableObjective J) (tableVector θ) = tableVector (tableGradient J θ)",
+      "sha256": "01d282a5a7580f3c4c80b3a8492a8b05790f99b7e27d3adebc4004732da608d3"
+    },
+    "BanditRLProof.PolicyGradient.vector_trajectory_step": {
+      "header": "theorem vector_trajectory_step {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (η : ℝ) (θ : S → A → ℝ)\n    (hd : Differentiable ℝ (tableObjective J)) (t : ℕ) :\n    tableVector (gradientTrajectory J η θ (t+1)) =\n      tableVector (gradientTrajectory J η θ t) +\n        η • gradient (tableObjective J) (tableVector (gradientTrajectory J η θ t))",
+      "sha256": "016e47fb715c9ac0abb8355325debf9cbfb7d728bc6f2e44268965aea7fb8b85"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TableDerivative.lean": "ebd4163f95bcca4585ea26298fe07d54ece025de89915aee68c8d609e1336e9c"
+  },
+  "blind_packet_sha256": "5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e",
+  "packet_digests": [
+    "5a7d0604487c0b4301f900c86f7a57a489b89dc451964f9c45fa28362db0736e"
+  ],
+  "reviewed_statement": "theorem gradient_table_vector {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (θ : S → A → ℝ)\n    (hd : DifferentiableAt ℝ (tableObjective J) (tableVector θ)) :\n    gradient (tableObjective J) (tableVector θ) = tableVector (tableGradient J θ)\n\ntheorem vector_trajectory_step {S A : Type*} [Fintype S] [Fintype A] [DecidableEq S] [DecidableEq A]\n    (J : (S → A → ℝ) → ℝ) (η : ℝ) (θ : S → A → ℝ)\n    (hd : Differentiable ℝ (tableObjective J)) (t : ℕ) :\n    tableVector (gradientTrajectory J η θ (t+1)) =\n      tableVector (gradientTrajectory J η θ t) +\n        η • gradient (tableObjective J) (tableVector (gradientTrajectory J η θ t))",
+  "correspondence": "No coordinate is updated early within a round."
+}

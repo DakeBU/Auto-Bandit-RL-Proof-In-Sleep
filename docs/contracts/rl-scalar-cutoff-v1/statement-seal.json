@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take a single nonempty compact set D of real actions and a fixed prior under which almost every parameter is legal for all actions. Select a largest-magnitude probe and both endpoints. At k squared rounds use threshold k/10000.",
+    "At each chosen horizon impose the conditional means for the selected policy and the reward bound on the trajectory law at almost every parameter."
+  ],
+  "representation": [
+    "A prior varying with the horizon or an action space of higher dimension would require further analysis.",
+    "A probability kernel and measurable coordinates may be selected after the eventual threshold."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.prior_cutoff": {
+      "header": "theorem prior_cutoff (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, (∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h) ∧\n      ∀ᶠ k : ℕ in atTop, 16 ≤ k ∧\n        ∀ (Ω : Type*) [MeasurableSpace Ω] (K : Kernel ℝ Ω) [IsMarkovKernel K]\n          (r : ℕ → Ω → ℝ), (∀ i, Measurable (r i)) →\n          (∀ᵐ m ∂π, compatibleLaw K a l h ((k:ℝ)/10000) r (k^2) m) →\n          (∫ m, scalarRisk K a l h ((k:ℝ)/10000) r (k^2) m ∂π) <\n            Real.sqrt ((k:ℝ)^2)/2500",
+      "sha256": "be02b7f891e0eb2802c9ca7de945ffbd993876d423998855c2653f5e259004f5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarCutoff.lean": "e6a042bde27432b59f8b1811caeb6360b9d839ae15493f7c43215a89ff9a1afc"
+  },
+  "blind_packet_sha256": "35c2ddd56979a2ec5dd6ae40e46541d227ecda24c937ea0563526d6d3799ae78",
+  "packet_digests": [
+    "35c2ddd56979a2ec5dd6ae40e46541d227ecda24c937ea0563526d6d3799ae78"
+  ],
+  "reviewed_statement": "theorem prior_cutoff (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D)\n    (π : Measure ℝ) [IsProbabilityMeasure π]\n    (valid : ∀ᵐ m ∂π, ∀ z ∈ D, |m*z| ≤ 1) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, (∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h) ∧\n      ∀ᶠ k : ℕ in atTop, 16 ≤ k ∧\n        ∀ (Ω : Type*) [MeasurableSpace Ω] (K : Kernel ℝ Ω) [IsMarkovKernel K]\n          (r : ℕ → Ω → ℝ), (∀ i, Measurable (r i)) →\n          (∀ᵐ m ∂π, compatibleLaw K a l h ((k:ℝ)/10000) r (k^2) m) →\n          (∫ m, scalarRisk K a l h ((k:ℝ)/10000) r (k^2) m ∂π) <\n            Real.sqrt ((k:ℝ)^2)/2500",
+  "correspondence": "The comparison is uniform in the compatible experiment for a fixed scalar action set and prior. Other interpretations require separate work."
+}

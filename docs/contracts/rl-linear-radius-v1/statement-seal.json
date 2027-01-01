@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.8, A sufficient linear batch size, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the corrected linear Q radius for a pair of legal weights. This step is an inequality in real numbers.",
+    "The tolerance is positive, the radius W is nonnegative and p is strictly between zero and one."
+  ],
+  "representation": [
+    "The threshold is sufficient. Its larger logarithm and both approximation errors are retained.",
+    "Nonnegative integer horizon and dimension, with m at least the explicit threshold."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.linear_radius": {
+      "header": "theorem linear_radius :\n  ∀ (H d m : ℕ) (W ε p : ℝ),\n    0 ≤ W → 0 < ε → 0 < p → p < 1 → linearBatch H d W ε p ≤ m →\n    0 < m ∧ qRadius d m W H p ≤ ε",
+      "sha256": "d47e9cbde9731cbf7d481f6028b8ef700133ad07d937ef7c8f3f55e3a67aa5ec"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearRadius.lean": "444c3772f9da343e701dd1efa2a2a4ce5c09e39924653b192251423e8a4f8f10"
+  },
+  "blind_packet_sha256": "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34",
+  "packet_digests": [
+    "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34"
+  ],
+  "reviewed_statement": "def linearBatch (H d : ℕ) (W ε p : ℝ) : ℕ :=\n  max ⌈4/ε⌉₊ (logBatch (9*H) (2*d) (1+4*W) ε (Real.log (2/p)))\n\ndef linearRadiusTarget : Prop :=\n  ∀ (H d m : ℕ) (W ε p : ℝ),\n    0 ≤ W → 0 < ε → 0 < p → p < 1 → linearBatch H d W ε p ≤ m →\n    0 < m ∧ qRadius d m W H p ≤ ε",
+  "correspondence": "The threshold is sufficient. Its larger logarithm and both approximation errors are retained."
+}

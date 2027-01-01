@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using integrability of nested risk averages, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Assume d is at least two. The seed law ν and the paired parameter law ρ are independent. The rule is measurable in the seed at each history and chooses feasible vectors at every seed and history. Write s(w) for the best feasible linear mean.",
+    "The seed and parameter measures are probabilities and actions are feasible everywhere."
+  ],
+  "representation": [
+    "A measurable extension using the fixed comparator supplies the outer integrability proof without any global identity for the supremum.",
+    "The risk already includes the average over sign histories."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.vector_seed_integrable": {
+      "header": "theorem vector_seed_integrable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (n : ℕ) :\n    Integrable (fun ω => vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n) ν",
+      "sha256": "d23a4d2e146bfbd9f2d2ba96e8434b8e96ec3625b43da4c5362d0c95dbecc9aa"
+    },
+    "BanditRLProof.RL.AngularLower.vector_average_integrable": {
+      "header": "theorem vector_average_integrable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d) (n : ℕ) :\n    Integrable (fun w => ∫ ω, vectorRisk d (X ω) w (1/2) n ∂ν) (pairPrior d)",
+      "sha256": "1473966111a6bea6b65c95d8222582d20cdf1e94536c2d58151dedf057027024"
+    },
+    "BanditRLProof.RL.AngularLower.vector_true_integrable": {
+      "header": "theorem vector_true_integrable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d) (n : ℕ) :\n    Integrable (fun w => ∫ ω, vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∂ν) (pairPrior d)",
+      "sha256": "8fba6f02375b4727db38d887f2834621c0e806761aab453e12c8426340fbd913"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearRiskIntegrable.lean": "92679e35972a55bbdd2eb24845e1c9d6341970aec0765f58240b845ca91be8bc"
+  },
+  "blind_packet_sha256": "1af4d7f023f31c8a20dfc7efdada9033b3c0d50b074236695dc560a5037caa56",
+  "packet_digests": [
+    "1af4d7f023f31c8a20dfc7efdada9033b3c0d50b074236695dc560a5037caa56"
+  ],
+  "reviewed_statement": "theorem vector_seed_integrable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d)\n    (w : Fin d → ℝ) (hw : w ∈ Set.range (pairWeight d)) (n : ℕ) :\n    Integrable (fun ω => vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n) ν\n\ntheorem vector_average_integrable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d) (n : ℕ) :\n    Integrable (fun w => ∫ ω, vectorRisk d (X ω) w (1/2) n ∂ν) (pairPrior d)\n\ntheorem vector_true_integrable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ) (hd : 2 ≤ d)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h))\n    (hx : ∀ ω h, X ω h ∈ pairChoices d) (n : ℕ) :\n    Integrable (fun w => ∫ ω, vectorRisk d (X ω) w (sSup ((fun x => w ⬝ᵥ x) '' pairChoices d)) n ∂ν) (pairPrior d)",
+  "correspondence": "The two levels of integration are justified separately."
+}

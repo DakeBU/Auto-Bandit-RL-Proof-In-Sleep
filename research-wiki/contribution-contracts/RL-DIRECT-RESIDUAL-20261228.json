@@ -1,0 +1,181 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-DIRECT-RESIDUAL-20261228",
+  "route": "reinforcement-learning/chapter-10/direct-residual",
+  "frontier_cell": "rl-direct-residual",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 10.1, recovering the free probabilities, printed p. 119 / PDF p. 131",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131"
+  },
+  "target": "Show uniqueness of the completion and test the printed coordinate inequalities in isolation.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/DirectResidual.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.direct_unique",
+    "BanditRLProof.PolicyGradient.direct_recover",
+    "BanditRLProof.PolicyGradient.direct_injective",
+    "BanditRLProof.PolicyGradient.direct_small_counter"
+  ],
+  "source_assumptions": [
+    "Let p be a probability law on the four actions. Extract its first three probabilities z and form R(z). We also examine triples supplied without a probability law.",
+    "Completion is injective before imposing probability constraints."
+  ],
+  "representation": [
+    "An infeasible row is outside the proposition's policy domain. This witness only concerns sufficiency of the isolated coordinate bounds.",
+    "The witness uses strict bounds on all three input numbers."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the standard probability simplex, the existing allocationOfWeights probability mass function and its mass identity, and finite-measure extensionality at singleton events."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.direct_free",
+      "BanditRLProof.PolicyGradient.direct_valid"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.direct_unique",
+      "BanditRLProof.PolicyGradient.direct_recover",
+      "BanditRLProof.PolicyGradient.direct_injective",
+      "BanditRLProof.PolicyGradient.direct_small_counter"
+    ],
+    "known_consumers": [
+      "Tests.DirectResidualCanary.residual_example",
+      "Tests.DirectResidualCanary.sum_violation",
+      "Tests.DirectResidualCanary.box_failure",
+      "Tests.DirectResidualCanary.uniform_row",
+      "Tests.DirectResidualCanary.initial_zero_unique",
+      "Tests.DirectResidualCanary.recover_uniform",
+      "Tests.DirectResidualCanary.first_separates"
+    ],
+    "planned_consumers": [
+      "Represent every legal row as a probability measure."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain the policy requirement in applications."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-direct-residual",
+    "blind_decoder": "Blind reader neutral_o reconstructed the signed row algebra, the boundary-inclusive probability criterion, an infeasible box example, all singleton probabilities and the inverse between legal tables and kernels on countable states. Packet SHA256 values 57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba",
+    "source_reviewer": "Independent reviewer repair_source confirmed the row and kernel statements. The box example concerns isolated inequalities. It is outside the set of legal policies and cannot refute a statement on that set.",
+    "remaining_semantic_delta": "An infeasible row is outside the proposition's policy domain. This witness only concerns sufficiency of the isolated coordinate bounds. The witness uses strict bounds on all three input numbers."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A residual ensures that a row sums to one. It does not guarantee nonnegativity. The exact feasible domain and the inverse from a policy measure identify the parameters actually used by the chain.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.direct_unique",
+      "BanditRLProof.PolicyGradient.direct_recover",
+      "BanditRLProof.PolicyGradient.direct_injective",
+      "BanditRLProof.PolicyGradient.direct_small_counter"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can coordinate bounds replace the probability constraint?",
+    "banditrlwiki": "no-change-with-reason: Use the exact row criterion, including zero probability on the residual action. The counterexample concerns coordinate inequalities considered in isolation.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Uniqueness holds on triples and recovery holds on the full simplex.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.DirectResidual",
+      "python -B -m unittest tools.test_book_registry",
+      "Can three positive numbers below one, the first below a quarter, leave a negative remainder?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/DirectResidual.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-direct-residual:57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba"
+      ],
+      "expected_information_gain": "Show uniqueness of the completion and test the printed coordinate inequalities in isolation.",
+      "shared_verified_context_digest": "57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Start with arbitrary real triples.",
+      "selection_reason": "Retain the policy requirement in applications."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 10.1, recovering the free probabilities",
+        "Restrictions on the first action"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.direct_unique",
+        "BanditRLProof.PolicyGradient.direct_recover",
+        "BanditRLProof.PolicyGradient.direct_injective",
+        "BanditRLProof.PolicyGradient.direct_small_counter"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

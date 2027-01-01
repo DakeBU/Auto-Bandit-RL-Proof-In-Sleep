@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, the deviation bound in Theorem 3.17, printed p. 32 / PDF p. 44",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=44"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The first T observations are independent draws from one law. The sample size is positive. At every fixed decision the loss is measurable and lies between zero and one. The finite candidate set is fixed before validation.",
+    "Each of the first T observations is measurable, has the specified law and belongs to an independent family. The losses are measurable in the observation at each fixed decision."
+  ],
+  "representation": [
+    "There is no need to treat the selected candidate as independent of its validation data.",
+    "A constant decision on a singleton space allows the general deviation martingale to use one measurable loss section at a time."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.fixed_tail": {
+      "header": "theorem fixed_tail {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P) (hl : ∀ t < T, P.map (Z t) = ρ)\n    (hT : 0 < T) (x : V) (ε : ℝ) (he : 0 ≤ ε) :\n    P.real {ω | ε / 2 < |population ρ f x - sampleRisk f (observationPast Z T ω) x|} ≤\n      2 * Real.exp (-ε^2 * T / 8)",
+      "sha256": "4973f81870cbf65e7041e892f808d519305962488246cb2336a138b0a0c88d70"
+    },
+    "BanditRL.OnlineRisk.uniform_tail": {
+      "header": "theorem uniform_tail {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P) (hl : ∀ t < T, P.map (Z t) = ρ)\n    (hT : 0 < T) (S : Finset V) (ε : ℝ) (he : 0 ≤ ε) :\n    let B := {ω | ∃ x ∈ S, ε / 2 < |population ρ f x - sampleRisk f (observationPast Z T ω) x|}\n    MeasurableSet B ∧ P.real B ≤ 2 * S.card * Real.exp (-ε^2 * T / 8)",
+      "sha256": "9ebc20c77b54e0fc7a79d6f043c9f2ea2072890e8ddbb35090624da8c97488ea"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineValidationTails.lean": "1f8f88cb70f11d2ab111e1bcf400dd01c6f48c9a155dcfc05cd4f1c8f379168a"
+  },
+  "blind_packet_sha256": "8a6c01739677fda3295e811bef80adca1493740d4d0f513f1c875bf4a3c744c7",
+  "packet_digests": [
+    "8a6c01739677fda3295e811bef80adca1493740d4d0f513f1c875bf4a3c744c7"
+  ],
+  "reviewed_statement": "theorem fixed_tail {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P) (hl : ∀ t < T, P.map (Z t) = ρ)\n    (hT : 0 < T) (x : V) (ε : ℝ) (he : 0 ≤ ε) :\n    P.real {ω | ε / 2 < |population ρ f x - sampleRisk f (observationPast Z T ω) x|} ≤\n      2 * Real.exp (-ε^2 * T / 8)\n\ntheorem uniform_tail {Ω D V : Type*} [MeasurableSpace Ω] [MeasurableSpace D]\n    (P : Measure Ω) [IsProbabilityMeasure P] (ρ : Measure D) [IsProbabilityMeasure ρ]\n    (f : V → D → ℝ) (hf : ∀ x, Measurable (f x)) (hb : ∀ x z, f x z ∈ Set.Icc (0 : ℝ) 1)\n    {T : ℕ} (Z : ℕ → Ω → D) (hz : ∀ t < T, Measurable (Z t))\n    (hi : iIndepFun (fun i : Fin T => Z i.val) P) (hl : ∀ t < T, P.map (Z t) = ρ)\n    (hT : 0 < T) (S : Finset V) (ε : ℝ) (he : 0 ≤ ε) :\n    let B := {ω | ∃ x ∈ S, ε / 2 < |population ρ f x - sampleRisk f (observationPast Z T ω) x|}\n    MeasurableSet B ∧ P.real B ≤ 2 * S.card * Real.exp (-ε^2 * T / 8)",
+  "correspondence": "The estimate alone does not validate a list chosen using the same observations."
+}

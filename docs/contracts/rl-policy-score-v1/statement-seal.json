@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.1, fixed-state score calculation in the proof of Theorem 9.4, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a state and vary its logits along a real parameter. The action set is finite and nonempty. The score is the derivative of the log probability.",
+    "The logit coordinates are differentiable at the specified real parameter value."
+  ],
+  "representation": [
+    "These are scalar derivatives of one probability row. The calculation supplies a step for a future conditional-expectation proof.",
+    "The weighted sum is a fixed-row calculation. No interchange involving infinite trajectory sums is asserted."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.log_derivative": {
+      "header": "theorem log_derivative {A : Type*} [Fintype A] [Nonempty A]\n    (z : ℝ → A → ℝ) (v : A → ℝ) (x : ℝ)\n    (hz : ∀ b, HasDerivAt (fun u => z u b) (v b) x) (a : A) :\n    HasDerivAt (fun u => Real.log (softmaxProbability (z u) a))\n      (v a - ∑ b, softmaxProbability (z x) b * v b) x",
+      "sha256": "c5a7c4208363117bfa3c4335058c057c6bf2e5a08db452352db045a05218daf1"
+    },
+    "BanditRLProof.PolicyGradient.centered_derivative": {
+      "header": "theorem centered_derivative {A : Type*} [Fintype A] [Nonempty A]\n    (z : ℝ → A → ℝ) (x : ℝ) (hz : ∀ b, DifferentiableAt ℝ (fun u => z u b) x) :\n    (∑ a, softmaxProbability (z x) a *\n      deriv (fun u => Real.log (softmaxProbability (z u) a)) x) = 0",
+      "sha256": "4c2c6eae0ba3015ec28435e6bee95d15d87b6266d27996828b301069add7023b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PolicyScore.lean": "de6cac47d07d074ca237d4b2afcc6877a58b2e4bbad1a60aef7e016a9bad35d2"
+  },
+  "blind_packet_sha256": "5f2d2a7d34370a70ec4324755c52ee8938d5859427831567de873201726c047e",
+  "packet_digests": [
+    "5f2d2a7d34370a70ec4324755c52ee8938d5859427831567de873201726c047e"
+  ],
+  "reviewed_statement": "theorem log_derivative {A : Type*} [Fintype A] [Nonempty A]\n    (z : ℝ → A → ℝ) (v : A → ℝ) (x : ℝ)\n    (hz : ∀ b, HasDerivAt (fun u => z u b) (v b) x) (a : A) :\n    HasDerivAt (fun u => Real.log (softmaxProbability (z u) a))\n      (v a - ∑ b, softmaxProbability (z x) b * v b) x\n\ntheorem centered_derivative {A : Type*} [Fintype A] [Nonempty A]\n    (z : ℝ → A → ℝ) (x : ℝ) (hz : ∀ b, DifferentiableAt ℝ (fun u => z u b) x) :\n    (∑ a, softmaxProbability (z x) a *\n      deriv (fun u => Real.log (softmaxProbability (z u) a)) x) = 0",
+  "correspondence": "Auxiliary scalar derivative and weighted zero mean for the score at a fixed state. Other steps of Theorem 9.4 remain open."
+}

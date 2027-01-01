@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 10.1, direct coordinates as a policy law, printed p. 119 / PDF p. 131",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=131"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let S be a countable measurable state space with measurable singletons. At every state s the supplied triple z(s) completes to a member of the four-action simplex.",
+    "Each input row is feasible before the kernel is formed."
+  ],
+  "representation": [
+    "The kernel API requires a feasibility proof for every row, including rows at states that may never be visited.",
+    "Use zero-based indices and real singleton masses."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.direct_kernel_markov": {
+      "header": "theorem direct_kernel_markov {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ)\n    (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4)) :\n    IsMarkovKernel (directKernel z hz)",
+      "sha256": "1046ee5f6593e170b581097f41058473853631875d9377a891d3c53ea32721ac"
+    },
+    "BanditRLProof.PolicyGradient.direct_kernel_mass": {
+      "header": "theorem direct_kernel_mass {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ)\n    (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4)) (s : S) (a : Fin 4) :\n    (directKernel z hz s).real {a} = directRow (z s) a",
+      "sha256": "50c8460241272499ae45c82d8e8dd4ccfcbe66319470742bf68ba1aae5cf3794"
+    },
+    "BanditRLProof.PolicyGradient.direct_first_mass": {
+      "header": "theorem direct_first_mass {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ)\n    (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4)) (s : S) :\n    (directKernel z hz s).real {0} = z s 0",
+      "sha256": "a36faaa270bd423bf03c3ee548d3494bb666e74dec1acd539e3f35b4d4fbd7d3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DirectKernel.lean": "c3d2aa63eeb4d0004b4cfacba893c8e4b96a54aa7622994a7f86c2c32a9d2831"
+  },
+  "blind_packet_sha256": "57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba",
+  "packet_digests": [
+    "57605432d967f01e472608df393009f48016f20fe6685e7c9694763af7cf2dba"
+  ],
+  "reviewed_statement": "theorem direct_kernel_markov {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ)\n    (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4)) :\n    IsMarkovKernel (directKernel z hz)\n\ntheorem direct_kernel_mass {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ)\n    (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4)) (s : S) (a : Fin 4) :\n    (directKernel z hz s).real {a} = directRow (z s) a\n\ntheorem direct_first_mass {S : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]\n    (z : S → Fin 3 → ℝ)\n    (hz : ∀ s, directRow (z s) ∈ stdSimplex ℝ (Fin 4)) (s : S) :\n    (directKernel z hz s).real {0} = z s 0",
+  "correspondence": "The kernel has the prescribed law at every state."
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-DISCOUNTED-SAMPLE-BOUND-20261221",
+  "route": "reinforcement-learning/chapter-2/discounted-sample-bound",
+  "frontier_cell": "rl-discounted-sample-bound",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 2.3.1, Theorem 2.6, printed p. 26 / PDF p. 38",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=38"
+  },
+  "target": "Obtain the two discounted guarantees on a common event for all exact stationary empirical optimizers.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/DiscountedSampleBound.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.DiscountedRL.discounted_budget",
+    "BanditRLProof.DiscountedRL.discounted_sample_results",
+    "BanditRLProof.DiscountedRL.lower_selector",
+    "BanditRLProof.DiscountedRL.random_sample_results"
+  ],
+  "source_assumptions": [
+    "Finite nonempty state and action sets with deterministic rewards in [0,1] and a discount in [0,1).",
+    "A positive number of independent draws from each row law, and a failure budget strictly between zero and one.",
+    "Positive accuracy and the total sample threshold. The two guarantees have distinct upper limits on accuracy."
+  ],
+  "representation": [
+    "Finite discrete measurable tables. Optimal values range over randomized history-dependent policies.",
+    "Measurable observations. Whole row blocks are independent, as for independent simulator calls."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "OptimalTableRate and both direction checks supply the three probability events. StationaryValues and PlanningImprovement supply value identities and policy comparison."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.DiscountedRL.rate_results",
+      "BanditRLProof.DiscountedRL.planning_bridge_results",
+      "BanditRLProof.DiscountedRL.fixed_check_results",
+      "BanditRLProof.DiscountedRL.fitted_check_results",
+      "BanditRLProof.DiscountedRL.stationary_consistency",
+      "BanditRLProof.DiscountedRL.policy_order"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.DiscountedRL.discounted_budget",
+      "BanditRLProof.DiscountedRL.discounted_sample_results",
+      "BanditRLProof.DiscountedRL.lower_selector",
+      "BanditRLProof.DiscountedRL.random_sample_results"
+    ],
+    "known_consumers": [
+      "Tests.StationaryCanary.tie_loss",
+      "Tests.StationaryEventCanary.both",
+      "Tests.StationaryEventCanary.larger"
+    ],
+    "planned_consumers": [
+      "Quantify the additional cost of optimizing to a finite numerical tolerance."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use 4096 in the total count and log factor. Keep the two accuracy ranges separate. Compare any tied stationary mixture against a deterministic lower selector on the same event."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-discounted-sample-bound",
+    "blind_decoder": "Independent neutral_b reconstructed both thresholds, a common probability event, all deterministic selectors and all exact stationary mixtures. Packet SHA256 values a4cc6306fcc019e392dff0119a04c25ae06f36027f445fa4bfa0e7e54afcf91e, 82f7b631c525848d5d03476babff90080ae4960bdf81cb796bbb786b40f1bceb",
+    "source_reviewer": "Independent rl_source checked pages 4, 6, 17 and 26–27, including the scope of the optimal policy and the simulator independence assumption.",
+    "remaining_semantic_delta": "Finite discrete measurable tables. Optimal values range over randomized history-dependent policies. Measurable observations. Whole row blocks are independent, as for independent simulator calls."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "One event is uniform over deterministic selectors and remains sufficient after the pointwise comparison with a randomized rule.",
+    "focus_targets": [
+      "BanditRLProof.DiscountedRL.discounted_budget",
+      "BanditRLProof.DiscountedRL.discounted_sample_results",
+      "BanditRLProof.DiscountedRL.lower_selector",
+      "BanditRLProof.DiscountedRL.random_sample_results"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Does a tie change the planning guarantee?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The policy claim covers every exact stationary randomized optimizer in the fitted model. It does not quantify over history-dependent fitted strategies. Both optimal value functions allow all history policies.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.DiscountedSampleBound",
+      "python -B -m unittest tools.test_book_registry",
+      "The four independent row test exercises accuracy one at discount one half and accuracy two at discount three quarters. A tied mixture has true value 1/4 at a pair with optimum 1/2."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/DiscountedSampleBound.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-discounted-sample-bound:a4cc6306fcc019e392dff0119a04c25ae06f36027f445fa4bfa0e7e54afcf91e",
+        "rl-discounted-sample-bound:82f7b631c525848d5d03476babff90080ae4960bdf81cb796bbb786b40f1bceb"
+      ],
+      "expected_information_gain": "Obtain the two discounted guarantees on a common event for all exact stationary empirical optimizers.",
+      "shared_verified_context_digest": "a4cc6306fcc019e392dff0119a04c25ae06f36027f445fa4bfa0e7e54afcf91e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Choose a common log factor by allocating risks to the table rate and the two directional estimates.",
+      "selection_reason": "Use 4096 in the total count and log factor. Keep the two accuracy ranges separate. Compare any tied stationary mixture against a deterministic lower selector on the same event."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 2.6"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.DiscountedRL.discounted_budget",
+        "BanditRLProof.DiscountedRL.discounted_sample_results",
+        "BanditRLProof.DiscountedRL.lower_selector",
+        "BanditRLProof.DiscountedRL.random_sample_results"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

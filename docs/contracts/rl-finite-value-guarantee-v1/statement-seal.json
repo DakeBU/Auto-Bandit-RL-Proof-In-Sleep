@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, V-mode accuracy at a fixed start, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite nonempty actions with measurable singletons, a finite realizable candidate class with bounded preterminal Q scores and a supplied V run.",
+    "Positive dimension, horizon and goal, interior failure probability, finite measurable actions with measurable singletons, realization, consistency, bounded scores and factors, and supplied V draws."
+  ],
+  "representation": [
+    "The event is for a supplied run in V mode. No simultaneous statement for both modes is required.",
+    "Account for the action count in the batch threshold. Use the weighted mean under the true exploration law and the supplied V run."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.finite_value_guarantee": {
+      "header": "theorem finite_value_guarantee :\n  ∀ {G S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Fintype G]\n    [MeasurableSingletonClass A] [Fintype A] [MeasurableSpace Ω] [MeasurableSpace Y]\n    (M : Model S A) (s : S) (H d m : ℕ) (B C δ α : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (z : G)\n    (hc : ∀ g, consistent H (q g) (π g)) (P : Measure Ω) [IsProbabilityMeasure P]\n    (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → (S × A) × S),\n    0 < H → 0 < d → 0 < δ → δ < 1 → 0 < α → realizes M H (q z) →\n    (∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ)) →\n    let ε := targetTolerance H d B C α\n    let T := rankRounds H d B C ε\n    sufficientBatch (3*Fintype.card A*H) (Fintype.card G) H T δ ε ≤ m →\n    let E := modeError true M s H q π\n    budgeted H d B C E →\n    let L := weightedFamily M H q π\n    let ν := fun h i => explorationLaw M (Measure.dirac s) h (π i)\n    finiteDraws P H T m ε L ν (fun g => predicted H (q g) 0 s) past pick D →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    ∃ U : Set Ω, MeasurableSet U ∧ ENNReal.ofReal (1-δ) ≤ P U ∧\n      ∀ ω ∈ U, recommendedValue M s H T q π hc (e ω) (f ω) α",
+      "sha256": "26e0567c8e2bb88a8433baba946d4feb766a2f40664ded1bb514c71f3346a142"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FiniteValueGuarantee.lean": "7ab6f58fdecda0cc89ee6bd99ca957d7065b94ae398020dea6cd35209d90ddaf"
+  },
+  "blind_packet_sha256": "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03",
+  "packet_digests": [
+    "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03"
+  ],
+  "reviewed_statement": "def finiteValueGuaranteeTarget : Prop :=\n  ∀ {G S A Ω Y : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] [Fintype G]\n    [MeasurableSingletonClass A] [Fintype A] [MeasurableSpace Ω] [MeasurableSpace Y]\n    (M : Model S A) (s : S) (H d m : ℕ) (B C δ α : ℝ)\n    (q : G → ℕ → S × A → ℝ) (π : G → ℕ → S → A) (z : G)\n    (hc : ∀ g, consistent H (q g) (π g)) (P : Measure Ω) [IsProbabilityMeasure P]\n    (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → (S × A) × S),\n    0 < H → 0 < d → 0 < δ → δ < 1 → 0 < α → realizes M H (q z) →\n    (∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ)) →\n    let ε := targetTolerance H d B C α\n    let T := rankRounds H d B C ε\n    sufficientBatch (3*Fintype.card A*H) (Fintype.card G) H T δ ε ≤ m →\n    let E := modeError true M s H q π\n    budgeted H d B C E →\n    let L := weightedFamily M H q π\n    let ν := fun h i => explorationLaw M (Measure.dirac s) h (π i)\n    finiteDraws P H T m ε L ν (fun g => predicted H (q g) 0 s) past pick D →\n    let f := fun (ω : Ω) t => pick t (past t ω)\n    let e := fun (ω : Ω) t h g => batchMean (L h g) (D t h ω)\n    ∃ U : Set Ω, MeasurableSet U ∧ ENNReal.ofReal (1-δ) ≤ P U ∧\n      ∀ ω ∈ U, recommendedValue M s H T q π hc (e ω) (f ω) α",
+  "correspondence": "The sufficient sample threshold and constants are derived. This result does not claim sample optimality, simultaneous accuracy for all states or construction of a process."
+}

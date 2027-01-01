@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.16, observation marginals under one policy, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use the same deterministic policy before and at the current date. Start from any probability law and sample the successor using the dated transition.",
+    "A probability start and measurable policy at every date."
+  ],
+  "representation": [
+    "These distributional identities supply the measures for the two one-step means.",
+    "Form the observation law with equal roll-in and evaluation policies. Marginals identify all three measures used by the two recursions."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.diagonal_law": {
+      "header": "theorem diagonal_law :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (π : ℕ → S → A), (∀ i, Measurable (π i)) → ∀ h,\n    let ν := observationLaw M μ h π π\n    ν.map Prod.fst = pairLaw M μ π h ∧ ν.map Prod.snd = stateLaw M μ π (h+1) ∧\n      ν.map (fun z => z.1.1) = stateLaw M μ π h",
+      "sha256": "3202825209ee4658c3a611061c3bf5ab2e86a893bc538e89860d0ca6b4cdfe87"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/DiagonalLaw.lean": "56601a724f0bad80ebaf9e0efc39407dfd575723f9d656562641904488b99969"
+  },
+  "blind_packet_sha256": "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c",
+  "packet_digests": [
+    "f1c980aa9abb88c78e12e9a2775c1c72caba951ab3cdbcca15dd9f0c9475782c"
+  ],
+  "reviewed_statement": "def marginalsTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (π : ℕ → S → A), (∀ i, Measurable (π i)) → ∀ h,\n    let ν := observationLaw M μ h π π\n    ν.map Prod.fst = pairLaw M μ π h ∧ ν.map Prod.snd = stateLaw M μ π (h+1) ∧\n      ν.map (fun z => z.1.1) = stateLaw M μ π h",
+  "correspondence": "Local projections of the diagonal law, sufficient for expectation identities. No entire trajectory measure is constructed."
+}

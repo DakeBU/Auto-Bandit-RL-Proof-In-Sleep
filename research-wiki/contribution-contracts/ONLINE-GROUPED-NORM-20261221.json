@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-GROUPED-NORM-20261221",
+  "route": "online-learning/chapter-7/grouped-norm",
+  "frontier_cell": "online-grouped-norm",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definitions 7.18 and 7.19, and a correction to the intervening assertion, printed p. 115 / PDF p. 127",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=127"
+  },
+  "target": "Verify two input norms, exhibit a triangle violation and derive the grouped norm law under absolute symmetry of the outer norm.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineGroupedNorm.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLearning.GroupNorm.skew_norm",
+    "BanditRL.OnlineLearning.GroupNorm.skew_failure",
+    "BanditRL.OnlineLearning.GroupNorm.shrink_one",
+    "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+    "BanditRL.OnlineLearning.GroupNorm.grouped_norm"
+  ],
+  "source_assumptions": [
+    "The definition takes a norm on each real column and an outer norm on the vector of column sizes.",
+    "For the correction the outer norm is invariant under signs and permutations. The coordinate index set is finite."
+  ],
+  "representation": [
+    "Represent the columns by a function into a real vector space. The scalar counterexample uses two Boolean labels.",
+    "Absolute symmetry is a predicate on any real-valued coordinate function. Both inputs of the counterexample satisfy the four norm laws."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Check existing online norm assumptions and finite-dimensional norm cores. Keep competing norms as functions on a common vector space."
+    ],
+    "reused_declarations": [
+      "Finset.induction_on",
+      "Real.norm_eq_abs"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.skew_norm",
+      "BanditRL.OnlineLearning.GroupNorm.skew_failure",
+      "BanditRL.OnlineLearning.GroupNorm.shrink_one",
+      "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+      "BanditRL.OnlineLearning.GroupNorm.grouped_norm",
+      "BanditRL.OnlineLearning.GroupNorm.normLaw",
+      "BanditRL.OnlineLearning.GroupNorm.grouped",
+      "BanditRL.OnlineLearning.GroupNorm.absoluteSymmetry",
+      "BanditRL.OnlineLearning.GroupNorm.skewSize"
+    ],
+    "known_consumers": [
+      "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+      "BanditRL.OnlineLearning.GroupNorm.grouped_norm",
+      "BanditRL.OnlineLearning.GroupNorm.grouped_dual",
+      "Tests.OnlineGroupedNormCanary.grouped_violation"
+    ],
+    "planned_consumers": [
+      "Use the repaired grouped norm for regularizers that combine many feature groups."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Preserve both source definitions. Separate the counterexample from the sufficient additional assumption."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-grouped-norm",
+    "blind_decoder": "Independent neutral_b recovered all four norm laws, the skew example, coordinate contraction and the corrected norm assertion. Packet SHA256 values afd884de040c2eeadc3ce9c0ae4aa21bbb0c7b412c5ed78cfb67837d4a125ae1",
+    "source_reviewer": "Independent source_review recorded the absence of any order assumption in Definition 7.18 before opening the packet and accepted the refutation and repair.",
+    "remaining_semantic_delta": "Represent the columns by a function into a real vector space. The scalar counterexample uses two Boolean labels. Absolute symmetry is a predicate on any real-valued coordinate function. Both inputs of the counterexample satisfy the four norm laws."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Changing the ambient norm instance would hide the distinction between the outer norm and the size obtained after taking absolute values.",
+    "focus_targets": [
+      "BanditRL.OnlineLearning.GroupNorm.skew_norm",
+      "BanditRL.OnlineLearning.GroupNorm.skew_failure",
+      "BanditRL.OnlineLearning.GroupNorm.shrink_one",
+      "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+      "BanditRL.OnlineLearning.GroupNorm.grouped_norm"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When do column sizes give a norm?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The unqualified sentence following Definition 7.18 fails. Absolute symmetry of the outer norm suffices. Necessity is not asserted.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineGroupedNorm",
+      "python -B -m unittest tools.test_book_registry",
+      "Two valid input norms, a strict triangle violation and equality after changing just one sign under absolute symmetry."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineGroupedNorm.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-grouped-norm:afd884de040c2eeadc3ce9c0ae4aa21bbb0c7b412c5ed78cfb67837d4a125ae1"
+      ],
+      "expected_information_gain": "Verify two input norms, exhibit a triangle violation and derive the grouped norm law under absolute symmetry of the outer norm.",
+      "shared_verified_context_digest": "afd884de040c2eeadc3ce9c0ae4aa21bbb0c7b412c5ed78cfb67837d4a125ae1"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Prove the difference penalty plus coordinate sum is a norm.",
+      "selection_reason": "Preserve both source definitions. Separate the counterexample from the sufficient additional assumption."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 5,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Definition 7.18",
+        "Definition 7.19"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLearning.GroupNorm.skew_norm",
+        "BanditRL.OnlineLearning.GroupNorm.skew_failure",
+        "BanditRL.OnlineLearning.GroupNorm.shrink_one",
+        "BanditRL.OnlineLearning.GroupNorm.coordinate_mono",
+        "BanditRL.OnlineLearning.GroupNorm.grouped_norm"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

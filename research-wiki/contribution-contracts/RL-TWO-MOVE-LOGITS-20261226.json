@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TWO-MOVE-LOGITS-20261226",
+  "route": "reinforcement-learning/chapter-9/two-move-logits",
+  "frontier_cell": "rl-two-move-logits",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.3, the parameter tables in Proposition 9.7, printed p. 115 / PDF p. 127",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+  },
+  "target": "Write the three pairs of probabilities together with their unweighted expected rewards.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TwoMoveLogits.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.two_move_mean",
+    "BanditRLProof.PolicyGradient.fork_row_probabilities",
+    "BanditRLProof.PolicyGradient.fork_midpoint",
+    "BanditRLProof.PolicyGradient.fork_endpoints"
+  ],
+  "source_assumptions": [
+    "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+    "The finite-sum formulas are algebraic. They do not use a convergence assumption."
+  ],
+  "representation": [
+    "The unweighted arithmetic identities allow any real r. The discounted MDP witness uses a positive r at most one.",
+    "The two active states have four coordinates in the displayed order. The other coordinates are zero."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reused the shared softmax probabilities, stationary paths and the Bellman consistency theorem. The new action kernel exposes the finite masses for the existing tabular parametrization."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.StochasticGradientBandit.softmaxProbability",
+      "BanditRLProof.PolicyGradient.forkStep",
+      "BanditRLProof.PolicyGradient.forkPay",
+      "BanditRLProof.PolicyGradient.pairedLogits"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.two_move_mean",
+      "BanditRLProof.PolicyGradient.fork_row_probabilities",
+      "BanditRLProof.PolicyGradient.fork_midpoint",
+      "BanditRLProof.PolicyGradient.fork_endpoints",
+      "BanditRLProof.PolicyGradient.pairedLogits",
+      "BanditRLProof.PolicyGradient.twoMoveMean"
+    ],
+    "known_consumers": [
+      "Tests.TwoMoveLogitsCanary.inactive_rows",
+      "Tests.TwoMoveLogitsCanary.signed_cells",
+      "Tests.TwoMoveLogitsCanary.positive_branch",
+      "Tests.TwoMoveLogitsCanary.negative_branch",
+      "Tests.TwoMoveLogitsCanary.midpoint_table",
+      "Tests.TwoMoveLogitsCanary.unit_payments"
+    ],
+    "planned_consumers": [
+      "Transfer the midpoint comparison to the discounted start value."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Isolate the unweighted two-move reward to retain the printed fractions exactly."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-two-move-logits",
+    "blind_decoder": "Independent neutral_o reconstructed all transitions, the reward, both objective scales, the position of the logits and the midpoint gap before receiving the source context. Packet SHA256 values 021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0",
+    "source_reviewer": "Independent repair_source verified the six rendered pages, five definitions and fourteen statements. The source fractions describe the unweighted sum, and the discounted path witness requires a positive discount and reward.",
+    "remaining_semantic_delta": "The unweighted arithmetic identities allow any real r. The discounted MDP witness uses a positive r at most one. The two active states have four coordinates in the displayed order. The other coordinates are zero."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The source example computes the expected two-move reward. Under the discounted value convention the only nonzero reward occurs one time step after the start.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.two_move_mean",
+      "BanditRLProof.PolicyGradient.fork_row_probabilities",
+      "BanditRLProof.PolicyGradient.fork_midpoint",
+      "BanditRLProof.PolicyGradient.fork_endpoints"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why do the two endpoint probabilities match?",
+    "banditrlwiki": "no-change-with-reason: The witness uses the actual start value with the discount factor for the second reward. The printed fractions are retained for the unweighted two-move expectation.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The calculation does not equate the discounted start value to an undiscounted payoff.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TwoMoveLogits",
+      "python -B -m unittest tools.test_book_registry",
+      "Check the four active coordinates, zero terminal logits, both signed choices of log three and all three expected rewards at unit prize."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TwoMoveLogits.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-two-move-logits:021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+      ],
+      "expected_information_gain": "Write the three pairs of probabilities together with their unweighted expected rewards.",
+      "shared_verified_context_digest": "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Only the right-then-up route pays.",
+      "selection_reason": "Isolate the unweighted two-move reward to retain the printed fractions exactly."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 9.3, the parameter tables in Proposition 9.7",
+        "Definition of state value",
+        "The midpoint calculation"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.two_move_mean",
+        "BanditRLProof.PolicyGradient.fork_row_probabilities",
+        "BanditRLProof.PolicyGradient.fork_midpoint",
+        "BanditRLProof.PolicyGradient.fork_endpoints"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

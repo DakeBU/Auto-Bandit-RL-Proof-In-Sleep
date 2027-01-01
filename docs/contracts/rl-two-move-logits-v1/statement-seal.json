@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.3, the parameter tables in Proposition 9.7, printed p. 115 / PDF p. 127",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=127"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Figure 9.1 has five states and two actions, up and right. Only right then up pays, with reward r on the second action. Terminal choices repeat the zero-reward self-loop. Use the full real logit table and the stationary discounted value from the first chapter.",
+    "The finite-sum formulas are algebraic. They do not use a convergence assumption."
+  ],
+  "representation": [
+    "The unweighted arithmetic identities allow any real r. The discounted MDP witness uses a positive r at most one.",
+    "The two active states have four coordinates in the displayed order. The other coordinates are zero."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.two_move_mean": {
+      "header": "theorem two_move_mean (r : ℝ) (θ : Fin 5 → Bool → ℝ) :\n    twoMoveMean r θ = softmaxProbability (θ 0) false * softmaxProbability (θ 1) true * r",
+      "sha256": "3f99b18b4aec87ad8a168021b47bd681864b84c0d6bf185c4dae49faba8c3a68"
+    },
+    "BanditRLProof.PolicyGradient.fork_row_probabilities": {
+      "header": "theorem fork_row_probabilities :\n    softmaxProbability (pairedLogits (Real.log 3) 0) false = 3/4 ∧ softmaxProbability (pairedLogits (Real.log 3) 1) true = 3/4 ∧\n    softmaxProbability (pairedLogits (-Real.log 3) 0) false = 1/4 ∧ softmaxProbability (pairedLogits (-Real.log 3) 1) true = 1/4 ∧\n    softmaxProbability (pairedLogits 0 0) false = 1/2 ∧ softmaxProbability (pairedLogits 0 1) true = 1/2",
+      "sha256": "7c2684e1589758af6c4d810f1554f24e35da959b9566a26135af4813f9769f71"
+    },
+    "BanditRLProof.PolicyGradient.fork_midpoint": {
+      "header": "theorem fork_midpoint :\n    ((1:ℝ)/2) • pairedLogits (Real.log 3) + ((1:ℝ)/2) • pairedLogits (-Real.log 3) = pairedLogits 0",
+      "sha256": "4bab05cf6b6cf2eae63ab8bde48956ad3597b720b44d1aa76d8b5b8df6ea154d"
+    },
+    "BanditRLProof.PolicyGradient.fork_endpoints": {
+      "header": "theorem fork_endpoints (r : ℝ) :\n    twoMoveMean r (pairedLogits (Real.log 3)) = 9/16 * r ∧\n    twoMoveMean r (pairedLogits (-Real.log 3)) = 1/16 * r ∧\n    twoMoveMean r (pairedLogits 0) = 1/4 * r",
+      "sha256": "272f88d3e41a0c8fcd0d8ce0fde9a6b9f5603164ce52a5dcd1cb14891585dffe"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TwoMoveLogits.lean": "ef7b6ee245341b91885b5345b162e1ec46771631aa4e772ab864aff6fa49a8d8"
+  },
+  "blind_packet_sha256": "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0",
+  "packet_digests": [
+    "021e9868e3582974a10cd1998b5126951edd871b1b0329e6299f9b97a26a51c0"
+  ],
+  "reviewed_statement": "theorem two_move_mean (r : ℝ) (θ : Fin 5 → Bool → ℝ) :\n    twoMoveMean r θ = softmaxProbability (θ 0) false * softmaxProbability (θ 1) true * r\n\ntheorem fork_row_probabilities :\n    softmaxProbability (pairedLogits (Real.log 3) 0) false = 3/4 ∧ softmaxProbability (pairedLogits (Real.log 3) 1) true = 3/4 ∧\n    softmaxProbability (pairedLogits (-Real.log 3) 0) false = 1/4 ∧ softmaxProbability (pairedLogits (-Real.log 3) 1) true = 1/4 ∧\n    softmaxProbability (pairedLogits 0 0) false = 1/2 ∧ softmaxProbability (pairedLogits 0 1) true = 1/2\n\ntheorem fork_midpoint :\n    ((1:ℝ)/2) • pairedLogits (Real.log 3) + ((1:ℝ)/2) • pairedLogits (-Real.log 3) = pairedLogits 0\n\ntheorem fork_endpoints (r : ℝ) :\n    twoMoveMean r (pairedLogits (Real.log 3)) = 9/16 * r ∧\n    twoMoveMean r (pairedLogits (-Real.log 3)) = 1/16 * r ∧\n    twoMoveMean r (pairedLogits 0) = 1/4 * r",
+  "correspondence": "The calculation does not equate the discounted start value to an undiscounted payoff."
+}

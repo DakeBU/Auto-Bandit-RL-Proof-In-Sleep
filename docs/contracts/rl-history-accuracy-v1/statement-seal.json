@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 8.14, one round and one stage conditional on the past, printed p. 105 / PDF p. 117",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=117"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The joint history and data have the fresh batch law. The history-dependent means agree with the individual population integrals. The common test is measurable.",
+    "A conditional product law, the fixed-history guarantees and matching means, and measurability of the joint test."
+  ],
+  "representation": [
+    "A union bound is still needed to reach every pair of indices.",
+    "For each fixed history a measurable successful subset is contained in the corresponding section of the joint test. Integrate the bound on the larger section."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.history_accuracy": {
+      "header": "theorem history_accuracy :\n  ∀ {G Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    (m : ℕ) (P : Measure Ω) [IsProbabilityMeasure P] (past : Ω → Y)\n    (D : Ω → Fin m → Z) (ν : Y → Measure Z) (L : G → Z → ℝ) (a : Y → G → ℝ)\n    (p b : ℝ), freshBatch P past D ν →\n    (∀ y, uniformEvent (ν y) L m p b) →\n    (∀ y g, (∫ z, L g z ∂ν y) = a y g) →\n    MeasurableSet (batchEvent m L a b) →\n    let U := {ω | ∀ g, |batchMean (L g) (D ω) - a (past ω) g| ≤ b}\n    MeasurableSet U ∧ ENNReal.ofReal (1-p) ≤ P U",
+      "sha256": "66697f0e0d2e71acf3be8c63f74e6c8ef8937a56b43ea778cbd2e7b1ac8e4b3e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HistoryAccuracy.lean": "85e9f8d54c7e869948c2abb3ef059fc3cc452b2cc05871f1915b2db4125f5a9e"
+  },
+  "blind_packet_sha256": "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863",
+  "packet_digests": [
+    "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863"
+  ],
+  "reviewed_statement": "def historyAccuracyTarget : Prop :=\n  ∀ {G Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    (m : ℕ) (P : Measure Ω) [IsProbabilityMeasure P] (past : Ω → Y)\n    (D : Ω → Fin m → Z) (ν : Y → Measure Z) (L : G → Z → ℝ) (a : Y → G → ℝ)\n    (p b : ℝ), freshBatch P past D ν →\n    (∀ y, uniformEvent (ν y) L m p b) →\n    (∀ y g, (∫ z, L g z ∂ν y) = a y g) →\n    MeasurableSet (batchEvent m L a b) →\n    let U := {ω | ∀ g, |batchMean (L g) (D ω) - a (past ω) g| ≤ b}\n    MeasurableSet U ∧ ENNReal.ofReal (1-p) ≤ P U",
+  "correspondence": "A single batch bound with a jointly measurable test and the given fresh law. Countability is not imposed here."
+}

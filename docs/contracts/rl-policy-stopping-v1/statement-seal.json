@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.3.2, exact policy iteration and the fixed tie convention on p. 8, printed p. 15 / PDF p. 27",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=27"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite states with measurable singletons.",
+    "Finite nonempty actions with measurable singletons.",
+    "Stationary Markov transition probabilities.",
+    "Rewards between zero and one.",
+    "Discount at least zero and strictly less than one.",
+    "Exact policy evaluation at every step.",
+    "Greedy improvement. Only stabilization assumes the same choice function for every update."
+  ],
+  "representation": [
+    "Real tables in the finite model. Analytic results extend rational data without claiming bit complexity.",
+    "Optimal values are suprema over randomized history policies. The first forced pair is retained and rewarded.",
+    "Repetition implies optimality even when ties vary. This is an additional result. Fixed selection from equal tables gives an optimal constant tail and a prefix of distinct policies.",
+    "The stable index is strictly below the number of rules. Checking the unchanged update takes at most that many improvements."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.recurrence_optimal": {
+      "header": "theorem recurrence_optimal (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (p : ℕ → S → A) (hp : improves P r γ p) (i j : ℕ) (hij : i < j) (he : p i = p j) :\n    ∀ n ≥ i, optimalRule P r γ (p n)",
+      "sha256": "36f4736135a1a4a760af6e79c884f9b6c1bd6defbe131d4bf3c4995dae2eadfe"
+    },
+    "BanditRLProof.DiscountedRL.fixed_selector_stop": {
+      "header": "theorem fixed_selector_stop (hr : ∀ x, r x ∈ Set.Icc 0 1) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (G : (S × A → ℝ) → S → A) (hg : ∀ q, greedyFor q (G q))\n    (p : ℕ → S → A) (hp : ∀ k, p (k+1) = G (evalQ P r γ (p k))) :\n    ∃ k < Fintype.card A ^ Fintype.card S,\n      optimalRule P r γ (p k) ∧ (∀ n ≥ k, p n = p k) ∧\n      (∀ i j, i < j → j ≤ k → p i ≠ p j)",
+      "sha256": "75a9f307b344addfeb3c16d3de837bc20c91b6429bfd69c4370cd5400dcd9c66"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PlanningStop.lean": "60430d4f729c529ea5729a20e6324a8ce5f6ce517fd84a04122b8dbf8c488dc0"
+  },
+  "blind_packet_sha256": "f1c1e5e01750bda79b96173ee0ee2ac83266c3b1f8e841072c0f0fc060a20abb",
+  "reviewed_statement": "def stopTarget : Prop :=\n  (∀ x, r x ∈ Set.Icc 0 1) → 0 ≤ γ → γ < 1 →\n  (∀ p, improves P r γ p → ∀ i j : ℕ, i < j → p i = p j →\n    ∀ n ≥ i, optimalRule P r γ (p n)) ∧\n  (∀ G : (S × A → ℝ) → S → A, (∀ q, greedyFor q (G q)) →\n    ∀ p : ℕ → S → A, (∀ k, p (k+1) = G (evalQ P r γ (p k))) →\n    ∃ k < Fintype.card A ^ Fintype.card S,\n      optimalRule P r γ (p k) ∧ (∀ n ≥ k, p n = p k) ∧\n      (∀ i j, i < j → j ≤ k → p i ≠ p j))",
+  "correspondence": "The integration audit rebuilds the complete reviewed proposition from the exported declarations."
+}

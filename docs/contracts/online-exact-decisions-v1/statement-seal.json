@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.25 on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Work in a finite dimensional real normed space with a nonempty closed convex set V. Each proper closed loss is finite, has global supports and admits the stated nonnegative modulus on V. Assume all nonempty prefix totals are positive.",
+    "Use the sum of actual past losses at each decision."
+  ],
+  "representation": [
+    "Existence here uses finite dimension, a nonempty closed convex set and closed losses with the stated curvature and support conditions.",
+    "Keep the first step separate from all positive prefixes."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.curved_cast": {
+      "header": "theorem curved_cast {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ} (h : curvedLosses V ℓ μ T)\n    {i : ℕ} (hi : i ≤ T) {z : E} (hz : z ∈ V) :\n    ((∑ j ∈ range i, (ℓ j z).toReal : ℝ) : EReal) = ∑ j ∈ range i, ℓ j z",
+      "sha256": "1a202a2396cd83840115ee53038ab5015e9ce7998718ee9a533abb0e2fa42d60"
+    },
+    "BanditRL.OnlineLearning.Leader.closed_prefix": {
+      "header": "theorem closed_prefix {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ} (hc : IsClosed V) (h : curvedLosses V ℓ μ T) {i : ℕ} (hi : i ≤ T) :\n    LowerSemicontinuousOn (fun z => ∑ j ∈ range i, (ℓ j z).toReal) V",
+      "sha256": "e8e891d9803050bb862b508ca2c9b8ef385d3a215f591d2b6f03469c9a28091c"
+    },
+    "BanditRL.OnlineLearning.Leader.empty_choices": {
+      "header": "theorem empty_choices {E : Type*} (V : Set E) (ℓ : ℕ → E → EReal) :\n    choices V 0 ℓ 0 = V",
+      "sha256": "0581d94e419e913005b38c68c91176fa8e6ef695bc16720f393cb64fe3132271"
+    },
+    "BanditRL.OnlineLearning.Leader.exact_decisions": {
+      "header": "theorem exact_decisions {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T)\n    (h0 : 0 < T → 0 < μ 0) :\n    (∃ x, play V 0 ℓ x (T+1)) ∧ ∀ i < T, ∃! z, z ∈ choices V 0 ℓ (i+1)",
+      "sha256": "feb09a86b90428241dc2ebf4728b880ec8737765ea7dbf25393be10af42f7ff1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExactDecisions.lean": "de8d9b78ee3421c8d12eed14546779c9518343f8b6f75665fc59e9dfae92196a"
+  },
+  "blind_packet_sha256": "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba",
+  "packet_digests": [
+    "5c4c28e51da1b3304869a804f8ea12642f672847482768bbe033003cb29f2eba"
+  ],
+  "reviewed_statement": "theorem curved_cast {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ} (h : curvedLosses V ℓ μ T)\n    {i : ℕ} (hi : i ≤ T) {z : E} (hz : z ∈ V) :\n    ((∑ j ∈ range i, (ℓ j z).toReal : ℝ) : EReal) = ∑ j ∈ range i, ℓ j z\n\ntheorem closed_prefix {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ} (hc : IsClosed V) (h : curvedLosses V ℓ μ T) {i : ℕ} (hi : i ≤ T) :\n    LowerSemicontinuousOn (fun z => ∑ j ∈ range i, (ℓ j z).toReal) V\n\ntheorem empty_choices {E : Type*} (V : Set E) (ℓ : ℕ → E → EReal) :\n    choices V 0 ℓ 0 = V\n\ntheorem exact_decisions {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ} {T : ℕ}\n    (hn : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V) (h : curvedLosses V ℓ μ T)\n    (h0 : 0 < T → 0 < μ 0) :\n    (∃ x, play V 0 ℓ x (T+1)) ∧ ∀ i < T, ∃! z, z ∈ choices V 0 ℓ (i+1)",
+  "correspondence": "A comparison of two trajectories uses the same loss functions and positive cumulative moduli. Matching only the observed scalar losses is insufficient."
+}

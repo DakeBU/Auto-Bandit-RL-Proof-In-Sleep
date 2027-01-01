@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 3.2.4, Lemma 3.3, printed p. 40 / PDF p. 52",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=52"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite horizon, deterministic stage rewards in [0,1], zero terminal estimate and absolute Bellman residual at every preterminal pair bounded by a common nonnegative eta.",
+    "For the policy guarantee choose an action maximizing the estimated table at every state and date."
+  ],
+  "representation": [
+    "Use the existing measurable model, regular optimal envelopes and measurable estimated envelopes. A dated deterministic measurable selector is supplied for the policy result.",
+    "No attainment is required for the estimate in the optimal table comparison. Finite nonempty actions with measurable estimates give a measurable maximizing rule."
+  ],
+  "signatures": {
+    "BanditRLProof.StageControl.residual_step": {
+      "header": "theorem residual_step {q r z B : ℝ} {f g : S → ℝ} (μ : Measure S) [IsProbabilityMeasure μ]\n    (hf : Measurable f) (hg : Integrable g μ)\n    (h : ∀ s, |f s - g s| ≤ B)\n    (hq : |q - (r + ∫ s, f s ∂μ)| ≤ η) (hz : z = r + ∫ s, g s ∂μ) :\n    |q-z| ≤ B + η",
+      "sha256": "d6c0892bfc5266bc90a6f7a5ce5293c5de37b7b8f1b4f94c0808598bf0b69c3e"
+    },
+    "BanditRLProof.StageControl.sup_error": {
+      "header": "theorem sup_error [Nonempty A] {q b : S × A → ℝ} {B D : ℝ}\n    (hb : ∀ x, b x ∈ Set.Icc 0 D) (h : ∀ x, |q x - b x| ≤ B) (s : S) :\n    |envelope q s - envelope b s| ≤ B",
+      "sha256": "860a04c8eaaedd59716232472dda33dae3f410c98e65f477cf27dcb1f069a7fb"
+    },
+    "BanditRLProof.StageControl.opt_residual": {
+      "header": "theorem opt_residual [Nonempty A] (hr : regular (reverseData M H) H)\n    (hm : ∀ h ≤ H, Measurable (envelope (Q h)))\n    (hz : ∀ x, Q H x = 0)\n    (he : ∀ h < H, ∀ x,\n      |Q h x - (M.r h x + ∫ s, envelope (Q (h+1)) s ∂M.P h x)| ≤ η)\n    (h : ℕ) (hh : h ≤ H) :\n    (∀ x, |Q h x - atStage M H h x| ≤ ((H-h:ℕ):ℝ)*η) ∧\n    ∀ s, |envelope (Q h) s - envelope (atStage M H h) s| ≤ ((H-h:ℕ):ℝ)*η",
+      "sha256": "1b8cd60e03ada28d4ff9d53ccea0271c24767b2d8c4c2bf72493d421f3b6e10b"
+    },
+    "BanditRLProof.StageControl.greedy_residual": {
+      "header": "theorem greedy_residual [Nonempty A]\n    (hm : ∀ h ≤ H, Measurable (envelope (Q h)))\n    (hz : ∀ x, Q H x = 0)\n    (he : ∀ h < H, ∀ x,\n      |Q h x - (M.r h x + ∫ s, envelope (Q (h+1)) s ∂M.P h x)| ≤ η)\n    (f : ℕ → S → A) (hf : ∀ h, Measurable (f h))\n    (hfq : ∀ h < H, ∀ s a, Q h (s,a) ≤ Q h (s,f h s))\n    (h : ℕ) (hh : h ≤ H) :\n    ∀ p s, |envelope (Q h) s -\n      runV (reverseData M H) (dated H f hf) (H-h) p s| ≤ ((H-h:ℕ):ℝ)*η",
+      "sha256": "85684d5db1b81d2e54b48005f6aeef3bdae0f5b3f08f18ca5963a59b80b29320"
+    },
+    "BanditRLProof.StageControl.residual_bound": {
+      "header": "theorem residual_bound :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (H : ℕ) (η : ℝ) (Q : ℕ → S × A → ℝ),\n    0 ≤ η → regular (reverseData M H) H →\n    (∀ h ≤ H, Measurable (envelope (Q h))) →\n    (∀ x, Q H x = 0) →\n    (∀ h < H, ∀ x,\n      |Q h x - (M.r h x + ∫ s, envelope (Q (h+1)) s ∂M.P h x)| ≤ η) →\n    (∀ h ≤ H, ∀ x, |Q h x - atStage M H h x| ≤ ((H-h:ℕ):ℝ)*η) ∧\n    ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n    (∀ h < H, ∀ s a, Q h (s,a) ≤ Q h (s,f h s)) →\n    ∀ (p : Past S A) (s : S),\n    let gap := envelope (atStage M H 0) s - runV (reverseData M H) (dated H f hf) H p s\n    gap ≤ 2*H*η ∧ gap ≤ 2*(H:ℝ)^2*η",
+      "sha256": "5015e2ad185a162a68c7d79d62de8c4ef5bd719b4b9666c6d05ced4921ec7773"
+    },
+    "BanditRLProof.StageControl.finite_residual": {
+      "header": "theorem finite_residual [Nonempty A] [Finite A] (hn : 0 ≤ η)\n    (hm : ∀ h ≤ H, Measurable (Q h))\n    (hz : ∀ x, Q H x = 0)\n    (he : ∀ h < H, ∀ x,\n      |Q h x - (M.r h x + ∫ s, envelope (Q (h+1)) s ∂M.P h x)| ≤ η) :\n    ∃ f : ℕ → S → A, ∃ hf : ∀ h, Measurable (f h),\n      (∀ h < H, ∀ s a, Q h (s,a) ≤ Q h (s,f h s)) ∧\n      ∀ (p : Past S A) (s : S),\n        envelope (atStage M H 0) s - runV (reverseData M H) (dated H f hf) H p s ≤ 2*H*η",
+      "sha256": "f38eafbf5788b5444eb2fb1d840a1cafae9cf12b5348e518c9a387b2756801d0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BellmanResidual.lean": "e99a4ab183be459d0abd7ce98890fa8bbf700599973d0be3a83bf76f1b9d3d36"
+  },
+  "blind_packet_sha256": "b78ac25e21c3c99cca09cd5a5e4ee2b22fbfe7784e461d3581d0be98f9620ae9",
+  "packet_digests": [
+    "b78ac25e21c3c99cca09cd5a5e4ee2b22fbfe7784e461d3581d0be98f9620ae9"
+  ],
+  "reviewed_statement": "def residualTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) (H : ℕ) (η : ℝ) (Q : ℕ → S × A → ℝ),\n    0 ≤ η → regular (reverseData M H) H →\n    (∀ h ≤ H, Measurable (envelope (Q h))) →\n    (∀ x, Q H x = 0) →\n    (∀ h < H, ∀ x,\n      |Q h x - (M.r h x + ∫ s, envelope (Q (h+1)) s ∂M.P h x)| ≤ η) →\n    (∀ h ≤ H, ∀ x, |Q h x - atStage M H h x| ≤ ((H-h:ℕ):ℝ)*η) ∧\n    ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n    (∀ h < H, ∀ s a, Q h (s,a) ≤ Q h (s,f h s)) →\n    ∀ (p : Past S A) (s : S),\n    let gap := envelope (atStage M H 0) s - runV (reverseData M H) (dated H f hf) H p s\n    gap ≤ 2*H*η ∧ gap ≤ 2*(H:ℝ)^2*η",
+  "correspondence": "Lemma 3.3 with explicit measurable hypotheses. The bound twice H times eta is derived here. The printed policy bound is twice H squared times eta. The proof neither establishes Bellman completeness nor verifies the sample size in Theorem 3.2."
+}

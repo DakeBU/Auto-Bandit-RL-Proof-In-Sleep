@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The action average and time-zero term in Lemma 10.7, printed p. 127 / PDF p. 139",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The step is the genuine natural policy update trained from ρ. Write δ for one minus the discount. A separate probability μ is used to measure the return difference.",
+    "A zero rate is harmless before the division."
+  ],
+  "representation": [
+    "A zero step leaves the policy unchanged. A negative step gives no ascent guarantee. Keep the rate on the change until its sign is known.",
+    "The action mean at a missed training state is zero under the updated row."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.natural_row_gain": {
+      "header": "theorem natural_row_gain {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) :\n    visitedLogZ P ρ γ r η θ s ≤ η / (1-γ) * rowAdvantage P γ r θ (naturalStep P ρ γ r η θ) s",
+      "sha256": "391899f5c307d42fd6cb94628f5012c238f99c1201e9581526455db3c6e69c6c"
+    },
+    "BanditRLProof.PolicyGradient.natural_occupancy_gain": {
+      "header": "theorem natural_occupancy_gain {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    (∑ s, policyVisits P μ γ (naturalStep P ρ γ r η θ) s * visitedLogZ P ρ γ r η θ s) ≤\n      η * (logitReturn P μ γ r (naturalStep P ρ γ r η θ) - logitReturn P μ γ r θ)",
+      "sha256": "38198b738c267c030b06716ebcca994cd0e94d462830a30cddf1f7e78d192ea8"
+    },
+    "BanditRLProof.PolicyGradient.visit_log_comparison": {
+      "header": "theorem visit_log_comparison {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (η : ℝ) (θ w : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    (1-γ) * (∑ s, μ.real {s} * visitedLogZ P ρ γ r η θ s) ≤\n      ∑ s, policyVisits P μ γ w s * visitedLogZ P ρ γ r η θ s",
+      "sha256": "a8d45c4d3c2a2a0cba8eea70ed5cfc497e52c7794130453b99b017e00c654c72"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalGainAverage.lean": "27a392e082236dd1ece593ee17d7c964e16a867eafba3240a82cc127c334c8c3"
+  },
+  "blind_packet_sha256": "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b",
+  "packet_digests": [
+    "f7f534a7a331d8dbf10ad67d8cfe0cab77aff7db9785a9087ed34d1992675b8b"
+  ],
+  "reviewed_statement": "theorem natural_row_gain {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ) (s : S) :\n    visitedLogZ P ρ γ r η θ s ≤ η / (1-γ) * rowAdvantage P γ r θ (naturalStep P ρ γ r η θ) s\n\ntheorem natural_occupancy_gain {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    [DecidableEq S] [DecidableEq A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (θ : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    (∑ s, policyVisits P μ γ (naturalStep P ρ γ r η θ) s * visitedLogZ P ρ γ r η θ s) ≤\n      η * (logitReturn P μ γ r (naturalStep P ρ γ r η θ) - logitReturn P μ γ r θ)\n\ntheorem visit_log_comparison {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1) (η : ℝ) (θ w : S → A → ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] :\n    (1-γ) * (∑ s, μ.real {s} * visitedLogZ P ρ γ r η θ s) ≤\n      ∑ s, policyVisits P μ γ w s * visitedLogZ P ρ γ r η θ s",
+  "correspondence": "A signed scaled inequality has been established."
+}

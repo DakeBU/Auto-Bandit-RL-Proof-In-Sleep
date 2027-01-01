@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 5.1, Proposition 5.1 and Lemma 5.3, printed p. 65 / PDF p. 77",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=77"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Stationary Markov reward kernel with support in [-1,1] for each arm. Positive number of arms and failure budget strictly between zero and one.",
+    "Fix a positive pull count for the exploration bound. Initialize one pull per arm in order for the observed confidence bound."
+  ],
+  "representation": [
+    "Independent product over pull indices and arms. A pull consumes the next unused entry.",
+    "All tests include equality in failure. The selected trace can even be nonmeasurable, in which case the statement bounds outer measure."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Exploration.radius_eq": {
+      "header": "theorem radius_eq {B n : ℕ} (hn : 0 < n) (δ : ℝ) :\n    bookRadius B δ n = armPrefixAverageConfidenceRadius 1 n (δ / B)",
+      "sha256": "1cf1124e5b1371f6ff8c124fa50c00e6642261bd2b6dadd9b99070865c0cd74e"
+    },
+    "BanditRLProof.RL.Exploration.prefix_tail": {
+      "header": "theorem prefix_tail {K B n : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν]\n    (a : Fin K) (hb : ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1)\n    {δ : ℝ} (hd : 0 < δ) (hd1 : δ < 1) (hB : 0 < B) (hn : 0 < n) :\n    armStreamMeasure ν {ω | bookRadius B δ n ≤\n      |armPrefixEmpiricalMean a n ω - realKernelMean ν a|} ≤ ENNReal.ofReal (δ / B)",
+      "sha256": "3ee6dbcc73e9dbe1bf239c4ad27af8f7657da61d033933d33aa332ecfa742278"
+    },
+    "BanditRLProof.RL.Exploration.prefix_family": {
+      "header": "theorem prefix_family {K : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν]\n    (hb : ∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1)\n    {δ : ℝ} (hd : 0 < δ) (hd1 : δ < 1)\n    {I : Type} [Fintype I] [Nonempty I] (a : I → Fin K) (n : I → ℕ)\n    (hn : ∀ i, 0 < n i) :\n    armStreamMeasure ν {ω | ∃ i : I, bookRadius (Fintype.card I) δ (n i) ≤\n      |armPrefixEmpiricalMean (a i) (n i) ω - realKernelMean ν (a i)|} ≤ ENNReal.ofReal δ",
+      "sha256": "4ccf97a883abe29053b15b7faa710564051ed0d31e9f73b9fbbd7e27a952d2c1"
+    },
+    "BanditRLProof.RL.Exploration.fixed_confidence": {
+      "header": "theorem fixed_confidence :\n  ∀ {K : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ {δ : ℝ}, 0 < δ → δ < 1 → 0 < K → ∀ {m : ℕ}, 0 < m →\n    armStreamMeasure ν {ω | ∃ a : Fin K,\n      bookRadius K δ m ≤ |armPrefixEmpiricalMean a m ω - realKernelMean ν a|} ≤\n        ENNReal.ofReal δ",
+      "sha256": "3775f1a485bf64e9bcc52703e8603954219c0fcd0a1bb65c4f92121f9803139f"
+    },
+    "BanditRLProof.RL.Exploration.all_prefixes": {
+      "header": "theorem all_prefixes :\n  ∀ {K : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ {δ : ℝ}, 0 < δ → δ < 1 → 0 < K → ∀ (T : ℕ),\n    armStreamMeasure ν {ω | ∃ a : Fin K, ∃ n : ℕ, 0 < n ∧ n ≤ T ∧\n      bookRadius (T*K) δ n ≤ |armPrefixEmpiricalMean a n ω - realKernelMean ν a|} ≤\n        ENNReal.ofReal δ",
+      "sha256": "2b08224ec7e0d2ff7025d135637d8191cab722263bcdc1d09ef915e72dfa7dd5"
+    },
+    "BanditRLProof.RL.Exploration.observed_confidence": {
+      "header": "theorem observed_confidence :\n  ∀ {K : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ {δ : ℝ}, 0 < δ → δ < 1 → 0 < K → ∀ (T : ℕ)\n      (x : ArmRewardStream K → ActionTrace (Fin K)), (∀ ω (a : Fin K), x ω a.val = a) →\n    armStreamMeasure ν {ω | ∃ t : ℕ, K ≤ t ∧ t < T ∧ ∃ a : Fin K,\n      bookRadius (T*K) δ (pullCount (x ω) a t) ≤\n        |realEmpiricalMean (x ω) (rewardFromArmStream x id ω) a t - realKernelMean ν a|} ≤\n          ENNReal.ofReal δ",
+      "sha256": "32fed9d9ee9ed04a956e0a25b13c6c42eda4eefca70a93053a4d91c22bd5d2ac"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RLPrefixConfidence.lean": "ba5dfb98f1dd7950e028db59f5785c43d86cde250783acd19926665427e73fb3"
+  },
+  "blind_packet_sha256": "d9047f8a930737a79f93a639892e98b190bc7e207cccdd899d20b50f5845dcc1",
+  "packet_digests": [
+    "d9047f8a930737a79f93a639892e98b190bc7e207cccdd899d20b50f5845dcc1"
+  ],
+  "reviewed_statement": "def bookRadius (B : ℕ) (δ : ℝ) (n : ℕ) :=\n  Real.sqrt (2 * Real.log (2 * (B:ℝ) / δ) / n)\ndef fixedTarget : Prop :=\n  ∀ {K : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ {δ : ℝ}, 0 < δ → δ < 1 → 0 < K → ∀ {m : ℕ}, 0 < m →\n    armStreamMeasure ν {ω | ∃ a : Fin K,\n      bookRadius K δ m ≤ |armPrefixEmpiricalMean a m ω - realKernelMean ν a|} ≤\n        ENNReal.ofReal δ\n\ndef prefixTarget : Prop :=\n  ∀ {K : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ {δ : ℝ}, 0 < δ → δ < 1 → 0 < K → ∀ (T : ℕ),\n    armStreamMeasure ν {ω | ∃ a : Fin K, ∃ n : ℕ, 0 < n ∧ n ≤ T ∧\n      bookRadius (T*K) δ n ≤ |armPrefixEmpiricalMean a n ω - realKernelMean ν a|} ≤\n        ENNReal.ofReal δ\n\ndef uniformTarget : Prop :=\n  ∀ {K : ℕ} (ν : Kernel (Fin K) ℝ) [IsMarkovKernel ν],\n    (∀ a, ∀ᵐ r ∂ν a, r ∈ Set.Icc (-1 : ℝ) 1) →\n    ∀ {δ : ℝ}, 0 < δ → δ < 1 → 0 < K → ∀ (T : ℕ)\n      (x : ArmRewardStream K → ActionTrace (Fin K)), (∀ ω (a : Fin K), x ω a.val = a) →\n    armStreamMeasure ν {ω | ∃ t : ℕ, K ≤ t ∧ t < T ∧ ∃ a : Fin K,\n      bookRadius (T*K) δ (pullCount (x ω) a t) ≤\n        |realEmpiricalMean (x ω) (rewardFromArmStream x id ω) a t - realKernelMean ν a|} ≤\n          ENNReal.ofReal δ",
+  "correspondence": "Lemma 5.3 under independent product streams. An arbitrary trace receives an outer measure bound. The conditional mean alone does not supply independence. This does not establish the UCB regret theorem."
+}

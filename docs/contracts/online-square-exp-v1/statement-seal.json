@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 7.36 on printed page 125, printed p. 125 / PDF p. 137",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=137"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a target y in the convex feasible set. Use the full squared distance to that target as the loss. For a common parameter on a ball let both the prediction and the target lie in that ball.",
+    "The chord toward the target gives the distance estimate. Cauchy–Schwarz then gives all other directions. Conversely, the matrix bound suffices by the Hessian calculation."
+  ],
+  "representation": [
+    "The common parameter is proved valid for positive radius. No optimality claim is part of the result. The fixed-target equivalence uses membership of the target in the convex domain.",
+    "The bound depends on the distance to a fixed target. The diameter gives a single choice that covers every allowed target."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_chord": {
+      "header": "theorem square_loss_chord {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {y : E} (hy : y ∈ V) (hf : IsExpConcaveOn V a (fun z => ((‖z - y‖^2 : ℝ) : EReal))) {x : E} (hx : x ∈ V) :\n    2 * a * ‖x - y‖^2 ≤ 1",
+      "sha256": "5a4790e5136f54a911f258949fd5348f2d6b4e00432d138f678823a401b91122"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_rank_one": {
+      "header": "theorem square_loss_rank_one {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {a : ℝ} (ha : 0 < a) (v : E) :\n    (∀ u : E, 2 * a * (inner ℝ v u)^2 ≤ ‖u‖^2) ↔ 2 * a * ‖v‖^2 ≤ 1",
+      "sha256": "7d200a4b2735aa7f1d53ef4992e792facbfe57b111eaf84be2a5f7636201fd1a"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_iff": {
+      "header": "theorem square_loss_exp_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {y : E} (hy : y ∈ V) :\n    IsExpConcaveOn V a (fun z => ((‖z - y‖^2 : ℝ) : EReal)) ↔\n      ∀ x ∈ V, ∀ u : E, 2 * a * (inner ℝ (x - y) u)^2 ≤ ‖u‖^2",
+      "sha256": "633ed8b8b7acb91fa1ee1d50e0710221178cbb7f4ae6e0ddf9b14d967f3c2738"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.square_loss_exp_ball": {
+      "header": "theorem square_loss_exp_ball {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {R : ℝ} (hR : 0 < R) {y : E} (hy : ‖y‖ ≤ R) :\n    IsExpConcaveOn {x : E | ‖x‖ ≤ R} (1 / (2 * (2 * R)^2)) (fun z => ((‖z - y‖^2 : ℝ) : EReal))",
+      "sha256": "f3fca0f42ec8f143d3c9d6cf1d37e5527c3eaf31cfb7450089e3928bc136b177"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSquareExp.lean": "a5fc06142cf72af988261942356b7910dac42540275606f16f88448440fb40a2"
+  },
+  "blind_packet_sha256": "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9",
+  "packet_digests": [
+    "d67022e20d3856df073d5e2185ced9b635c8f174155c6c90c7e9ad2edf9a4ef9"
+  ],
+  "reviewed_statement": "theorem square_loss_chord {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {y : E} (hy : y ∈ V) (hf : IsExpConcaveOn V a (fun z => ((‖z - y‖^2 : ℝ) : EReal))) {x : E} (hx : x ∈ V) :\n    2 * a * ‖x - y‖^2 ≤ 1\n\ntheorem square_loss_rank_one {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {a : ℝ} (ha : 0 < a) (v : E) :\n    (∀ u : E, 2 * a * (inner ℝ v u)^2 ≤ ‖u‖^2) ↔ 2 * a * ‖v‖^2 ≤ 1\n\ntheorem square_loss_exp_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {V : Set E} (hV : Convex ℝ V) {a : ℝ} (ha : 0 < a)\n    {y : E} (hy : y ∈ V) :\n    IsExpConcaveOn V a (fun z => ((‖z - y‖^2 : ℝ) : EReal)) ↔\n      ∀ x ∈ V, ∀ u : E, 2 * a * (inner ℝ (x - y) u)^2 ≤ ‖u‖^2\n\ntheorem square_loss_exp_ball {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {R : ℝ} (hR : 0 < R) {y : E} (hy : ‖y‖ ≤ R) :\n    IsExpConcaveOn {x : E | ‖x‖ ≤ R} (1 / (2 * (2 * R)^2)) (fun z => ((‖z - y‖^2 : ℝ) : EReal))",
+  "correspondence": "For zero radius the displayed reciprocal is undefined in ordinary arithmetic. The positive radius hypothesis avoids using it."
+}

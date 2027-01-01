@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 7.1, Algorithm 7.1, Lemma 7.1 and Remarks 7.2–7.4, printed p. 100 / PDF p. 112",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=112"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Nonempty closed feasible set, ambient comparator, real regularizers and losses allowing positive infinity. The minimizers are given through the auxiliary terminal date.",
+    "No convexity assumption in the equality. Each regularizer uses the preceding losses in its objective."
+  ],
+  "representation": [
+    "Use arbitrary carriers and sets. For well-defined arithmetic exclude negative infinite losses, require a common feasible point of finite total loss and require the charged path or the comparator to have finite total loss.",
+    "Minimizer sets describe all admissible paths. The charged sequence can differ from the leaders."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.decisions": {
+      "header": "theorem decisions :\n  ∀ {X : Type*} (V : Set X) (ψ φ : ℕ → X → ℝ) (ℓ : ℕ → X → EReal) (T : ℕ), V.Nonempty →\n    ((∃ x, play V ψ ℓ x T) ↔ ∀ t < T, (choices V ψ ℓ t).Nonempty) ∧\n    ((∀ t < T, ψ t = φ t) → ∀ x, play V ψ ℓ x T ↔ play V φ ℓ x T) ∧\n    (∀ k : ℕ → ℝ, ∀ t, choices V (fun i z => ψ i z + k i) ℓ t = choices V ψ ℓ t)",
+      "sha256": "9caa1d59bce14e2194209ed9ef885607584081d0d9d98fe300252e53e182d911"
+    },
+    "BanditRL.OnlineLearning.Leader.min_real": {
+      "header": "theorem min_real (hx : play V ψ ℓ x (T+1)) (h : ∀ i < T, ∀ z, ℓ i z ≠ ⊥)\n    (hv : ∃ v ∈ V, ∀ i < T, ℓ i v ≠ ⊤) (t : ℕ) (ht : t ≤ T) :\n    ((obj ψ ℓ t (x t)).toReal : EReal) = obj ψ ℓ t (x t)",
+      "sha256": "5e587122bc080e5485ef9b52afd8132c62773008a01f69a4db737c1cf991b0cd"
+    },
+    "BanditRL.OnlineLearning.Leader.stability_sum": {
+      "header": "theorem stability_sum (hx : play V ψ ℓ x (T+1)) (h : ∀ i < T, ∀ z, ℓ i z ≠ ⊥)\n    (hv : ∃ v ∈ V, ∀ i < T, ℓ i v ≠ ⊤) :\n    ∑ i ∈ range T, (obj ψ ℓ i (x i) - obj ψ ℓ (i+1) (x (i+1))) =\n      ((ψ 0 (x 0) - (obj ψ ℓ T (x T)).toReal : ℝ) : EReal)",
+      "sha256": "e723aa3b30e7b4d2be88b74c187bd2189f8299af17ade13593fb3c8dc5ff97bb"
+    },
+    "BanditRL.OnlineLearning.Leader.balance": {
+      "header": "theorem balance :\n  ∀ {X : Type*} (V : Set X) (ψ : ℕ → X → ℝ) (ℓ : ℕ → X → EReal)\n    (x : ℕ → X) (T : ℕ), play V ψ ℓ x (T+1) →\n    (∀ i < T, ∀ z, ℓ i z ≠ ⊥) →\n    (∃ v ∈ V, ∀ i < T, ℓ i v ≠ ⊤) →\n    IsLeast (ψ 0 '' V) (ψ 0 (x 0)) ∧\n    ∀ (y : ℕ → X) (u : X),\n    ((∀ i < T, ℓ i (y i) ≠ ⊤) ∨ (∀ i < T, ℓ i u ≠ ⊤)) →\n    (∑ i ∈ range T, (ℓ i (y i) - ℓ i u)) =\n      ((ψ T u - ψ 0 (x 0) : ℝ) : EReal) +\n      (∑ i ∈ range T, (obj ψ ℓ i (x i) - obj ψ ℓ (i+1) (x (i+1)) + ℓ i (y i))) +\n      obj ψ ℓ T (x T) - obj ψ ℓ T u",
+      "sha256": "d1bfcd2cc59c2157ad1fe748153ec68f6c87cd1d79b565521444c18f868624fe"
+    },
+    "BanditRL.OnlineLearning.Leader.real_balance": {
+      "header": "theorem real_balance (loss : ℕ → X → ℝ)\n    (hx : play V ψ (fun i z => (loss i z : EReal)) x (T+1))\n    (y : ℕ → X) (u : X) :\n    let F := fun t z => ψ t z + ∑ i ∈ range t, loss i z\n    comparatorRegret loss y u T =\n      ψ T u - ψ 0 (x 0) +\n      (∑ i ∈ range T, (F i (x i) - F (i+1) (x (i+1)) + loss i (y i))) +\n      F T (x T) - F T u",
+      "sha256": "5dddfae16932cd40afc3f9d8abb0e5f4eb94f0017d91a9fbd4a2106217add8a9"
+    },
+    "BanditRL.OnlineLearning.Leader.infinite_min": {
+      "header": "theorem infinite_min :\n    let V : Set ℝ := {0}\n    let ψ := fun (_ : ℕ) (_ : ℝ) => (0:ℝ)\n    let ℓ := fun (_ : ℕ) (z : ℝ) => if z = 0 then (⊤:EReal) else 0\n    let x := fun _ : ℕ => (0:ℝ)\n    play V ψ ℓ x 2 ∧\n    (∀ z, ℓ 0 z ≠ ⊥) ∧ obj ψ ℓ 1 (x 1) = ⊤ ∧\n    (ℓ 0 (x 0) - ℓ 0 1 = ⊤) ∧\n    (((ψ 1 1 - ψ 0 (x 0) : ℝ) : EReal) +\n      (obj ψ ℓ 0 (x 0) - obj ψ ℓ 1 (x 1) + ℓ 0 (x 0)) +\n      obj ψ ℓ 1 (x 1) - obj ψ ℓ 1 1 = ⊥)",
+      "sha256": "57c43c6c5d1008c6e6ab37281c8cc4026842bea5a9811f4461e74e8dfb83b9d9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLeaderBalance.lean": "8dae207f902f52f2e2fe199da0c9945c4d310de3c476278def0df8b5ba759383"
+  },
+  "blind_packet_sha256": "b42ac1ebcb7b81d3cb57aa28e3fff909c5feb77a9f1d58b50d4751add3bcea86",
+  "packet_digests": [
+    "b42ac1ebcb7b81d3cb57aa28e3fff909c5feb77a9f1d58b50d4751add3bcea86"
+  ],
+  "reviewed_statement": "def obj {X : Type*} (ψ : ℕ → X → ℝ) (ℓ : ℕ → X → EReal) (t : ℕ) (z : X) : EReal :=\n  (ψ t z : EReal) + ∑ i ∈ range t, ℓ i z\n\ndef choices {X : Type*} (V : Set X) (ψ : ℕ → X → ℝ) (ℓ : ℕ → X → EReal)\n    (t : ℕ) : Set X :=\n  {z | z ∈ V ∧ ∀ u ∈ V, obj ψ ℓ t z ≤ obj ψ ℓ t u}\n\ndef play {X : Type*} (V : Set X) (ψ : ℕ → X → ℝ) (ℓ : ℕ → X → EReal)\n    (x : ℕ → X) (T : ℕ) : Prop :=\n  ∀ t < T, x t ∈ choices V ψ ℓ t\n\ndef playTarget : Prop :=\n  ∀ {X : Type*} (V : Set X) (ψ φ : ℕ → X → ℝ) (ℓ : ℕ → X → EReal) (T : ℕ), V.Nonempty →\n    ((∃ x, play V ψ ℓ x T) ↔ ∀ t < T, (choices V ψ ℓ t).Nonempty) ∧\n    ((∀ t < T, ψ t = φ t) → ∀ x, play V ψ ℓ x T ↔ play V φ ℓ x T) ∧\n    (∀ k : ℕ → ℝ, ∀ t, choices V (fun i z => ψ i z + k i) ℓ t = choices V ψ ℓ t)\n\ndef balanceTarget : Prop :=\n  ∀ {X : Type*} (V : Set X) (ψ : ℕ → X → ℝ) (ℓ : ℕ → X → EReal)\n    (x : ℕ → X) (T : ℕ), play V ψ ℓ x (T+1) →\n    (∀ i < T, ∀ z, ℓ i z ≠ ⊥) →\n    (∃ v ∈ V, ∀ i < T, ℓ i v ≠ ⊤) →\n    IsLeast (ψ 0 '' V) (ψ 0 (x 0)) ∧\n    ∀ (y : ℕ → X) (u : X),\n    ((∀ i < T, ℓ i (y i) ≠ ⊤) ∨ (∀ i < T, ℓ i u ≠ ⊤)) →\n    (∑ i ∈ range T, (ℓ i (y i) - ℓ i u)) =\n      ((ψ T u - ψ 0 (x 0) : ℝ) : EReal) +\n      (∑ i ∈ range T, (obj ψ ℓ i (x i) - obj ψ ℓ (i+1) (x (i+1)) + ℓ i (y i))) +\n      obj ψ ℓ T (x T) - obj ψ ℓ T u",
+  "correspondence": "Algorithm 7.1 as a set of paths. Qualified Lemma 7.1 with arbitrary charges as in Remark 7.4. Remark 7.2 covers absence of convexity only. Remark 7.3 covers addition of constants only. In ordinary arithmetic the printed domain can admit undefined differences."
+}

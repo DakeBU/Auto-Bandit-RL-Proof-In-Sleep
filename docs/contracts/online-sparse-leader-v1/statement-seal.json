@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The complete vector update in Example 7.24 on printed page 118, printed p. 118 / PDF p. 130",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=130"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Choose a vector in the whole finite dimensional real space. At round t the objective adds a scaled squared Euclidean norm, t copies of the absolute value penalty and the linear terms from all t minus one previous rounds. Use positive L and alpha and nonnegative penalty weight rho, written as lambda in the book.",
+    "Only the linear term uses the strict prefix."
+  ],
+  "representation": [
+    "This proof solves the stated minimization problem. The general proximal operator and the preceding regret bound have their own hypotheses.",
+    "Separate the original objective before solving any component."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.sparse_separation": {
+      "header": "theorem sparse_separation {d : ℕ} (L α ρ : ℝ) (g : ℕ → Fin d → ℝ)\n    (k : ℕ) (x : Fin d → ℝ) :\n    l1Objective L α ρ g k x =\n    ∑ j, absCost (L * Real.sqrt ((k:ℝ)+1) / α) (ρ * ((k:ℝ)+1))\n      (∑ i ∈ range k, g i j) (x j)",
+      "sha256": "0051b11257ee038fee2c79064b1d3542cab0aa8783beba1409e96239505d8015"
+    },
+    "BanditRL.OnlineLearning.Leader.sparse_thresholds": {
+      "header": "theorem sparse_thresholds {d : ℕ} {L α ρ : ℝ} (hL : 0 < L) (hα : 0 < α) (hρ : 0 ≤ ρ)\n    (g : ℕ → Fin d → ℝ) (k : ℕ) (x : Fin d → ℝ) :\n    (∀ y, l1Objective L α ρ g k x ≤ l1Objective L α ρ g k y) ↔\n      ∀ j, x j = softThreshold (L * Real.sqrt ((k:ℝ)+1) / α)\n        (ρ * ((k:ℝ)+1)) (∑ i ∈ range k, g i j)",
+      "sha256": "1f84e87fa04c32cad49747ca449be9ef0c0cbf6d9cd058b5643102ae6ad80d09"
+    },
+    "BanditRL.OnlineLearning.Leader.example_7_24": {
+      "header": "theorem example_7_24 {d : ℕ} {L α ρ : ℝ} (hL : 0 < L) (hα : 0 < α) (hρ : 0 ≤ ρ)\n    (g : ℕ → Fin d → ℝ) (k : ℕ) :\n    let θ := fun j => ∑ i ∈ range k, g i j\n    let x := fun j => -α * Real.sign (θ j) *\n      max (|θ j| - ρ * ((k:ℝ)+1)) 0 / (L * Real.sqrt ((k:ℝ)+1))\n    (∀ y, l1Objective L α ρ g k x ≤ l1Objective L α ρ g k y) ∧\n      ∀ u, (∀ y, l1Objective L α ρ g k u ≤ l1Objective L α ρ g k y) → u = x",
+      "sha256": "8dd278957859d792b3882a7189003159a0d259c0f353fd21da4840d86c2c0b9e"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSparseLeader.lean": "aae836f9ffe05fd59ddd7df6aafa0fefc876624ffa52a5e2858ea1a87220e93a"
+  },
+  "blind_packet_sha256": "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c",
+  "packet_digests": [
+    "889d4a502fa3d3412df25713455220d877efb7c4584dfc9fea09765113d54b7c"
+  ],
+  "reviewed_statement": "theorem sparse_separation {d : ℕ} (L α ρ : ℝ) (g : ℕ → Fin d → ℝ)\n    (k : ℕ) (x : Fin d → ℝ) :\n    l1Objective L α ρ g k x =\n    ∑ j, absCost (L * Real.sqrt ((k:ℝ)+1) / α) (ρ * ((k:ℝ)+1))\n      (∑ i ∈ range k, g i j) (x j)\n\ntheorem sparse_thresholds {d : ℕ} {L α ρ : ℝ} (hL : 0 < L) (hα : 0 < α) (hρ : 0 ≤ ρ)\n    (g : ℕ → Fin d → ℝ) (k : ℕ) (x : Fin d → ℝ) :\n    (∀ y, l1Objective L α ρ g k x ≤ l1Objective L α ρ g k y) ↔\n      ∀ j, x j = softThreshold (L * Real.sqrt ((k:ℝ)+1) / α)\n        (ρ * ((k:ℝ)+1)) (∑ i ∈ range k, g i j)\n\ntheorem example_7_24 {d : ℕ} {L α ρ : ℝ} (hL : 0 < L) (hα : 0 < α) (hρ : 0 ≤ ρ)\n    (g : ℕ → Fin d → ℝ) (k : ℕ) :\n    let θ := fun j => ∑ i ∈ range k, g i j\n    let x := fun j => -α * Real.sign (θ j) *\n      max (|θ j| - ρ * ((k:ℝ)+1)) 0 / (L * Real.sqrt ((k:ℝ)+1))\n    (∀ y, l1Objective L α ρ g k x ≤ l1Objective L α ρ g k y) ∧\n      ∀ u, (∀ y, l1Objective L α ρ g k u ≤ l1Objective L α ρ g k y) → u = x",
+  "correspondence": "Zero past observations give the all zero prediction."
+}

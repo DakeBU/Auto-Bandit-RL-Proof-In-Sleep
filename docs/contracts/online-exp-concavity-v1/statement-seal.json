@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 7.31 and the positive infinity convention on printed page 123, printed p. 123 / PDF p. 135",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=135"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a loss on a real vector space with values in the reals or positive infinity. Fix a convex set and a positive parameter.",
+    "The Lean definition first tests for positive infinity. On any permitted finite value the real projection then recovers the original number."
+  ],
+  "representation": [
+    "The helper weight is total on extended reals. The main definition excludes negative infinity everywhere, so that extra value has no role.",
+    "In this example the transformed function is the identity on the closed interval, including the endpoint where the loss diverges."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.exp_weight_top": {
+      "header": "theorem exp_weight_top (a : ℝ) : expWeight a ⊤ = 0",
+      "sha256": "6707fa31ce16e147098a5d88845e3a76c8d5838235519a3d929fb8d16fade022"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_weight_real": {
+      "header": "theorem exp_weight_real (a z : ℝ) : expWeight a (z : EReal) = Real.exp (-a*z)",
+      "sha256": "8b8773b40f089d2e1fa09e7d2b25eb15b92c16adacb18ba188c22a06c56f1dc4"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_weight_nonneg": {
+      "header": "theorem exp_weight_nonneg (a : ℝ) (z : EReal) : 0 ≤ expWeight a z",
+      "sha256": "148db06cd8d11c6ee44cb325d4acc03380cf5e9ecf937948550a377e7c9b3cd3"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_iff": {
+      "header": "theorem exp_concave_iff {E : Type*} [AddCommGroup E] [Module ℝ E] (V : Set E) (a : ℝ) (f : E → EReal) (ha : 0 < a) (hb : ∀ x, f x ≠ ⊥) :\n    IsExpConcaveOn V a f ↔ Convex ℝ V ∧ ∀ x ∈ V, ∀ y ∈ V, ∀ u v : ℝ, 0 ≤ u → 0 ≤ v → u+v=1 →\n      u * expWeight a (f x) + v * expWeight a (f y) ≤ expWeight a (f (u • x + v • y))",
+      "sha256": "8617d5e562f506216a3d082c3d28113fb1a6c671f014ec48afbe7e491f5f3757"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExpConcavity.lean": "0408653e5a82dd75da3b00c44da1568f60a0e26511ccb1db31b6a26f649f33d6"
+  },
+  "blind_packet_sha256": "ff4605a7541c6397901f0e346b21f4ff7ed1a02042369fc442379f3a78505999",
+  "packet_digests": [
+    "ff4605a7541c6397901f0e346b21f4ff7ed1a02042369fc442379f3a78505999"
+  ],
+  "reviewed_statement": "theorem exp_weight_top (a : ℝ) : expWeight a ⊤ = 0\n\ntheorem exp_weight_real (a z : ℝ) : expWeight a (z : EReal) = Real.exp (-a*z)\n\ntheorem exp_weight_nonneg (a : ℝ) (z : EReal) : 0 ≤ expWeight a z\n\ntheorem exp_concave_iff {E : Type*} [AddCommGroup E] [Module ℝ E] (V : Set E) (a : ℝ) (f : E → EReal) (ha : 0 < a) (hb : ∀ x, f x ≠ ⊥) :\n    IsExpConcaveOn V a f ↔ Convex ℝ V ∧ ∀ x ∈ V, ∀ y ∈ V, ∀ u v : ℝ, 0 ≤ u → 0 ≤ v → u+v=1 →\n      u * expWeight a (f x) + v * expWeight a (f y) ≤ expWeight a (f (u • x + v • y))",
+  "correspondence": "A loss that is infinite everywhere has zero weight everywhere. Its effective domain is empty and the definition still applies."
+}

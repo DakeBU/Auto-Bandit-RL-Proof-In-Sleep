@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, Lemma A.14, maximization and clipping, printed p. 193 / PDF p. 205",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use two real score families indexed by arbitrary actions and states. For maximization, assume each family attains its maximum separately at each state. Clipping acts on any two functions.",
+    "Arbitrary real functions. Pointwise attained maxima for the first claim."
+  ],
+  "representation": [
+    "The stated maximum requires attainment, with no finiteness assumption on the action set. Using its maximizing action avoids assuming the difference of the scores has a maximum.",
+    "Suprema are taken in the extended nonnegative reals, so the empty state supremum is zero and unbounded gaps are allowed. Each maximum is witnessed by IsGreatest."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.Covering.uniform_contractions": {
+      "header": "theorem uniform_contractions :\n  ∀ {S A : Type*} (g h : A → S → ℝ) (G H : S → ℝ),\n    ((∀ s, IsGreatest (Set.range (fun a => g a s)) (G s)) →\n     (∀ s, IsGreatest (Set.range (fun a => h a s)) (H s)) →\n      uniformGap G H ≤ ⨆ a, uniformGap (g a) (h a)) ∧\n    (∀ M : ℝ, 0 < M →\n      uniformGap (fun s => min M (max 0 (G s))) (fun s => min M (max 0 (H s))) ≤ uniformGap G H)",
+      "sha256": "3faf7b93eab4ac83a0f4725cbeb1fbdf9b2fbc08a1a7329a0bb745492df06406"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/UniformGap.lean": "eab6c1857ab9443f9e6b24e24d6aa64235047936822b7394cc3ba7b34251ae78"
+  },
+  "blind_packet_sha256": "8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf",
+  "packet_digests": [
+    "8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf"
+  ],
+  "reviewed_statement": "def uniformGap {S : Type*} (f g : S → ℝ) : ℝ≥0∞ :=\n  ⨆ s, ENNReal.ofReal |f s - g s|\n\ndef contractionsTarget : Prop :=\n  ∀ {S A : Type*} (g h : A → S → ℝ) (G H : S → ℝ),\n    ((∀ s, IsGreatest (Set.range (fun a => g a s)) (G s)) →\n     (∀ s, IsGreatest (Set.range (fun a => h a s)) (H s)) →\n      uniformGap G H ≤ ⨆ a, uniformGap (g a) (h a)) ∧\n    (∀ M : ℝ, 0 < M →\n      uniformGap (fun s => min M (max 0 (G s))) (fun s => min M (max 0 (H s))) ≤ uniformGap G H)",
+  "correspondence": "Both parts of Lemma A.14 with explicit attainment and extended suprema."
+}

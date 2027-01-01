@@ -1,0 +1,167 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CLOSED-FAMILY-20261222",
+  "route": "reinforcement-learning/appendix-a/closed-family",
+  "frontier_cell": "rl-closed-family",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, a simultaneous comparison for the proof of A.17, printed p. 196 / PDF p. 208",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=208"
+  },
+  "target": "Interchange the arbitrary family of closed membership conditions with the almost everywhere quantifier.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ClosedFamily.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.StageConfidence.closed_family"
+  ],
+  "source_assumptions": [
+    "Let X be a map from a measure space into a topological space with a countable basis. Each index specifies a closed subset of the target. For each fixed index the map lands in that subset almost everywhere.",
+    "A second countable target and closed constraints, each satisfied almost everywhere by the same map."
+  ],
+  "representation": [
+    "All constraints act on a shared target space. The extension in A.17 uses closed sets of feature vectors. Arbitrary noise processes may lack this structure.",
+    "The auxiliary statement has an arbitrary map to a second countable space, arbitrary closed constraints and an arbitrary measure. The target for the application is a finite real coordinate space."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the formal A.15 and A.16, the conditional expectation API, countable bases, the OFUL ridge estimates, the potential bound of Chapter 5 and the weighted dot product estimate. Use a countable subunion of open complements in the target topology. Countable almost everywhere quantification then applies to the selected indices."
+    ],
+    "reused_declarations": [
+      "TopologicalSpace.isOpen_iUnion_countable",
+      "MeasureTheory.ae_all_iff",
+      "Set.mem_iUnion₂"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.StageConfidence.closed_family"
+    ],
+    "known_consumers": [
+      "Tests.ClosedFamilyCanary.all_thresholds",
+      "Tests.ClosedFamilyCanary.all_directions",
+      "BanditRLProof.RL.StageConfidence.residual_control"
+    ],
+    "planned_consumers": [
+      "Obtain a common probability-one set for other families of closed restrictions on a finite-dimensional statistic."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use closed sets in the space of observed features. Neither the index nor the family of candidate coefficients needs a topology."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-closed-family",
+    "blind_decoder": "Independent neutral_o reconstructed the four AE22 statements from the neutral signatures and definitions alone. No measurability of X, countability of the family or probability normalization is needed. Packet SHA256 values b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c",
+    "source_reviewer": "Independent dual_source reconstructed the book on printed pp. 193–196 before comparing the signatures with the blind reading. Accepted as a derived general lemma. A countable subfamily of open violations suffices.",
+    "remaining_semantic_delta": "All constraints act on a shared target space. The extension in A.17 uses closed sets of feature vectors. Arbitrary noise processes may lack this structure. The auxiliary statement has an arbitrary map to a second countable space, arbitrary closed constraints and an arbitrary measure. The target for the application is a finite real coordinate space."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "These are statements about observation noise and predictions at one stage of one model. They do not transfer trajectories or policies across different environments.",
+    "focus_targets": [
+      "BanditRLProof.RL.StageConfidence.closed_family"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Make many closed constraints hold together",
+    "banditrlwiki": "no-change-with-reason: these estimates concern a fixed-stage linear conditional expectation model in RL Appendix A.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Derived closed-family argument to justify the simultaneous step on p. 196.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ClosedFamily",
+      "python -B -m unittest tools.test_book_registry",
+      "All positive thresholds give a simultaneous nonpositive upper bound. Also check the full family of real direction inequalities in finite dimension."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ClosedFamily.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-closed-family:b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c"
+      ],
+      "expected_information_gain": "Interchange the arbitrary family of closed membership conditions with the almost everywhere quantifier.",
+      "shared_verified_context_digest": "b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Subtract their two coefficient vectors.",
+      "selection_reason": "Use closed sets in the space of observed features. Neither the index nor the family of candidate coefficients needs a topology."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.1, a simultaneous comparison for the proof of A.17",
+        "Linear conditional expectations in (A.3)",
+        "Noise comparisons in (A.2)"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.StageConfidence.closed_family"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

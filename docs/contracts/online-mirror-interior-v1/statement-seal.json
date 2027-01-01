@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 6.8 and alternatives (6.5) and (6.6), printed p. 65 / PDF p. 77",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=77"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The generator is strictly convex on X and differentiable on its interior. The nonempty closed convex set V lies in X. Start in V and in the interior of X. Use positive steps.",
+    "Convexity on X, an interior derivative and a support on convex V.",
+    "The domain assumptions and either (6.5) or (6.6).",
+    "Strict convexity on X, interior differentiability, nonempty closed convex V inside X and either alternative."
+  ],
+  "representation": [
+    "Interior means the ordinary interior of X. A minimizer may still be on the boundary of V.",
+    "Use the filter from the right at zero and quantify the limit for every boundary and interior pair. Restrict the attainment premise to reached admissible steps."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.support_ray": {
+      "header": "theorem support_ray {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {X V : Set E} (hs : ConvexOn ℝ X ψ)\n    (hd : DifferentiableOn ℝ ψ (interior X)) (hv : Convex ℝ V) (hsub : V ⊆ X)\n    {x y u : E} (hx : x ∈ V ∩ interior X) (hy : y ∈ V)\n    (hu : u ∈ SourceSubdifferential (restrictedPenalty V ψ) y)\n    {a : ℝ} (ha : 0 < a) (hb : a < 1) :\n    inner ℝ u (x-y) ≤ inner ℝ (gradient ψ ((1-a) • y + a • x)) (x-y)",
+      "sha256": "56b8cd844495c603f0c2f9eacfab31c107b5c6b82bf203af80775bcbafa19a4d"
+    },
+    "BanditRL.OnlineConvex.step_interior": {
+      "header": "theorem step_interior {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {X V : Set E} (h : mirrorDomain ψ X V)\n    {x : E} (hx : x ∈ V ∩ interior X) {η : ℝ} (hη : 0 < η) {g y : E}\n    (hy : y ∈ mirrorCandidates ψ V η g x) : y ∈ interior X",
+      "sha256": "c77db67455d2cd7303eb0a2a5af2c8ed27b93702168f69c3b2d97be2d656a733"
+    },
+    "BanditRL.OnlineConvex.stays_interior": {
+      "header": "theorem stays_interior :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E), mirrorDomain ψ X V →\n    ∀ (x₀ : E), x₀ ∈ V ∩ interior X → ∀ (η : ℕ → ℝ) (g : ℕ → E) (T : ℕ),\n    (∀ t < T, 0 < η t) →\n    (∀ t < T, ∀ x ∈ V ∩ interior X, mirrorTrace ψ V x₀ η g t = some x →\n      (mirrorCandidates ψ V (η t) (g t) x).Nonempty) →\n    ∀ t ≤ T, ∃ x ∈ V ∩ interior X, mirrorTrace ψ V x₀ η g t = some x",
+      "sha256": "a3563144270e8c24fe9b816e50e136d81738a94d605d1c6dfe59c034bc82f55a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMirrorInterior.lean": "deb6e6351742577621359f07528fc339e3fdcee5789fdf7651c2c01fe34574c6"
+  },
+  "blind_packet_sha256": "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627",
+  "packet_digests": [
+    "8acb69b1360eda355874455d7e77ea351b7ff423ad133999828616e82f00d627"
+  ],
+  "reviewed_statement": "def mirrorInterior {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E) : Prop :=\n  (∀ y ∈ frontier X, ∀ x ∈ interior X,\n    Tendsto (fun a : ℝ => inner ℝ (gradient ψ ((1-a) • y + a • x)) (x-y))\n      (𝓝[>] (0:ℝ)) atBot) ∨ V ⊆ interior X\n\ndef mirrorDomain {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E) : Prop :=\n  StrictConvexOn ℝ X ψ ∧ DifferentiableOn ℝ ψ (interior X) ∧\n  V.Nonempty ∧ IsClosed V ∧ Convex ℝ V ∧ V ⊆ X ∧ mirrorInterior ψ X V\n\ndef staysInteriorTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X V : Set E), mirrorDomain ψ X V →\n    ∀ (x₀ : E), x₀ ∈ V ∩ interior X → ∀ (η : ℕ → ℝ) (g : ℕ → E) (T : ℕ),\n    (∀ t < T, 0 < η t) →\n    (∀ t < T, ∀ x ∈ V ∩ interior X, mirrorTrace ψ V x₀ η g t = some x →\n      (mirrorCandidates ψ V (η t) (g t) x).Nonempty) →\n    ∀ t ≤ T, ∃ x ∈ V ∩ interior X, mirrorTrace ψ V x₀ η g t = some x",
+  "correspondence": "Theorem 6.8 conditional on existence of the minima along the run. All predictions and the final update remain feasible and interior in X."
+}

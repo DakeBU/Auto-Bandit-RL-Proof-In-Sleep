@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.2, Example 3.13, binary hinge loss, printed p. 30 / PDF p. 42",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=42"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A prediction rule takes a feature vector to a real number. Keep the weight fixed when checking measurability in a labeled observation. True and false encode labels plus one and minus one. The features are in a finite-dimensional real inner product space with Borel sets.",
+    "True encodes positive one and false encodes negative one. The sign function is measurable on the discrete type."
+  ],
+  "representation": [
+    "The measurability statement is about the data with the predictor held fixed. The threshold identities are pointwise.",
+    "The previous extended-real hinge is finite on these inputs and gives a real loss."
+  ],
+  "signatures": {
+    "BanditRL.OnlineRisk.example_3_13": {
+      "header": "theorem example_3_13 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (x : E) :\n    Measurable (hingeSample x) ∧\n      ∀ z y, hingeSample x (z,y) = max (1 - signedOutcome y * inner ℝ z x) 0",
+      "sha256": "fd9987c7274be0afd1b8cef95440592ae7b4e514eec00e2373eee0d269997ded"
+    },
+    "BanditRL.OnlineRisk.hinge_training_sample": {
+      "header": "theorem hinge_training_sample {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} (z : Fin N → E) (y : Fin N → Bool) (x : E) (i : Fin N) :\n    hingeSample x (z i,y i) = labeledHinge z (signedOutcome ∘ y) x i",
+      "sha256": "de5ab9d85845f8e6f783cc17d608679c3cfc49bde1e637eb7821e7cc54cf7915"
+    },
+    "BanditRL.OnlineRisk.hinge_thresholds": {
+      "header": "theorem hinge_thresholds {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x : E) (z : E) (y : Bool) :\n    (hingeSample x (z,y) = 0 ↔ 1 ≤ signedOutcome y * inner ℝ z x) ∧\n      (1 ≤ hingeSample x (z,y) ↔ signedOutcome y * inner ℝ z x ≤ 0)",
+      "sha256": "a31855149bcbe7d276c295d6927999d39f71c460041bd39af1b922ef523bf646"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineHingeSample.lean": "21466085513fa484acdb9d456307cab488650c24bafe90ae31ef0fbf74002649"
+  },
+  "blind_packet_sha256": "47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407",
+  "packet_digests": [
+    "47c9526a8b60921ac95a9fa38ae49083c1e897341d25135095b7bb4c7d977407"
+  ],
+  "reviewed_statement": "theorem example_3_13 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (x : E) :\n    Measurable (hingeSample x) ∧\n      ∀ z y, hingeSample x (z,y) = max (1 - signedOutcome y * inner ℝ z x) 0\n\ntheorem hinge_training_sample {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {N : ℕ} (z : Fin N → E) (y : Fin N → Bool) (x : E) (i : Fin N) :\n    hingeSample x (z i,y i) = labeledHinge z (signedOutcome ∘ y) x i\n\ntheorem hinge_thresholds {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x : E) (z : E) (y : Bool) :\n    (hingeSample x (z,y) = 0 ↔ 1 ≤ signedOutcome y * inner ℝ z x) ∧\n      (1 ≤ hingeSample x (z,y) ↔ signedOutcome y * inner ℝ z x ≤ 0)",
+  "correspondence": "Only the sample formula and measurability come from the learning example. The threshold tests are derived."
+}

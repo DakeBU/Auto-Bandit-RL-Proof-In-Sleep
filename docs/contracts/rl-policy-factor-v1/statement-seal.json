@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, state and pair visitation before Theorem 9.4, printed p. 112 / PDF p. 124",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=124"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite states and actions with measurable singletons. From any initial state probability choose an action with the stationary policy. Each step draws a new state and applies the same policy. The discount lies in the half-open unit interval.",
+    "Finite spaces with measurable singletons. The single-time identity has no discount or reward assumption."
+  ],
+  "representation": [
+    "The identity holds for all states. It requires no particular choice of a conditional probability on an unreachable event.",
+    "The state mass is the existing sum of the pair table over its action coordinate."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.marginal_policy": {
+      "header": "theorem marginal_policy {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (t : ℕ) (s : S) (a : A) :\n    let m := marginal (transition P π) (choose π ∘ₘ μ) t\n    m.real {(s,a)} = (m.map Prod.fst).real {s} * (π s).real {a}",
+      "sha256": "f1e432b73df88d73fcb5a70297ef1a8269bd983c351bcc9cf666b39f14e37c89"
+    },
+    "BanditRLProof.PolicyGradient.discounted_state": {
+      "header": "theorem discounted_state {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    visits (planMass P γ μ π) s =\n      (1-γ) * ∫ ω, pathReturn (fun x : S × A => ({s} : Set S).indicator 1 x.1) γ ω ∂ν",
+      "sha256": "2c8a1fa5814ba5a4545a648232db03cfffcfff24598b029b38280d457348b24f"
+    },
+    "BanditRLProof.PolicyGradient.discounted_factor": {
+      "header": "theorem discounted_factor {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) (a : A) :\n    planMass P γ μ π (s,a) = visits (planMass P γ μ π) s * (π s).real {a}",
+      "sha256": "3dd88f47b809ec8532760cd3120a60b9257f3a674c2cb2ab547d781e37f3ba81"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PolicyFactor.lean": "fcaf7bf6a55505ff7233db61d6637157d5701f516a9ba54b25c21d462d0646f3"
+  },
+  "blind_packet_sha256": "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200",
+  "packet_digests": [
+    "5cf1d3ceac58c486bc4c775740f97a59969f611ad89741bb137407ee2e94d200"
+  ],
+  "reviewed_statement": "theorem marginal_policy {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ] (t : ℕ) (s : S) (a : A) :\n    let m := marginal (transition P π) (choose π ∘ₘ μ) t\n    m.real {(s,a)} = (m.map Prod.fst).real {s} * (π s).real {a}\n\ntheorem discounted_state {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) :\n    let ν := paths (transition P π) (choose π ∘ₘ μ)\n    visits (planMass P γ μ π) s =\n      (1-γ) * ∫ ω, pathReturn (fun x : S × A => ({s} : Set S).indicator 1 x.1) γ ω ∂ν\n\ntheorem discounted_factor {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : Kernel S A) [IsMarkovKernel π]\n    (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1) (s : S) (a : A) :\n    planMass P γ μ π (s,a) = visits (planMass P γ μ π) s * (π s).real {a}",
+  "correspondence": "These probabilities are induced by an arbitrary initial distribution and one stationary policy."
+}

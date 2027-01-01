@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Information and transitions on printed page 73, printed p. 73 / PDF p. 85",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=85"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At the beginning of an episode the learner has the earlier records and a chosen policy. The policy specifies an action at every date and state. A quantity known at that point has the same value whenever those records and this policy agree. For every test of the current pair and successor fixed by earlier records and the selected policy, the observed score and its true-row average have equal expectations.",
+    "Fix the information used to construct each test."
+  ],
+  "representation": [
+    "These one-step tests determine the averages used here. A claim about the conditional law given the entire within-episode history would need a stronger hypothesis.",
+    "Use the true row to move a test back one date."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.known_policy_test": {
+      "header": "theorem known_policy_test {S A : ℕ} {Ω : Type*} (H k h : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hh : h < H) (f : Ω → Fin S × Fin A → ℝ) (hf : knownBefore H k x a π f) :\n    knownBefore H k x a π (fun ω s => f ω (s,π ω k h s))",
+      "sha256": "f130e9fe2284f8502cbe17bfb216e6fa2363b67325709c9457f9b1ea5f4cd489"
+    },
+    "BanditRLProof.RL.TabularExploration.transition_average": {
+      "header": "theorem transition_average {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h < H)\n    (v : Ω → Fin S → ℝ) (hv : knownBefore H k x a π v) :\n    (∫ ω, v ω (x ω k (h+1)) ∂μ) =\n      ∫ ω, ∫ z, v ω z ∂M.P h (x ω k h,a ω k h) ∂μ",
+      "sha256": "5e2b8998d81294dd7d2afddaede2a2396ca9639e8c9985cca35ba769d1d10d06"
+    },
+    "BanditRLProof.RL.TabularExploration.state_occupancy": {
+      "header": "theorem state_occupancy {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h ≤ H)\n    (v : Ω → Fin S → ℝ) (hv : knownBefore H k x a π v) :\n    (∫ ω, v ω (x ω k h) ∂μ) =\n      ∫ ω, ∫ z, v ω z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) (π ω k) h ∂μ",
+      "sha256": "e28887db533c682fb54b68c2c32ea1087bdf3c7c930e5a8d1ad715a97bc17a73"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeHistory.lean": "e695e523d80268693c455ef333d0ca20d2525dd72b16941db0324d56796e9e1e"
+  },
+  "blind_packet_sha256": "f13e3844221f8c275cde7a412434ad34715ccc1dd6fd0976c4b9af38c2d3989c",
+  "packet_digests": [
+    "f13e3844221f8c275cde7a412434ad34715ccc1dd6fd0976c4b9af38c2d3989c"
+  ],
+  "reviewed_statement": "theorem known_policy_test {S A : ℕ} {Ω : Type*} (H k h : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hh : h < H) (f : Ω → Fin S × Fin A → ℝ) (hf : knownBefore H k x a π f) :\n    knownBefore H k x a π (fun ω s => f ω (s,π ω k h s))\n\ntheorem transition_average {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h < H)\n    (v : Ω → Fin S → ℝ) (hv : knownBefore H k x a π v) :\n    (∫ ω, v ω (x ω k (h+1)) ∂μ) =\n      ∫ ω, ∫ z, v ω z ∂M.P h (x ω k h,a ω k h) ∂μ\n\ntheorem state_occupancy {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (k h : ℕ) (hk : k < K) (hh : h ≤ H)\n    (v : Ω → Fin S → ℝ) (hv : knownBefore H k x a π v) :\n    (∫ ω, v ω (x ω k h) ∂μ) =\n      ∫ ω, ∫ z, v ω z ∂RL.BellmanRank.stateLaw M (Measure.dirac s₀) (π ω k) h ∂μ",
+  "correspondence": "The induction supplies the marginal means used in later sums."
+}

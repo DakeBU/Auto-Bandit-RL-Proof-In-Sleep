@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, conditional means in (A.3) and the residual comparison in A.17, printed p. 195 / PDF p. 207",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Work on a probability space with a filtration and finite real feature vectors. The feature xᵢ is known at time i. For each f in the class, f(yᵢ) is observed by i+1, takes values in [0,H] and has conditional mean given by a fixed coefficient u_f paired with xᵢ.",
+    "Integrable real variables on a probability space with a pointwise difference bound.",
+    "Predictable real features, next-time measurable observations in [0,H] and a linear conditional mean for each fixed function."
+  ],
+  "representation": [
+    "The conclusion makes the residual comparisons simultaneous. Conditional centering and boundedness remain individual almost sure statements, as required for each net center.",
+    "Work with bounded continuous functions in the uniform metric. The state topology may be arbitrary. A coefficient is defined on the whole function space but used only on the class. The linear mean identity is individual almost sure equality."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.StageConfidence.conditional_distance": {
+      "header": "theorem conditional_distance {Ω : Type*} [m : MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {m' : MeasurableSpace Ω} (hm : m' ≤ m)\n    (X Y : Ω → ℝ) (hX : Integrable X μ) (hY : Integrable Y μ) (r : ℝ)\n    (h : ∀ w, |X w - Y w| ≤ r) :\n    ∀ᵐ w ∂μ, |(μ[X | m']) w - (μ[Y | m']) w| ≤ r",
+      "sha256": "c366839eb31331f454444ce91af65b001b9a1747448e8e700b2c19286593cc57"
+    },
+    "BanditRLProof.RL.StageConfidence.residual_control": {
+      "header": "theorem residual_control :\n  ∀ {Ω S : Type*} [m : MeasurableSpace Ω] [TopologicalSpace S]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (F : Filtration ℕ m)\n    (x : ℕ → Ω → Fin d → ℝ) (y : ℕ → Ω → S)\n    (C : Set (BoundedContinuousFunction S ℝ))\n    (u : BoundedContinuousFunction S ℝ → Fin d → ℝ) (H : ℝ),\n    0 ≤ H → (∀ f ∈ C, ∀ s, f s ∈ Icc 0 H) →\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    (∀ f ∈ C, ∀ i, StronglyMeasurable[F (i+1)] (fun w => f (y i w))) →\n    (∀ f ∈ C, ∀ i, μ[fun w => f (y i w) | F i] =ᵐ[μ] fun w => u f ⬝ᵥ x i w) →\n    let e := fun f : BoundedContinuousFunction S ℝ => fun i w => f (y i w) - u f ⬝ᵥ x i w\n    (∀ f ∈ C, ∀ i, StronglyMeasurable[F (i+1)] (e f i) ∧\n      (μ[e f i | F i] =ᵐ[μ] 0) ∧ ∀ᵐ w ∂μ, |e f i w| ≤ H) ∧\n    (∀ᵐ w ∂μ, ∀ f ∈ C, ∀ g ∈ C, ∀ i, |e f i w - e g i w| ≤ 2 * dist f g)",
+      "sha256": "2f860dfe6320d9d3cd944f6d1bc0539799617fbe4ec171dd7d0eccb8718bbfb5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearResidual.lean": "4295d2c327d5e02b16a05967f6918cb28e946563da5eb940b965e6788fb3a0d5"
+  },
+  "blind_packet_sha256": "b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c",
+  "packet_digests": [
+    "b298502c8d80de7ce5c568f6e0cb872e91744e927a288b2fa854c8622130fd4c"
+  ],
+  "reviewed_statement": "def residualTarget : Prop :=\n  ∀ {Ω S : Type*} [m : MeasurableSpace Ω] [TopologicalSpace S]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ} (F : Filtration ℕ m)\n    (x : ℕ → Ω → Fin d → ℝ) (y : ℕ → Ω → S)\n    (C : Set (BoundedContinuousFunction S ℝ))\n    (u : BoundedContinuousFunction S ℝ → Fin d → ℝ) (H : ℝ),\n    0 ≤ H → (∀ f ∈ C, ∀ s, f s ∈ Icc 0 H) →\n    (∀ i j, StronglyMeasurable[F i] (fun w => x i w j)) →\n    (∀ f ∈ C, ∀ i, StronglyMeasurable[F (i+1)] (fun w => f (y i w))) →\n    (∀ f ∈ C, ∀ i, μ[fun w => f (y i w) | F i] =ᵐ[μ] fun w => u f ⬝ᵥ x i w) →\n    let e := fun f : BoundedContinuousFunction S ℝ => fun i w => f (y i w) - u f ⬝ᵥ x i w\n    (∀ f ∈ C, ∀ i, StronglyMeasurable[F (i+1)] (e f i) ∧\n      (μ[e f i | F i] =ᵐ[μ] 0) ∧ ∀ᵐ w ∂μ, |e f i w| ≤ H) ∧\n    (∀ᵐ w ∂μ, ∀ f ∈ C, ∀ g ∈ C, ∀ i, |e f i w - e g i w| ≤ 2 * dist f g)",
+  "correspondence": "The full residual comparison of A.17, repaired at the level of the proof using only the original separate mean identities."
+}

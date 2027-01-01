@@ -1,0 +1,46 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, decoding a policy on the adjusted tree, printed p. 201 / PDF p. 213",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Shared measurable root action probabilities on a finite discrete action space.",
+    "For the policy bound use a common search rule, common initial law and fixed budget. Each measurable test implies a root value gap of at most one twentieth and passes with probability at least one tenth.",
+    "Use separated vectors on the adjusted tree and the size and cutoff conditions of the identification bound."
+  ],
+  "representation": [
+    "Read a fixed enumeration until a strict majority occurs. The fallback is constant.",
+    "A test replaces only the original guess. Policies may depend on the key beyond the root."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.scan_measurable": {
+      "header": "theorem scan_measurable {A X : Type*} [MeasurableSpace A] [MeasurableSpace X]\n    (a₀ : A) (p : X → A → ℝ) (hp : ∀ a, Measurable (fun x => p x a)) (l : List A) :\n    Measurable (fun x => firstMajority a₀ (p x) l)",
+      "sha256": "31b691da44e369e65d887ab631c19d1f3261b92306f4774ef1c45047eee0ce75"
+    },
+    "BanditRLProof.LinearTree.measurable_majority": {
+      "header": "theorem measurable_majority :\n  ∀ {A X : Type*} [Fintype A] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [MeasurableSpace X] (a₀ : A) (p : X → A → ℝ), (∀ a, Measurable (fun x => p x a)) →\n    let g := fun x => firstMajority a₀ (p x) Finset.univ.toList\n    Measurable g ∧ ∀ (x : X) (μ : Measure A) [IsProbabilityMeasure μ],\n      (∀ a, p x a = μ.real {a}) → ∀ k, 1/2 < p x k → g x = k",
+      "sha256": "05cc93549fc3e85364a1e876456de3c17b114e8221563f2dab64177114035d76"
+    },
+    "BanditRLProof.LinearTree.transfer_acceptance": {
+      "header": "theorem transfer_acceptance :\n  ∀ {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ)\n    (k : A) (w : X → Bool) (hw : Measurable w) (g : X → A) (hg : Measurable g),\n    (∀ x, w x = true → g x = k) →\n    ∀ n x, acceptance D S r k w hw n x ≤\n      recovery {D with guess := g, guess_meas := hg} S r k n x",
+      "sha256": "6e74042a35331f3eb84ec9c38099fe54e92c3f41d34d421d126f7491a4cf0050"
+    },
+    "BanditRLProof.LinearTree.policy_budget": {
+      "header": "theorem policy_budget :\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    [Nonempty A] {d H : ℕ} [MeasurableSpace (LayerQuery A H)] [MeasurableSingletonClass (LayerQuery A H)]\n    {X : Type*} [MeasurableSpace X] (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (D : SearchRule A (LayerQuery A H) (PathState A) X)\n      (ν : Measure X) [IsProbabilityMeasure ν] (n m : ℕ), 0 < m → m ≤ H →\n      20 ≤ Fintype.card A → 2^m ≤ Fintype.card A →\n      ∀ (hh : 0 < H) (π : ∀ k, X → MarkovPolicy (adjustedMDP ρ v k H))\n        (p : X → A → ℝ) (w : A → X → Bool) (hw : ∀ k, Measurable (w k)),\n        let s : PathState A := some ⟨[],List.nodup_nil⟩\n        (∀ a, Measurable (fun x => p x a)) →\n        (∀ k x a, p x a = ((π k x).actionKernel ⟨0,hh⟩ s).real {a}) →\n        (∀ k x, w k x = true → (π k x).valueAt 0 hh.le s ≥\n          (adjustedMDP ρ v k H).optimalValueAt 0 hh.le s - 1/20) →\n        (∀ k, (1:ℝ)/10 ≤ ∫ x, acceptance D nextReply (meanReply ρ v) k (w k) (hw k) n x ∂ν) →\n        2^m ≤ 40*n*m",
+      "sha256": "20a316cc3d7b45ccb4f579eafd286271d3afaf3376509ee3e460eafd8c2aef4f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TreePolicyBudget.lean": "d44bc61eff7ef4d548d32fb1c100df38b90c87e47459bc39c7e01578e12fc5f8"
+  },
+  "blind_packet_sha256": "b573705630acf9d3c9bf0c97b34a99232df5d0e05dffddb0a7a70527967e5520",
+  "packet_digests": [
+    "b573705630acf9d3c9bf0c97b34a99232df5d0e05dffddb0a7a70527967e5520"
+  ],
+  "reviewed_statement": "def firstMajority {A : Type*} (a₀ : A) (p : A → ℝ) : List A → A\n  | [] => a₀\n  | a::l => if 1/2 < p a then a else firstMajority a₀ p l\n\ndef report {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] (D : SearchRule A Q Y X)\n    (w : X → Bool) (hw : Measurable w) : SearchRule Bool Q Y X where\n  ask := D.ask\n  move := D.move\n  guess := w\n  ask_meas := D.ask_meas\n  move_meas := D.move_meas\n  guess_meas := hw\n\ndef acceptance {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ) (k : A)\n    (w : X → Bool) (hw : Measurable w) (n : ℕ) (x : X) :=\n  recovery (report D w hw) (fun _ => S k) (fun _ => r k) true n x\n\ndef majorityTarget : Prop :=\n  ∀ {A X : Type*} [Fintype A] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [MeasurableSpace X] (a₀ : A) (p : X → A → ℝ), (∀ a, Measurable (fun x => p x a)) →\n    let g := fun x => firstMajority a₀ (p x) Finset.univ.toList\n    Measurable g ∧ ∀ (x : X) (μ : Measure A) [IsProbabilityMeasure μ],\n      (∀ a, p x a = μ.real {a}) → ∀ k, 1/2 < p x k → g x = k\n\ndef transferTarget : Prop :=\n  ∀ {A Q Y X : Type*} [MeasurableSpace A] [MeasurableSpace Q]\n    [MeasurableSpace Y] [MeasurableSpace X] [DecidableEq A] [MeasurableSingletonClass A]\n    [Finite Q] [MeasurableSingletonClass Q]\n    (D : SearchRule A Q Y X) (S : A → Q → Y) (r : A → Q → ℝ)\n    (k : A) (w : X → Bool) (hw : Measurable w) (g : X → A) (hg : Measurable g),\n    (∀ x, w x = true → g x = k) →\n    ∀ n x, acceptance D S r k w hw n x ≤\n      recovery {D with guess := g, guess_meas := hg} S r k n x\n\ndef policyTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] [Fintype A] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [MeasurableSpace (PathState A)]\n    [MeasurableSingletonClass (PathState A)]\n    [Nonempty A] {d H : ℕ} [MeasurableSpace (LayerQuery A H)] [MeasurableSingletonClass (LayerQuery A H)]\n    {X : Type*} [MeasurableSpace X] (ρ : ℝ) (v : A → Fin d → ℝ), separated ρ v →\n    ∀ (D : SearchRule A (LayerQuery A H) (PathState A) X)\n      (ν : Measure X) [IsProbabilityMeasure ν] (n m : ℕ), 0 < m → m ≤ H →\n      20 ≤ Fintype.card A → 2^m ≤ Fintype.card A →\n      ∀ (hh : 0 < H) (π : ∀ k, X → MarkovPolicy (adjustedMDP ρ v k H))\n        (p : X → A → ℝ) (w : A → X → Bool) (hw : ∀ k, Measurable (w k)),\n        let s : PathState A := some ⟨[],List.nodup_nil⟩\n        (∀ a, Measurable (fun x => p x a)) →\n        (∀ k x a, p x a = ((π k x).actionKernel ⟨0,hh⟩ s).real {a}) →\n        (∀ k x, w k x = true → (π k x).valueAt 0 hh.le s ≥\n          (adjustedMDP ρ v k H).optimalValueAt 0 hh.le s - 1/20) →\n        (∀ k, (1:ℝ)/10 ≤ ∫ x, acceptance D nextReply (meanReply ρ v) k (w k) (hw k) n x ∂ν) →\n        2^m ≤ 40*n*m",
+  "correspondence": "Derived fixed-budget reduction for Markov policies on the repaired layered family. Does not identify the law of an arbitrary history-dependent output."
+}

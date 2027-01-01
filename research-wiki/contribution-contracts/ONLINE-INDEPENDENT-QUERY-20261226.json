@@ -1,0 +1,181 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-INDEPENDENT-QUERY-20261226",
+  "route": "online-learning/chapter-3/independent-query",
+  "frontier_cell": "online-independent-query",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 3.1, equation (3.1) in the proof of Theorem 3.1, printed p. 24 / PDF p. 36",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=36"
+  },
+  "target": "Show that the weighted sums of population risks and of realized losses are integrable and have equal expectations.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineIndependentQuery.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineToBatch.independent_query",
+    "BanditRL.OnlineToBatch.equation_3_1"
+  ],
+  "source_assumptions": [
+    "The data are independent and identically distributed.",
+    "The internal randomness of the learner is independent of the sample vector.",
+    "Predictions are chosen before seeing the current example.",
+    "Each actual loss uses the current sample.",
+    "The weights are deterministic and positive."
+  ],
+  "representation": [
+    "Only independence within each prediction and sample pair enters this identity. Weights may be negative here. Positive weights are needed for the convex average in Theorem 3.1.",
+    "The loss is jointly measurable and real-valued.",
+    "The realized query loss is integrable at each used date.",
+    "Independence within each current pair suffices.",
+    "The identity also holds for signed weights and the empty sum."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked comparatorRegret, comparatorRegret_eq_sum, independent_prediction_square, support_gap, product integration, disjoint index sets and the finite weighted Jensen inequality. Use the product law of the independent pair and transfer integrability to that law."
+    ],
+    "reused_declarations": [
+      "ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map",
+      "MeasureTheory.integrable_map_measure",
+      "MeasureTheory.integral_prod",
+      "MeasureTheory.integral_finset_sum"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineToBatch.independent_query",
+      "BanditRL.OnlineToBatch.equation_3_1"
+    ],
+    "known_consumers": [
+      "Tests.OnlineIndependentQueryCanary.coin_integral",
+      "Tests.OnlineIndependentQueryCanary.unbiased_before_draw",
+      "Tests.OnlineIndependentQueryCanary.current_data_leak",
+      "Tests.OnlineIndependentQueryCanary.empty_prefix",
+      "Tests.OnlineIndependentQueryCanary.signed_weight",
+      "BanditRL.OnlineToBatch.weighted_conversion"
+    ],
+    "planned_consumers": [
+      "Reuse the one-sample identity in other stochastic loss evaluations."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Fubini supplies the integrability of the population loss at the query and the single-date equality used by the finite sum."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-independent-query",
+    "blind_decoder": "Independent neutral_o reconstructed the seven statements from the anonymized packet, including a second pass after qualification of all feasible loss sections. A random query independent of the sampled argument gives an unbiased loss. The weighted equality uses arbitrary deterministic weights. Packet SHA256 values 5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4",
+    "source_reviewer": "Independent dual_source read Orabona v10 pp. 24–25 first. Independent repair_source separately checked the qualifications on the integrals. Both accepted the revised packet. The direct calculation replaces the tower step and still proves equation (3.1).",
+    "remaining_semantic_delta": "Only independence within each prediction and sample pair enters this identity. Weights may be negative here. Positive weights are needed for the convex average in Theorem 3.1. The loss is jointly measurable and real-valued. The realized query loss is integrable at each used date. Independence within each current pair suffices. The identity also holds for signed weights and the empty sum."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The argument works with a fixed domain and data law. No functor between different models is constructed.",
+    "focus_targets": [
+      "BanditRL.OnlineToBatch.independent_query",
+      "BanditRL.OnlineToBatch.equation_3_1"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When does a sampled loss estimate population risk?",
+    "banditrlwiki": "no-change-with-reason: the existing online-learning domain and comparator definitions remain the settings. The teaching route now explains the passage from online regret to expected population risk.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This is an equality of ordinary finite expectations. The two realized quantities can differ.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineIndependentQuery",
+      "python -B -m unittest tools.test_book_registry",
+      "Test a fair-bit law, independent scoring, a same-sample counterexample, empty sums and a negative weight."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineIndependentQuery.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-independent-query:5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4"
+      ],
+      "expected_information_gain": "Show that the weighted sums of population risks and of realized losses are integrable and have equal expectations.",
+      "shared_verified_context_digest": "5d5fbf2a9244fa35ec6bb111ad1db015751a4dd964550aa274505b3a747e6fd4"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the distribution of the pair to transfer integrability.",
+      "selection_reason": "Fubini supplies the integrability of the population loss at the query and the single-date equality used by the finite sum."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section 3.1, equation (3.1) in the proof of Theorem 3.1",
+        "Independence from the past",
+        "Jensen step for the weighted prediction"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineToBatch.independent_query",
+        "BanditRL.OnlineToBatch.equation_3_1"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

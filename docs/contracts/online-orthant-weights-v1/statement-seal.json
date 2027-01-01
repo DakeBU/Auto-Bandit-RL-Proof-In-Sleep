@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Positive supporting weights for the outer norm hypothesis of Theorem 7.21, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "An absolutely symmetric real norm on finitely many coordinates. Its square after square roots is subadditive on the nonnegative orthant.",
+    "Allow zero entries, the zero vector and the empty index set."
+  ],
+  "representation": [
+    "Outside the original orthant the extension uses coordinatewise positive parts through real square root.",
+    "Weights are represented by a linear functional nonnegative on the closed orthant."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.orthant_scale": {
+      "header": "theorem orthant_scale {I : Type*} {q : (I → ℝ) → ℝ} (hq : normLaw q)\n    (c : ℝ) (hc : 0 < c) (x : I → ℝ) : squareOrthant q (c • x) = c * squareOrthant q x",
+      "sha256": "063f82a00e862c0165183a29c745fb5e9e6ec5d8f2495b5116c6654c35088ca8"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.orthant_add": {
+      "header": "theorem orthant_add {I : Type*} [Fintype I] {q : (I → ℝ) → ℝ}\n    (hq : normLaw q) (ha : absoluteSymmetry q) (ht : orthantTriangle q)\n    (x y : I → ℝ) : squareOrthant q (x+y) ≤ squareOrthant q x + squareOrthant q y",
+      "sha256": "fc404669d647b3f94b7a07b4572ada3670e1b4eb9f5585e062550a8a4332998e"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.orthant_square": {
+      "header": "theorem orthant_square {I : Type*} [Fintype I] {q : (I → ℝ) → ℝ}\n    (hq : normLaw q) (ha : absoluteSymmetry q) (z : I → ℝ) :\n    squareOrthant q (fun i => (z i)^2) = (q z)^2",
+      "sha256": "cd23da33c1a4028d2257cbd8a62eeed026ee5239f55a9493e8a994062b77d759"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.sublinear_touch": {
+      "header": "theorem sublinear_touch {E : Type*} [AddCommGroup E] [Module ℝ E] {N : E → ℝ}\n    (hn : ∀ x, 0 ≤ N x) (h0 : N 0 = 0)\n    (hs : ∀ c : ℝ, 0 < c → ∀ x, N (c • x) = c * N x)\n    (ha : ∀ x y, N (x+y) ≤ N x + N y) (r : E) :\n    ∃ c : E →ₗ[ℝ] ℝ, c r = N r ∧ ∀ z, c z ≤ N z",
+      "sha256": "79ef3c5e204c8087b13685b878d21c12bc9f2cf44eb74ec82d1a9478e58c3789"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.orthant_weights": {
+      "header": "theorem orthant_weights :\n  ∀ {I : Type*} [Fintype I] {q : (I → ℝ) → ℝ},\n    normLaw q → absoluteSymmetry q → orthantTriangle q → ∀ r : I → ℝ,\n    ∃ c : (I → ℝ) →ₗ[ℝ] ℝ, (∀ z, (∀ i, 0 ≤ z i) → 0 ≤ c z) ∧\n      (∀ z : I → ℝ, c (fun i => (z i)^2) ≤ (q z)^2) ∧\n      c (fun i => (r i)^2) = (q r)^2",
+      "sha256": "246e1af266ebdb06dd0d694a5f8e0e9fca945465fc3a1bc1abf412ebd4146bd2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineOrthantWeights.lean": "36836450521de42a6f9b7bf8888e0e85123bc3a6f4527b6e119f0817986ae556"
+  },
+  "blind_packet_sha256": "5d42182b67543c83d07a3cb1328b7f88f4970f61ad0976ddc769adfaa15c2ad9",
+  "packet_digests": [
+    "5d42182b67543c83d07a3cb1328b7f88f4970f61ad0976ddc769adfaa15c2ad9"
+  ],
+  "reviewed_statement": "def squareOrthant {I : Type*} (q : (I → ℝ) → ℝ) (z : I → ℝ) : ℝ :=\n  (q (fun i => Real.sqrt (z i)))^2\n\ndef orthantTriangle {I : Type*} (q : (I → ℝ) → ℝ) : Prop :=\n  ∀ a b : I → ℝ, (∀ i, 0 ≤ a i) → (∀ i, 0 ≤ b i) →\n    squareOrthant q (a+b) ≤ squareOrthant q a + squareOrthant q b\n\ndef weightsTarget : Prop :=\n  ∀ {I : Type*} [Fintype I] {q : (I → ℝ) → ℝ},\n    normLaw q → absoluteSymmetry q → orthantTriangle q → ∀ r : I → ℝ,\n    ∃ c : (I → ℝ) →ₗ[ℝ] ℝ, (∀ z, (∀ i, 0 ≤ z i) → 0 ≤ c z) ∧\n      (∀ z : I → ℝ, c (fun i => (z i)^2) ≤ (q z)^2) ∧\n      c (fun i => (r i)^2) = (q r)^2",
+  "correspondence": "A derived construction for the outer norm condition of Theorem 7.21. The group smoothness conclusion needs additional hypotheses."
+}

@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using joint measurability of finite path sums, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let ω be a random seed and w a vector of parameters. At each fixed history h the vector X(ω,h) is measurable in ω. Use a constant comparator c for the path risk G.",
+    "The seed integral uses a probability law. The earlier joint statements require only a measurable seed space."
+  ],
+  "representation": [
+    "Measurability of an integral alone does not show that the integrand is integrable.",
+    "One measurable rule is supplied at each finite sign history."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.seed_dot": {
+      "header": "theorem seed_dot {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (h : List Bool) :\n    Measurable (fun z : Ω × (Fin d → ℝ) => z.2 ⬝ᵥ X z.1 h)",
+      "sha256": "0bbc3c92d47d72965020b6322152eb66ad076a324a734a3aa6f957839277d71e"
+    },
+    "BanditRLProof.RL.AngularLower.seed_vector_mass": {
+      "header": "theorem seed_vector_mass {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (h : List Bool) :\n    Measurable (fun z : Ω × (Fin d → ℝ) => vectorMass d (X z.1) z.2 h)",
+      "sha256": "01fde4220d26c94184344f1b80fdffe8096a662284a67dadf73bbc033dd72704"
+    },
+    "BanditRLProof.RL.AngularLower.seed_vector_pay": {
+      "header": "theorem seed_vector_pay {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (h : List Bool) :\n    Measurable (fun z : Ω × (Fin d → ℝ) => vectorPay d (X z.1) z.2 h)",
+      "sha256": "d07cacdbd9de64e93f8903090c2bf1e19b393d70149d0e41929e3b1f2f224b82"
+    },
+    "BanditRLProof.RL.AngularLower.seed_vector_risk": {
+      "header": "theorem seed_vector_risk {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (c : ℝ) (n : ℕ) :\n    Measurable (fun z : Ω × (Fin d → ℝ) => vectorRisk d (X z.1) z.2 c n)",
+      "sha256": "5eb964ada3341a8f08cc60a3e2726b41b4ffc4b64eea310cd31f496783eedab9"
+    },
+    "BanditRLProof.RL.AngularLower.vector_mean_measurable": {
+      "header": "theorem vector_mean_measurable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (n : ℕ) :\n    Measurable (fun w => ∫ ω, vectorRisk d (X ω) w (1/2) n ∂ν)",
+      "sha256": "0d08a5c569ab52fe8efd727010b00454f5ee71f9d7fd69939401157b26ea9162"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearSeedRisk.lean": "4f602125ad64587279f720887c46bd3b26e0d3fe27469177d60c9cb9f5f34e92"
+  },
+  "blind_packet_sha256": "1af4d7f023f31c8a20dfc7efdada9033b3c0d50b074236695dc560a5037caa56",
+  "packet_digests": [
+    "1af4d7f023f31c8a20dfc7efdada9033b3c0d50b074236695dc560a5037caa56"
+  ],
+  "reviewed_statement": "theorem seed_dot {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (h : List Bool) :\n    Measurable (fun z : Ω × (Fin d → ℝ) => z.2 ⬝ᵥ X z.1 h)\n\ntheorem seed_vector_mass {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (h : List Bool) :\n    Measurable (fun z : Ω × (Fin d → ℝ) => vectorMass d (X z.1) z.2 h)\n\ntheorem seed_vector_pay {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (h : List Bool) :\n    Measurable (fun z : Ω × (Fin d → ℝ) => vectorPay d (X z.1) z.2 h)\n\ntheorem seed_vector_risk {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (c : ℝ) (n : ℕ) :\n    Measurable (fun z : Ω × (Fin d → ℝ) => vectorRisk d (X z.1) z.2 c n)\n\ntheorem vector_mean_measurable {Ω : Type*} [MeasurableSpace Ω] (d : ℕ)\n    (ν : Measure Ω) [IsProbabilityMeasure ν]\n    (X : Ω → List Bool → Fin d → ℝ) (hX : ∀ h, Measurable (fun ω => X ω h)) (n : ℕ) :\n    Measurable (fun w => ∫ ω, vectorRisk d (X ω) w (1/2) n ∂ν)",
+  "correspondence": "The functions are measurable on the full product of seeds and parameters."
+}

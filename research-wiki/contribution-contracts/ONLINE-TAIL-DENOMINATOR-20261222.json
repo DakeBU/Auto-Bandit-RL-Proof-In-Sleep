@@ -1,0 +1,186 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-TAIL-DENOMINATOR-20261222",
+  "route": "online-learning/appendix-a/tail-denominator",
+  "frontier_cell": "online-tail-denominator",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma A.15, the last equality in the induction step, printed p. 297 / PDF p. 309",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=309"
+  },
+  "target": "Derive the positive denominator and the full comparison in the proof of Lemma A.15.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineTailDenominator.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineBinomial.denominator_form",
+    "BanditRL.OnlineBinomial.denominator_pos",
+    "BanditRL.OnlineBinomial.denominator_top",
+    "BanditRL.OnlineBinomial.tail_step"
+  ],
+  "source_assumptions": [
+    "Write D(k) for twice k plus the shift at a fixed positive row n. The recurrence uses real k between half the row and its upper endpoint. The positivity argument also applies at k plus one.",
+    "No restriction for the algebraic identity.",
+    "Positive real n and k at least n divided by two.",
+    "Nonnegative real n.",
+    "Positive n with n/2 at most k at most n."
+  ],
+  "representation": [
+    "The proof extends the numerical comparison to real indices. Binomial coefficients are used only at natural indices.",
+    "For positive real n and n/2 at most k at most n the denominator and the two comparison denominators are positive. The recurrence includes the upper endpoint."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the common library for an existing shift or binomial tail recurrence, and mathlib for derivatives, order transport, adjacent coefficients and backward induction. Factor four from the radicand to isolate the displacement from the center."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineBinomial.tailShift",
+      "BanditRL.OnlineBinomial.shift_decrease",
+      "Real.sqrt_mul",
+      "Real.sq_sqrt",
+      "Real.sqrt_sq",
+      "div_le_div_of_nonneg_left"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineBinomial.denominator_form",
+      "BanditRL.OnlineBinomial.denominator_pos",
+      "BanditRL.OnlineBinomial.denominator_top",
+      "BanditRL.OnlineBinomial.tail_step",
+      "BanditRL.OnlineBinomial.tailDenom"
+    ],
+    "known_consumers": [
+      "Tests.OnlineTailDenominatorCanary.next_after_top",
+      "Tests.OnlineTailDenominatorCanary.at_top",
+      "BanditRL.OnlineBinomial.choose_upper_tail",
+      "BanditRL.OnlineBinomial.even_tail"
+    ],
+    "planned_consumers": [
+      "Multiply the comparison by a nonnegative binomial coefficient."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the exact rational identity after proving positivity. Use antitonicity to compare adjacent denominators."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-tail-denominator",
+    "blind_decoder": "Independent neutral_o reconstructed the five statements from AN31 with neutral identifiers, without the source or implementation. The next denominator can be increased to the current one plus two in a lower bound. The resulting expression is exactly the current index over the original denominator. Packet SHA256 values c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f",
+    "source_reviewer": "Independent dual_source inspected the typeset pp. 296–298 of Orabona v10 before comparing the statements and the blind reading. The order, sign and division scope agree with the final comparison. Including k equal to n preserves equality.",
+    "remaining_semantic_delta": "The proof extends the numerical comparison to real indices. Binomial coefficients are used only at natural indices. For positive real n and n/2 at most k at most n the denominator and the two comparison denominators are positive. The recurrence includes the upper endpoint."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This numerical argument sharpens a tail estimate in a fixed row of binomial coefficients. It does not transfer a learning guarantee to another model.",
+    "focus_targets": [
+      "BanditRL.OnlineBinomial.denominator_form",
+      "BanditRL.OnlineBinomial.denominator_pos",
+      "BanditRL.OnlineBinomial.denominator_top",
+      "BanditRL.OnlineBinomial.tail_step"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: The denominator that closes the induction",
+    "banditrlwiki": "no-change-with-reason: the argument concerns unnormalized binomial coefficients within one numerical estimate.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "All divisions used in the recurrence have positive denominators even when the difference n minus k vanishes.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineTailDenominator",
+      "python -B -m unittest tools.test_book_registry",
+      "Test the denominator one step beyond the last index and the unit multiplier at the top."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineTailDenominator.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-tail-denominator:c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f"
+      ],
+      "expected_information_gain": "Derive the positive denominator and the full comparison in the proof of Lemma A.15.",
+      "shared_verified_context_digest": "c913a8e897526552794b1168a9998f9510129ce7d1a5e40044e5f4f31c8c023f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the shift inequality.",
+      "selection_reason": "Keep the exact rational identity after proving positivity. Use antitonicity to compare adjacent denominators."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma A.15, the last equality in the induction step",
+        "The correction in the statement of A.15"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineBinomial.denominator_form",
+        "BanditRL.OnlineBinomial.denominator_pos",
+        "BanditRL.OnlineBinomial.denominator_top",
+        "BanditRL.OnlineBinomial.tail_step"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

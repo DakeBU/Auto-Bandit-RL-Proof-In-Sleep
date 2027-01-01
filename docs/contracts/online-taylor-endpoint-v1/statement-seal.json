@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "A boundary endpoint in the second comparison of Lemma 6.32, printed p. 78 / PDF p. 90",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=90"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a convex real function on X, differentiable with differentiable gradient in the interior. Let x be interior and y belong to X. Assume the restriction to X has a supporting vector at y.",
+    "A convex function and a support of its restriction at the final endpoint.",
+    "Convexity on X and differentiability of the function and gradient on its interior."
+  ],
+  "representation": [
+    "This is the auxiliary result for the larger domain on p. 78. A support of the function restricted to a smaller feasible set would not automatically supply the assumed support on X.",
+    "The supported endpoint is allowed on the boundary. The base is interior and the open segment stays in the interior. The support is global against X."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.support_continuous": {
+      "header": "theorem support_continuous {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {ψ : E → ℝ} {X : Set E} (hv : ConvexOn ℝ X ψ)\n    {x y v : E} (hx : x ∈ X) (hy : y ∈ X)\n    (hs : v ∈ SourceSubdifferential (restrictedPenalty X ψ) y) :\n    ContinuousWithinAt (ψ ∘ fun t : ℝ => x + t • (y-x)) (Icc 0 1) 1",
+      "sha256": "c52a9bfdc856a0a8cdcea38f04f476f3d465f16958374e4c3cfc869cc4bfab96"
+    },
+    "BanditRL.OnlineConvex.endpoint_remainder": {
+      "header": "theorem endpoint_remainder :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X : Set E), ConvexOn ℝ X ψ →\n    DifferentiableOn ℝ ψ (interior X) → DifferentiableOn ℝ (gradient ψ) (interior X) →\n    ∀ x ∈ interior X, ∀ y ∈ X,\n    (∃ v, v ∈ SourceSubdifferential (restrictedPenalty X ψ) y) →\n    ∃ z ∈ openSegment ℝ x y, z ∈ interior X ∧\n      divergence ψ y x = inner ℝ (y-x) (fderiv ℝ (gradient ψ) z (y-x)) / 2",
+      "sha256": "ef7ed2e54f4d31226a72b6ebade941027e384f1267aceb3ca21dedd3faf8cb63"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTaylorEndpoint.lean": "d3c62d8c443a88e0e951b9fa8a510c38791b21a236e418616a455554d2e5b02c"
+  },
+  "blind_packet_sha256": "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76",
+  "packet_digests": [
+    "d46498a95f09097a23f13971979ef71da0a6b4580896ea39222a3a56b0b2da76"
+  ],
+  "reviewed_statement": "def endpointTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (ψ : E → ℝ) (X : Set E), ConvexOn ℝ X ψ →\n    DifferentiableOn ℝ ψ (interior X) → DifferentiableOn ℝ (gradient ψ) (interior X) →\n    ∀ x ∈ interior X, ∀ y ∈ X,\n    (∃ v, v ∈ SourceSubdifferential (restrictedPenalty X ψ) y) →\n    ∃ z ∈ openSegment ℝ x y, z ∈ interior X ∧\n      divergence ψ y x = inner ℝ (y-x) (fderiv ℝ (gradient ψ) z (y-x)) / 2",
+  "correspondence": "Derived endpoint extension. The support is a premise of this lemma and follows from the second minimum in the application."
+}

@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CIRCLE-CONTINUITY-20261229",
+  "route": "reinforcement-learning/chapter-5/circle-continuity",
+  "frontier_cell": "rl-circle-continuity",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument on continuity at a fixed history, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Vary the parameter angles while holding each observed history fixed.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CircleContinuity.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.continuous_circle",
+    "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+    "BanditRLProof.RL.AngularLower.angular_score_continuous"
+  ],
+  "source_assumptions": [
+    "Fix the rule A and the realized sign list h. The list stores the newest sign first, so earlier chronological prefixes appear as suffixes of this list. The action on each such history is fixed while θ varies. The coordinate score Sⱼ(h) is the sum of its sign increments.",
+    "Both denominators exceed zero throughout the model range."
+  ],
+  "representation": [
+    "Continuity of the score justifies later integration. Differentiating the likelihood is a separate identity.",
+    "Prefix actions stay fixed as the hidden angle varies."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the binary path split, the product derivative and integration by parts on a full period."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.continuous_circle",
+      "BanditRLProof.RL.AngularLower.angularMass",
+      "BanditRLProof.RL.AngularLower.angularScore",
+      "BanditRLProof.RL.AngularLower.circle_mean_abs"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.continuous_circle",
+      "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+      "BanditRLProof.RL.AngularLower.angular_score_continuous",
+      "BanditRLProof.RL.AngularLower.angularScore"
+    ],
+    "known_consumers": [
+      "Tests.CircleContinuityCanary.initial_score",
+      "Tests.CircleContinuityCanary.rare_score",
+      "Tests.CircleContinuityCanary.probability_continuity",
+      "Tests.CircleContinuityCanary.score_continuity",
+      "Tests.CircleContinuityCanary.three_angles"
+    ],
+    "planned_consumers": [
+      "Prove the product derivative and then use periodicity."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep continuity and differentiability as distinct claims."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-circle-continuity",
+    "blind_decoder": "The blind reading recovered newest-first histories and the same fixed action rule on both sides of the integral. Packet SHA256 values d02028f28e4a6b594f389f36fda43194129724cac7a8ab52fc773630f38f4cf5",
+    "source_reviewer": "The review checked the empty history, mass conservation and the sign of the boundary calculation.",
+    "remaining_semantic_delta": "Continuity of the score justifies later integration. Differentiating the likelihood is a separate identity. Prefix actions stay fixed as the hidden angle varies."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Once the reward signs can affect later actions, each path has its own likelihood. The derivative has to keep the realized list fixed.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.continuous_circle",
+      "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+      "BanditRLProof.RL.AngularLower.angular_score_continuous"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What stays fixed when the hidden parameter changes?",
+    "banditrlwiki": "no-change-with-reason: For a fixed rule and a fixed sign history, differentiate the likelihood and integrate one coordinate over its full period.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "All three statements concern a fixed finite path or a fixed action.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CircleContinuity",
+      "python -B -m unittest tools.test_book_registry",
+      "Why does adaptation leave the mean at each fixed prefix continuous?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CircleContinuity.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-circle-continuity:d02028f28e4a6b594f389f36fda43194129724cac7a8ab52fc773630f38f4cf5"
+      ],
+      "expected_information_gain": "Vary the parameter angles while holding each observed history fixed.",
+      "shared_verified_context_digest": "d02028f28e4a6b594f389f36fda43194129724cac7a8ab52fc773630f38f4cf5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Each summand is a cosine of a shifted coordinate.",
+      "selection_reason": "Keep continuity and differentiability as distinct claims."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument on continuity at a fixed history",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.continuous_circle",
+        "BanditRLProof.RL.AngularLower.angular_mass_continuous",
+        "BanditRLProof.RL.AngularLower.angular_score_continuous"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

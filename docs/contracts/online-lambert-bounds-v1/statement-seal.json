@@ -1,0 +1,47 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem A.6, credited to Orabona and Pál (2016), Lemma 17, printed p. 292 / PDF p. 304",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take any nonnegative real input x and put w equal to its nonnegative Lambert inverse. For the separate calculation write e for the base of natural logarithms and b for e minus one.",
+    "Nonnegative real argument.",
+    "Nonnegative input.",
+    "The base e is the exponential of one."
+  ],
+  "representation": [
+    "The source attributes Theorem A.6 to Orabona and Pál (2016), Lemma 17. The stronger estimate and the exact verification of a crossing are separate results in this library.",
+    "The printed decimal is the rational 6321/10000. Separate results prove a stronger coefficient and correct one numerical step in the printed proof."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.exponential_bridge": {
+      "header": "theorem exponential_bridge (w : ℝ) (hw : 0 ≤ w) :\n    w + Real.exp (-w) ≤ Real.exp (w/2)",
+      "sha256": "3e7d5f55d56080a073bb8ff5465b2a2b55b5609e89ff5cf2713c13739d2a5dc4"
+    },
+    "BanditRL.OnlineConvex.lambert_two_thirds": {
+      "header": "theorem lambert_two_thirds :\n  ∀ x : ℝ≥0, (2/3:ℝ) * Real.log ((x:ℝ)+1) ≤ (lambertW x : ℝ)",
+      "sha256": "8847754fc2b37b92332f39a6008bbfbcb57435f343002df6f81efcaaba72c5bd"
+    },
+    "BanditRL.OnlineConvex.lambert_sandwich": {
+      "header": "theorem lambert_sandwich :\n  ∀ x : ℝ≥0, (6321/10000:ℝ) * Real.log ((x:ℝ)+1) ≤ (lambertW x : ℝ) ∧\n    (lambertW x : ℝ) ≤ Real.log ((x:ℝ)+1)",
+      "sha256": "fed8ba32f78dd85e47b5c1dd11c147c0e0018d28450d54437337e9a72c20acb7"
+    },
+    "BanditRL.OnlineConvex.exact_crossing": {
+      "header": "theorem exact_crossing :\n  let e := Real.exp 1\n  let b := e-1\n  0 < b ∧ e*b/((e+1)*b+1) = b/(Real.log (1+b)*(b+1)) ∧\n    b/(Real.log (1+b)*(b+1)) = 1-1/e ∧ 6321/10000 < 1-1/e",
+      "sha256": "c5e5c3d5ff9cf0915220de0e2f3837aa47e500bd0728df17123c31007621b5bb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLambertBounds.lean": "08b6f3be7275addc5c2b113cd2539766642f3c0e345ebcbce4eacd959b9743a2"
+  },
+  "blind_packet_sha256": "ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588",
+  "packet_digests": [
+    "ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588"
+  ],
+  "reviewed_statement": "def strongerTarget : Prop :=\n  ∀ x : ℝ≥0, (2/3:ℝ) * Real.log ((x:ℝ)+1) ≤ (lambertW x : ℝ)\n\ndef sandwichTarget : Prop :=\n  ∀ x : ℝ≥0, (6321/10000:ℝ) * Real.log ((x:ℝ)+1) ≤ (lambertW x : ℝ) ∧\n    (lambertW x : ℝ) ≤ Real.log ((x:ℝ)+1)\n\ndef crossingTarget : Prop :=\n  let e := Real.exp 1\n  let b := e-1\n  0 < b ∧ e*b/((e+1)*b+1) = b/(Real.log (1+b)*(b+1)) ∧\n    b/(Real.log (1+b)*(b+1)) = 1-1/e ∧ 6321/10000 < 1-1/e",
+  "correspondence": "The printed estimate holds including zero. The strengthened lower coefficient and the exact crossing calculation are separate from the original theorem. No uniqueness or sharpness claim."
+}

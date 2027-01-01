@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The error term on printed page 84, printed p. 84 / PDF p. 96",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At a fixed stage, the pair p occurs nₚ times in K episodes. For its visit with j earlier occurrences the error charge is c times the squared horizon times S times L divided by j plus one.",
+    "The grouped expression is an equality for arbitrary real factors."
+  ],
+  "representation": [
+    "This calculation does not check the probability of the good event, the regret decomposition or the full guarantee of Theorem 6.7.",
+    "One positive multiplier suffices for every group."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.tabular_penalty_identity": {
+      "header": "theorem tabular_penalty_identity {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) (c L : ℝ) :\n    (∑ k ∈ range K, ∑ h ∈ range H, tabularPenalty S H c L (stageVisits x a h k (x k h, a k h))) =\n      c * (H : ℝ)^2 * S * L *\n        ∑ h ∈ range H, ∑ p, ∑ j ∈ range (stageVisits x a h K p), 1 / ((j : ℝ) + 1)",
+      "sha256": "5a08eaf736a18ffebfab268b478efa00089dc9f9a06d7918cfcbe6423575f89c"
+    },
+    "BanditRLProof.RL.TabularExploration.stage_reciprocal_sum": {
+      "header": "theorem stage_reciprocal_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h K : ℕ) :\n    (∑ p, ∑ j ∈ range (stageVisits x a h K p), 1 / ((j : ℝ) + 1)) ≤\n      (S : ℝ) * A * (Real.log ((K : ℝ) + 1) / Real.log 2)",
+      "sha256": "a8702ab6b70ea61d45a6ce335c2b197000096c1a213f7d2eb7898e7cef1c81bc"
+    },
+    "BanditRLProof.RL.TabularExploration.tabular_penalty_sum": {
+      "header": "theorem tabular_penalty_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) (c L : ℝ) (hc : 0 ≤ c) (hl : 0 ≤ L) :\n    (∑ k ∈ range K, ∑ h ∈ range H, tabularPenalty S H c L (stageVisits x a h k (x k h, a k h))) ≤\n      c * (H : ℝ)^3 * (S : ℝ)^2 * A * L * (Real.log ((K : ℝ) + 1) / Real.log 2)",
+      "sha256": "5ce3481f7b7ce493565e0a683145bf378c3e1266dc58c185a892ff892c7b662d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularHarmonic.lean": "8b6165101133a40abebf3a7be535b74de6b8b38228c0643f0f2f75892cd578d6"
+  },
+  "blind_packet_sha256": "27312981d85cbf30269cb89c62ac52dd2e583242922c44c7c2f315c15a3f2122",
+  "packet_digests": [
+    "27312981d85cbf30269cb89c62ac52dd2e583242922c44c7c2f315c15a3f2122"
+  ],
+  "reviewed_statement": "theorem tabular_penalty_identity {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) (c L : ℝ) :\n    (∑ k ∈ range K, ∑ h ∈ range H, tabularPenalty S H c L (stageVisits x a h k (x k h, a k h))) =\n      c * (H : ℝ)^2 * S * L *\n        ∑ h ∈ range H, ∑ p, ∑ j ∈ range (stageVisits x a h K p), 1 / ((j : ℝ) + 1)\n\ntheorem stage_reciprocal_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (h K : ℕ) :\n    (∑ p, ∑ j ∈ range (stageVisits x a h K p), 1 / ((j : ℝ) + 1)) ≤\n      (S : ℝ) * A * (Real.log ((K : ℝ) + 1) / Real.log 2)\n\ntheorem tabular_penalty_sum {S A : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (H K : ℕ) (c L : ℝ) (hc : 0 ≤ c) (hl : 0 ≤ L) :\n    (∑ k ∈ range K, ∑ h ∈ range H, tabularPenalty S H c L (stageVisits x a h k (x k h, a k h))) ≤\n      c * (H : ℝ)^3 * (S : ℝ)^2 * A * L * (Real.log ((K : ℝ) + 1) / Real.log 2)",
+  "correspondence": "Only the grouping identity is restated. The upper bounds use the repaired constant."
+}

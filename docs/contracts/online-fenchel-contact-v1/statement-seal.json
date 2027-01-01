@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Fenchel–Young inequality and Theorem 6.14, printed p. 69 / PDF p. 81",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=81"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a proper extended-real function f and two vectors x and u in one real inner product space. The support inequality is global.",
+    "Proper f, with no convexity or closedness hypothesis.",
+    "Proper closed convex function."
+  ],
+  "representation": [
+    "The pairing uses vectors of a single real inner product space. It need not exhaust the continuous dual in a general space. The properness equivalence, recovery and subgradient reciprocity retain finite dimension.",
+    "The first equivalences use neither closedness nor convexity. The last equivalence uses finite-dimensional proper closed convex recovery."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.fenchel_contact": {
+      "header": "theorem fenchel_contact :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → EReal),\n    SourceProper f → ∀ x u : E,\n    let h := fun y => (inner ℝ u y : EReal) - f y\n    (inner ℝ u x : EReal) ≤ f x + fenchelConjugate f u ∧\n    (u ∈ SourceSubdifferential f x ↔ ∀ y, h y ≤ h x) ∧\n    ((∀ y, h y ≤ h x) ↔ f x + fenchelConjugate f u = (inner ℝ u x : EReal))",
+      "sha256": "38db741e5e3e4cd0090ca01b2d6fdfbd490c86690a11d8f8ab73930ac4f9c341"
+    },
+    "BanditRL.OnlineConvex.fenchel_exchange": {
+      "header": "theorem fenchel_exchange :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), SourceProper f → SourceClosed f → IsConvexExtended f →\n    ∀ x u : E, (u ∈ SourceSubdifferential f x ↔ x ∈ SourceSubdifferential (fenchelConjugate f) u)",
+      "sha256": "183ee145a49f6140fdb56cf544ac1d86503b13804394f96daf1cc0833ab48dab"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelContact.lean": "1a95573787ec1665fc8a714b6caa2c8eaa0473cf46e9d4598f1fd2314b4eb6b8"
+  },
+  "blind_packet_sha256": "6001a697ab232beda4fbb91947417dfd8074ca10a4658c49345a2ff906c26fd3",
+  "packet_digests": [
+    "6001a697ab232beda4fbb91947417dfd8074ca10a4658c49345a2ff906c26fd3"
+  ],
+  "reviewed_statement": "def contactTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → EReal),\n    SourceProper f → ∀ x u : E,\n    let h := fun y => (inner ℝ u y : EReal) - f y\n    (inner ℝ u x : EReal) ≤ f x + fenchelConjugate f u ∧\n    (u ∈ SourceSubdifferential f x ↔ ∀ y, h y ≤ h x) ∧\n    ((∀ y, h y ≤ h x) ↔ f x + fenchelConjugate f u = (inner ℝ u x : EReal))\n\ndef exchangeTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (f : E → EReal), SourceProper f → SourceClosed f → IsConvexExtended f →\n    ∀ x u : E, (u ∈ SourceSubdifferential f x ↔ x ∈ SourceSubdifferential (fenchelConjugate f) u)",
+  "correspondence": "The first three conditions are equivalent for proper input. The reverse membership uses closedness, convexity and finite dimension."
+}

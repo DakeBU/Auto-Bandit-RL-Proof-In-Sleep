@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Fixed positive counts for Lemma 6.8 on printed page 81, printed p. 81 / PDF p. 93",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=93"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a date, a state and an action. Each draw from that row either hits a specified successor or misses it. The observed frequency is the average of these zero or one observations.",
+    "Fix one positive count and use independent draws inside the row."
+  ],
+  "representation": [
+    "One application covers a fixed successor and a fixed count. To use the estimate after learning, first cover all possible positive counts.",
+    "Apply a scalar inequality to the indicator of a particular successor."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.hit_stats": {
+      "header": "theorem hit_stats {S : ℕ} {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure (Fin S)) [IsProbabilityMeasure ν] (X : Ω → Fin S)\n    (hm : Measurable X) (hp : μ.map X = ν) (z : Fin S) :\n    let Y := fun ω => if X ω = z then (1:ℝ) else 0\n    Measurable Y ∧ (∫ ω, Y ω ∂μ) = ν.real {z} ∧ variance Y μ ≤ ν.real {z} ∧\n      ∀ ω, |Y ω - ν.real {z}| ≤ 1",
+      "sha256": "121701a27c68f30bd742877ee788a9bad2d4ced6efc395803f1457f810935c3f"
+    },
+    "BanditRLProof.RL.TabularExploration.hit_tail": {
+      "header": "theorem hit_tail {S n : ℕ} {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure (Fin S)) [IsProbabilityMeasure ν] (X : ℕ → Ω → Fin S)\n    (hn : 0 < n) (hm : ∀ i < n, Measurable (X i))\n    (hi : iIndepFun (fun i : Fin n => X i.val) μ) (hp : ∀ i < n, μ.map (X i) = ν)\n    (z : Fin S) (d : ℝ) (hd : 0 < d) (hu : d < 1) :\n    let p := ν.real {z}\n    let L := Real.log (2/d)\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - d ≤ μ.real E ∧\n      ∀ ω ∈ E, |streamWeight (fun i => X i ω) n z - p| ≤\n        Real.sqrt (2*p*L/n) + 2*L/(3*n)",
+      "sha256": "dc5cae0c6d7588150ba453436b7cf518275cc237ada8eec3219f9923d756a4ee"
+    },
+    "BanditRLProof.RL.TabularExploration.coordinate_loosen": {
+      "header": "theorem coordinate_loosen (p L : ℝ) (n : ℕ) (hp : 0 ≤ p) (hl : 0 ≤ L) (hn : 0 < n) :\n    Real.sqrt (2*p*L/n) + 2*L/(3*n) ≤ coordinateRadius p L n",
+      "sha256": "a395d38602f677a700193e0aa6f1e1d0b24388ebd70fecbef8c108c35f568e20"
+    },
+    "BanditRLProof.RL.TabularExploration.coordinate_prefix": {
+      "header": "theorem coordinate_prefix {S n : ℕ} {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure (Fin S)) [IsProbabilityMeasure ν] (X : ℕ → Ω → Fin S)\n    (hn : 0 < n) (hm : ∀ i < n, Measurable (X i))\n    (hi : iIndepFun (fun i : Fin n => X i.val) μ) (hp : ∀ i < n, μ.map (X i) = ν)\n    (z : Fin S) (d : ℝ) (hd : 0 < d) (hu : d < 1) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - d ≤ μ.real E ∧\n      ∀ ω ∈ E, |streamWeight (fun i => X i ω) n z - ν.real {z}| ≤\n        coordinateRadius (ν.real {z}) (Real.log (2/d)) n",
+      "sha256": "a1674e4a4ed5fef3c6ddb6eb96b938bcff5afd64564be774344483be78735476"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/HitDeviation.lean": "49d93fa00e0c4470829c670688051f91cd74fd7ac91104b84f6a666dd63b34dd"
+  },
+  "blind_packet_sha256": "11c0219d01fd1108eda0506cabb6adeaf11b39f3e2c417515f99dfabe37c7e80",
+  "packet_digests": [
+    "11c0219d01fd1108eda0506cabb6adeaf11b39f3e2c417515f99dfabe37c7e80"
+  ],
+  "reviewed_statement": "theorem hit_stats {S : ℕ} {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure (Fin S)) [IsProbabilityMeasure ν] (X : Ω → Fin S)\n    (hm : Measurable X) (hp : μ.map X = ν) (z : Fin S) :\n    let Y := fun ω => if X ω = z then (1:ℝ) else 0\n    Measurable Y ∧ (∫ ω, Y ω ∂μ) = ν.real {z} ∧ variance Y μ ≤ ν.real {z} ∧\n      ∀ ω, |Y ω - ν.real {z}| ≤ 1\n\ntheorem hit_tail {S n : ℕ} {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure (Fin S)) [IsProbabilityMeasure ν] (X : ℕ → Ω → Fin S)\n    (hn : 0 < n) (hm : ∀ i < n, Measurable (X i))\n    (hi : iIndepFun (fun i : Fin n => X i.val) μ) (hp : ∀ i < n, μ.map (X i) = ν)\n    (z : Fin S) (d : ℝ) (hd : 0 < d) (hu : d < 1) :\n    let p := ν.real {z}\n    let L := Real.log (2/d)\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - d ≤ μ.real E ∧\n      ∀ ω ∈ E, |streamWeight (fun i => X i ω) n z - p| ≤\n        Real.sqrt (2*p*L/n) + 2*L/(3*n)\n\ntheorem coordinate_loosen (p L : ℝ) (n : ℕ) (hp : 0 ≤ p) (hl : 0 ≤ L) (hn : 0 < n) :\n    Real.sqrt (2*p*L/n) + 2*L/(3*n) ≤ coordinateRadius p L n\n\ntheorem coordinate_prefix {S n : ℕ} {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure (Fin S)) [IsProbabilityMeasure ν] (X : ℕ → Ω → Fin S)\n    (hn : 0 < n) (hm : ∀ i < n, Measurable (X i))\n    (hi : iIndepFun (fun i : Fin n => X i.val) μ) (hp : ∀ i < n, μ.map (X i) = ν)\n    (z : Fin S) (d : ℝ) (hd : 0 < d) (hu : d < 1) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - d ≤ μ.real E ∧\n      ∀ ω ∈ E, |streamWeight (fun i => X i ω) n z - ν.real {z}| ≤\n        coordinateRadius (ν.real {z}) (Real.log (2/d)) n",
+  "correspondence": "The linear correction is scaled by the sample size."
+}

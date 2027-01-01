@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma 9.9 and the stationarity guarantee, printed p. 116 / PDF p. 128",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=128"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Stochastic ascent with a fixed initial point, a positive constant step up to the reciprocal modulus and a globally bounded-above smooth objective.",
+    "Require a positive horizon and a uniform upper bound in addition to the stochastic prefix and step assumptions."
+  ],
+  "representation": [
+    "A small gradient is a first-order condition. Global optimality and the value of the last gradient require other arguments.",
+    "Use a real list of expected squared norms, with a finite infimum over its nonempty index set."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.lemma_9_9": {
+      "header": "theorem lemma_9_9 {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    {η σ : ℝ} (he : 0 < η) (hl : η ≤ 1 / β)\n    (x₀ : E) (θ G : ℕ → Ω → E) (T : ℕ)\n    (hp : stochasticPrefix μ J x₀ θ G η σ T) (hT : 0 < T) (U : ℝ) (hU : ∀ x, J x ≤ U) :\n    1 / (T : ℝ) * (∑ t ∈ range T, ∫ w, ‖gradient J (θ t w)‖^2 ∂μ) ≤\n      2 * (U - J x₀) / (η * T) + β * η * σ^2",
+      "sha256": "8247fe8fc698f8b5b0682d0d55facd63043e9a567941be906d16c78460e91a13"
+    },
+    "BanditRLProof.PolicyGradient.least_expected_gradient": {
+      "header": "theorem least_expected_gradient {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    {η σ : ℝ} (he : 0 < η) (hl : η ≤ 1 / β)\n    (x₀ : E) (θ G : ℕ → Ω → E) (T : ℕ)\n    (hp : stochasticPrefix μ J x₀ θ G η σ T) (ht : 0 < T) (U : ℝ) (hU : ∀ x, J x ≤ U) :\n    (range T).inf' (nonempty_range_iff.mpr ht.ne') (fun t => ∫ w, ‖gradient J (θ t w)‖^2 ∂μ) ≤\n      2 * (U - J x₀) / (η * T) + β * η * σ^2",
+      "sha256": "b6ebc5b347d965379f0a2b0aaef3458594a1facc6f256e286065e3e33eec7eff"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StochasticAscent.lean": "2a0928049e9f60cf515d6aa3aa0ffb0887d1f2208416945d9e15fe2f107f7d4f"
+  },
+  "blind_packet_sha256": "c7fe9afc75def4b1e52038841cea41146a30e3af8f213b602838fea9cf29d86f",
+  "packet_digests": [
+    "c7fe9afc75def4b1e52038841cea41146a30e3af8f213b602838fea9cf29d86f"
+  ],
+  "reviewed_statement": "theorem lemma_9_9 {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    {η σ : ℝ} (he : 0 < η) (hl : η ≤ 1 / β)\n    (x₀ : E) (θ G : ℕ → Ω → E) (T : ℕ)\n    (hp : stochasticPrefix μ J x₀ θ G η σ T) (hT : 0 < T) (U : ℝ) (hU : ∀ x, J x ≤ U) :\n    1 / (T : ℝ) * (∑ t ∈ range T, ∫ w, ‖gradient J (θ t w)‖^2 ∂μ) ≤\n      2 * (U - J x₀) / (η * T) + β * η * σ^2\n\ntheorem least_expected_gradient {Ω E : Type*} [MeasurableSpace Ω]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] {J : E → ℝ} {β : ℝ}\n    (hb : 0 < β) (hs : gradientSmooth J β)\n    {η σ : ℝ} (he : 0 < η) (hl : η ≤ 1 / β)\n    (x₀ : E) (θ G : ℕ → Ω → E) (T : ℕ)\n    (hp : stochasticPrefix μ J x₀ θ G η σ T) (ht : 0 < T) (U : ℝ) (hU : ∀ x, J x ≤ U) :\n    (range T).inf' (nonempty_range_iff.mpr ht.ne') (fun t => ∫ w, ‖gradient J (θ t w)‖^2 ∂μ) ≤\n      2 * (U - J x₀) / (η * T) + β * η * σ^2",
+  "correspondence": "The guarantee does not select the last index or certify global optimality."
+}

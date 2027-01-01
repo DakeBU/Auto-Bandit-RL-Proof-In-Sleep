@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SHORTER-GAME-20261229",
+  "route": "online-learning/chapter-5/shorter-game",
+  "frontier_cell": "online-shorter-game",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar comparison using zero continuation of a scalar game, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "target": "Shorten the game by extending each legal gradient path by zeros.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineShorterGame.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLower.cost_zero_extension",
+    "BanditRL.OnlineLower.restrict_ceiling",
+    "BanditRL.OnlineLower.scalar_ceiling_nonneg",
+    "BanditRL.OnlineLower.shorter_value_bounds"
+  ],
+  "source_assumptions": [
+    "A deterministic scalar policy for horizon n acts on past gradients only. On every path with absolute gradients at most L, it must meet the terminal budget ε against zero and one ceiling b against every comparator of magnitude U.",
+    "Every legal prefix admits a legal zero extension when L is nonnegative."
+  ],
+  "representation": [
+    "The policy can depend on the full horizon. The prefix argument does not construct one policy that optimizes every horizon.",
+    "For each feasible b a single policy works on every path and at both comparator signs."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use zero continuation, the even-horizon scalar limit and the explicit exponential strategy at the full horizon."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLower.cost_zero_extension",
+      "BanditRL.OnlineLower.restrict_ceiling",
+      "BanditRL.OnlineLower.ceiling_attainable"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLower.cost_zero_extension",
+      "BanditRL.OnlineLower.restrict_ceiling",
+      "BanditRL.OnlineLower.scalar_ceiling_nonneg",
+      "BanditRL.OnlineLower.shorter_value_bounds"
+    ],
+    "known_consumers": [
+      "Tests.OnlineShorterGameCanary.changing_decision",
+      "Tests.OnlineShorterGameCanary.empty_prefix",
+      "Tests.OnlineShorterGameCanary.weaker_budget",
+      "Tests.OnlineShorterGameCanary.zero_radius",
+      "Tests.OnlineShorterGameCanary.odd_comparison",
+      "Tests.OnlineShorterGameCanary.zero_gradient_only"
+    ],
+    "planned_consumers": [
+      "Use the largest even prefix and an origin budget at least as large as the original one."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Distinguish the same-policy prefix guarantee from a sequence of smaller budgets."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-shorter-game",
+    "blind_decoder": "The independent reconstruction recovered a common policy for the origin and both comparator signs, a strict history and an infimum of feasible bounds. Packet SHA256 values cf0cc05c7a35c302b98ffca9f7c2f9f5995cf6658efe47bc4678b02dda603df0",
+    "source_reviewer": "The reviewer verified that the terminal budget applies to prefixes of the same policy, that the shorter game uses the larger budget, and that both denominators use the original horizon.",
+    "remaining_semantic_delta": "The policy can depend on the full horizon. The prefix argument does not construct one policy that optimizes every horizon. For each feasible b a single policy works on every path and at both comparator signs."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A lower comparison available on even horizons can control odd ones when a legal path can be extended without any further loss.",
+    "focus_targets": [
+      "BanditRL.OnlineLower.cost_zero_extension",
+      "BanditRL.OnlineLower.restrict_ceiling",
+      "BanditRL.OnlineLower.scalar_ceiling_nonneg",
+      "BanditRL.OnlineLower.shorter_value_bounds"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What happens if the last gradients vanish?",
+    "banditrlwiki": "no-change-with-reason: For a known horizon and a prescribed comparator magnitude, the infimum of scalar guarantees has limits 1 and √2 on two explicit scales along all integer horizons. The positive origin budget may oscillate between fixed positive bounds.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The value comparison concerns the defined scalar game.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineShorterGame",
+      "python -B -m unittest tools.test_book_registry",
+      "In which direction does the inclusion of feasible ceilings go?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineShorterGame.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-shorter-game:cf0cc05c7a35c302b98ffca9f7c2f9f5995cf6658efe47bc4678b02dda603df0"
+      ],
+      "expected_information_gain": "Shorten the game by extending each legal gradient path by zeros.",
+      "shared_verified_context_digest": "cf0cc05c7a35c302b98ffca9f7c2f9f5995cf6658efe47bc4678b02dda603df0"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "At the shorter horizon allow at least the original budget.",
+      "selection_reason": "Distinguish the same-policy prefix guarantee from a sequence of smaller budgets."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Remark 5.9, independent scalar comparison using zero continuation of a scalar game",
+        "Even horizon and window assumptions for the finite lower bound",
+        "The finite lower bound and its normalization",
+        "Historical discussion of matching upper bounds"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLower.cost_zero_extension",
+        "BanditRL.OnlineLower.restrict_ceiling",
+        "BanditRL.OnlineLower.scalar_ceiling_nonneg",
+        "BanditRL.OnlineLower.shorter_value_bounds"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

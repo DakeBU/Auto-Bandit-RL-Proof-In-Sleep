@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-ASCENT-ROW-20261227",
+  "route": "reinforcement-learning/chapter-10/ascent-row",
+  "frontier_cell": "rl-ascent-row",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A row argument for Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "target": "Predict the sign of the new mean gain without computing the normalizer.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/AscentRow.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.ascent_row_mass",
+    "BanditRLProof.PolicyGradient.ascent_row_gain"
+  ],
+  "source_assumptions": [
+    "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+    "Center under the old action law."
+  ],
+  "representation": [
+    "Apply the performance difference identity before concluding state values improve.",
+    "Apply the probability map at the old and new logits."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the project's softmaxProbability and softmaxDenominator and their positivity, normalization and upper bounds. Compare exponential changes and use the Archimedean property of the reals."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.softmaxProbability",
+      "BanditRLProof.PolicyGradient.softmaxDenominator_pos"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.ascent_row_mass",
+      "BanditRLProof.PolicyGradient.ascent_row_gain",
+      "BanditRLProof.PolicyGradient.ascentRow"
+    ],
+    "known_consumers": [
+      "Tests.AscentRowCanary.even_pair",
+      "Tests.AscentRowCanary.balanced_pair",
+      "Tests.AscentRowCanary.negative_mass",
+      "Tests.AscentRowCanary.large_step",
+      "Tests.AscentRowCanary.strict_gain",
+      "Tests.AscentRowCanary.uncentered"
+    ],
+    "planned_consumers": [
+      "Use the row comparison in the performance difference."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Hold the gain fixed when changing the weights."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-ascent-row",
+    "blind_decoder": "Neutral reader neutral_o reconstructed the update, universal scalar and sequence comparisons, the gain thresholds and the coordinatewise limit condition. Packet SHA256 values 271f683d77b789ba638424d050e5a72c4e5209fd8c73c82cc73a9a6469c04f48",
+    "source_reviewer": "Independent reviewer dual_source checked all ten targets, constants and sources. The results are derived. A strictly positive coefficient floor is essential.",
+    "remaining_semantic_delta": "Apply the performance difference identity before concluding state values improve. Apply the probability map at the old and new logits."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A rare action with persistent advantage can have a very small update. The reciprocal exponential cancels the action probability and exposes a common scale across the row.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.ascent_row_mass",
+      "BanditRLProof.PolicyGradient.ascent_row_gain"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Can a large step spoil an improving row?",
+    "banditrlwiki": "no-change-with-reason: The finite-row dynamics sharpen the distinction between a tiny update and a persistent positive advantage. The full value convergence proof additionally needs the Markov kernel.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A derived row comparison for an exact step.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.AscentRow",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a negative coefficient for mass conservation, a large positive coefficient for improvement, and an uncentered failure."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/AscentRow.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-ascent-row:271f683d77b789ba638424d050e5a72c4e5209fd8c73c82cc73a9a6469c04f48"
+      ],
+      "expected_information_gain": "Predict the sign of the new mean gain without computing the normalizer.",
+      "shared_verified_context_digest": "271f683d77b789ba638424d050e5a72c4e5209fd8c73c82cc73a9a6469c04f48"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Multiply out the old centered mean.",
+      "selection_reason": "Hold the gain fixed when changing the weights."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "A row argument for Theorem 10.3",
+        "Softmax probabilities",
+        "Initial state coverage"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.ascent_row_mass",
+        "BanditRLProof.PolicyGradient.ascent_row_gain"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

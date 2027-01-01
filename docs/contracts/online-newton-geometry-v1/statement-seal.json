@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.10) and Remark 7.27 on printed page 121, printed p. 121 / PDF p. 133",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=133"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Start with a strictly positive multiple of the identity. At each observation add a positive semidefinite matrix of the same dimension. The new matrix controls the size of movements and its inverse controls the dual size of slopes.",
+    "Fix any prefix. The same positive definite matrix gives the norm law, the curvature of a quadratic and the inverse formula for its dual."
+  ],
+  "representation": [
+    "The inverse formula is for the positive definite prefix matrix. It cannot be applied to a singular increment in isolation.",
+    "The prefix length counts the matrices already included."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.newton_matrix_succ": {
+      "header": "theorem newton_matrix_succ {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ) :\n    newtonMatrix ρ A (t+1) = newtonMatrix ρ A t + A t",
+      "sha256": "647961497475c0c6c932b0a8d2d560308fe3798ee3bd929b7a0225cae0e5aeb2"
+    },
+    "BanditRL.OnlineLearning.Leader.newton_positive": {
+      "header": "theorem newton_positive {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef) :\n    (newtonMatrix ρ A t).PosDef",
+      "sha256": "5d2ea1a70c57ce5157f3fc7adead92879363f5ccea2948f4be539742eb258bbd"
+    },
+    "BanditRL.OnlineLearning.Leader.matrix_half_curvature": {
+      "header": "theorem matrix_half_curvature {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (hA : A.PosDef) :\n    normCurvature (fun z : EuclideanSpace ℝ ι => matrixNorm A z)\n      (fun z => ((matrixNorm A z^2 / 2 : ℝ) : EReal)) Set.univ 1",
+      "sha256": "cea403e3ea374d0ddf9a5e438e0c5c9e2bbf345aedf1fb8950cd9b6b8294b09c"
+    },
+    "BanditRL.OnlineLearning.Leader.remark_7_27": {
+      "header": "theorem remark_7_27 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef) :\n    let S := newtonMatrix ρ A t\n    let p := fun z : EuclideanSpace ℝ ι => matrixNorm S z\n    normLaw p ∧ normCurvature p (fun z => ((p z^2 / 2 : ℝ) : EReal)) Set.univ 1 ∧\n      ∀ g, dualSize p g = matrixNorm S⁻¹ g",
+      "sha256": "9a3be0f498994b8f942988a9c6bfa82f6d62ae86f6cde8a21b30269e74e652eb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineNewtonGeometry.lean": "57ae80317b39b455f1e7ef1e992f902a6a4c4c9e2d6679b0bf7b1389fa75fdff"
+  },
+  "blind_packet_sha256": "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65",
+  "packet_digests": [
+    "eb25a541c4053dd72680e42068bdebe2fb9968e785c73895f5f68e9e1a6baf65"
+  ],
+  "reviewed_statement": "theorem newton_matrix_succ {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : ℝ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ) :\n    newtonMatrix ρ A (t+1) = newtonMatrix ρ A t + A t\n\ntheorem newton_positive {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef) :\n    (newtonMatrix ρ A t).PosDef\n\ntheorem matrix_half_curvature {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (hA : A.PosDef) :\n    normCurvature (fun z : EuclideanSpace ℝ ι => matrixNorm A z)\n      (fun z => ((matrixNorm A z^2 / 2 : ℝ) : EReal)) Set.univ 1\n\ntheorem remark_7_27 {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {ρ : ℝ} (hρ : 0 < ρ) (A : ℕ → Matrix ι ι ℝ) (t : ℕ)\n    (hA : ∀ i < t, (A i).PosSemidef) :\n    let S := newtonMatrix ρ A t\n    let p := fun z : EuclideanSpace ℝ ι => matrixNorm S z\n    normLaw p ∧ normCurvature p (fun z => ((p z^2 / 2 : ℝ) : EReal)) Set.univ 1 ∧\n      ∀ g, dualSize p g = matrixNorm S⁻¹ g",
+  "correspondence": "With no identity term, a sum of singular matrices can remain singular."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At each state three displayed entries are strictly between zero and one. Their sum is at most one. The fourth probability is the residual. The parameter table carries its Euclidean norm.",
+    "Require strict displayed probabilities and row sums at most one."
+  ],
+  "representation": [
+    "Values on real tables outside the probability domain are used to differentiate the representative. A matching policy is needed to interpret a value as a return.",
+    "Use an ambient table and a stationary kernel matching its three free coordinates."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_table_strip": {
+      "header": "theorem chain_table_strip (H : ℕ) :\n    chainTableSet H ⊆ chainStrip H",
+      "sha256": "5bb6470928a19286f04de36f74716d84b7a38f4dda3ac6b50a2b76c3fc5068fe"
+    },
+    "BanditRLProof.PolicyGradient.chain_table_realized": {
+      "header": "theorem chain_table_realized (H : ℕ) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H) :\n    ∃ π : Kernel (Fin (H+2)) (Fin 4), IsMarkovKernel π ∧\n      ∀ s (i : Fin 3), (π s).real {i.castSucc} = x (s,i)",
+      "sha256": "6a57eccc00c7b4e52586e6dd7a24087d9df00c67fd17398247a3ed2a97653aa4"
+    },
+    "BanditRLProof.PolicyGradient.chain_table_return": {
+      "header": "theorem chain_table_return (H : ℕ) (h : 1 ≤ H)\n    (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ t, P t = Measure.dirac (chainMove H t))\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hm : ∀ s (i : Fin 3), (π s).real {i.castSucc} = x (s,i)) :\n    chainObjective H x = stateValue P π\n      (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0)",
+      "sha256": "c97f5e6c2d79ab96bbf35e6d9ae7e15db97641006c011714593ee5f1b746882a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainTable.lean": "66ec6b87d1b893f74c474b00730f46c24cf105b6553e1cbd4e5e8e81c32a2003"
+  },
+  "blind_packet_sha256": "91df4c850f1af970a284751e9ac439ea3b18abea0a0f210033553760cf962213",
+  "packet_digests": [
+    "91df4c850f1af970a284751e9ac439ea3b18abea0a0f210033553760cf962213"
+  ],
+  "reviewed_statement": "theorem chain_table_strip (H : ℕ) :\n    chainTableSet H ⊆ chainStrip H\n\ntheorem chain_table_realized (H : ℕ) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H) :\n    ∃ π : Kernel (Fin (H+2)) (Fin 4), IsMarkovKernel π ∧\n      ∀ s (i : Fin 3), (π s).real {i.castSucc} = x (s,i)\n\ntheorem chain_table_return (H : ℕ) (h : 1 ≤ H)\n    (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ t, P t = Measure.dirac (chainMove H t))\n    (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3)) (hx : x ∈ chainTableSet H)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π]\n    (hm : ∀ s (i : Fin 3), (π s).real {i.castSucc} = x (s,i)) :\n    chainObjective H x = stateValue P π\n      (chainPayoff H (fun a : Fin 4 => if a = 0 then (1:ℝ) else 0)) (chainDiscount H) (chainIndex H 0)",
+  "correspondence": "A feasible table has a matching policy and its objective is the starting return."
+}

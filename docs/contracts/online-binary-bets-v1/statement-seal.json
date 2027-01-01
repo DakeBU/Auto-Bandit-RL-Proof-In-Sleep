@@ -1,0 +1,54 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.1, Remark 13.1, Theorem 13.2 and Lemma 13.3, printed p. 207 / PDF p. 219",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=219"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Arbitrary binary outcomes, positive initial capital and positive integer horizon. Compare the KT bettor with the best single fraction in the closed unit interval centered at zero.",
+    "The one-step nonnegativity observation permits any outcome of absolute value at most one."
+  ],
+  "representation": [
+    "Outcomes indexed from zero. The product ranges over indices strictly below T. The existing KT recursion uses the preceding prefix.",
+    "Logs are taken only at positive wealth. A zero factor is allowed in the maximization and zero to the zero power equals one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineKT.feasible": {
+      "header": "theorem feasible :\n  ∀ b : ℝ, |b| ≤ 1 ↔ ∀ z : ℝ, |z| ≤ 1 → 0 ≤ 1 + b * z",
+      "sha256": "62471ec869024becc196723e913d812ce3bf06d517a6c73eb04af4eda185b310"
+    },
+    "BanditRL.OnlineKT.outcome_counts": {
+      "header": "theorem outcome_counts (h : ∀ i < T, c i = 1 ∨ c i = -1) :\n    ∃ a b : ℕ, (a:ℝ) + b = T ∧ (a:ℝ) - b = ktPrefix c T ∧\n      ∀ z : ℝ, fixedFactor c T z = (1+z)^a * (1-z)^b",
+      "sha256": "683dbc6611beee9e6be0fad002fbaea7038bf8b4b23a69788e0e87de5ae0364e"
+    },
+    "BanditRL.OnlineKT.peak_power": {
+      "header": "theorem peak_power {a b : ℕ} {N C : ℝ} (hN : 0 < N)\n    (hs : (a:ℝ)+b = N) (hd : (a:ℝ)-b = C) (z : ℝ) (hz : z ∈ Set.Icc (-1:ℝ) 1) :\n    (1+z)^a * (1-z)^b ≤ (1+C/N)^a * (1-C/N)^b",
+      "sha256": "71bae85ee48928785eedf4c2d9a1a861b93a4e59f4008d94903860699b7e9f1f"
+    },
+    "BanditRL.OnlineKT.best_identity": {
+      "header": "theorem best_identity (ht : 1 ≤ T) (h : ∀ i < T, c i = 1 ∨ c i = -1) :\n    bestFactor c T = Real.exp ((T:ℝ) * BanditRLProof.KLUCB.bernoulliKLCore\n      (1/2+ktPrefix c T/(2*T)) (1/2))",
+      "sha256": "0f6d6e5b6ee124af848ecaf85d251dd503c10203a9c94314e8e272416291b0c9"
+    },
+    "BanditRL.OnlineKT.binary_peak": {
+      "header": "theorem binary_peak :\n  ∀ (c : ℕ → ℝ) (T : ℕ), 1 ≤ T → (∀ i < T, c i = 1 ∨ c i = -1) →\n    let C := ktPrefix c T\n    C / T ∈ Set.Icc (-1:ℝ) 1 ∧\n    IsGreatest (fixedFactor c T '' Set.Icc (-1:ℝ) 1) (bestFactor c T) ∧\n    bestFactor c T =\n      (1 + C / T) ^ (((T:ℝ) + C) / 2) * (1 - C / T) ^ (((T:ℝ) - C) / 2) ∧\n    Real.exp (C^2 / (2*T)) ≤ bestFactor c T",
+      "sha256": "b61972e3cd03e550ddf92f8d040a5410c46fa16b0d0ad49568cc6867769ca987"
+    },
+    "BanditRL.OnlineKT.kt_binary_log": {
+      "header": "theorem kt_binary_log :\n  ∀ (ε : ℝ), 0 < ε → ∀ (c : ℕ → ℝ) (T : ℕ), 1 ≤ T →\n    (∀ i < T, c i = 1 ∨ c i = -1) →\n    0 < ktWealth ε c T ∧ 0 < ε * bestFactor c T ∧\n    IsGreatest ((fun b => ε * fixedFactor c T b) '' Set.Icc (-1:ℝ) 1)\n      (ε * bestFactor c T) ∧\n    Real.log (ε * bestFactor c T) - (1/2) * Real.log T - 1 ≤ Real.log (ktWealth ε c T)",
+      "sha256": "102669157a4e90887995b9ebea6a6212a60797feabb5b337880e94066c4c4ce5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBinaryBets.lean": "80a8475baced78327c453d8f420fdf32c98c11602ef189fcbd3d9ce418cd4dae",
+    "BanditRLProof/OnlineKTExponentialLower.lean": "2a85a5941f905c9e5751710e2166305b1f9f84a127e96e5014fc2bfd7c16c232"
+  },
+  "blind_packet_sha256": "77c0f18939bb66e1c20ebdb2590c5b460143c780af211e314acc455fc3f346f8",
+  "packet_digests": [
+    "77c0f18939bb66e1c20ebdb2590c5b460143c780af211e314acc455fc3f346f8"
+  ],
+  "reviewed_statement": "def fixedFactor (c : ℕ → ℝ) (T : ℕ) (b : ℝ) : ℝ :=\n  ∏ i ∈ range T, (1 + b * c i)\n\ndef bestFactor (c : ℕ → ℝ) (T : ℕ) : ℝ :=\n  fixedFactor c T (ktPrefix c T / T)\n\ndef feasibleTarget : Prop :=\n  ∀ b : ℝ, |b| ≤ 1 ↔ ∀ z : ℝ, |z| ≤ 1 → 0 ≤ 1 + b * z\n\ndef binaryTarget : Prop :=\n  ∀ (c : ℕ → ℝ) (T : ℕ), 1 ≤ T → (∀ i < T, c i = 1 ∨ c i = -1) →\n    let C := ktPrefix c T\n    C / T ∈ Set.Icc (-1:ℝ) 1 ∧\n    IsGreatest (fixedFactor c T '' Set.Icc (-1:ℝ) 1) (bestFactor c T) ∧\n    bestFactor c T =\n      (1 + C / T) ^ (((T:ℝ) + C) / 2) * (1 - C / T) ^ (((T:ℝ) - C) / 2) ∧\n    Real.exp (C^2 / (2*T)) ≤ bestFactor c T\n\ndef logTarget : Prop :=\n  ∀ (ε : ℝ), 0 < ε → ∀ (c : ℕ → ℝ) (T : ℕ), 1 ≤ T →\n    (∀ i < T, c i = 1 ∨ c i = -1) →\n    0 < ktWealth ε c T ∧ 0 < ε * bestFactor c T ∧\n    IsGreatest ((fun b => ε * fixedFactor c T b) '' Set.Icc (-1:ℝ) 1)\n      (ε * bestFactor c T) ∧\n    Real.log (ε * bestFactor c T) - (1/2) * Real.log T - 1 ≤ Real.log (ktWealth ε c T)",
+  "correspondence": "The signed mean attains the product maximum. Multiplication by the positive initial bankroll preserves this maximum. The one-step condition includes a derived converse."
+}

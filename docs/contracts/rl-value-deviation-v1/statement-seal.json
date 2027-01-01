@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Fixed sample size on printed page 77, printed p. 77 / PDF p. 89",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=89"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Choose a stage and a state and action pair. Each draw is a successor state. Assign each possible successor a number between zero and the horizon before drawing the samples.",
+    "Read one row through a fixed scalar function."
+  ],
+  "representation": [
+    "The scalar bound controls the fixed function. Selecting the function after seeing the sample would change the event.",
+    "Apply the bounded average inequality to independent values."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.stream_expectation": {
+      "header": "theorem stream_expectation {S : ℕ} (n : ℕ) (hn : 0 < n) (y : ℕ → Fin S) (v : Fin S → ℝ) :\n    (∑ z, streamWeight y n z * v z) = (∑ i : Fin n, v (y i.val)) / n",
+      "sha256": "2db5e68485e8f4c7765679ce011e9fbad12157164762e19c4a2a9913c9ead82f"
+    },
+    "BanditRLProof.RL.TabularExploration.bounded_prefix_tail": {
+      "header": "theorem bounded_prefix_tail {S : ℕ} (n : ℕ) (hn : 0 < n) {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (ν : Measure (Fin S)) (Y : ℕ → Ω → Fin S)\n    (hm : ∀ i < n, Measurable (Y i))\n    (hi : ProbabilityTheory.iIndepFun (fun i : Fin n => Y i.val) μ)\n    (hp : ∀ i < n, μ.map (Y i) = ν)\n    (v : Fin S → ℝ) (H : ℕ) (hH : 0 < H)\n    (hv : ∀ z, v z ∈ Set.Icc 0 (H:ℝ)) (e : ℝ) (he : 0 < e) :\n    μ.real {ω | e ≤ |(∑ z, streamWeight (fun i => Y i ω) n z * v z) - ∫ z, v z ∂ν|} ≤\n      2 * Real.exp (-(2*(n:ℝ)*e^2)/(H:ℝ)^2)",
+      "sha256": "23854f97df294221b59146a17a41dc61b10772ad25aaafa1474297c98dc8de9c"
+    },
+    "BanditRLProof.RL.TabularExploration.fixed_value_budget": {
+      "header": "theorem fixed_value_budget {S A : ℕ} (H K : ℕ) (δ : ℝ) (n : ℕ) (hn : 0 < n)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    2 * Real.exp (-(2*(n:ℝ)*(valueRadius H (tabularLog S A H K δ) n)^2)/(H:ℝ)^2) ≤\n      (δ/2) / ((S:ℝ)*A*H*K)",
+      "sha256": "58f26f839c61f6c4d15b7a150624e53e671d9d11b3aa9b0d0ac5efee473b04f2"
+    },
+    "BanditRLProof.RL.TabularExploration.fixed_value_event": {
+      "header": "theorem fixed_value_event {S : ℕ} (n : ℕ) (hn : 0 < n) {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (ν : Measure (Fin S)) (Y : ℕ → Ω → Fin S)\n    (hm : ∀ i < n, Measurable (Y i))\n    (hi : ProbabilityTheory.iIndepFun (fun i : Fin n => Y i.val) μ)\n    (hp : ∀ i < n, μ.map (Y i) = ν)\n    (v : Fin S → ℝ) (H : ℕ) (hH : 0 < H)\n    (hv : ∀ z, v z ∈ Set.Icc 0 (H:ℝ)) {A K : ℕ} (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - (δ/2) / ((S:ℝ)*A*H*K) ≤ μ.real E ∧\n      ∀ ω ∈ E, |(∑ z, streamWeight (fun i => Y i ω) n z * v z) - ∫ z, v z ∂ν| ≤ valueRadius H (tabularLog S A H K δ) n",
+      "sha256": "307e6b01098958420a1b2dbf4c7b093174363844e43319a24cb68d56a244494f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ValueDeviation.lean": "eb9db6c203dc10bb66c52ac147d213c29dcbdd08c16ad9cc81600211b0c0221a"
+  },
+  "blind_packet_sha256": "90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4",
+  "packet_digests": [
+    "90395ac4f471140385d0a5cecc72262af66a1ea72b9af3d553b210deb974b7f4"
+  ],
+  "reviewed_statement": "theorem stream_expectation {S : ℕ} (n : ℕ) (hn : 0 < n) (y : ℕ → Fin S) (v : Fin S → ℝ) :\n    (∑ z, streamWeight y n z * v z) = (∑ i : Fin n, v (y i.val)) / n\n\ntheorem bounded_prefix_tail {S : ℕ} (n : ℕ) (hn : 0 < n) {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (ν : Measure (Fin S)) (Y : ℕ → Ω → Fin S)\n    (hm : ∀ i < n, Measurable (Y i))\n    (hi : ProbabilityTheory.iIndepFun (fun i : Fin n => Y i.val) μ)\n    (hp : ∀ i < n, μ.map (Y i) = ν)\n    (v : Fin S → ℝ) (H : ℕ) (hH : 0 < H)\n    (hv : ∀ z, v z ∈ Set.Icc 0 (H:ℝ)) (e : ℝ) (he : 0 < e) :\n    μ.real {ω | e ≤ |(∑ z, streamWeight (fun i => Y i ω) n z * v z) - ∫ z, v z ∂ν|} ≤\n      2 * Real.exp (-(2*(n:ℝ)*e^2)/(H:ℝ)^2)\n\ntheorem fixed_value_budget {S A : ℕ} (H K : ℕ) (δ : ℝ) (n : ℕ) (hn : 0 < n)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    2 * Real.exp (-(2*(n:ℝ)*(valueRadius H (tabularLog S A H K δ) n)^2)/(H:ℝ)^2) ≤\n      (δ/2) / ((S:ℝ)*A*H*K)\n\ntheorem fixed_value_event {S : ℕ} (n : ℕ) (hn : 0 < n) {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (ν : Measure (Fin S)) (Y : ℕ → Ω → Fin S)\n    (hm : ∀ i < n, Measurable (Y i))\n    (hi : ProbabilityTheory.iIndepFun (fun i : Fin n => Y i.val) μ)\n    (hp : ∀ i < n, μ.map (Y i) = ν)\n    (v : Fin S → ℝ) (H : ℕ) (hH : 0 < H)\n    (hv : ∀ z, v z ∈ Set.Icc 0 (H:ℝ)) {A K : ℕ} (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - (δ/2) / ((S:ℝ)*A*H*K) ≤ μ.real E ∧\n      ∀ ω ∈ E, |(∑ z, streamWeight (fun i => Y i ω) n z * v z) - ∫ z, v z ∂ν| ≤ valueRadius H (tabularLog S A H K δ) n",
+  "correspondence": "The proof inserts the displayed radius directly into the tail estimate."
+}

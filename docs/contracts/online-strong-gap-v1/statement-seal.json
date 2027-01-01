@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Strong convexity after Definition 6.3 and divergence bound (6.4), printed p. 64 / PDF p. 76",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=76"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Work on a convex set V with a positive strong convexity modulus μ in a norm p. The norm may differ from the ambient inner product norm. For equation (6.4) take V to be the interior of the generator domain.",
+    "A norm, a convex set and the strong chord bound.",
+    "The strong chord bound on a convex carrier for norm p."
+  ],
+  "representation": [
+    "Equation (6.4) uses two interior points. The proof also works on any convex carrier where the chord inequality holds and the base has an ambient derivative.",
+    "The pointwise version on a convex V includes the source instance V equal to the interior of X."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.chord_strong": {
+      "header": "theorem chord_strong {E : Type*} [AddCommGroup E] [Module ℝ E]\n    {p : E → ℝ} (hp : normLaw p) {ψ : E → ℝ} {V : Set E} {μ : ℝ} (hm : 0 < μ)\n    (hv : Convex ℝ V)\n    (hs : ∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2) :\n    StrictConvexOn ℝ V ψ",
+      "sha256": "b39b96a42828810131288adcb2dccb58e4557a700681a40fc542234bc90bc2e5"
+    },
+    "BanditRL.OnlineConvex.strong_gap": {
+      "header": "theorem strong_gap :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (ψ : E → ℝ) (V : Set E) (μ : ℝ),\n    0 < μ → Convex ℝ V →\n    (∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2) →\n    StrictConvexOn ℝ V ψ ∧\n    ∀ x ∈ V, ∀ y ∈ V, DifferentiableAt ℝ ψ y →\n      μ/2 * p (x-y)^2 ≤ divergence ψ x y",
+      "sha256": "d8914e83df04daa2ffc9f7c7661150b9acb1ca8f063205966ffda003be0c23ad"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineStrongGap.lean": "caa59367c5f1486c2b90a7e6fb4158995d7b1a1366299173f39ec7679a3b87c0"
+  },
+  "blind_packet_sha256": "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca",
+  "packet_digests": [
+    "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+  ],
+  "reviewed_statement": "def strongGapTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    {p : E → ℝ}, normLaw p → ∀ (ψ : E → ℝ) (V : Set E) (μ : ℝ),\n    0 < μ → Convex ℝ V →\n    (∀ x ∈ V, ∀ y ∈ V, ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) ≤ a * ψ x + (1-a) * ψ y - μ/2 * a * (1-a) * p (x-y)^2) →\n    StrictConvexOn ℝ V ψ ∧\n    ∀ x ∈ V, ∀ y ∈ V, DifferentiableAt ℝ ψ y →\n      μ/2 * p (x-y)^2 ≤ divergence ψ x y",
+  "correspondence": "Positive strong convexity implies strict convexity and a quantitative support bound. Interior iterates require a separate argument."
+}

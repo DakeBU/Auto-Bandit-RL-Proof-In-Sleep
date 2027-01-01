@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-BOX-RESPONSE-20261227",
+  "route": "online-learning/chapter-4/box-response",
+  "frontier_cell": "online-box-response",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Selecting actual feedback, printed p. 46 / PDF p. 58",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=58"
+  },
+  "target": "Separate the time of play from the time of support selection and construct a legal run.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineBoxResponse.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineAdaGrad.box_response_step",
+    "BanditRL.OnlineAdaGrad.box_policy_prefix",
+    "BanditRL.OnlineAdaGrad.canonical_box_legal"
+  ],
+  "source_assumptions": [
+    "A support policy may inspect the time, all earlier loss functions, the played points through the current one and the current revealed loss. It receives no future data.",
+    "The observed loss is available at the support-selection step."
+  ],
+  "representation": [
+    "A different selector is covered by the regret result whenever its realized choices are legal.",
+    "Past functions are supplied as a finite history."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the support policy and the canonical current-loss choice. Use projected scalar OSD with the existing variational characterization and Theorem 4.14. The support comparison uses the earlier linearization result at the actual comparator."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineSubgradientPolicy.canonicalPolicy",
+      "BanditRL.OnlineSubgradientDescent.currentSubgradient"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineAdaGrad.box_response_step",
+      "BanditRL.OnlineAdaGrad.box_policy_prefix",
+      "BanditRL.OnlineAdaGrad.canonical_box_legal",
+      "BanditRL.OnlineAdaGrad.boxResponse"
+    ],
+    "known_consumers": [
+      "Tests.OnlineBoxResponseCanary.zero_support",
+      "Tests.OnlineBoxResponseCanary.everywhere",
+      "Tests.OnlineBoxResponseCanary.legal_choice",
+      "Tests.OnlineBoxResponseCanary.observed_before_update",
+      "Tests.OnlineBoxResponseCanary.one_round"
+    ],
+    "planned_consumers": [
+      "Relate a single axis of any realized run to scalar projected descent."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate causality for a fixed policy from the arbitrary legal trace bound."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-box-response",
+    "blind_decoder": "Independent neutral_o reconstructed time zero, current-inclusive energies, inactive axes, strict-past decisions, the history-dependent selector, legal realized traces and the two scaling properties. Packet SHA256 values 4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e",
+    "source_reviewer": "Independent repair_source checked pp. 40 and 45–48. The scalar schedule uses the improvement below (4.4) in Theorem 4.14. Degenerate intervals, zero energy and empty horizons are allowed. Scaling factors are fixed across time.",
+    "remaining_semantic_delta": "A different selector is covered by the regret result whenever its realized choices are legal. Past functions are supplied as a finite history."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A box update has one rate and one clipping decision per axis. The proof must connect these exact decisions to scalar projected descent without imposing a common rate or replacing the observed supports.",
+    "focus_targets": [
+      "BanditRL.OnlineAdaGrad.box_response_step",
+      "BanditRL.OnlineAdaGrad.box_policy_prefix",
+      "BanditRL.OnlineAdaGrad.canonical_box_legal"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When may the policy inspect the loss?",
+    "banditrlwiki": "no-change-with-reason: Theorem 4.32 applies to all legal subgradient choices on the actual clipped path. The sharper rate in Theorem 4.14 supplies the square root of two. Scale invariance holds for positive per-axis factors fixed over time.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "No choice is made using the comparator or future losses.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineBoxResponse",
+      "python -B -m unittest tools.test_book_registry",
+      "Can changing today's loss change today's decision?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineBoxResponse.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-box-response:4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+      ],
+      "expected_information_gain": "Separate the time of play from the time of support selection and construct a legal run.",
+      "shared_verified_context_digest": "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The clipping result ensures that the chooser always sees a feasible point.",
+      "selection_reason": "Separate causality for a fixed policy from the arbitrary legal trace bound."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Selecting actual feedback",
+        "The subdifferentiability assumption",
+        "Two ingredients for AdaGrad"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineAdaGrad.box_response_step",
+        "BanditRL.OnlineAdaGrad.box_policy_prefix",
+        "BanditRL.OnlineAdaGrad.canonical_box_legal"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

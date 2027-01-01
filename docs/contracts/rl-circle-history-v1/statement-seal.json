@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument on the probability of a sign history, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A fixed deterministic rule A chooses angles from the signs already observed. Store the most recent sign first. Given parameter θ, write p(h) for the probability of the finite history h and qᵦ(h) for the conditional probability of the next sign b.",
+    "Strict positivity uses m > 0. The algebraic split and normalization have no such premise."
+  ],
+  "representation": [
+    "The calculation gives a finite probability distribution for each length. The observed signs need not be independent.",
+    "The newest bit is at the head of the list."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.AngularLower.angular_mass_pos": {
+      "header": "theorem angular_mass_pos {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) : 0 < angularMass A θ h",
+      "sha256": "cc6667cd603299b0505b6963cd7f55616de3f468e34e0bfffb5cc56259ccb1fb"
+    },
+    "BanditRLProof.RL.AngularLower.angular_mass_split": {
+      "header": "theorem angular_mass_split {m : ℕ} (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) :\n    angularMass A θ (false :: h) + angularMass A θ (true :: h) = angularMass A θ h",
+      "sha256": "b411da9d5cd38b1e9bbb7e05210ff75c2e8532ebcbb6f045f656e6b1d30763f0"
+    },
+    "BanditRLProof.RL.AngularLower.angular_mass_one": {
+      "header": "theorem angular_mass_one {m : ℕ} (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (t : ℕ) :\n    ∑ h : List.Vector Bool t, angularMass A θ h.toList = 1",
+      "sha256": "00daeceb63870cc1407a297c2621e843b4c5c2912565881d070910362cbe3465"
+    },
+    "BanditRLProof.RL.AngularLower.angular_distribution": {
+      "header": "theorem angular_distribution {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (t : ℕ) :\n    BanditRLProof.Exp3.FiniteActionDistribution (univ : Finset (List.Vector Bool t))\n      (fun h => angularMass A θ h.toList)",
+      "sha256": "dfaa28624914f2f422414e7105a6608f137408c86ce11b7e31cd089480c48d28"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/CircleHistory.lean": "8e53018a4e6f5aa1bca3aadf1cb6032e7bb9b3b9419d8bbbe5b67b7429675122"
+  },
+  "blind_packet_sha256": "d02028f28e4a6b594f389f36fda43194129724cac7a8ab52fc773630f38f4cf5",
+  "packet_digests": [
+    "d02028f28e4a6b594f389f36fda43194129724cac7a8ab52fc773630f38f4cf5"
+  ],
+  "reviewed_statement": "theorem angular_mass_pos {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) : 0 < angularMass A θ h\n\ntheorem angular_mass_split {m : ℕ} (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (h : List Bool) :\n    angularMass A θ (false :: h) + angularMass A θ (true :: h) = angularMass A θ h\n\ntheorem angular_mass_one {m : ℕ} (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (t : ℕ) :\n    ∑ h : List.Vector Bool t, angularMass A θ h.toList = 1\n\ntheorem angular_distribution {m : ℕ} (hm : 0 < m) (A : List Bool → Fin m → ℝ)\n    (θ : Fin m → ℝ) (t : ℕ) :\n    BanditRLProof.Exp3.FiniteActionDistribution (univ : Finset (List.Vector Bool t))\n      (fun h => angularMass A θ h.toList)",
+  "correspondence": "This supplies finite path probabilities for the angular model."
+}

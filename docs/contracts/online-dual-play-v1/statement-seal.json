@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 5.2, one direction in the dual space, printed p. 59 / PDF p. 71",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=71"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A deterministic player A reads t earlier continuous linear functionals and chooses a point xₜ in a real normed space E. Fix one functional φ. A scalar history G becomes the history of multiples Gᵢφ. Write Cₙ for scalar regret and Rₙ for the original regret. Each subtracts the loss at a fixed comparator from the loss of the player over n rounds.",
+    "Only the exact norm transfer assumes a unit functional."
+  ],
+  "representation": [
+    "The cost identity allows any functional. To transfer a gradient budget exactly, the functional must have norm one or the coefficient must vanish.",
+    "An action can depend on any earlier functional. Indices in Fin t exclude the present observation."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.dual_scalar_play": {
+      "header": "theorem dual_scalar_play {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (φ : E →L[ℝ] ℝ) (G : ℕ → ℝ) (t : ℕ) :\n    linearRun (dualScalar A φ) G t = φ (dualPlay A (fun i => G i • φ) t)",
+      "sha256": "9b9333124988a1a9ee82e88a5ab2acdd67b13538da3758c03cb7b222b6cbf095"
+    },
+    "BanditRL.OnlineLower.dual_scalar_cost": {
+      "header": "theorem dual_scalar_cost {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (φ : E →L[ℝ] ℝ) (G : ℕ → ℝ) (y : E) (n : ℕ) :\n    linearCost (dualScalar A φ) G (φ y) n =\n      comparatorRegret (fun t x => (G t • φ) x) (dualPlay A (fun i => G i • φ)) y n",
+      "sha256": "e0af10eefdc0540ffee9b5a19626398153feba535ad205aff6c3b61f5e39306f"
+    },
+    "BanditRL.OnlineLower.dual_scalar_norm": {
+      "header": "theorem dual_scalar_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (φ : E →L[ℝ] ℝ) (hφ : ‖φ‖ = 1) (G : ℕ → ℝ) (L : ℝ)\n    (n : ℕ) (hG : ∀ t < n, ‖G t‖ = L) :\n    ∀ t < n, ‖G t • φ‖ = L",
+      "sha256": "a6167ce4bb0b65ef0e0556187f6b7c77c138173c75e1c331fd0fc164ec757eac"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualPlay.lean": "a1a4fed57e19f9268832259239a1c110a52605db862e39fab3b5c7c76508a27b"
+  },
+  "blind_packet_sha256": "5150ac5d19278089e0ef19eaf9778e755b6fb759613202c80a02a7b1e16833ec",
+  "packet_digests": [
+    "5150ac5d19278089e0ef19eaf9778e755b6fb759613202c80a02a7b1e16833ec"
+  ],
+  "reviewed_statement": "theorem dual_scalar_play {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (φ : E →L[ℝ] ℝ) (G : ℕ → ℝ) (t : ℕ) :\n    linearRun (dualScalar A φ) G t = φ (dualPlay A (fun i => G i • φ) t)\n\ntheorem dual_scalar_cost {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A : (t : ℕ) → (Fin t → (E →L[ℝ] ℝ)) → E) (φ : E →L[ℝ] ℝ) (G : ℕ → ℝ) (y : E) (n : ℕ) :\n    linearCost (dualScalar A φ) G (φ y) n =\n      comparatorRegret (fun t x => (G t • φ) x) (dualPlay A (fun i => G i • φ)) y n\n\ntheorem dual_scalar_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (φ : E →L[ℝ] ℝ) (hφ : ‖φ‖ = 1) (G : ℕ → ℝ) (L : ℝ)\n    (n : ℕ) (hG : ∀ t < n, ‖G t‖ = L) :\n    ∀ t < n, ‖G t • φ‖ = L",
+  "correspondence": "The change of variables is a derived identity used to solve Problem 5.2."
+}

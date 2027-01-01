@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Propositions 8.3 and 8.4, the row vector, printed p. 97 / PDF p. 109",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=109"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A probability distribution on state-action pairs and a measurable feature map into real Euclidean space. Every feature has norm at most one.",
+    "Real feature and weight vectors.",
+    "Measurable features of norm at most one and a probability measure on pairs.",
+    "Every feature norm is at most one."
+  ],
+  "representation": [
+    "The calculation works for any probability law on pairs. The Q rank applications select the distributions reached by the roll-in policies.",
+    "Use the Euclidean structure for the norm and the coordinate function of a vector for the existing chapter 3 table."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.table_inner": {
+      "header": "theorem table_inner {S A : Type*} {d : ℕ}\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (u : EuclideanSpace ℝ (Fin d)) (x : S × A) :\n    table (fun y => (φ y).ofLp) u.ofLp x = ⟪u,φ x⟫",
+      "sha256": "04bc9570edc8cde914d5943b77f51b13263df28f248c3d9f11d30530a59c183e"
+    },
+    "BanditRLProof.RL.BellmanRank.feature_means": {
+      "header": "theorem feature_means :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] {d : ℕ}\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (φ : S × A → EuclideanSpace ℝ (Fin d)),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) →\n    Integrable φ ν ∧ ‖∫ x, φ x ∂ν‖ ≤ 1 ∧\n    ∀ u : EuclideanSpace ℝ (Fin d),\n      (∫ x, table (fun y => (φ y).ofLp) u.ofLp x ∂ν) = ⟪∫ x, φ x ∂ν,u⟫",
+      "sha256": "33a85121f49f4e090278c0ca5c8f7e98be973c2ab319acf7973152ecdc53aaff"
+    },
+    "BanditRLProof.RL.BellmanRank.table_size": {
+      "header": "theorem table_size {S A : Type*} {d : ℕ}\n    (φ : S × A → EuclideanSpace ℝ (Fin d)) (hb : ∀ x, ‖φ x‖ ≤ 1)\n    (u : EuclideanSpace ℝ (Fin d)) (x : S × A) :\n    |table (fun y => (φ y).ofLp) u.ofLp x| ≤ ‖u‖",
+      "sha256": "39299753c3bd6ed87f201067ba47399a6a94c90f611b9da868b1cc6e12a6e5f0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FeatureMeans.lean": "650547c00107560c2d573f8411e4102b77057f747bbf41d9b5af72126111b467"
+  },
+  "blind_packet_sha256": "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a",
+  "packet_digests": [
+    "72d26e5b9a759e9af498bfdf0a267aa05e66f063eaf978871773736a33f66b0a"
+  ],
+  "reviewed_statement": "def featureTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] {d : ℕ}\n    (ν : Measure (S × A)) [IsProbabilityMeasure ν] (φ : S × A → EuclideanSpace ℝ (Fin d)),\n    Measurable φ → (∀ x, ‖φ x‖ ≤ 1) →\n    Integrable φ ν ∧ ‖∫ x, φ x ∂ν‖ ≤ 1 ∧\n    ∀ u : EuclideanSpace ℝ (Fin d),\n      (∫ x, table (fun y => (φ y).ofLp) u.ofLp x ∂ν) = ⟪∫ x, φ x ∂ν,u⟫",
+  "correspondence": "Shared integration step from the proofs of both propositions."
+}

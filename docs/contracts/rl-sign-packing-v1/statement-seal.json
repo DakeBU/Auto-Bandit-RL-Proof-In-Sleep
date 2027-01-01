@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B.1, nearly orthogonal directions, printed p. 201 / PDF p. 213",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=213"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The moment sum ranges over every Boolean word at fixed dimension and any real tilt.",
+    "Extension assumes a positive tolerance and a strict exponential count bound. For packing require positive dimension, tolerance at most one sixth and the nonstrict size bound."
+  ],
+  "representation": [
+    "Use unnormalized signed inner products before dividing by the dimension.",
+    "Index directions by a finite initial segment. Only distinct indices are constrained."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.overlap_moment": {
+      "header": "theorem overlap_moment :\n  ∀ (d : ℕ) (u : Fin d → Bool) (t : ℝ),\n    (∑ v : Fin d → Bool, Real.exp (t * overlap u v)) ≤\n      2^d * Real.exp (d * t^2 / 2)",
+      "sha256": "24f282365dd5994225e7c7129be382195e068ca8bd293d6c2a8145d742851eab"
+    },
+    "BanditRLProof.LinearTree.extend_words": {
+      "header": "theorem extend_words :\n  ∀ (d n : ℕ) (ρ : ℝ), 0 < ρ → 2 * (n:ℝ) < Real.exp (d * ρ^2 / 2) →\n    ∀ (U : Fin n → Fin d → Bool), ∃ v : Fin d → Bool,\n      ∀ i, |overlap (U i) v| ≤ d * ρ",
+      "sha256": "61578b742dd81ca9e512b3b1a4a635f59fdb8307b1bdeccabf90a7066b0347e2"
+    },
+    "BanditRLProof.LinearTree.direction_dot": {
+      "header": "theorem direction_dot {d : ℕ} (u v : Fin d → Bool) :\n    direction u ⬝ᵥ direction v = overlap u v / d",
+      "sha256": "5cc00aaa37be523785e53b0df0b46853911b494b415a33be2c1c4568bcc72fff"
+    },
+    "BanditRLProof.LinearTree.normalized": {
+      "header": "theorem normalized {d : ℕ} (hd : 0 < d) (u : Fin d → Bool) :\n    direction u ⬝ᵥ direction u = 1",
+      "sha256": "43fa78c9e9c980131fc998346d8886be5a7813c482162369dea7650e7f39379c"
+    },
+    "BanditRLProof.LinearTree.separated_words": {
+      "header": "theorem separated_words :\n  ∀ (d N : ℕ) (ρ : ℝ), 0 < d → 0 < ρ → ρ ≤ 1/6 →\n    2 * (N:ℝ) ≤ Real.exp (d * ρ^2 / 2) →\n    ∃ U : Fin N → Fin d → Bool, separated ρ (fun i => direction (U i))",
+      "sha256": "ce6f426c71f888b512d2248c9f1f3d16a332fac08a34f35ab87d15e4ed92b519"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/SignPacking.lean": "e0f75057c00fbb7dbe65a3fdd42345b7b4b004702249f6bd6e12146958f61f3a"
+  },
+  "blind_packet_sha256": "d71f012022370f3fe58b312d338049b712532ff228f6ec06517584cf2dd9e662",
+  "packet_digests": [
+    "d71f012022370f3fe58b312d338049b712532ff228f6ec06517584cf2dd9e662"
+  ],
+  "reviewed_statement": "def signBit (b : Bool) : ℝ := if b then 1 else -1\n\ndef overlap {d : ℕ} (u v : Fin d → Bool) :=\n  ∑ i, signBit (u i) * signBit (v i)\n\ndef direction {d : ℕ} (u : Fin d → Bool) (i : Fin d) :=\n  signBit (u i) / Real.sqrt d\n\ndef momentTarget : Prop :=\n  ∀ (d : ℕ) (u : Fin d → Bool) (t : ℝ),\n    (∑ v : Fin d → Bool, Real.exp (t * overlap u v)) ≤\n      2^d * Real.exp (d * t^2 / 2)\n\ndef extendTarget : Prop :=\n  ∀ (d n : ℕ) (ρ : ℝ), 0 < ρ → 2 * (n:ℝ) < Real.exp (d * ρ^2 / 2) →\n    ∀ (U : Fin n → Fin d → Bool), ∃ v : Fin d → Bool,\n      ∀ i, |overlap (U i) v| ≤ d * ρ\n\ndef packingTarget : Prop :=\n  ∀ (d N : ℕ) (ρ : ℝ), 0 < d → 0 < ρ → ρ ≤ 1/6 →\n    2 * (N:ℝ) ≤ Real.exp (d * ρ^2 / 2) →\n    ∃ U : Fin N → Fin d → Bool, separated ρ (fun i => direction (U i))",
+  "correspondence": "Finite existence at an explicit size on page 201. No efficient construction or policy guarantee follows from this result alone."
+}

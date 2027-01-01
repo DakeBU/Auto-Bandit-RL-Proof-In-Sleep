@@ -62,6 +62,47 @@ class SourceDeclarationBoundaryTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in after[0].items() if k != "statement"},
                          {k: v for k, v in before[0].items() if k != "statement"})
 
+    def test_noncomputable_section_does_not_consume_enclosing_namespace(self):
+        self.file.write_text(
+            "namespace Example.Outer\nnoncomputable section\n"
+            "def first : Nat := 0\nend\n"
+            "def second : Nat := first\nnamespace Box\n"
+            "section\nend\ntheorem Has.add : True := by trivial\n"
+            "end Box\nend Example.Outer\ndef last : Nat := 1\n", encoding="utf-8"
+        )
+        names = [d["full_name"] for d in site.scan_module(self.file)["declarations"]]
+        self.assertEqual(names, ["Example.Outer.first", "Example.Outer.second",
+                                 "Example.Outer.Box.Has.add", "last"])
+
+    def test_interval_witness_links_resolve_to_full_names(self):
+        path = Path(site.__file__).resolve().parents[2] / "BanditRLProof/OnlineKTWitnessInterval.lean"
+        with patch.object(site, "ROOT", path.parents[1]):
+            declarations = site.scan_module(path)["declarations"]
+        names = {d["full_name"] for d in declarations}
+        aliases = site.legacy_graph_links()
+        self.assertEqual(len(aliases), 19)
+        self.assertEqual(len(set(aliases.values())), 19)
+        self.assertIn("BanditRL.OnlineKT.ScalarWitness.Box.Has.add", names)
+        for old, full in aliases.items():
+            self.assertIn(full.removeprefix("declaration:"), names)
+            self.assertNotIn(old.removeprefix("declaration:"), names)
+
+    def test_anonymous_local_instance_preserves_the_proposition(self):
+        lines = [
+            "theorem policy (x : X) :",
+            "    letI := markov x",
+            "    letI := measurable x",
+            "    value x = 1 := by",
+            "  exact proof x",
+        ]
+        self.assertEqual(
+            site.compact_statement(lines, 0),
+            "theorem policy (x : X) : letI := markov x letI := measurable x value x = 1",
+        )
+        inline = "theorem policy : letI := markov x; value x = 1"
+        self.assertEqual(site.compact_statement([inline + " := by exact proof x"], 0), inline)
+        self.assertEqual(site.compact_statement(["def outletI := 1"], 0), "def outletI")
+
     def test_stale_file_and_block_pins_fail_closed(self):
         for key in ("file_sha256", "block_LF_sha256"):
             with self.subTest(key=key):
@@ -147,7 +188,9 @@ class SourceDeclarationBoundaryTests(unittest.TestCase):
         self.assertEqual(next(n for n in shard["nodes"] if n["id"] == node["id"])["statement"], header)
 
     def test_oversized_graph_branch_defers_and_checks_exact_statements(self):
-        header = "theorem large :\n    /- " + "context " * 850 + "-/\n    let x := 2\n    x = 2"
+        # Indexed edges and removal of redundant search text shrink the shard.
+        # Keep the exact statements alone below the cap, with the full branch above it.
+        header = "theorem large :\n    /- " + "context " * 965 + "-/\n    let x := 2\n    x = 2"
         self.file.write_text(header + " := by rfl\n", encoding="utf-8")
         module = site.scan_module(self.file, [])
         original = module["declarations"][0]
@@ -177,7 +220,8 @@ class SourceDeclarationBoundaryTests(unittest.TestCase):
         self.assertEqual(len(sidecars), 1)
         self.assertTrue(all(p.stat().st_size <= 1_200_000 for p in shards + sidecars))
         payload = json.loads(sidecars[0].read_text(encoding="utf-8"))
-        self.assertEqual(payload["statements"]["declaration:Example.large0"], header)
+        self.assertEqual(payload["statements"],
+                         {f"declaration:Example.large{i}": header for i in range(150)})
         self.assertEqual(site_check.check_graph_exact_statement_payloads(output, shards), [])
         original_text = sidecars[0].read_text(encoding="utf-8")
         for replacement in ({"schema_version": 1, "statements": {}},

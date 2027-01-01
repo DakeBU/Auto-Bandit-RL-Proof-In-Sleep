@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Linear weighting in Example 4.12, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A fixed nonempty finite training set, a nonempty closed convex set in a finite-dimensional real inner product space, and deterministic steps and support choices. At each round the learner draws a uniform training index independently with replacement.",
+    "Use the full weighted loss with a positive common pre-weight modulus."
+  ],
+  "representation": [
+    "Each schedule trains its own trajectory. This comparison concerns the guarantees and gives no ordering of the realized losses.",
+    "The formal step at index s acts on a sample scaled by s plus one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.linear_expected": {
+      "header": "theorem linear_expected {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f indexWeight (fun t => 2 / (μ * ((t:ℝ)+1) * ((t:ℝ)+2))) x₁ p T u ≤\n      2 * G^2 / (μ * ((T:ℝ)+1))",
+      "sha256": "156a7a6965b8d8fbef676d4413817e9ccaf90d4d9ecc448443adefd7c25d7ba8"
+    },
+    "BanditRL.OnlineTraining.projected_rates": {
+      "header": "theorem projected_rates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f (fun _ => 1) (fun t => 1 / (μ * ((t:ℝ)+1))) x₁ canonicalPolicy T u ≤\n        G^2 * (1 + Real.log T) / (2*μ*T) ∧\n    projectedGap V f indexWeight (fun t => 2 / (μ * ((t:ℝ)+1) * ((t:ℝ)+2))) x₁ canonicalPolicy T u ≤\n      2 * G^2 / (μ * ((T:ℝ)+1))",
+      "sha256": "b86f73c2b9b4fa72756ef8f1da8abf50c810590ed230446586d9b56195caa398"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProjectedRates.lean": "83329cdb70cb5d939befc1a3b680e4a1c1334460df646d98cda9e513f8803d9c"
+  },
+  "blind_packet_sha256": "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f",
+  "packet_digests": [
+    "b1466af5b87cb025df53e30347098bb7ee53a82bb7750ac04501a2607103bb6f"
+  ],
+  "reviewed_statement": "theorem linear_expected {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (p : SupportPolicy (E := E)) (hp : OracleLaw V p)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f indexWeight (fun t => 2 / (μ * ((t:ℝ)+1) * ((t:ℝ)+2))) x₁ p T u ≤\n      2 * G^2 / (μ * ((T:ℝ)+1))\n\ntheorem projected_rates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (V : Domain (E := E)) {N T : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) (ht : 0 < T)\n    (μ : ℝ) (hm : 0 < μ) (hc : ∀ i, curvature (fun x => (f x i : EReal)) V.carrier μ)\n    (G : ℝ) (hb : ∀ i, ∀ x ∈ V.carrier,\n      ∀ g ∈ SourceSubdifferential (fun z => (f z i : EReal)) x, ‖g‖ ≤ G)\n    (x₁ : E) (hx : x₁ ∈ V.carrier) (u : E) (hu : u ∈ V.carrier) :\n    projectedGap V f (fun _ => 1) (fun t => 1 / (μ * ((t:ℝ)+1))) x₁ canonicalPolicy T u ≤\n        G^2 * (1 + Real.log T) / (2*μ*T) ∧\n    projectedGap V f indexWeight (fun t => 2 / (μ * ((t:ℝ)+1) * ((t:ℝ)+2))) x₁ canonicalPolicy T u ≤\n      2 * G^2 / (μ * ((T:ℝ)+1))",
+  "correspondence": "No last-iterate, population or lower bound is part of this result."
+}

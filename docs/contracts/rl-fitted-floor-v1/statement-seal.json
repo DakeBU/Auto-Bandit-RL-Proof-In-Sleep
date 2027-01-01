@@ -1,0 +1,71 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A sufficient finite-space repair for Lemma 4.4 and Theorem 4.3, printed p. 55 / PDF p. 67",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=67"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite state and action spaces with a nonempty action set, measurable singletons, a Markov transition kernel, discount strictly between zero and one and deterministic rewards in the unit interval.",
+    "Replace the printed coverage condition by a fixed C at least one with logging mass at least its reciprocal at every pair. A bounded initial table suffices for the deterministic comparison.",
+    "Independent rows from one batch, finite nonempty bounded class fixed before sampling, and positive sample size for the statistical result."
+  ],
+  "representation": [
+    "A separate sufficient repair. The same numerical C from discounted occupancy need not work. The floor forces C to be at least the number of pairs.",
+    "Use the original history-policy optimum and initial distribution. The deterministic stationary evaluation is identified with history evaluation for every returned rule.",
+    "The same event covers every initial class member, every stopping index, and every finite sequence of empirical minimizing choices. There is no post-stop constraint."
+  ],
+  "signatures": {
+    "BanditRLProof.DiscountedRL.FittedFloor.bridge": {
+      "header": "theorem bridge :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ),\n    0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → ∀ f : S → A,\n      historyV P (fixedRule f) r γ =\n        stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ",
+      "sha256": "6961ffe305680d0063e4f332398b560c25de976d674ca8614f6018b0ce4e2397"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.atom_loss": {
+      "header": "theorem atom_loss {X : Type*} [MeasurableSpace X] [Fintype X]\n    [MeasurableSingletonClass X] (ν : Measure X) [IsProbabilityMeasure ν] {C : ℝ}\n    (hc : 0 ≤ C) (floor : ∀ x, 1 ≤ C * ν.real {x}) (u : X → ℝ) (x : X) :\n    |u x| ≤ Real.sqrt C * Real.sqrt (∫ y, u y ^ 2 ∂ν)",
+      "sha256": "4793f4027da14a7958a699a74040ebd70f1e48c8e206a1619e6537bf539b3fb2"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.constant_cost": {
+      "header": "theorem constant_cost {X : Type*} [MeasurableSpace X] [Fintype X]\n    [MeasurableSingletonClass X] (ν : Measure X) [IsProbabilityMeasure ν] {C : ℝ}\n    (floor : ∀ x, 1 ≤ C * ν.real {x}) : (Fintype.card X : ℝ) ≤ C",
+      "sha256": "96e0b577037d3bcb343c7282e697e8d4ed39cc69464820a9f570028e0d116e55"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.norm_residual": {
+      "header": "theorem norm_residual (ν : Measure (S × A)) [IsProbabilityMeasure ν] {C : ℝ}\n    (hc : 0 ≤ C) (floor : ∀ x, 1 ≤ C * ν.real {x})\n    (g f : S × A → ℝ) :\n    ‖f - backup P r γ g‖ ≤ Real.sqrt C * Real.sqrt (error P r γ ν g f)",
+      "sha256": "1bb1f3890eae946e4a13bee9df1d96ff0fd262473e0e0931d11dc82e46a9e1f0"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.initial_gap": {
+      "header": "theorem initial_gap (hγ : 0 < γ) (hlt : γ < 1) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (q : S × A → ℝ) (hq : ∀ x, q x ∈ Set.Icc 0 ((1-γ)⁻¹)) :\n    ‖q - topQ P r γ‖ ≤ (1-γ)⁻¹",
+      "sha256": "0f339305eeeec400d6ffa6a153ab4c1a81f9473734827e4899133036ea2250d7"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.noisy_sweep": {
+      "header": "theorem noisy_sweep (hγ : 0 < γ) (hlt : γ < 1) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (q : ℕ → S × A → ℝ) (K : ℕ) (b : ℝ) (hb : 0 ≤ b)\n    (hq : ∀ x, q 0 x ∈ Set.Icc 0 ((1-γ)⁻¹))\n    (h : ∀ t < K, ‖q (t+1) - backup P r γ (q t)‖ ≤ b) :\n    ‖q K - topQ P r γ‖ ≤ b/(1-γ) + γ^K * (1-γ)⁻¹",
+      "sha256": "fcd224d6166874861cbb18b74b3e4ad5db41720385bfa428f46caf7a08ac7372"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.integrated_loss": {
+      "header": "theorem integrated_loss (hγ : 0 < γ) (hlt : γ < 1) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (μ : Measure S) [IsProbabilityMeasure μ] (q : S × A → ℝ) (f : S → A) (hf : greedyFor q f) :\n    (∫ s, topV P r γ s ∂μ) - (∫ s, historyV P (fixedRule f) r γ s ∂μ) ≤\n      2 * ‖q - topQ P r γ‖ / (1-γ)",
+      "sha256": "402f323b8124b83891d904049c0a103cda3cd43511913b53e5664da452671899"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.policy_bound": {
+      "header": "theorem policy_bound :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] (ν : Measure (S × A)) [IsProbabilityMeasure ν]\n    (C : ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) →\n    1 ≤ C → (∀ x, 1 ≤ C * ν.real {x}) →\n    ∀ (q : ℕ → S × A → ℝ) (K : ℕ) (ε : ℝ), 0 ≤ ε →\n      (∀ x, q 0 x ∈ Set.Icc 0 ((1-γ)⁻¹)) →\n      (∀ t < K, Real.sqrt (error P r γ ν (q t) (q (t+1))) ≤ ε) →\n      ∀ f, greedyFor (q K) f →\n        (∫ s, topV P r γ s ∂μ) - (∫ s, historyV P (fixedRule f) r γ s ∂μ) ≤\n          2 * Real.sqrt C * ε / (1-γ)^2 + 2 * γ^K * (1-γ)⁻¹ / (1-γ)",
+      "sha256": "87767656a37909a33e79010189c19a62a26453349d9561597b978b759ac1e8ad"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.split_cost": {
+      "header": "theorem split_cost {C : ℝ} (hc : 0 ≤ C) (a b : ℝ) :\n    Real.sqrt C * Real.sqrt (a+b) ≤ Real.sqrt (C*a) + Real.sqrt (C*b)",
+      "sha256": "1ab50ccc71e292ac507ce5e48f80f70928711293f40d6589e8812c50d38ee4dc"
+    },
+    "BanditRLProof.DiscountedRL.FittedFloor.learned": {
+      "header": "theorem learned :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] (ν : Measure (S × A)) [IsProbabilityMeasure ν]\n    (C : ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) →\n    1 ≤ C → (∀ x, 1 ≤ C * ν.real {x}) →\n    ∀ (F : Finset (S × A → ℝ)) (n : ℕ) (δ : ℝ), F.Nonempty →\n      (∀ g ∈ F, ∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) → 0 < n → 0 < δ → δ < 1 →\n      ∃ G : Set (Fin n → (S × A) × S), MeasurableSet G ∧ 1-δ ≤ (dataset P ν n).real G ∧\n        ∀ D ∈ G, ∀ (q : ℕ → S × A → ℝ) (K : ℕ), q 0 ∈ F →\n          (∀ t < K, q (t+1) ∈ F ∧ ∀ u ∈ F,\n            empirical γ (logged r D) (q t) (q (t+1)) ≤ empirical γ (logged r D) (q t) u) →\n          ∀ f, greedyFor (q K) f →\n            (∫ s, topV P r γ s ∂μ) - (∫ s, historyV P (fixedRule f) r γ s ∂μ) ≤\n              2 / (1-γ)^2 *\n                (Real.sqrt (20*C*((1-γ)⁻¹)^2 * Real.log (2*(F.card:ℝ)^2/δ) / n) +\n                 Real.sqrt (3*C*inherent P r γ ν F)) +\n              2 * γ^K * (1-γ)⁻¹ / (1-γ)",
+      "sha256": "8137322f8131c15a6a14e0ef0f5b5aad785b084f892e4d190c28e936a46c9aa8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FittedFloor.lean": "ccbce5758f122f6afa9ed165eb846368c225bcd98be81bcddfb8f1c989a98256"
+  },
+  "blind_packet_sha256": "ba2feb2fcc703fa05c4d0cad71691ec6f10a541dae6168b1c4c7f5e78ad3a9b9",
+  "packet_digests": [
+    "ba2feb2fcc703fa05c4d0cad71691ec6f10a541dae6168b1c4c7f5e78ad3a9b9"
+  ],
+  "reviewed_statement": "def bridgeTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ),\n    0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) → ∀ f : S → A,\n      historyV P (fixedRule f) r γ =\n        stateValue P (Kernel.deterministic f (measurable_of_countable f)) r γ\n\ndef floorTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] (ν : Measure (S × A)) [IsProbabilityMeasure ν]\n    (C : ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) →\n    1 ≤ C → (∀ x, 1 ≤ C * ν.real {x}) →\n    ∀ (q : ℕ → S × A → ℝ) (K : ℕ) (ε : ℝ), 0 ≤ ε →\n      (∀ x, q 0 x ∈ Set.Icc 0 ((1-γ)⁻¹)) →\n      (∀ t < K, Real.sqrt (error P r γ ν (q t) (q (t+1))) ≤ ε) →\n      ∀ f, greedyFor (q K) f →\n        (∫ s, topV P r γ s ∂μ) - (∫ s, historyV P (fixedRule f) r γ s ∂μ) ≤\n          2 * Real.sqrt C * ε / (1-γ)^2 + 2 * γ^K * (1-γ)⁻¹ / (1-γ)\n\ndef learningTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [Nonempty A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (r : S × A → ℝ) (γ : ℝ)\n    (μ : Measure S) [IsProbabilityMeasure μ] (ν : Measure (S × A)) [IsProbabilityMeasure ν]\n    (C : ℝ), 0 < γ → γ < 1 → (∀ x, r x ∈ Set.Icc 0 1) →\n    1 ≤ C → (∀ x, 1 ≤ C * ν.real {x}) →\n    ∀ (F : Finset (S × A → ℝ)) (n : ℕ) (δ : ℝ), F.Nonempty →\n      (∀ g ∈ F, ∀ x, g x ∈ Set.Icc 0 ((1-γ)⁻¹)) → 0 < n → 0 < δ → δ < 1 →\n      ∃ G : Set (Fin n → (S × A) × S), MeasurableSet G ∧ 1-δ ≤ (dataset P ν n).real G ∧\n        ∀ D ∈ G, ∀ (q : ℕ → S × A → ℝ) (K : ℕ), q 0 ∈ F →\n          (∀ t < K, q (t+1) ∈ F ∧ ∀ u ∈ F,\n            empirical γ (logged r D) (q t) (q (t+1)) ≤ empirical γ (logged r D) (q t) u) →\n          ∀ f, greedyFor (q K) f →\n            (∫ s, topV P r γ s ∂μ) - (∫ s, historyV P (fixedRule f) r γ s ∂μ) ≤\n              2 / (1-γ)^2 *\n                (Real.sqrt (20*C*((1-γ)⁻¹)^2 * Real.log (2*(F.card:ℝ)^2/δ) / n) +\n                 Real.sqrt (3*C*inherent P r γ ν F)) +\n              2 * γ^K * (1-γ)⁻¹ / (1-γ)",
+  "correspondence": "A stronger coverage assumption gives a valid finite-space repair. It leaves the printed bounds refuted under the original assumptions. The regression constants are unchanged."
+}

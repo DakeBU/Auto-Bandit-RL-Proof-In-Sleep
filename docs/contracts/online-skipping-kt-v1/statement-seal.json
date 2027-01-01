@@ -1,0 +1,51 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.8, scalar update and bound before Algorithm 13.5, and Problem 13.4, printed p. 222 / PDF p. 234",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=234"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Scalar linear losses with absolute gradients bounded by a positive scale and positive starting wealth. Any real comparator.",
+    "Problem 13.4 uses unit scale."
+  ],
+  "representation": [
+    "The clock counts nonzero gradients strictly before the play. Zero-based time allows empty histories. The regret estimate requires positive capital and scale.",
+    "The exercise puts one inside the numerator of the log ratio. For positive count impose initial capital at most one plus the absolute comparator times the count. Zero count is allowed.",
+    "The real-domain condition is explicit. The proof supplies a uniform factor of three on that domain. The separate negative radicand example is independent of the bound."
+  ],
+  "signatures": {
+    "BanditRL.OnlineKT.skip_update": {
+      "header": "theorem skip_update (T : ℕ) :\n    skipPlay ε L g T =\n      -(∑ t ∈ range T, g t) / (((ticks g T : ℝ) + 1) * L) *\n        (ε - ∑ t ∈ range T, g t / L * skipPlay ε L g t)",
+      "sha256": "f8213247d2764f3b83e12067581da86cd69579cddf421e6e3e09ebd9b1de779a"
+    },
+    "BanditRL.OnlineKT.skip_regret_eq": {
+      "header": "theorem skip_regret_eq (T : ℕ) (u : ℝ) :\n    (∑ t ∈ range T, g t * (skipPlay ε L g t - u)) =\n      ∑ j ∈ range (ticks g T), tape g T j * (ktPredict ε L (tape g T) j - u)",
+      "sha256": "e5524a427a286660174f954ca7979e6311d3a2b7c57405877c40c973511d0b41"
+    },
+    "BanditRL.OnlineKT.skip_regret": {
+      "header": "theorem skip_regret (hε : 0 < ε) (hL : 0 < L) (hb : ∀ t < T, |g t| ≤ L) (u : ℝ) :\n    (∑ t ∈ range T, g t * (skipPlay ε L g t - u)) ≤\n      |u| * L * Real.sqrt (2 * (ticks g T : ℝ) *\n        Real.log (1 + Real.exp 1 * |u| * (ticks g T : ℝ) / ε)) + ε * L",
+      "sha256": "fa2bf9a5721ee8f465559bed1d57a01dc8440e246ad8caad33a551e4276fe154"
+    },
+    "BanditRL.OnlineKT.unit_domain": {
+      "header": "theorem unit_domain :\n    ∃ (ε u : ℝ) (g : ℕ → ℝ) (T : ℕ), 0 < ε ∧ (∀ t < T, |g t| ≤ 1) ∧\n      (ticks g T : ℝ) * Real.log ((1 + |u| * (ticks g T : ℝ)) / ε) < 0",
+      "sha256": "f7333ca2d3592963bc82b9f83b47067b734653ee0854973b35411ccfe29295ff"
+    },
+    "BanditRL.OnlineKT.unit_bound": {
+      "header": "theorem unit_bound (ε : ℝ) (g : ℕ → ℝ) (T : ℕ) (hε : 0 < ε)\n    (hb : ∀ t < T, |g t| ≤ 1) (u : ℝ) (hd : ticks g T = 0 ∨ ε ≤ 1 + |u| * (ticks g T : ℝ)) :\n    0 ≤ (ticks g T : ℝ) * Real.log ((1 + |u| * (ticks g T : ℝ)) / ε) ∧\n    (∑ t ∈ range T, g t * (skipPlay ε 1 g t - u)) ≤\n      3 * (|u| * Real.sqrt ((ticks g T : ℝ) *\n        Real.log ((1 + |u| * (ticks g T : ℝ)) / ε)) + ε)",
+      "sha256": "9df08bf51cfd2d2afea61ea65194d09809a2c53f66d3dd81350b3ac260db851b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSkippingKT.lean": "5bf19bc0ae535366e446ecabfafe824ad5644d27d563705a94f96499fd58a6a8"
+  },
+  "blind_packet_sha256": "8e3156095075c800163ec16b827a766f54e294c0176e321ce59eea58e0075b4c",
+  "packet_digests": [
+    "8e3156095075c800163ec16b827a766f54e294c0176e321ce59eea58e0075b4c",
+    "f4e9a5b85f9a2e90f5560cc99b257b95b877a45a51db39991d50c53e33a1e04a"
+  ],
+  "reviewed_statement": "def skipTarget : Prop :=\n  ∀ (ε L : ℝ) (g : ℕ → ℝ) (T : ℕ),\n    (∀ g' : ℕ → ℝ, (∀ i < T, g i = g' i) → skipPlay ε L g T = skipPlay ε L g' T) ∧\n    (∀ t < T, g t ≠ 0 → tape g T (ticks g t) = g t) ∧\n    (∀ t ≤ T, skipPlay ε L g t = ktPredict ε L (tape g T) (ticks g t)) ∧\n    (ktWealth ε (fun j => -tape g T j / L) (ticks g T) =\n      ε - ∑ t ∈ range T, g t / L * skipPlay ε L g t) ∧\n    (skipPlay ε L g T =\n      -(∑ t ∈ range T, g t) / (((ticks g T : ℝ) + 1) * L) *\n        (ε - ∑ t ∈ range T, g t / L * skipPlay ε L g t)) ∧\n    (∀ u : ℝ, (∑ t ∈ range T, g t * (skipPlay ε L g t - u)) =\n      ∑ j ∈ range (ticks g T), tape g T j * (ktPredict ε L (tape g T) j - u)) ∧\n    (∀ u : ℝ, ticks g T = 0 → (∑ t ∈ range T, g t * (skipPlay ε L g t - u)) = 0) ∧\n    (0 < ε → 0 < L → (∀ t < T, |g t| ≤ L) → ∀ u : ℝ,\n      (∑ t ∈ range T, g t * (skipPlay ε L g t - u)) ≤\n        |u| * L * Real.sqrt (2 * (ticks g T : ℝ) *\n          Real.log (1 + Real.exp 1 * |u| * (ticks g T : ℝ) / ε)) + ε * L)\n\ndef unitTarget : Prop :=\n  (∃ (ε u : ℝ) (g : ℕ → ℝ) (T : ℕ), 0 < ε ∧ (∀ t < T, |g t| ≤ 1) ∧\n    (ticks g T : ℝ) * Real.log ((1 + |u| * (ticks g T : ℝ)) / ε) < 0) ∧\n  ∀ (ε : ℝ) (g : ℕ → ℝ) (T : ℕ), 0 < ε → (∀ t < T, |g t| ≤ 1) →\n    (skipPlay ε 1 g T = -(∑ t ∈ range T, g t) / ((ticks g T : ℝ) + 1) *\n      (ε - ∑ t ∈ range T, g t * skipPlay ε 1 g t)) ∧\n    ∀ u : ℝ, ticks g T = 0 ∨ ε ≤ 1 + |u| * (ticks g T : ℝ) →\n      0 ≤ (ticks g T : ℝ) * Real.log ((1 + |u| * (ticks g T : ℝ)) / ε) ∧\n      (∑ t ∈ range T, g t * (skipPlay ε 1 g t - u)) ≤\n        3 * (|u| * Real.sqrt ((ticks g T : ℝ) *\n          Real.log ((1 + |u| * (ticks g T : ℝ)) / ε)) + ε)",
+  "correspondence": "Reconstruct the sealed conjunctions with the exported declarations. The counterexample and branch repair are separately reconstructed when present."
+}

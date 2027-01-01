@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.4 and the divergence for its weighted entropy, printed p. 87 / PDF p. 99",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=99"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The regularizer sums the negative entropy terms of the coordinates with separate weights. The reference point has strictly positive coordinates. The comparison point may have zeros.",
+    "The reference coordinates must be positive. Zero coordinates are permitted in the comparison point."
+  ],
+  "representation": [
+    "The comparison identity assumes the candidate satisfies a common multiplier equation. The next argument constructs such a candidate.",
+    "Use the existing Fréchet derivative and the ordered divergence in the common library."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEntropy.scale_formula": {
+      "header": "theorem scale_formula {d : ℕ} (c u x : Fin d → ℝ)\n    (hu : ∀ i, 0 ≤ u i) (hx : ∀ i, 0 < x i) :\n    DifferentiableAt ℝ (weightedEntropy c) x ∧\n    divergence (weightedEntropy c) u x =\n      ∑ i, c i * (u i * Real.log (u i / x i) - u i + x i)",
+      "sha256": "4831b31dd29028879a38c8a8a6ded0c60f4c8a626606184dc8707ce433f616c5"
+    },
+    "BanditRL.OnlineEntropy.scale_strict": {
+      "header": "theorem scale_strict {d : ℕ} {c u x : Fin d → ℝ}\n    (hc : ∀ i, 0 < c i) (hu : ∀ i, 0 ≤ u i) (hx : ∀ i, 0 < x i) :\n    0 ≤ divergence (weightedEntropy c) u x ∧\n    (divergence (weightedEntropy c) u x = 0 ↔ u = x)",
+      "sha256": "0dbf21d179b9cb5bbc3657ebeae1ffe4339e7081df8219856772815b163e91ce"
+    },
+    "BanditRL.OnlineEntropy.scale_compare": {
+      "header": "theorem scale_compare {d : ℕ} {η r : ℝ} {c g x y : Fin d → ℝ}\n    (hx : ∀ i, 0 < x i) (hy : ∀ i, 0 < y i) (hys : y ∈ nonnegativeMassSimplex d 1)\n    (hb : ∀ i, c i * Real.log (y i / x i) + η * scaledFee η (c i) (g i) = r)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    divergence (weightedEntropy c) u x + η * (∑ i, scaledFee η (c i) (g i) * u i) =\n      divergence (weightedEntropy c) y x + η * (∑ i, scaledFee η (c i) (g i) * y i) +\n      divergence (weightedEntropy c) u y",
+      "sha256": "5e7faa615b20969bf9ec12b69a900f200b2ca23b2be2f32a2adad0e15ff5f872"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineScaledComparison.lean": "b662b5f0c4eaa4beed73a85178e77072b65161ac348a63f34077e23173e1ec56"
+  },
+  "blind_packet_sha256": "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f",
+  "packet_digests": [
+    "0b43599ce4fc163002d21427a462506f513a1e395bd5b9b0c42b70f45e9b411f"
+  ],
+  "reviewed_statement": "theorem scale_formula {d : ℕ} (c u x : Fin d → ℝ)\n    (hu : ∀ i, 0 ≤ u i) (hx : ∀ i, 0 < x i) :\n    DifferentiableAt ℝ (weightedEntropy c) x ∧\n    divergence (weightedEntropy c) u x =\n      ∑ i, c i * (u i * Real.log (u i / x i) - u i + x i)\n\ntheorem scale_strict {d : ℕ} {c u x : Fin d → ℝ}\n    (hc : ∀ i, 0 < c i) (hu : ∀ i, 0 ≤ u i) (hx : ∀ i, 0 < x i) :\n    0 ≤ divergence (weightedEntropy c) u x ∧\n    (divergence (weightedEntropy c) u x = 0 ↔ u = x)\n\ntheorem scale_compare {d : ℕ} {η r : ℝ} {c g x y : Fin d → ℝ}\n    (hx : ∀ i, 0 < x i) (hy : ∀ i, 0 < y i) (hys : y ∈ nonnegativeMassSimplex d 1)\n    (hb : ∀ i, c i * Real.log (y i / x i) + η * scaledFee η (c i) (g i) = r)\n    (u : Fin d → ℝ) (hu : u ∈ nonnegativeMassSimplex d 1) :\n    divergence (weightedEntropy c) u x + η * (∑ i, scaledFee η (c i) (g i) * u i) =\n      divergence (weightedEntropy c) y x + η * (∑ i, scaledFee η (c i) (g i) * y i) +\n      divergence (weightedEntropy c) u y",
+  "correspondence": "The common multiplier removes one scalar multiple of the total mass difference. The weighted coordinate corrections remain in the divergence."
+}

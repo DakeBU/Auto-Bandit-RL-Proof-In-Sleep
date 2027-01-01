@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Denominator bounds for the proof of Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "One finite nonempty softmax row with real logits and a real gain for each action. Each new logit adds the row coefficient times the old action probability times its gain.",
+    "The denominator bound requires a finite nonempty row. The scalar comparison allows arbitrary real denominators."
+  ],
+  "representation": [
+    "The application needs a constant logit sum and an upper bound for every reciprocal on the same tail.",
+    "Treat the two bounds as independent lemmas and combine them in the next step."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.bounded_row_denominators": {
+      "header": "theorem bounded_row_denominators {A : Type*} [Fintype A] [Nonempty A]\n    (z : ℕ → A → ℝ) (N : ℕ)\n    (hsum : ∀ t ≥ N, ∑ a, z t a = ∑ a, z N a)\n    (hbound : ∀ a, ∃ R : ℝ, ∀ t ≥ N, Real.exp (-z t a) ≤ R) :\n    ∃ B : ℝ, 0 < B ∧ ∀ t ≥ N, softmaxDenominator (z t) ≤ B",
+      "sha256": "cbae94af44739d0d7224c84a5f02db8fbabe71cc9d4a3549fc658d8b0696e2e9"
+    },
+    "BanditRLProof.PolicyGradient.row_barrier_bound": {
+      "header": "theorem row_barrier_bound (f g D : ℕ → ℝ) (N : ℕ) (p q : ℝ) (hp : 0 < p) (hq : 0 ≤ q)\n    (hf : ∀ t ≥ N, 0 ≤ f t)\n    (hdrop : ∀ t ≥ N, p / D t ≤ f t - f (t+1))\n    (hrise : ∀ t ≥ N, g (t+1) - g t ≤ q / D t) :\n    ∀ t ≥ N, g t ≤ g N + q / p * f N",
+      "sha256": "865c32b06cc8348d126e2f25c0d25b8ea4cd2b6bab86b3787b9f8c27dc44ebc1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AscentDenominator.lean": "b571dad5a9eba6a7f40f09a8013f4f178cd8187b3d0eb318568b9ece506da6ff"
+  },
+  "blind_packet_sha256": "271f683d77b789ba638424d050e5a72c4e5209fd8c73c82cc73a9a6469c04f48",
+  "packet_digests": [
+    "271f683d77b789ba638424d050e5a72c4e5209fd8c73c82cc73a9a6469c04f48"
+  ],
+  "reviewed_statement": "theorem bounded_row_denominators {A : Type*} [Fintype A] [Nonempty A]\n    (z : ℕ → A → ℝ) (N : ℕ)\n    (hsum : ∀ t ≥ N, ∑ a, z t a = ∑ a, z N a)\n    (hbound : ∀ a, ∃ R : ℝ, ∀ t ≥ N, Real.exp (-z t a) ≤ R) :\n    ∃ B : ℝ, 0 < B ∧ ∀ t ≥ N, softmaxDenominator (z t) ≤ B\n\ntheorem row_barrier_bound (f g D : ℕ → ℝ) (N : ℕ) (p q : ℝ) (hp : 0 < p) (hq : 0 ≤ q)\n    (hf : ∀ t ≥ N, 0 ≤ f t)\n    (hdrop : ∀ t ≥ N, p / D t ≤ f t - f (t+1))\n    (hrise : ∀ t ≥ N, g (t+1) - g t ≤ q / D t) :\n    ∀ t ≥ N, g t ≤ g N + q / p * f N",
+  "correspondence": "These are derived tail comparisons."
+}

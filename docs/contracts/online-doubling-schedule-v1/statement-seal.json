@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Algorithm 6.5 on printed page 89, printed p. 89 / PDF p. 101",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=101"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Give each round a row of steps. Entry ρₜ,ᵢ scales the shared vector in expert i’s trial step before projection. The controller has its own fixed rate.",
+    "Use the full table for the algorithm. Repeat the prescribed row to apply the theorem."
+  ],
+  "representation": [
+    "The theorem selects particular repeated rows. Existence of a trajectory for a general table does not extend the rate to that table.",
+    "The controller still charges current actions before the projection."
+  ],
+  "signatures": {
+    "BanditRL.OnlineEnsemble.scheduled_fixed": {
+      "header": "theorem scheduled_fixed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) (L : ℝ≥0) (η : Fin (n + 1) → ℝ) (α : ℝ)\n    (f : ℕ → E → EReal) (p : ℕ → Fin (n + 1) → ℝ) (y : ℕ → Fin (n + 1) → E) (g : ℕ → E) :\n    scheduledRun R hR L (fun _ => η) α f p y g T ↔ doublingRun R hR L η α f p y g T",
+      "sha256": "14a05375c2fcbe99e550fe590fa987d4e9c93d82f9012f6d6645b342f58d67e3"
+    },
+    "BanditRL.OnlineEnsemble.scheduled_exists": {
+      "header": "theorem scheduled_exists {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L)\n    (ρ : ℕ → Fin (n + 1) → ℝ) (α : ℝ) (f : ℕ → E → EReal)\n    (hs : ∀ t < T, ∀ x, (SourceSubdifferential (f t) x).Nonempty) :\n    ∃ p y g, scheduledRun R hR L ρ α f p y g T ∧\n      (∀ t < T, g t = currentSubgradient (f t) (ensembleMix (p t) (y t))) ∧\n      ∀ t ≤ T, p t ∈ nonnegativeMassSimplex (n+1) 1 ∧ ∀ i, 0 < p t i",
+      "sha256": "fb1c7c1371ff012840594fd98b756ea0d460eeb511371c30b54757375ae72897"
+    },
+    "BanditRL.OnlineEnsemble.scheduled_prefix": {
+      "header": "theorem scheduled_prefix {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L)\n    {ρ ρ' : ℕ → Fin (n + 1) → ℝ} {α : ℝ} {f f' : ℕ → E → EReal}\n    {p p' : ℕ → Fin (n + 1) → ℝ} {y y' : ℕ → Fin (n + 1) → E} {g g' : ℕ → E}\n    (run : scheduledRun R hR L ρ α f p y g T)\n    (run' : scheduledRun R hR L ρ' α f' p' y' g' T)\n    (hg : ∀ t < T, g t = currentSubgradient (f t) (ensembleMix (p t) (y t)))\n    (hg' : ∀ t < T, g' t = currentSubgradient (f' t) (ensembleMix (p' t) (y' t)))\n    {t : ℕ} (ht : t ≤ T) (he : ∀ s < t, f s = f' s ∧ ρ s = ρ' s) :\n    p t = p' t ∧ y t = y' t ∧ ensembleMix (p t) (y t) = ensembleMix (p' t) (y' t)",
+      "sha256": "739acd993ec33fe4f0ce87b671054b8d16474e5d39ceb88fafe8d6429df7a990"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDoublingSchedule.lean": "4aaca9572698cd8bf0f40c66bcdd7fce02c069d97e94bffabbda4674766d9950"
+  },
+  "blind_packet_sha256": "daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3",
+  "packet_digests": [
+    "daf4db9c6db15af94833dfa1ca66f07ec8342b273e62b716c0e0aaf0400391c3"
+  ],
+  "reviewed_statement": "theorem scheduled_fixed {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) (L : ℝ≥0) (η : Fin (n + 1) → ℝ) (α : ℝ)\n    (f : ℕ → E → EReal) (p : ℕ → Fin (n + 1) → ℝ) (y : ℕ → Fin (n + 1) → E) (g : ℕ → E) :\n    scheduledRun R hR L (fun _ => η) α f p y g T ↔ doublingRun R hR L η α f p y g T\n\ntheorem scheduled_exists {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L)\n    (ρ : ℕ → Fin (n + 1) → ℝ) (α : ℝ) (f : ℕ → E → EReal)\n    (hs : ∀ t < T, ∀ x, (SourceSubdifferential (f t) x).Nonempty) :\n    ∃ p y g, scheduledRun R hR L ρ α f p y g T ∧\n      (∀ t < T, g t = currentSubgradient (f t) (ensembleMix (p t) (y t))) ∧\n      ∀ t ≤ T, p t ∈ nonnegativeMassSimplex (n+1) 1 ∧ ∀ i, 0 < p t i\n\ntheorem scheduled_prefix {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    [FiniteDimensional ℝ E]\n    {n T : ℕ} {R : ℝ} (hR : 0 < R) {L : ℝ≥0} (hL : 0 < L)\n    {ρ ρ' : ℕ → Fin (n + 1) → ℝ} {α : ℝ} {f f' : ℕ → E → EReal}\n    {p p' : ℕ → Fin (n + 1) → ℝ} {y y' : ℕ → Fin (n + 1) → E} {g g' : ℕ → E}\n    (run : scheduledRun R hR L ρ α f p y g T)\n    (run' : scheduledRun R hR L ρ' α f' p' y' g' T)\n    (hg : ∀ t < T, g t = currentSubgradient (f t) (ensembleMix (p t) (y t)))\n    (hg' : ∀ t < T, g' t = currentSubgradient (f' t) (ensembleMix (p' t) (y' t)))\n    {t : ℕ} (ht : t ≤ T) (he : ∀ s < t, f s = f' s ∧ ρ s = ρ' s) :\n    p t = p' t ∧ y t = y' t ∧ ensembleMix (p t) (y t) = ensembleMix (p' t) (y' t)",
+  "correspondence": "The table is the algorithmic input. Equivalence, existence and prefix agreement are supporting claims."
+}

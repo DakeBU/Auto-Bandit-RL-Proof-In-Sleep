@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-ANGLE-SEED-INTEGRABLE-20261229",
+  "route": "reinforcement-learning/chapter-5/angle-seed-integrable",
+  "frontier_cell": "rl-angle-seed-integrable",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a product integral for the risk, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Exchange the integrals over parameters and a separate random seed.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/AngleSeedIntegrable.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.seed_risk_integrable",
+    "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+    "BanditRLProof.RL.AngularLower.seed_average_integrable",
+    "BanditRLProof.RL.AngularLower.risk_order"
+  ],
+  "source_assumptions": [
+    "Use a positive number of angle pairs and a measurable action at each history. Draw a seed from a probability law ν independently of the angular parameter with prior Π. The risk already averages over the observed signs.",
+    "The seed has probability law ν and the angular prior is independent of it."
+  ],
+  "representation": [
+    "The argument uses a product of two probability measures. No claim is made here about rules that use information from the hidden parameter.",
+    "A deterministic risk is obtained by freezing the seed."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the measurable finite sums for the path law, the uniform risk bound and the deterministic lower bound."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+      "BanditRLProof.RL.AngularLower.risk_order"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.seed_risk_integrable",
+      "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+      "BanditRLProof.RL.AngularLower.seed_average_integrable",
+      "BanditRLProof.RL.AngularLower.risk_order"
+    ],
+    "known_consumers": [
+      "Tests.AngleSeedIntegrableCanary.seeded_fixed",
+      "Tests.AngleSeedIntegrableCanary.seeded_joint",
+      "Tests.AngleSeedIntegrableCanary.seeded_prior",
+      "Tests.AngleSeedIntegrableCanary.first_with_seed"
+    ],
+    "planned_consumers": [
+      "Integrate the deterministic bound over the seed."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the horizon bound before exchanging integrals."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-angle-seed-integrable",
+    "blind_decoder": "The independent reconstruction retained a separate seed probability, measurable actions at each history and an outer average over the angles. Packet SHA256 values 0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92",
+    "source_reviewer": "The reviewer checked the exchange of integrals, the initial expected loss and both horizon thresholds.",
+    "remaining_semantic_delta": "The argument uses a product of two probability measures. No claim is made here about rules that use information from the hidden parameter. A deterministic risk is obtained by freezing the seed."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A randomized rule can be compared with deterministic rules by fixing the seed, provided the parameter prior stays the same and both averages are justified.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.seed_risk_integrable",
+      "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+      "BanditRLProof.RL.AngularLower.seed_average_integrable",
+      "BanditRLProof.RL.AngularLower.risk_order"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When may we swap the seed and angle averages?",
+    "banditrlwiki": "no-change-with-reason: A measurable angular rule can use an independent random seed. Its risk averaged over the seed, signs and angles obeys the same lower bound as a deterministic rule. The formalization here covers the sign experiment with this seed representation.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The proof works for an arbitrary measurable seed space with a probability law.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.AngleSeedIntegrable",
+      "python -B -m unittest tools.test_book_registry",
+      "Which bound lets us apply Fubini without a moment assumption on the seed?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/AngleSeedIntegrable.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-angle-seed-integrable:0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92"
+      ],
+      "expected_information_gain": "Exchange the integrals over parameters and a separate random seed.",
+      "shared_verified_context_digest": "0597e4c28d40d01fa6cc23129199a505b8ca58ac02e1023d0ad99983f3d1af92"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the independent joint distribution.",
+      "selection_reason": "Use the horizon bound before exchanging integrals."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument using a product integral for the risk",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.seed_risk_integrable",
+        "BanditRLProof.RL.AngularLower.joint_risk_integrable",
+        "BanditRLProof.RL.AngularLower.seed_average_integrable",
+        "BanditRLProof.RL.AngularLower.risk_order"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Training with a shared penalty, printed p. 38 / PDF p. 50",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=50"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty finite training set in a finite-dimensional real inner product space with its Borel structure. Each labeled component contains one quadratic penalty. The coefficient is positive for the risk bounds.",
+    "Use a common bound on original supports for all components."
+  ],
+  "representation": [
+    "This preparation does not yet choose a comparator or average a trajectory.",
+    "The component family is a function of a point and a finite index."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.penalty_measurable": {
+      "header": "theorem penalty_measurable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (μ : ℝ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) :\n    Measurable (fun r : E × Fin N => penaltySample μ f r.1 r.2)",
+      "sha256": "b4547eaf46c8a5497fa4404791c1c0ec534034f2da8a88529f171fbfebc3660a"
+    },
+    "BanditRL.OnlineTraining.penalty_training": {
+      "header": "theorem penalty_training {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (R : ℝ) (hb : ∀ i x b, b ∈ SourceSubdifferential (fun v => (f v i : EReal)) x → ‖b‖ ≤ R) :\n    (∀ i, SubdifferentiableOn fullSpace (fun x => (penaltySample μ f x i : EReal))) ∧\n    (∀ i, curvature (fun x => (penaltySample μ f x i : EReal)) (penaltyBall μ).carrier μ) ∧\n    ∀ i, ∀ x ∈ (penaltyBall (E := E) μ).carrier,\n      ∀ g ∈ SourceSubdifferential (fun v => (penaltySample μ f v i : EReal)) x,\n        ‖g‖ ≤ μ * Real.sqrt (2 / μ) + R",
+      "sha256": "29ed60f3ed65265e8ee512f715909e12737750474250f311414b20c7523fddcd"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePenaltyTraining.lean": "11c669bac85f92054828d91cfac523c9c1574ef062c41aa07bef3f168da73ebf"
+  },
+  "blind_packet_sha256": "f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128",
+  "packet_digests": [
+    "f8dc03e81683c3cea3072cb71f9bf9246eb5c41b9918afc8260c774ca759d128"
+  ],
+  "reviewed_statement": "theorem penalty_measurable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    (μ : ℝ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hf : Measurable (fun r : E × Fin N => f r.1 r.2)) :\n    Measurable (fun r : E × Fin N => penaltySample μ f r.1 r.2)\n\ntheorem penalty_training {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℝ) (hm : 0 < μ) {N : ℕ} [NeZero N] (f : E → Fin N → ℝ)\n    (hs : ∀ i, SubdifferentiableOn fullSpace (fun x => (f x i : EReal)))\n    (R : ℝ) (hb : ∀ i x b, b ∈ SourceSubdifferential (fun v => (f v i : EReal)) x → ‖b‖ ≤ R) :\n    (∀ i, SubdifferentiableOn fullSpace (fun x => (penaltySample μ f x i : EReal))) ∧\n    (∀ i, curvature (fun x => (penaltySample μ f x i : EReal)) (penaltyBall μ).carrier μ) ∧\n    ∀ i, ∀ x ∈ (penaltyBall (E := E) μ).carrier,\n      ∀ g ∈ SourceSubdifferential (fun v => (penaltySample μ f v i : EReal)) x,\n        ‖g‖ ≤ μ * Real.sqrt (2 / μ) + R",
+  "correspondence": "The support bound applies on the ball, even when the original loss has a global bound."
+}

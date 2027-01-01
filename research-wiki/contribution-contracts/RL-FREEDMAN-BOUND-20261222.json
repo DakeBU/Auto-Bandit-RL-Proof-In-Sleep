@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FREEDMAN-BOUND-20261222",
+  "route": "reinforcement-learning/appendix-a/freedman-bound",
+  "frontier_cell": "rl-freedman-bound",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Correction to Lemma A.7, deterministic cap, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "target": "Prove the joint estimate and its deterministic almost sure cap corollary.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FreedmanBound.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.ScalarConcentration.variance_choice",
+    "BanditRLProof.RL.ScalarConcentration.freedman_bound"
+  ],
+  "source_assumptions": [
+    "Fix n bounded martingale differences for a filtration. The step indexed by i is integrable, measurable at time i plus one, conditionally centered at time i and bounded in magnitude by b almost surely. Fix a positive threshold x and a nonnegative cap v.",
+    "Positive x, nonnegative cap and step bound.",
+    "Bounded martingale differences, common absolute bound b and fixed finite horizon."
+  ],
+  "representation": [
+    "This is a correction to the printed statement. It is a fixed-horizon joint bound and an upper tail under a deterministic almost sure cap.",
+    "The fixed cap is separate from the actual predictable variation. The zero-denominator bound is defined explicitly."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the scalar Bernstein argument, conditional expectations, the fixed-tilt martingale iteration, direct finite integration and the exponential Markov bound. Choose a separate interior parameter when the variation cap is zero. For a zero denominator use vanishing increments."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.compensated_moment",
+      "BanditRLProof.RL.ScalarConcentration.joint_exponential",
+      "BanditRLProof.RL.ScalarConcentration.third_choice",
+      "MeasureTheory.measureReal_congr"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.variance_choice",
+      "BanditRLProof.RL.ScalarConcentration.freedman_bound"
+    ],
+    "known_consumers": [
+      "Tests.FreedmanBoundCanary.cap_zero",
+      "Tests.FreedmanBoundCanary.vanishing_bound"
+    ],
+    "planned_consumers": [
+      "Use the joint estimate at fixed sample size, or the upper tail under a deterministic almost sure cap."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "State both conclusions and the precise hypothesis allowing removal of the second constraint."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-freedman-bound",
+    "blind_decoder": "Independent neutral_o reconstructed AT37a and the final repair packet AT37c separately. The change from AT37b specifies ambient measurability explicitly. At each positive threshold and deterministic nonnegative cap the joint event has the Freedman bound. An almost sure cap implies the same upper tail alone. The denominator is twice the cap plus two thirds of b times the threshold. Packet SHA256 values 4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8",
+    "source_reviewer": "Independent dual_source reviewed AT37a against the June 27, 2026 RL draft p. 190. Independent repair_source separately read p. 190 and reviewed AT37c. Accepted as a separate correction to the source. The cap is deterministic, and an unconditional comparison follows only under the additional almost sure bound. The zero cap and vanishing denominator cases are explicit.",
+    "remaining_semantic_delta": "This is a correction to the printed statement. It is a fixed-horizon joint bound and an upper tail under a deterministic almost sure cap. The fixed cap is separate from the actual predictable variation. The zero-denominator bound is defined explicitly."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Both the finite counterexample and the general corrected estimate use the original probability space and the actual conditional second moments.",
+    "focus_targets": [
+      "BanditRLProof.RL.ScalarConcentration.variance_choice",
+      "BanditRLProof.RL.ScalarConcentration.freedman_bound"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Freedman’s inequality with a fixed variation cap",
+    "banditrlwiki": "no-change-with-reason: the scalar estimates reuse concentration bounds on the original probability space without a change of learning model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A corrected fixed-horizon statement. The counterexample to the printed almost sure comparison remains separate.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FreedmanBound",
+      "python -B -m unittest tools.test_book_registry",
+      "Test an admissible tilt at zero cap and the unconditional tail at zero step bound."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FreedmanBound.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-freedman-bound:4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8"
+      ],
+      "expected_information_gain": "Prove the joint estimate and its deterministic almost sure cap corollary.",
+      "shared_verified_context_digest": "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use deterministic parameters.",
+      "selection_reason": "State both conclusions and the precise hypothesis allowing removal of the second constraint."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Correction to Lemma A.7, deterministic cap",
+        "The parameter choice for Lemma A.6"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.ScalarConcentration.variance_choice",
+        "BanditRLProof.RL.ScalarConcentration.freedman_bound"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

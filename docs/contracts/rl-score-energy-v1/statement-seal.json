@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, contraction of the residual score in A.16, printed p. 195 / PDF p. 207",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take any sequence of real feature vectors and scalar errors at a fixed outcome. Start with a real positive definite matrix V. Add the outer products of the first n features to obtain M.",
+    "Any positive definite initial matrix and real feature and error sequences on a fixed path."
+  ],
+  "representation": [
+    "This argument gives the contraction used on p. 195 for every positive definite initial matrix. The matrix identity in the printed proof is a separate algebraic statement.",
+    "Reuse the OFUL score and design for arbitrary positive definite initial matrix V. Work at one outcome and prefix, without distributional assumptions."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformNoise.score_energy": {
+      "header": "theorem score_energy :\n  ∀ {Ω : Type*} {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ), V.PosDef →\n    ∀ (x : ℕ → Ω → Fin d → ℝ) (u : ℕ → Ω → ℝ) (n : ℕ) (w : Ω),\n    let M := V + finiteHorizonFeatureGram x n w\n    let y := finiteHorizonNoiseScore x u n w\n    (matrixNorm M⁻¹ y)^2 ≤ ∑ t ∈ Finset.range n, (u t w)^2 ∧\n    ∀ r : ℝ, 0 ≤ r → (∀ t < n, |u t w| ≤ 2 * r) →\n      matrixNorm M⁻¹ y ≤ 2 * r * Real.sqrt n",
+      "sha256": "b9b60a3c1c7e1593d039324e99b5e2394109fd9141dbebaa1c86e7be11bbbc6f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScoreEnergy.lean": "f0e49d426be8a109d0f7e958da254bd688a2d5e800bcff3662d1848ac1258804"
+  },
+  "blind_packet_sha256": "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc",
+  "packet_digests": [
+    "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc"
+  ],
+  "reviewed_statement": "def energyTarget : Prop :=\n  ∀ {Ω : Type*} {d : ℕ} (V : Matrix (Fin d) (Fin d) ℝ), V.PosDef →\n    ∀ (x : ℕ → Ω → Fin d → ℝ) (u : ℕ → Ω → ℝ) (n : ℕ) (w : Ω),\n    let M := V + finiteHorizonFeatureGram x n w\n    let y := finiteHorizonNoiseScore x u n w\n    (matrixNorm M⁻¹ y)^2 ≤ ∑ t ∈ Finset.range n, (u t w)^2 ∧\n    ∀ r : ℝ, 0 ≤ r → (∀ t < n, |u t w| ≤ 2 * r) →\n      matrixNorm M⁻¹ y ≤ 2 * r * Real.sqrt n",
+  "correspondence": "The two inequalities for the residual score in A.16 for arbitrary positive definite V, including the printed scalar regularizer."
+}

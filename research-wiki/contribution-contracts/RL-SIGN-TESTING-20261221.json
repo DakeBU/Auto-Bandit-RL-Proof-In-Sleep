@@ -1,0 +1,203 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SIGN-TESTING-20261221",
+  "route": "reinforcement-learning/chapter-3/sign-testing",
+  "frontier_cell": "rl-sign-testing",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 3.13, two-point testing step in the proof sketch, printed p. 50 / PDF p. 62",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=62"
+  },
+  "target": "Prove the statistical step for closed radii below one half and verify the midpoint example at equality.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/SignTesting.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.FixedRegression.tape_total",
+    "BanditRLProof.FixedRegression.fair_positive",
+    "BanditRLProof.FixedRegression.tape_second",
+    "BanditRLProof.FixedRegression.tape_small",
+    "BanditRLProof.FixedRegression.separated_output",
+    "BanditRLProof.FixedRegression.compare_output",
+    "BanditRLProof.FixedRegression.sign_cost",
+    "BanditRLProof.FixedRegression.half_success",
+    "BanditRLProof.FixedRegression.sign_scale"
+  ],
+  "source_assumptions": [
+    "Independent signs with mean zero in one experiment and mean delta in the other, with delta between zero and one. The corresponding target values are zero and one.",
+    "The conditional output distribution on the real line is the same for a given sign sequence in either model. Randomization is unrestricted.",
+    "Success at least nine tenths in each model on a closed interval of radius strictly below one half for the lower bound. Radius exactly one half for the midpoint example."
+  ],
+  "representation": [
+    "A sign sequence is a function from a finite index set to Bool. True denotes the positive reward. Its probability is a finite product.",
+    "Use a probability measure for the estimate at every observed sequence. The finite sum computes its unconditional interval success probability.",
+    "The signal is the reciprocal square root of m raised to the horizon. The count is for the last batch."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Compare common density overlap tools and finite product sum identities. The conditional output argument needs only finite scalar sums and probability mass of disjoint intervals."
+    ],
+    "reused_declarations": [
+      "Fintype.prod_sum",
+      "MeasureTheory.measureReal_union",
+      "one_add_mul_le_pow"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.FixedRegression.tape_total",
+      "BanditRLProof.FixedRegression.fair_positive",
+      "BanditRLProof.FixedRegression.tape_second",
+      "BanditRLProof.FixedRegression.tape_small",
+      "BanditRLProof.FixedRegression.separated_output",
+      "BanditRLProof.FixedRegression.compare_output",
+      "BanditRLProof.FixedRegression.sign_cost",
+      "BanditRLProof.FixedRegression.half_success",
+      "BanditRLProof.FixedRegression.sign_scale",
+      "BanditRLProof.FixedRegression.signMass",
+      "BanditRLProof.FixedRegression.tapeMass",
+      "BanditRLProof.FixedRegression.successAt"
+    ],
+    "known_consumers": [
+      "BanditRLProof.FixedRegression.sign_scale",
+      "Tests.SignCanary.no_draw",
+      "Tests.SignCanary.quarter_cost"
+    ],
+    "planned_consumers": [
+      "Apply the sign bound to offline data after verifying the common conditional data law and the realizable instance."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use the exact second moment and isolate the touching-radius counterexample. The statistical argument alone gives no uniform choice of a hard model over all input policies."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-sign-testing",
+    "blind_decoder": "Independent neutral_b reconstructed the independent sign input, conditional output law, two closed intervals and the threshold change at one half, including zero-length observations. Packet SHA256 values b98b06de02c7ad51c73b63874c00a35d354d0a7a28b7b9c32fff44aefc547d8d",
+    "source_reviewer": "Independent rl_source checked printed pages 46 to 50. Accepted the strict-radius lower bound, the midpoint example and the scaling. The statistical step has a fixed policy and requires the same conditional law for the remaining randomness.",
+    "remaining_semantic_delta": "A sign sequence is a function from a finite index set to Bool. True denotes the positive reward. Its probability is a finite product. Use a probability measure for the estimate at every observed sequence. The finite sum computes its unconditional interval success probability. The signal is the reciprocal square root of m raised to the horizon. The count is for the last batch."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A single finite product calculation handles arbitrary conditional output laws. No additional graph construction is needed.",
+    "focus_targets": [
+      "BanditRLProof.FixedRegression.tape_total",
+      "BanditRLProof.FixedRegression.fair_positive",
+      "BanditRLProof.FixedRegression.tape_second",
+      "BanditRLProof.FixedRegression.tape_small",
+      "BanditRLProof.FixedRegression.separated_output",
+      "BanditRLProof.FixedRegression.compare_output",
+      "BanditRLProof.FixedRegression.sign_cost",
+      "BanditRLProof.FixedRegression.half_success",
+      "BanditRLProof.FixedRegression.sign_scale"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When does accurate estimation distinguish two models?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Partial result for Theorem 3.13. The two-point statistical implication works below radius one half. The closed-radius example on page 50 fails at equality. This contribution does not establish the MDP reduction, all-policy realizability or a single model hard for all policies.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.SignTesting",
+      "python -B -m unittest tools.test_book_registry",
+      "With mean gap one in 256, zero samples suffice at radius one half but more than 32768 are necessary at one quarter."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/SignTesting.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-sign-testing:b98b06de02c7ad51c73b63874c00a35d354d0a7a28b7b9c32fff44aefc547d8d"
+      ],
+      "expected_information_gain": "Prove the statistical step for closed radii below one half and verify the midpoint example at equality.",
+      "shared_verified_context_digest": "b98b06de02c7ad51c73b63874c00a35d354d0a7a28b7b9c32fff44aefc547d8d"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Factor the second moment of the density ratio over independent signs.",
+      "selection_reason": "Use the exact second moment and isolate the touching-radius counterexample. The statistical argument alone gives no uniform choice of a hard model over all input policies."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 9,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 3.13 proof sketch, two-point testing on page 50",
+        "Closed midpoint radius and smaller constant accuracies"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.FixedRegression.tape_total",
+        "BanditRLProof.FixedRegression.fair_positive",
+        "BanditRLProof.FixedRegression.tape_second",
+        "BanditRLProof.FixedRegression.tape_small",
+        "BanditRLProof.FixedRegression.separated_output",
+        "BanditRLProof.FixedRegression.compare_output",
+        "BanditRLProof.FixedRegression.sign_cost",
+        "BanditRLProof.FixedRegression.half_success",
+        "BanditRLProof.FixedRegression.sign_scale"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

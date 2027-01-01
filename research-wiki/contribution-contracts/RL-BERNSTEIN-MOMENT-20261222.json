@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-BERNSTEIN-MOMENT-20261222",
+  "route": "reinforcement-learning/appendix-a/bernstein-moment",
+  "frontier_cell": "rl-bernstein-moment",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.6, a single centered observation, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "target": "Bound the moment of one centered variable on any probability space with the denominator required for A.6.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/BernsteinMoment.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.ScalarConcentration.bounded_square",
+    "BanditRLProof.RL.ScalarConcentration.bernstein_moment"
+  ],
+  "source_assumptions": [
+    "Let Y be a real variable with zero expectation and magnitude at most b almost surely. Its second moment is at most v. The variable may be measurable up to a null set.",
+    "An almost everywhere measurable variable bounded in magnitude.",
+    "Zero expectation, magnitude at most b almost surely and second moment at most v."
+  ],
+  "representation": [
+    "This is a one-variable estimate for a fixed admissible tilt. Independence is used later.",
+    "Work with a centered variable whose actual second moment is at most v."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the finite-law RL Bernstein direction estimates, the Exp3 scalar bound, UCBVI bounds and Mathlib variance, exponential series and moment estimates. Use the almost sure absolute bound to get finite second moments before taking expectations."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.third_remainder",
+      "MeasureTheory.MemLp.of_bound",
+      "MeasureTheory.MemLp.integrable_sq",
+      "ProbabilityTheory.integrable_exp_mul_of_le",
+      "MeasureTheory.integral_mono_ae",
+      "Real.add_one_le_exp"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.ScalarConcentration.bounded_square",
+      "BanditRLProof.RL.ScalarConcentration.bernstein_moment"
+    ],
+    "known_consumers": [
+      "Tests.BernsteinMomentCanary.unit_tilt",
+      "Tests.BernsteinMomentCanary.finite_square",
+      "BanditRLProof.RL.ScalarConcentration.bernstein_sum"
+    ],
+    "planned_consumers": [
+      "Combine individual moment bounds in a product over independent variables."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Integrate the linear and quadratic terms separately. Bound the result by an exponential."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-bernstein-moment",
+    "blind_decoder": "Independent neutral_o reconstructed AS36 without the source or implementation. A centered variable with second moment at most v and magnitude at most b almost surely has the displayed estimate for nonnegative t with tb below three. Packet SHA256 values 4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532",
+    "source_reviewer": "Independent dual_source compared the June 27, 2026 draft p. 190 with the packet and reconstruction. Accepted for the stated range. No positivity assumption on v is needed here.",
+    "remaining_semantic_delta": "This is a one-variable estimate for a fixed admissible tilt. Independence is used later. Work with a centered variable whose actual second moment is at most v."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The scalar argument uses the same probability space throughout and makes no reduction between learning models.",
+    "focus_targets": [
+      "BanditRLProof.RL.ScalarConcentration.bounded_square",
+      "BanditRLProof.RL.ScalarConcentration.bernstein_moment"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Use the variance of one observation",
+    "banditrlwiki": "no-change-with-reason: the scalar estimates reuse concentration bounds on the original probability space without a change of learning model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This numerical bound for one variable is an intermediate step.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.BernsteinMoment",
+      "python -B -m unittest tools.test_book_registry",
+      "Use unit tilt, unit second moment and unit magnitude and separately test square integrability."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/BernsteinMoment.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-bernstein-moment:4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532"
+      ],
+      "expected_information_gain": "Bound the moment of one centered variable on any probability space with the denominator required for A.6.",
+      "shared_verified_context_digest": "4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "A bounded measurable variable lies in L² on a probability space.",
+      "selection_reason": "Integrate the linear and quadratic terms separately. Bound the result by an exponential."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma A.6, a single centered observation",
+        "A sub-Gaussian comparison in Definition A.2"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.ScalarConcentration.bounded_square",
+        "BanditRLProof.RL.ScalarConcentration.bernstein_moment"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

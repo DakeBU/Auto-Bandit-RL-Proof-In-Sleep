@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.2, the greedy selector in Lemma A.19(2), printed p. 197 / PDF p. 209",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=209"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "For n states give both actions the same feature, the positive state index divided by n. A single function of the common score chooses the action.",
+    "Two actions with a common score at each state."
+  ],
+  "representation": [
+    "The rule can depend on n. It is fixed before observing the sample or choosing a labeling. There is no efficiency guarantee.",
+    "Number states from one to n and represent a scalar feature by its positive index divided by n. Two tied actions may be selected using the common score."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformLoss.score_selection": {
+      "header": "theorem score_selection :\n  ∀ (n : ℕ) [NeZero n],\n    ∃ τ : ℝ → Bool, Measurable τ ∧\n      ∀ h : Fin n → Bool, ∃ w : ℝ, w ∈ Icc 0 1 ∧\n        ∀ s, τ (w * level n s) = h s",
+      "sha256": "81a88ec1fcfd1fe1c4c107cd9204cbc0ab66c8f83ecd28e318a9c84978e3f729"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TieSelection.lean": "84ab6307ee346b9765c05405211311c7fd935ff264e033ef33c5c696904682e6"
+  },
+  "blind_packet_sha256": "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03",
+  "packet_digests": [
+    "6f3436e760aec623a69e543454eeeee41c34bfb60eadf638ac125e171590fb03"
+  ],
+  "reviewed_statement": "def level (n : ℕ) (s : Fin n) : ℝ := ((s.val:ℝ)+1)/n\n\ndef selectionTarget : Prop :=\n  ∀ (n : ℕ) [NeZero n],\n    ∃ τ : ℝ → Bool, Measurable τ ∧\n      ∀ h : Fin n → Bool, ∃ w : ℝ, w ∈ Icc 0 1 ∧\n        ∀ s, τ (w * level n s) = h s",
+  "correspondence": "A supporting result about one measurable rule for every labeling at a fixed state count. A tie rule based on action priority alone is excluded."
+}

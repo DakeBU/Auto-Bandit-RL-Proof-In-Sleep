@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, negating observed outcomes, printed p. 57 / PDF p. 69",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=69"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix a scalar learner A. On an outcome sequence c use gradients g = −c. Write xₜ for the decision of A on these gradients, Cₙ(u) for its regret and Wₜ = ε − Cₜ(0) for its balance.",
+    "L is positive. The terminal regret at zero is at most ε on every legal gradient sequence. Each outcome before T is ±L."
+  ],
+  "representation": [
+    "The cap must hold on every legal gradient sequence at the chosen horizon. A cap on just the selected coin path cannot justify changing its continuation.",
+    "No positive lower bound on the current balance is needed."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.real_regret_sum": {
+      "header": "theorem real_regret_sum (A : LinearPolicy (E := ℝ)) (g : ℕ → ℝ) (u : ℝ) (n : ℕ) :\n    linearCost A g u n = ∑ t ∈ range n, g t * (linearRun A g t - u)",
+      "sha256": "9ed8ac6b6c4c48a2245d5a20bf5c51166e68f6ed8ce5a45fd9c056300a6d44bd"
+    },
+    "BanditRL.OnlineLower.reverse_legal": {
+      "header": "theorem reverse_legal (T : ℕ) (L : ℝ) (hL : 0 ≤ L) (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    ∀ i < T, ‖(-c) i‖ = L",
+      "sha256": "eca787827472a450f9cf96ea613235385cf7925d713e2d3e497805b3b99fb95e"
+    },
+    "BanditRL.OnlineLower.reverse_fraction": {
+      "header": "theorem reverse_fraction (A : LinearPolicy (E := ℝ)) (T : ℕ) (L ε : ℝ) (hL : 0 < L)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ ε)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L) (t : ℕ) (ht : t < T) :\n    linearRun A (-c) t =\n      (ε - linearCost A (-c) 0 t) * reversedFraction A ε t (fun j => c j.val) ∧\n    |reversedFraction A ε t (fun j => c j.val)| ≤ 1/L",
+      "sha256": "c4087af7b604d057b7e91cf0282103fcc44b8830a75d5e0e652fc14ae75b5117"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineReversedBet.lean": "331258d9873e27d3b2a6b737ed584986be0c14cf592d8b30223281a19359b108"
+  },
+  "blind_packet_sha256": "85b20d0a81dba3d99d2ce9c700dfb2fd76e4f500f4d4de056d92c68ad5875032",
+  "packet_digests": [
+    "85b20d0a81dba3d99d2ce9c700dfb2fd76e4f500f4d4de056d92c68ad5875032"
+  ],
+  "reviewed_statement": "theorem real_regret_sum (A : LinearPolicy (E := ℝ)) (g : ℕ → ℝ) (u : ℝ) (n : ℕ) :\n    linearCost A g u n = ∑ t ∈ range n, g t * (linearRun A g t - u)\n\ntheorem reverse_legal (T : ℕ) (L : ℝ) (hL : 0 ≤ L) (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L) :\n    ∀ i < T, ‖(-c) i‖ = L\n\ntheorem reverse_fraction (A : LinearPolicy (E := ℝ)) (T : ℕ) (L ε : ℝ) (hL : 0 < L)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ ε)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L) (t : ℕ) (ht : t < T) :\n    linearRun A (-c) t =\n      (ε - linearCost A (-c) 0 t) * reversedFraction A ε t (fun j => c j.val) ∧\n    |reversedFraction A ε t (fun j => c j.val)| ≤ 1/L",
+  "correspondence": "The reduction uses the fixed-horizon consequence of the origin guarantee. The subsequent witness also assumes even T and positive ε."
+}

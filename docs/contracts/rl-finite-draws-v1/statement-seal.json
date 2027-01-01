@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 8, measurable choice from a finite class, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a finite candidate set, a measurable history space, an observation space and a supplied law for the recorded run.",
+    "A countable candidate type and measurable choice fibers.",
+    "Finite class, supplied draws, valid rate, population identities and a rate bounded by the tolerance at the chosen budget."
+  ],
+  "representation": [
+    "The finite run predicate describes supplied observations and choices. Constructing such a process is a separate task.",
+    "Use measurable choice fibers instead of an extra joint-event premise. The candidate index does not need a specified measurable structure."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.measurable_by_fibers": {
+      "header": "theorem measurable_by_fibers {G Y : Type*} [MeasurableSpace Y] [Countable G]\n    (f : Y → G) (hf : ∀ i, MeasurableSet {y | f y = i}) (a : G → ℝ) :\n    Measurable (fun y => a (f y))",
+      "sha256": "27f1a7ab5bf9e0ccf5d3626cbcd68c52e695af9260816508c655f1b15530a3c9"
+    },
+    "BanditRLProof.RL.BellmanRank.finite_draws": {
+      "header": "theorem finite_draws :\n  ∀ {G Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    [Fintype G] (P : Measure Ω) (H T m : ℕ) (δ ε : ℝ)\n    (rate : ℕ → ℝ → ℝ) (L : ℕ → G → Z → ℝ) (ν : ℕ → G → Measure Z)\n    (E : ℕ → G → G → ℝ) (u : G → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → Z),\n    rate m (δ / (T * (H:ℝ))) ≤ ε → uniformRate H L rate → populationMeans H L ν E →\n    finiteDraws P H T m ε L ν u past pick D →\n      sampledRun P H T m δ ε rate L ν E u past pick D",
+      "sha256": "c470b60875bb25c12e34807055571d125559369bfdebef56847ada1500a6b366"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FiniteDraws.lean": "5c49388b1c72ffaf05530d86d020440069c839796eaed9fcc21b279c2b29b238"
+  },
+  "blind_packet_sha256": "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03",
+  "packet_digests": [
+    "cf15bcb8c3c4ccaebe1acaceffa3b3d29247d2345e5e3ebf05ac67f286d0cb03"
+  ],
+  "reviewed_statement": "def finiteDraws {G Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y]\n    [MeasurableSpace Z] (P : Measure Ω) (H T m : ℕ) (ε : ℝ)\n    (L : ℕ → G → Z → ℝ) (ν : ℕ → G → Measure Z)\n    (u : G → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → Z) : Prop :=\n  (∀ t < T, ∀ i, MeasurableSet {y | pick t y = i}) ∧\n    (∀ t < T, ∀ h < H, freshBatch P (past t) (D t h) (fun y => ν h (pick t y))) ∧\n    ∀ᵐ ω ∂P, followsChoices H T ε u\n      (fun t h g => batchMean (L h g) (D t h ω)) (fun t => pick t (past t ω))\n\ndef finiteDrawsTarget : Prop :=\n  ∀ {G Ω Y Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] [MeasurableSpace Z]\n    [Fintype G] (P : Measure Ω) (H T m : ℕ) (δ ε : ℝ)\n    (rate : ℕ → ℝ → ℝ) (L : ℕ → G → Z → ℝ) (ν : ℕ → G → Measure Z)\n    (E : ℕ → G → G → ℝ) (u : G → ℝ) (past : ℕ → Ω → Y) (pick : ℕ → Y → G)\n    (D : ℕ → ℕ → Ω → Fin m → Z),\n    rate m (δ / (T * (H:ℝ))) ≤ ε → uniformRate H L rate → populationMeans H L ν E →\n    finiteDraws P H T m ε L ν u past pick D →\n      sampledRun P H T m δ ε rate L ν E u past pick D",
+  "correspondence": "The joint law need only describe a given batch and its recorded history. No construction of the full process is asserted."
+}

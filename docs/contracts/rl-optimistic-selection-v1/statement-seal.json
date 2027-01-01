@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 8, optimistic selection on a finite class, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite nonempty set of candidates, a fixed real initial score for each candidate and the earlier squared-error tests.",
+    "Finite nonempty class with a fixed real objective."
+  ],
+  "representation": [
+    "The choice is deterministic in its dependence on the history. This argument does not establish measurable selection for the stochastic process.",
+    "Fix a maximizing element for each nonempty subset of the finite class once and for all. The arbitrary fallback on the empty set respects the same history restriction."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.optimistic_selection": {
+      "header": "theorem optimistic_selection :\n  ∀ {G : Type*} [Finite G] [Nonempty G] (H : ℕ) (R : ℝ) (u : G → ℝ),\n    ∃ choose : (ℕ → ℕ → G → ℝ) → ℕ → G,\n    (∀ e t, (survivors H R e t).Nonempty → optimistic H R u e t (choose e t)) ∧\n    ∀ e e' t, (∀ i < t, ∀ h < H, ∀ g, e i h g = e' i h g) →\n      choose e t = choose e' t",
+      "sha256": "f4ea49cd62e3e6e2ed0f13073da5cea5a182c73022b4d2bcf572972fd7595173"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OptimisticSelection.lean": "63347390946e69854a0128bdf29420ed27bd24c999a29a410e3083543d08e5ab"
+  },
+  "blind_packet_sha256": "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3",
+  "packet_digests": [
+    "f972428f133b86f7032ba1e504d24fea41aac8ac36f143ebe75c185dff9031d3"
+  ],
+  "reviewed_statement": "def optimistic {G : Type*} (H : ℕ) (R : ℝ) (u : G → ℝ)\n    (e : ℕ → ℕ → G → ℝ) (t : ℕ) (g : G) : Prop :=\n  g ∈ survivors H R e t ∧ ∀ j ∈ survivors H R e t, u j ≤ u g\n\ndef selectorTarget : Prop :=\n  ∀ {G : Type*} [Finite G] [Nonempty G] (H : ℕ) (R : ℝ) (u : G → ℝ),\n    ∃ choose : (ℕ → ℕ → G → ℝ) → ℕ → G,\n    (∀ e t, (survivors H R e t).Nonempty → optimistic H R u e t (choose e t)) ∧\n    ∀ e e' t, (∀ i < t, ∀ h < H, ∀ g, e i h g = e' i h g) →\n      choose e t = choose e' t",
+  "correspondence": "Sufficient finite-class attainment and history agreement. The general optimization step remains conditional."
+}

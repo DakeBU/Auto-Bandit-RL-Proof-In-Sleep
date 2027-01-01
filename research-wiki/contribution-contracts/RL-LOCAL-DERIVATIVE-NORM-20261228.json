@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-LOCAL-DERIVATIVE-NORM-20261228",
+  "route": "reinforcement-learning/chapter-10/local-derivative-norm",
+  "frontier_cell": "rl-local-derivative-norm",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "target": "Distinguish a local identity of functions from an equality of their values at one input.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/LocalDerivativeNorm.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.local_scale_norm",
+    "BanditRLProof.PolicyGradient.local_add_norm"
+  ],
+  "source_assumptions": [
+    "Take a real normed space and a point x in an open set U. All functions have real values. Use Nₘ for the multilinear operator norm at x at order m, with the absolute value convention at order zero.",
+    "The scaling identity holds throughout the open set. Addition uses smooth functions there."
+  ],
+  "representation": [
+    "The scaling argument uses a fixed scalar. A variable transition probability needs a product estimate.",
+    "The norms are of ordinary iterated Fréchet derivatives at x."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Combine neighborhood congruence for iterated Fréchet derivatives, the smooth extension on the first-coordinate strip and the two affine product estimates."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.local_scale_norm",
+      "BanditRLProof.PolicyGradient.local_add_norm"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.local_scale_norm",
+      "BanditRLProof.PolicyGradient.local_add_norm"
+    ],
+    "known_consumers": [
+      "Tests.LocalDerivativeNormCanary.const_scaling_all",
+      "Tests.LocalDerivativeNormCanary.const_scaling_zero",
+      "Tests.LocalDerivativeNormCanary.at_zero_sum"
+    ],
+    "planned_consumers": [
+      "Use the discount as the nonnegative constant."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Do not apply constant scaling to an action coordinate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-local-derivative-norm",
+    "blind_decoder": "Blind reader neutral_n reconstructed the order-zero value estimate, the two endpoint conditions and the two orders in the interior inequality for the chosen extension. Packet SHA256 values 5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3",
+    "source_reviewer": "Independent reviewer repair_source checked the definition, eight statements, fourteen probes and the first-order example. The example uses equality at one quarter. The original strict condition excludes that table.",
+    "remaining_semantic_delta": "The scaling argument uses a fixed scalar. A variable transition probability needs a product estimate. The norms are of ordinary iterated Fréchet derivatives at x."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A policy equation is available throughout the open strip. To propagate an operator norm estimate, one must distinguish a constant multiplier, a sum and a coordinate multiplying a neighboring continuation.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.local_scale_norm",
+      "BanditRLProof.PolicyGradient.local_add_norm"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: When may a value identity be differentiated?",
+    "banditrlwiki": "no-change-with-reason: The norms here refer to the selected extension on the ambient Euclidean table. The interior recurrence is an inequality. Positive terminal orders are bounded by H+1 and all terminal orders above one vanish.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Two local norm rules prepare the chain recursion.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.LocalDerivativeNorm",
+      "python -B -m unittest tools.test_book_registry",
+      "Would equality of two functions at just one point determine their first derivatives?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/LocalDerivativeNorm.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-local-derivative-norm:5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3"
+      ],
+      "expected_information_gain": "Distinguish a local identity of functions from an equality of their values at one input.",
+      "shared_verified_context_digest": "5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The two functions coincide near the point.",
+      "selection_reason": "Do not apply constant scaling to an action coordinate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Supporting derivative estimates for Proposition 10.1",
+        "Three free coordinates per policy row"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.local_scale_norm",
+        "BanditRLProof.PolicyGradient.local_add_norm"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

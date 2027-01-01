@@ -1,0 +1,77 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 3.2.3, Lemma 3.1, printed p. 39 / PDF p. 51",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=51"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Printed Lemma 3.1 assumes a bounded spanning feature image. Its design has positive definite second moment, leverage at most d on all inputs, and support at most d(d+1)/2.",
+    "The independent repair assumes positive dimension and compact feature image instead of mere boundedness."
+  ],
+  "representation": [
+    "In one dimension the scalar second moment is an integral over an arbitrary probability measure with measurable feature. The nonattainment example has one action, natural states, zero reward and deterministic self loops.",
+    "For compact images use finite positive weights on the listed input set only. The entries outside are ignored. The leverage bound holds for every input."
+  ],
+  "signatures": {
+    "BanditRLProof.ExperimentDesign.scalar_criterion": {
+      "header": "theorem scalar_criterion :\n  ∀ {X : Type*} [MeasurableSpace X] (φ : X → ℝ) (_ : Measurable φ),\n    (∃ μ : Measure X, IsProbabilityMeasure μ ∧\n      0 < (∫ x, φ x ^ 2 ∂μ) ∧ ∀ x, φ x ^ 2 / (∫ y, φ y ^ 2 ∂μ) ≤ 1) ↔\n    (∃ z, 0 < φ z ^ 2 ∧ ∀ x, φ x ^ 2 ≤ φ z ^ 2)",
+      "sha256": "44b80c52f27f97ff3e83b23a5f0482daef0dfff07686d31712a3eca3ffb66f73"
+    },
+    "BanditRLProof.ExperimentDesign.no_design": {
+      "header": "theorem no_design :\n  (∀ n, 0 < sample n ∧ sample n < 1) ∧\n  (∀ θ : ℝ, ∃ w : ℝ, ∀ n, 0 + (∫ m, θ * sample m ∂Measure.dirac n) = w * sample n) ∧\n  (∀ μ : Measure ℕ, IsProbabilityMeasure μ →\n    0 < (∫ m, sample m ^ 2 ∂μ) ∧\n    ∃ n, 1 < sample n ^ 2 / (∫ m, sample m ^ 2 ∂μ))",
+      "sha256": "225bf71dd52b44d2490f8af6d0b96369a5aa661f5822e5d8805226354aa9b6c3"
+    },
+    "BanditRLProof.ExperimentDesign.compact_hull": {
+      "header": "theorem compact_hull {E : Type*} [AddCommGroup E] [Module ℝ E]\n    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]\n    [FiniteDimensional ℝ E] {K : Set E} (hk : IsCompact K) :\n    IsCompact (convexHull ℝ K)",
+      "sha256": "09f3bb95456d34680cb34c8247b5c902d822bb56566c466b6ffabb60aebdfb12"
+    },
+    "BanditRLProof.ExperimentDesign.semidefinite": {
+      "header": "theorem semidefinite {M : Matrix (Fin d) (Fin d) ℝ}\n    (h : M ∈ convexHull ℝ (atom '' K)) : M.PosSemidef",
+      "sha256": "afc270f73f1d914fab2b9e3f5fbb791b6c98de8494a03c910a64bda02508a39e"
+    },
+    "BanditRLProof.ExperimentDesign.seed": {
+      "header": "theorem seed [NeZero d] (hs : Submodule.span ℝ K = ⊤) :\n    ∃ M ∈ convexHull ℝ (atom '' K), M.PosDef",
+      "sha256": "a272667ac670fb068227fa0e6ea87c3de90556a49d6bacf10320d110a5ffe062"
+    },
+    "BanditRLProof.ExperimentDesign.det_step": {
+      "header": "theorem det_step (M : Matrix (Fin d) (Fin d) ℝ) (h : M.PosDef) (v : Fin d → ℝ) (t : ℝ) :\n    (M + t • vecMulVec v v).det = M.det * (1 + t * (v ⬝ᵥ (M⁻¹ *ᵥ v)))",
+      "sha256": "efd2e213f1907a2206b647e472158f859d90936e306e6cff9b2f23eb09d52bcb"
+    },
+    "BanditRLProof.ExperimentDesign.slope_cap": {
+      "header": "theorem slope_cap (a : ℝ) (h : ∀ t : ℝ, 0 < t → 1+t*a ≤ (1+t)^d) : a ≤ d",
+      "sha256": "cb7ff665b4aae6ca6a4c23307b2196bb80d8e945e2039a0199f61d970e98b9a1"
+    },
+    "BanditRLProof.ExperimentDesign.leverage_cap": {
+      "header": "theorem leverage_cap {K : Set (Matrix (Fin d) (Fin d) ℝ)} (hc : Convex ℝ K)\n    (M : Matrix (Fin d) (Fin d) ℝ) (hp : M.PosDef) (hm : IsMaxOn Matrix.det K M)\n    (hM : M ∈ K) (v : Fin d → ℝ) (hv : vecMulVec v v ∈ K) :\n    v ⬝ᵥ (M⁻¹ *ᵥ v) ≤ (d : ℝ)",
+      "sha256": "79cc8cad0004a18ad28e5a9f805b6471e65f030a0ef9488bac9a8b4ddc91a4fb"
+    },
+    "BanditRLProof.ExperimentDesign.optimal_moment": {
+      "header": "theorem optimal_moment {d : ℕ} [NeZero d] {K : Set (Fin d → ℝ)}\n    (hk : IsCompact K) (hs : Submodule.span ℝ K = ⊤) :\n    ∃ M ∈ convexHull ℝ (atom '' K), M.PosDef ∧\n      IsMaxOn Matrix.det (convexHull ℝ (atom '' K)) M ∧\n      ∀ v ∈ K, v ⬝ᵥ (M⁻¹ *ᵥ v) ≤ (d : ℝ)",
+      "sha256": "48e0a768d9dfd824e645d55f648ee2e455f408c7fa7c00be3af352cc7e8c214d"
+    },
+    "BanditRLProof.ExperimentDesign.tight_weights": {
+      "header": "theorem tight_weights {d : ℕ} {K : Set (Matrix (Fin d) (Fin d) ℝ)}\n    {M : Matrix (Fin d) (Fin d) ℝ} (hp : M.PosDef)\n    (hm : M ∈ convexHull ℝ K) (hb : ∀ A ∈ K, trace (M⁻¹ * A) ≤ d) :\n    ∃ (s : Finset (Matrix (Fin d) (Fin d) ℝ)) (p : Matrix (Fin d) (Fin d) ℝ → ℝ),\n      ↑s ⊆ K ∧ AffineIndependent ℝ (fun A : s => A.val) ∧\n      (∀ A ∈ s, 0 < p A) ∧ (∑ A ∈ s, p A) = 1 ∧ (∑ A ∈ s, p A • A) = M ∧\n      (∀ A ∈ s, trace (M⁻¹ * A) = d)",
+      "sha256": "d9f97a1a9bb8704a74102f3a0235d37b018f5ace12feef3bbd86a3ac343a9f60"
+    },
+    "BanditRLProof.ExperimentDesign.face_size": {
+      "header": "theorem face_size {d : ℕ} [NeZero d] (N : Matrix (Fin d) (Fin d) ℝ)\n    (s : Finset (Matrix (Fin d) (Fin d) ℝ))\n    (ha : AffineIndependent ℝ (fun A : s => A.val))\n    (hs : ∀ A ∈ s, ∀ i j, A i j = A j i)\n    (ht : ∀ A ∈ s, trace (N * A) = d) :\n    s.card ≤ d*(d+1)/2",
+      "sha256": "00d0df16dbb22e92eba34113677d28c738473a1d57846a382417f4a49b9a6497"
+    },
+    "BanditRLProof.ExperimentDesign.compact_design": {
+      "header": "theorem compact_design :\n  ∀ {X : Type*} {d : ℕ} [NeZero d] (φ : X → Fin d → ℝ),\n    IsCompact (Set.range φ) →\n    Submodule.span ℝ (Set.range φ) = ⊤ →\n    ∃ (s : Finset X) (p : X → ℝ),\n      s.card ≤ d*(d+1)/2 ∧ (∀ x ∈ s, 0 < p x) ∧ (∑ x ∈ s, p x) = 1 ∧\n      let M := ∑ x ∈ s, p x • Matrix.vecMulVec (φ x) (φ x)\n      M.PosDef ∧ ∀ x, φ x ⬝ᵥ (M⁻¹ *ᵥ φ x) ≤ (d : ℝ)",
+      "sha256": "6abe3116a3888028a6b9597927345223d5bae0570433f58998141b12ea99b4e9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OptimalDesign.lean": "540aa49b9f361947fb1c26827f347620a45fee58060f8085a92be22cad980593"
+  },
+  "blind_packet_sha256": "5eb03114880c4dd01f420e64245240cf7285cb565362f85db6c3d7b723e0d559",
+  "packet_digests": [
+    "5eb03114880c4dd01f420e64245240cf7285cb565362f85db6c3d7b723e0d559"
+  ],
+  "reviewed_statement": "def criterionTarget : Prop :=\n  ∀ {X : Type*} [MeasurableSpace X] (φ : X → ℝ) (_ : Measurable φ),\n    (∃ μ : Measure X, IsProbabilityMeasure μ ∧\n      0 < (∫ x, φ x ^ 2 ∂μ) ∧ ∀ x, φ x ^ 2 / (∫ y, φ y ^ 2 ∂μ) ≤ 1) ↔\n    (∃ z, 0 < φ z ^ 2 ∧ ∀ x, φ x ^ 2 ≤ φ z ^ 2)\n\nnoncomputable def sample (n : ℕ) : ℝ := 1 - 1 / ((n : ℝ) + 2)\n\ndef instanceTarget : Prop :=\n  (∀ n, 0 < sample n ∧ sample n < 1) ∧\n  (∀ θ : ℝ, ∃ w : ℝ, ∀ n, 0 + (∫ m, θ * sample m ∂Measure.dirac n) = w * sample n) ∧\n  (∀ μ : Measure ℕ, IsProbabilityMeasure μ →\n    0 < (∫ m, sample m ^ 2 ∂μ) ∧\n    ∃ n, 1 < sample n ^ 2 / (∫ m, sample m ^ 2 ∂μ))\n\ndef compactTarget : Prop :=\n  ∀ {X : Type*} {d : ℕ} [NeZero d] (φ : X → Fin d → ℝ),\n    IsCompact (Set.range φ) →\n    Submodule.span ℝ (Set.range φ) = ⊤ →\n    ∃ (s : Finset X) (p : X → ℝ),\n      s.card ≤ d*(d+1)/2 ∧ (∀ x ∈ s, 0 < p x) ∧ (∑ x ∈ s, p x) = 1 ∧\n      let M := ∑ x ∈ s, p x • Matrix.vecMulVec (φ x) (φ x)\n      M.PosDef ∧ ∀ x, φ x ⬝ᵥ (M⁻¹ *ᵥ φ x) ≤ (d : ℝ)",
+  "correspondence": "Printed Lemma 3.1 fails for bounded spanning images, even with Bellman completeness. The positive result adds compactness of the image and positive dimension. It proves the original numerical caps under these conditions. No uniqueness of an ellipsoid, efficient construction or regression rate is asserted."
+}

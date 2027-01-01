@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CIRCLE-ALIGNMENT-20261229",
+  "route": "reinforcement-learning/chapter-5/circle-alignment",
+  "frontier_cell": "rl-circle-alignment",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 5.5, independent argument using a full-turn integral for each history, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Use cancellation at the endpoints to express average alignment.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CircleAlignment.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.AngularLower.averaged_coordinate",
+    "BanditRLProof.RL.AngularLower.averaged_history",
+    "BanditRLProof.RL.AngularLower.averaged_alignment"
+  ],
+  "source_assumptions": [
+    "Fix a deterministic action rule with m positive angle pairs. At a fixed sign history h, write p for its probability at θ and sⱼ for its score in angle j. The action at h stays fixed while θ varies.",
+    "The rule depends on the observed string and stays fixed when the parameter varies."
+  ],
+  "representation": [
+    "The identity holds after averaging over the prior. A bound on the mixed moment is still needed for a cumulative lower bound.",
+    "The prior mean is taken after weighting each string by its probability."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the probability measure on one full period, finite products and the endpoint identity at a fixed history."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.AngularLower.history_transfer",
+      "BanditRLProof.RL.AngularLower.angular_substitute",
+      "BanditRLProof.RL.AngularLower.angular_cosine_sum"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.AngularLower.averaged_coordinate",
+      "BanditRLProof.RL.AngularLower.averaged_history",
+      "BanditRLProof.RL.AngularLower.averaged_alignment"
+    ],
+    "known_consumers": [
+      "Tests.CircleAlignmentCanary.one_coordinate",
+      "Tests.CircleAlignmentCanary.selected_history",
+      "Tests.CircleAlignmentCanary.initial_half"
+    ],
+    "planned_consumers": [
+      "Combine this identity with the bounds on the second moments."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Carry just one copy of the history probability."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-circle-alignment",
+    "blind_decoder": "The reconstruction distinguished the one-dimensional interval integral from the expectation over all angles. Packet SHA256 values 070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa",
+    "source_reviewer": "The reviewer checked the normalization, coordinate order, single likelihood weight and initial gap.",
+    "remaining_semantic_delta": "The identity holds after averaging over the prior. A bound on the mixed moment is still needed for a cumulative lower bound. The prior mean is taken after weighting each string by its probability."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "For a chosen history, its probability varies with the hidden angles. Averaging one angle transfers the derivative of that probability to a trigonometric factor.",
+    "focus_targets": [
+      "BanditRLProof.RL.AngularLower.averaged_coordinate",
+      "BanditRLProof.RL.AngularLower.averaged_history",
+      "BanditRLProof.RL.AngularLower.averaged_alignment"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does the score tell us about alignment?",
+    "banditrlwiki": "no-change-with-reason: At a fixed history, the prior means of p times the sine times the score and p times the cosine agree in each coordinate. Each term contains the history probability p once. Summing gives an identity for the average reward gap.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "An average identity alone does not force every parameter to have a large gap.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CircleAlignment",
+      "python -B -m unittest tools.test_book_registry",
+      "Where does the weight of each history enter the calculation?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CircleAlignment.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-circle-alignment:070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa"
+      ],
+      "expected_information_gain": "Use cancellation at the endpoints to express average alignment.",
+      "shared_verified_context_digest": "070bcde23ae26fa045e309d728efb70951da6e5e20989be7043fa03eabed00aa"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Apply the slice result to the two continuous terms.",
+      "selection_reason": "Carry just one copy of the history probability."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, independent argument using a full-turn integral for each history",
+        "The decision set and the linear reward model"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.AngularLower.averaged_coordinate",
+        "BanditRLProof.RL.AngularLower.averaged_history",
+        "BanditRLProof.RL.AngularLower.averaged_alignment"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

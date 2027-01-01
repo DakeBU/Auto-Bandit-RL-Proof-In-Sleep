@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.8, Three properties of one class, printed p. 101 / PDF p. 113",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=113"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use measurable unit-bounded features, bounded backups and a fixed initial state. Each candidate in the product has a supplied consistent measurable greedy policy.",
+    "The model has nonempty actions, measurable features of norm at most one and an all-weight backup preserving the nonnegative radius W."
+  ],
+  "representation": [
+    "The policy family is supplied. The estimate is uniform over tested candidates for each given date and observation law.",
+    "A fixed initial state and consistent measurable policies for every member of the full product."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.product_inputs": {
+      "header": "theorem product_inputs :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (x : S) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (W : ℝ)\n    (U : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n    (π : (Fin H → ↥(weights (fun s a => φ (s,a)) W H)) → ℕ → S → A),\n    0 ≤ W → Measurable φ → (∀ y, ‖φ y‖ ≤ 1) → boundedBackups M H φ W U →\n    let q := productScore H φ W\n    (∀ g, consistent H (q g) (π g)) →\n    (∃ z, realizes M H (q z)) ∧\n    budgeted H d 1 (max 1 (2*W)) (modeError false M x H q π) ∧\n    uniformRate H (scoreFamily M H q) (fun m p => qRadius d m W H p)",
+      "sha256": "9ced5e1e0b8b8ed08424f594063c961ca4717115a7ce18909ac2f1ab17dd7d8d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ProductInputs.lean": "d92c975110e48b9a152140f29b5c02b79ddd841d9877dae6a8a2b81ad2d6db44"
+  },
+  "blind_packet_sha256": "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34",
+  "packet_digests": [
+    "3a1153a32071ca187f6ed507ab608acdfef60a3d53cdbadd0ffecde4048dcd34"
+  ],
+  "reviewed_statement": "def productInputsTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A] {d : ℕ}\n    (M : Model S A) (x : S) (H : ℕ) (φ : S × A → EuclideanSpace ℝ (Fin d)) (W : ℝ)\n    (U : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))\n    (π : (Fin H → ↥(weights (fun s a => φ (s,a)) W H)) → ℕ → S → A),\n    0 ≤ W → Measurable φ → (∀ y, ‖φ y‖ ≤ 1) → boundedBackups M H φ W U →\n    let q := productScore H φ W\n    (∀ g, consistent H (q g) (π g)) →\n    (∃ z, realizes M H (q z)) ∧\n    budgeted H d 1 (max 1 (2*W)) (modeError false M x H q π) ∧\n    uniformRate H (scoreFamily M H q) (fun m p => qRadius d m W H p)",
+  "correspondence": "The policy family is supplied. The estimate is uniform over tested candidates for each given date and observation law."
+}

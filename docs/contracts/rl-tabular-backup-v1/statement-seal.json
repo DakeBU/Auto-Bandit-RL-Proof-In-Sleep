@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (6.2) on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Let n be the steps left and let i equal n minus one at a decision. Slot i holds the reward r, the bonus b and transition weights P for that decision. Compute a table of raw scores Q and a capped state value V.",
+    "Use nonnegative weights to carry the lower bound from layer to layer."
+  ],
+  "representation": [
+    "The table accepts weights and bonuses as inputs. It does not generate episode data.",
+    "Store the input for layer i plus one at slot i."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.tabular_terminal": {
+      "header": "theorem tabular_terminal {S A : ℕ} [NeZero A] (r b : ℕ → Fin S × Fin A → ℝ) (P : ℕ → Fin S × Fin A → Fin S → ℝ) (s : Fin S) :\n    tabularV 0 (tabularQ r b P 0) s = 0",
+      "sha256": "3a783480b00695e8abff9d8c825f611aa12825fb361de1a85a7a878316c90c78"
+    },
+    "BanditRLProof.RL.TabularExploration.equation_6_2": {
+      "header": "theorem equation_6_2 {S A : ℕ} (r b : ℕ → Fin S × Fin A → ℝ) (P : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (H h : ℕ) (hh : h < H) (p : Fin S × Fin A) :\n    tabularQ r b P (H-h) p =\n      r (H-h-1) p + b (H-h-1) p +\n        ∑ z, P (H-h-1) p z * tabularV (H-h-1) (tabularQ r b P (H-h-1)) z",
+      "sha256": "9d2c50a29cbd75d3ff6bdf0045cc83d3fafd3e083bd25f6f1db6b35bde7f3783"
+    },
+    "BanditRLProof.RL.TabularExploration.tabular_value_rule": {
+      "header": "theorem tabular_value_rule {S A : ℕ} (H h : ℕ) (hh : h ≤ H) (q : Fin S × Fin A → ℝ) (s : Fin S) :\n    tabularV (H-h) q s = min ((H:ℝ)-h) (⨆ a, q (s,a))",
+      "sha256": "328391131656e7c5a76d9b70f53d9148b5a47263452046c6b8526506c6f88713"
+    },
+    "BanditRLProof.RL.TabularExploration.tabular_value_range": {
+      "header": "theorem tabular_value_range {S A : ℕ} [NeZero A] (r b : ℕ → Fin S × Fin A → ℝ) (P : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (n : ℕ) (hr : ∀ i < n, ∀ p, 0 ≤ r i p) (hb : ∀ i < n, ∀ p, 0 ≤ b i p)\n    (hp : ∀ i < n, ∀ p z, 0 ≤ P i p z) (s : Fin S) :\n    tabularV n (tabularQ r b P n) s ∈ Set.Icc 0 (n:ℝ)",
+      "sha256": "dda980a4e1f9fc031525b40ff7f0235af69afde707efb7d67c23c968a503fad0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularBackup.lean": "6d58f262593614b3091459ce10586d55fd5a07e5091f064334852117b652ec63"
+  },
+  "blind_packet_sha256": "7fe8ad17a5c4ba955d1659b26670d8e1a5775c888577c815f32f421e01e6e16b",
+  "packet_digests": [
+    "7fe8ad17a5c4ba955d1659b26670d8e1a5775c888577c815f32f421e01e6e16b"
+  ],
+  "reviewed_statement": "theorem tabular_terminal {S A : ℕ} [NeZero A] (r b : ℕ → Fin S × Fin A → ℝ) (P : ℕ → Fin S × Fin A → Fin S → ℝ) (s : Fin S) :\n    tabularV 0 (tabularQ r b P 0) s = 0\n\ntheorem equation_6_2 {S A : ℕ} (r b : ℕ → Fin S × Fin A → ℝ) (P : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (H h : ℕ) (hh : h < H) (p : Fin S × Fin A) :\n    tabularQ r b P (H-h) p =\n      r (H-h-1) p + b (H-h-1) p +\n        ∑ z, P (H-h-1) p z * tabularV (H-h-1) (tabularQ r b P (H-h-1)) z\n\ntheorem tabular_value_rule {S A : ℕ} (H h : ℕ) (hh : h ≤ H) (q : Fin S × Fin A → ℝ) (s : Fin S) :\n    tabularV (H-h) q s = min ((H:ℝ)-h) (⨆ a, q (s,a))\n\ntheorem tabular_value_range {S A : ℕ} [NeZero A] (r b : ℕ → Fin S × Fin A → ℝ) (P : ℕ → Fin S × Fin A → Fin S → ℝ)\n    (n : ℕ) (hr : ∀ i < n, ∀ p, 0 ≤ r i p) (hb : ∀ i < n, ∀ p, 0 ≤ b i p)\n    (hp : ∀ i < n, ∀ p z, 0 ≤ P i p z) (s : Fin S) :\n    tabularV n (tabularQ r b P n) s ∈ Set.Icc 0 (n:ℝ)",
+  "correspondence": "The first three cards give the terminal condition and the two value equations."
+}

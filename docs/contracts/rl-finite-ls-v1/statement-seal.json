@@ -1,0 +1,123 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.11, least-squares generalization with a finite class, printed p. 191 / PDF p. 203",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "One probability space carrying measurable inputs and real responses. A positive scale B bounds responses almost surely and bounds every candidate and the specified conditional mean pointwise between zero and B.",
+    "The class is finite, nonempty and fixed in advance. Each candidate is measurable. The full sample law is the finite product of the one-row law.",
+    "Sample size strictly positive and confidence failure parameter strictly between zero and one for the final bound."
+  ],
+  "representation": [
+    "Orthogonality of the response residual to all bounded measurable input functions expresses the conditional mean. The prediction risk integral equals the squared error under the input marginal.",
+    "A fixed signed exponential tilt replaces the Bernstein step. This proves a half-risk plus additive deviation and does not prove the separate display (A.1).",
+    "The event covers every empirical minimizer simultaneously, including ties. The true regression function need not belong to the candidate class."
+  ],
+  "signatures": {
+    "BanditRLProof.FiniteLS.loss_bounds": {
+      "header": "theorem loss_bounds {a b y B : ℝ} (ha : a ∈ Set.Icc 0 B) (hb : b ∈ Set.Icc 0 B)\n    (hy : y ∈ Set.Icc 0 B) :\n    |(a-y)^2 - (b-y)^2| ≤ B^2 ∧\n    ((a-y)^2 - (b-y)^2)^2 ≤ 4 * B^2 * (a-b)^2",
+      "sha256": "a3fe743e3d3b52cc52e6532e99ae7cacfa98a0a96a3799a17c7eb9d6503451d8"
+    },
+    "BanditRLProof.FiniteLS.small_exp": {
+      "header": "theorem small_exp {u : ℝ} (hu : |u| ≤ 1/5) :\n    Real.exp u ≤ 1 + u + 5/8 * u^2",
+      "sha256": "153421b3f2d4e708bae65e0c2572603529ea9694c105ce67852c6b66bf738a5f"
+    },
+    "BanditRLProof.FiniteLS.risk_integrable": {
+      "header": "theorem risk_integrable (h : regression μ x y m B)\n    (hf : Measurable f) (hb : ∀ a, f a ∈ Set.Icc 0 B) :\n    Integrable (fun ω => (f (x ω) - m (x ω))^2) μ",
+      "sha256": "ed75d860cdd48f358dfa965374b9635fadadd6df1473e3eec5422c089a9df113"
+    },
+    "BanditRLProof.FiniteLS.excess_range": {
+      "header": "theorem excess_range (h : regression μ x y m B)\n    (hf : Measurable f) (hb : ∀ a, f a ∈ Set.Icc 0 B) :\n    Measurable (excess x y m f) ∧ (∀ᵐ ω ∂μ, |excess x y m f ω| ≤ B^2)",
+      "sha256": "cb6b41c19466ab7ec98326d7f33fa2273f74152e8df2970d05bdee31a700a8fe"
+    },
+    "BanditRLProof.FiniteLS.excess_mean": {
+      "header": "theorem excess_mean (h : regression μ x y m B)\n    (hf : Measurable f) (hb : ∀ a, f a ∈ Set.Icc 0 B) :\n    (∫ ω, excess x y m f ω ∂μ) = risk μ x m f",
+      "sha256": "392a68dfe55c4883b24f6aeb1804b4382a8fb2d5553b3c5abebc56932c4f3e34"
+    },
+    "BanditRLProof.FiniteLS.excess_moments": {
+      "header": "theorem excess_moments :\n  ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (x : Ω → X) (y : Ω → ℝ) (m : X → ℝ)\n    (B : ℝ) (f : X → ℝ),\n    regression μ x y m B → Measurable f → (∀ a, f a ∈ Set.Icc 0 B) →\n    (∀ᵐ ω ∂μ, |excess x y m f ω| ≤ B^2) ∧\n    (∫ ω, excess x y m f ω ∂μ) = risk μ x m f ∧\n    (∫ ω, (excess x y m f ω)^2 ∂μ) ≤ 4 * B^2 * risk μ x m f",
+      "sha256": "546a89b2818e135af6ede208f16b3112c06ace0781d12f2c45a45692a57b5887"
+    },
+    "BanditRLProof.FiniteLS.tilt_range": {
+      "header": "theorem tilt_range {B s z : ℝ} (hp : 0 < B) (hs : |s| = 1) (hz : |z| ≤ B^2) :\n    |s / (5*B^2) * z| ≤ 1/5",
+      "sha256": "a189d38cbea2f5711236f76ddfde36956c4da843f8bcd225cb36560e69a5d9ca"
+    },
+    "BanditRLProof.FiniteLS.tilt_budget": {
+      "header": "theorem tilt_budget {B s u v : ℝ} (hp : 0 < B) (hs : |s| = 1) (hv : v ≤ 4*B^2*u) :\n    1 + s / (5*B^2) * u + (5/8 * (s / (5*B^2))^2) * v ≤\n      Real.exp (s / (5*B^2) * u + u / (10*B^2))",
+      "sha256": "7e67413a92b270214460bd4f89a008eff8b00e8c056b741549d24c16b950bd51"
+    },
+    "BanditRLProof.FiniteLS.tilted_moment": {
+      "header": "theorem tilted_moment {Z : Ω → ℝ} {s B u : ℝ} (hp : 0 < B) (hs : |s| = 1)\n    (hm : Measurable Z) (hb : ∀ᵐ ω ∂μ, |Z ω| ≤ B^2)\n    (hu : (∫ ω, Z ω ∂μ) = u) (hv : (∫ ω, (Z ω)^2 ∂μ) ≤ 4 * B^2 * u) :\n    Integrable (fun ω => Real.exp (s / (5*B^2) * Z ω)) μ ∧\n    (∫ ω, Real.exp (s / (5*B^2) * Z ω) ∂μ) ≤\n      Real.exp (s / (5*B^2) * u + u / (10*B^2))",
+      "sha256": "76ae746b040d5b980dc9334974f4498aaccbbd36bef54ac59529c1ec1d216cf8"
+    },
+    "BanditRLProof.FiniteLS.product_tail": {
+      "header": "theorem product_tail {Z : Ω → ℝ} {t c : ℝ} (n : ℕ) (L : ℝ)\n    (hi : Integrable (fun ω => Real.exp (t * Z ω)) μ)\n    (hm : (∫ ω, Real.exp (t * Z ω) ∂μ) ≤ Real.exp c) :\n    (samples μ n).real {D | (n:ℝ)*c + L ≤ t * ∑ i, Z (D i)} ≤ Real.exp (-L)",
+      "sha256": "cfcfebb909f60ba9fb8976775ae7f8ce661f8ad175dbda33c6a35f04985e878b"
+    },
+    "BanditRLProof.FiniteLS.threshold_scale": {
+      "header": "theorem threshold_scale {B : ℝ} (hp : 0 < B) (n : ℕ) (s u v L : ℝ) :\n    (n:ℝ)*u/2 + 5*B^2*L ≤ s*(v-(n:ℝ)*u) ↔\n    (n:ℝ) * (s/(5*B^2)*u + u/(10*B^2)) + L ≤ s/(5*B^2)*v",
+      "sha256": "b4d7caea06f9cf1ee451289a55cad1ac8440d366e468af2f47ab5bb751858d11"
+    },
+    "BanditRLProof.FiniteLS.signed_tail": {
+      "header": "theorem signed_tail :\n  ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (x : Ω → X) (y : Ω → ℝ) (m : X → ℝ)\n    (B : ℝ) (f : X → ℝ) (n : ℕ) (L s : ℝ),\n    regression μ x y m B → Measurable f → (∀ a, f a ∈ Set.Icc 0 B) → |s| = 1 →\n    (samples μ n).real {D |\n      (n:ℝ) * risk μ x m f / 2 + 5 * B^2 * L ≤\n        s * ((∑ i, excess x y m f (D i)) - (n:ℝ) * risk μ x m f)} ≤ Real.exp (-L)",
+      "sha256": "4398232e7bcdf97c2e54763e37ed295df3ffc1d0ecfc3290fc34f952b9139d29"
+    },
+    "BanditRLProof.FiniteLS.outside_measurable": {
+      "header": "theorem outside_measurable (h : regression μ x y m B)\n    (hf : Measurable f) (hb : ∀ a, f a ∈ Set.Icc 0 B) (n : ℕ) (L : ℝ) :\n    MeasurableSet (outside μ x y m B n L f)",
+      "sha256": "4b5717d24ed94fa7571e3d70b0d55e4f34a306dce3301b259b25b0609e8e6e93"
+    },
+    "BanditRLProof.FiniteLS.outside_bound": {
+      "header": "theorem outside_bound (h : regression μ x y m B)\n    (hf : Measurable f) (hb : ∀ a, f a ∈ Set.Icc 0 B) (n : ℕ) (L : ℝ) :\n    (samples μ n).real (outside μ x y m B n L f) ≤ 2 * Real.exp (-L)",
+      "sha256": "b31d645976b6dd4b5b950a514bc7810718e29c732d475ef8993c642922936bd8"
+    },
+    "BanditRLProof.FiniteLS.log_cost": {
+      "header": "theorem log_cost {N : ℕ} (hN : 0 < N) {δ : ℝ} (hδ : 0 < δ) :\n    (N:ℝ) * (2 * Real.exp (-Real.log (2 * (N:ℝ) / δ))) = δ",
+      "sha256": "199b7c3c84cefdbaa0265e767cb5898ce53be90f3cbd91495211c141086d6d76"
+    },
+    "BanditRLProof.FiniteLS.simultaneous": {
+      "header": "theorem simultaneous (h : regression μ x y m B) {F : Finset (X → ℝ)}\n    (hne : F.Nonempty) (hf : ∀ f ∈ F, Measurable f ∧ ∀ a, f a ∈ Set.Icc 0 B)\n    (n : ℕ) {δ : ℝ} (hδ : 0 < δ) :\n    1-δ ≤ (samples μ n).real\n      (⋃ f ∈ F, outside μ x y m B n (Real.log (2 * (F.card : ℝ) / δ)) f)ᶜ",
+      "sha256": "7bce9d0de5c65c2bdb2e95a9cabe00b37db1758c14b0d838392d4966cb32707b"
+    },
+    "BanditRLProof.FiniteLS.sum_excess": {
+      "header": "theorem sum_excess {n : ℕ} (x : Ω → X) (y : Ω → ℝ) (m f : X → ℝ) (D : Fin n → Ω) :\n    (∑ i, excess x y m f (D i)) = sumLoss x y D f - sumLoss x y D m",
+      "sha256": "9bac4b5b8d0a66de3dacc297c143e559a0b50dd3e2e19be06974952f9ba95b2a"
+    },
+    "BanditRLProof.FiniteLS.compare_on_event": {
+      "header": "theorem compare_on_event {n : ℕ} (hn : 0 < n) {D : Fin n → Ω} {L : ℝ} {g : X → ℝ}\n    (hf : D ∉ outside μ x y m B n L f) (hg : D ∉ outside μ x y m B n L g)\n    (he : sumLoss x y D f ≤ sumLoss x y D g) :\n    risk μ x m f ≤ 20 * B^2 * L / n + 3 * risk μ x m g",
+      "sha256": "421654254917ee79986a90d2b1af169c7d0c2452166b09290718ce44b97f1001"
+    },
+    "BanditRLProof.FiniteLS.erm_bound": {
+      "header": "theorem erm_bound :\n  ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (x : Ω → X) (y : Ω → ℝ) (m : X → ℝ)\n    (B : ℝ) (F : Finset (X → ℝ)) (n : ℕ) (δ : ℝ),\n    regression μ x y m B → F.Nonempty →\n    (∀ f ∈ F, Measurable f ∧ ∀ a, f a ∈ Set.Icc 0 B) →\n    0 < n → 0 < δ → δ < 1 →\n    1 - δ ≤ (samples μ n).real {D | ∀ f ∈ F,\n      (∀ g ∈ F, sumLoss x y D f ≤ sumLoss x y D g) →\n      risk μ x m f ≤ 20 * B^2 * Real.log (2 * (F.card : ℝ) / δ) / n +\n        3 * sInf (risk μ x m '' (F : Set (X → ℝ)))}",
+      "sha256": "e3ca4df771ed01eaf59f27e7a87a0bbc20456768d4c95b369115568d57136aaf"
+    },
+    "BanditRLProof.FiniteLS.all_tests": {
+      "header": "theorem all_tests {ι : Type*} {F : Finset ι} {p : Ω → ι → Prop}\n    (h : ∀ i ∈ F, MeasurableSet {ω | p ω i}) :\n    MeasurableSet {ω | ∀ i ∈ F, p ω i}",
+      "sha256": "5f2ffadc0284cd42c40f0ff00639980b62433e7c8e2dead15929835774644514"
+    },
+    "BanditRLProof.FiniteLS.sum_measurable": {
+      "header": "theorem sum_measurable (n : ℕ) (hx : Measurable x) (hy : Measurable y)\n    (hf : Measurable f) : Measurable (fun D : Fin n → Ω => sumLoss x y D f)",
+      "sha256": "c41376772cf6ba239095251b5f2ff9950500d8bbea8ddd20424661634f8790da"
+    },
+    "BanditRLProof.FiniteLS.success_measurable": {
+      "header": "theorem success_measurable (n : ℕ) (hx : Measurable x) (hy : Measurable y)\n    {F : Finset (X → ℝ)} (hf : ∀ f ∈ F, Measurable f) (R : (X → ℝ) → Prop) :\n    MeasurableSet {D : Fin n → Ω | ∀ f ∈ F,\n      (∀ g ∈ F, sumLoss x y D f ≤ sumLoss x y D g) → R f}",
+      "sha256": "1fb9c83ed62c9086f5781ec704e7dc2ddba5bed63e5b7482c44ea3103ba2c935"
+    },
+    "BanditRLProof.FiniteLS.marginal_risk": {
+      "header": "theorem marginal_risk (μ : Measure Ω) (hx : Measurable x) (hm : Measurable m) (hf : Measurable f) :\n    risk μ x m f = ∫ a, (f a - m a)^2 ∂μ.map x",
+      "sha256": "340d9def9c5b07eca662e42d9a385b8bf3aff89fc97bd9fa921f796c72e08faa"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FiniteLS.lean": "934f2e53049a5831c3a9f841ee74a4b750f0dbcde503cda71acdbe7fc6caa937"
+  },
+  "blind_packet_sha256": "de9ea8a05844935251572346a803f366e0ec78b2c969fc973642b0a4df602805",
+  "packet_digests": [
+    "de9ea8a05844935251572346a803f366e0ec78b2c969fc973642b0a4df602805"
+  ],
+  "reviewed_statement": "section\nvariable {Ω X : Type*}\n\ndef excess (x : Ω → X) (y : Ω → ℝ) (m f : X → ℝ) (ω : Ω) : ℝ :=\n  (f (x ω) - y ω)^2 - (m (x ω) - y ω)^2\n\ndef sumLoss {n : ℕ} (x : Ω → X) (y : Ω → ℝ) (D : Fin n → Ω) (f : X → ℝ) : ℝ :=\n  ∑ i, (f (x (D i)) - y (D i))^2\n\nvariable [MeasurableSpace Ω] [MeasurableSpace X]\n\ndef regression (μ : Measure Ω) (x : Ω → X) (y : Ω → ℝ) (m : X → ℝ) (B : ℝ) : Prop :=\n  0 < B ∧ Measurable x ∧ Measurable y ∧ Measurable m ∧\n  (∀ᵐ ω ∂μ, y ω ∈ Set.Icc 0 B) ∧ (∀ a, m a ∈ Set.Icc 0 B) ∧\n  ∀ h : X → ℝ, Measurable h → (∃ K, ∀ a, |h a| ≤ K) →\n    (∫ ω, h (x ω) * (y ω - m (x ω)) ∂μ) = 0\n\ndef risk (μ : Measure Ω) (x : Ω → X) (m f : X → ℝ) : ℝ :=\n  ∫ ω, (f (x ω) - m (x ω))^2 ∂μ\n\ndef samples (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ) : Measure (Fin n → Ω) :=\n  Measure.pi fun _ => μ\n\nend\n\ndef momentTarget : Prop :=\n  ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (x : Ω → X) (y : Ω → ℝ) (m : X → ℝ)\n    (B : ℝ) (f : X → ℝ),\n    regression μ x y m B → Measurable f → (∀ a, f a ∈ Set.Icc 0 B) →\n    (∀ᵐ ω ∂μ, |excess x y m f ω| ≤ B^2) ∧\n    (∫ ω, excess x y m f ω ∂μ) = risk μ x m f ∧\n    (∫ ω, (excess x y m f ω)^2 ∂μ) ≤ 4 * B^2 * risk μ x m f\n\ndef tailTarget : Prop :=\n  ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (x : Ω → X) (y : Ω → ℝ) (m : X → ℝ)\n    (B : ℝ) (f : X → ℝ) (n : ℕ) (L s : ℝ),\n    regression μ x y m B → Measurable f → (∀ a, f a ∈ Set.Icc 0 B) → |s| = 1 →\n    (samples μ n).real {D |\n      (n:ℝ) * risk μ x m f / 2 + 5 * B^2 * L ≤\n        s * ((∑ i, excess x y m f (D i)) - (n:ℝ) * risk μ x m f)} ≤ Real.exp (-L)\n\ndef ermTarget : Prop :=\n  ∀ {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (x : Ω → X) (y : Ω → ℝ) (m : X → ℝ)\n    (B : ℝ) (F : Finset (X → ℝ)) (n : ℕ) (δ : ℝ),\n    regression μ x y m B → F.Nonempty →\n    (∀ f ∈ F, Measurable f ∧ ∀ a, f a ∈ Set.Icc 0 B) →\n    0 < n → 0 < δ → δ < 1 →\n    1 - δ ≤ (samples μ n).real {D | ∀ f ∈ F,\n      (∀ g ∈ F, sumLoss x y D f ≤ sumLoss x y D g) →\n      risk μ x m f ≤ 20 * B^2 * Real.log (2 * (F.card : ℝ) / δ) / n +\n        3 * sInf (risk μ x m '' (F : Set (X → ℝ)))}",
+  "correspondence": "Lemma A.11 for independent copies and a fixed finite nonempty class of bounded measurable predictors. All empirical minimizers satisfy the original twenty and three bound on a common event. No verification of display (A.1) or claim for adaptive sampling."
+}

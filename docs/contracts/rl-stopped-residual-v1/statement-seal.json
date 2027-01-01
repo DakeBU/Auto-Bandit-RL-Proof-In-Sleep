@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A scalar update is active while the absolute balance is below b. The oriented observation z has absolute value at most one. For a drift x between zero and one inclusive let D equal z minus x when active and zero once stopped.",
+    "The indicator is based on the pre-observation balance."
+  ],
+  "representation": [
+    "The pointwise loss ceiling still has to be proved for the actual action and comparator of a bandit policy.",
+    "The oriented residual is an analytical quantity. The policy need not know the drift."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.frozen_right": {
+      "header": "theorem frozen_right (b x s : ℝ) (hb : 0 < b) (h : b ≤ s) :\n    lossCeiling b x s = 0",
+      "sha256": "ba0f457283d4c441a915b8b58af8f0664ffebf51f4751b0756d5ba6d8acfe12e"
+    },
+    "BanditRLProof.RL.FixedPrior.error_weight": {
+      "header": "theorem error_weight (b x s : ℝ) (hx : 0 ≤ x) (h : s ≤ -b) :\n    1 ≤ Real.exp (-x*b) * Real.exp (-x*s)",
+      "sha256": "6fb781cc80075a33bebad34c699520caf80f72c74c3fdb18d399f55cf7c5b0a0"
+    },
+    "BanditRLProof.RL.FixedPrior.residual_exponential": {
+      "header": "theorem residual_exponential (b s z x : ℝ) (hx : 0 ≤ x) (hu : x ≤ 1) (hz : |z| ≤ 1) :\n    Real.exp (-x * stoppedAdd b s z) ≤\n      Real.exp (-x*s) - x*(Real.exp (-x*s)*testResidual b x s z)",
+      "sha256": "fef0c99dbf44b5a354166ef9679f8656a5e8d8349ce8c780a23f433592ec4e68"
+    },
+    "BanditRLProof.RL.FixedPrior.loss_balance": {
+      "header": "theorem loss_balance (b s z x c : ℝ) (hx : 0 ≤ x) (hc : c ≤ lossCeiling b x s) :\n    c ≤ 2*(stoppedAdd b s z-s) - 2*testResidual b x s z +\n      (2*x*Real.exp (-x*b))*Real.exp (-x*s)",
+      "sha256": "7a52d1912cfde8149b0a9faaf36660b15ad32cb9f3878adf6cc1981ded2e7d5a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StoppedResidual.lean": "f1ab1a3b82278567157de3fc7d2e0e823212628ab83159a6a6275042de948a30"
+  },
+  "blind_packet_sha256": "f1ebbf07fad97fea2507c7db18ad3217c89d1bcf087b04937fd1b971581e41dc",
+  "packet_digests": [
+    "f1ebbf07fad97fea2507c7db18ad3217c89d1bcf087b04937fd1b971581e41dc"
+  ],
+  "reviewed_statement": "theorem frozen_right (b x s : ℝ) (hb : 0 < b) (h : b ≤ s) :\n    lossCeiling b x s = 0\n\ntheorem error_weight (b x s : ℝ) (hx : 0 ≤ x) (h : s ≤ -b) :\n    1 ≤ Real.exp (-x*b) * Real.exp (-x*s)\n\ntheorem residual_exponential (b s z x : ℝ) (hx : 0 ≤ x) (hu : x ≤ 1) (hz : |z| ≤ 1) :\n    Real.exp (-x * stoppedAdd b s z) ≤\n      Real.exp (-x*s) - x*(Real.exp (-x*s)*testResidual b x s z)\n\ntheorem loss_balance (b s z x c : ℝ) (hx : 0 ≤ x) (hc : c ≤ lossCeiling b x s) :\n    c ≤ 2*(stoppedAdd b s z-s) - 2*testResidual b x s z +\n      (2*x*Real.exp (-x*b))*Real.exp (-x*s)",
+  "correspondence": "The exponential and loss comparisons hold before any averaging."
+}

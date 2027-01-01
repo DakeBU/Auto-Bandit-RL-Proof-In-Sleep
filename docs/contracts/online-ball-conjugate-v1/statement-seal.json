@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Example 6.29, the conjugate on a Euclidean unit ball, printed p. 76 / PDF p. 88",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=88"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use half the squared Euclidean norm on a finite-dimensional real inner product space. Let F be this penalty restricted to the closed unit ball V.",
+    "Half the squared Euclidean norm on the closed unit ball.",
+    "Euclidean unit ball, half-square generator and feasible base."
+  ],
+  "representation": [
+    "The radial formula uses Euclidean geometry. The preceding dual update applies to a general norm.",
+    "The ambient real inner product supplies the Euclidean norm. The claimed gradient is also the unique nearest point."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.clipped_support": {
+      "header": "theorem clipped_support {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (u z : E) :\n    u ∈ SourceSubdifferential\n      (restrictedPenalty {y : E | ‖y‖ ≤ 1} (fun y => ‖y‖^2 / 2)) z ↔ z = radialClip u",
+      "sha256": "7d83806765063a42d817fbad3f779fc0621cccc2a20531589021497165ad3152"
+    },
+    "BanditRL.OnlineConvex.ball_conjugate": {
+      "header": "theorem ball_conjugate :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E],\n    let ψ := fun z : E => ‖z‖^2 / 2\n    let V := {z : E | ‖z‖ ≤ 1}\n    let f := restrictedPenalty V ψ\n    ∀ u : E,\n      HasGradientAt ψ u u ∧\n      fenchelConjugate f u =\n        ((if ‖u‖ ≤ 1 then ‖u‖^2 / 2 else ‖u‖-1/2 : ℝ) : EReal) ∧\n      HasGradientAt (fun v => (fenchelConjugate f v).toReal) (radialClip u) u ∧\n      radialClip u = (if ‖u‖ ≤ 1 then u else ‖u‖⁻¹ • u) ∧\n      radialClip u ∈ V ∧ (∀ z ∈ V, ‖u-radialClip u‖ ≤ ‖u-z‖) ∧\n      ∀ x ∈ V, ∀ η : ℝ, 0 < η →\n        {z | z ∈ V ∧ IsMinOn (fun y => inner ℝ u y + (1/η) * divergence ψ y x) V z} =\n          {radialClip (x-η • u)}",
+      "sha256": "1edcd8fc70acd9a94d2f17b516746b142b0a8f3d71aece18166232b0d9e8ab99"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBallConjugate.lean": "c0b4dc365882bdc502cb55c21e13300bb5a6e25e29f81d290d2298c4a1b8f153"
+  },
+  "blind_packet_sha256": "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b",
+  "packet_digests": [
+    "44b8cb2a69e4305888ce05ae16e27f263e7b9592a2539a1709882e3d6c2aad1b"
+  ],
+  "reviewed_statement": "def ballTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E],\n    let ψ := fun z : E => ‖z‖^2 / 2\n    let V := {z : E | ‖z‖ ≤ 1}\n    let f := restrictedPenalty V ψ\n    ∀ u : E,\n      HasGradientAt ψ u u ∧\n      fenchelConjugate f u =\n        ((if ‖u‖ ≤ 1 then ‖u‖^2 / 2 else ‖u‖-1/2 : ℝ) : EReal) ∧\n      HasGradientAt (fun v => (fenchelConjugate f v).toReal) (radialClip u) u ∧\n      radialClip u = (if ‖u‖ ≤ 1 then u else ‖u‖⁻¹ • u) ∧\n      radialClip u ∈ V ∧ (∀ z ∈ V, ‖u-radialClip u‖ ≤ ‖u-z‖) ∧\n      ∀ x ∈ V, ∀ η : ℝ, 0 < η →\n        {z | z ∈ V ∧ IsMinOn (fun y => inner ℝ u y + (1/η) * divergence ψ y x) V z} =\n          {radialClip (x-η • u)}",
+  "correspondence": "Example 6.29 for the Euclidean unit ball with positive steps. The other norms of Theorem 6.28 need their own conjugates."
+}

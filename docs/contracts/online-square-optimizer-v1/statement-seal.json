@@ -1,0 +1,43 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Proof of Theorem A.7, the two maximizers, printed p. 293 / PDF p. 305",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=305"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Let a and b be positive real scales, θ any real dual input and g the map sending x to θx minus b times the exponential of x squared divided by twice a. The conjugate is the supremum of g over all real x.",
+    "No sign restriction on the real input.",
+    "Any real standardized input.",
+    "Strictly positive a and b."
+  ],
+  "representation": [
+    "The proof in A.7 displays both optimizers. The formal statements give the strict inequalities that certify uniqueness.",
+    "Sign is the real cast of SignType.sign, zero at zero. The full real supremum takes values in EReal. Strict comparison with every other point explicitly yields uniqueness."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.square_stationary": {
+      "header": "theorem square_stationary (u : ℝ) :\n    let w : ℝ := lambertW (u^2).toNNReal\n    let q := (sign u : ℝ) * Real.sqrt w\n    q^2 = w ∧ Real.exp (q^2/2) * q = u",
+      "sha256": "54b347c90fd35f47f346d64503085aed12fac2d117561656b9b215748f91a403"
+    },
+    "BanditRL.OnlineConvex.square_standard": {
+      "header": "theorem square_standard :\n  ∀ u : ℝ,\n    let q := (sign u : ℝ) * Real.sqrt (lambertW (u^2).toNNReal)\n    ∀ y : ℝ, y ≠ q → u*y - Real.exp (y^2/2) < u*q - Real.exp (q^2/2)",
+      "sha256": "ff213e85fb368dce6e5863f9ced347d428960986d3590f427d7999ff0b2afef2"
+    },
+    "BanditRL.OnlineConvex.square_optimizer": {
+      "header": "theorem square_optimizer :\n  ∀ (a b θ : ℝ), 0 < a → 0 < b →\n    let w : ℝ := lambertW (a*θ^2/b^2).toNNReal\n    let q := (sign θ : ℝ) * Real.sqrt a * Real.sqrt w\n    let g := fun x : ℝ => θ*x - b*Real.exp (x^2/(2*a))\n    (∀ x, x ≠ q → g x < g q) ∧\n    fenchelConjugate (fun x : ℝ => ((b*Real.exp (x^2/(2*a)) : ℝ) : EReal)) θ =\n      (g q : EReal)",
+      "sha256": "5caabb85f3ab64d56141e79ab66bc29ad51a7db42a908c7147a7b9c6dd15b34d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineSquareOptimizer.lean": "5c94719e27957831641fb76f943eb50967422b8c4ca2ce17b9f3ea53d91bb32b"
+  },
+  "blind_packet_sha256": "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61",
+  "packet_digests": [
+    "0580cf45306a51c3ef11399bf323aaf9667006be6c27445cbeb45ba23355ea61"
+  ],
+  "reviewed_statement": "def optimizerTarget : Prop :=\n  ∀ (a b θ : ℝ), 0 < a → 0 < b →\n    let w : ℝ := lambertW (a*θ^2/b^2).toNNReal\n    let q := (sign θ : ℝ) * Real.sqrt a * Real.sqrt w\n    let g := fun x : ℝ => θ*x - b*Real.exp (x^2/(2*a))\n    (∀ x, x ≠ q → g x < g q) ∧\n    fenchelConjugate (fun x : ℝ => ((b*Real.exp (x^2/(2*a)) : ℝ) : EReal)) θ =\n      (g q : EReal)\n\ndef standardTarget : Prop :=\n  ∀ u : ℝ, let q := (sign u : ℝ) * Real.sqrt (lambertW (u^2).toNNReal)\n           ∀ y : ℝ, y ≠ q → u*y - Real.exp (y^2/2) < u*q - Real.exp (q^2/2)",
+  "correspondence": "The optimizer is unique at every real input. The finite value is embedded into the extended reals without a reciprocal of the inverse."
+}

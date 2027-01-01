@@ -1,0 +1,199 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-COMMON-TREE-20261221",
+  "route": "reinforcement-learning/appendix-b/common-tree",
+  "frontier_cell": "rl-common-tree",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, alternative stopping rule after Lemma B.4, printed p. 204 / PDF p. 216",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=216"
+  },
+  "target": "Prove preservation on live paths, establish the common-domain equation and exhibit the extra signal in the transition.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/CommonTree.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.LinearTree.live_iff",
+    "BanditRLProof.LinearTree.preserved_path",
+    "BanditRLProof.LinearTree.terminal_max",
+    "BanditRLProof.LinearTree.complete_equation",
+    "BanditRLProof.LinearTree.stopping_test",
+    "BanditRLProof.LinearTree.quiet_query",
+    "BanditRLProof.LinearTree.probe_means"
+  ],
+  "source_assumptions": [
+    "Finite nonempty actions and separated unit directions as in the printed construction. Where an estimate only uses an action or a list, no unnecessary finiteness or separation assumption is imposed.",
+    "At a queried date the state is terminal or a duplicate-free history of exactly that length."
+  ],
+  "representation": [
+    "Store histories in reverse chronological order. An optional list represents the terminal or nonterminal input.",
+    "Rewards here are signed expectations. The unit-variance noise and the adaptive sampling law are separate from these identities."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "The original tree already provides the live predicate, signed mean and restricted backup. Extend these by the off-path stopping branch."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.LinearTree.treeNext",
+      "BanditRLProof.LinearTree.treeMean",
+      "BanditRLProof.LinearTree.treeScore",
+      "BanditRLProof.LinearTree.live_value",
+      "BanditRLProof.LinearTree.live_next",
+      "BanditRLProof.LinearTree.live_backup",
+      "BanditRLProof.LinearTree.competitor_abs"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.LinearTree.live_iff",
+      "BanditRLProof.LinearTree.preserved_path",
+      "BanditRLProof.LinearTree.terminal_max",
+      "BanditRLProof.LinearTree.complete_equation",
+      "BanditRLProof.LinearTree.stopping_test",
+      "BanditRLProof.LinearTree.quiet_query",
+      "BanditRLProof.LinearTree.probe_means",
+      "BanditRLProof.LinearTree.listed",
+      "BanditRLProof.LinearTree.completeNext",
+      "BanditRLProof.LinearTree.completeMean",
+      "BanditRLProof.LinearTree.referenceNext",
+      "BanditRLProof.LinearTree.referenceMean"
+    ],
+    "known_consumers": [
+      "BanditRLProof.LinearTree.complete_equation",
+      "BanditRLProof.LinearTree.reference_gap",
+      "Tests.CommonTreeCanary.set_probe"
+    ],
+    "planned_consumers": [
+      "Keep the public domain but avoid exposing the membership of an entire history in the stop signal."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate proposal. Retain the trajectory law and identify the new information available to the oracle user."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-common-tree",
+    "blind_decoder": "Independent neutral_b reconstructed all four claims, including the no-hit condition, terminal convention and both exact means. Packet SHA256 values 9b9262136e0e108d72919f70bf026d3e82e039067c7a08df436a009485348a31",
+    "source_reviewer": "Independent rl_source accepted the proposed completion and its reference comparison. Stopping may expose set membership on an unreachable input.",
+    "remaining_semantic_delta": "Store histories in reverse chronological order. An optional list represents the terminal or nonterminal input. Rewards here are signed expectations. The unit-variance noise and the adaptive sampling law are separate from these identities."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the original backup on the invariant set and the zero terminal continuation off that set.",
+    "focus_targets": [
+      "BanditRLProof.LinearTree.live_iff",
+      "BanditRLProof.LinearTree.preserved_path",
+      "BanditRLProof.LinearTree.terminal_max",
+      "BanditRLProof.LinearTree.complete_equation",
+      "BanditRLProof.LinearTree.stopping_test",
+      "BanditRLProof.LinearTree.quiet_query",
+      "BanditRLProof.LinearTree.probe_means"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What does a repaired stopping rule reveal?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This changes transitions outside the live set. It supplies an alternative Bellman equation with an explicit disclosure of the extra signal.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.CommonTree",
+      "python -B -m unittest tools.test_book_registry",
+      "The extra stop, subset membership for every nonempty action subset of size at most H, unchanged root and zero repeating reward."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/CommonTree.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-common-tree:9b9262136e0e108d72919f70bf026d3e82e039067c7a08df436a009485348a31"
+      ],
+      "expected_information_gain": "Prove preservation on live paths, establish the common-domain equation and exhibit the extra signal in the transition.",
+      "shared_verified_context_digest": "9b9262136e0e108d72919f70bf026d3e82e039067c7a08df436a009485348a31"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Recognize the original live domain and prove closure.",
+      "selection_reason": "Separate proposal. Retain the trajectory law and identify the new information available to the oracle user."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 7,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma B.4",
+        "Theorem B.1"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.LinearTree.live_iff",
+        "BanditRLProof.LinearTree.preserved_path",
+        "BanditRLProof.LinearTree.terminal_max",
+        "BanditRLProof.LinearTree.complete_equation",
+        "BanditRLProof.LinearTree.stopping_test",
+        "BanditRLProof.LinearTree.quiet_query",
+        "BanditRLProof.LinearTree.probe_means"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

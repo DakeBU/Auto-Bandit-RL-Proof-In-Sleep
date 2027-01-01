@@ -1,0 +1,42 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemmas 6.22 and 6.23, printed p. 72 / PDF p. 84",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=84"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use any extended-real function f on a real inner product space. The perturbation adds a finite real constant b and a linear term with slope g after multiplication by a positive real a.",
+    "Positive a.",
+    "An arbitrary extended-real f and a positive real a.",
+    "The pointwise inequality holds over the whole space."
+  ],
+  "representation": [
+    "No properness, convexity, continuity or finite dimension is required. The pairing uses two vectors of the same space."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.scaled_cap": {
+      "header": "theorem scaled_cap (x : EReal) {a : ℝ} (ha : 0 < a) (b r : ℝ) :\n    (a : EReal) * x - b ≤ (r : EReal) ↔ x ≤ (((r + b) / a : ℝ) : EReal)",
+      "sha256": "01caf03b02135d999b3f26896186a35d03dc029a19a19ece2cc0ab62bd78cfb6"
+    },
+    "BanditRL.OnlineConvex.affine_conjugate": {
+      "header": "theorem affine_conjugate :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → EReal)\n    (a b : ℝ), 0 < a → ∀ g u : E,\n    fenchelConjugate (fun x => (a : EReal) * f x + b + (inner ℝ g x : EReal)) u =\n      (a : EReal) * fenchelConjugate f (a⁻¹ • (u - g)) - b",
+      "sha256": "ac9881b0c8833b76d455e6bfd56e229fe532b5ba5161c536fbe02c0664240ebf"
+    },
+    "BanditRL.OnlineConvex.conjugate_antitone": {
+      "header": "theorem conjugate_antitone :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f h : E → EReal),\n    (∀ x, f x ≤ h x) → ∀ u : E, fenchelConjugate h u ≤ fenchelConjugate f u",
+      "sha256": "5b56092208c804c6606570f76df82b7fc586720149cc2b46b40eaf042ce44471"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineFenchelAffine.lean": "cd468e3a0cbbc5c3735809ce2a347c84887ef16c8f5da54319045e4c36e455f1"
+  },
+  "blind_packet_sha256": "f2872fa48fd0400d38e4961ffaef1cfcf6ed7518aeab9377c4d36727f6e22c49",
+  "packet_digests": [
+    "f2872fa48fd0400d38e4961ffaef1cfcf6ed7518aeab9377c4d36727f6e22c49"
+  ],
+  "reviewed_statement": "def affineTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → EReal)\n    (a b : ℝ), 0 < a → ∀ g u : E,\n    fenchelConjugate (fun x => (a : EReal) * f x + b + (inner ℝ g x : EReal)) u =\n      (a : EReal) * fenchelConjugate f (a⁻¹ • (u - g)) - b\n\ndef orderTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f h : E → EReal),\n    (∀ x, f x ≤ h x) → ∀ u : E, fenchelConjugate h u ≤ fenchelConjugate f u",
+  "correspondence": "Lemmas 6.22 and 6.23 with no properness, convexity or attainment restriction. The multiplier must be strictly positive in the first identity."
+}

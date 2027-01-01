@@ -1,0 +1,175 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-BINOMIAL-POINT-20261222",
+  "route": "online-learning/appendix-a/binomial-point",
+  "frontier_cell": "online-binomial-point",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Proof of A.17, a lower bound on an interior binomial coefficient, printed p. 298 / PDF p. 310",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=310"
+  },
+  "target": "Recover the coefficient bound in A.17 and its strict probability consequence for every interior count.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineBinomialPoint.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineBinomial.factorial_ratio_shape",
+    "BanditRL.OnlineBinomial.coefficient_lower"
+  ],
+  "source_assumptions": [
+    "Fix integers n and k with k positive and strictly below n. Let j equal n minus k. Each of the three factorial arguments is positive.",
+    "Positive natural k and j summing to n.",
+    "Natural k with one at most k and k strictly below n."
+  ],
+  "representation": [
+    "This is a lower bound on one count. Passing to the whole tail uses a separate coefficient sum.",
+    "The missing count is n minus k. Natural subtraction agrees with real subtraction because k is smaller than n. Both bounds are strict."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked mathlib Stirling bounds, the positive series for consecutive log differences, the project Bernoulli KL core, the coefficient estimate in A.16 and the probability mass function of a binomial law. Use the product relation between the coefficient and the two factorials and the entropy identity."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineBinomial.factorial_bounds",
+      "BanditRL.OnlineBinomial.third_margin",
+      "BanditRL.OnlineBinomial.entropy_power",
+      "Nat.choose_mul_factorial_mul_factorial",
+      "Nat.choose_pos",
+      "Real.sqrt_mul",
+      "Real.sqrt_div"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineBinomial.factorial_ratio_shape",
+      "BanditRL.OnlineBinomial.coefficient_lower"
+    ],
+    "known_consumers": [
+      "Tests.OnlineBinomialPointCanary.two_trials",
+      "Tests.OnlineBinomialPointCanary.last_interior",
+      "BanditRL.OnlineBinomial.fair_interior"
+    ],
+    "planned_consumers": [
+      "Multiply the first mass by the lower bound on the tail multiplier."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate the identity for the ratio of leading terms from strict comparison. Then normalize by the positive fair outcome weight."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-binomial-point",
+    "blind_decoder": "Independent neutral_o reconstructed eight statements from AO32 with neutral identifiers, without seeing source or implementation. The full coefficient lower bound has two to the n, the exact reciprocal constant, the exponential and the full root. The normalized estimate with one third remains strict. Packet SHA256 values d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc",
+    "source_reviewer": "Independent dual_source inspected the typeset pp. 297–298 of Orabona v10 before comparing the signatures and the blind reading. The coefficient estimate matches the strict form on the page. The normalized estimate is a direct strengthening of the later weak comparison.",
+    "remaining_semantic_delta": "This is a lower bound on one count. Passing to the whole tail uses a separate coefficient sum. The missing count is n minus k. Natural subtraction agrees with real subtraction because k is smaller than n. Both bounds are strict."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The argument computes a probability under one law. Reusing the Bernoulli divergence transfers a numerical identity without transferring a bandit regret guarantee.",
+    "focus_targets": [
+      "BanditRL.OnlineBinomial.factorial_ratio_shape",
+      "BanditRL.OnlineBinomial.coefficient_lower"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How much mass is at one count?",
+    "banditrlwiki": "no-change-with-reason: the argument gives a distributional inequality without changing a learning model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "This estimate applies to all interior indices. At either endpoint a separate atom calculation is necessary.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineBinomialPoint",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a balanced pair and the last interior count for every n at least two."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineBinomialPoint.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-binomial-point:d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc"
+      ],
+      "expected_information_gain": "Recover the coefficient bound in A.17 and its strict probability consequence for every interior count.",
+      "shared_verified_context_digest": "d1eda0986b4aae598b9195cf07d67857b6edf1d5869e8f79ab18fe7ff2ef1adc"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use that the two counts add to n.",
+      "selection_reason": "Separate the identity for the ratio of leading terms from strict comparison. Then normalize by the positive fair outcome weight."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proof of A.17, a lower bound on an interior binomial coefficient",
+        "The definition of Bernoulli KL"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineBinomial.factorial_ratio_shape",
+        "BanditRL.OnlineBinomial.coefficient_lower"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

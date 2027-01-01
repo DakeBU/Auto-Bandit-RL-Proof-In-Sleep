@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the real and integer expressions, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Write x = √T √(2A−1)/2, q = ⌊x⌋, z = 2x/√T and a = √T UL/(4ε). Let K be the discrete price at q and H = 4ε[az − z exp(2x²/T)] − 2UL + ε.",
+    "The closed window for A, nonnegative U and positive L and ε."
+  ],
+  "representation": [
+    "Expanding H requires positive T and ε in this lemma. The full price comparison also assumes the window for A, positive L and nonnegative U.",
+    "The comparison concerns two scalars. It asserts no path existence."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.rounded_gain": {
+      "header": "theorem rounded_gain (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) (U L : ℝ) (hU : 0 ≤ U) (hL : 0 ≤ L) :\n    2*U*targetBias T A*L - 2*U*L ≤ 2*U*roundedBias T A*L",
+      "sha256": "a6a300fbac0f93fd6ff8c151faaa0cd8233096459824bf41f703324cf868915d"
+    },
+    "BanditRL.OnlineLower.bracket_cancel": {
+      "header": "theorem bracket_cancel (T : ℕ) (ht : 0 < T) (U L ε A : ℝ) (he : 0 < ε) :\n    lowerBracket T U L ε A =\n      2*U*targetBias T A*L - 2*U*L -\n      4*ε * (2*targetBias T A/Real.sqrt T) * Real.exp (2*targetBias T A^2/T) + ε",
+      "sha256": "f77a7d7d5112d86cb3341f1a7995c3086c0600bb37f19537b8d4f82818dcbe1a"
+    },
+    "BanditRL.OnlineLower.bracket_price": {
+      "header": "theorem bracket_price (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2)\n    (U L ε : ℝ) (hU : 0 ≤ U) (hL : 0 < L) (he : 0 < ε) :\n    lowerBracket T U L ε A ≤\n      2*U*roundedBias T A*L - 3*ε/2 * (2*(roundedBias T A:ℝ)/Real.sqrt T+1) * Real.exp (2*(roundedBias T A:ℝ)^2/T + 31/10*(roundedBias T A:ℝ)^4/(T:ℝ)^3) + ε",
+      "sha256": "3add95af561b08f7f172e0986aaff4c5770b634e2fe141e5183a37021c522054"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBracketPrice.lean": "37467930e0041c83ae404b9fdcbc5aac26c9daa646da185d213b8ff479b24a41"
+  },
+  "blind_packet_sha256": "5982f25bc641b5afbcf00cdaa1f7f4b47126159d0eca64deafa82321a68eacf9",
+  "packet_digests": [
+    "5982f25bc641b5afbcf00cdaa1f7f4b47126159d0eca64deafa82321a68eacf9"
+  ],
+  "reviewed_statement": "theorem rounded_gain (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2) (U L : ℝ) (hU : 0 ≤ U) (hL : 0 ≤ L) :\n    2*U*targetBias T A*L - 2*U*L ≤ 2*U*roundedBias T A*L\n\ntheorem bracket_cancel (T : ℕ) (ht : 0 < T) (U L ε A : ℝ) (he : 0 < ε) :\n    lowerBracket T U L ε A =\n      2*U*targetBias T A*L - 2*U*L -\n      4*ε * (2*targetBias T A/Real.sqrt T) * Real.exp (2*targetBias T A^2/T) + ε\n\ntheorem bracket_price (T : ℕ) (A : ℝ) (ha : 1 ≤ A) (hu : A ≤ Real.sqrt T/2)\n    (U L ε : ℝ) (hU : 0 ≤ U) (hL : 0 < L) (he : 0 < ε) :\n    lowerBracket T U L ε A ≤\n      2*U*roundedBias T A*L - 3*ε/2 * (2*(roundedBias T A:ℝ)/Real.sqrt T+1) * Real.exp (2*(roundedBias T A:ℝ)^2/T + 31/10*(roundedBias T A:ℝ)^4/(T:ℝ)^3) + ε",
+  "correspondence": "The scalar comparison is the bridge from the estimates on printed page 57 to equation (5.2)."
+}

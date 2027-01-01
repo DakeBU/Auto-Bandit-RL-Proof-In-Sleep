@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1 and the value extension used for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Take positive H and first entries strictly between zero and one. Every terminal action stays at the last state. A reward of one is paid only for its first action. Write m = H+1 for the terminal index.",
+    "The denominator at the last position is positive by the basis comparison."
+  ],
+  "representation": [
+    "The construction gives smoothness on the open strip. It does not bound any particular derivative.",
+    "The final multiplier is the expected discounted stream for the single paid action."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_basis_positive": {
+      "header": "theorem chain_basis_positive (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (i : ℕ) (hi : i ≤ H+1) :\n    0 < chainBasis H x i",
+      "sha256": "fd1f17c0d6661aea723cff5ee6a32aa065d8160a67416e5a1da53c2decfbb7ff"
+    },
+    "BanditRLProof.PolicyGradient.chain_basis_smooth": {
+      "header": "theorem chain_basis_smooth (H : ℕ) (h : 1 ≤ H) (i : ℕ) (hi : i ≤ H+1) :\n    ContDiffOn ℝ ∞ (fun x => chainBasis H x i) (chainStrip H)",
+      "sha256": "3d47fa6da79145439bd9f6391dbf42b6f7ccc268b7c92dccb1e0abac7cc8ec5b"
+    },
+    "BanditRLProof.PolicyGradient.chain_extension_smooth": {
+      "header": "theorem chain_extension_smooth (H : ℕ) (h : 1 ≤ H) (i : ℕ) (hi : i ≤ H+1) :\n    ContDiffOn ℝ ∞ (fun x => chainExtension H x i) (chainStrip H)",
+      "sha256": "c9a3cc1d037f09a6e8a76763bcd6eef84cd950b9324245ba038a2144cec4162a"
+    },
+    "BanditRLProof.PolicyGradient.chain_extension_left": {
+      "header": "theorem chain_extension_left (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) :\n    chainExtension H x 0 = chainDiscount H * chainExtension H x 1",
+      "sha256": "069f8415cdadeacd630629ce55e27dc41fc7079b856938c2ef43d2f735e67bde"
+    },
+    "BanditRLProof.PolicyGradient.chain_extension_middle": {
+      "header": "theorem chain_extension_middle (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (j : ℕ) (hj : j < H) :\n    chainExtension H x (j+1) =\n      chainDiscount H * (chainRight H x (j+1) * chainExtension H x (j+2) +\n        (1-chainRight H x (j+1)) * chainExtension H x j)",
+      "sha256": "9f13fe1a0e1e291de4ffe247c9b417fb2a97528738e05266443ad7e8a84bc201"
+    },
+    "BanditRLProof.PolicyGradient.chain_extension_terminal": {
+      "header": "theorem chain_extension_terminal (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) :\n    chainExtension H x (H+1) = ((H:ℝ)+1) * chainRight H x (H+1)",
+      "sha256": "e74f030df815a3d1b1af6a7944a27b8ee5f74d61c3ca851e346fe899a42e5ad1"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainInterpolation.lean": "3feb23a2eb9debc01cd3772c556ba98f4bc3d63b2e16fb36d53ab96808682b0e"
+  },
+  "blind_packet_sha256": "f7a6f5064799b770ef12264e1066ecf4a32bef96ade1faa8e4d5af595d8295c9",
+  "packet_digests": [
+    "f7a6f5064799b770ef12264e1066ecf4a32bef96ade1faa8e4d5af595d8295c9"
+  ],
+  "reviewed_statement": "theorem chain_basis_positive (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (i : ℕ) (hi : i ≤ H+1) :\n    0 < chainBasis H x i\n\ntheorem chain_basis_smooth (H : ℕ) (h : 1 ≤ H) (i : ℕ) (hi : i ≤ H+1) :\n    ContDiffOn ℝ ∞ (fun x => chainBasis H x i) (chainStrip H)\n\ntheorem chain_extension_smooth (H : ℕ) (h : 1 ≤ H) (i : ℕ) (hi : i ≤ H+1) :\n    ContDiffOn ℝ ∞ (fun x => chainExtension H x i) (chainStrip H)\n\ntheorem chain_extension_left (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) :\n    chainExtension H x 0 = chainDiscount H * chainExtension H x 1\n\ntheorem chain_extension_middle (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (j : ℕ) (hj : j < H) :\n    chainExtension H x (j+1) =\n      chainDiscount H * (chainRight H x (j+1) * chainExtension H x (j+2) +\n        (1-chainRight H x (j+1)) * chainExtension H x j)\n\ntheorem chain_extension_terminal (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) :\n    chainExtension H x (H+1) = ((H:ℝ)+1) * chainRight H x (H+1)",
+  "correspondence": "The equations and smooth extension are derived results on an explicit open domain."
+}

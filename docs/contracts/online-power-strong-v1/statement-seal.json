@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.35 and equation (6.13), printed p. 82 / PDF p. 94",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=94"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "On the entire finite real coordinate space, let P be the p norm and F half its square. Gradients use the Euclidean pairing. The curvature correction uses P.",
+    "Lemma 6.35 includes one. The gradient formula (6.13) assumes p above one."
+  ],
+  "representation": [
+    "The proof uses duality. The printed proof uses a regularized Hessian. Regret and learning rate choices require further arguments.",
+    "Embed finite values into the extended real line for the curvature predicate. Use real values for the gradient."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.coord_square_curvature": {
+      "header": "theorem coord_square_curvature {ι : Type*} [Fintype ι] {p : ℝ} (hp : 1 ≤ p) (ht : p ≤ 2) :\n    normCurvature (coordLp (ι := ι) (ENNReal.ofReal p))\n      (fun x => ((coordLp (ENNReal.ofReal p) x ^ 2 / 2 : ℝ) : EReal)) Set.univ (p-1)",
+      "sha256": "340d7b84d1ac4baf1b41bdb391c3763c5d2fa224d468597082c99590f4ccd41e"
+    },
+    "BanditRL.OnlineConvex.coord_square_differentiable": {
+      "header": "theorem coord_square_differentiable {ι : Type*} [Fintype ι] {p : ℝ} (hp : 1 < p) (ht : p ≤ 2) :\n    Differentiable ℝ (fun x : EuclideanSpace ℝ ι => coordLp (ENNReal.ofReal p) x ^ 2 / 2)",
+      "sha256": "9b0a3ca18f8f3813f1a6454fa21216dc8a4a4a61be902305c7cae217435f3fa6"
+    },
+    "BanditRL.OnlineConvex.coord_power_gradient": {
+      "header": "theorem coord_power_gradient {ι : Type*} [Fintype ι] {p : ℝ} (hp : 1 < p) (ht : p ≤ 2)\n    (x y : EuclideanSpace ℝ ι) :\n    coordLp (ENNReal.ofReal p) y ^ 2 / 2 ≥ coordLp (ENNReal.ofReal p) x ^ 2 / 2 +\n      inner ℝ (gradient (fun x : EuclideanSpace ℝ ι => coordLp (ENNReal.ofReal p) x ^ 2 / 2) x) (y-x) +\n      (p-1)/2 * coordLp (ENNReal.ofReal p) (x-y) ^ 2",
+      "sha256": "78f1ed733f66f85a68ce9731763bf311a38438448fed0b585957c8df9c7931af"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePowerStrong.lean": "c161071ded1934dca47fc0907c38c31e19c2054e0e99922daed50433b8b2bbbb"
+  },
+  "blind_packet_sha256": "339bb45fa2eb8f48a3ef07a57e2ac8205e6d9aee2c28fdf7aba05fd1a72c1c00",
+  "packet_digests": [
+    "339bb45fa2eb8f48a3ef07a57e2ac8205e6d9aee2c28fdf7aba05fd1a72c1c00"
+  ],
+  "reviewed_statement": "theorem coord_square_curvature {ι : Type*} [Fintype ι] {p : ℝ} (hp : 1 ≤ p) (ht : p ≤ 2) :\n    normCurvature (coordLp (ι := ι) (ENNReal.ofReal p))\n      (fun x => ((coordLp (ENNReal.ofReal p) x ^ 2 / 2 : ℝ) : EReal)) Set.univ (p-1)\n\ntheorem coord_square_differentiable {ι : Type*} [Fintype ι] {p : ℝ} (hp : 1 < p) (ht : p ≤ 2) :\n    Differentiable ℝ (fun x : EuclideanSpace ℝ ι => coordLp (ENNReal.ofReal p) x ^ 2 / 2)\n\ntheorem coord_power_gradient {ι : Type*} [Fintype ι] {p : ℝ} (hp : 1 < p) (ht : p ≤ 2)\n    (x y : EuclideanSpace ℝ ι) :\n    coordLp (ENNReal.ofReal p) y ^ 2 / 2 ≥ coordLp (ENNReal.ofReal p) x ^ 2 / 2 +\n      inner ℝ (gradient (fun x : EuclideanSpace ℝ ι => coordLp (ENNReal.ofReal p) x ^ 2 / 2) x) (y-x) +\n      (p-1)/2 * coordLp (ENNReal.ofReal p) (x-y) ^ 2",
+  "correspondence": "The two primary claims retain their distinct ranges. The proof uses the conjugate exponent in place of the regularized Hessian."
+}

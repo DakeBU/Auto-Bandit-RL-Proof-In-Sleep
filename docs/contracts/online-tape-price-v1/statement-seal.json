@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, turning capital into a product, printed p. 57 / PDF p. 69",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=69"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For g = −c write Bₙ = ∑_{t<n} cₜxₜ for the gain, S for the sum of all T outcomes and Wₙ = ε − Cₙ(0). Write K for the discrete price at q.",
+    "Positive even T, 0 < 2q ≤ T, positive L and ε, and terminal regret at zero at most ε on every legal gradient path."
+  ],
+  "representation": [
+    "A positive even horizon and an admissible positive integer q are required for the counting witness. The gain identity has no parity condition.",
+    "The formal sequence is indexed by naturals. Only the first T terms are constrained."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.reverse_capital": {
+      "header": "theorem reverse_capital (A : LinearPolicy (E := ℝ)) (c : ℕ → ℝ) (ε : ℝ) (t : ℕ) :\n    ε - linearCost A (-c) 0 (t+1) =\n      ε - linearCost A (-c) 0 t + c t * linearRun A (-c) t",
+      "sha256": "1e3db601a20aacd55ccdf9874ceac29f4838b9274b260897c4f56e1f9c44fe06"
+    },
+    "BanditRL.OnlineLower.reverse_product": {
+      "header": "theorem reverse_product (A : LinearPolicy (E := ℝ)) (T : ℕ) (L ε : ℝ) (hL : 0 < L)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ ε)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L) (n : ℕ) (hn : n ≤ T) :\n    ε - linearCost A (-c) 0 n =\n      ε * ∏ t ∈ range n, (1 + c t * reversedFraction A ε t (fun j => c j.val))",
+      "sha256": "491da9ec3173e26eadc37817a3a75b3ba0d426500ba301587d2978235fad29f4"
+    },
+    "BanditRL.OnlineLower.tape_gain": {
+      "header": "theorem tape_gain (A : LinearPolicy (E := ℝ)) (c : ℕ → ℝ) (n : ℕ) :\n    ∑ t ∈ range n, c t * linearRun A (-c) t = -linearCost A (-c) 0 n",
+      "sha256": "dc3a415a45c28209617f674e994e7d1f8cfdc4fdd831651203e09cc33d9c72a9"
+    },
+    "BanditRL.OnlineLower.priced_tape": {
+      "header": "theorem priced_tape (A : LinearPolicy (E := ℝ)) (T q : ℕ) (ht : 1 ≤ T) (hev : Even T) (hq : 0 < q) (h : 2*q ≤ T)\n    (L ε : ℝ) (hL : 0 < L) (he : 0 < ε)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ ε) :\n    ∃ c : ℕ → ℝ, (∀ i < T, c i = -L ∨ c i = L) ∧ 2*(q:ℝ)*L ≤ |ktPrefix c T| ∧\n      (∑ t ∈ range T, c t * linearRun A (-c) t) ≤\n        3*ε/2 * (2*(q:ℝ)/Real.sqrt T+1) * Real.exp (2*(q:ℝ)^2/T + 31/10*(q:ℝ)^4/(T:ℝ)^3) - ε",
+      "sha256": "dffdebef6fb460175ab2337761e129cafd068460a0f832f5561d9fe78edf0fd8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineTapePrice.lean": "a47bde4a15f90cf423274d16aee5b41b3818e5dee786c40276dbb4605b618740"
+  },
+  "blind_packet_sha256": "85b20d0a81dba3d99d2ce9c700dfb2fd76e4f500f4d4de056d92c68ad5875032",
+  "packet_digests": [
+    "85b20d0a81dba3d99d2ce9c700dfb2fd76e4f500f4d4de056d92c68ad5875032"
+  ],
+  "reviewed_statement": "theorem reverse_capital (A : LinearPolicy (E := ℝ)) (c : ℕ → ℝ) (ε : ℝ) (t : ℕ) :\n    ε - linearCost A (-c) 0 (t+1) =\n      ε - linearCost A (-c) 0 t + c t * linearRun A (-c) t\n\ntheorem reverse_product (A : LinearPolicy (E := ℝ)) (T : ℕ) (L ε : ℝ) (hL : 0 < L)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ ε)\n    (c : ℕ → ℝ) (hc : ∀ i < T, c i = -L ∨ c i = L) (n : ℕ) (hn : n ≤ T) :\n    ε - linearCost A (-c) 0 n =\n      ε * ∏ t ∈ range n, (1 + c t * reversedFraction A ε t (fun j => c j.val))\n\ntheorem tape_gain (A : LinearPolicy (E := ℝ)) (c : ℕ → ℝ) (n : ℕ) :\n    ∑ t ∈ range n, c t * linearRun A (-c) t = -linearCost A (-c) 0 n\n\ntheorem priced_tape (A : LinearPolicy (E := ℝ)) (T q : ℕ) (ht : 1 ≤ T) (hev : Even T) (hq : 0 < q) (h : 2*q ≤ T)\n    (L ε : ℝ) (hL : 0 < L) (he : 0 < ε)\n    (safe : ∀ g : ℕ → ℝ, (∀ i < T, ‖g i‖ ≤ L) → linearCost A g 0 T ≤ ε) :\n    ∃ c : ℕ → ℝ, (∀ i < T, c i = -L ∨ c i = L) ∧ 2*(q:ℝ)*L ≤ |ktPrefix c T| ∧\n      (∑ t ∈ range T, c t * linearRun A (-c) t) ≤\n        3*ε/2 * (2*(q:ℝ)/Real.sqrt T+1) * Real.exp (2*(q:ℝ)^2/T + 31/10*(q:ℝ)^4/(T:ℝ)^3) - ε",
+  "correspondence": "The product and sum use the same outcomes. The binary path bound supplies an existential witness, without an independence assumption on a realized sequence."
+}

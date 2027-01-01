@@ -1,0 +1,61 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 1.2, Theorem 1.9 and (1.6)–(1.7), measurable supremum variant, printed pp. 9–10 / PDF pp. 21–22",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=22"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Positive finite horizon for the main result.",
+    "Measurable state space.",
+    "Nonempty measurable action space.",
+    "Stage-dependent Markov transition kernels.",
+    "Deterministic measurable rewards between zero and one.",
+    "Zero terminal return.",
+    "Arbitrary randomized history kernels.",
+    "Measurable action suprema through the horizon.",
+    "Uniformly near-greedy measurable decisions at every positive tolerance.",
+    "Exact attainment additionally assumes a measurable greedy selector."
+  ],
+  "representation": [
+    "Reverse rewards, transitions and decisions together. Index n means n + 1 decisions remain.",
+    "A padded sequence stores past pairs, newest first. Forced continuation fixes any prefix, even off support. Conditioning on a state alone may average histories.",
+    "Use iterated integrals for returns. The recursion uses suprema. The unrestricted maxima in (1.6) and (1.7) can fail as the separate two-round example shows.",
+    "Countable actions or countable states with measurable singletons provide regularity. Finite actions provide exact selection. These sufficient conditions and the uniform approximation lemma are separate support results."
+  ],
+  "signatures": {
+    "BanditRLProof.StageControl.simultaneous_approx": {
+      "header": "theorem simultaneous_approx (hr : regular M H) (ε : ℝ) (he : 0 < ε) :\n    ∃ f : ℕ → S → A, ∃ hf : ∀ n, Measurable (f n),\n    ∀ n ≤ H, ∀ h,\n      (∀ x, bell M n x ≤ runQ M (byState f hf) n h x + ε) ∧\n      (∀ s, envelope (bell M n) s ≤ runV M (byState f hf) n h s + ε)",
+      "sha256": "139360980958861de427737339955969f5081b92a8a9ce923ea279ebc84db038"
+    },
+    "BanditRLProof.StageControl.finite_optimum": {
+      "header": "theorem finite_optimum (H : ℕ) :\n  Nonempty A → 0 < H → regular M H →\n  (∀ n ≤ H, ∀ h x, (⨆ π, runQ M π n h x) = bell M n x) ∧\n  (∀ n ≤ H, ∀ h s, (⨆ π, runV M π n h s) = envelope (bell M n) s) ∧\n  recursion M H (bell M) ∧\n  (∀ q, recursion M H q → ∀ n ≤ H, q n = bell M n) ∧\n  (∀ (f : ℕ → S → A) (hf : ∀ n, Measurable (f n)),\n    (∀ n < H, ∀ s a, bell M (n+1) (s,a) ≤ bell M (n+1) (s,f n s)) →\n    ∀ n ≤ H, ∀ h,\n      (∀ s, runV M (byState f hf) n h s = envelope (bell M n) s) ∧\n      (∀ x, runQ M (byState f hf) n h x = bell M n x))",
+      "sha256": "fc8b3c98e113cdb140314ba1b5bf351019e9d73277d69375e9a87b8213e79816"
+    },
+    "BanditRLProof.StageControl.countable_actions": {
+      "header": "theorem countable_actions [Nonempty A] [Countable A] (H : ℕ) : regular M H",
+      "sha256": "40d83afca945aee748b30a6faf37132088ede4d3c172c5d35383b56cf5a0dbce"
+    },
+    "BanditRLProof.StageControl.countable_states": {
+      "header": "theorem countable_states [Nonempty A] [Countable S] [MeasurableSingletonClass S] (H : ℕ) :\n    regular M H",
+      "sha256": "3e840a6677549adfeea73f214b34397228464e31bbbc0e94a8a97e180b5d5d2a"
+    },
+    "BanditRLProof.StageControl.finite_selector": {
+      "header": "theorem finite_selector [Nonempty A] [Finite A] :\n    ∃ f : ℕ → S → A, (∀ n, Measurable (f n)) ∧\n      ∀ n s a, bell M (n+1) (s,a) ≤ bell M (n+1) (s,f n s)",
+      "sha256": "1af2bf2d4a81a755b745fd057ecb6bec36a3c931862c0f9912d80806b0a102a8"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/StageModel.lean": "14b3d16b4d9cf8a5705b4596971e0691c198fdd821cb52b3f2b3f8a8df2a3e4a",
+    "BanditRLProof/RL/StagePolicyBounds.lean": "820e524f521982263b20eb431776cde489393879b9abdcc47c556f17a4af28e2",
+    "BanditRLProof/RL/StageOptimality.lean": "4538aa326af99700c2f1c1516886c1edb051c96663d3e9ab9299fa306331c476",
+    "BanditRLProof/RL/StageSelection.lean": "31704580adfc8e72e5ca27a906a21dc1e475e4e63e8512df7e172a81727f7797"
+  },
+  "blind_packets_sha256": {
+    "StageModel.lean": "21401d785c82deb1a6f70bebf9ec5161d1d2c7a70300542d57a9ce5e07f40c6f",
+    "packetEta.txt": "7dfad0ec5efbeeda3330030dfde347ddd633b176689bcb04df614517d038defc"
+  },
+  "correspondence": "The main statement expands the reviewed proposition in full. The three sufficient conditions match the additional independent packet. The uniform approximation lemma is internal support."
+}

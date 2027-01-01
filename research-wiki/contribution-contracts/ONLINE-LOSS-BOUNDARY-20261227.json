@@ -1,0 +1,180 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LOSS-BOUNDARY-20261227",
+  "route": "online-learning/chapter-4/loss-boundary",
+  "frontier_cell": "online-loss-boundary",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.3, choosing a split for the proof, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "target": "Choose a proof threshold and bound each charge at and beyond its first late index.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLossBoundary.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineSubgradientPolicy.loss_boundary_one",
+    "BanditRL.OnlineSubgradientPolicy.late_loss_charge",
+    "BanditRL.OnlineSubgradientPolicy.two_loss_charges"
+  ],
+  "source_assumptions": [
+    "Let μ be positive, s and M nonnegative. At index j the one-based round number is j+1. The played loss z is nonnegative. A support of size x has square at most 2sz and also at most G squared.",
+    "These are scalar inequalities before applying them to supports."
+  ],
+  "representation": [
+    "The learner never uses this threshold to choose its rate. The argument relies on two different estimates of the same squared norm.",
+    "The indicator uses a zero-based index."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the common strong-convexity potential, harmonic prefix bound, self-bound over the global infimum, and the open-set bound on all supports."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineSubgradientPolicy.theorem_4_7",
+      "BanditRL.OnlineSmallLoss.self_energy"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineSubgradientPolicy.loss_boundary_one",
+      "BanditRL.OnlineSubgradientPolicy.late_loss_charge",
+      "BanditRL.OnlineSubgradientPolicy.two_loss_charges",
+      "BanditRL.OnlineSubgradientPolicy.lossBoundary"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLossBoundaryCanary.boundary_at_zero",
+      "Tests.OnlineLossBoundaryCanary.floor_at_two",
+      "Tests.OnlineLossBoundaryCanary.noninteger_cut",
+      "Tests.OnlineLossBoundaryCanary.boundary_ge",
+      "Tests.OnlineLossBoundaryCanary.first_late",
+      "Tests.OnlineLossBoundaryCanary.free_round",
+      "Tests.OnlineLossBoundaryCanary.early_round",
+      "Tests.OnlineLossBoundaryCanary.late_round"
+    ],
+    "planned_consumers": [
+      "Sum the two terms separately."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Make the cutoff depend on the comparator only in the proof."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-loss-boundary",
+    "blind_decoder": "Independent neutral_o recovered the floor, signed absorption, sum against a fixed comparator, shifted lower bounds, true feedback path and threshold on the logarithmic guarantee. Packet SHA256 values 7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5",
+    "source_reviewer": "Independent repair_source verified the scoped statement before proof. It uses a uniform open-neighborhood Lipschitz bound, the reciprocal modulus coefficient and an additive estimate at zero. Hindsight choice of the comparator is allowed.",
+    "remaining_semantic_delta": "The learner never uses this threshold to choose its rate. The argument relies on two different estimates of the same squared norm. The indicator uses a zero-based index."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A harmonic estimate through the full horizon can hide the benefit of a comparator with small total loss. The proof splits the sum at a comparator-dependent threshold and pays for later terms with the learner's losses.",
+    "focus_targets": [
+      "BanditRL.OnlineSubgradientPolicy.loss_boundary_one",
+      "BanditRL.OnlineSubgradientPolicy.late_loss_charge",
+      "BanditRL.OnlineSubgradientPolicy.two_loss_charges"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Where should the harmonic estimate stop?",
+    "banditrlwiki": "no-change-with-reason: Use the learning rate 1/(μt). The explicit bound has an additive term at zero comparator loss. The open-neighborhood condition of Corollary 4.8 controls arbitrary selected supports at the boundary.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The split is a derived argument for the exercise.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLossBoundary",
+      "python -B -m unittest tools.test_book_registry",
+      "Is the comparator cost known when making predictions?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLossBoundary.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-loss-boundary:7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5"
+      ],
+      "expected_information_gain": "Choose a proof threshold and bound each charge at and beyond its first late index.",
+      "shared_verified_context_digest": "7cf1dae4cc0ab4b85128f72f729406be9a6808968f6fab5ad8c73d32849b86e5"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Keep the factor of two from the regret inequality.",
+      "selection_reason": "Make the cutoff depend on the comparator only in the proof."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Problem 4.3, choosing a split for the proof",
+        "Strongly convex regret",
+        "Self-bounded losses"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineSubgradientPolicy.loss_boundary_one",
+        "BanditRL.OnlineSubgradientPolicy.late_loss_charge",
+        "BanditRL.OnlineSubgradientPolicy.two_loss_charges"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-LOCKED-IMPROVEMENT-20261227",
+  "route": "reinforcement-learning/chapter-10/locked-improvement",
+  "frontier_cell": "rl-locked-improvement",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "An evaluation law on an unvisited state, printed p. 126 / PDF p. 138",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=138"
+  },
+  "target": "Calculate the normalizer and compare the two exact probabilities and value changes.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/LockedImprovement.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.locked_partition",
+    "BanditRLProof.PolicyGradient.locked_policy_obstruction",
+    "BanditRLProof.PolicyGradient.locked_improvement_obstruction"
+  ],
+  "source_assumptions": [
+    "Start at the uniform table in the two absorbing states. Use the first state for the gradient, the second for evaluation, discount one half and step log two. The update applies any linear map to that gradient.",
+    "The proposed normalizer is evaluated on the same initial advantages."
+  ],
+  "representation": [
+    "These are derived counterexamples to the unrestricted row and evaluation claims. They leave the original-law rate open.",
+    "The two laws are distinct point masses."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use stationary consistency, initial_objective, the component derivative in Lemma 10.2, the existing Euclidean parameter conversion and the fact that every real linear map preserves zero."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.locked_no_update",
+      "BanditRLProof.PolicyGradient.locked_advantage"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.locked_partition",
+      "BanditRLProof.PolicyGradient.locked_policy_obstruction",
+      "BanditRLProof.PolicyGradient.locked_improvement_obstruction",
+      "BanditRLProof.PolicyGradient.rowPartition"
+    ],
+    "known_consumers": [
+      "Tests.LockedImprovementCanary.exact_partition",
+      "Tests.LockedImprovementCanary.actual_probability",
+      "Tests.LockedImprovementCanary.different_probability",
+      "Tests.LockedImprovementCanary.no_change_in_eval",
+      "Tests.LockedImprovementCanary.positive_prediction",
+      "Tests.LockedImprovementCanary.strict_failure",
+      "Tests.LockedImprovementCanary.same_start_gap"
+    ],
+    "planned_consumers": [
+      "Prove appropriate statements for rows with positive visitation."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Check the literal unrestricted conclusions separately from supported variants."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-locked-improvement",
+    "blind_decoder": "Independent neutral_o reconstructed the two state values, gradient at every table, quantified linear map, zero visitation and the exact strict inequalities. Packet SHA256 values ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169",
+    "source_reviewer": "Independent dual_source checked the notation and pp. 119, 121 and 125–127. The statewise formula and the arbitrary evaluation lower bound encounter a zero-visitation obstruction. The guarantee for the original law is separate.",
+    "remaining_semantic_delta": "These are derived counterexamples to the unrestricted row and evaluation claims. They leave the original-law rate open. The two laws are distinct point masses."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A positive softmax probability at a state does not make that state reachable. Test the missing occupancy assumption using the original discounted return, then compare the two laws explicitly.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.locked_partition",
+      "BanditRLProof.PolicyGradient.locked_policy_obstruction",
+      "BanditRLProof.PolicyGradient.locked_improvement_obstruction"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What fails when the evaluation starts elsewhere?",
+    "banditrlwiki": "no-change-with-reason: The actual gradient is zero everywhere. The direction uses an arbitrary real linear map applied to this gradient, which includes pseudoinverse multiplication at the current point. A general implementation and affirmative coverage repairs are separate.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The sign of the log normalizer is not in dispute.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.LockedImprovement",
+      "python -B -m unittest tools.test_book_registry",
+      "Which choice of evaluation law gives a positive predicted improvement but no actual improvement?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/LockedImprovement.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-locked-improvement:ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169"
+      ],
+      "expected_information_gain": "Calculate the normalizer and compare the two exact probabilities and value changes.",
+      "shared_verified_context_digest": "ee8e87044c92e77ba14c9be7e7adb4da1996accb9774aaccd67eedcf2937b169"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The actual gradient comes from the first state.",
+      "selection_reason": "Check the literal unrestricted conclusions separately from supported variants."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "An evaluation law on an unvisited state",
+        "The policy formula",
+        "The improvement comparison"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.locked_partition",
+        "BanditRLProof.PolicyGradient.locked_policy_obstruction",
+        "BanditRLProof.PolicyGradient.locked_improvement_obstruction"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

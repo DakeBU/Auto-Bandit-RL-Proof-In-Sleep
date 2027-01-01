@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-SCALED-COIN-20261228",
+  "route": "online-learning/chapter-5/scaled-coin",
+  "frontier_cell": "online-scaled-coin",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.5, the scaled coin experiment, printed p. 54 / PDF p. 66",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=66"
+  },
+  "target": "Match the sum and support of the source coins and verify the order of play for the actual betting API.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineScaledCoin.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineLower.coin_tape_support",
+    "BanditRL.OnlineLower.coin_tape_sum",
+    "BanditRL.OnlineLower.stake_before_coin"
+  ],
+  "source_assumptions": [
+    "The player sees previous outcomes before choosing the next signed stake. Each coin is either minus L or plus L.",
+    "The policy may use all earlier outcomes."
+  ],
+  "representation": [
+    "The suffix after the horizon is only a representation convention. Later outcomes cannot change earlier stakes.",
+    "Both tapes receive the same initial capital and scale."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the existing strict-history Bettor and betBank, the scaled sign construction, prefix cancellation, the finite witness and the closed-interval divergence comparison."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineExperts.stake",
+      "BanditRL.OnlineKT.ktPrefix"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineLower.coin_tape_support",
+      "BanditRL.OnlineLower.coin_tape_sum",
+      "BanditRL.OnlineLower.stake_before_coin",
+      "BanditRL.OnlineLower.coinTape"
+    ],
+    "known_consumers": [
+      "Tests.OnlineScaledCoinCanary.scaled_three",
+      "Tests.OnlineScaledCoinCanary.scaled_negative",
+      "Tests.OnlineScaledCoinCanary.horizon_suffix",
+      "Tests.OnlineScaledCoinCanary.signed_total",
+      "Tests.OnlineScaledCoinCanary.first_without_feedback"
+    ],
+    "planned_consumers": [
+      "Cancel the payment at one coordinate before summing over time."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Represent the history by a function on Fin t."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-scaled-coin",
+    "blind_decoder": "Independent reader neutral_n recovered the strict order of play, the zero-factor product, the threshold and both simultaneous comparisons for a fixed strategy. Packet SHA256 values ccdc6a09838e9852282a2e5611548c1eb554e972ccca00e8418ae23f0767ba3d",
+    "source_reviewer": "Independent reviewer dual_source checked the 21 inlined dependencies, the actual strategy, both endpoint estimates and the difference between a failed subset budget and a numerical counterexample.",
+    "remaining_semantic_delta": "The suffix after the horizon is only a representation convention. Later outcomes cannot change earlier stakes. Both tapes receive the same initial capital and scale."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A conditional average is useful only after identifying its budget with the specified strategy and interpreting the selected signs as actual coins.",
+    "focus_targets": [
+      "BanditRL.OnlineLower.coin_tape_support",
+      "BanditRL.OnlineLower.coin_tape_sum",
+      "BanditRL.OnlineLower.stake_before_coin"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What can a stake depend on?",
+    "banditrlwiki": "no-change-with-reason: For each deterministic strict-history rule, positive capital and scale, positive even horizon T and integer 1≤q≤T/2, require terminal wealth nonnegative on every legal tape. A single tape of outcomes ±L has absolute sum at least 2qL and satisfies the KL upper bound and its quartic relaxation. Signed fractions bounded in absolute value by 1/L give the source product, including zero factors. No uniform tape over hidden random seeds is asserted.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The two words may differ arbitrarily from the current round onward.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineScaledCoin",
+      "python -B -m unittest tools.test_book_registry",
+      "Could two tapes with different current signs lead to different current stakes when all previous coins agree?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineScaledCoin.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-scaled-coin:ccdc6a09838e9852282a2e5611548c1eb554e972ccca00e8418ae23f0767ba3d"
+      ],
+      "expected_information_gain": "Match the sum and support of the source coins and verify the order of play for the actual betting API.",
+      "shared_verified_context_digest": "ccdc6a09838e9852282a2e5611548c1eb554e972ccca00e8418ae23f0767ba3d"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The indices range from zero to n−1.",
+      "selection_reason": "Represent the history by a function on Fin t."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, the scaled coin experiment",
+        "Rules of the betting game",
+        "Passage back to the realized sequence"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineLower.coin_tape_support",
+        "BanditRL.OnlineLower.coin_tape_sum",
+        "BanditRL.OnlineLower.stake_before_coin"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

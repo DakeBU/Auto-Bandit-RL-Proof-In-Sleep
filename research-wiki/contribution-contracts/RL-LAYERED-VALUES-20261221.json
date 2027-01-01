@@ -1,0 +1,243 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-LAYERED-VALUES-20261221",
+  "route": "reinforcement-learning/chapter-3/layered-values",
+  "frontier_cell": "rl-layered-values",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Assumptions 3.11 and 3.12, the layered construction and Lemma 3.14, printed p. 49 / PDF p. 61",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=61"
+  },
+  "target": "Prove population coverage, construct the mean model, establish the linear representation and compute the aggregate starting value.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/LayeredValues.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.FixedRegression.observed_basis",
+    "BanditRLProof.FixedRegression.special_dot",
+    "BanditRLProof.FixedRegression.observed_gram",
+    "BanditRLProof.FixedRegression.layer_coverage",
+    "BanditRLProof.FixedRegression.amplitude_bounds",
+    "BanditRLProof.FixedRegression.amplitude_step",
+    "BanditRLProof.FixedRegression.layer_bounded",
+    "BanditRLProof.FixedRegression.layer_singletons",
+    "BanditRLProof.FixedRegression.layer_exists",
+    "BanditRLProof.FixedRegression.state_lift",
+    "BanditRLProof.FixedRegression.forced_state",
+    "BanditRLProof.FixedRegression.layer_return",
+    "BanditRLProof.FixedRegression.special_value",
+    "BanditRLProof.FixedRegression.jump_value",
+    "BanditRLProof.FixedRegression.special_action",
+    "BanditRLProof.FixedRegression.layer_linear",
+    "BanditRLProof.FixedRegression.layer_span"
+  ],
+  "source_assumptions": [
+    "Positive horizon H, positive number m of ordinary states per date and a last-layer mean t between zero and the reciprocal H-th power of the square root of m.",
+    "The observed population is uniform over the ordinary state and action pairs. Both actions are available at every state.",
+    "All-policy linearity here is for stochastic Markov rules, possibly time dependent. Initial aggregate values also cover history-dependent rules."
+  ],
+  "representation": [
+    "Reuse labels for states at different dates. A Boolean action and a finite index identify one of the 2m coordinates. The true action jumps to the aggregate.",
+    "Policy values are computed in the model with the expected last reward. Terminal transitions are extended deterministically and have no effect on the return.",
+    "The normalized outer product sum is the exact population second moment. The support omits aggregate inputs but can include aggregate successors."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the stage-indexed model and remaining-horizon kernel recursion, forced histories and the one-step Bellman identity."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.StageControl.Model",
+      "BanditRLProof.StageControl.Rule",
+      "BanditRLProof.StageControl.runQ_step",
+      "BanditRLProof.StageControl.reverseData"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.FixedRegression.observed_basis",
+      "BanditRLProof.FixedRegression.special_dot",
+      "BanditRLProof.FixedRegression.observed_gram",
+      "BanditRLProof.FixedRegression.layer_coverage",
+      "BanditRLProof.FixedRegression.amplitude_bounds",
+      "BanditRLProof.FixedRegression.amplitude_step",
+      "BanditRLProof.FixedRegression.layer_bounded",
+      "BanditRLProof.FixedRegression.layer_singletons",
+      "BanditRLProof.FixedRegression.layer_exists",
+      "BanditRLProof.FixedRegression.state_lift",
+      "BanditRLProof.FixedRegression.forced_state",
+      "BanditRLProof.FixedRegression.layer_return",
+      "BanditRLProof.FixedRegression.special_value",
+      "BanditRLProof.FixedRegression.jump_value",
+      "BanditRLProof.FixedRegression.special_action",
+      "BanditRLProof.FixedRegression.layer_linear",
+      "BanditRLProof.FixedRegression.layer_span",
+      "BanditRLProof.FixedRegression.Layer",
+      "BanditRLProof.FixedRegression.observedInput",
+      "BanditRLProof.FixedRegression.layerFeature",
+      "BanditRLProof.FixedRegression.layerStep",
+      "BanditRLProof.FixedRegression.amplitude",
+      "BanditRLProof.FixedRegression.layerMean",
+      "BanditRLProof.FixedRegression.layerSpec",
+      "BanditRLProof.FixedRegression.stateOnly",
+      "BanditRLProof.FixedRegression.policySpan"
+    ],
+    "known_consumers": [
+      "BanditRLProof.FixedRegression.layer_span",
+      "Tests.ChainCanary.zero_start",
+      "Tests.ChainCanary.one_start"
+    ],
+    "planned_consumers": [
+      "Connect the last-layer sign experiment to full sampled data in the layered model."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate mean rewards for expected returns from sign laws for sample lower bounds. Use a common feature map and state labels at all dates."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-layered-values",
+    "blind_decoder": "Independent neutral_b recovered the feature blocks, exact population matrix, mean rewards, time reindexing and the separate policy scopes. Packet SHA256 values 6d7cb84dac4f5558bc64e33b0353e8a937004987af7d666617dbdb7fe32b13f9, 09492839af2bfcde991c3bf7d7a286015ac77addb8843f28af235e294ca230f1",
+    "source_reviewer": "Independent rl_source checked printed pages 46 to 50. Accepted the mean-reward construction, realizability for Markov policies and the initial value for history policies. The reviewed packet included an unused bell definition with an omitted dependency. The compiled projection removes only that definition. The three target statements are identical.",
+    "remaining_semantic_delta": "Reuse labels for states at different dates. A Boolean action and a finite index identify one of the 2m coordinates. The true action jumps to the aggregate. Policy values are computed in the model with the expected last reward. Terminal transitions are extended deterministically and have no effect on the return. The normalized outer product sum is the exact population second moment. The support omits aggregate inputs but can include aggregate successors."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The representation rests on a basis and its normalized sum. The calendar and history constructions already support the required policies.",
+    "focus_targets": [
+      "BanditRLProof.FixedRegression.observed_basis",
+      "BanditRLProof.FixedRegression.special_dot",
+      "BanditRLProof.FixedRegression.observed_gram",
+      "BanditRLProof.FixedRegression.layer_coverage",
+      "BanditRLProof.FixedRegression.amplitude_bounds",
+      "BanditRLProof.FixedRegression.amplitude_step",
+      "BanditRLProof.FixedRegression.layer_bounded",
+      "BanditRLProof.FixedRegression.layer_singletons",
+      "BanditRLProof.FixedRegression.layer_exists",
+      "BanditRLProof.FixedRegression.state_lift",
+      "BanditRLProof.FixedRegression.forced_state",
+      "BanditRLProof.FixedRegression.layer_return",
+      "BanditRLProof.FixedRegression.special_value",
+      "BanditRLProof.FixedRegression.jump_value",
+      "BanditRLProof.FixedRegression.special_action",
+      "BanditRLProof.FixedRegression.layer_linear",
+      "BanditRLProof.FixedRegression.layer_span"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What can an isotropic data set miss?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Assumptions 3.11 and 3.12 in this finite construction and Lemma 3.14 for mean rewards. Population covariance is not a statement about each realized sample. The sampled sign law and the statistical reduction are separate obligations.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.LayeredValues",
+      "python -B -m unittest tools.test_book_registry",
+      "At the two endpoint means, the starting values are zero and one for all policies, even history-dependent ones."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/LayeredValues.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-layered-values:6d7cb84dac4f5558bc64e33b0353e8a937004987af7d666617dbdb7fe32b13f9",
+        "rl-layered-values:09492839af2bfcde991c3bf7d7a286015ac77addb8843f28af235e294ca230f1"
+      ],
+      "expected_information_gain": "Prove population coverage, construct the mean model, establish the linear representation and compute the aggregate starting value.",
+      "shared_verified_context_digest": "6d7cb84dac4f5558bc64e33b0353e8a937004987af7d666617dbdb7fe32b13f9"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Compute the basis Gram sum and special feature norm.",
+      "selection_reason": "Separate mean rewards for expected returns from sign laws for sample lower bounds. Use a common feature map and state labels at all dates."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 17,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Assumptions 3.11 and 3.12",
+        "Layered construction, Figure 3.1 and Lemma 3.14"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.FixedRegression.observed_basis",
+        "BanditRLProof.FixedRegression.special_dot",
+        "BanditRLProof.FixedRegression.observed_gram",
+        "BanditRLProof.FixedRegression.layer_coverage",
+        "BanditRLProof.FixedRegression.amplitude_bounds",
+        "BanditRLProof.FixedRegression.amplitude_step",
+        "BanditRLProof.FixedRegression.layer_bounded",
+        "BanditRLProof.FixedRegression.layer_singletons",
+        "BanditRLProof.FixedRegression.layer_exists",
+        "BanditRLProof.FixedRegression.state_lift",
+        "BanditRLProof.FixedRegression.forced_state",
+        "BanditRLProof.FixedRegression.layer_return",
+        "BanditRLProof.FixedRegression.special_value",
+        "BanditRLProof.FixedRegression.jump_value",
+        "BanditRLProof.FixedRegression.special_action",
+        "BanditRLProof.FixedRegression.layer_linear",
+        "BanditRLProof.FixedRegression.layer_span"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

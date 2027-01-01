@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Planning in Algorithm 6 on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A record contains a state and an action for every date of every episode, including slots that have yet to be filled. In episode k the planner counts only observations from episodes with index below k.",
+    "Earlier triples agree and the same fixed rule resolves ties."
+  ],
+  "representation": [
+    "An independently randomized choice among ties would require its own source of randomness. The construction uses the existing deterministic selection function.",
+    "Use a count for visits and a count for each possible successor."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.counts_agree": {
+      "header": "theorem counts_agree {S A H : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (y : ℕ → ℕ → Fin S) (b : ℕ → ℕ → Fin A) (h k : ℕ) (hh : h < H)\n    (hp : pastAgrees H k x a y b) (p : Fin S × Fin A) :\n    stageVisits x a h k p = stageVisits y b h k p ∧\n    ∀ z, stageTransitions x a h k p z = stageTransitions y b h k p z",
+      "sha256": "5b661fdfb4466b60f51b56b6017f98f44425e72082617631d5abdb1ac479a04e"
+    },
+    "BanditRLProof.RL.TabularExploration.empirical_agrees": {
+      "header": "theorem empirical_agrees {S A H : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (y : ℕ → ℕ → Fin S) (b : ℕ → ℕ → Fin A) (h k : ℕ) (hh : h < H)\n    (hp : pastAgrees H k x a y b) (p : Fin S × Fin A) (q : Fin S → ℝ) :\n    stageModel x a h k p q = stageModel y b h k p q",
+      "sha256": "9ebec66fb65c41be87212a0125d95f70dcfddc5c6141699a0ab5476bb67b1237"
+    },
+    "BanditRLProof.RL.TabularExploration.empirical_policy_causal": {
+      "header": "theorem empirical_policy_causal {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (k : ℕ)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (y : ℕ → ℕ → Fin S) (b : ℕ → ℕ → Fin A)\n    (hp : pastAgrees H k x a y b) (h : ℕ) (hh : h < H) :\n    empiricalPolicy M H K δ q x a k h = empiricalPolicy M H K δ q y b k h",
+      "sha256": "87b69d0f2f27630aaf73582bb6a6e78d0e9345bb4f31cdb0f1833baba2097366"
+    },
+    "BanditRLProof.RL.TabularExploration.empirical_policy_greedy": {
+      "header": "theorem empirical_policy_greedy {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1) (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ) (hk : k < K) :\n    greedyEpisode H K δ M x a k (empiricalPolicy M H K δ q x a k)",
+      "sha256": "21482ac17257561e4a579c2336b468dc6064a0f329300c3d7ce978044ba8e46d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EmpiricalPolicy.lean": "c96cde5d61b3ddf08b76e7080944d41fb05602dde97db2536a70c304eb77a2ea"
+  },
+  "blind_packet_sha256": "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0",
+  "packet_digests": [
+    "fe2f43e2cb8fb9d870c8a73d61dd1ed8903c14e2a91d3cc9c85f4d792502edc0"
+  ],
+  "reviewed_statement": "theorem counts_agree {S A H : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (y : ℕ → ℕ → Fin S) (b : ℕ → ℕ → Fin A) (h k : ℕ) (hh : h < H)\n    (hp : pastAgrees H k x a y b) (p : Fin S × Fin A) :\n    stageVisits x a h k p = stageVisits y b h k p ∧\n    ∀ z, stageTransitions x a h k p z = stageTransitions y b h k p z\n\ntheorem empirical_agrees {S A H : ℕ} (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A)\n    (y : ℕ → ℕ → Fin S) (b : ℕ → ℕ → Fin A) (h k : ℕ) (hh : h < H)\n    (hp : pastAgrees H k x a y b) (p : Fin S × Fin A) (q : Fin S → ℝ) :\n    stageModel x a h k p q = stageModel y b h k p q\n\ntheorem empirical_policy_causal {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ) (k : ℕ)\n    (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (y : ℕ → ℕ → Fin S) (b : ℕ → ℕ → Fin A)\n    (hp : pastAgrees H k x a y b) (h : ℕ) (hh : h < H) :\n    empiricalPolicy M H K δ q x a k h = empiricalPolicy M H K δ q y b k h\n\ntheorem empirical_policy_greedy {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H K : ℕ) (δ : ℝ)\n    (q : ℕ → ℕ → Fin S × Fin A → Fin S → ℝ)\n    (hq : ∀ k < K, ∀ i < H, ∀ p z, 0 ≤ q k i p z)\n    (ht : ∀ k < K, ∀ i < H, ∀ p, ∑ z, q k i p z = 1) (x : ℕ → ℕ → Fin S) (a : ℕ → ℕ → Fin A) (k : ℕ) (hk : k < K) :\n    greedyEpisode H K δ M x a k (empiricalPolicy M H K δ q x a k)",
+  "correspondence": "A fallback is needed even in the first episode."
+}

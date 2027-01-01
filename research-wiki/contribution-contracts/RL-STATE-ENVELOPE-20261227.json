@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-STATE-ENVELOPE-20261227",
+  "route": "reinforcement-learning/chapter-10/state-envelope",
+  "frontier_cell": "rl-state-envelope",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Value bounds used in the proof of Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "target": "Get the sharp range bound without adding two upper bounds.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/StateEnvelope.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.start_at_point",
+    "BanditRLProof.PolicyGradient.state_interval",
+    "BanditRLProof.PolicyGradient.advantage_bound"
+  ],
+  "source_assumptions": [
+    "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+    "An arbitrary deterministic point start suffices for evaluation."
+  ],
+  "representation": [
+    "The range uses rewards between zero and one. Other reward scales need their own endpoints.",
+    "Use the existing normalized kernel and unnormalized return."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use stationary_consistency, stationary_difference, discounted_factor, visit_interval, average_flow, dual_bound and simultaneous with the existing topV."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.stationary_consistency",
+      "BanditRLProof.PolicyGradient.actionValue_bounds"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.start_at_point",
+      "BanditRLProof.PolicyGradient.state_interval",
+      "BanditRLProof.PolicyGradient.advantage_bound"
+    ],
+    "known_consumers": [
+      "Tests.StateEnvelopeCanary.single_range",
+      "Tests.StateEnvelopeCanary.at_true",
+      "Tests.StateEnvelopeCanary.value_range",
+      "Tests.StateEnvelopeCanary.immediate_q",
+      "Tests.StateEnvelopeCanary.immediate_v",
+      "Tests.StateEnvelopeCanary.abs_one"
+    ],
+    "planned_consumers": [
+      "Control each row of the gradient update."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use a common interval for both returns."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-state-envelope",
+    "blind_decoder": "Independent reader neutral_o reconstructed the fixed initial states, normalization, comparator, full history optimum and two distinct time indices. Packet SHA256 values 604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047",
+    "source_reviewer": "Independent reviewer dual_source checked signatures, measured kernels, thirteen modules and all nine targets. The policy update must still supply the two sign conditions.",
+    "remaining_semantic_delta": "The range uses rewards between zero and one. Other reward scales need their own endpoints. Use the existing normalized kernel and unnormalized return."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The exact policies need not be assigned a limit. Passing to the limit with a fixed comparator leaves a finite sum of nonpositive limiting advantages.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.start_at_point",
+      "BanditRLProof.PolicyGradient.state_interval",
+      "BanditRLProof.PolicyGradient.advantage_bound"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How large can one action’s advantage be?",
+    "banditrlwiki": "no-change-with-reason: For any sequence of stationary policies, nonnegative row gains improve the value at every state. A fixed comparator permits passage to the limit with the original normalization.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The bounds hold for all stationary policies.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.StateEnvelope",
+      "python -B -m unittest tools.test_book_registry",
+      "Check a point evaluation, the interval at half discount, immediate values and the sharp unit bound at zero discount."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/StateEnvelope.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-state-envelope:604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047"
+      ],
+      "expected_information_gain": "Get the sharp range bound without adding two upper bounds.",
+      "shared_verified_context_digest": "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Replace the state value by its integral under the policy.",
+      "selection_reason": "Use a common interval for both returns."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Value bounds used in the proof of Theorem 10.3",
+        "Stationary values",
+        "Optimal values",
+        "Performance difference"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.start_at_point",
+        "BanditRLProof.PolicyGradient.state_interval",
+        "BanditRLProof.PolicyGradient.advantage_bound"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

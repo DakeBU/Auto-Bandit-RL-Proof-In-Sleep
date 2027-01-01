@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Equation (8.3), the law of the observations, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A measurable roll-in policy, a probability initial law, a measurable selector at the current stage, a nonempty finite action set with measurable singletons and Markov transitions.",
+    "Finite actions with measurable singletons and a measurable selector at this date.",
+    "Probability start, measurable roll-in, measurable selector at this date and finite nonempty actions with measurable singletons."
+  ],
+  "representation": [
+    "The law change needs the current selector to be measurable. No optimality property or candidate score enters this step.",
+    "Roll in with the supplied policy and sample an independent uniform action at the current date. The true kernel takes the recorded pair as input. The weight needs only the current evaluated selector."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.weight_measurable": {
+      "header": "theorem weight_measurable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [MeasurableSingletonClass A] [Fintype A] (h : ℕ) (ρ : ℕ → S → A)\n    (hr : Measurable (ρ h)) : Measurable (propensityWeight h ρ)",
+      "sha256": "67e5884f6cffdd4cabc8a556dc2a8ae1c112823bd9bb29e29ea8731fa2a37ad0"
+    },
+    "BanditRLProof.RL.BellmanRank.exploration_measure": {
+      "header": "theorem exploration_measure :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (h : ℕ) (π ρ : ℕ → S → A),\n    (∀ i, Measurable (π i)) → Measurable (ρ h) →\n    IsProbabilityMeasure (explorationLaw M μ h π) ∧\n    Measurable (propensityWeight h ρ) ∧\n    (∀ z, propensityWeight h ρ z < ∞) ∧\n    (explorationLaw M μ h π).withDensity (propensityWeight h ρ) = observationLaw M μ h π ρ",
+      "sha256": "91290ac80f1b81c0cf2727025cba4b366f42fe8116a373b51d9ce96f7812379f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ExplorationMeasure.lean": "2b4b9b645728a904b99ac294f398110821c7e1632caa1312a51f2872bb957e16"
+  },
+  "blind_packet_sha256": "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706",
+  "packet_digests": [
+    "98ab9f651cfe47e379ef601751abc4ddad3aa0be0de2701181651cb88e8ac706"
+  ],
+  "reviewed_statement": "def explorationLaw {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype A] [Nonempty A] (M : Model S A) (μ : Measure S) (h : ℕ)\n    (π : ℕ → S → A) : Measure ((S × A) × S) :=\n  ((stateLaw M μ π h).prod (uniformActions A)) ⊗ₘ M.P h\n\ndef propensityWeight {S A : Type*} [Fintype A] (h : ℕ) (ρ : ℕ → S → A)\n    (z : (S × A) × S) : ℝ≥0∞ := matchMass (ρ h z.1.1) z.1.2\n\ndef explorationTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass A]\n    [Fintype A] [Nonempty A] (M : Model S A) (μ : Measure S) [IsProbabilityMeasure μ]\n    (h : ℕ) (π ρ : ℕ → S → A),\n    (∀ i, Measurable (π i)) → Measurable (ρ h) →\n    IsProbabilityMeasure (explorationLaw M μ h π) ∧\n    Measurable (propensityWeight h ρ) ∧\n    (∀ z, propensityWeight h ρ z < ∞) ∧\n    (explorationLaw M μ h π).withDensity (propensityWeight h ρ) = observationLaw M μ h π ρ",
+  "correspondence": "Derived distributional statement with the sampling order of the observation following equation (8.3)."
+}

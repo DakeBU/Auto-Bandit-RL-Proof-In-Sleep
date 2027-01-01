@@ -1,0 +1,69 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix A, Theorem A.10, printed p. 191 / PDF p. 203",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=203"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fixed finite design with positive row count, invertible empirical second moment, independent mean-zero sub-Gaussian noises with common scale sigma.",
+    "A failure probability strictly between zero and one."
+  ],
+  "representation": [
+    "Index rows and coordinates from zero. Use the raw noise exponential bound for all real tilts with proxy sigma squared. This entails centering.",
+    "The empirical moment and feature-response average both divide by the actual number of rows. The prediction loss is the squared empirical norm. Both bounds are asserted on one event."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.gram_pair": {
+      "header": "theorem gram_pair (x : Fin n → Fin d → ℝ) (u v : Fin d → ℝ) :\n    u ⬝ᵥ (moment x *ᵥ v) = (n:ℝ)⁻¹ * ∑ i, (u ⬝ᵥ x i) * (v ⬝ᵥ x i)",
+      "sha256": "fd1eeb330aac0d33f3719bd385f4f7e661aacbcc688430a6127cbe81925539dc"
+    },
+    "BanditRLProof.FixedRegression.gram_pd": {
+      "header": "theorem gram_pd (x : Fin n → Fin d → ℝ) (hx : IsUnit (moment x)) :\n    (moment x).PosDef",
+      "sha256": "4299b0119063c5f51038f95e18237cc6877efd1bbc3e69b5b6523715cd16ca15"
+    },
+    "BanditRLProof.FixedRegression.response_loss": {
+      "header": "theorem response_loss (x : Fin n → Fin d → ℝ) (hx : IsUnit (moment x))\n    (θ : Fin d → ℝ) (r : Fin n → ℝ) :\n    loss x θ (fun i => θ ⬝ᵥ x i + r i) =\n      cross x r ⬝ᵥ ((moment x)⁻¹ *ᵥ cross x r)",
+      "sha256": "3d06fcb8a21848b4521990bd5c7bf30026b26d52d1ae28fcefa0bb4c1d151ad7"
+    },
+    "BanditRLProof.FixedRegression.direction": {
+      "header": "theorem direction (x : Fin n → Fin d → ℝ)\n    (ξ : Fin n → Ω → ℝ) (σ : ℝ≥0) (hi : iIndepFun ξ μ)\n    (hs : ∀ i, HasSubgaussianMGF (ξ i) (σ ^ 2) μ)\n    (t : ℝ) (z : Fin d → ℝ) :\n    (∫⁻ ω, ENNReal.ofReal (Real.exp\n      (z ⬝ᵥ (t • cross x (fun i => ξ i ω)) -\n       z ⬝ᵥ (((t^2 * (σ:ℝ)^2 * (n:ℝ)⁻¹) • moment x) *ᵥ z) / 2)) ∂μ) ≤ 1",
+      "sha256": "e9f8b7d3e5fa8520b7390ef3a5b7c7a4b1736c1cd56255c7a119d7cf5362ccf9"
+    },
+    "BanditRLProof.FixedRegression.mix_bound": {
+      "header": "theorem mix_bound (A G : Matrix (Fin d) (Fin d) ℝ) (ha : A.PosDef) (hg : G.PosSemidef)\n    (r : Ω → Fin d → ℝ) (hr : AEMeasurable r μ)\n    (he : ∀ z : Fin d → ℝ, (∫⁻ ω, ENNReal.ofReal\n      (Real.exp (z ⬝ᵥ r ω - z ⬝ᵥ (G *ᵥ z) / 2)) ∂μ) ≤ 1) :\n    (∫⁻ ω, ENNReal.ofReal (Real.sqrt (A.det / (A+G).det) *\n      Real.exp (r ω ⬝ᵥ ((A+G)⁻¹ *ᵥ r ω) / 2)) ∂μ) ≤ 1",
+      "sha256": "0c73baf5a8dd6c37f9629d4fd57d77bef373c74c88904ff8da658b68d1d1eba4"
+    },
+    "BanditRLProof.FixedRegression.tilt_value": {
+      "header": "theorem tilt_value (A : Matrix (Fin d) (Fin d) ℝ) (ha : A.PosDef)\n    (b : Fin d → ℝ) (t c : ℝ) (hc : 0 < c) :\n    Real.sqrt (A.det / (A + c • A).det) *\n      Real.exp ((t • b) ⬝ᵥ ((A + c • A)⁻¹ *ᵥ (t • b)) / 2) =\n    Real.exp (t^2 * (b ⬝ᵥ (A⁻¹ *ᵥ b)) / (2*(1+c)) - d * Real.log (1+c) / 2)",
+      "sha256": "42fb7f9b858a8575cbd65cb6fff78cfb8009d64d2788607816dfcb643c754951"
+    },
+    "BanditRLProof.FixedRegression.mix_score": {
+      "header": "theorem mix_score (x : Fin n → Fin d → ℝ) (hx : IsUnit (moment x))\n    (ξ : Fin n → Ω → ℝ) (σ : ℝ≥0) (hi : iIndepFun ξ μ)\n    (hs : ∀ i, HasSubgaussianMGF (ξ i) (σ ^ 2) μ)\n    (t c : ℝ) (hc : 0 < c) (ht : t^2 * (σ:ℝ)^2 * (n:ℝ)⁻¹ = c) :\n    let b := fun ω => cross x (fun i => ξ i ω)\n    let Z := fun ω => t^2 * (b ω ⬝ᵥ ((moment x)⁻¹ *ᵥ b ω)) / (2*(1+c)) -\n      d * Real.log (1+c) / 2\n    AEMeasurable Z μ ∧ (∫⁻ ω, ENNReal.ofReal (Real.exp (Z ω)) ∂μ) ≤ 1",
+      "sha256": "d893dbddfb5d501f34ae6a9aeb7de345f219d9479760c086483c09181c7eb65e"
+    },
+    "BanditRLProof.FixedRegression.confidence": {
+      "header": "theorem confidence (Z : Ω → ℝ) (δ : ℝ) (hδ : 0 < δ)\n    (hm : AEMeasurable Z μ)\n    (he : (∫⁻ ω, ENNReal.ofReal (Real.exp (Z ω)) ∂μ) ≤ 1) :\n    1 - δ ≤ μ.real {ω | Z ω ≤ Real.log (1/δ)}",
+      "sha256": "209daee0cd235685bc7c4f2da74141c46f72e1635cedf32a0a8d1ef517f774de"
+    },
+    "BanditRLProof.FixedRegression.radius": {
+      "header": "theorem radius (D N σ u t c L : ℝ) (hD : 0 < D) (hN : 0 < N) (hs : 0 < σ) (hu : 0 < u)\n    (hc : c = Real.sqrt (2*u) / Real.sqrt D) (ht : t^2 * σ^2 * N⁻¹ = c)\n    (he : t^2 * L / (2*(1+c)) - D * Real.log (1+c) / 2 ≤ u) :\n    Real.sqrt L ≤ σ * (Real.sqrt D + Real.sqrt (2*u)) / Real.sqrt N ∧\n    L ≤ σ^2 * (D + 2 * Real.sqrt (2*D*u) + 2*u) / N",
+      "sha256": "92f2b0b1be1ea3890cd78b9f7292eb92d683821106f8c9ddf1afb2b641155f8c"
+    },
+    "BanditRLProof.FixedRegression.fixed_design": {
+      "header": "theorem fixed_design :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {d n : ℕ} [NeZero n] (x : Fin n → Fin d → ℝ) (θ : Fin d → ℝ)\n    (ξ : Fin n → Ω → ℝ) (σ : ℝ≥0) (δ : ℝ),\n    IsUnit (moment x) → iIndepFun ξ μ →\n    (∀ i, HasSubgaussianMGF (ξ i) (σ ^ 2) μ) →\n    0 < δ → δ < 1 →\n    1 - δ ≤ μ.real {ω |\n      let y := fun i => θ ⬝ᵥ x i + ξ i ω\n      Real.sqrt (loss x θ y) ≤\n        (σ:ℝ) * (Real.sqrt d + Real.sqrt (2 * Real.log (1/δ))) / Real.sqrt n ∧\n      loss x θ y ≤ (σ:ℝ)^2 *\n        ((d:ℝ) + 2 * Real.sqrt (2 * d * Real.log (1/δ)) + 2 * Real.log (1/δ)) / n}",
+      "sha256": "0413ee74d4f23c287f5d34be6b6e27f9713277b77dc22593f52834061ebad764"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/FixedRegression.lean": "1beee0cb3a005795b80572f0296aa7b45a7e49927286e91889f472059b750de3"
+  },
+  "blind_packet_sha256": "099c13e540c7aed6a1983eb972f836aff9789b3777d0d45e80da685836d46c79",
+  "packet_digests": [
+    "099c13e540c7aed6a1983eb972f836aff9789b3777d0d45e80da685836d46c79"
+  ],
+  "reviewed_statement": "noncomputable def moment (x : Fin n → Fin d → ℝ) :=\n  (n : ℝ)⁻¹ • ∑ i, vecMulVec (x i) (x i)\n\nnoncomputable def cross (x : Fin n → Fin d → ℝ) (y : Fin n → ℝ) :=\n  (n : ℝ)⁻¹ • ∑ i, y i • x i\n\nnoncomputable def estimate (x : Fin n → Fin d → ℝ) (y : Fin n → ℝ) :=\n  (moment x)⁻¹ *ᵥ cross x y\n\nnoncomputable def loss (x : Fin n → Fin d → ℝ) (θ : Fin d → ℝ) (y : Fin n → ℝ) : ℝ :=\n  let e := estimate x y - θ\n  e ⬝ᵥ (moment x *ᵥ e)\n\ndef dataTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    {d n : ℕ} [NeZero n] (x : Fin n → Fin d → ℝ) (θ : Fin d → ℝ)\n    (ξ : Fin n → Ω → ℝ) (σ : ℝ≥0) (δ : ℝ),\n    IsUnit (moment x) → iIndepFun ξ μ →\n    (∀ i, HasSubgaussianMGF (ξ i) (σ ^ 2) μ) →\n    0 < δ → δ < 1 →\n    1 - δ ≤ μ.real {ω |\n      let y := fun i => θ ⬝ᵥ x i + ξ i ω\n      Real.sqrt (loss x θ y) ≤\n        (σ:ℝ) * (Real.sqrt d + Real.sqrt (2 * Real.log (1/δ))) / Real.sqrt n ∧\n      loss x θ y ≤ (σ:ℝ)^2 *\n        ((d:ℝ) + 2 * Real.sqrt (2 * d * Real.log (1/δ)) + 2 * Real.log (1/δ)) / n}",
+  "correspondence": "Theorem A.10 as stated for fixed rows. The empirical norm is not an unrestricted prediction or parameter bound. Neither adapted covariates nor singular designs are covered. The proof uses the normalized averages in the theorem statement."
+}

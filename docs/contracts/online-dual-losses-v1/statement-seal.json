@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 5.1, linear losses as convex feedback, printed p. 59 / PDF p. 71",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=71"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A deterministic player B chooses a point anywhere in a real normed space after seeing all earlier loss functions. A continuous linear functional is itself a real-valued function on this space.",
+    "Each linear function is convex without a norm bound. Lipschitz continuity at the required scale uses the upper bound on its operator norm."
+  ],
+  "representation": [
+    "The radius is prescribed. The direction of the comparator and a difficult sequence still have to be chosen.",
+    "A deterministic function on histories can evaluate an earlier loss at any point."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.dual_convex_loss": {
+      "header": "theorem dual_convex_loss {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (φ : E →L[ℝ] ℝ) :\n    ConvexOn ℝ Set.univ (fun x => φ x)",
+      "sha256": "1b98d4ac77f4672846b70dcd9ebc5fe2dc6abd04c00a52c77de27161248b6076"
+    },
+    "BanditRL.OnlineLower.dual_lipschitz_loss": {
+      "header": "theorem dual_lipschitz_loss {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (φ : E →L[ℝ] ℝ) (L : ℝ≥0) (hφ : ‖φ‖ ≤ (L : ℝ)) :\n    LipschitzWith L (fun x => φ x)",
+      "sha256": "90e6a53de7dd087d685a95dd1ad6db99d77e6d1b940b607c7cbe2bac73df53d6"
+    },
+    "BanditRL.OnlineLower.loss_to_dual_play": {
+      "header": "theorem loss_to_dual_play {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (B : (t : ℕ) → (Fin t → (E → ℝ)) → E) (g : ℕ → E →L[ℝ] ℝ) (t : ℕ) :\n    dualPlay (lossToDual B) g t = B t (fun i x => g i.val x)",
+      "sha256": "59225064736b8e8e5a4bab287aee1aa4f3212f38894203a8f638b25fdc497976"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineDualLosses.lean": "7f963cb9e0e327e70624d9a2318be2b4b990bf315a948fc025ef89f34ffc5a2d"
+  },
+  "blind_packet_sha256": "1d13c31f8f88030010640cb29deb0d8d99a576c38269660984344d0a649604bc",
+  "packet_digests": [
+    "1d13c31f8f88030010640cb29deb0d8d99a576c38269660984344d0a649604bc"
+  ],
+  "reviewed_statement": "theorem dual_convex_loss {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (φ : E →L[ℝ] ℝ) :\n    ConvexOn ℝ Set.univ (fun x => φ x)\n\ntheorem dual_lipschitz_loss {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (φ : E →L[ℝ] ℝ) (L : ℝ≥0) (hφ : ‖φ‖ ≤ (L : ℝ)) :\n    LipschitzWith L (fun x => φ x)\n\ntheorem loss_to_dual_play {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (B : (t : ℕ) → (Fin t → (E → ℝ)) → E) (g : ℕ → E →L[ℝ] ℝ) (t : ℕ) :\n    dualPlay (lossToDual B) g t = B t (fun i x => g i.val x)",
+  "correspondence": "These lemmas connect the admissible convex losses of Problem 5.1 to the linear endpoint witness."
+}

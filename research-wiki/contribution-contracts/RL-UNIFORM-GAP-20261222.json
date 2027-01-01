@@ -1,0 +1,166 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-UNIFORM-GAP-20261222",
+  "route": "reinforcement-learning/appendix-a/uniform-gap",
+  "frontier_cell": "rl-uniform-gap",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, Lemma A.14, maximization and clipping, printed p. 193 / PDF p. 205",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=205"
+  },
+  "target": "Derive both contractions in A.14 for arbitrary state and action types, with explicit attainment in the maximum inequality.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/UniformGap.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.Covering.uniform_contractions"
+  ],
+  "source_assumptions": [
+    "Use two real score families indexed by arbitrary actions and states. For maximization, assume each family attains its maximum separately at each state. Clipping acts on any two functions.",
+    "Arbitrary real functions. Pointwise attained maxima for the first claim."
+  ],
+  "representation": [
+    "The stated maximum requires attainment, with no finiteness assumption on the action set. Using its maximizing action avoids assuming the difference of the scores has a maximum.",
+    "Suprema are taken in the extended nonnegative reals, so the empty state supremum is zero and unbounded gaps are allowed. Each maximum is witnessed by IsGreatest."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the project for covering numbers, separated nets, clipping bounds and uniform gaps. Inspected Mathlib metric covering numbers, finite separated sets, min and max inequalities, Haar volume and cardinality of products. The scalar min and max inequalities bound differences independently. The maximum comparison must work even when the actionwise difference has no maximizing action."
+    ],
+    "reused_declarations": [
+      "abs_min_sub_min_le_max",
+      "abs_max_sub_max_le_max"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.Covering.uniform_contractions",
+      "BanditRLProof.RL.Covering.uniformGap"
+    ],
+    "known_consumers": [
+      "Tests.UniformGapCanary.infinite_actions",
+      "Tests.UniformGapCanary.clip_alone"
+    ],
+    "planned_consumers": [
+      "Apply the two inequalities in order after proving a pointwise score bound for optimistic functions."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Compare both scores at a maximizer of the larger value. Keep the second inequality independent of attainment."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-uniform-gap",
+    "blind_decoder": "Independent neutral_o reconstructed four propositions from the definitions and types in packet AB19 without access to the source or proof. The maximum bound assumes attainment only statewise. The clipping assertion uses two arbitrary functions and positive M. Packet SHA256 values 8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf",
+    "source_reviewer": "Independent dual_source reconstructed printed pp. 193–194 from the June 27 draft before comparing the types and the blind reading. Accepted the use of extended suprema and arbitrary action spaces with actual maxima. The proof avoids assuming that the difference has a maximum.",
+    "remaining_semantic_delta": "The stated maximum requires attainment, with no finiteness assumption on the action set. Using its maximizing action avoids assuming the difference of the scores has a maximum. Suprema are taken in the extended nonnegative reals, so the empty state supremum is zero and unbounded gaps are allowed. Each maximum is witnessed by IsGreatest."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "This result stays within metric covering and uniform approximation. No change to the observation model or decision process is involved.",
+    "focus_targets": [
+      "BanditRLProof.RL.Covering.uniform_contractions"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Maximizing and clipping preserve a uniform error bound",
+    "banditrlwiki": "no-change-with-reason: these results supply the metric and volume estimates in Appendix A of the RL book.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Both parts of Lemma A.14 with explicit attainment and extended suprema.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.UniformGap",
+      "python -B -m unittest tools.test_book_registry",
+      "Countably infinite actions with state-dependent maximizers. A separate clipping estimate with an empty action type."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/UniformGap.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-uniform-gap:8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf"
+      ],
+      "expected_information_gain": "Derive both contractions in A.14 for arbitrary state and action types, with explicit attainment in the maximum inequality.",
+      "shared_verified_context_digest": "8d4283663a0c10bbb695886dea8ee24da813aaae41cc2ceeee7f33af4f100edf"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Take the supremum after embedding the absolute differences.",
+      "selection_reason": "Compare both scores at a maximizer of the larger value. Keep the second inequality independent of attainment."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Section A.6.1, Lemma A.14, maximization and clipping",
+        "Supremum norm and internal nets",
+        "Pairwise score comparison in the proof of A.15"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.Covering.uniform_contractions"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

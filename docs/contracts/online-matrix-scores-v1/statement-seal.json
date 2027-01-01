@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The change of variables in Example 4.19, printed p. 41 / PDF p. 53",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Choose a real symmetric positive definite factor S with square A. Transform a point x to y = Sx. The functional uses the ordinary Euclidean pairing with a vector u.",
+    "The transformation of the coefficient goes in the opposite direction."
+  ],
+  "representation": [
+    "Symmetry is what allows the same factor to move across the pairing. A general nonsymmetric transformation needs its transpose.",
+    "The original objective is signed and has no absolute value."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.square_push_norm": {
+      "header": "theorem square_push_norm {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (S : Matrix ι ι ℝ) (hS : S.PosDef) (x : EuclideanSpace ℝ ι) :\n    matrixNorm (S * S) x = ‖(WithLp.toLp 2 (S.mulVec x) : EuclideanSpace ℝ ι)‖",
+      "sha256": "a43a95108c068d2abb41df40afbc6f5f97946a757d7a2adf77b44ba367c083ce"
+    },
+    "BanditRL.OnlineConvex.square_pull_norm": {
+      "header": "theorem square_pull_norm {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (S : Matrix ι ι ℝ) (hS : S.PosDef) (u : EuclideanSpace ℝ ι) :\n    matrixNorm (S * S)⁻¹ u = ‖(WithLp.toLp 2 (S⁻¹.mulVec u) : EuclideanSpace ℝ ι)‖",
+      "sha256": "c04fd695ab01151b25c7ead4dd7c04aa726088417dd754624a4a867688486bd7"
+    },
+    "BanditRL.OnlineConvex.square_push_pairing": {
+      "header": "theorem square_push_pairing {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (S : Matrix ι ι ℝ) (hS : S.PosDef) (u : EuclideanSpace ℝ ι) (x : EuclideanSpace ℝ ι) :\n    inner ℝ u x =\n      inner ℝ (WithLp.toLp 2 (S⁻¹.mulVec u) : EuclideanSpace ℝ ι)\n        (WithLp.toLp 2 (S.mulVec x) : EuclideanSpace ℝ ι)",
+      "sha256": "837373dcb2d49d7f6f15687322f24b299c2663dd4375aacdb13b4c77b191cddd"
+    },
+    "BanditRL.OnlineConvex.quadratic_unit_scores": {
+      "header": "theorem quadratic_unit_scores {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A S : Matrix ι ι ℝ) (hS : S.PosDef) (he : S * S = A)\n    (u : EuclideanSpace ℝ ι) :\n    (fun x : EuclideanSpace ℝ ι => inner ℝ u x) '' {x : EuclideanSpace ℝ ι | matrixNorm A x ≤ 1} =\n      (fun y : EuclideanSpace ℝ ι => inner ℝ (WithLp.toLp 2 (S⁻¹.mulVec u) : EuclideanSpace ℝ ι) y) ''\n        {y : EuclideanSpace ℝ ι | ‖y‖ ≤ 1}",
+      "sha256": "471927e3a8b8e0efdf731d463801d3513ca4a3280d866a9a31326b4fde30f982"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineMatrixScores.lean": "64a2bb03ee64ab42449b70419aa8c7252553e1c2583edee3d479f20703495dcd"
+  },
+  "blind_packet_sha256": "1c11ed9e61afc13f188f9ec3ad4b2e0910e7a8fbdcb70ccabe2c32bda5a2237f",
+  "packet_digests": [
+    "1c11ed9e61afc13f188f9ec3ad4b2e0910e7a8fbdcb70ccabe2c32bda5a2237f"
+  ],
+  "reviewed_statement": "theorem square_push_norm {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (S : Matrix ι ι ℝ) (hS : S.PosDef) (x : EuclideanSpace ℝ ι) :\n    matrixNorm (S * S) x = ‖(WithLp.toLp 2 (S.mulVec x) : EuclideanSpace ℝ ι)‖\n\ntheorem square_pull_norm {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (S : Matrix ι ι ℝ) (hS : S.PosDef) (u : EuclideanSpace ℝ ι) :\n    matrixNorm (S * S)⁻¹ u = ‖(WithLp.toLp 2 (S⁻¹.mulVec u) : EuclideanSpace ℝ ι)‖\n\ntheorem square_push_pairing {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (S : Matrix ι ι ℝ) (hS : S.PosDef) (u : EuclideanSpace ℝ ι) (x : EuclideanSpace ℝ ι) :\n    inner ℝ u x =\n      inner ℝ (WithLp.toLp 2 (S⁻¹.mulVec u) : EuclideanSpace ℝ ι)\n        (WithLp.toLp 2 (S.mulVec x) : EuclideanSpace ℝ ι)\n\ntheorem quadratic_unit_scores {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A S : Matrix ι ι ℝ) (hS : S.PosDef) (he : S * S = A)\n    (u : EuclideanSpace ℝ ι) :\n    (fun x : EuclideanSpace ℝ ι => inner ℝ u x) '' {x : EuclideanSpace ℝ ι | matrixNorm A x ≤ 1} =\n      (fun y : EuclideanSpace ℝ ι => inner ℝ (WithLp.toLp 2 (S⁻¹.mulVec u) : EuclideanSpace ℝ ι) y) ''\n        {y : EuclideanSpace ℝ ι | ‖y‖ ≤ 1}",
+  "correspondence": "Both inclusions are needed for equality."
+}

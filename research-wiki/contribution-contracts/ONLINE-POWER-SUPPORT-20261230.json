@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-POWER-SUPPORT-20261230",
+  "route": "online-learning/chapter-6/power-support",
+  "frontier_cell": "online-power-support",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Lemma 6.35, constructing a quadratic support, printed p. 83 / PDF p. 95",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=95"
+  },
+  "target": "Transfer dual curvature to a primal support and a chord inequality, including the endpoint.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlinePowerSupport.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.coord_conjugate_rate",
+    "BanditRL.OnlineConvex.coord_square_support",
+    "BanditRL.OnlineConvex.coord_square_chord"
+  ],
+  "source_assumptions": [
+    "For 1 ≤ p ≤ 2, let P be the p norm on real coordinate vectors and F half its square. When 1 < p ≤ 2, the perturbation uses the norm Q with conjugate exponent q.",
+    "The exponent calculation uses p above one. Both support and chord cover p equal to one."
+  ],
+  "representation": [
+    "This argument constructs a support. Differentiability needs a separate proof.",
+    "The displacement is measured in the specified primal norm."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Compare the two squares at a contact point, perturb the dual point, then eliminate the linear term at a convex combination."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.coord_square_contact",
+      "BanditRL.OnlineConvex.coord_contact_upper",
+      "BanditRL.OnlineConvex.coord_square_support"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.coord_conjugate_rate",
+      "BanditRL.OnlineConvex.coord_square_support",
+      "BanditRL.OnlineConvex.coord_square_chord"
+    ],
+    "known_consumers": [
+      "Tests.OnlinePowerSupportCanary.conjugate_three",
+      "Tests.OnlinePowerSupportCanary.support_at_negative",
+      "Tests.OnlinePowerSupportCanary.fractional_contact",
+      "Tests.OnlinePowerSupportCanary.midpoint_endpoint",
+      "Tests.OnlinePowerSupportCanary.midpoint_obstruction",
+      "Tests.OnlinePowerSupportCanary.fractional_midpoint"
+    ],
+    "planned_consumers": [
+      "Translate the chord to the strong convexity predicate."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Use one support before weighting both endpoints."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-power-support",
+    "blind_decoder": "The independent decoder recovered both exponent ranges, the ambient pairing and the difference between the support and gradient claims. Packet SHA256 values 339bb45fa2eb8f48a3ef07a57e2ac8205e6d9aee2c28fdf7aba05fd1a72c1c00",
+    "source_reviewer": "The reviewer checked the factor of one half, signed coordinates, zero vectors, empty dimension, both endpoints and the alternative proof.",
+    "remaining_semantic_delta": "This argument constructs a support. Differentiability needs a separate proof. The displacement is measured in the specified primal norm."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Scale a maximizer on the dual unit ball to obtain equality in the two-square bound.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.coord_conjugate_rate",
+      "BanditRL.OnlineConvex.coord_square_support",
+      "BanditRL.OnlineConvex.coord_square_chord"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How far should the dual point move?",
+    "banditrlwiki": "no-change-with-reason: Prove the full exponent range by a dual argument. The gradient inequality uses exponents strictly above one.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A linear support suffices when p is one. The positive coefficient for larger exponents comes from the conjugate relation.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlinePowerSupport",
+      "python -B -m unittest tools.test_book_registry",
+      "Which choice of scale turns the quadratic cost into half the linear gain?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlinePowerSupport.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-power-support:339bb45fa2eb8f48a3ef07a57e2ac8205e6d9aee2c28fdf7aba05fd1a72c1c00"
+      ],
+      "expected_information_gain": "Transfer dual curvature to a primal support and a chord inequality, including the endpoint.",
+      "shared_verified_context_digest": "339bb45fa2eb8f48a3ef07a57e2ac8205e6d9aee2c28fdf7aba05fd1a72c1c00"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use complementary weights a and b.",
+      "selection_reason": "Use one support before weighting both endpoints."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Lemma 6.35, constructing a quadratic support",
+        "Lemma 6.35",
+        "The final implication"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.coord_conjugate_rate",
+        "BanditRL.OnlineConvex.coord_square_support",
+        "BanditRL.OnlineConvex.coord_square_chord"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

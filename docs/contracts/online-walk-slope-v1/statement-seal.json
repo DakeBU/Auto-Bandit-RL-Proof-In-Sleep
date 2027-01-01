@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.1, absolute values on the sign lattice, printed p. 51 / PDF p. 63",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=63"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Write D(s) for half the difference of the absolute values of s plus one and s minus one. Write Aₙ for the mean absolute position after n fair signs.",
+    "The full position is an integer when the lattice identity is used."
+  ],
+  "representation": [
+    "The lattice identity uses integer positions. The separate formula for a specified sign holds at every real position.",
+    "No differentiability at zero is assumed."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.walk_slope_lattice": {
+      "header": "theorem walk_slope_lattice (z : ℤ) :\n    (z:ℝ) * walkSlope (z:ℝ) = |(z:ℝ)|",
+      "sha256": "9e84c62ea0388905b3735a24b8a7b651e4fec95ee47c56efc5a190d0cc8a79a3"
+    },
+    "BanditRL.OnlineLower.walk_slope_identity": {
+      "header": "theorem walk_slope_identity (b : Bool) (s : ℝ) :\n    signedOutcome b * walkSlope s = (|s+1|+|s-1|)/2 - |s-signedOutcome b|",
+      "sha256": "fae07dcc5e8b47543c42fd2d59d3eae7fe9863aef764c140fbdedf008cc058a0"
+    },
+    "BanditRL.OnlineLower.walk_absolute_step": {
+      "header": "theorem walk_absolute_step (n : ℕ) :\n    walkAbs (n+1) = cubeMean n (fun w => (|walkSum w+1|+|walkSum w-1|)/2)",
+      "sha256": "a7cdef91e517ad4182eaab71c89f09cb8ce5db63043411fb84264cb73648e615"
+    },
+    "BanditRL.OnlineLower.walk_absolute_remove": {
+      "header": "theorem walk_absolute_remove (n : ℕ) (i : Fin (n+1)) :\n    cubeMean (n+1) (fun w => |walkSum w - signedOutcome (w i)|) = walkAbs n",
+      "sha256": "6c905b2e8a28b30909c8f34be10d6b8ab604c92f5b8a27c04db9e13d70ac806f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineWalkSlope.lean": "11ec1dcedde46ae63c72ea884333e38d08ddcf160749c415918dc50c82373bb8"
+  },
+  "blind_packet_sha256": "2fbd425ad8e722a0ae6e4d3afd64a8977fc1b8fc1d1b25a070c3b6539a3e9f6c",
+  "packet_digests": [
+    "2fbd425ad8e722a0ae6e4d3afd64a8977fc1b8fc1d1b25a070c3b6539a3e9f6c"
+  ],
+  "reviewed_statement": "theorem walk_slope_lattice (z : ℤ) :\n    (z:ℝ) * walkSlope (z:ℝ) = |(z:ℝ)|\n\ntheorem walk_slope_identity (b : Bool) (s : ℝ) :\n    signedOutcome b * walkSlope s = (|s+1|+|s-1|)/2 - |s-signedOutcome b|\n\ntheorem walk_absolute_step (n : ℕ) :\n    walkAbs (n+1) = cubeMean n (fun w => (|walkSum w+1|+|walkSum w-1|)/2)\n\ntheorem walk_absolute_remove (n : ℕ) (i : Fin (n+1)) :\n    cubeMean (n+1) (fun w => |walkSum w - signedOutcome (w i)|) = walkAbs n",
+  "correspondence": "The deletion identity removes one specified coordinate and preserves the uniform law on all the others."
+}

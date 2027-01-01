@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Uniform sampling and Theorem 3.1, printed p. 48 / PDF p. 60",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=60"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a fixed family of N real losses. Draw one index per round independently and uniformly with replacement. The output is the arithmetic mean of the pre-update decisions.",
+    "The fixed loss family is jointly measurable and has global supports throughout the box."
+  ],
+  "representation": [
+    "The claim concerns the uniform mean on this fixed list. A new test distribution or a pass without replacement is outside the result.",
+    "The law is a product on indices. The output averages queried points with unit weights."
+  ],
+  "signatures": {
+    "BanditRL.OnlineAdaGrad.box_tape_cost": {
+      "header": "theorem box_tape_cost {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    {T : ℕ} (ω : Fin T → Fin N) (u : EuclideanSpace ℝ ι) :\n    boxTapeRegret a b x₁ f ω u =\n      ∑ t ∈ range T, (f (boxSample a b x₁ f ω t) (if h : t < T then ω ⟨t,h⟩ else 0) -\n        f u (if h : t < T then ω ⟨t,h⟩ else 0))",
+      "sha256": "2934b563cfb532539f54808db333f1c56184bd5350704f1e501680722b72bcce"
+    },
+    "BanditRL.OnlineAdaGrad.sample_box_conversion": {
+      "header": "theorem sample_box_conversion {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (hs : ∀ j, SourceProper (fun z => (f z j : EReal)) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n        (SourceSubdifferential (fun w => (f w j : EReal)) z).Nonempty)\n    (hf : Measurable (fun z : EuclideanSpace ℝ ι × Fin N => f z.1 z.2))\n    {T : ℕ} (ht : 0 < T) (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) :\n    boxExpectedGap a b x₁ f T u ≤\n      (∫ ω : Fin T → Fin N, boxTapeRegret a b x₁ f ω u\n        ∂Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure)) / (T : ℝ)",
+      "sha256": "1cbefa21b7eab9fb98d9a1f37184721b9ef04a58e350d99eb7b019d5309f299f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineBoxEmpirical.lean": "7ccca7bcd5b9ada64e5a33f8d6efd20817da3f9dca132cb1d03f47f4c52f95a1"
+  },
+  "blind_packet_sha256": "1d49e92925863aa3d38e2d3b9076010e0e01e11baafaf232aa10ee052508eac6",
+  "packet_digests": [
+    "1d49e92925863aa3d38e2d3b9076010e0e01e11baafaf232aa10ee052508eac6"
+  ],
+  "reviewed_statement": "theorem box_tape_cost {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    {T : ℕ} (ω : Fin T → Fin N) (u : EuclideanSpace ℝ ι) :\n    boxTapeRegret a b x₁ f ω u =\n      ∑ t ∈ range T, (f (boxSample a b x₁ f ω t) (if h : t < T then ω ⟨t,h⟩ else 0) -\n        f u (if h : t < T then ω ⟨t,h⟩ else 0))\n\ntheorem sample_box_conversion {ι : Type*} [Fintype ι] (a b : ι → ℝ)\n    (x₁ : EuclideanSpace ℝ ι) (hx : ∀ i, x₁ i ∈ Icc (a i) (b i))\n    {N : ℕ} [NeZero N] (f : EuclideanSpace ℝ ι → Fin N → ℝ)\n    (hs : ∀ j, SourceProper (fun z => (f z j : EReal)) ∧\n      ∀ z : EuclideanSpace ℝ ι, (∀ i, z i ∈ Icc (a i) (b i)) →\n        (SourceSubdifferential (fun w => (f w j : EReal)) z).Nonempty)\n    (hf : Measurable (fun z : EuclideanSpace ℝ ι × Fin N => f z.1 z.2))\n    {T : ℕ} (ht : 0 < T) (u : EuclideanSpace ℝ ι) (hu : ∀ i, u i ∈ Icc (a i) (b i)) :\n    boxExpectedGap a b x₁ f T u ≤\n      (∫ ω : Fin T → Fin N, boxTapeRegret a b x₁ f ω u\n        ∂Measure.pi (fun _ : Fin T => (PMF.uniformOfFintype (Fin N)).toMeasure)) / (T : ℝ)",
+  "correspondence": "A comparator is fixed independently of the stream being integrated."
+}

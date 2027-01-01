@@ -1,0 +1,181 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FRESH-BATCH-20261222",
+  "route": "reinforcement-learning/chapter-8/fresh-batch",
+  "frontier_cell": "rl-fresh-batch",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 8, a fresh batch at one stage, printed p. 104 / PDF p. 116",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=116"
+  },
+  "target": "Derive conditional unbiasedness for one fixed measurable loss.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FreshBatch.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.batch_measurable",
+    "BanditRLProof.RL.BellmanRank.batch_integrable",
+    "BanditRLProof.RL.BellmanRank.fresh_mean"
+  ],
+  "source_assumptions": [
+    "A measured history, a positive batch size and a probability law for a single observation at every history. The supplied batch kernel agrees with the product of those laws almost everywhere.",
+    "A measurable loss.",
+    "A measurable batch on a probability space and integrability of the loss under all probability laws.",
+    "Positive size, measurable loss integrable under every probability law, conditional product sampling."
+  ],
+  "representation": [
+    "A simultaneous statement for all candidates requires controlling a common event in the batch space.",
+    "Require the conditional kernel to agree with the product measure almost everywhere for the history distribution. Use universal integrability against the actual coordinate laws."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked kernel product integrals, conditional expectation uniqueness, the finite intersection bound, the earlier rate definition and the two population means. Reuse the fixed-product expectation and lift it through the history law result."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.history_mean",
+      "BanditRLProof.RL.BellmanRank.batch_expectation",
+      "Finset.measurable_sum",
+      "integrable_finset_sum",
+      "ae_of_ae_map"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.batch_measurable",
+      "BanditRLProof.RL.BellmanRank.batch_integrable",
+      "BanditRLProof.RL.BellmanRank.fresh_mean",
+      "BanditRLProof.RL.BellmanRank.freshBatch"
+    ],
+    "known_consumers": [
+      "Tests.FreshBatchCanary.history_dependent",
+      "Tests.FreshBatchCanary.one_observation",
+      "BanditRLProof.RL.BellmanRank.batch_event",
+      "BanditRLProof.RL.BellmanRank.uniform_batches"
+    ],
+    "planned_consumers": [
+      "Evaluate a conditional mean of one fixed candidate statistic."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Separate unconditional coordinate integrability from the evaluation of the conditional averages."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-fresh-batch",
+    "blind_decoder": "Independent neutral_o verified and decoded the seven statements in BB45. A positive fresh batch of an everywhere integrable measurable loss has an integrable average and the stated almost sure conditional mean. Packet SHA256 values 5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863",
+    "source_reviewer": "Independent dual_source inspected the pinned pp. 99, 104, 105, 96 and 97 before checking the statements and blind reading. Accepted. The product law is required only almost everywhere under the past distribution and the one-observation law can vary with that history.",
+    "remaining_semantic_delta": "A simultaneous statement for all candidates requires controlling a common event in the batch space. Require the conditional kernel to agree with the product measure almost everywhere for the history distribution. Use universal integrability against the actual coordinate laws."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the same history and product-sampling mechanism with either ordinary or importance-weighted sample losses. Only the population identity changes.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.batch_measurable",
+      "BanditRLProof.RL.BellmanRank.batch_integrable",
+      "BanditRLProof.RL.BellmanRank.fresh_mean"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What makes a new batch fresh?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The mean statement for individual losses uses integrability under every probability measure, which the uniform rate supplies. No independence of different batches.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FreshBatch",
+      "python -B -m unittest tools.test_book_registry",
+      "Use a single observed bit which equals the history bit. Verify both the product kernel and the resulting random conditional mean."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FreshBatch.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-fresh-batch:5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863"
+      ],
+      "expected_information_gain": "Derive conditional unbiasedness for one fixed measurable loss.",
+      "shared_verified_context_digest": "5c9c215e53944c118cd831a9ca7c3b21c7fa37f52437aa5e4475a8ffc8b99863"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Push the original probability law to that coordinate.",
+      "selection_reason": "Separate unconditional coordinate integrability from the evaluation of the conditional averages."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 8, a fresh batch at one stage",
+        "The uniform assumption over observation laws",
+        "The estimation event for the whole run"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.batch_measurable",
+        "BanditRLProof.RL.BellmanRank.batch_integrable",
+        "BanditRLProof.RL.BellmanRank.fresh_mean"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

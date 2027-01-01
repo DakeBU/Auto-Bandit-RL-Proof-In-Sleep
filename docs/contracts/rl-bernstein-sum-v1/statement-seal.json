@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Lemma A.6, concentration of a centered average, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use n independent measurable real observations of mean zero, each bounded in magnitude by b almost surely and with second moment at most a common positive v.",
+    "Nonnegative b, positive v and positive e.",
+    "Joint independence, zero means, common absolute bound and a positive upper bound on each second moment."
+  ],
+  "representation": [
+    "This step assumes positive v. The source statement for a general common mean follows by centering and an explicit argument at zero variance.",
+    "Use centered variables with joint independence and a positive common second-moment cap."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.third_choice": {
+      "header": "theorem third_choice (n b v e : ℝ) (hb : 0 ≤ b) (hv : 0 < v) (he : 0 < e) :\n    let t := e / (v+b*e/3)\n    0 < t ∧ t*b < 3 ∧\n      -t*(n*e) + n*(t^2/(2*(1-t*b/3))*v) = -(n*e^2)/(2*v+(2/3)*b*e)",
+      "sha256": "55c15739975c35111c27b1b9bf583f272c85c7973a49ff50acaf70cf33fe1cc8"
+    },
+    "BanditRLProof.RL.ScalarConcentration.bernstein_sum": {
+      "header": "theorem bernstein_sum :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (Y : Fin n → Ω → ℝ) (b v : ℝ), 0 ≤ b → 0 < v →\n    iIndepFun Y P → (∀ i, Measurable (Y i)) →\n    (∀ i, ∀ᵐ w ∂P, |Y i w| ≤ b) → (∀ i, P[Y i] = 0) →\n    (∀ i, (∫ w, Y i w ^ 2 ∂P) ≤ v) →\n    ∀ e : ℝ, 0 < e →\n      P.real {w | e ≤ (∑ i, Y i w)/n} ≤\n        Real.exp (-((n:ℝ)*e^2)/(2*v+(2/3)*b*e))",
+      "sha256": "c84a3bf3cc3248c6e7039ec91229bcd1786908f588b1545fa8d046ff74ea4a09"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/BernsteinSum.lean": "34104464c53ccfd050373c5be792535913387082e62e04a9882bd45c18cd9612"
+  },
+  "blind_packet_sha256": "4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532",
+  "packet_digests": [
+    "4b311168f123d82ebcf5725fbb56cbb11db601213333f468f247861ab9369532"
+  ],
+  "reviewed_statement": "def sumTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ), 1 ≤ n → ∀ (Y : Fin n → Ω → ℝ) (b v : ℝ), 0 ≤ b → 0 < v →\n    iIndepFun Y P → (∀ i, Measurable (Y i)) →\n    (∀ i, ∀ᵐ w ∂P, |Y i w| ≤ b) → (∀ i, P[Y i] = 0) →\n    (∀ i, (∫ w, Y i w ^ 2 ∂P) ≤ v) →\n    ∀ e : ℝ, 0 < e →\n      P.real {w | e ≤ (∑ i, Y i w)/n} ≤\n        Real.exp (-((n:ℝ)*e^2)/(2*v+(2/3)*b*e))",
+  "correspondence": "The variance-zero case is discharged separately in the source-level result."
+}

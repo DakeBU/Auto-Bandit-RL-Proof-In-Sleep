@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-FAIR-ENTROPY-20261228",
+  "route": "online-learning/chapter-5/fair-entropy",
+  "frontier_cell": "online-fair-entropy",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.5, the fair Bernoulli divergence, printed p. 55 / PDF p. 67",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=67"
+  },
+  "target": "Find the exact change of curvature on the right half of the interval.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineFairEntropy.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineBinomial.fair_entropy_gap",
+    "BanditRL.OnlineBinomial.quartic_turn_spec",
+    "BanditRL.OnlineBinomial.quartic_margin_deriv",
+    "BanditRL.OnlineBinomial.quartic_slope_deriv"
+  ],
+  "source_assumptions": [
+    "A coin lands positive with probability p. The reference coin is fair. H denotes binary entropy in natural units.",
+    "Logs are natural and zero masses give zero contributions."
+  ],
+  "representation": [
+    "Both derivative formulas require an interior probability. At an endpoint the entropy itself is still continuous.",
+    "The slope formula is used only in the open interval."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the existing Bernoulli divergence with reference one half, Mathlib binary entropy, a curvature test and the strict numerical upper bound on log two."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.KLUCB.bernoulliKLCore"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineBinomial.fair_entropy_gap",
+      "BanditRL.OnlineBinomial.quartic_turn_spec",
+      "BanditRL.OnlineBinomial.quartic_margin_deriv",
+      "BanditRL.OnlineBinomial.quartic_slope_deriv",
+      "BanditRL.OnlineBinomial.quarticMargin",
+      "BanditRL.OnlineBinomial.quarticSlope",
+      "BanditRL.OnlineBinomial.quarticTurn"
+    ],
+    "known_consumers": [
+      "Tests.OnlineFairEntropyCanary.zero_mass",
+      "Tests.OnlineFairEntropyCanary.unit_mass",
+      "Tests.OnlineFairEntropyCanary.centered_margin",
+      "Tests.OnlineFairEntropyCanary.center_flat",
+      "Tests.OnlineFairEntropyCanary.turn_between"
+    ],
+    "planned_consumers": [
+      "Separate convex and concave pieces of the gap."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Expose the change of sign before any shape argument."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-fair-entropy",
+    "blind_decoder": "Independent reader neutral_n recovered the total entropy identity, the two interior derivatives, the closed intervals and the exact real scaling of the exponent. Packet SHA256 values 2ba5f008203d68cc764d900d151f4e417ce2d836b7860f08407dc86fa96595c8",
+    "source_reviewer": "Independent reviewer dual_source checked the addresses, derivative and cutoff, the endpoint test against 3.09 and all three exponential examples.",
+    "remaining_semantic_delta": "Both derivative formulas require an interior probability. At an endpoint the entropy itself is still continuous. The slope formula is used only in the open interval."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A fourth-order estimate must include the extreme bias. A purely local approximation loses control near a deterministic coin.",
+    "focus_targets": [
+      "BanditRL.OnlineBinomial.fair_entropy_gap",
+      "BanditRL.OnlineBinomial.quartic_turn_spec",
+      "BanditRL.OnlineBinomial.quartic_margin_deriv",
+      "BanditRL.OnlineBinomial.quartic_slope_deriv"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Where does the quartic error change curvature?",
+    "banditrlwiki": "no-change-with-reason: With natural logarithms, the divergence of Bernoulli(1/2+x) from the fair coin is at most 2x²+(31/10)x⁴ for every real offset with absolute value at most one half. Substituting q/n gives the second exponential estimate. This comparison alone does not choose a betting path.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The derivative calculation supplies a derivation left implicit by the source.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineFairEntropy",
+      "python -B -m unittest tools.test_book_registry",
+      "Why would using convexity all the way from one half to one be unsafe?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineFairEntropy.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-fair-entropy:2ba5f008203d68cc764d900d151f4e417ce2d836b7860f08407dc86fa96595c8"
+      ],
+      "expected_information_gain": "Find the exact change of curvature on the right half of the interval.",
+      "shared_verified_context_digest": "2ba5f008203d68cc764d900d151f4e417ce2d836b7860f08407dc86fa96595c8"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The logarithms subtract.",
+      "selection_reason": "Expose the change of sign before any shape argument."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, the fair Bernoulli divergence",
+        "The two wealth estimates",
+        "Endpoint convention for the divergence"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineBinomial.fair_entropy_gap",
+        "BanditRL.OnlineBinomial.quartic_turn_spec",
+        "BanditRL.OnlineBinomial.quartic_margin_deriv",
+        "BanditRL.OnlineBinomial.quartic_slope_deriv"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

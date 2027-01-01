@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The projected update in Problem 4.2, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "The decision set is nonempty, closed and convex in a finite-dimensional real inner product space. On source round j take the step 1/(2j) after observing the squared loss.",
+    "The mixed history and current loss determine feedback after the decision."
+  ],
+  "representation": [
+    "A step toward a point outside the domain may leave the decision set. The update keeps its projection.",
+    "The metric projection is the same operation as in the general policy."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.vector_square_available": {
+      "header": "theorem vector_square_available {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (t : ℕ) :\n    BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (vectorSquare z t)",
+      "sha256": "05128ede4b3916ba08b994adc4a56f017f4e4e17fba5cd427962fadfeafd56b3"
+    },
+    "BanditRL.OnlineSubgradientPolicy.vector_square_canonical": {
+      "header": "theorem vector_square_canonical {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E) (hx : x₁ ∈ V.carrier) (T : ℕ) :\n    LegalFeedback V guessSchedule (vectorSquare z) x₁ canonicalPolicy T",
+      "sha256": "2ed78076c7f96c2bb84b3637180de75eae6ef5b8cfe81cd6480c4e175c4b7f06"
+    },
+    "BanditRL.OnlineSubgradientPolicy.vector_square_slope": {
+      "header": "theorem vector_square_slope {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E)\n    (p : SupportPolicy (E := E)) (T : ℕ)\n    (hp : LegalFeedback V guessSchedule (vectorSquare z) x₁ p T) (t : ℕ) (ht : t < T) :\n    selected V guessSchedule (vectorSquare z) x₁ p t = (2:ℝ) • (output V guessSchedule (vectorSquare z) x₁ p t - z t)",
+      "sha256": "d0113c0b2d58126479f0efdd385675276ce4cd6f85cc3f9bbac59cdd535f40d3"
+    },
+    "BanditRL.OnlineSubgradientPolicy.vector_square_update": {
+      "header": "theorem vector_square_update {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E)\n    (p : SupportPolicy (E := E)) (T : ℕ)\n    (hp : LegalFeedback V guessSchedule (vectorSquare z) x₁ p T) (t : ℕ) (ht : t < T) :\n    output V guessSchedule (vectorSquare z) x₁ p (t+1) =\n      project V (output V guessSchedule (vectorSquare z) x₁ p t +\n        (1 / ((t:ℝ)+1)) • (z t - output V guessSchedule (vectorSquare z) x₁ p t))",
+      "sha256": "df0e73c09033c3e64b504284ac04b7176fdb8ad6ba3155687495751406755bb4"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineVectorDescent.lean": "c4c73bcf76c9fa5756f676ae8d1f7c92e5670b52f9ef3217bda8655ba3bf427c"
+  },
+  "blind_packet_sha256": "492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f",
+  "packet_digests": [
+    "492189ced769cddf9481bf45ac600b13e32d1d51225d57de12eac879321acb9f"
+  ],
+  "reviewed_statement": "theorem vector_square_available {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (t : ℕ) :\n    BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V (vectorSquare z t)\n\ntheorem vector_square_canonical {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E) (hx : x₁ ∈ V.carrier) (T : ℕ) :\n    LegalFeedback V guessSchedule (vectorSquare z) x₁ canonicalPolicy T\n\ntheorem vector_square_slope {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E)\n    (p : SupportPolicy (E := E)) (T : ℕ)\n    (hp : LegalFeedback V guessSchedule (vectorSquare z) x₁ p T) (t : ℕ) (ht : t < T) :\n    selected V guessSchedule (vectorSquare z) x₁ p t = (2:ℝ) • (output V guessSchedule (vectorSquare z) x₁ p t - z t)\n\ntheorem vector_square_update {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (z : ℕ → E) (x₁ : E)\n    (p : SupportPolicy (E := E)) (T : ℕ)\n    (hp : LegalFeedback V guessSchedule (vectorSquare z) x₁ p T) (t : ℕ) (ht : t < T) :\n    output V guessSchedule (vectorSquare z) x₁ p (t+1) =\n      project V (output V guessSchedule (vectorSquare z) x₁ p t +\n        (1 / ((t:ℝ)+1)) • (z t - output V guessSchedule (vectorSquare z) x₁ p t))",
+  "correspondence": "The library rule establishes a legal example."
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "A derived one-state check for Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A single state, two actions, reward one on true and zero on false, discount one half and any Markov transition on the singleton.",
+    "The transition is any Markov kernel on the singleton."
+  ],
+  "representation": [
+    "This calculation is a derived example with a particular discount and reward.",
+    "Treat the stationary policy as a kernel to include deterministic comparisons."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.paying_range": {
+      "header": "theorem paying_range (x : Unit × Bool) :\n    payingReward x ∈ Set.Icc (0:ℝ) 1",
+      "sha256": "45a9fee2eb35127a0c205abefd92c941208e86ab90d5d2e5e4241f8678510168"
+    },
+    "BanditRLProof.PolicyGradient.paying_row_value": {
+      "header": "theorem paying_row_value (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (π : Kernel Unit Bool) [IsMarkovKernel π] :\n    stateValue P π payingReward (1/2) () = 2 * (π ()).real {true}",
+      "sha256": "09a48f78bf51db942b4f7d279bb24c37f0364946f068474ffa18fccaaabab7e7"
+    },
+    "BanditRLProof.PolicyGradient.uniform_paying_value": {
+      "header": "theorem uniform_paying_value (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    letI := softmax_table_markov (0 : Unit → Bool → ℝ)\n    stateValue P (softmaxTable (0 : Unit → Bool → ℝ)) payingReward (1/2) () = 1",
+      "sha256": "95a8f60ff2243ba860f142b752158692c586605f177d1162c492dcab5acf857a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/PayingRow.lean": "0b15f3ab1476a26d4c0ef1f70a0975287d91f8ee32c16270cb274956372b9736"
+  },
+  "blind_packet_sha256": "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0",
+  "packet_digests": [
+    "b55bee5f1b0c53780abe1625d71aee5e8f1df15adfa1c0b463b104f634e21ab0"
+  ],
+  "reviewed_statement": "theorem paying_range (x : Unit × Bool) :\n    payingReward x ∈ Set.Icc (0:ℝ) 1\n\ntheorem paying_row_value (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P]\n    (π : Kernel Unit Bool) [IsMarkovKernel π] :\n    stateValue P π payingReward (1/2) () = 2 * (π ()).real {true}\n\ntheorem uniform_paying_value (P : Kernel (Unit × Bool) Unit) [IsMarkovKernel P] :\n    letI := softmax_table_markov (0 : Unit → Bool → ℝ)\n    stateValue P (softmaxTable (0 : Unit → Bool → ℝ)) payingReward (1/2) () = 1",
+  "correspondence": "This is a derived example."
+}

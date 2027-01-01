@@ -1,0 +1,49 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The action set is a nonempty compact subset of the real line. Pick one action of largest absolute value and the two endpoints. The observed balance starts at zero.",
+    "For existence take a nonempty compact set of real actions. For legality specify three members of that set."
+  ],
+  "representation": [
+    "No conditional distribution is used in the construction.",
+    "The recursion indexes the first observation by zero and its preceding balance by zero."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.FixedPrior.compact_actions": {
+      "header": "theorem compact_actions (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, ∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h",
+      "sha256": "c93976f742c124f1ba0ad6d8836dcdfb715b01f0550d9bde194ed00f7a858611"
+    },
+    "BanditRLProof.RL.FixedPrior.active_choice": {
+      "header": "theorem active_choice (a l h b s : ℝ) (ht : |s| < b) :\n    scalarAction a l h b s = a",
+      "sha256": "d0c19fdc58587a99a59dece65d2da29b04bd1cbb632cfa814b1a9c61e63b842c"
+    },
+    "BanditRLProof.RL.FixedPrior.admissible_choice": {
+      "header": "theorem admissible_choice (D : Set ℝ) (a l h b s : ℝ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D) :\n    scalarAction a l h b s ∈ D",
+      "sha256": "068f62ad692592be027eff745b94c277391faf8399598c1ab49bc75c30bc14cc"
+    },
+    "BanditRLProof.RL.FixedPrior.balance_prefix": {
+      "header": "theorem balance_prefix (b : ℝ) (r q : ℕ → ℝ) (i : ℕ) (hp : ∀ t < i, r t = q t) :\n    rawBalance b r i = rawBalance b q i",
+      "sha256": "23f3b6a8287ac1e466e634d6ce26e4149b614713dfd18b3df217d93bc4ebadb7"
+    },
+    "BanditRLProof.RL.FixedPrior.observed_choice": {
+      "header": "theorem observed_choice (a l h b : ℝ) (r q : ℕ → ℝ) (i : ℕ) (hp : ∀ t < i, r t = q t) :\n    scalarAction a l h b (rawBalance b r i) = scalarAction a l h b (rawBalance b q i)",
+      "sha256": "0f01d83e78bca84386092c40c2c8a2da1f56892b10a7e764e2fcc1576d791235"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScalarProbe.lean": "b53ce6e7f76897b357bd2799604d7717e9dd9aa7df28382574d01b3c0b44c3e5"
+  },
+  "blind_packet_sha256": "f1942921d76aa3511632ac2dd311191294a1877d4783bcb6d201e9d0bdab2b44",
+  "packet_digests": [
+    "f1942921d76aa3511632ac2dd311191294a1877d4783bcb6d201e9d0bdab2b44"
+  ],
+  "reviewed_statement": "theorem compact_actions (D : Set ℝ) (hd : D.Nonempty) (hc : IsCompact D) :\n    ∃ a ∈ D, ∃ l ∈ D, ∃ h ∈ D, ∀ y ∈ D, |y| ≤ |a| ∧ l ≤ y ∧ y ≤ h\n\ntheorem active_choice (a l h b s : ℝ) (ht : |s| < b) :\n    scalarAction a l h b s = a\n\ntheorem admissible_choice (D : Set ℝ) (a l h b s : ℝ)\n    (ha : a ∈ D) (hl : l ∈ D) (hh : h ∈ D) :\n    scalarAction a l h b s ∈ D\n\ntheorem balance_prefix (b : ℝ) (r q : ℕ → ℝ) (i : ℕ) (hp : ∀ t < i, r t = q t) :\n    rawBalance b r i = rawBalance b q i\n\ntheorem observed_choice (a l h b : ℝ) (r q : ℕ → ℝ) (i : ℕ) (hp : ∀ t < i, r t = q t) :\n    scalarAction a l h b (rawBalance b r i) = scalarAction a l h b (rawBalance b q i)",
+  "correspondence": "The policy is feasible and uses the strict past. Probabilistic performance is separate."
+}

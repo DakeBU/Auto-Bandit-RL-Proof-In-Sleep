@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Correction to Lemma A.7, variance adjustment, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "The ambient-measurable increment X is integrable, has zero conditional mean given G and satisfies an almost sure absolute bound b. Take nonnegative t with tb below three.",
+    "Measurable X and V with absolute step bound b and V between zero and b squared almost surely.",
+    "Integrable ambient-measurable X with bounded magnitude and zero conditional mean."
+  ],
+  "representation": [
+    "This step belongs to the corrected argument for the joint event. All conditional comparisons hold almost surely.",
+    "For the integrability lemma the bounded term V is arbitrary. The unit conditional estimate specializes it to the conditional second moment."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.adjusted_integrable": {
+      "header": "theorem adjusted_integrable {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (X V : Ω → ℝ) (b t c : ℝ) (hx : Measurable X)\n    (hv : Measurable V) (ha : ∀ᵐ w ∂P, |X w| ≤ b)\n    (hh : ∀ᵐ w ∂P, V w ∈ Icc 0 (b^2)) (u : ℝ) :\n    Integrable (fun w => Real.exp (u*(t*X w-c*V w))) P",
+      "sha256": "750aab45bca8ce841de1ba9a90607da9f5094aa96c5a681cdb3c70734072a01c"
+    },
+    "BanditRLProof.RL.ScalarConcentration.adjusted_step": {
+      "header": "theorem adjusted_step :\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (m : MeasurableSpace Ω), m ≤ mΩ →\n    ∀ (X : Ω → ℝ) (b t : ℝ), Measurable[mΩ] X → Integrable X P →\n    (∀ᵐ w ∂P, |X w| ≤ b) → P[X | m] =ᵐ[P] (fun _ => 0) →\n    0 ≤ b → 0 ≤ t → t*b < 3 →\n    let V := P[fun w => X w ^ 2 | m]\n    let c := t^2/(2*(1-t*b/3))\n    let Y := fun w => t*X w-c*V w\n    (∀ u : ℝ, Integrable (fun w => Real.exp (u*Y w)) P) ∧\n      P[fun w => Real.exp (Y w) | m] ≤ᵐ[P] (fun _ => 1)",
+      "sha256": "ad066b9bf7ccfb1322dfbc7c71b538631eda014f5f4a9e1a3406184fa8478dfc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/VarianceAdjustment.lean": "9c28a8e54ebcd4c96f7c666ae9b6809524eaf73195dc6561a82ed968d3cfcf21"
+  },
+  "blind_packet_sha256": "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8",
+  "packet_digests": [
+    "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8"
+  ],
+  "reviewed_statement": "def adjustedTarget : Prop :=\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (m : MeasurableSpace Ω), m ≤ mΩ →\n    ∀ (X : Ω → ℝ) (b t : ℝ), Measurable[mΩ] X → Integrable X P →\n    (∀ᵐ w ∂P, |X w| ≤ b) → P[X | m] =ᵐ[P] (fun _ => 0) →\n    0 ≤ b → 0 ≤ t → t*b < 3 →\n    let V := P[fun w => X w ^ 2 | m]\n    let c := t^2/(2*(1-t*b/3))\n    let Y := fun w => t*X w-c*V w\n    (∀ u : ℝ, Integrable (fun w => Real.exp (u*Y w)) P) ∧\n      P[fun w => Real.exp (Y w) | m] ≤ᵐ[P] (fun _ => 1)",
+  "correspondence": "A derived statement for the corrected estimate. The adjusted step need not be conditionally centered."
+}

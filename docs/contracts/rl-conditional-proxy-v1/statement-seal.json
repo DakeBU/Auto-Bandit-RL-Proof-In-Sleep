@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section A.6.1, conditional sub-Gaussianity in the proof of A.16, printed p. 195 / PDF p. 207",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=207"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a standard Borel probability space with a filtration. A real observation at time i+1 is strongly measurable at that time, centered given time i and bounded by H almost surely.",
+    "Standard Borel probability, strong measurability at the next time, zero conditional mean and absolute bound H almost surely."
+  ],
+  "representation": [
+    "The conditional estimate holds for each fixed noise variable. A common event over the entire function class requires an additional argument.",
+    "Work on a standard Borel probability space so that the regular conditional kernel exists. The stored variance proxy is the square of the displayed scale."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.UniformNoise.conditional_proxy": {
+      "header": "theorem conditional_proxy :\n  ∀ {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (F : Filtration ℕ m)\n    (i : ℕ) (X : Ω → ℝ) (H : ℝ), 0 < H → StronglyMeasurable[F (i+1)] X →\n    (μ[X | F i] =ᵐ[μ] 0) → (∀ᵐ w ∂μ, |X w| ≤ H) →\n    HasCondSubgaussianMGF (F i) (F.le i) X (constantSquaredVarianceProxy H i) μ",
+      "sha256": "56126ee96f73e14c9dd10e591be32144b714d5c43fd327a48ceb5e1b00b06514"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ConditionalProxy.lean": "9c52f091eaea7f725e2bdf78cc2ad06ed85cdb8113fb32892e68618f9a6a8693"
+  },
+  "blind_packet_sha256": "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc",
+  "packet_digests": [
+    "11ef5cc375a10645986f7fae5b2b5068c22a968221c5e45aa292acd9a0a16bbc"
+  ],
+  "reviewed_statement": "def conditionalTarget : Prop :=\n  ∀ {Ω : Type*} [m : MeasurableSpace Ω] [StandardBorelSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (F : Filtration ℕ m)\n    (i : ℕ) (X : Ω → ℝ) (H : ℝ), 0 < H → StronglyMeasurable[F (i+1)] X →\n    (μ[X | F i] =ᵐ[μ] 0) → (∀ᵐ w ∂μ, |X w| ≤ H) →\n    HasCondSubgaussianMGF (F i) (F.le i) X (constantSquaredVarianceProxy H i) μ",
+  "correspondence": "Conditional Hoeffding step of A.16 on a standard Borel probability space with H positive and an almost sure bound."
+}

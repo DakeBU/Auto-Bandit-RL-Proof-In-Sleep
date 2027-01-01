@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The execution order on printed page 75, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Start each episode at the fixed state. The complete record of earlier episodes determines a policy for every date in the new episode. The agent observes its current state, applies the policy and reads the selected cell for the successor.",
+    "A fixed start and deterministic policy functions of the recorded past."
+  ],
+  "representation": [
+    "A given execution must start correctly, act according to a policy determined by the past and read the next unused cell. Constructing an execution is a separate step.",
+    "Compare the two tables one episode at a time and one date at a time."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.prefix_agrees": {
+      "header": "theorem prefix_agrees {S A H K : ℕ} (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (v : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S))\n    (hp : pastAgrees H k.val (x ω) (a ω) (x v) (a v)) (t : ℕ) (ht : t ≤ H)\n    (hs : ∀ l : Fin H, l.val < t →\n      ω (rowAddress (x ω) (a ω) k l) = v (rowAddress (x ω) (a ω) k l)) :\n    (∀ j ≤ t, x ω k.val j = x v k.val j) ∧ (∀ j < t, a ω k.val j = a v k.val j)",
+      "sha256": "8230871818aaa6950e62420be1766caa876a340bc4d37af2f809d0cc7add0ab8"
+    },
+    "BanditRLProof.RL.TabularExploration.past_preserved": {
+      "header": "theorem past_preserved {S A H K : ℕ} (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (h : Fin H)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (z : Fin S) :\n    let v := Function.update ω (rowAddress (x ω) (a ω) k h) z\n    pastAgrees H k.val (x ω) (a ω) (x v) (a v)",
+      "sha256": "7f3c23ad65d1c6b057cb6900bf8c7698e96e8ca6718364d6cecf7b12b38db154"
+    },
+    "BanditRLProof.RL.TabularExploration.decision_preserved": {
+      "header": "theorem decision_preserved {S A H K : ℕ} (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (h : Fin H)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (z : Fin S) :\n    let v := Function.update ω (rowAddress (x ω) (a ω) k h) z\n    pastAgrees H k.val (x ω) (a ω) (x v) (a v) ∧\n    (∀ l < H, π ω k.val l = π v k.val l) ∧\n    (∀ j < h.val, x ω k.val j = x v k.val j ∧ a ω k.val j = a v k.val j ∧\n      x ω k.val (j+1) = x v k.val (j+1)) ∧\n    x ω k.val h.val = x v k.val h.val ∧ a ω k.val h.val = a v k.val h.val",
+      "sha256": "80d9d7f89cdb9ca78de8e772b7a9f2bc123cae208206916503c20dc415ab403c"
+    },
+    "BanditRLProof.RL.TabularExploration.address_preserved": {
+      "header": "theorem address_preserved {S A H K : ℕ} (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (h : Fin H)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (z : Fin S) :\n    let v := Function.update ω (rowAddress (x ω) (a ω) k h) z\n    rowAddress (x v) (a v) k h = rowAddress (x ω) (a ω) k h",
+      "sha256": "40a959cd9950e5216f127b2b0e286e7fe659c7b9e805ac12b5040d813e8efd2f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TableHistory.lean": "996ce5fccd1ed68af0b4378194f1b9aef8a9c8169bcaffa36b25cf516cf26142"
+  },
+  "blind_packet_sha256": "b79aed399fa3b6af330c76f34a39ecb2a28ddaec8b8b2c9a86bfc937279dd12a",
+  "packet_digests": [
+    "b79aed399fa3b6af330c76f34a39ecb2a28ddaec8b8b2c9a86bfc937279dd12a"
+  ],
+  "reviewed_statement": "theorem prefix_agrees {S A H K : ℕ} (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (v : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S))\n    (hp : pastAgrees H k.val (x ω) (a ω) (x v) (a v)) (t : ℕ) (ht : t ≤ H)\n    (hs : ∀ l : Fin H, l.val < t →\n      ω (rowAddress (x ω) (a ω) k l) = v (rowAddress (x ω) (a ω) k l)) :\n    (∀ j ≤ t, x ω k.val j = x v k.val j) ∧ (∀ j < t, a ω k.val j = a v k.val j)\n\ntheorem past_preserved {S A H K : ℕ} (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (h : Fin H)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (z : Fin S) :\n    let v := Function.update ω (rowAddress (x ω) (a ω) k h) z\n    pastAgrees H k.val (x ω) (a ω) (x v) (a v)\n\ntheorem decision_preserved {S A H K : ℕ} (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (h : Fin H)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (z : Fin S) :\n    let v := Function.update ω (rowAddress (x ω) (a ω) k h) z\n    pastAgrees H k.val (x ω) (a ω) (x v) (a v) ∧\n    (∀ l < H, π ω k.val l = π v k.val l) ∧\n    (∀ j < h.val, x ω k.val j = x v k.val j ∧ a ω k.val j = a v k.val j ∧\n      x ω k.val (j+1) = x v k.val (j+1)) ∧\n    x ω k.val h.val = x v k.val h.val ∧ a ω k.val h.val = a v k.val h.val\n\ntheorem address_preserved {S A H K : ℕ} (s₀ : Fin S)\n    (x : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S)\n    (a : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin A)\n    (π : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S) → ℕ → ℕ → Fin S → Fin A)\n    (hr : tableExecution s₀ x a π) (k : Fin K) (h : Fin H)\n    (ω : ((Fin H × (Fin S × Fin A) × Fin K) → Fin S)) (z : Fin S) :\n    let v := Function.update ω (rowAddress (x ω) (a ω) k h) z\n    rowAddress (x v) (a v) k h = rowAddress (x ω) (a ω) k h",
+  "correspondence": "Changing the current successor can affect the next episode."
+}

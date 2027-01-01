@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Supporting derivative estimates for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix positive H and a table in the open strip. Let Dₖ(i) be the kth derivative norm of the chosen smooth extension at position i. Write m = H+1. Only the first action at m earns a unit.",
+    "For positive H the extension is smooth near each point of the strip."
+  ],
+  "representation": [
+    "The local inequality still contains derivatives of the same order at neighboring positions. A comparison argument must handle those terms.",
+    "All derivative norms refer to the full Euclidean table of free coordinates."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_sensitivity_terminal": {
+      "header": "theorem chain_sensitivity_terminal (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (n : ℕ) :\n    chainSensitivity H x (n+1) (H+1) ≤ (H:ℝ)+1",
+      "sha256": "8ca4610bdffa404ef04f8bfeb342f5e1f0156c69173e3711674f085612e67c22"
+    },
+    "BanditRLProof.PolicyGradient.chain_sensitivity_vanish": {
+      "header": "theorem chain_sensitivity_vanish (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (m : ℕ) (hm : 2 ≤ m) :\n    chainSensitivity H x m (H+1) = 0",
+      "sha256": "c87a181439b2c44f92371d04f0eb5f91d9d1a590645e78046432ebea7637bdf8"
+    },
+    "BanditRLProof.PolicyGradient.chain_sensitivity_middle": {
+      "header": "theorem chain_sensitivity_middle (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H)\n    (n j : ℕ) (hj : j < H) :\n    chainSensitivity H x (n+1) (j+1) ≤\n      chainDiscount H * (chainRight H x (j+1) * chainSensitivity H x (n+1) (j+2) +\n        (1-chainRight H x (j+1)) * chainSensitivity H x (n+1) j +\n        ((n:ℝ)+1) * (chainSensitivity H x n (j+2) + chainSensitivity H x n j))",
+      "sha256": "ad58dfb93fbedf10171143a090e54ad0ab556798cf761ab4f688c50176a3d8c6"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainRecursion.lean": "7de4a835d0c61347e4b62634ad76046fa8796a38c0df8a692614d6ac0a998387"
+  },
+  "blind_packet_sha256": "5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3",
+  "packet_digests": [
+    "5e8eeeb6f7dd1d0a8fdc036cec7136e144bebe6bf9787e4d9dbb340d67a01fa3"
+  ],
+  "reviewed_statement": "theorem chain_sensitivity_terminal (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (n : ℕ) :\n    chainSensitivity H x (n+1) (H+1) ≤ (H:ℝ)+1\n\ntheorem chain_sensitivity_vanish (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H) (m : ℕ) (hm : 2 ≤ m) :\n    chainSensitivity H x m (H+1) = 0\n\ntheorem chain_sensitivity_middle (H : ℕ) (h : 1 ≤ H) (x : EuclideanSpace ℝ (Fin (H+2) × Fin 3))\n    (hx : x ∈ chainStrip H)\n    (n j : ℕ) (hj : j < H) :\n    chainSensitivity H x (n+1) (j+1) ≤\n      chainDiscount H * (chainRight H x (j+1) * chainSensitivity H x (n+1) (j+2) +\n        (1-chainRight H x (j+1)) * chainSensitivity H x (n+1) j +\n        ((n:ℝ)+1) * (chainSensitivity H x n (j+2) + chainSensitivity H x n j))",
+  "correspondence": "The positive-order recurrence is local and does not use the quarter condition."
+}

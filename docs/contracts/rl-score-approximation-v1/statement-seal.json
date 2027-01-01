@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Corollary 8.7, the Q estimator, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Scores have absolute value at most H at every active date, the chosen measurable actions attain their maxima, and rewards belong to the unit interval.",
+    "All active scores bounded in magnitude by H with consistent measurable selectors.",
+    "Finite nonempty class of consistent score functions with magnitude at most H on active dates."
+  ],
+  "representation": [
+    "This branch accepts any nonempty measurable action space with the supplied maximizers.",
+    "The score cap bounds both the current value and the attained continuation. Use the last stage with the terminal prediction fixed to zero."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.score_bound": {
+      "header": "theorem score_bound {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    (M : Model S A) {H : ℕ} {q : G → ℕ → S × A → ℝ} {ρ : G → ℕ → S → A}\n    (hc : ∀ g, consistent H (q g) (ρ g)) (hb : ∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ))\n    (h : ℕ) (hh : h < H) (g : G) (z : (S × A) × S) :\n    |scoreFamily M H q h g z| ≤ 3*H",
+      "sha256": "c631401b977f4a09a5f9752c19cbe246cba8b49379c55e19cce3287a538dff36"
+    },
+    "BanditRLProof.RL.BellmanRank.score_approximation": {
+      "header": "theorem score_approximation :\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [Fintype G] [Nonempty G] (M : Model S A) (H : ℕ)\n    (q : G → ℕ → S × A → ℝ) (ρ : G → ℕ → S → A),\n    (∀ g, consistent H (q g) (ρ g)) → (∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ)) →\n    uniformRate H (scoreFamily M H q) (finiteRadius (3*H) (Fintype.card G))",
+      "sha256": "ec375550f7829483c71571bf4d8a3c4073151d5e20a40fb2f095f83fe944535b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ScoreApproximation.lean": "c06e968bf08564cf9c7c83f3eb22da1862d31f72f973bfa91dda4a0f623ce9bf"
+  },
+  "blind_packet_sha256": "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448",
+  "packet_digests": [
+    "8230b6c4753d6e66e5a3991743ee444ce3fb9ffa05bffd54028a0c38e1ab4448"
+  ],
+  "reviewed_statement": "def scoreFamily {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    (M : Model S A) (H : ℕ) (q : G → ℕ → S × A → ℝ)\n    (h : ℕ) (g : G) : (S × A) × S → ℝ :=\n  Function.uncurry (residual M H h (q g))\n\ndef scoreClassTarget : Prop :=\n  ∀ {G S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Nonempty A]\n    [Fintype G] [Nonempty G] (M : Model S A) (H : ℕ)\n    (q : G → ℕ → S × A → ℝ) (ρ : G → ℕ → S → A),\n    (∀ g, consistent H (q g) (ρ g)) → (∀ g h, h < H → ∀ x, |q g h x| ≤ (H:ℝ)) →\n    uniformRate H (scoreFamily M H q) (finiteRadius (3*H) (Fintype.card G))",
+  "correspondence": "The Q estimate at any valid tolerance before the round and stage allocation."
+}

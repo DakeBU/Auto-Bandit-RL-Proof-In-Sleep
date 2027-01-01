@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Section 13.6, Remark 13.13, printed p. 218 / PDF p. 230",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=230"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "At least two experts with predictions on the simplex.",
+    "Uniform prior and cumulative linear losses in increasing order.",
+    "Fraction in [1/d,1], rank rounded upward.",
+    "A nondecreasing bound for every simplex comparator on the same sequence."
+  ],
+  "representation": [
+    "The permutation acts on zero-based positions. Sorting and valid rank existence are explicit and ties may be resolved arbitrarily.",
+    "The prefix comparison is algebraic. The transfer only needs monotonicity on nonnegative arguments. The reconstructed statement accepts global monotonicity.",
+    "Each fixed horizon includes zero. No behavior of a particular learner is assumed beyond the supplied comparator guarantee."
+  ],
+  "signatures": {
+    "BanditRL.OnlineExperts.valid_rank": {
+      "header": "theorem valid_rank (hd : 2 ≤ d) {ε : ℝ} (he : 1 / (d:ℝ) ≤ ε) (hu : ε ≤ 1) :\n    ∃ j : Fin d, j.val + 1 = ⌈ε * (d:ℝ)⌉₊",
+      "sha256": "4909f1d5f846852aacec638acaa55b77c4acd617e9542ae38322704467fcae24"
+    },
+    "BanditRL.OnlineExperts.prefix_KL": {
+      "header": "theorem prefix_KL (σ : Equiv.Perm (Fin d)) (j : Fin d) :\n    finiteKL (prefixLaw σ j) (uniformLaw d) = Real.log ((d:ℝ) / ((j.val:ℝ)+1))",
+      "sha256": "1c498b4e155bc6144c7b40595cf0ab21b3ed92a0851c8d847f3536607acabaf6"
+    },
+    "BanditRL.OnlineExperts.prefix_comparison": {
+      "header": "theorem prefix_comparison (σ : Equiv.Perm (Fin d)) (hs : Monotone (totalLoss g T ∘ σ))\n    (j : Fin d) : rankRegret g p T σ j ≤ comparatorRegret (expertLoss g) p (prefixLaw σ j) T",
+      "sha256": "c36ef940439aebb39d6f7f75873d640c1955d16744c4f993c4ccfb6869245c0b"
+    },
+    "BanditRL.OnlineExperts.quantile_transfer": {
+      "header": "theorem quantile_transfer (hd : 2 ≤ d)\n    (σ : Equiv.Perm (Fin d)) (hs : Monotone (totalLoss g T ∘ σ))\n    (F : ℝ → ℝ) (hf : MonotoneOn F (Set.Ici 0))\n    (hb : ∀ u ∈ stdSimplex ℝ (Fin d), comparatorRegret (expertLoss g) p u T ≤ F (finiteKL u (uniformLaw d)))\n    {ε : ℝ} (he : 1 / (d:ℝ) ≤ ε)\n    (j : Fin d) (hj : j.val + 1 = ⌈ε * (d:ℝ)⌉₊) :\n    let u := prefixLaw σ j\n    rankRegret g p T σ j ≤ comparatorRegret (expertLoss g) p u T ∧\n      comparatorRegret (expertLoss g) p u T ≤ F (Real.log ((d:ℝ) / ((j.val:ℝ)+1))) ∧\n      F (Real.log ((d:ℝ) / ((j.val:ℝ)+1))) ≤ F (Real.log (1 / ε))",
+      "sha256": "4415b68ec8de92adfe63022e0a51db26a3a27304c9617ad0888af3ab218672ab"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineQuantile.lean": "4d71c4ab2e7e994e30d008e12197e1a0046e583743fcad820d6ed7316411063f"
+  },
+  "blind_packet_sha256": "24ade84771108c9d418fa22a7526f4199630b732d087c4e6fc12c150dfb52c60",
+  "reviewed_statement": "def quantTarget : Prop :=\n  2 ≤ d → (∀ t < T, p t ∈ stdSimplex ℝ (Fin d)) →\n  (∃ σ : Equiv.Perm (Fin d), Monotone (totalLoss g T ∘ σ)) ∧\n  (∀ ε : ℝ, 1 / (d:ℝ) ≤ ε → ε ≤ 1 →\n    ∃ j : Fin d, j.val + 1 = ⌈ε * (d:ℝ)⌉₊) ∧\n  (uniformLaw d ∈ stdSimplex ℝ (Fin d)) ∧\n  ∀ σ : Equiv.Perm (Fin d), Monotone (totalLoss g T ∘ σ) →\n    Antitone (rankRegret g p T σ) ∧\n    ∀ (F : ℝ → ℝ), Monotone F →\n      (∀ u ∈ stdSimplex ℝ (Fin d), comparatorRegret (expertLoss g) p u T ≤ F (finiteKL u (uniformLaw d))) →\n      ∀ (ε : ℝ), 1 / (d:ℝ) ≤ ε → ε ≤ 1 →\n      ∀ j : Fin d, j.val + 1 = ⌈ε * (d:ℝ)⌉₊ →\n      let u := prefixLaw σ j\n      u ∈ stdSimplex ℝ (Fin d) ∧\n      finiteKL u (uniformLaw d) = Real.log ((d:ℝ) / ((j.val:ℝ)+1)) ∧\n      rankRegret g p T σ j ≤ comparatorRegret (expertLoss g) p u T ∧\n      comparatorRegret (expertLoss g) p u T ≤ F (Real.log ((d:ℝ) / ((j.val:ℝ)+1))) ∧\n      F (Real.log ((d:ℝ) / ((j.val:ℝ)+1))) ≤ F (Real.log (1 / ε))",
+  "correspondence": "The integration audit rebuilds the complete reviewed proposition from the exported declarations."
+}

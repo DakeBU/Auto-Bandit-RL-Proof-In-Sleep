@@ -1,0 +1,33 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 8.6, existence of the proposed parameters, printed p. 100 / PDF p. 112",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=112"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fix a positive coefficient. Give the singleton problem the upper rate constructed with that coefficient.",
+    "Positive multiplier fixed before choosing the rate."
+  ],
+  "representation": [
+    "The quantifiers allow a different rate for each coefficient. A single rate defeating all coefficients has not been proved.",
+    "Combine the two actual rank predicates, unit budgets, realization, feasible choice, both statistical predicates and the failed equation."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.BellmanRank.round_obstruction": {
+      "header": "theorem round_obstruction :\n  ∀ c : ℝ, 0 < c →\n    let q := fun (_ : Unit) (_ : ℕ) (_ : Unit × Unit) => (0:ℝ)\n    let π := fun (_ : Unit) (_ : ℕ) (_ : Unit) => ()\n    realizes zeroStage 1 (q ()) ∧\n    qRank zeroStage (Measure.dirac ()) 1 1 q π ∧\n    vRank zeroStage (Measure.dirac ()) 1 1 q π ∧\n    (∀ v, budgeted 1 1 1 1 (modeError v zeroStage () 1 q π)) ∧\n    (∀ T ε e, followsChoices 1 T ε (fun g => predicted 1 (q g) 0 ()) e (fun _ => ())) ∧\n    uniformRate 1 (scoreFamily zeroStage 1 q) (jumpRate c) ∧\n    uniformRate 1 (weightedFamily zeroStage 1 q π) (jumpRate c) ∧\n    ¬ ∃ T : ℕ, 0 < T ∧\n      T = ⌈c * rankLog 1 1 1 1 (jumpRate c 1 ((1/2)/T))⌉₊",
+      "sha256": "2fa07673099c5ca2a7f849043b21a6a86e08c0f2f87f38a12b2b1e909f1bb1c3"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RoundObstruction.lean": "14a92324940cf9093a6ce5c4a50033a66316410f2dede51d1eb6e8b654f12c3b"
+  },
+  "blind_packet_sha256": "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465",
+  "packet_digests": [
+    "6ac7d3d7d47df951075f001f27644e26004de6000e15ffbf17873d2a683ca465"
+  ],
+  "reviewed_statement": "def obstructionTarget : Prop :=\n  ∀ c : ℝ, 0 < c →\n    let q := fun (_ : Unit) (_ : ℕ) (_ : Unit × Unit) => (0:ℝ)\n    let π := fun (_ : Unit) (_ : ℕ) (_ : Unit) => ()\n    realizes zeroStage 1 (q ()) ∧\n    qRank zeroStage (Measure.dirac ()) 1 1 q π ∧\n    vRank zeroStage (Measure.dirac ()) 1 1 q π ∧\n    (∀ v, budgeted 1 1 1 1 (modeError v zeroStage () 1 q π)) ∧\n    (∀ T ε e, followsChoices 1 T ε (fun g => predicted 1 (q g) 0 ()) e (fun _ => ())) ∧\n    uniformRate 1 (scoreFamily zeroStage 1 q) (jumpRate c) ∧\n    uniformRate 1 (weightedFamily zeroStage 1 q π) (jumpRate c) ∧\n    ¬ ∃ T : ℕ, 0 < T ∧\n      T = ⌈c * rankLog 1 1 1 1 (jumpRate c 1 ((1/2)/T))⌉₊",
+  "correspondence": "The rate is not unique. The same model allows other valid bounds."
+}

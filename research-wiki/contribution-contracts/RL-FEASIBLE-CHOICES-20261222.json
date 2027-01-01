@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-FEASIBLE-CHOICES-20261222",
+  "route": "reinforcement-learning/chapter-8/feasible-choices",
+  "frontier_cell": "rl-feasible-choices",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Algorithm 8, how a nonempty-set rule supplies the required choices, printed p. 99 / PDF p. 111",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=111"
+  },
+  "target": "Remove the nonempty-set condition along this particular path.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/FeasibleChoices.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.feasible_choices"
+  ],
+  "source_assumptions": [
+    "A supplied sequence of choices attains the maximum whenever the tested set is nonempty. A realizing member is present, and the statistical tolerance is no larger than the chosen one.",
+    "Positive horizon, consistent policies, realization, simultaneous error at most b and the stated choice rule."
+  ],
+  "representation": [
+    "The proof does not describe choices on paths where accurate estimation fails.",
+    "Use an implication on each nonempty feasible set. Transfer smaller errors to a possibly larger supplied tolerance before exhibiting a survivor."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked rank and weighted integrability, the conditional batch event, the common-round rate, the return comparison and measurable null sets. Check the realization and surviving-column lemma with the tolerance in the selection radius."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.optimistic_value",
+      "BanditRLProof.RL.BellmanRank.followsChoices",
+      "BanditRLProof.RL.BellmanRank.accurate",
+      "BanditRLProof.RL.BellmanRank.optimistic",
+      "BanditRLProof.RL.BellmanRank.survivors"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.feasible_choices",
+      "BanditRLProof.RL.BellmanRank.followsChoices"
+    ],
+    "known_consumers": [
+      "Tests.FeasibleChoicesCanary.one_candidate",
+      "Tests.FeasibleChoicesCanary.opening_choice",
+      "BanditRLProof.RL.BellmanRank.policy_rate"
+    ],
+    "planned_consumers": [
+      "Recover unconditional prefix feasibility on the accuracy event."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain the condition on attainment because a general class need not have a maximizer."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-feasible-choices",
+    "blind_decoder": "Independent neutral_o verified the BE48 digest and reconstructed the seven propositions from the packet alone. For either mode and every recorded choice the nonempty-set rule applies at the actual tolerance. Packet SHA256 values c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f",
+    "source_reviewer": "Independent dual_source read pp. 96, 97, 99, 100 and 104–107 as cited before comparing the reconstruction. Independent repair_source checked the sufficient tolerance condition and selection assumptions. Accepted. Maximization on nonempty sets is needed and is explicit.",
+    "remaining_semantic_delta": "The proof does not describe choices on paths where accurate estimation fails. Use an implication on each nonempty feasible set. Transfer smaller errors to a possibly larger supplied tolerance before exhibiting a survivor."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Keep the state and action laws from the two definitions of rank. Both modes admit the same deterministic comparison once their statistical assumptions are checked.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.feasible_choices"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What if no candidate passes the test?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Only a pathwise assertion. No existence or measurability of general optimizing choices is established.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.FeasibleChoices",
+      "python -B -m unittest tools.test_book_registry",
+      "The rule always holds for one possible candidate. With two different starting scores it forces the larger score at the first round."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/FeasibleChoices.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-feasible-choices:c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f"
+      ],
+      "expected_information_gain": "Remove the nonempty-set condition along this particular path.",
+      "shared_verified_context_digest": "c969b23e6a7eae9304f85f527607b7dcfef2316dffac4877e613dc755938d31f"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use transitivity with the supplied bound.",
+      "selection_reason": "Retain the condition on attainment because a general class need not have a maximizer."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Algorithm 8, how a nonempty-set rule supplies the required choices",
+        "The realization in Lemma 8.15"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.feasible_choices"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

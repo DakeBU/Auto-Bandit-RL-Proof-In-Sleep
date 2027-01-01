@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem A.5, integrability of the exponential of a sum, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "On a probability space suppose the exponentials of each of two real random variables X and Y are integrable at every real parameter.",
+    "All exponential moments of X are integrable.",
+    "Both variables have all exponential moments."
+  ],
+  "representation": [
+    "This is a supporting argument for A.5. The book states the concentration result without this intermediate lemma.",
+    "Use ordinary integrability of exponential moments to keep conditional expectations meaningful. The product estimate itself uses no conditional bound."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.exp_mem_two": {
+      "header": "theorem exp_mem_two {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    (X : Ω → ℝ) (h : ∀ u : ℝ, Integrable (fun w => Real.exp (u * X w)) P)\n    (t : ℝ) : MemLp (fun w => Real.exp (t * X w)) 2 P",
+      "sha256": "957cf431ad07662063e87425c7d119130124a8262722601d72897df6a5566a12"
+    },
+    "BanditRLProof.RL.ScalarConcentration.tilt_product": {
+      "header": "theorem tilt_product :\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X Y : Ω → ℝ), (∀ u : ℝ, Integrable (fun w => Real.exp (u * X w)) P) →\n    (∀ u : ℝ, Integrable (fun w => Real.exp (u * Y w)) P) →\n    ∀ t : ℝ, Integrable (fun w => Real.exp (t * (X w + Y w))) P",
+      "sha256": "349b51d18f063c7cf4b444c5b600fa0b34ac082dc3cdc74de36c26f1e4365796"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TiltProduct.lean": "d2dd0e0107b89b4303a9a1f35faa5b2f6b036d401e48829eacea7f1cde577e3e"
+  },
+  "blind_packet_sha256": "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24",
+  "packet_digests": [
+    "71fc3486eb7abe52169242f8dba1fd112206f26766f44c627fc66b5ba9c65d24"
+  ],
+  "reviewed_statement": "def productTarget : Prop :=\n  ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X Y : Ω → ℝ), (∀ u : ℝ, Integrable (fun w => Real.exp (u * X w)) P) →\n    (∀ u : ℝ, Integrable (fun w => Real.exp (u * Y w)) P) →\n    ∀ t : ℝ, Integrable (fun w => Real.exp (t * (X w + Y w))) P",
+  "correspondence": "A derived step. A.5 does not name this product estimate."
+}

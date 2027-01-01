@@ -1,0 +1,53 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.22, using the whole-space smoothness of Definition 4.22, printed p. 116 / PDF p. 128",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=128"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "All finite real coordinate spaces. Both real exponents at least two, with the first inside each column.",
+    "Smoothness uses the derivative on the full space and dual support for the chosen grouped norm."
+  ],
+  "representation": [
+    "The single norm theorem concerns the full square. The group corollary concerns half the square.",
+    "L is a valid Lipschitz constant and need not be the minimal one."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.GroupNorm.slope_growth": {
+      "header": "theorem slope_growth {g : ℝ → ℝ} {K : ℝ}\n    (hd : ∀ t, ∃ B, HasDerivAt g B t ∧ B ≤ K) (t : ℝ) (ht : 0 ≤ t) :\n    g t - g 0 ≤ K*t",
+      "sha256": "cefd319ea133c8b27500abf2110e24d2b9f43b6a0824cf1c4215796e954dfe6e"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_upper": {
+      "header": "theorem power_upper {I : Type*} [Fintype I] {p : ℝ} (hp : 2 ≤ p) (x h : I → ℝ) :\n    (powerSize p (x+h))^2 ≤ (powerSize p x)^2 + squareSlope p x h +\n      (2*(p-1))/2 * (powerSize p h)^2",
+      "sha256": "94a0088ed8fe3b96e2ad303ae492bf779a9ef73e27861bdf6ee9401507946d91"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.power_functional": {
+      "header": "theorem power_functional {I : Type*} [Fintype I] (p : ℝ) (x : I → ℝ) :\n    ∃ L : (I → ℝ) →L[ℝ] ℝ, ∀ h, L h = squareSlope p x h",
+      "sha256": "b17e1646eeb1abb2f51b48142b5702ff8910b694f89779472f4b97e9250e811e"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.single_power_smooth": {
+      "header": "theorem single_power_smooth :\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p →\n    squareSmooth (powerSize (I := I) p) (2 * (p-1))",
+      "sha256": "36950c23aed7cb4f98636158f857ed779d1611b7a15694b8615cf1b25d5e0bba"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.half_smooth": {
+      "header": "theorem half_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] {p f : E → ℝ} {s : ℝ} (hp : normLaw p)\n    (hf : smoothRelative p f univ s) :\n    smoothRelative p (fun x => f x / 2) univ (s/2)",
+      "sha256": "3bed0d6bd0e24477097f6b2b154b934edfc383c22df51e48bf75aea0652dc4b6"
+    },
+    "BanditRL.OnlineLearning.GroupNorm.group_power_smooth": {
+      "header": "theorem group_power_smooth :\n  ∀ {I J : Type*} [Fintype I] [Fintype J] {q s : ℝ}, 2 ≤ q → 2 ≤ s →\n    smoothRelative (grouped (powerSize (I := J) q) (powerSize (I := I) s))\n      (halfGroupPower q s) Set.univ (q+s-2)",
+      "sha256": "5ffa030777edd734687e7972cbb32b67e12865460b8e33f1eca34b7bbdac9736"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineGroupPower.lean": "337bfa01d85c08bfa5013c512c3068ade84b53f2f7a301e4ddf5f0a37e9af6f7"
+  },
+  "blind_packet_sha256": "2e7b91e86b5282f9b5ca4ae280b4dfeeb2a5bab9575947c9aac1d16e10bfbcae",
+  "packet_digests": [
+    "2e7b91e86b5282f9b5ca4ae280b4dfeeb2a5bab9575947c9aac1d16e10bfbcae"
+  ],
+  "reviewed_statement": "def halfGroupPower {I J : Type*} [Fintype I] [Fintype J] (q s : ℝ) (X : I → J → ℝ) : ℝ :=\n  (grouped (powerSize q) (powerSize s) X)^2 / 2\n\ndef singlePowerTarget : Prop :=\n  ∀ {I : Type*} [Fintype I] {p : ℝ}, 2 ≤ p →\n    squareSmooth (powerSize (I := I) p) (2 * (p-1))\n\ndef groupPowerTarget : Prop :=\n  ∀ {I J : Type*} [Fintype I] [Fintype J] {q s : ℝ}, 2 ≤ q → 2 ≤ s →\n    smoothRelative (grouped (powerSize (I := J) q) (powerSize (I := I) s))\n      (halfGroupPower q s) Set.univ (q+s-2)",
+  "correspondence": "The grouped result establishes Corollary 7.22. The single full-square theorem and the scaling lemma support the proof."
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SCORE-CENTERING-20261226",
+  "route": "reinforcement-learning/chapter-9/score-centering",
+  "frontier_cell": "rl-score-centering",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Chapter 9, the finite action sum on page 113, printed p. 113 / PDF p. 125",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=125"
+  },
+  "target": "Show that the weighted sum of scores is the zero linear functional for each state.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ScoreCentering.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.derivative_row",
+    "BanditRLProof.PolicyGradient.supported_center"
+  ],
+  "source_assumptions": [
+    "Parameterize a stationary policy on a real normed space. The policy gives a probability measure at every state and parameter. Derivatives are ambient Fréchet derivatives at the chosen parameter. Use finitely many actions with measurable singletons. All action probabilities are differentiable at the reference point.",
+    "The action singleton partition is measurable and finite. State finiteness is unnecessary."
+  ],
+  "representation": [
+    "The equality is at a fixed state, including states with zero visitation. No state-space sum is needed.",
+    "Conditional centering here is the algebraic average under a specified row of the kernel."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the scalar softmax derivative and counterexample to the raw score series. The shared occupation and action-value results give the finite path laws. The remaining argument uses local minima and row centering for a general normed parameter."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.score_recovers_entry"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.derivative_row",
+      "BanditRLProof.PolicyGradient.supported_center"
+    ],
+    "known_consumers": [
+      "Tests.ScoreCenteringCanary.motion",
+      "Tests.ScoreCenteringCanary.inactive",
+      "Tests.ScoreCenteringCanary.row_mean",
+      "Tests.ScoreCenteringCanary.fair_mass",
+      "Tests.ScoreCenteringCanary.score_unit"
+    ],
+    "planned_consumers": [
+      "Remove a state-dependent term from the normalized Q expression."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Differentiate normalization once and reuse it for every row."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-score-centering",
+    "blind_decoder": "Independent neutral_o recovered the support extension, finite action normalization, four continuous linear derivatives and both scales. Packet SHA256 values be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985",
+    "source_reviewer": "Independent dual_source verified all eleven declarations and the staged derivative. The early general statements concern singleton outer mass. The later rows and paths have measurable singletons. The extension at an absent action is separate from a log derivative.",
+    "remaining_semantic_delta": "The equality is at a fixed state, including states with zero visitation. No state-space sum is needed. Conditional centering here is the algebraic average under a specified row of the kernel."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The action score converts a probability derivative into a pair expectation. Its behavior at zero probability needs to be specified first.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.derivative_row",
+      "BanditRLProof.PolicyGradient.supported_center"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Why do the action scores average to zero in every state?",
+    "banditrlwiki": "no-change-with-reason: Supported log derivatives convert the finite stationary policy derivative to normalized occupation averages and discounted trajectory expectations.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The row calculation alone does not determine a pre-action conditional expectation under a path law.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ScoreCentering",
+      "python -B -m unittest tools.test_book_registry",
+      "Check the centered row of a two-action policy both at a zero entry and when the probabilities are equal. Verify the two opposite scores at the equal row."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ScoreCentering.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-score-centering:be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+      ],
+      "expected_information_gain": "Show that the weighted sum of scores is the zero linear functional for each state.",
+      "shared_verified_context_digest": "be6e6494d1dbc1c9bd3e297ce9b0061f097f520277cbbf75f3f9da75ad203985"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Differentiate the finite sum of probabilities term by term.",
+      "selection_reason": "Differentiate normalization once and reuse it for every row."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Chapter 9, the finite action sum on page 113",
+        "The gradient formulas",
+        "The sampled return"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.derivative_row",
+        "BanditRLProof.PolicyGradient.supported_center"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

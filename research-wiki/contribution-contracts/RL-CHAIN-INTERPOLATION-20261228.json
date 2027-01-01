@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-CHAIN-INTERPOLATION-20261228",
+  "route": "reinforcement-learning/chapter-10/chain-interpolation",
+  "frontier_cell": "rl-chain-interpolation",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1 and the value extension used for Proposition 10.1, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "target": "Compute the extension at all three states for H equal to one and explain why the same formula is smooth for every positive H.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ChainInterpolation.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.PolicyGradient.chain_basis_positive",
+    "BanditRLProof.PolicyGradient.chain_basis_smooth",
+    "BanditRLProof.PolicyGradient.chain_extension_smooth",
+    "BanditRLProof.PolicyGradient.chain_extension_left",
+    "BanditRLProof.PolicyGradient.chain_extension_middle",
+    "BanditRLProof.PolicyGradient.chain_extension_terminal"
+  ],
+  "source_assumptions": [
+    "Take positive H and first entries strictly between zero and one. Every terminal action stays at the last state. A reward of one is paid only for its first action. Write m = H+1 for the terminal index.",
+    "The denominator at the last position is positive by the basis comparison."
+  ],
+  "representation": [
+    "The construction gives smoothness on the open strip. It does not bound any particular derivative.",
+    "The final multiplier is the expected discounted stream for the single paid action."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the chain discount identities, two-neighbor equation, reflecting start and first-action terminal reward. Normalize the left endpoint before dividing by the final basis value."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.PolicyGradient.chain_basis_rise",
+      "BanditRLProof.PolicyGradient.chain_action_stream"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.PolicyGradient.chain_basis_positive",
+      "BanditRLProof.PolicyGradient.chain_basis_smooth",
+      "BanditRLProof.PolicyGradient.chain_extension_smooth",
+      "BanditRLProof.PolicyGradient.chain_extension_left",
+      "BanditRLProof.PolicyGradient.chain_extension_middle",
+      "BanditRLProof.PolicyGradient.chain_extension_terminal",
+      "BanditRLProof.PolicyGradient.chainExtension"
+    ],
+    "known_consumers": [
+      "Tests.ChainInterpolationCanary.start_basis",
+      "Tests.ChainInterpolationCanary.next_basis",
+      "Tests.ChainInterpolationCanary.last_basis",
+      "Tests.ChainInterpolationCanary.starts_small",
+      "Tests.ChainInterpolationCanary.arrives",
+      "Tests.ChainInterpolationCanary.terminal"
+    ],
+    "planned_consumers": [
+      "Match the smooth formula to the stationary kernel value."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Retain the single paid action at the terminal state."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-chain-interpolation",
+    "blind_decoder": "Blind reader neutral_o reconstructed the table of three coordinates, the condition on first coordinates, the normalized recursion and its scaling to a stationary value. Packet SHA256 values f7a6f5064799b770ef12264e1066ecf4a32bef96ade1faa8e4d5af595d8295c9",
+    "source_reviewer": "Independent reviewer repair_source checked the twelve frozen statements, four definitions and seventeen tests. The open strip and the set of legal rows have different boundaries. The all-quarter calculation illustrates the extension and falls outside the strict quarter hypothesis.",
+    "remaining_semantic_delta": "The construction gives smoothness on the open strip. It does not bound any particular derivative. The final multiplier is the expected discounted stream for the single paid action."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "At a policy row with zero residual probability some small perturbations leave the simplex. To differentiate a value in the whole Euclidean space, specify its formula on an open neighborhood and check agreement where the policy exists.",
+    "focus_targets": [
+      "BanditRLProof.PolicyGradient.chain_basis_positive",
+      "BanditRLProof.PolicyGradient.chain_basis_smooth",
+      "BanditRLProof.PolicyGradient.chain_extension_smooth",
+      "BanditRLProof.PolicyGradient.chain_extension_left",
+      "BanditRLProof.PolicyGradient.chain_extension_middle",
+      "BanditRLProof.PolicyGradient.chain_extension_terminal"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How does a terminal reward fix the scale?",
+    "banditrlwiki": "no-change-with-reason: The selected extension uses only the first coordinate of each row. A matching Markov policy is required for the value identity. The chain has a forced first transition and pays for the first terminal action only.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The equations and smooth extension are derived results on an explicit open domain.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ChainInterpolation",
+      "python -B -m unittest tools.test_book_registry",
+      "What keeps the denominator of the extension away from zero at each table in the strip?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ChainInterpolation.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-chain-interpolation:f7a6f5064799b770ef12264e1066ecf4a32bef96ade1faa8e4d5af595d8295c9"
+      ],
+      "expected_information_gain": "Compute the extension at all three states for H equal to one and explain why the same formula is smooth for every positive H.",
+      "shared_verified_context_digest": "f7a6f5064799b770ef12264e1066ecf4a32bef96ade1faa8e4d5af595d8295c9"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use sums, products and quotients of smooth functions.",
+      "selection_reason": "Retain the single paid action at the terminal state."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 6,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Figure 10.1 and the value extension used for Proposition 10.1",
+        "Chain discount and initial state"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.PolicyGradient.chain_basis_positive",
+        "BanditRLProof.PolicyGradient.chain_basis_smooth",
+        "BanditRLProof.PolicyGradient.chain_extension_smooth",
+        "BanditRLProof.PolicyGradient.chain_extension_left",
+        "BanditRLProof.PolicyGradient.chain_extension_middle",
+        "BanditRLProof.PolicyGradient.chain_extension_terminal"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

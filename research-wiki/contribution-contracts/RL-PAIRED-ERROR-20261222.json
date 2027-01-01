@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-PAIRED-ERROR-20261222",
+  "route": "reinforcement-learning/chapter-8/paired-error",
+  "frontier_cell": "rl-paired-error",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proposition 8.9, correction to the factor column, printed p. 102 / PDF p. 114",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=114"
+  },
+  "target": "Only the two row means depend on the policy generating the observations.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/PairedError.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.paired_error"
+  ],
+  "source_assumptions": [
+    "Use measurable feature maps of norm at most one, paired representations, an initial probability law and any measurable roll-in policy.",
+    "Initial probability law, measurable policy and unit-bounded measurable features representing both score and value models."
+  ],
+  "representation": [
+    "The coefficient budget for a whole candidate class requires its own bounds.",
+    "Separate the on-policy feature means from the tested coefficient differences. Put the successor coefficient in the order optimal minus candidate."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the two rank definitions, stagewise Bellman recursion, bounded features, conditional mean and integrability lemmas. Reuse the bounded mean results and integrate the conditional residual."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.paired_residual",
+      "BanditRLProof.RL.BellmanRank.successor_features",
+      "BanditRLProof.RL.BellmanRank.feature_means",
+      "BanditRLProof.RL.BellmanRank.blocks_inner",
+      "BanditRLProof.RL.BellmanRank.feature_blocks",
+      "BanditRLProof.RL.BellmanRank.qError"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.paired_error"
+    ],
+    "known_consumers": [
+      "Tests.PairedErrorCanary.equal_parameters",
+      "Tests.PairedErrorCanary.subtract_successor",
+      "BanditRLProof.RL.BellmanRank.paired_rank",
+      "BanditRLProof.RL.BellmanRank.continuation_sign"
+    ],
+    "planned_consumers": [
+      "Use a positive mean feature row with a signed column to obtain the desired two-block representation."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Check both the dimension of the factors and the orientation of each difference."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-paired-error",
+    "blind_decoder": "Independent neutral_o verified the BH51 digest and reconstructed all seven statements from the packet alone. The row has norm at most two and its pairing with the corrected column equals the actual Q error. Packet SHA256 values 3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee",
+    "source_reviewer": "Independent dual_source inspected pp. 96, 97, 101 and 102 before comparing the reconstruction. Independent repair_source verified the signed correction and the two-stage counterexample. Accepted. This repairs the second printed positive-continuation identity.",
+    "remaining_semantic_delta": "The coefficient budget for a whole candidate class requires its own bounds. Separate the on-policy feature means from the tested coefficient differences. Put the successor coefficient in the order optimal minus candidate."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Keep the Q rank conclusion and correct the orientation of the continuation in its proof. Use the chronological Bellman table and the actual observation laws.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.paired_error"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Where does the minus sign go in the factorization?",
+    "banditrlwiki": "no-change-with-reason: the stage model and the two average Bellman errors refer to the same measurable control problem.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Row and column belong to separate indices. Their roles do not require any choice of a greedy roll-in for the identity.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.PairedError",
+      "python -B -m unittest tools.test_book_registry",
+      "The optimal coefficients give a zero Q error. Negating the second block subtracts its pairing."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/PairedError.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-paired-error:3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee"
+      ],
+      "expected_information_gain": "Only the two row means depend on the policy generating the observations.",
+      "shared_verified_context_digest": "3e4d545839350b5c5ebc7a18e14515b7d9de6294cf9f99226fc065c2e3fa22ee"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the current feature mean.",
+      "selection_reason": "Check both the dimension of the factors and the orientation of each difference."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 1,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proposition 8.9, correction to the factor column",
+        "The roll-in tuple",
+        "State and action features"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.paired_error"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

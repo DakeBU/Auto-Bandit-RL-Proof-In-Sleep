@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Expectations after a restart in Lemma 6.10 on printed page 82, printed p. 82 / PDF p. 94",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=94"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Start the true process at state s and date h. At local time i use the original transition law and the original policy for date h plus i. The pair distribution records both the visited state and the action chosen there.",
+    "Every step must use the original policy at the shifted date."
+  ],
+  "representation": [
+    "The weighted recursion requires the chosen policy and the true transitions throughout the restarted episode.",
+    "Use a point mass to initialize the shifted model."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.weighted_episode": {
+      "header": "theorem weighted_episode {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (π : ℕ → Fin S → Fin A) (T : ℕ) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (u : ℝ) (hu : 0 ≤ u) (ht : ∀ s, v T s = 0)\n    (hs : ∀ j < T, ∀ s, v j s ≤ c j (s,π j s) + u * ∫ z, v (j+1) z ∂M.P j (s,π j s)) :\n    v 0 s₀ ≤ ∑ j ∈ range T, u^j * ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j",
+      "sha256": "c7b5d9486dd7141f41ba1e0f7693cf166f1f670767362d3e19d2370e65cda9e1"
+    },
+    "BanditRLProof.RL.TabularExploration.weighted_tail": {
+      "header": "theorem weighted_tail {S A : ℕ} (M : Model (Fin S) (Fin A)) (π : ℕ → Fin S → Fin A)\n    (H h : ℕ) (hH : 0 < H) (hh : h ≤ H) (s : Fin S)\n    (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (ht : ∀ z, v H z = 0) (hc : ∀ i < H, ∀ p, 0 ≤ c i p)\n    (hs : ∀ i < H, ∀ z, v i z ≤ c i (z,π i z) +\n      (1 + (H:ℝ)⁻¹) * ∫ y, v (i+1) y ∂M.P i (z,π i z)) :\n    let a := fun j => ∫ p, c (h+j) p ∂RL.BellmanRank.pairLaw\n      (restartModel M h) (Measure.dirac s) (fun i => π (h+i)) j\n    v h s ≤ ∑ j ∈ range (H-h), (1 + (H:ℝ)⁻¹)^j * a j ∧\n    (∑ j ∈ range (H-h), (1 + (H:ℝ)⁻¹)^j * a j) ≤ Real.exp 1 * ∑ j ∈ range (H-h), a j",
+      "sha256": "1d4c70735c337db38f5a7b3ba80bad6835f5050f0316dbf1096280b5be313249"
+    },
+    "BanditRLProof.RL.TabularExploration.terminal_gap": {
+      "header": "theorem terminal_gap {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (s : Fin S) :\n    optimismGap M H b P H s = 0",
+      "sha256": "e3b76b77cc588ecb368b42aaab2ef5ae1aecb925366db73163bfdc47df85ef92"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RestartedRollout.lean": "21be8f44c3edd54bdd28ba40c7745df89e5c6934f0e3e7ca612c914717eba91a"
+  },
+  "blind_packet_sha256": "1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd",
+  "packet_digests": [
+    "1a697769e6959abece2dce5a68157169d7701836bcbae72d865ceb5b750bbddd"
+  ],
+  "reviewed_statement": "theorem weighted_episode {S A : ℕ} (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (π : ℕ → Fin S → Fin A) (T : ℕ) (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (u : ℝ) (hu : 0 ≤ u) (ht : ∀ s, v T s = 0)\n    (hs : ∀ j < T, ∀ s, v j s ≤ c j (s,π j s) + u * ∫ z, v (j+1) z ∂M.P j (s,π j s)) :\n    v 0 s₀ ≤ ∑ j ∈ range T, u^j * ∫ p, c j p ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π j\n\ntheorem weighted_tail {S A : ℕ} (M : Model (Fin S) (Fin A)) (π : ℕ → Fin S → Fin A)\n    (H h : ℕ) (hH : 0 < H) (hh : h ≤ H) (s : Fin S)\n    (v : ℕ → Fin S → ℝ) (c : ℕ → Fin S × Fin A → ℝ)\n    (ht : ∀ z, v H z = 0) (hc : ∀ i < H, ∀ p, 0 ≤ c i p)\n    (hs : ∀ i < H, ∀ z, v i z ≤ c i (z,π i z) +\n      (1 + (H:ℝ)⁻¹) * ∫ y, v (i+1) y ∂M.P i (z,π i z)) :\n    let a := fun j => ∫ p, c (h+j) p ∂RL.BellmanRank.pairLaw\n      (restartModel M h) (Measure.dirac s) (fun i => π (h+i)) j\n    v h s ≤ ∑ j ∈ range (H-h), (1 + (H:ℝ)⁻¹)^j * a j ∧\n    (∑ j ∈ range (H-h), (1 + (H:ℝ)⁻¹)^j * a j) ≤ Real.exp 1 * ∑ j ∈ range (H-h), a j\n\ntheorem terminal_gap {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (s : Fin S) :\n    optimismGap M H b P H s = 0",
+  "correspondence": "The numerical example checks the shifted costs."
+}

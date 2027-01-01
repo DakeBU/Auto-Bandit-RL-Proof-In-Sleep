@@ -1,0 +1,175 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TREE-IDENTIFICATION-20261221",
+  "route": "reinforcement-learning/appendix-b/tree-identification",
+  "frontier_cell": "rl-tree-identification",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, Step 1 with a randomized Markov policy in the adjusted model, printed p. 205 / PDF p. 217",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=217"
+  },
+  "target": "Prove the loss inequality at an arbitrary state and identify the hidden action from a near-optimal policy at the root.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TreeIdentification.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.LinearTree.action_loss",
+    "BanditRLProof.LinearTree.majority_unique",
+    "BanditRLProof.LinearTree.identify_root"
+  ],
+  "source_assumptions": [
+    "Finite discrete states, finite nonempty discrete actions, a Markov action kernel at each date and a real competitor gap.",
+    "For the identification result take the adjusted tree, separated unit directions, a positive horizon and a policy with root value within one twentieth of optimal."
+  ],
+  "representation": [
+    "Use chronological policy values and optimal continuations in the same finite-horizon MDP.",
+    "The decoder reads the root action distribution. It chooses a maximum mass, which is unique under the conclusion."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Library finite-horizon policy evaluation and optimality provide both sides of the performance bound."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.FiniteHorizonRL.MarkovPolicy.valueAt_bellman",
+      "BanditRLProof.FiniteHorizonRL.MarkovPolicy.bellman_mono",
+      "BanditRLProof.FiniteHorizonRL.MarkovPolicy.valueAt_le_optimalValueAt",
+      "BanditRLProof.LinearTree.root_scores"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.LinearTree.action_loss",
+      "BanditRLProof.LinearTree.majority_unique",
+      "BanditRLProof.LinearTree.identify_root",
+      "BanditRLProof.LinearTree.mostLikely"
+    ],
+    "known_consumers": [
+      "BanditRLProof.LinearTree.identify_root",
+      "Tests.TreeIdentificationCanary.optimal_identified"
+    ],
+    "planned_consumers": [
+      "For random algorithm outputs use measurable majority events or an independent sample, distinguishing the two success probabilities."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Make the policy randomization explicit and use the adjusted tree only at its root."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-tree-identification",
+    "blind_decoder": "Independent neutral_b reconstructed the bound for an arbitrary real gap, with no assumption on reachability, and the conditional root guarantee including the strict majority. Packet SHA256 values d6c0fc25fdcc426bbf6b5702fc0a696344ef06572fb7f2690488486c51798e4b",
+    "source_reviewer": "Independent rl_source accepted both statements for randomized Markov policies. General history policies, output measurability and the probability law over learner outputs remain separate.",
+    "remaining_semantic_delta": "Use chronological policy values and optimal continuations in the same finite-horizon MDP. The decoder reads the root action distribution. It chooses a maximum mass, which is unique under the conclusion."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The existing policy Bellman operator and monotonicity theorem allow a direct proof with a single indicator integral.",
+    "focus_targets": [
+      "BanditRLProof.LinearTree.action_loss",
+      "BanditRLProof.LinearTree.majority_unique",
+      "BanditRLProof.LinearTree.identify_root"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: What can a near-optimal policy tell us?",
+    "banditrlwiki": "no-change-with-reason: finite Bandit model unaffected.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "A pointwise quantitative version of Step 1 for the second repair. Choosing a different action has a conditional cost. A randomized policy can still be near optimal.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TreeIdentification",
+      "python -B -m unittest tools.test_book_registry",
+      "Point mass, strict uniqueness, exact endpoint mixture and identification of the library optimal Markov policy."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TreeIdentification.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-tree-identification:d6c0fc25fdcc426bbf6b5702fc0a696344ef06572fb7f2690488486c51798e4b"
+      ],
+      "expected_information_gain": "Prove the loss inequality at an arbitrary state and identify the hidden action from a near-optimal policy at the root.",
+      "shared_verified_context_digest": "d6c0fc25fdcc426bbf6b5702fc0a696344ef06572fb7f2690488486c51798e4b"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Compare policy and optimal continuations under the same action kernel.",
+      "selection_reason": "Make the policy randomization explicit and use the adjusted tree only at its root."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem B.1",
+        "Lemma B.4"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.LinearTree.action_loss",
+        "BanditRLProof.LinearTree.majority_unique",
+        "BanditRLProof.LinearTree.identify_root"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

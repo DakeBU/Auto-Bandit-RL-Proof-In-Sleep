@@ -1,0 +1,179 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-SCALAR-EXPECTED-COST-20261228",
+  "route": "reinforcement-learning/chapter-5/scalar-expected-cost",
+  "frontier_cell": "rl-scalar-expected-cost",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Auxiliary analysis for Theorem 5.5, printed p. 68 / PDF p. 80",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=80"
+  },
+  "target": "Compute the two costs in a deterministic example and compare their sum with the upper bound.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/ScalarExpectedCost.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.FixedPrior.raw_bound",
+    "BanditRLProof.RL.FixedPrior.comparator_integrable",
+    "BanditRLProof.RL.FixedPrior.scalar_expected_cost"
+  ],
+  "source_assumptions": [
+    "Under a probability law, let each reward be measurable. The action depends only on the stopped sum of earlier rewards. Compare its linear mean with the mean at a fixed scalar y.",
+    "The balance bound and the numerical estimate use a positive threshold."
+  ],
+  "representation": [
+    "The action bounds are deterministic. For each i below n the reward bound holds almost surely under the given trajectory law. The observed mean tests are also required.",
+    "The cost is the difference of linear means. Integrate it under the law at the fixed parameter."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the stopped policy, the two residual identities, the telescoping estimate and the fixed-prior dominated convergence comparison."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.FixedPrior.raw_bound",
+      "BanditRLProof.RL.FixedPrior.projected_drift",
+      "BanditRLProof.RL.FixedPrior.comparator_integrable",
+      "BanditRLProof.RL.FixedPrior.stopped_risk",
+      "BanditRLProof.RL.FixedPrior.choice_loss"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.FixedPrior.raw_bound",
+      "BanditRLProof.RL.FixedPrior.comparator_integrable",
+      "BanditRLProof.RL.FixedPrior.scalar_expected_cost",
+      "BanditRLProof.RL.FixedPrior.beforeSum",
+      "BanditRLProof.RL.FixedPrior.comparatorCost"
+    ],
+    "known_consumers": [
+      "Tests.ScalarExpectedCostCanary.first_switch",
+      "Tests.ScalarExpectedCostCanary.positive_cost",
+      "Tests.ScalarExpectedCostCanary.right_choice",
+      "Tests.ScalarExpectedCostCanary.realized_pair"
+    ],
+    "planned_consumers": [
+      "Integrate the resulting envelope against a prior after representing the conditional risk."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the deterministic comparator separate from the probabilistic argument."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-scalar-expected-cost",
+    "blind_decoder": "Independent reconstruction identified the probability law, integrability and the parameter-dependent witnesses in the representation. Packet SHA256 values 3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7",
+    "source_reviewer": "The reviewer checked the exponential factor and the order of the fixed prior, risk family and horizon-dependent witnesses. The construction of the experiment remains separate.",
+    "remaining_semantic_delta": "The action bounds are deterministic. For each i below n the reward bound holds almost surely under the given trajectory law. The observed mean tests are also required. The cost is the difference of linear means. Integrate it under the law at the fixed parameter."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The policy sees a raw balance. Testing its prediction error against functions of this balance recovers the two identities used in the oriented risk calculation.",
+    "focus_targets": [
+      "BanditRLProof.RL.FixedPrior.raw_bound",
+      "BanditRLProof.RL.FixedPrior.comparator_integrable",
+      "BanditRLProof.RL.FixedPrior.scalar_expected_cost"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How much does one test cost?",
+    "banditrlwiki": "no-change-with-reason: The calculation assumes integrable conditional risks represented by admissible observation experiments. The prior and the probe remain fixed across horizons.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The expected bound is conditional on the observed drift tests and explicit boundedness assumptions.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.ScalarExpectedCost",
+      "python -B -m unittest tools.test_book_registry",
+      "Which assumptions give integrability, and which ones enter the numerical estimate?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/ScalarExpectedCost.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-scalar-expected-cost:3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7"
+      ],
+      "expected_information_gain": "Compute the two costs in a deterministic example and compare their sum with the upper bound.",
+      "shared_verified_context_digest": "3a7944d902ee7bd326d47dcc65f00da1b3b9a308e6f14790baf650e00428c9c7"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "A final bounded increment can overshoot by at most one.",
+      "selection_reason": "Keep the deterministic comparator separate from the probabilistic argument."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Auxiliary analysis for Theorem 5.5",
+        "Decision set and conditional rewards"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.FixedPrior.raw_bound",
+        "BanditRLProof.RL.FixedPrior.comparator_integrable",
+        "BanditRLProof.RL.FixedPrior.scalar_expected_cost"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

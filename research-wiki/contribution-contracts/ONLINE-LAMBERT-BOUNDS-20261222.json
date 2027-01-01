@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-LAMBERT-BOUNDS-20261222",
+  "route": "online-learning/appendix-a/lambert-bounds",
+  "frontier_cell": "online-lambert-bounds",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem A.6, credited to Orabona and Pál (2016), Lemma 17, printed p. 292 / PDF p. 304",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=304"
+  },
+  "target": "Recover both sides of Theorem A.6, prove the stronger lower coefficient two thirds and check one exact crossing.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineLambertBounds.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.exponential_bridge",
+    "BanditRL.OnlineConvex.lambert_two_thirds",
+    "BanditRL.OnlineConvex.lambert_sandwich",
+    "BanditRL.OnlineConvex.exact_crossing"
+  ],
+  "source_assumptions": [
+    "Take any nonnegative real input x and put w equal to its nonnegative Lambert inverse. For the separate calculation write e for the base of natural logarithms and b for e minus one.",
+    "Nonnegative real argument.",
+    "Nonnegative input.",
+    "The base e is the exponential of one."
+  ],
+  "representation": [
+    "The source attributes Theorem A.6 to Orabona and Pál (2016), Lemma 17. The stronger estimate and the exact verification of a crossing are separate results in this library.",
+    "The printed decimal is the rational 6321/10000. Separate results prove a stronger coefficient and correct one numerical step in the printed proof."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the existing OnlineLambert definitions, the two parts of lambertW_spec, lambertW_le_log, the exponential-square conjugate and real exponential and logarithmic bounds in mathlib. Use the quadratic estimate for the exponential and a certified rational lower estimate for the exponential of one."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineConvex.lambertW_spec",
+      "BanditRL.OnlineConvex.lambertW_le_log",
+      "Real.add_one_le_exp",
+      "Real.quadratic_le_exp_of_nonneg",
+      "Real.exp_one_gt_d9"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.exponential_bridge",
+      "BanditRL.OnlineConvex.lambert_two_thirds",
+      "BanditRL.OnlineConvex.lambert_sandwich",
+      "BanditRL.OnlineConvex.exact_crossing"
+    ],
+    "known_consumers": [
+      "Tests.OnlineLambertBoundsCanary.at_zero",
+      "Tests.OnlineLambertBoundsCanary.strict_lower"
+    ],
+    "planned_consumers": [
+      "Substitute the two estimates into bounds where a Lambert term must be compared in both directions."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "First compare w plus exp of negative w to exp of half w. This yields a direct two-thirds bound. The crossing is checked independently."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-lambert-bounds",
+    "blind_decoder": "Independent neutral_o reconstructed all seven claims in the frozen packet AK28 before seeing the source or proof. The two-thirds lower estimate and the printed pair hold for all nonnegative x. At b equal to e minus one the two coefficients agree at 1−1/e, strictly above 6321/10000. Packet SHA256 values ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588",
+    "source_reviewer": "Independent dual_source checked the typeset pp. 291–292 of Orabona v10 before comparing the statements with the blind reading. The exact sandwich matches A.6. The stronger lower estimate is independent. Substitution corrects the approximate crossing digits and does not establish a unique optimizer.",
+    "remaining_semantic_delta": "The source attributes Theorem A.6 to Orabona and Pál (2016), Lemma 17. The stronger estimate and the exact verification of a crossing are separate results in this library. The printed decimal is the rational 6321/10000. Separate results prove a stronger coefficient and correct one numerical step in the printed proof."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "All statements concern a single real inverse function. The estimates require no map between two learning models.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.exponential_bridge",
+      "BanditRL.OnlineConvex.lambert_two_thirds",
+      "BanditRL.OnlineConvex.lambert_sandwich",
+      "BanditRL.OnlineConvex.exact_crossing"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Two sides of the Lambert estimate",
+    "banditrlwiki": "no-change-with-reason: these analytic estimates concern the same nonnegative real inverse and use no learning model reduction.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The printed estimate holds including zero. The strengthened lower coefficient and the exact crossing calculation are separate from the original theorem. No uniqueness or sharpness claim.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineLambertBounds",
+      "python -B -m unittest tools.test_book_registry",
+      "Test the value at zero and strictness of the printed lower estimate for all positive inputs."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineLambertBounds.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-lambert-bounds:ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588"
+      ],
+      "expected_information_gain": "Recover both sides of Theorem A.6, prove the stronger lower coefficient two thirds and check one exact crossing.",
+      "shared_verified_context_digest": "ed3858ad22fe63785be0375e505fb18400bd9197c81bcbabe1433f0e3777a588"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The exponential product gives x and the two opposite exponentials give one.",
+      "selection_reason": "First compare w plus exp of negative w to exp of half w. This yields a direct two-thirds bound. The crossing is checked independently."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem A.6, credited to Orabona and Pál (2016), Lemma 17",
+        "Equation (A.1) and the family in Theorem A.5",
+        "The two expressions for the coefficient in the proof of A.6"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.exponential_bridge",
+        "BanditRL.OnlineConvex.lambert_two_thirds",
+        "BanditRL.OnlineConvex.lambert_sandwich",
+        "BanditRL.OnlineConvex.exact_crossing"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

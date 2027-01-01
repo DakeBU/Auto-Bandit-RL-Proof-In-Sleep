@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The first inequality in the proof of Theorem 4.7, printed p. 37 / PDF p. 49",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=49"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A nonempty closed convex subset of a finite-dimensional real inner-product space. The proper extended loss has global supports at all feasible points and positive curvature there.",
+    "Use effective-domain membership from properness and a support. All loss differences then have their literal real values."
+  ],
+  "representation": [
+    "The single-step calculation uses an actual global subgradient at the played point. A vector chosen without this property could violate the gap estimate.",
+    "Apply the existing nearest projection on the original closed convex set."
+  ],
+  "signatures": {
+    "BanditRL.OnlineSubgradientPolicy.curvature_gap": {
+      "header": "theorem curvature_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → EReal)\n    (hf : BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V f) (μ : ℝ) (hm : 0 < μ)\n    (hc : curvature f V.carrier μ)\n    (x : E) (hx : x ∈ V.carrier) (g : E) (hg : g ∈ SourceSubdifferential f x)\n    (u : E) (hu : u ∈ V.carrier) :\n    (f x).toReal - (f u).toReal ≤ inner ℝ g (x-u) - μ/2 * ‖x-u‖^2",
+      "sha256": "dc71207217b6a726300342c980e2120ed0f9430526e1714354a9320e82d0d8a8"
+    },
+    "BanditRL.OnlineSubgradientPolicy.prefix_positive": {
+      "header": "theorem prefix_positive (μ : ℕ → ℝ) (t : ℕ) (hm : ∀ i ≤ t, 0 < μ i) :\n    0 < ∑ i ∈ range (t+1), μ i",
+      "sha256": "c9db26022367073e3c49c1998e43006534f7ea011ec8b12c0c62dd9cbce0b76d"
+    },
+    "BanditRL.OnlineSubgradientPolicy.constant_step": {
+      "header": "theorem constant_step (μ : ℝ) (t : ℕ) :\n    curvedStep (fun _ => μ) t = ((t+1:ℝ)*μ)⁻¹",
+      "sha256": "248e1cc27cc96791255d2a72a48902e5018c791f2a364bf0637ca4dfcc21c8fd"
+    },
+    "BanditRL.OnlineSubgradientPolicy.potential_step": {
+      "header": "theorem potential_step {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → EReal)\n    (hf : BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V f) (μ : ℝ) (hm : 0 < μ)\n    (hc : curvature f V.carrier μ)\n    (b : ℝ) (hb : 0 ≤ b) (x : E) (hx : x ∈ V.carrier)\n    (g : E) (hg : g ∈ SourceSubdifferential f x) (u : E) (hu : u ∈ V.carrier) :\n    (f x).toReal - (f u).toReal ≤\n      b * ‖x-u‖^2 / 2 - (b+μ) *\n        ‖BanditRL.OnlineGradientDescent.project V (x - (b+μ)⁻¹ • g) - u‖^2 / 2 +\n      ‖g‖^2 / (b+μ) / 2",
+      "sha256": "36c947e039b982d1083514da273dc86a4362bc4fa6ceb7f873913d06d5c7d934"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineCurvedStep.lean": "924eeade259de7d1da7a1e50415569ba724923b81cee4ad2eb5c9553c249f1e3"
+  },
+  "blind_packet_sha256": "3227595b19145e7c84c146158891bfdb71e8e873a8bd735dfc6a35f040190ec7",
+  "packet_digests": [
+    "3227595b19145e7c84c146158891bfdb71e8e873a8bd735dfc6a35f040190ec7"
+  ],
+  "reviewed_statement": "theorem curvature_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → EReal)\n    (hf : BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V f) (μ : ℝ) (hm : 0 < μ)\n    (hc : curvature f V.carrier μ)\n    (x : E) (hx : x ∈ V.carrier) (g : E) (hg : g ∈ SourceSubdifferential f x)\n    (u : E) (hu : u ∈ V.carrier) :\n    (f x).toReal - (f u).toReal ≤ inner ℝ g (x-u) - μ/2 * ‖x-u‖^2\n\ntheorem prefix_positive (μ : ℕ → ℝ) (t : ℕ) (hm : ∀ i ≤ t, 0 < μ i) :\n    0 < ∑ i ∈ range (t+1), μ i\n\ntheorem constant_step (μ : ℝ) (t : ℕ) :\n    curvedStep (fun _ => μ) t = ((t+1:ℝ)*μ)⁻¹\n\ntheorem potential_step {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Domain (E := E)) (f : E → EReal)\n    (hf : BanditRL.OnlineSubgradientDescent.SubdifferentiableOn V f) (μ : ℝ) (hm : 0 < μ)\n    (hc : curvature f V.carrier μ)\n    (b : ℝ) (hb : 0 ≤ b) (x : E) (hx : x ∈ V.carrier)\n    (g : E) (hg : g ∈ SourceSubdifferential f x) (u : E) (hu : u ∈ V.carrier) :\n    (f x).toReal - (f u).toReal ≤\n      b * ‖x-u‖^2 / 2 - (b+μ) *\n        ‖BanditRL.OnlineGradientDescent.project V (x - (b+μ)⁻¹ • g) - u‖^2 / 2 +\n      ‖g‖^2 / (b+μ) / 2",
+  "correspondence": "There is no bound on the size of the carrier in the one-step claim."
+}

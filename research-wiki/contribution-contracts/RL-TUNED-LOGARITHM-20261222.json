@@ -1,0 +1,177 @@
+{
+  "schema_version": "3.0",
+  "id": "RL-TUNED-LOGARITHM-20261222",
+  "route": "reinforcement-learning/chapter-8/tuned-logarithm",
+  "frontier_cell": "rl-tuned-logarithm",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Proof of Theorem 8.6, the scalar logarithm after tuning, printed p. 107 / PDF p. 119",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=119"
+  },
+  "target": "Control the exponent without introducing a new log factor.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/RL/TunedLogarithm.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRLProof.RL.BellmanRank.log_ten_bound",
+    "BanditRLProof.RL.BellmanRank.tuned_logarithm"
+  ],
+  "source_assumptions": [
+    "Use the fixed positive error, both norm budgets at least one and the exact count with coefficient eight.",
+    "No additional assumptions.",
+    "Positive horizon, dimension and supplied tolerance, with both budgets at least one."
+  ],
+  "representation": [
+    "All estimates are evaluated at a supplied positive tolerance.",
+    "Show the printed intermediate estimate and a second bound by four times L using the common argument bound of ten times HdAL."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Checked the common-round proof, the scalar exponential remainder used for concentration and the logarithm, ceiling and square-root APIs. Use log monotonicity, additivity on positive factors and the upper tangent bound for the natural logarithm."
+    ],
+    "reused_declarations": [
+      "BanditRLProof.RL.BellmanRank.rank_scale",
+      "BanditRLProof.RL.BellmanRank.rank_rounds",
+      "BanditRLProof.RL.BellmanRank.rankLog",
+      "BanditRLProof.RL.BellmanRank.rankRidge",
+      "BanditRLProof.RL.BellmanRank.rankRatio",
+      "BanditRLProof.RL.BellmanRank.rankRounds",
+      "Real.log_mul",
+      "Real.log_le_sub_one_of_pos",
+      "Real.add_one_le_exp"
+    ],
+    "new_shared_declarations": [
+      "BanditRLProof.RL.BellmanRank.log_ten_bound",
+      "BanditRLProof.RL.BellmanRank.tuned_logarithm"
+    ],
+    "known_consumers": [
+      "Tests.TunedLogarithmCanary.substituted_ratio",
+      "Tests.TunedLogarithmCanary.smaller_argument",
+      "BanditRLProof.RL.BellmanRank.width_exponent"
+    ],
+    "planned_consumers": [
+      "Place the exponent inside the interval for the quadratic exponential remainder."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Prove both comparisons from the earlier expression to avoid a loss at L near one."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for rl-tuned-logarithm",
+    "blind_decoder": "Independent neutral_o verified the digest and reconstructed the seven propositions from BD47 alone. The log equals the substituted expression and is bounded by both L plus log of 24L and four L. Packet SHA256 values a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703",
+    "source_reviewer": "Independent dual_source read printed pp. 107, 106, 100 and 99 first, then checked the packet and reconstruction. Accepted. The printed intermediate estimate alone would be insufficient to justify the second bound for L close to one.",
+    "remaining_semantic_delta": "All estimates are evaluated at a supplied positive tolerance. Show the printed intermediate estimate and a second bound by four times L using the common argument bound of ten times HdAL."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "Use the regularization and ceiling in the source with a concrete constant. Track each positive divisor and retain the absolute sum needed to compare recommendations.",
+    "focus_targets": [
+      "BanditRLProof.RL.BellmanRank.log_ten_bound",
+      "BanditRLProof.RL.BellmanRank.tuned_logarithm"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How large is the logarithm after substitution?",
+    "banditrlwiki": "no-change-with-reason: the same determinant and exponential inequalities are used numerically within a single model.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The estimate uses positive dimension, horizon, tolerance and the given norm budgets.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.TunedLogarithm",
+      "python -B -m unittest tools.test_book_registry",
+      "Exact substitution at unit budgets and a smaller argument illustrating the numerical bound."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/TunedLogarithm.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "rl-tuned-logarithm:a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+      ],
+      "expected_information_gain": "Control the exponent without introducing a new log factor.",
+      "shared_verified_context_digest": "a17007b0fe22b228b5add4b86477ce4436d29a74582b5e8ef04e2f259e6c7703"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the round upper bound and absorb the initial one.",
+      "selection_reason": "Prove both comparisons from the earlier expression to avoid a loss at L near one."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Proof of Theorem 8.6, the scalar logarithm after tuning",
+        "The logarithm in the average width bound"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRLProof.RL.BellmanRank.log_ten_bound",
+        "BanditRLProof.RL.BellmanRank.tuned_logarithm"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

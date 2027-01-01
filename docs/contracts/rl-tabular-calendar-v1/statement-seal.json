@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The planning rule on printed page 75 and its use on page 78, printed p. 75 / PDF p. 87",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=87"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Suppose the true model lists rewards and transitions in chronological order. The planning routine builds its table starting from the last decision. Its arrays of bonuses and estimated transition rows already follow that backward order.",
+    "Turn the chronological model into backward rewards only once."
+  ],
+  "representation": [
+    "Finding a maximizing action does not establish that the estimated transition agrees with the true transition.",
+    "Keep the policy free to choose any raw maximizer."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.calendar_end": {
+      "header": "theorem calendar_end {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (s : Fin S) :\n    calendarValue M H b P H s = 0",
+      "sha256": "35584842c7d2cb4e3640a6f77e28bf2da421463e571ce991e7790460bee94d76"
+    },
+    "BanditRLProof.RL.TabularExploration.calendar_max": {
+      "header": "theorem calendar_max {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (h : ℕ) (s : Fin S) (u : Fin A) :\n    tabularQ (reverseData M H).r b P (H-h) (s,u) ≤\n      tabularQ (reverseData M H).r b P (H-h) (s,calendarAction M H b P h s)",
+      "sha256": "e05703ff55a4c4b99a502a8a9a4312465818c1f91cc7f3028db611f22a456322"
+    },
+    "BanditRLProof.RL.TabularExploration.calendar_cap": {
+      "header": "theorem calendar_cap {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (h : ℕ) (hh : h < H) (s : Fin S) (u : Fin A)\n    (hu : ∀ a, tabularQ (reverseData M H).r b P (H-h) (s,a) ≤ tabularQ (reverseData M H).r b P (H-h) (s,u)) :\n    calendarValue M H b P h s = min ((H-h : ℕ):ℝ)\n      (M.r h (s,u) + b (H-(h+1)) (s,u) +\n        ∑ z, P (H-(h+1)) (s,u) z * calendarValue M H b P (h+1) z)",
+      "sha256": "4aa4a7afd50b137be2cf88f73c8a00269c5f40297f4fde4688096152e0b7cda5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/TabularCalendar.lean": "731a8c34988dd5137faf8f408343b8507d2574cdc3215ff8f8ca5a120432224f"
+  },
+  "blind_packet_sha256": "23c6c976f1cf0cbfc8253629789f5a9186fedc88010b3b3f1694ed3ad3bf5a63",
+  "packet_digests": [
+    "23c6c976f1cf0cbfc8253629789f5a9186fedc88010b3b3f1694ed3ad3bf5a63"
+  ],
+  "reviewed_statement": "theorem calendar_end {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (s : Fin S) :\n    calendarValue M H b P H s = 0\n\ntheorem calendar_max {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (h : ℕ) (s : Fin S) (u : Fin A) :\n    tabularQ (reverseData M H).r b P (H-h) (s,u) ≤\n      tabularQ (reverseData M H).r b P (H-h) (s,calendarAction M H b P h s)\n\ntheorem calendar_cap {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (H : ℕ) (b : ℕ → Fin S × Fin A → ℝ)\n    (P : ℕ → Fin S × Fin A → Fin S → ℝ) (h : ℕ) (hh : h < H) (s : Fin S) (u : Fin A)\n    (hu : ∀ a, tabularQ (reverseData M H).r b P (H-h) (s,a) ≤ tabularQ (reverseData M H).r b P (H-h) (s,u)) :\n    calendarValue M H b P h s = min ((H-h : ℕ):ℝ)\n      (M.r h (s,u) + b (H-(h+1)) (s,u) +\n        ∑ z, P (H-(h+1)) (s,u) z * calendarValue M H b P (h+1) z)",
+  "correspondence": "The first two cards recover the terminal condition and a valid action choice."
+}

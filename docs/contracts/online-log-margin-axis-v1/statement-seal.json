@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Problem 4.4, a sharpness argument beyond the requested bound, printed p. 49 / PDF p. 61",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=61"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Fix v and put a = ‖v‖². A global parameter s for the smoothness of F(w) = log(1+exp(⟨v,w⟩)) controls pairs of points along every line.",
+    "The argument compares any two points on the feature line."
+  ],
+  "representation": [
+    "Sharpness follows from a derivative at zero. The proof makes no claim that two different inputs attain the best ratio.",
+    "At the zero vector use the nonnegativity built into smoothness."
+  ],
+  "signatures": {
+    "BanditRL.OnlineTraining.log_margin_axis": {
+      "header": "theorem log_margin_axis {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (s : ℝ)\n    (hs : smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) univ s)\n    (t u : ℝ) :\n    |Real.sigmoid (t * ‖v‖^2) - Real.sigmoid (u * ‖v‖^2)| ≤ s * |t-u|",
+      "sha256": "3e61631a149ae1671b5a2013c5e6ea255f3cf98f299b1d62687579d138db0c82"
+    },
+    "BanditRL.OnlineTraining.log_margin_modulus": {
+      "header": "theorem log_margin_modulus {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (s : ℝ) :\n    smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) univ s ↔\n      (‖v‖^2 / 4) ≤ s",
+      "sha256": "25493437044d4efd977efb9e705d8336faa398e5a019646223f6d18ad40e9a67"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineLogMarginAxis.lean": "73cca5a70e8e35c0c058e8a811d7c2bb64b024810f7ec907542a63173ec422eb"
+  },
+  "blind_packet_sha256": "b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33",
+  "packet_digests": [
+    "b92a3b0fd6e4262f5fc45eaceb445ebb58399f873c4b811a5122a839a5296e33"
+  ],
+  "reviewed_statement": "theorem log_margin_axis {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (s : ℝ)\n    (hs : smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) univ s)\n    (t u : ℝ) :\n    |Real.sigmoid (t * ‖v‖^2) - Real.sigmoid (u * ‖v‖^2)| ≤ s * |t-u|\n\ntheorem log_margin_modulus {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (v : E) (s : ℝ) :\n    smoothRelative (fun w : E => ‖w‖)\n      (fun w : E => Real.log (1 + Real.exp (inner ℝ v w))) univ s ↔\n      (‖v‖^2 / 4) ≤ s",
+  "correspondence": "This extra result gives a global least parameter even if there is no maximizing pair of distinct inputs."
+}

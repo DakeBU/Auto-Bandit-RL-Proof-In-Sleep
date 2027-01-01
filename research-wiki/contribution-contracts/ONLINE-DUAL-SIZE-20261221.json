@@ -1,0 +1,188 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-DUAL-SIZE-20261221",
+  "route": "online-learning/chapter-4/dual-size",
+  "frontier_cell": "online-dual-size",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definition 4.15, Remark 4.16, Example 4.17 and Lemma 4.20, printed p. 41 / PDF p. 53",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=53"
+  },
+  "target": "Establish the dual norm laws, Euclidean self-duality and the exact existence condition for a tight vector of each nonnegative radius.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineDualSize.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineConvex.dual_bounds",
+    "BanditRL.OnlineConvex.dual_norm_law",
+    "BanditRL.OnlineConvex.euclidean_dual",
+    "BanditRL.OnlineConvex.prescribed_radius"
+  ],
+  "source_assumptions": [
+    "Let p be any norm on a finite-dimensional real inner product space. The pairing uses the ambient inner product. The ball is defined by p, which can differ from the ambient norm.",
+    "The function p satisfies the four norm axioms.",
+    "Norm p.",
+    "The primal norm is the ambient Euclidean norm.",
+    "A norm p and nonnegative radius a."
+  ],
+  "representation": [
+    "The exact radius criterion states the dimension condition suppressed in Lemma 4.20. Example 4.17 holds in dimension zero as well.",
+    "The ambient inner product supplies the pairing. The independent real function p satisfies all four norm axioms. Signed support is the existing real supremum over its closed unit ball and is attained by finite-dimensional compactness."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Searched OnlineGroupedNorm, OnlineGroupedDual, OnlineSmoothRelative, OnlineLipschitzSubgradient, OnlineFenchel and the shared conjugacy modules. Existing support_attained works for linear functionals. It lacks the absolute bound, dual norm laws and the prescribed-radius criterion."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLearning.GroupNorm.support_attained",
+      "BanditRL.OnlineLearning.GroupNorm.supportValue",
+      "BanditRL.OnlineLearning.GroupNorm.normLaw"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineConvex.dual_bounds",
+      "BanditRL.OnlineConvex.dual_norm_law",
+      "BanditRL.OnlineConvex.euclidean_dual",
+      "BanditRL.OnlineConvex.prescribed_radius",
+      "BanditRL.OnlineConvex.dualSize"
+    ],
+    "known_consumers": [
+      "Tests.OnlineDualSizeCanary.scalar_euclidean",
+      "Tests.OnlineDualSizeCanary.zero_direction",
+      "Tests.OnlineDualSizeCanary.singleton_radius",
+      "BanditRL.OnlineConvex.squared_norm_conjugate",
+      "BanditRL.OnlineConvex.norm_conjugate",
+      "BanditRL.OnlineConvex.radial_conjugate",
+      "BanditRL.OnlineConvex.dual_lipschitz"
+    ],
+    "planned_consumers": [
+      "Use the same dual norm for strong convexity and smoothness comparisons."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Pair the existing support functional with u, test both signs and rescale a maximizer. Normalize an arbitrary nonzero vector at zero slope when positive radius is required."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-dual-size",
+    "blind_decoder": "Independent neutral_o recovered the four dual norm laws, Euclidean identity, signed unit support and the radius criterion at all nonnegative radii, including the zero direction. Packet SHA256 values 1cc7b194cfb9b563663ac88a5e5c451bd799ba29a412688fe054da4446b536a7",
+    "source_reviewer": "Independent dual_source accepted G12 with explicit delta. A finite-dimensional signed supremum is attained. The norm laws are additional, and the radius alternative repairs the zero-dimensional gap in Lemma 4.20.",
+    "remaining_semantic_delta": "The exact radius criterion states the dimension condition suppressed in Lemma 4.20. Example 4.17 holds in dimension zero as well. The ambient inner product supplies the pairing. The independent real function p satisfies all four norm axioms. Signed support is the existing real supremum over its closed unit ball and is attained by finite-dimensional compactness."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "The vector pairing and the optimization domain belong to a single convex analysis model. No transfer to a distinct learning or observation model is claimed.",
+    "focus_targets": [
+      "BanditRL.OnlineConvex.dual_bounds",
+      "BanditRL.OnlineConvex.dual_norm_law",
+      "BanditRL.OnlineConvex.euclidean_dual",
+      "BanditRL.OnlineConvex.prescribed_radius"
+    ],
+    "visual_review": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: Attain a dual norm at a prescribed radius",
+    "banditrlwiki": "no-change-with-reason: the existing signed support and conjugate definitions are reused within the same model and the online learning book.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Example 4.17 holds in every finite dimension. Equality at radius a at least zero holds exactly when a is zero or the space is nontrivial. In a zero-dimensional space the unit ball still contains its maximizer.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineDualSize",
+      "python -B -m unittest tools.test_book_registry",
+      "Real line self-duality, zero functional at radius three and impossibility of unit radius on EuclideanSpace over Fin 0."
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineDualSize.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-dual-size:1cc7b194cfb9b563663ac88a5e5c451bd799ba29a412688fe054da4446b536a7"
+      ],
+      "expected_information_gain": "Establish the dual norm laws, Euclidean self-duality and the exact existence condition for a tight vector of each nonnegative radius.",
+      "shared_verified_context_digest": "1cc7b194cfb9b563663ac88a5e5c451bd799ba29a412688fe054da4446b536a7"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "If the dual size vanishes, substitute the vector u itself.",
+      "selection_reason": "Pair the existing support functional with u, test both signs and rescale a maximizer. Normalize an arbitrary nonzero vector at zero slope when positive radius is required."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 4,
+      "exposition_evidence": "Checked exact declarations and mathematical formulas at widths 390 and 1366. Verified selected teaching links independently. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Definition 4.15, Remark 4.16, Example 4.17 and Lemma 4.20",
+        "Boundary point argument for Lemma 4.20",
+        "Conjugate of a squared norm",
+        "Conjugate of a norm"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineConvex.dual_bounds",
+        "BanditRL.OnlineConvex.dual_norm_law",
+        "BanditRL.OnlineConvex.euclidean_dual",
+        "BanditRL.OnlineConvex.prescribed_radius"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

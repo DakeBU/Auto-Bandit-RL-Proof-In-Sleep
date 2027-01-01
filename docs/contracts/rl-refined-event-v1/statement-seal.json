@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "The event in the proof of Theorem 6.7 on printed page 84, printed p. 84 / PDF p. 96",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=96"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a finite model with positive horizon H and K episodes. A row consists of a date, state and action. Each fixed prefix of length at most K in a row contains independent successors drawn from the true law of that row.",
+    "Retain the original confidence level in the planner."
+  ],
+  "representation": [
+    "The probability bound controls the event on which each policy value gap is bounded. Averaging the complete adaptive run requires further work.",
+    "Use the two estimates on the same table."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.half_refined_log": {
+      "header": "theorem half_refined_log (S A H K : ℕ) (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    refinedLog S A H K (δ/2) ≤ 2 * refinedLog S A H K δ",
+      "sha256": "1f6c59901ce88999215619b3447f36458730394daf66527d580d28cda096d10b"
+    },
+    "BanditRLProof.RL.TabularExploration.split_remainder": {
+      "header": "theorem split_remainder (S A H K : ℕ) (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) (n : ℕ) :\n    rowCorrection H S (refinedLog S A H K (δ/2)) n ≤\n      tabularPenalty S H 10 (refinedLog S A H K δ) n",
+      "sha256": "53eaeb296e31932d55f9bf8b2e087c96c0f0792eedec666500bd59119368dfe9"
+    },
+    "BanditRLProof.RL.TabularExploration.refined_event": {
+      "header": "theorem refined_event {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n        ∀ k < K, ∀ π, greedyEpisode H K δ M x a k π →\n          envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ≤\n            Real.exp 1 * ∑ h ∈ range H, ∫ p, refinedPrice H K δ x a k h p\n              ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h",
+      "sha256": "fc729f02bdf1447c2fc2f8cae9996ef5f572f9fd9360c200aa097436fd7f1dcf"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/RefinedEvent.lean": "1128503ac4ceaf31fe7ba6c772dd82e31c0acdbe8d8d9d31ee24343bd054a9d3"
+  },
+  "blind_packet_sha256": "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5",
+  "packet_digests": [
+    "52f2034c769ede101c3a640ebcf4be052cb8d8aad450a4308aeb4d2277575cd5"
+  ],
+  "reviewed_statement": "theorem half_refined_log (S A H K : ℕ) (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) :\n    refinedLog S A H K (δ/2) ≤ 2 * refinedLog S A H K δ\n\ntheorem split_remainder (S A H K : ℕ) (δ : ℝ)\n    (hS : 0 < S) (hA : 0 < A) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1) (n : ℕ) :\n    rowCorrection H S (refinedLog S A H K (δ/2)) n ≤\n      tabularPenalty S H 10 (refinedLog S A H K δ) n\n\ntheorem refined_event {S A : ℕ} [NeZero A] (H K : ℕ) (δ : ℝ) (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℕ → Fin S × Fin A → ℕ → Ω → Fin S)\n    (hS : 0 < S) (hH : 0 < H) (hK : 0 < K) (hd : 0 < δ) (hu : δ < 1)\n    (hm : ∀ h < H, ∀ p i, i < K → Measurable (X h p i))\n    (hi : ∀ h < H, ∀ p n, 0 < n → n ≤ K → ProbabilityTheory.iIndepFun (fun i : Fin n => X h p i.val) μ)\n    (hp : ∀ h < H, ∀ p i, i < K → μ.map (X h p i) = M.P h p) :\n    ∃ E : Set Ω, MeasurableSet E ∧ 1 - δ ≤ μ.real E ∧\n      ∀ ω ∈ E, ∀ x a, readsRows H K (fun j u i => X j u i ω) x a →\n        ∀ k < K, ∀ π, greedyEpisode H K δ M x a k π →\n          envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ≤\n            Real.exp 1 * ∑ h ∈ range H, ∫ p, refinedPrice H K δ x a k h p\n              ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) π h",
+  "correspondence": "The cost stays finite at the first visit."
+}

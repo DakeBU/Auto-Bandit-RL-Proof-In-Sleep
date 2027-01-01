@@ -1,0 +1,65 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv:1912.13213v10",
+    "anchor": "Lemma 13.6, printed p. 213 / PDF p. 225. Appendix equation (A.1) and the upper bound of Theorem A.6, PDF pp. 303–304.",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=225"
+  },
+  "pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "base": "86f73bf23d835e6bd09d0d3cd79ea0f259e00a54",
+  "sha256_lf_no_terminal_newline": {
+    "context_and_definition": "8bc37b41101a90589c713069f636e155c142e136d3c1639fdd43a0c36e886cd3",
+    "lambertW_spec": "7dc3ff24b9f2d72ef6f8bcf67fcea0c9500584acd9ca12e5c004dce738c5456e",
+    "lambertW_le_log": "1282a91e53a77b0e56d98238e575afa9c641957941872e32e62054d968293ccb",
+    "exp_square_conjugate": "8b0b14373e60218dcbb353f6ea20941b0f2ccd9efcdfef095dbd16c905afa3c7"
+  },
+  "context_and_definition": "import BanditRLProof.OnlineFenchel\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\n\nopen scoped NNReal\nnamespace BanditRL.OnlineConvex\nnoncomputable section\n\ndef lambertW (x : ℝ≥0) : ℝ≥0 :=\n  sInf {w : ℝ≥0 | (w : ℝ) * Real.exp w = (x : ℝ)}",
+  "headers": [
+    "theorem lambertW_spec (x : ℝ≥0) :\n    (lambertW x : ℝ) * Real.exp (lambertW x) = (x : ℝ) ∧\n    ∀ w : ℝ≥0, (w : ℝ) * Real.exp w = (x : ℝ) → w = lambertW x",
+    "theorem lambertW_le_log (x : ℝ≥0) :\n    (lambertW x : ℝ) ≤ Real.log (1 + (x : ℝ))",
+    "theorem exp_square_conjugate (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) (y : ℝ) :\n    let w : ℝ := lambertW (α * y ^ 2 / β ^ 2).toNNReal\n    fenchelConjugate (fun x : ℝ => ((β * Real.exp (x ^ 2 / (2 * α)) : ℝ) : EReal)) y =\n      ((|y| * Real.sqrt (α * w) - β * Real.exp (w / 2) : ℝ) : EReal) ∧\n    |y| * Real.sqrt (α * w) - β * Real.exp (w / 2) ≤ |y| * Real.sqrt (α * w) - β ∧\n    |y| * Real.sqrt (α * w) - β ≤\n      |y| * Real.sqrt (α * Real.log (1 + α * y ^ 2 / β ^ 2)) - β ∧\n    |y| * Real.sqrt (α * Real.log (1 + α * y ^ 2 / β ^ 2)) - β ≤\n      |y| * Real.sqrt (2 * α * Real.log (1 + Real.sqrt α * |y| / β)) - β"
+  ],
+  "definition": "Nonnegative inverse given by the infimum of the solution set, proved a singleton by continuity and strict increase.",
+  "assumptions": [
+    {
+      "binder": "x",
+      "classification": "TYPING",
+      "meaning": "Nonnegative real input, including zero."
+    },
+    {
+      "binder": "w (uniqueness)",
+      "classification": "TYPING",
+      "meaning": "Any nonnegative solution of the same equation."
+    },
+    {
+      "binder": "α β",
+      "classification": "TYPING",
+      "meaning": "Real curvature and scale."
+    },
+    {
+      "binder": "hα",
+      "classification": "SOURCE",
+      "meaning": "Strictly positive curvature parameter α."
+    },
+    {
+      "binder": "hβ",
+      "classification": "SOURCE",
+      "meaning": "Strictly positive scale β."
+    },
+    {
+      "binder": "y",
+      "classification": "TYPING",
+      "meaning": "Every real comparator, including zero."
+    },
+    {
+      "binder": "w (local)",
+      "classification": "TYPING",
+      "meaning": "The nonnegative inverse at αy²/β². Real.toNNReal has no effect on the value under hα and hβ."
+    }
+  ],
+  "comparator": "The extended-real supremum over every real x of yx minus β exp(x²/(2α)). The equality embeds a finite real and all three inequalities compare reals.",
+  "source_delta": "Exact chain on all real comparators. The auxiliary inverse specification includes uniqueness. Only the upper bound in Theorem A.6 is used and proved. Its proof here uses the exponential tangent directly.",
+  "neutral_sha256": "8d8660ec18ffc5e0714a79206496e8138599a4779cdd7c632899cee5025799a3",
+  "proof_boundary": "No assumed optimizer, derivative identity, supplied inverse or exclusion of zero. No use of a quotient by W."
+}

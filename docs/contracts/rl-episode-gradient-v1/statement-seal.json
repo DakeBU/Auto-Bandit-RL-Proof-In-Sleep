@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Section 9.2, the bias of the finite episode, printed p. 114 / PDF p. 126",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=126"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use a finite state and action model with measurable singletons, a fixed initial distribution and fixed Markov dynamics. Rewards lie in the unit interval and the discount is nonnegative and below one. Each action probability of the stationary policy is differentiable at the chosen point in a real Hilbert parameter space. The action score is set to zero off support.",
+    "The finite model supplies the score bound for convergence. The explicit inequality can use any valid nonnegative bound."
+  ],
+  "representation": [
+    "The two-term bound is derived for a common cutoff with zero continuation. It leaves the source's shorter bias order unsettled.",
+    "The bias is a norm of a difference of means. The upper bound is pathwise before integration."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.episode_bias": {
+      "header": "theorem episode_bias {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ)\n    (M : ℝ) (hM : 0 ≤ M) (hw : ∀ x, ‖scoreVector π θ x‖ ≤ M) (T : ℕ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    ‖gradient (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ) θ -\n      ∫ ω, episodeVector r γ (scoreVector π θ) T ω ∂ν‖ ≤\n      γ ^ T * M / (1 - γ)^2 + (T:ℝ) * (γ ^ T * M / (1 - γ))",
+      "sha256": "67befea3a98adbf6cad6e32c8f53d7fc7ead084f5ec1b3b256d885a07a63c9e2"
+    },
+    "BanditRLProof.PolicyGradient.episode_gradient_limit": {
+      "header": "theorem episode_gradient_limit {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    Tendsto (fun T : ℕ => ∫ ω, episodeVector r γ (scoreVector π θ) T ω ∂ν) atTop\n      (𝓝 (gradient (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ) θ))",
+      "sha256": "8f1c7b0c5856b8db758aeb932fdae21a88a7b375e53cab9794c00e5de0329a11"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeGradient.lean": "12da31623056d3fccec4070847b8ba045a9f47161e27dc90670d987191faa7e0"
+  },
+  "blind_packet_sha256": "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e",
+  "packet_digests": [
+    "3fa737771d43a30c9a784d85730a0bb425d39043c83a8d82087badba04096c6e"
+  ],
+  "reviewed_statement": "theorem episode_bias {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ)\n    (M : ℝ) (hM : 0 ≤ M) (hw : ∀ x, ‖scoreVector π θ x‖ ≤ M) (T : ℕ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    ‖gradient (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ) θ -\n      ∫ ω, episodeVector r γ (scoreVector π θ) T ω ∂ν‖ ≤\n      γ ^ T * M / (1 - γ)^2 + (T:ℝ) * (γ ^ T * M / (1 - γ))\n\ntheorem episode_gradient_limit {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    {Θ : Type*} [NormedAddCommGroup Θ] [InnerProductSpace ℝ Θ] [CompleteSpace Θ]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (μ : Measure S) [IsProbabilityMeasure μ]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (π : Θ → Kernel S A) [∀ u, IsMarkovKernel (π u)] (θ : Θ)\n    (hd : ∀ x : S × A, DifferentiableAt ℝ (fun u => (π u x.1).real {x.2}) θ) :\n    let ν := paths (transition P (π θ)) (choose (π θ) ∘ₘ μ)\n    Tendsto (fun T : ℕ => ∫ ω, episodeVector r γ (scoreVector π θ) T ω ∂ν) atTop\n      (𝓝 (gradient (fun u => expected (transition P (π u)) (choose (π u) ∘ₘ μ) r γ) θ))",
+  "correspondence": "The result provides a bias upper bound and convergence of the mean. It does not prove finite-horizon unbiasedness or a matching rate."
+}

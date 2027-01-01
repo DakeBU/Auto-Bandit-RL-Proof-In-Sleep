@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Figure 10.1, payoff at the absorbing endpoint, printed p. 120 / PDF p. 132",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=132"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "At the absorbing state let q(a) be the current reward for action a. Write p for the probability of taking the first action there and V for the discounted value of this state.",
+    "Terminal reward recurs at every step after absorption."
+  ],
+  "representation": [
+    "A paid action and a paid state give the same terminal return when the first action has probability one. They can differ otherwise.",
+    "Index zero is the first of the four actions."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.chain_terminal_step": {
+      "header": "theorem chain_terminal_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] :\n    (1-γ) * stateValue P π (chainPayoff H q) γ (chainIndex H (H+1)) =\n      ∫ a, q a ∂(π (chainIndex H (H+1)))",
+      "sha256": "8cc734377ead3b6939361bd57d8bdb030ddc9ed7b4eebe465c11626e5276ca3f"
+    },
+    "BanditRLProof.PolicyGradient.chain_action_stream": {
+      "header": "theorem chain_action_stream (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] :\n    (1-γ) * stateValue P π (chainPayoff H (fun a => if a = 0 then 1 else 0)) γ\n      (chainIndex H (H+1)) = (π (chainIndex H (H+1))).real {0}",
+      "sha256": "06d9df216b90dae41b7746ad42184bd00f65306eaefb355765102c0c7ee5a3d5"
+    },
+    "BanditRLProof.PolicyGradient.chain_unit_stream": {
+      "header": "theorem chain_unit_stream (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] :\n    (1-γ) * stateValue P π (chainPayoff H (fun _ => 1)) γ (chainIndex H (H+1)) = 1",
+      "sha256": "55dafe1f3cb0944e0befd0ec438072cd58efe7dc2a29bf008baf6f5be32ab0e2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ChainEndpoint.lean": "24917a2a15ea511d1083ef460266a0d8398bfa1f9c06b6318a4cb20ad22ed665"
+  },
+  "blind_packet_sha256": "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b",
+  "packet_digests": [
+    "288bf6ae3c967e19e0dc4344829cb1f7d88e0f4f39845e973f35907fb9e4b38b"
+  ],
+  "reviewed_statement": "theorem chain_terminal_step (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (q : Fin 4 → ℝ) (hq : ∀ a, q a ∈ Set.Icc 0 1)\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] :\n    (1-γ) * stateValue P π (chainPayoff H q) γ (chainIndex H (H+1)) =\n      ∫ a, q a ∂(π (chainIndex H (H+1)))\n\ntheorem chain_action_stream (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] :\n    (1-γ) * stateValue P π (chainPayoff H (fun a => if a = 0 then 1 else 0)) γ\n      (chainIndex H (H+1)) = (π (chainIndex H (H+1))).real {0}\n\ntheorem chain_unit_stream (H : ℕ) (P : Kernel (Fin (H+2) × Fin 4) (Fin (H+2))) [IsMarkovKernel P]\n    (hP : ∀ x, P x = Measure.dirac (chainMove H x))\n    (γ : ℝ) (hg : 0 ≤ γ) (hl : γ < 1)\n    (π : Kernel (Fin (H+2)) (Fin 4)) [IsMarkovKernel π] :\n    (1-γ) * stateValue P π (chainPayoff H (fun _ => 1)) γ (chainIndex H (H+1)) = 1",
+  "correspondence": "The two normalized terminal formulas follow from the same general identity."
+}

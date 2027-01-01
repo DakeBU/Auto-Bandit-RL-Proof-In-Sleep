@@ -1,0 +1,111 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Corollary 7.6 with variable rates and the square-root schedule, printed p. 102 / PDF p. 114",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=114"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Finite-dimensional normed space, nonempty closed convex carrier V, positive modulus and a real strongly convex penalty with closed restricted sublevels. No support for the penalty is assumed.",
+    "Each actual loss is finite on V and admits a continuous linear support on V at every feasible point. No values outside V enter a comparison.",
+    "Positive horizon and positive rates on the actual dates. For the first inequality use any supporting feedback at the plays. For the second take positive scale and Lipschitz constant with Lipschitz values on V."
+  ],
+  "representation": [
+    "Use zero-based rounds and the shared extended-real choices. Center at the attained penalty minimum. Truncate the rate index to T minus one for the terminal objective.",
+    "Supply only T actual decisions. The final minimizer is derived and the last correction vanishes. General positive rates may increase if the full signed correction is retained.",
+    "For the prescribed schedule, quadratic growth at the current minimizer and the actual loss difference suffice. The Lipschitz hypothesis can be restricted to V."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.cuts_iff": {
+      "header": "theorem cuts_iff (hc : IsClosed V) :\n    (∀ r : ℝ, IsClosed {z | z ∈ V ∧ f z ≤ r}) ↔ LowerSemicontinuousOn f V",
+      "sha256": "dd96819b2dcd2079f89d811a535e447ead08cf4e8b7aaa87d65901beb827cbf9"
+    },
+    "BanditRL.OnlineLearning.Leader.radial_bound": {
+      "header": "theorem radial_bound (hm : 0 < μ) (hs : StrongConvexOn V μ f)\n    (hp : p ∈ V) (hx : IsMinOn f (V ∩ Metric.closedBall p 1) x)\n    (hz : z ∈ V) (hle : f z ≤ f p) :\n    ‖z-p‖ ≤ 1 + 2*(f p - f x)/μ",
+      "sha256": "9569477b24e8da524c666c1beb6ff7b998d2aea3399a768f336cf63fde7fe139"
+    },
+    "BanditRL.OnlineLearning.Leader.closed_minimum": {
+      "header": "theorem closed_minimum :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ),\n    penaltyLaw V ψ μ → ∃! p, p ∈ V ∧ IsMinOn ψ V p",
+      "sha256": "413556ad88ee48f1fc58dbd380f8feb1485b97c1f91e949c766814ffe8a1193d"
+    },
+    "BanditRL.OnlineLearning.Leader.supported_regular": {
+      "header": "theorem supported_regular (hv : Convex ℝ V)\n    (hs : ∀ x ∈ V, ∃ g : E →L[ℝ] ℝ, ∀ z ∈ V, f x + g (z-x) ≤ f z) :\n    ConvexOn ℝ V f ∧ LowerSemicontinuousOn f V",
+      "sha256": "821141bd75f340a6fbbbc2ea88dfc12c42b9c17e0a80d3e708f04d5888d29b99"
+    },
+    "BanditRL.OnlineLearning.Leader.penalty_add": {
+      "header": "theorem penalty_add (hf : penaltyLaw V f μ) (hc : ConvexOn ℝ V ψ)\n    (hl : LowerSemicontinuousOn ψ V) : penaltyLaw V (fun z => f z + ψ z) μ",
+      "sha256": "5743b735726a97bbd7397cf26377f458e231f02b2d211acce872b7abcbefd551"
+    },
+    "BanditRL.OnlineLearning.Leader.penalty_scale": {
+      "header": "theorem penalty_scale (h : penaltyLaw V ψ μ) (m : ℝ) {a : ℝ} (ha : 0 < a) :\n    penaltyLaw V (fun z => (ψ z - m) / a) (μ/a)",
+      "sha256": "84a4feba95c98379dde0e7496721e76b70fe1e85a7542588739024213e3fdc72"
+    },
+    "BanditRL.OnlineLearning.Leader.prefix_law": {
+      "header": "theorem prefix_law (hf : penaltyLaw V f μ) (hℓ : supportedLosses V ℓ T) (hi : i ≤ T) :\n    penaltyLaw V (fun z => f z + ∑ j ∈ range i, (ℓ j z).toReal) μ",
+      "sha256": "c6ab7ac2622d703178005a32b968f18379f9e0de7df58525dd4bc4de9c30a304"
+    },
+    "BanditRL.OnlineLearning.Leader.obj_on_set": {
+      "header": "theorem obj_on_set (φ : ℕ → E → ℝ) (hℓ : supportedLosses V ℓ T) (hi : i ≤ T)\n    (hz : z ∈ V) :\n    obj φ ℓ i z = ((φ i z + ∑ j ∈ range i, (ℓ j z).toReal : ℝ) : EReal)",
+      "sha256": "69efdccb04a052deec51f5e336a39f7f8482f333df4696ddbce3c0bea215c6f0"
+    },
+    "BanditRL.OnlineLearning.Leader.choices_iff_min": {
+      "header": "theorem choices_iff_min (φ : ℕ → E → ℝ) (hℓ : supportedLosses V ℓ T) (hi : i ≤ T) :\n    x ∈ choices V φ ℓ i ↔ x ∈ V ∧\n      IsMinOn (fun z => φ i z + ∑ j ∈ range i, (ℓ j z).toReal) V x",
+      "sha256": "09ad5f6098c352bdb7e28292315b5ff6a7727ba63b7abca316a5cf0e64ffc32e"
+    },
+    "BanditRL.OnlineLearning.Leader.choices_available": {
+      "header": "theorem choices_available :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal) (T : ℕ)\n    (η : ℕ → ℝ) (m : ℝ),\n    penaltyLaw V ψ μ → supportedLosses V ℓ T → 0 < T → (∀ i < T, 0 < η i) →\n    (∃ x, play V (scaledPenalty ψ m η T) ℓ x (T+1)) ∧\n    ∀ i ≤ T, ∃! z, z ∈ choices V (scaledPenalty ψ m η T) ℓ i",
+      "sha256": "f21f19f4d5c33e15d2fa92077f954301086a003b3012bc8a075cffb5e98d217c"
+    },
+    "BanditRL.OnlineLearning.Leader.play_restrict": {
+      "header": "theorem play_restrict {φ : ℕ → E → ℝ} {y : ℕ → E}\n    (hℓ : supportedLosses V ℓ T) (hy : play V φ ℓ y (T+1)) :\n    play V φ (fun i z => ((ℓ i z).toReal : EReal)) y (T+1)",
+      "sha256": "fb100ecfde64e876f9976fbe30c8d1ae09f3f43df286b8c722df68285df98702"
+    },
+    "BanditRL.OnlineLearning.Leader.aggregate": {
+      "header": "theorem aggregate [FiniteDimensional ℝ E] {x : ℕ → E} {u : E}\n    (h : penaltyLaw V ψ μ) (hℓ : supportedLosses V ℓ T) (hT : 0 < T)\n    (hη : ∀ i < T, 0 < η i) (hp : IsMinOn ψ V p)\n    (hx : play V (scaledPenalty ψ (ψ p) η T) ℓ x T) (hu : u ∈ V) (c : ℕ → ℝ)\n    (hs : ∀ i < T, ∀ z ∈ V, let φ := scaledPenalty ψ (ψ p) η T\n      (obj φ ℓ i (x i)).toReal - (obj φ ℓ (i+1) z).toReal + (ℓ i (x i)).toReal ≤\n        c i + (φ i z - φ (i+1) z)) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      (ψ u - ψ p) / η (T-1) + (∑ i ∈ range T, c i) +\n        ∑ i ∈ range (T-1), (1 / η i - 1 / η (i+1)) * (ψ (x (i+1)) - ψ p)",
+      "sha256": "4bbf4d59fe4b19ebd4a1f0293356b0d35c63341b335e664a76c42fc2bcde7ec7"
+    },
+    "BanditRL.OnlineLearning.Leader.scaled_law": {
+      "header": "theorem scaled_law (h : penaltyLaw V ψ μ) (hi : i < T) (hη : 0 < η i) (m : ℝ) :\n    penaltyLaw V (scaledPenalty ψ m η T i) (μ/η i)",
+      "sha256": "f6ba7f2f314fc73c8c890cb1dc1a79e779c73c71b307dadd23d66df76d999ca4"
+    },
+    "BanditRL.OnlineLearning.Leader.added_law": {
+      "header": "theorem added_law (h : penaltyLaw V ψ μ) (hℓ : supportedLosses V ℓ T)\n    (hi : i < T) (hη : 0 < η i) (m : ℝ) :\n    let φ := scaledPenalty ψ m η T\n    let F := fun z => obj φ ℓ i z + ℓ i z\n    (∀ z ∈ V, ((F z).toReal : EReal) = F z) ∧\n      StrongConvexOn V (μ/η i) (fun z => (F z).toReal)",
+      "sha256": "fe9431abfff7d78d23b754e36113126d38095eb117c243df12320148826f0a41"
+    },
+    "BanditRL.OnlineLearning.Leader.variable_regret": {
+      "header": "theorem variable_regret :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal) (T : ℕ)\n    (η : ℕ → ℝ) (p : E) (x : ℕ → E) (u : E) (g : ℕ → E →L[ℝ] ℝ),\n    penaltyLaw V ψ μ → supportedLosses V ℓ T → 0 < T → (∀ i < T, 0 < η i) →\n    p ∈ V → IsMinOn ψ V p → play V (scaledPenalty ψ (ψ p) η T) ℓ x T → u ∈ V →\n    (∀ i < T, ∀ z ∈ V, (ℓ i (x i)).toReal + g i (z-x i) ≤ (ℓ i z).toReal) →\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      (ψ u - ψ p) / η (T-1) + (∑ i ∈ range T, η i / (2*μ) * ‖g i‖^2) +\n        ∑ i ∈ range (T-1), (1 / η i - 1 / η (i+1)) * (ψ (x (i+1)) - ψ p)",
+      "sha256": "b097067967c2ea2b08aded9db59678e97f93866cbba83bfaaa4a7bc339ebfc51"
+    },
+    "BanditRL.OnlineLearning.Leader.rate_order": {
+      "header": "theorem rate_order (ha : 0 < α) (hm : 0 < μ) (hL : 0 < L) (i : ℕ) :\n    0 < rootRate α μ L i ∧ rootRate α μ L (i+1) ≤ rootRate α μ L i",
+      "sha256": "a0c1f1b4b7db9097746d27146948e9a1953e2471ef81fdbacedf560907cf73fc"
+    },
+    "BanditRL.OnlineLearning.Leader.rate_total": {
+      "header": "theorem rate_total (ha : 0 < α) (hm : 0 < μ) (hL : 0 < L) (T : ℕ) :\n    (∑ i ∈ range T, rootRate α μ L i / (2*μ) * L^2) ≤\n      α * L * Real.sqrt T / Real.sqrt μ",
+      "sha256": "80be1314035a8736d547d1abebc81d2b224157068669181e1e6f8fe3f4ee9e50"
+    },
+    "BanditRL.OnlineLearning.Leader.rate_last": {
+      "header": "theorem rate_last (ha : 0 < α) (hm : 0 < μ) (hL : 0 < L) (hT : 0 < T) (A : ℝ) :\n    A / rootRate α μ L (T-1) = (A/α) * L * Real.sqrt T / Real.sqrt μ",
+      "sha256": "3837db9f3da1cec2b5dc41c1e28fed0003a925f27c0521911413cb6467e6fe7f"
+    },
+    "BanditRL.OnlineLearning.Leader.lipschitz_cost": {
+      "header": "theorem lipschitz_cost {L : ℝ} (h : penaltyLaw V ψ μ) (hℓ : supportedLosses V ℓ T)\n    (hi : i < T) (hη : 0 < η i) (m : ℝ)\n    (hx : x ∈ choices V (scaledPenalty ψ m η T) ℓ i) (hz : z ∈ V)\n    (hl : |(ℓ i x).toReal - (ℓ i z).toReal| ≤ L * ‖x-z‖) :\n    let φ := scaledPenalty ψ m η T\n    (obj φ ℓ i x).toReal - (obj φ ℓ (i+1) z).toReal + (ℓ i x).toReal ≤\n      η i / (2*μ) * L^2 + (φ i z - φ (i+1) z)",
+      "sha256": "54a0bf7796c90b14511db81008b6e27f2543f220cb61ff423277e65653af7d01"
+    },
+    "BanditRL.OnlineLearning.Leader.root_regret": {
+      "header": "theorem root_regret :\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal) (T : ℕ)\n    (α L : ℝ) (p : E) (x : ℕ → E) (u : E),\n    penaltyLaw V ψ μ → supportedLosses V ℓ T → 0 < T → 0 < α → 0 < L →\n    p ∈ V → IsMinOn ψ V p → play V (scaledPenalty ψ (ψ p) (rootRate α μ L) T) ℓ x T →\n    u ∈ V → (∀ i < T, ∀ y ∈ V, ∀ z ∈ V, |(ℓ i y).toReal - (ℓ i z).toReal| ≤ L*‖y-z‖) →\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      ((ψ u - ψ p) / α + α) * L * Real.sqrt T / Real.sqrt μ",
+      "sha256": "0f693491358a545d7c3cda3444813a9b215d94b700780cb604b8c99f09993958"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineVariableLeader.lean": "02d6647075298a35f58322cffbfac1f08ca3c78cc154a89cdfafb99b3298f680"
+  },
+  "blind_packet_sha256": "70d4fdd092b912e565d7136cfbcf742cd9574dec0a21eb732ddacbf3890c7f18",
+  "packet_digests": [
+    "70d4fdd092b912e565d7136cfbcf742cd9574dec0a21eb732ddacbf3890c7f18"
+  ],
+  "reviewed_statement": "def penaltyLaw {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) : Prop :=\n  V.Nonempty ∧ IsClosed V ∧ 0 < μ ∧ StrongConvexOn V μ ψ ∧\n    ∀ r : ℝ, IsClosed {z | z ∈ V ∧ ψ z ≤ r}\n\ndef supportedLosses {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (V : Set E) (ℓ : ℕ → E → EReal) (T : ℕ) : Prop :=\n  ∀ i < T, ∀ x ∈ V, ((ℓ i x).toReal : EReal) = ℓ i x ∧\n    ∃ g : E →L[ℝ] ℝ, ∀ z ∈ V, (ℓ i x).toReal + g (z-x) ≤ (ℓ i z).toReal\n\ndef scaledPenalty {E : Type*} (ψ : E → ℝ) (m : ℝ) (η : ℕ → ℝ) (T i : ℕ) (z : E) : ℝ :=\n  (ψ z - m) / η (min i (T-1))\n\ndef rootRate (α μ L : ℝ) (i : ℕ) : ℝ :=\n  α * Real.sqrt μ / (L * Real.sqrt ((i:ℝ)+1))\n\ndef closedTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ),\n    penaltyLaw V ψ μ → ∃! p, p ∈ V ∧ IsMinOn ψ V p\n\ndef availableTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal) (T : ℕ)\n    (η : ℕ → ℝ) (m : ℝ),\n    penaltyLaw V ψ μ → supportedLosses V ℓ T → 0 < T → (∀ i < T, 0 < η i) →\n    (∃ x, play V (scaledPenalty ψ m η T) ℓ x (T+1)) ∧\n    ∀ i ≤ T, ∃! z, z ∈ choices V (scaledPenalty ψ m η T) ℓ i\n\ndef variableTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal) (T : ℕ)\n    (η : ℕ → ℝ) (p : E) (x : ℕ → E) (u : E) (g : ℕ → E →L[ℝ] ℝ),\n    penaltyLaw V ψ μ → supportedLosses V ℓ T → 0 < T → (∀ i < T, 0 < η i) →\n    p ∈ V → IsMinOn ψ V p → play V (scaledPenalty ψ (ψ p) η T) ℓ x T → u ∈ V →\n    (∀ i < T, ∀ z ∈ V, (ℓ i (x i)).toReal + g i (z-x i) ≤ (ℓ i z).toReal) →\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      (ψ u - ψ p) / η (T-1) + (∑ i ∈ range T, η i / (2*μ) * ‖g i‖^2) +\n        ∑ i ∈ range (T-1), (1 / η i - 1 / η (i+1)) * (ψ (x (i+1)) - ψ p)\n\ndef rootTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (V : Set E) (ψ : E → ℝ) (μ : ℝ) (ℓ : ℕ → E → EReal) (T : ℕ)\n    (α L : ℝ) (p : E) (x : ℕ → E) (u : E),\n    penaltyLaw V ψ μ → supportedLosses V ℓ T → 0 < T → 0 < α → 0 < L →\n    p ∈ V → IsMinOn ψ V p → play V (scaledPenalty ψ (ψ p) (rootRate α μ L) T) ℓ x T →\n    u ∈ V → (∀ i < T, ∀ y ∈ V, ∀ z ∈ V, |(ℓ i y).toReal - (ℓ i z).toReal| ≤ L*‖y-z‖) →\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      ((ψ u - ψ p) / α + α) * L * Real.sqrt T / Real.sqrt μ",
+  "correspondence": "Corollary 7.6 for positive rates and positive horizon. The full correction is retained without a monotonicity assumption. The square-root guarantee holds with Lipschitz values on V. General supplied schedules are evaluated pathwise and are not certified to be chosen before their respective losses."
+}

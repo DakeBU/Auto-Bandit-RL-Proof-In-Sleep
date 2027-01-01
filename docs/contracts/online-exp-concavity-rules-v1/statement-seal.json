@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Propositions 7.32 and 7.33 on printed pages 123 and 124, printed p. 124 / PDF p. 136",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=136"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A loss without negative infinity is exponentially concave on a convex set. The transformed weight may vanish.",
+    "The original weight is nonnegative and concave. The power with exponent between zero and one preserves order and is itself concave on the nonnegative axis."
+  ],
+  "representation": [
+    "The scale argument gives a decrease. Increasing the scale can destroy concavity even for a linear weight.",
+    "A smaller scale changes the graph of the weight. An affine change of variables transports the set where its concavity was established."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.ExpConcavity.exp_weight_power": {
+      "header": "theorem exp_weight_power {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (z : EReal) :\n    expWeight b z = expWeight a z ^ (b/a)",
+      "sha256": "c6e92a96cd918e8037bc32eb9ea9db436fed36a7ed67ae82391545a11f3534c1"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_smaller": {
+      "header": "theorem exp_concave_smaller {E : Type*} [AddCommGroup E] [Module ℝ E] {a b : ℝ} {V : Set E} {f : E → EReal}\n    (hf : IsExpConcaveOn V a f) (hb : 0 < b) (hba : b < a) : IsExpConcaveOn V b f",
+      "sha256": "40a1cc90a9129f93d547c20e4d76c59ecd621524314afb5c0b4a44d16315cf64"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_affine": {
+      "header": "theorem exp_concave_affine {E : Type*} {F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F] {a : ℝ} {V : Set F} {f : F → EReal}\n    (hf : IsExpConcaveOn V a f) (g : E →ᵃ[ℝ] F) : IsExpConcaveOn (g ⁻¹' V) a (f ∘ g)",
+      "sha256": "f6b97e924a029d526430282e0beaa462cae9898408fb422c857548a9cb41f45a"
+    },
+    "BanditRL.OnlineLearning.ExpConcavity.exp_concave_linear_shift": {
+      "header": "theorem exp_concave_linear_shift {E : Type*} {F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F] {a : ℝ} {V : Set F} {f : F → EReal}\n    (hf : IsExpConcaveOn V a f) (A : E →ₗ[ℝ] F) (u : F) :\n    IsExpConcaveOn {x | A x + u ∈ V} a (fun x => f (A x + u))",
+      "sha256": "dc160d5365f4b96d0f552f6f226d45d3faddafb152fb67813646804f98e40e3f"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineExpConcavityRules.lean": "a93b6218d27556fdb43dc873a6be671c1c69506518e84c08646c73e8869ccd23"
+  },
+  "blind_packet_sha256": "ff4605a7541c6397901f0e346b21f4ff7ed1a02042369fc442379f3a78505999",
+  "packet_digests": [
+    "ff4605a7541c6397901f0e346b21f4ff7ed1a02042369fc442379f3a78505999"
+  ],
+  "reviewed_statement": "theorem exp_weight_power {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (z : EReal) :\n    expWeight b z = expWeight a z ^ (b/a)\n\ntheorem exp_concave_smaller {E : Type*} [AddCommGroup E] [Module ℝ E] {a b : ℝ} {V : Set E} {f : E → EReal}\n    (hf : IsExpConcaveOn V a f) (hb : 0 < b) (hba : b < a) : IsExpConcaveOn V b f\n\ntheorem exp_concave_affine {E : Type*} {F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F] {a : ℝ} {V : Set F} {f : F → EReal}\n    (hf : IsExpConcaveOn V a f) (g : E →ᵃ[ℝ] F) : IsExpConcaveOn (g ⁻¹' V) a (f ∘ g)\n\ntheorem exp_concave_linear_shift {E : Type*} {F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F] {a : ℝ} {V : Set F} {f : F → EReal}\n    (hf : IsExpConcaveOn V a f) (A : E →ₗ[ℝ] F) (u : F) :\n    IsExpConcaveOn {x | A x + u ∈ V} a (fun x => f (A x + u))",
+  "correspondence": "The preimage may be empty, and a rectangular matrix need not be injective or surjective."
+}

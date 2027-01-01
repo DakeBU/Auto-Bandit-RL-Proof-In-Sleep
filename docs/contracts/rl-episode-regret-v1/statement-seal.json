@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Expected regret on printed page 74 and the comparison on page 80, printed p. 74 / PDF p. 86",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=86"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Expected regret adds the losses from choosing particular policies in place of an optimal one. The policy in each episode may depend on earlier outcomes. An equivalent way to compute the mean uses the total observed reward.",
+    "Keep the outer expectation on both expressions for regret."
+  ],
+  "representation": [
+    "The comparison theorem assumes the per-episode inequality. Proving that inequality for a particular exploration algorithm and establishing its sampling law are further steps.",
+    "Use all episode comparisons on one event of probability at least one minus δ. Bound expected regret by C times the expected total visit cost plus δKH."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.TabularExploration.episode_gap_range": {
+      "header": "theorem episode_gap_range {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (H : ℕ) (π : ℕ → Fin S → Fin A) :\n    envelope (atStage M H 0) s₀ -\n      RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ∈ Set.Icc 0 (H:ℝ)",
+      "sha256": "82aefe3d23e596c594d7b53338b18299ac1c59c2d8a7f6340659f19d087a7344"
+    },
+    "BanditRLProof.RL.TabularExploration.regret_reward_identity": {
+      "header": "theorem regret_reward_identity {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) :\n    expectedRegret μ M s₀ H K π =\n      ∫ ω, K * envelope (atStage M H 0) s₀ -\n        (∑ k ∈ range K, ∑ h ∈ range H, M.r h (x ω k h,a ω k h)) ∂μ",
+      "sha256": "05f70deb44f4dcd07f01d5dba60865ad1c985ccc68b1fcf8cb60b250fbf1f06b"
+    },
+    "BanditRLProof.RL.TabularExploration.expected_regret_range": {
+      "header": "theorem expected_regret_range {S A : ℕ} [NeZero A] {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (π : Ω → ℕ → ℕ → Fin S → Fin A) :\n    expectedRegret μ M s₀ H K π ∈ Set.Icc 0 ((K:ℝ)*H)",
+      "sha256": "0099fa8680a906fdb6d36ea1cf5930c33681a09ddd18a6a393cb193e66801e09"
+    },
+    "BanditRLProof.RL.TabularExploration.regret_by_visit_cost": {
+      "header": "theorem regret_by_visit_cost {S A : ℕ} [NeZero A] {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (C δ : ℝ) (hc : 0 ≤ C) (E : Set Ω) (he : MeasurableSet E) (hb : 1 - δ ≤ μ.real E)\n    (hcst : ∀ ω ∈ E, ∀ k < K,\n      envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H (π ω k) (fun _ => measurable_of_finite _) 0 s₀ ≤\n        C * (∑ h ∈ range H, ∫ p, 1 / Real.sqrt ((stageVisits (x ω) (a ω) h k p : ℝ) + 1)\n          ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h)) :\n    expectedRegret μ M s₀ H K π ≤ C * (2 * H * Real.sqrt ((S:ℝ)*A*K)) + δ * ((K:ℝ)*H)",
+      "sha256": "f3d8b13be83358a78e61906a92d399cbb7315937592f224a6358cd612d3e34dc"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/EpisodeRegret.lean": "33ef8b6af1042f4fbff221305097e5c5bd4cbf465d3dd0512835cb8effc344e4"
+  },
+  "blind_packet_sha256": "f13e3844221f8c275cde7a412434ad34715ccc1dd6fd0976c4b9af38c2d3989c",
+  "packet_digests": [
+    "f13e3844221f8c275cde7a412434ad34715ccc1dd6fd0976c4b9af38c2d3989c"
+  ],
+  "reviewed_statement": "theorem episode_gap_range {S A : ℕ} [NeZero A] (M : Model (Fin S) (Fin A)) (s₀ : Fin S)\n    (H : ℕ) (π : ℕ → Fin S → Fin A) :\n    envelope (atStage M H 0) s₀ -\n      RL.BellmanRank.returnAt M H π (fun _ => measurable_of_finite _) 0 s₀ ∈ Set.Icc 0 (H:ℝ)\n\ntheorem regret_reward_identity {S A : ℕ} {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π) :\n    expectedRegret μ M s₀ H K π =\n      ∫ ω, K * envelope (atStage M H 0) s₀ -\n        (∑ k ∈ range K, ∑ h ∈ range H, M.r h (x ω k h,a ω k h)) ∂μ\n\ntheorem expected_regret_range {S A : ℕ} [NeZero A] {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (π : Ω → ℕ → ℕ → Fin S → Fin A) :\n    expectedRegret μ M s₀ H K π ∈ Set.Icc 0 ((K:ℝ)*H)\n\ntheorem regret_by_visit_cost {S A : ℕ} [NeZero A] {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (M : Model (Fin S) (Fin A)) (s₀ : Fin S) (H K : ℕ)\n    (x : Ω → ℕ → ℕ → Fin S) (a : Ω → ℕ → ℕ → Fin A) (π : Ω → ℕ → ℕ → Fin S → Fin A)\n    (hr : followsModel μ M s₀ H K x a π)\n    (C δ : ℝ) (hc : 0 ≤ C) (E : Set Ω) (he : MeasurableSet E) (hb : 1 - δ ≤ μ.real E)\n    (hcst : ∀ ω ∈ E, ∀ k < K,\n      envelope (atStage M H 0) s₀ - RL.BellmanRank.returnAt M H (π ω k) (fun _ => measurable_of_finite _) 0 s₀ ≤\n        C * (∑ h ∈ range H, ∫ p, 1 / Real.sqrt ((stageVisits (x ω) (a ω) h k p : ℝ) + 1)\n          ∂RL.BellmanRank.pairLaw M (Measure.dirac s₀) (π ω k) h)) :\n    expectedRegret μ M s₀ H K π ≤ C * (2 * H * Real.sqrt ((S:ℝ)*A*K)) + δ * ((K:ℝ)*H)",
+  "correspondence": "Nonnegativity allows an unconditional cost average before applying the visit estimate."
+}

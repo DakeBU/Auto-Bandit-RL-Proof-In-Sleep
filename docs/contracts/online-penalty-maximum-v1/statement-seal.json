@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.8, the unique maximum, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Define f(x) = ax − x exp(x²/2) for real x and maximize it over x ≥ 0. For a ≥ 1 put w = W(a√e/2) and z = √(2w−1).",
+    "a is at least one."
+  ],
+  "representation": [
+    "The maximization domain is x ≥ 0 and the parameter range is a ≥ 1. The auxiliary gap estimate permits real z under its equation.",
+    "The threshold makes 2w positive."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.penalty_gap": {
+      "header": "theorem penalty_gap (a z x : ℝ) (hx : 0 ≤ x)\n    (h : (1+z^2)*Real.exp (z^2/2) = a) :\n    Real.exp (z^2/2) * ((x-z)^2*(x+2*z)/2) ≤\n      penaltyObjective a z - penaltyObjective a x",
+      "sha256": "9b8c079998abdca544b4193ec8ac6df392f7b7371f330798b2cd9442941c6c65"
+    },
+    "BanditRL.OnlineLower.penalty_argmax": {
+      "header": "theorem penalty_argmax (a : ℝ) (ha : 1 ≤ a) (x : ℝ) (hx : 0 ≤ x) :\n    penaltyObjective a x ≤ penaltyObjective a (Real.sqrt (2*penaltyLevel a-1))",
+      "sha256": "152229b648c1408181310b3d1732db9d4e11450bf7b6df8ec3c4b82eecb6ab98"
+    },
+    "BanditRL.OnlineLower.penalty_unique": {
+      "header": "theorem penalty_unique (a : ℝ) (ha : 1 ≤ a) (x : ℝ) (hx : 0 ≤ x) :\n    penaltyObjective a x = penaltyObjective a (Real.sqrt (2*penaltyLevel a-1)) ↔\n      x = Real.sqrt (2*penaltyLevel a-1)",
+      "sha256": "a60ec10bd1843a4405c520e4f1673d87dea7a4d9a3c319f826b76189d19c9a69"
+    },
+    "BanditRL.OnlineLower.penalty_max_value": {
+      "header": "theorem penalty_max_value (a : ℝ) (ha : 1 ≤ a) :\n    penaltyObjective a (Real.sqrt (2*penaltyLevel a-1)) =\n      a * Real.sqrt (2*penaltyLevel a-1) * (1 - 1/(2*penaltyLevel a))",
+      "sha256": "dc3bb79b2f18041a09f6ea4c281fc171dd240e777d80e71c85615c5595006f8d"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlinePenaltyMaximum.lean": "7511c160ffcbe932e68f387c32d9ab39decdb42b076102c62836ce56b5582857"
+  },
+  "blind_packet_sha256": "7b0f3f69d7555c5f5f123d174fb27d8cc1356b302958cf66080bc7765becb2ee",
+  "packet_digests": [
+    "7b0f3f69d7555c5f5f123d174fb27d8cc1356b302958cf66080bc7765becb2ee"
+  ],
+  "reviewed_statement": "theorem penalty_gap (a z x : ℝ) (hx : 0 ≤ x)\n    (h : (1+z^2)*Real.exp (z^2/2) = a) :\n    Real.exp (z^2/2) * ((x-z)^2*(x+2*z)/2) ≤\n      penaltyObjective a z - penaltyObjective a x\n\ntheorem penalty_argmax (a : ℝ) (ha : 1 ≤ a) (x : ℝ) (hx : 0 ≤ x) :\n    penaltyObjective a x ≤ penaltyObjective a (Real.sqrt (2*penaltyLevel a-1))\n\ntheorem penalty_unique (a : ℝ) (ha : 1 ≤ a) (x : ℝ) (hx : 0 ≤ x) :\n    penaltyObjective a x = penaltyObjective a (Real.sqrt (2*penaltyLevel a-1)) ↔\n      x = Real.sqrt (2*penaltyLevel a-1)\n\ntheorem penalty_max_value (a : ℝ) (ha : 1 ≤ a) :\n    penaltyObjective a (Real.sqrt (2*penaltyLevel a-1)) =\n      a * Real.sqrt (2*penaltyLevel a-1) * (1 - 1/(2*penaltyLevel a))",
+  "correspondence": "This scalar maximization is the step on printed page 58 that selects the continuous target. Integer rounding is handled separately."
+}

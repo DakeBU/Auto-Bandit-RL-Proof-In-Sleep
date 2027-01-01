@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "The model comparison below Algorithm 7.5, printed page 120, printed p. 120 / PDF p. 132",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=132"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "A proper loss is finite on a convex set V. It has a stated modulus for the ambient norm. The chosen functional supports the loss globally at the played point.",
+    "Global support is required at the actual play."
+  ],
+  "representation": [
+    "The comparison works in a normed space. A squared norm can have flat segments, so the Euclidean curvature conclusion has its own hypothesis.",
+    "A continuous functional evaluates a displacement without choosing coordinates."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLearning.Leader.quad_gap": {
+      "header": "theorem quad_gap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {f : E → EReal} {m : ℝ} (hc : normCurvature (fun z => ‖z‖) f V m)\n    {p u : E} (hp : p ∈ V) (hu : u ∈ V) (L : E →L[ℝ] ℝ)\n    (hs : ∀ z, f p + (L (z-p) : EReal) ≤ f z) :\n    (f p).toReal - (f u).toReal ≤ L (p-u) - m / 2 * ‖p-u‖^2",
+      "sha256": "3011678c46b485cda001826978db483e561ebad3b45106ada3380e5651e296ae"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_transfer": {
+      "header": "theorem quad_transfer {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ψ : ℕ → E → ℝ} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ}\n    {x : ℕ → E} {g : ℕ → E →L[ℝ] ℝ} {T : ℕ} (ht : quadTrace V ψ ℓ μ x g T)\n    (hc : ∀ i < T, normCurvature (fun z => ‖z‖) (ℓ i) V (μ i))\n    {u : E} (hu : u ∈ V) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      comparatorRegret (fun i z => (quadLoss μ x g i z).toReal) x u T",
+      "sha256": "b954ec7124a25cb26f898dbb691f78d94547e60b9de79d297f86f27c6e10af25"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_chord": {
+      "header": "theorem quad_chord {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {V : Set E} (hv : Convex ℝ V) (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (hm : 0 ≤ μ i) :\n    normCurvature (fun z => ‖z‖) (quadLoss μ x g i) V (μ i)",
+      "sha256": "fc1fb18e520e6092c4188f3016c8b1bc40065d0b39189c0e11589b01238c3979"
+    },
+    "BanditRL.OnlineLearning.Leader.quad_tangent": {
+      "header": "theorem quad_tangent {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (z u : E) :\n    (quadLoss μ x g i u).toReal =\n      (quadLoss μ x g i z).toReal +\n        (g i + μ i • InnerProductSpace.toDual ℝ E (z-x i)) (u-z) + μ i / 2 * ‖u-z‖^2",
+      "sha256": "6cd215e70f071e1f3f333d9186d2f213c8c95781fd2030ea704191f1b8e7f0c0"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineQuadraticTransfer.lean": "4d2cc6ee986d260dbd7916a0fa702fdbbbea4ba03f9df8af5fb7380d9af0e7ab"
+  },
+  "blind_packet_sha256": "0678d8650449ce7a29e09ce6977227ae5a60f740b319626cedd51e23ed9fb80e",
+  "packet_digests": [
+    "0678d8650449ce7a29e09ce6977227ae5a60f740b319626cedd51e23ed9fb80e"
+  ],
+  "reviewed_statement": "theorem quad_gap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {f : E → EReal} {m : ℝ} (hc : normCurvature (fun z => ‖z‖) f V m)\n    {p u : E} (hp : p ∈ V) (hu : u ∈ V) (L : E →L[ℝ] ℝ)\n    (hs : ∀ z, f p + (L (z-p) : EReal) ≤ f z) :\n    (f p).toReal - (f u).toReal ≤ L (p-u) - m / 2 * ‖p-u‖^2\n\ntheorem quad_transfer {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {V : Set E} {ψ : ℕ → E → ℝ} {ℓ : ℕ → E → EReal} {μ : ℕ → ℝ}\n    {x : ℕ → E} {g : ℕ → E →L[ℝ] ℝ} {T : ℕ} (ht : quadTrace V ψ ℓ μ x g T)\n    (hc : ∀ i < T, normCurvature (fun z => ‖z‖) (ℓ i) V (μ i))\n    {u : E} (hu : u ∈ V) :\n    comparatorRegret (fun i z => (ℓ i z).toReal) x u T ≤\n      comparatorRegret (fun i z => (quadLoss μ x g i z).toReal) x u T\n\ntheorem quad_chord {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {V : Set E} (hv : Convex ℝ V) (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (hm : 0 ≤ μ i) :\n    normCurvature (fun z => ‖z‖) (quadLoss μ x g i) V (μ i)\n\ntheorem quad_tangent {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (μ : ℕ → ℝ) (x : ℕ → E) (g : ℕ → E →L[ℝ] ℝ) (i : ℕ) (z u : E) :\n    (quadLoss μ x g i u).toReal =\n      (quadLoss μ x g i z).toReal +\n        (g i + μ i • InnerProductSpace.toDual ℝ E (z-x i)) (u-z) + μ i / 2 * ‖u-z‖^2",
+  "correspondence": "No inner product is needed to transfer regret."
+}

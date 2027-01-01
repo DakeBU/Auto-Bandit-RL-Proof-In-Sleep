@@ -1,0 +1,174 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-QUARTIC-MARGIN-20261228",
+  "route": "online-learning/chapter-5/quartic-margin",
+  "frontier_cell": "online-quartic-margin",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 5.5, proof of the scalar comparison, printed p. 55 / PDF p. 67",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=67"
+  },
+  "target": "Prove nonnegativity on the entire closed right half of the probability interval.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineQuarticMargin.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineBinomial.quartic_margin_convex",
+    "BanditRL.OnlineBinomial.quartic_margin_concave",
+    "BanditRL.OnlineBinomial.quartic_margin_nonneg"
+  ],
+  "source_assumptions": [
+    "The gap M is the quartic polynomial minus the fair Bernoulli divergence. The cut r lies between one half and one.",
+    "The cut belongs to both closed intervals."
+  ],
+  "representation": [
+    "The argument up to this point only treats nonnegative offsets. Negative offsets require reflection.",
+    "Only interior points need derivative estimates."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Use the existing Bernoulli divergence with reference one half, Mathlib binary entropy, a curvature test and the strict numerical upper bound on log two."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineBinomial.quartic_turn_spec",
+      "BanditRL.OnlineBinomial.quartic_slope_deriv"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineBinomial.quartic_margin_convex",
+      "BanditRL.OnlineBinomial.quartic_margin_concave",
+      "BanditRL.OnlineBinomial.quartic_margin_nonneg"
+    ],
+    "known_consumers": [
+      "Tests.OnlineQuarticMarginCanary.increasing_slope",
+      "Tests.OnlineQuarticMarginCanary.decreasing_slope",
+      "Tests.OnlineQuarticMarginCanary.endpoint_margin",
+      "Tests.OnlineQuarticMarginCanary.edge_nonnegative"
+    ],
+    "planned_consumers": [
+      "Reflect the upper estimate to the left half."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Keep the supporting line and chord arguments separate."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-quartic-margin",
+    "blind_decoder": "Independent reader neutral_n recovered the total entropy identity, the two interior derivatives, the closed intervals and the exact real scaling of the exponent. Packet SHA256 values 2ba5f008203d68cc764d900d151f4e417ce2d836b7860f08407dc86fa96595c8",
+    "source_reviewer": "Independent reviewer dual_source checked the addresses, derivative and cutoff, the endpoint test against 3.09 and all three exponential examples.",
+    "remaining_semantic_delta": "The argument up to this point only treats nonnegative offsets. Negative offsets require reflection. Only interior points need derivative estimates."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A fourth-order estimate must include the extreme bias. A purely local approximation loses control near a deterministic coin.",
+    "focus_targets": [
+      "BanditRL.OnlineBinomial.quartic_margin_convex",
+      "BanditRL.OnlineBinomial.quartic_margin_concave",
+      "BanditRL.OnlineBinomial.quartic_margin_nonneg"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: How can a tangent and a chord keep the error above zero?",
+    "banditrlwiki": "no-change-with-reason: With natural logarithms, the divergence of Bernoulli(1/2+x) from the fair coin is at most 2x²+(31/10)x⁴ for every real offset with absolute value at most one half. Substituting q/n gives the second exponential estimate. This comparison alone does not choose a betting path.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "Both curvature arguments are library derivations.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineQuarticMargin",
+      "python -B -m unittest tools.test_book_registry",
+      "Which part of the argument allows the slope to become unbounded at the endpoint?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineQuarticMargin.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-quartic-margin:2ba5f008203d68cc764d900d151f4e417ce2d836b7860f08407dc86fa96595c8"
+      ],
+      "expected_information_gain": "Prove nonnegativity on the entire closed right half of the probability interval.",
+      "shared_verified_context_digest": "2ba5f008203d68cc764d900d151f4e417ce2d836b7860f08407dc86fa96595c8"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "The quadratic factor is nonnegative.",
+      "selection_reason": "Keep the supporting line and chord arguments separate."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 3,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 5.5, proof of the scalar comparison",
+        "First and second wealth estimates"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineBinomial.quartic_margin_convex",
+        "BanditRL.OnlineBinomial.quartic_margin_concave",
+        "BanditRL.OnlineBinomial.quartic_margin_nonneg"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

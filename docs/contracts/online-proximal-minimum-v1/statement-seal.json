@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Equation (7.8) on printed page 119, printed p. 119 / PDF p. 131",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=131"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Take a proper closed convex loss on a finite dimensional real inner product space and a positive step. Its finite domain may be a thin set. The center may have no finite loss, and boundary points can lack subgradients. One support in the relative interior suffices to start the existence proof.",
+    "Once a minimizer is given, the growth and support arguments work without finite dimension or closedness."
+  ],
+  "representation": [
+    "For the indicator of the open positive ray at center zero the infimum is zero and is never attained. Any positive candidate improves when halved.",
+    "The growth estimate uses the same half as the movement cost."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.prox_contact": {
+      "header": "theorem prox_contact {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    ∃ p ∈ effectiveDomain f, ∃ g : E →L[ℝ] ℝ, ∀ z ∈ effectiveDomain f,\n      proxCost f η v p + (g (z-p) : EReal) ≤ proxCost f η v z",
+      "sha256": "26eef818f7b4f5048d2c7af301bf259ada3eb1a7caeaee0cd0c87e5abf26515d"
+    },
+    "BanditRL.OnlineConvex.prox_attained": {
+      "header": "theorem prox_attained {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    ∃! p, ∀ z, proxCost f η v p ≤ proxCost f η v z",
+      "sha256": "cc16d8d919fe3984b668ded0e2c47c379231e5c323bce9a83107d3cbaa17d855"
+    },
+    "BanditRL.OnlineConvex.prox_growth": {
+      "header": "theorem prox_growth {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (hf : SourceProper f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E)\n    (p : E) (hm : ∀ z, proxCost f η v p ≤ proxCost f η v z) :\n    p ∈ effectiveDomain f ∧ ∀ z ∈ effectiveDomain f,\n      η * (f p).toReal + ‖p-v‖^2 / 2 + ‖z-p‖^2 / 2 ≤ η * (f z).toReal + ‖z-v‖^2 / 2",
+      "sha256": "e518b1d959908992aaaa4bc8259afedb8453da62b7d15a7d895c99d484b9cdc6"
+    },
+    "BanditRL.OnlineConvex.prox_optimality": {
+      "header": "theorem prox_optimality {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (hf : SourceProper f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (p : E) :\n    (∀ z, proxCost f η v p ≤ proxCost f η v z) ↔ η⁻¹ • (v-p) ∈ SourceSubdifferential f p",
+      "sha256": "044376952de0e6b2550c54594d22dbced4fdcd8ba77da69ab1e111fdce7104f9"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineProximalMinimum.lean": "3c57871ba36fc6ad40cedec2cddf406994db0e1786ac521c710b91a1f6e47113"
+  },
+  "blind_packet_sha256": "a99a4265dad8d9c88bd012df494fb170b89ba42b5261ad28438f304b5ddc93c9",
+  "packet_digests": [
+    "a99a4265dad8d9c88bd012df494fb170b89ba42b5261ad28438f304b5ddc93c9"
+  ],
+  "reviewed_statement": "theorem prox_contact {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    ∃ p ∈ effectiveDomain f, ∃ g : E →L[ℝ] ℝ, ∀ z ∈ effectiveDomain f,\n      proxCost f η v p + (g (z-p) : EReal) ≤ proxCost f η v z\n\ntheorem prox_attained {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f : E → EReal) (hf : SourceProper f)\n    (hc : SourceClosed f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) :\n    ∃! p, ∀ z, proxCost f η v p ≤ proxCost f η v z\n\ntheorem prox_growth {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (hf : SourceProper f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E)\n    (p : E) (hm : ∀ z, proxCost f η v p ≤ proxCost f η v z) :\n    p ∈ effectiveDomain f ∧ ∀ z ∈ effectiveDomain f,\n      η * (f p).toReal + ‖p-v‖^2 / 2 + ‖z-p‖^2 / 2 ≤ η * (f z).toReal + ‖z-v‖^2 / 2\n\ntheorem prox_optimality {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    (f : E → EReal) (hf : SourceProper f) (hv : IsConvexExtended f) {η : ℝ} (hη : 0 < η) (v : E) (p : E) :\n    (∀ z, proxCost f η v p ≤ proxCost f η v z) ↔ η⁻¹ • (v-p) ∈ SourceSubdifferential f p",
+  "correspondence": "The relative interior can be nonempty even for a single feasible point."
+}

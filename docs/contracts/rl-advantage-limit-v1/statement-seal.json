@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Pointwise limits in the proof of Theorem 10.3, printed p. 121 / PDF p. 133",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=133"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A finite discounted Markov decision process with stationary policies, a common transition kernel, unit-interval rewards and a discount from zero up to but excluding one.",
+    "Only the first statement assumes monotonicity."
+  ],
+  "representation": [
+    "These limits do not give convergence of logits or a sign for the limiting advantage.",
+    "Use a sequence of stationary kernels with the same transition law."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.state_limit": {
+      "header": "theorem state_limit {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : ℕ → Kernel S A) [∀ t, IsMarkovKernel (π t)]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (hm : ∀ s, Monotone (fun t => stateValue P (π t) r γ s)) :\n    ∃ v : S → ℝ, ∀ s, Tendsto (fun t => stateValue P (π t) r γ s) atTop (𝓝 (v s))",
+      "sha256": "da11fd3214e74af9e2c3caf09623cd924abfaedab2118c4f708af8371197fabd"
+    },
+    "BanditRLProof.PolicyGradient.advantage_limit": {
+      "header": "theorem advantage_limit {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : ℕ → Kernel S A) [∀ t, IsMarkovKernel (π t)]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (v : S → ℝ) (hv : ∀ s, Tendsto (fun t => stateValue P (π t) r γ s) atTop (𝓝 (v s))) (x : S × A) :\n    Tendsto (fun t => advantage P r γ (π t) x) atTop\n      (𝓝 (r x + γ * (∫ s, v s ∂P x) - v x.1))",
+      "sha256": "6aa2314a47ac0b3130010665c665c7dbb8004e109778acf380bfcb5843d10782"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/AdvantageLimit.lean": "e08e67cc929f34a35ff6791ddceaf3008bbeeeab2a48af85f204be11c6c83745"
+  },
+  "blind_packet_sha256": "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047",
+  "packet_digests": [
+    "604c160bc52b9c6de7c52480cf0721396e5093a2932cefd0ef6c5975c74cb047"
+  ],
+  "reviewed_statement": "theorem state_limit {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : ℕ → Kernel S A) [∀ t, IsMarkovKernel (π t)]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (hm : ∀ s, Monotone (fun t => stateValue P (π t) r γ s)) :\n    ∃ v : S → ℝ, ∀ s, Tendsto (fun t => stateValue P (π t) r γ s) atTop (𝓝 (v s))\n\ntheorem advantage_limit {S A : Type*} [MeasurableSpace S] [MeasurableSpace A]\n    [Fintype S] [Fintype A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P] (π : ℕ → Kernel S A) [∀ t, IsMarkovKernel (π t)]\n    (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (v : S → ℝ) (hv : ∀ s, Tendsto (fun t => stateValue P (π t) r γ s) atTop (𝓝 (v s))) (x : S × A) :\n    Tendsto (fun t => advantage P r γ (π t) x) atTop\n      (𝓝 (r x + γ * (∫ s, v s ∂P x) - v x.1))",
+  "correspondence": "Convergence follows for the values and then advantages."
+}

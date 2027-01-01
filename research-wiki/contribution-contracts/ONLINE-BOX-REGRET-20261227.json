@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "id": "ONLINE-BOX-REGRET-20261227",
+  "route": "online-learning/chapter-4/box-regret",
+  "frontier_cell": "online-box-regret",
+  "source_facing": true,
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Theorem 4.32, printed p. 47 / PDF p. 59",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=59"
+  },
+  "target": "Obtain the displayed sum bound for every legal feedback trace and every feasible comparator.",
+  "affected_files": [
+    "BanditRLProof.lean",
+    "BanditRLProof/OnlineBoxRegret.lean",
+    "website/content/books.json",
+    "website/content/chapters.json",
+    "website/content/highlights.json",
+    "website/content/readings.json"
+  ],
+  "declarations": [
+    "BanditRL.OnlineAdaGrad.box_loss_comparison",
+    "BanditRL.OnlineAdaGrad.source_theorem4_32"
+  ],
+  "source_assumptions": [
+    "The losses are proper extended-real convex functions with a global support at every feasible point in the box. The feedback at each round is any such support at the actual decision. The comparator is feasible.",
+    "The source convexity condition is retained alongside global supporting inequalities."
+  ],
+  "representation": [
+    "The theorem concerns a fixed comparison point in the same box. It gives no stochastic convergence guarantee by itself.",
+    "Real conversion is used only for finite values in the regret comparison."
+  ],
+  "reuse_plan": {
+    "classification": "adapt",
+    "decision": "adapt_existing",
+    "searched_existing": [
+      "Reuse the support policy and the canonical current-loss choice. Use projected scalar OSD with the existing variational characterization and Theorem 4.14. The support comparison uses the earlier linearization result at the actual comparator."
+    ],
+    "reused_declarations": [
+      "BanditRL.OnlineLinearization.support_gap",
+      "BanditRL.OnlineAdaGrad.box_linear_regret"
+    ],
+    "new_shared_declarations": [
+      "BanditRL.OnlineAdaGrad.box_loss_comparison",
+      "BanditRL.OnlineAdaGrad.source_theorem4_32"
+    ],
+    "known_consumers": [
+      "Tests.OnlineBoxRegretCanary.linear_legal",
+      "Tests.OnlineBoxRegretCanary.linear_convex",
+      "Tests.OnlineBoxRegretCanary.explicit_linear_rate",
+      "Tests.OnlineBoxRegretCanary.canonical_rate"
+    ],
+    "planned_consumers": [
+      "Compare the decision sequence under a change of feedback units."
+    ],
+    "no_duplicate_wrapper": true,
+    "decision_reason": "Allow every legal feedback sequence and retain the source loss assumptions."
+  },
+  "reader_contract": {
+    "source_anchor_visible": true,
+    "natural_language_formula_proof": true,
+    "hidden_assumptions_visible": true,
+    "source_vs_lean_delta_visible": true,
+    "lean_folded": true,
+    "dependencies_visible": true,
+    "remaining_boundary_visible": true
+  },
+  "semantic_roundtrip": {
+    "required": true,
+    "status": "accepted",
+    "verdict": "accepted-with-explicit-delta",
+    "formalizer": "Codex formalizer for online-box-regret",
+    "blind_decoder": "Independent neutral_o reconstructed time zero, current-inclusive energies, inactive axes, strict-past decisions, the history-dependent selector, legal realized traces and the two scaling properties. Packet SHA256 values 4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e",
+    "source_reviewer": "Independent repair_source checked pp. 40 and 45–48. The scalar schedule uses the improvement below (4.4) in Theorem 4.14. Degenerate intervals, zero energy and empty horizons are allowed. Scaling factors are fixed across time.",
+    "remaining_semantic_delta": "The theorem concerns a fixed comparison point in the same box. It gives no stochastic convergence guarantee by itself. Real conversion is used only for finite values in the regret comparison."
+  },
+  "graph_contribution": {
+    "lean_graph": "integration-node",
+    "overview_graph": "updated",
+    "functor_hypergraph": "none-found-with-reason",
+    "functor_reason": "A box update has one rate and one clipping decision per axis. The proof must connect these exact decisions to scalar projected descent without imposing a common rate or replacing the observed supports.",
+    "focus_targets": [
+      "BanditRL.OnlineAdaGrad.box_loss_comparison",
+      "BanditRL.OnlineAdaGrad.source_theorem4_32"
+    ],
+    "visual_review": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt.",
+    "edge_semantics": "formal-solid; overlays-dashed"
+  },
+  "progress_updates": {
+    "teaching_route": "updated: From supporting slopes to the losses actually paid",
+    "banditrlwiki": "no-change-with-reason: Theorem 4.32 applies to all legal subgradient choices on the actual clipped path. The sharper rate in Theorem 4.14 supplies the square root of two. Scale invariance holds for positive per-axis factors fixed over time.",
+    "results_ledger": "no-change-with-reason: separate book teaching route and declaration registry.",
+    "roadmap": "no-change-with-reason: the two books still have open chapters.",
+    "website_surfaces": [
+      "website/content/books.json",
+      "website/content/chapters.json",
+      "website/content/highlights.json",
+      "website/content/readings.json"
+    ]
+  },
+  "truth_boundary": "The proof needs no model of how a legal support was selected.",
+  "verification": {
+    "focused_checks": [
+      "lake build Tests.OnlineBoxRegret",
+      "python -B -m unittest tools.test_book_registry",
+      "Which conditions justify treating both losses as real numbers?"
+    ],
+    "bandit_check": "pending",
+    "site_build": "pending",
+    "site_check": "pending",
+    "independent_review": "Independent AI reconstruction and source checks cover semantics. Lean checks the proofs.",
+    "test_paths": [
+      "Tests/OnlineBoxRegret.lean",
+      "Tests.lean",
+      "tools/test_book_registry.py"
+    ]
+  },
+  "contributor": {
+    "name": "Ji Cheng with Codex assistance",
+    "role": "Local development with independent AI interface reviews."
+  },
+  "learning_contract": {
+    "control_plane_math_authority": false,
+    "process_memory_checked": true,
+    "process_memory_ids": [
+      "ABRL-PM-ATOMIC-SOURCE-ASSUMPTIONS"
+    ],
+    "failure_class": "NONE",
+    "salvage": {
+      "required": false,
+      "status": "not-applicable",
+      "reason": "The independently reviewed interface was proved in full.",
+      "promoted_fragments": [],
+      "discarded_fragments": []
+    },
+    "parallelism": {
+      "decision": "serial",
+      "direction_fingerprints": [
+        "online-box-regret:4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+      ],
+      "expected_information_gain": "Obtain the displayed sum bound for every legal feedback trace and every feasible comparator.",
+      "shared_verified_context_digest": "4b6c694711a42827479b4d307b6c0dc45b4b2fc57628fe4db89a55216faa847e"
+    },
+    "cross_route_blind_spot_audit": {
+      "required": false,
+      "status": "not-applicable",
+      "evidence": "One proof route with independent source review.",
+      "canonical_route": "Use the actual selected subgradient and a finite witness to properness.",
+      "selection_reason": "Allow every legal feedback sequence and retain the source loss assumptions."
+    },
+    "reader_backpressure": {
+      "purification_status": "pending",
+      "exposition_seal_status": "pending",
+      "reader_debt_delta": 2,
+      "exposition_evidence": "Check all exact declarations, formulas and selected teaching links at widths 390 and 1366. Record results in the joint validation receipt. Human reader calibration remains open.",
+      "source_expansion_nodes": [
+        "Theorem 4.32",
+        "The algorithm and linear comparison",
+        "The scalar adaptive guarantee"
+      ],
+      "lean_expansion_nodes": [
+        "BanditRL.OnlineAdaGrad.box_loss_comparison",
+        "BanditRL.OnlineAdaGrad.source_theorem4_32"
+      ],
+      "assumptions_preserved": true,
+      "boundary_preserved": true
+    }
+  }
+}

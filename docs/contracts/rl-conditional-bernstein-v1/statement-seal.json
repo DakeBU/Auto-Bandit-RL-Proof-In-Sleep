@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Correction to Lemma A.7, conditional Bernstein estimate, printed p. 190 / PDF p. 202",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=202"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "A real variable X is measurable in the ambient space, integrable and bounded in magnitude by b almost surely. Its conditional mean given the past G vanishes. The parameter t is nonnegative with tb below three.",
+    "Ambient-measurable variable with an almost sure absolute bound.",
+    "Integrable bounded X with conditional mean zero."
+  ],
+  "representation": [
+    "These statements support the deterministic-cap correction. They are valid on arbitrary probability spaces.",
+    "Specify the ambient sigma-algebra explicitly for X. The past can be strictly smaller."
+  ],
+  "signatures": {
+    "BanditRLProof.RL.ScalarConcentration.conditional_square": {
+      "header": "theorem conditional_square {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] {m : MeasurableSpace Ω} (hm : m ≤ mΩ)\n    (X : Ω → ℝ) (b : ℝ) (hx : Measurable[mΩ] X) (ha : ∀ᵐ w ∂P, |X w| ≤ b) :\n    ∀ᵐ w ∂P, P[fun a => X a ^ 2 | m] w ∈ Icc 0 (b^2)",
+      "sha256": "a2397d00d57c8acacc2f30058c92e401b215d1bdcfe2af0f924e952bef2d5a4a"
+    },
+    "BanditRLProof.RL.ScalarConcentration.conditional_bernstein": {
+      "header": "theorem conditional_bernstein :\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (m : MeasurableSpace Ω), m ≤ mΩ →\n    ∀ (X : Ω → ℝ) (b t : ℝ), Measurable[mΩ] X → Integrable X P →\n    (∀ᵐ w ∂P, |X w| ≤ b) → P[X | m] =ᵐ[P] (fun _ => 0) →\n    0 ≤ b → 0 ≤ t → t*b < 3 →\n    let V := P[fun w => X w ^ 2 | m]\n    let c := t^2/(2*(1-t*b/3))\n    (∀ᵐ w ∂P, V w ∈ Icc 0 (b^2)) ∧\n      P[fun w => Real.exp (t*X w) | m] ≤ᵐ[P] (fun w => 1+c*V w)",
+      "sha256": "9af7a15019f979ce61879ff50de8146ed42e0e2f009c2b4752c4b3d321dc1c6b"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/ConditionalBernstein.lean": "5d2daef966dd385b05374e0f9f8833332d2313755659c2af10163290444d0320"
+  },
+  "blind_packet_sha256": "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8",
+  "packet_digests": [
+    "4ba89051f527306aa8b2e3ffb0f62fe64e42bde321deb8f09b39b10cc9b216f8"
+  ],
+  "reviewed_statement": "def conditionalTarget : Prop :=\n  ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (m : MeasurableSpace Ω), m ≤ mΩ →\n    ∀ (X : Ω → ℝ) (b t : ℝ), Measurable[mΩ] X → Integrable X P →\n    (∀ᵐ w ∂P, |X w| ≤ b) → P[X | m] =ᵐ[P] (fun _ => 0) →\n    0 ≤ b → 0 ≤ t → t*b < 3 →\n    let V := P[fun w => X w ^ 2 | m]\n    let c := t^2/(2*(1-t*b/3))\n    (∀ᵐ w ∂P, V w ∈ Icc 0 (b^2)) ∧\n      P[fun w => Real.exp (t*X w) | m] ≤ᵐ[P] (fun w => 1+c*V w)",
+  "correspondence": "An auxiliary estimate for the correction, including zero tilt and nonnegative b."
+}

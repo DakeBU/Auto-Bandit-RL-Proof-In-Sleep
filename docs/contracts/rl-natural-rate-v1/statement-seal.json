@@ -1,0 +1,37 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 10.8, global convergence for natural policy gradient, printed p. 127 / PDF p. 139",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=139"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Use finite state and nonempty action sets, rewards in the unit interval and discount γ from zero inclusive to one exclusive. Train and evaluate from any probability law ρ. Apply T exact updates from zero logits, with the same positive rate η.",
+    "Rewards in the unit interval yield the stated discount constant."
+  ],
+  "representation": [
+    "This statement bounds the return averaged over ρ. Other initial laws may give different returns for the trained policy.",
+    "A single stationary policy attains the full optimal function."
+  ],
+  "signatures": {
+    "BanditRLProof.PolicyGradient.natural_comparator_rate": {
+      "header": "theorem natural_comparator_rate {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (T : ℕ) (hT : 1 ≤ T) :\n    primalCost ρ (stateValue P π r γ) - logitReturn P ρ γ r (naturalIterate P ρ γ r η T) ≤\n      Real.log (Fintype.card A : ℝ) / (η * T) + 1 / ((1-γ)^2 * T)",
+      "sha256": "6aa92205714c598da91e6a31c9e23371c490f8d078b080d389441cf7676a50ca"
+    },
+    "BanditRLProof.PolicyGradient.theorem_10_8": {
+      "header": "theorem theorem_10_8 {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (T : ℕ) (hT : 1 ≤ T) :\n    primalCost ρ (topV P r γ) - Real.log (Fintype.card A : ℝ) / (η * T) - 1 / ((1-γ)^2 * T) ≤\n      logitReturn P ρ γ r (naturalIterate P ρ γ r η T)",
+      "sha256": "18f8ca940475abe36865074d88221327a071f8e3bf1c614c41b8277e248295ca"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/NaturalRate.lean": "f899ba3fa2eb5a3bbfab31da316f4b366e01e86a39d659406245131feb54fdef"
+  },
+  "blind_packet_sha256": "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8",
+  "packet_digests": [
+    "9f84365c7b3fb5adda3f5caa60e721eb26332916dd02e980d204ce1a4f5769d8"
+  ],
+  "reviewed_statement": "theorem natural_comparator_rate {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (π : Kernel S A) [IsMarkovKernel π]\n    (T : ℕ) (hT : 1 ≤ T) :\n    primalCost ρ (stateValue P π r γ) - logitReturn P ρ γ r (naturalIterate P ρ γ r η T) ≤\n      Real.log (Fintype.card A : ℝ) / (η * T) + 1 / ((1-γ)^2 * T)\n\ntheorem theorem_10_8 {S A : Type*} [Fintype S] [Fintype A] [Nonempty A]\n    [MeasurableSpace S] [MeasurableSpace A] [MeasurableSingletonClass S] [MeasurableSingletonClass A]\n    (P : Kernel (S × A) S) [IsMarkovKernel P]\n    (ρ : Measure S) [IsProbabilityMeasure ρ] (γ : ℝ) (hγ : 0 ≤ γ) (hlt : γ < 1)\n    (r : S × A → ℝ) (hr : ∀ x, r x ∈ Set.Icc 0 1)\n    (η : ℝ) (hη : 0 < η) (T : ℕ) (hT : 1 ≤ T) :\n    primalCost ρ (topV P r γ) - Real.log (Fintype.card A : ℝ) / (η * T) - 1 / ((1-γ)^2 * T) ≤\n      logitReturn P ρ γ r (naturalIterate P ρ γ r η T)",
+  "correspondence": "This is the numbered theorem with the step evaluated from the training law."
+}

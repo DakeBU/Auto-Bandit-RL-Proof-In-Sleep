@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Remark 5.9, independent scalar analysis of a change of normalization, printed p. 58 / PDF p. 70",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=70"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "For U, L positive and 0 < K₁ ≤ εₙ ≤ K₂ write Dₙ = UL√(n ln n), Xₙ = UL√n/(5εₙ) and Eₙ = UL√(n ln Xₙ). Use ordinary ratios on the tail where n > 1 and Xₙ > 1.",
+    "Use uniform positive lower and finite upper bounds on the budget, and assume convergence after dividing Hₙ by Dₙ."
+  ],
+  "representation": [
+    "The finite identity in Lean uses total real operations. For ordinary normalization the domain check matters.",
+    "The sequence Hₙ and the limit c can have either sign or be zero."
+  ],
+  "signatures": {
+    "BanditRL.OnlineLower.comparison_quotient": {
+      "header": "theorem comparison_quotient (n : ℕ) (hn : 1 < n) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) :\n    comparisonScale n U L ε / (U*L*Real.sqrt (n*Real.log n)) =\n      Real.sqrt ((2*Real.log (Real.sqrt n*U*L/(5*ε))/Real.log n)/2)",
+      "sha256": "84f922429f4613b0868120f675ef19bd3f31490a76b3b21cc40e505663811dc3"
+    },
+    "BanditRL.OnlineLower.comparison_limit": {
+      "header": "theorem comparison_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => comparisonScale n U L (ε n) / (U*L*Real.sqrt (n*Real.log n)))\n      atTop (𝓝 (Real.sqrt (1/2)))",
+      "sha256": "b41f213dbe4825094cac0be54a390170b08aadabb3243ae9a59f99097ba5c2f8"
+    },
+    "BanditRL.OnlineLower.rescale_comparison": {
+      "header": "theorem rescale_comparison (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂)\n    (F : ℕ → ℝ) (c : ℝ)\n    (h : Tendsto (fun n : ℕ => F n / (U*L*Real.sqrt (n*Real.log n))) atTop (𝓝 c)) :\n    Tendsto (fun n : ℕ => F n / comparisonScale n U L (ε n)) atTop (𝓝 (c*Real.sqrt 2))",
+      "sha256": "ac2ee785e06f240b836657b9d98f2fda63945d9917c45b375845793a29c671e5"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineComparisonScale.lean": "b7c21db8f62d04c1185d3964af83f12860e391a83e5ae3eb12c6edeb0132b29d"
+  },
+  "blind_packet_sha256": "73180ecd3303d87c8499882555aa9dc7e745c9ab4948362067b50a3da0dfab4d",
+  "packet_digests": [
+    "73180ecd3303d87c8499882555aa9dc7e745c9ab4948362067b50a3da0dfab4d"
+  ],
+  "reviewed_statement": "theorem comparison_quotient (n : ℕ) (hn : 1 < n) (U L ε : ℝ) (hU : 0 < U) (hL : 0 < L) :\n    comparisonScale n U L ε / (U*L*Real.sqrt (n*Real.log n)) =\n      Real.sqrt ((2*Real.log (Real.sqrt n*U*L/(5*ε))/Real.log n)/2)\n\ntheorem comparison_limit (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂) :\n    Tendsto (fun n : ℕ => comparisonScale n U L (ε n) / (U*L*Real.sqrt (n*Real.log n)))\n      atTop (𝓝 (Real.sqrt (1/2)))\n\ntheorem rescale_comparison (U L : ℝ) (hU : 0 < U) (hL : 0 < L) (ε : ℕ → ℝ)\n    (K₁ K₂ : ℝ) (h₁ : 0 < K₁) (hb : ∀ n, K₁ ≤ ε n ∧ ε n ≤ K₂)\n    (F : ℕ → ℝ) (c : ℝ)\n    (h : Tendsto (fun n : ℕ => F n / (U*L*Real.sqrt (n*Real.log n))) atTop (𝓝 c)) :\n    Tendsto (fun n : ℕ => F n / comparisonScale n U L (ε n)) atTop (𝓝 (c*Real.sqrt 2))",
+  "correspondence": "The scale changes the coefficient while the numerator stays fixed."
+}

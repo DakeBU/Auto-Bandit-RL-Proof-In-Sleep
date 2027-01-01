@@ -1,0 +1,70 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Appendix B, Lemmas B.2 and B.3, including the scope of the greedy claim, printed p. 203 / PDF p. 215",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=215"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Finite-dimensional unit directions with absolute cross correlations at most a positive radius no greater than one sixth.",
+    "Legal nonterminal histories have distinct actions and length below the horizon. Only the repaired lower bound and greedy claim require the distinguished action to be absent."
+  ],
+  "representation": [
+    "The newest action is at the head of the list. The feature recursion processes the older tail first. The terminal state is none.",
+    "The candidate uses the existing linear regression table. Competitors are bounded pointwise, including the case of no competitor.",
+    "The explicit pair meets the local vector assumptions. It makes no claim about an asymptotic packing."
+  ],
+  "signatures": {
+    "BanditRLProof.LinearTree.decay_pos": {
+      "header": "theorem decay_pos {ρ : ℝ} (hρ : 0 < ρ) (t : ℕ) : 0 < decay ρ t",
+      "sha256": "4e4324348d0b748249c8c6fa848753034198aaabe4aef2f752dccedc67fd3fd8"
+    },
+    "BanditRLProof.LinearTree.decay_step": {
+      "header": "theorem decay_step (ρ : ℝ) (t : ℕ) : decay ρ (t+1) = 3 * ρ * decay ρ t",
+      "sha256": "96533ab558b04ad7e25f97234006ca360d37a425354659210628d10f6798ff18"
+    },
+    "BanditRLProof.LinearTree.fresh_carry": {
+      "header": "theorem fresh_carry {A : Type*} [DecidableEq A] {d : ℕ} {ρ : ℝ} {v : A → Fin d → ℝ}\n    (hv : separated ρ v) (s : List A) (b : A) (hb : s.head? ≠ some b) :\n    |v b ⬝ᵥ carryVec ρ v s| ≤ decay ρ s.length / 2",
+      "sha256": "85334880f00a9aa601ec48ad72297ea70b41c97ae4efed99a2ed634b13b71792"
+    },
+    "BanditRLProof.LinearTree.fresh_bound": {
+      "header": "theorem fresh_bound :\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (a b : A),\n      s.length < H → s.Nodup → a ∉ s → b ∉ a :: s →\n      |v b ⬝ᵥ treeFeature ρ v (some s,a)| ≤ decay ρ (s.length+1) / 2",
+      "sha256": "de8f81cc027f5d333b0719a06be00baa02c1ff52b740b9d109f643f17ca5cd25"
+    },
+    "BanditRLProof.LinearTree.competitor_abs": {
+      "header": "theorem competitor_abs {A : Type*} [DecidableEq A] {d : ℕ} {ρ : ℝ} {v : A → Fin d → ℝ}\n    (hv : separated ρ v) (s : List A) (k a : A) (h : a ≠ k) :\n    |treeScore ρ v k (some s,a)| ≤ decay ρ (s.length+1) / 2",
+      "sha256": "9e89a834d215c9c533974eaff724c9b3813043bbac77413456994866930ce0d5"
+    },
+    "BanditRLProof.LinearTree.competitor_upper": {
+      "header": "theorem competitor_upper {A : Type*} [DecidableEq A] {d : ℕ} {ρ : ℝ} {v : A → Fin d → ℝ}\n    (hv : separated ρ v) (s : List A) (k a : A) (h : a ≠ k) :\n    treeScore ρ v k (some s,a) ≤ decay ρ s.length / 4",
+      "sha256": "9532af1da387c4cd6029a30b8ea951eca7ccd3809b566c04899d81a9663e3d2b"
+    },
+    "BanditRLProof.LinearTree.special_score": {
+      "header": "theorem special_score {A : Type*} [DecidableEq A] {d : ℕ} {ρ : ℝ} {v : A → Fin d → ℝ}\n    (hv : separated ρ v) (s : List A) (k : A) (hk : k ∉ s) :\n    treeScore ρ v k (some s,k) = v k ⬝ᵥ carryVec ρ v s + decay ρ s.length",
+      "sha256": "04b994e5920cb428cb0e7269331db87f93476517a95d19ba38d86a04dbafe04c"
+    },
+    "BanditRLProof.LinearTree.greedy_margins": {
+      "header": "theorem greedy_margins :\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (k : A),\n      s.length < H → s.Nodup → k ∉ s →\n      let q := treeScore ρ v k\n      decay ρ s.length / 2 ≤ q (some s,k) ∧\n      (∀ a, a ≠ k → q (some s,a) ≤ decay ρ s.length / 4) ∧\n      ∀ a, a ≠ k → q (some s,a) < q (some s,k)",
+      "sha256": "9d51118be77a6fd28009dc236303006591aecc669a61fb0d7cefe6c1c8fe74db"
+    },
+    "BanditRLProof.LinearTree.test_separated": {
+      "header": "theorem test_separated : separated (1/6) testPair",
+      "sha256": "3ca4e65e107d5f3954bbb969b09f7ec28e721d41b5650b56cb658ce1d1c4f25d"
+    },
+    "BanditRLProof.LinearTree.score_failure": {
+      "header": "theorem score_failure :\n  let s : List (Fin 2) := [0]\n  let q := treeScore (1/6) testPair 0\n  separated (1/6) testPair ∧ s.Nodup ∧ s.length < 3 ∧\n    q (some s,0) = 0 ∧ q (some s,0) < decay (1/6) s.length / 2 ∧\n    q (some s,1) = 1/9 ∧ q (some s,0) < q (some s,1)",
+      "sha256": "b3a1205181f7c55514c6f1db90e0ebed7e856ac5abcd171972b5bbf61557f0cb"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/LinearTree.lean": "f3ed3cf2013150eafd89573bea44f8fc3f9d630dde6808cd250dddb4128e06e8"
+  },
+  "blind_packet_sha256": "5f33d3d8344c9dea6e339f40a64ebbf1e85916a4cedb84162915548fac70ad52",
+  "packet_digests": [
+    "5f33d3d8344c9dea6e339f40a64ebbf1e85916a4cedb84162915548fac70ad52"
+  ],
+  "reviewed_statement": "def decay (ρ : ℝ) (h : ℕ) : ℝ := (3 * ρ)^h\n\ndef separated {A : Type*} {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ) : Prop :=\n  0 < ρ ∧ ρ ≤ 1/6 ∧ (∀ a, v a ⬝ᵥ v a = 1) ∧\n    ∀ a b, a ≠ b → |v a ⬝ᵥ v b| ≤ ρ\n\ndef carryVec {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ) :\n    List A → Fin d → ℝ\n  | [] => 0\n  | a :: s => if a ∈ s then 0 else\n      (v a ⬝ᵥ carryVec ρ v s + decay ρ s.length) • v a\n\ndef treeFeature {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (z : Option (List A) × A) : Fin d → ℝ :=\n  match z.1 with\n  | none => 0\n  | some s => carryVec ρ v (z.2 :: s)\n\ndef treeScore {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ)\n    (k : A) := table (treeFeature ρ v) (v k)\n\ndef testPair (a : Fin 2) : Fin 2 → ℝ :=\n  if a = 0 then ![1,0] else ![1/6, Real.sqrt 35 / 6]\n\ndef freshTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (a b : A),\n      s.length < H → s.Nodup → a ∉ s → b ∉ a :: s →\n      |v b ⬝ᵥ treeFeature ρ v (some s,a)| ≤ decay ρ (s.length+1) / 2\n\ndef marginsTarget : Prop :=\n  ∀ {A : Type*} [DecidableEq A] {d : ℕ} (ρ : ℝ) (v : A → Fin d → ℝ),\n    separated ρ v → ∀ (H : ℕ) (s : List A) (k : A),\n      s.length < H → s.Nodup → k ∉ s →\n      let q := treeScore ρ v k\n      decay ρ s.length / 2 ≤ q (some s,k) ∧\n      (∀ a, a ≠ k → q (some s,a) ≤ decay ρ s.length / 4) ∧\n      ∀ a, a ≠ k → q (some s,a) < q (some s,k)\n\ndef failureTarget : Prop :=\n  let s : List (Fin 2) := [0]\n  let q := treeScore (1/6) testPair 0\n  separated (1/6) testPair ∧ s.Nodup ∧ s.length < 3 ∧\n    q (some s,0) = 0 ∧ q (some s,0) < decay (1/6) s.length / 2 ∧\n    q (some s,1) = 1/9 ∧ q (some s,0) < q (some s,1)",
+  "correspondence": "Lemma B.2 and the competitor estimate hold. The lower bound and greediness in B.3 fail on the full printed state set. Excluding histories containing the distinguished action recovers both."
+}

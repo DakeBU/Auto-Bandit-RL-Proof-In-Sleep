@@ -1,0 +1,38 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+    "version": "arXiv 1912.13213v10",
+    "anchor": "Definitions 6.3 and 6.4, strict chords and the order of Bregman arguments, printed p. 63 / PDF p. 75",
+    "url": "https://arxiv.org/pdf/1912.13213v10#page=75"
+  },
+  "source_pdf_sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+  "source_assumptions": [
+    "Use a real function on a convex set X. In Definition 6.4 the generator is strictly convex on X and differentiable on its nonempty interior. The first point belongs to X and the base is interior.",
+    "A convex set and a real function.",
+    "Strict convexity on X and a derivative at y."
+  ],
+  "representation": [
+    "The comparison point can be on the boundary. The argument requires an actual derivative at the base and no derivative at the comparison point.",
+    "Use StrictConvexOn with the existing divergence on an ambient extension. The pointwise theorem permits boundary bases where the ambient derivative exists."
+  ],
+  "signatures": {
+    "BanditRL.OnlineConvex.chord_iff": {
+      "header": "theorem chord_iff {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E} (hX : Convex ℝ X)\n    (ψ : E → ℝ) :\n    StrictConvexOn ℝ X ψ ↔ ∀ x ∈ X, ∀ y ∈ X, x ≠ y → ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) < a * ψ x + (1-a) * ψ y",
+      "sha256": "d78363ef0d47bfb32f36a9ada8afd894335041651c4bb7b34cbff0e826338e5e"
+    },
+    "BanditRL.OnlineConvex.strict_tangent": {
+      "header": "theorem strict_tangent :\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (X : Set E) (ψ : E → ℝ), Convex ℝ X →\n    (StrictConvexOn ℝ X ψ ↔ ∀ x ∈ X, ∀ y ∈ X, x ≠ y → ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) < a * ψ x + (1-a) * ψ y) ∧\n    (StrictConvexOn ℝ X ψ → ∀ x ∈ X, ∀ y ∈ X, DifferentiableAt ℝ ψ y →\n      divergence ψ x y = ψ x - ψ y - inner ℝ (gradient ψ y) (x-y) ∧\n      0 ≤ divergence ψ x y ∧ (divergence ψ x y = 0 ↔ x = y) ∧\n      (x ≠ y → ψ y + inner ℝ (gradient ψ y) (x-y) < ψ x))",
+      "sha256": "a8b45f3b0bd83f211255e84078fb35db4b86ed3c5c83525a1a34e15e44c4a33a"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/OnlineStrictChord.lean": "1608eda5345be6f5665fcf25c32345b85e755bc51dc48a6f59798868a49cbca0"
+  },
+  "blind_packet_sha256": "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca",
+  "packet_digests": [
+    "9138271bda63b40f3de9ab4fca3a6c80fc91a421ee708655ebf914bf8f1e8eca"
+  ],
+  "reviewed_statement": "def strictChordTarget : Prop :=\n  ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (X : Set E) (ψ : E → ℝ), Convex ℝ X →\n    (StrictConvexOn ℝ X ψ ↔ ∀ x ∈ X, ∀ y ∈ X, x ≠ y → ∀ a : ℝ, 0 < a → a < 1 →\n      ψ (a • x + (1-a) • y) < a * ψ x + (1-a) * ψ y) ∧\n    (StrictConvexOn ℝ X ψ → ∀ x ∈ X, ∀ y ∈ X, DifferentiableAt ℝ ψ y →\n      divergence ψ x y = ψ x - ψ y - inner ℝ (gradient ψ y) (x-y) ∧\n      0 ≤ divergence ψ x y ∧ (divergence ψ x y = 0 ↔ x = y) ∧\n      (x ≠ y → ψ y + inner ℝ (gradient ψ y) (x-y) < ψ x))",
+  "correspondence": "Strict chord equivalence and strict support in the stated ambient derivative setting. Specialize to the original interior when using the restricted generator."
+}

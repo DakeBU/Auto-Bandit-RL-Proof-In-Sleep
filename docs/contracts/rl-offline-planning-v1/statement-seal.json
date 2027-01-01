@@ -1,0 +1,84 @@
+{
+  "source": {
+    "kind": "book",
+    "title": "Reinforcement Learning: Theory and Algorithms",
+    "version": "Working draft, June 27, 2026",
+    "anchor": "Theorem 3.5, offline least squares value iteration, printed p. 43 / PDF p. 55",
+    "url": "https://rltheorybook.github.io/rltheorybook_ABJKS.pdf#page=55"
+  },
+  "source_pdf_sha256": "0841cd0234a93f523ca06c5c6d211fe071d6742d2768764347a7541f76ad09f0",
+  "source_assumptions": [
+    "Fixed inputs may differ by date. At each date the empirical covariance dominates the reference divided by kappa, where kappa is at least one. The reference is positive definite with leverage bounded by the positive feature dimension.",
+    "Independent successors within and across dates conditional on these fixed inputs. This interpretation is stronger than within-date independence alone.",
+    "For policy optimization use a positive horizon, finite nonempty actions, measurable features, bounded deterministic rewards and linear optimal backups. Accuracy and failure probability are in the open unit interval."
+  ],
+  "representation": [
+    "The schedule is fixed and sampled in reverse order by independent batches. A constant schedule recovers the sampling law used in the generative construction.",
+    "The residual lemma uses abstract continuations preserving intervals containing zero. The planning theorem specializes to the finite maximum.",
+    "The source sample threshold has horizon power six. A separate sufficient threshold has power four. The total number of samples is the horizon times the per-date count."
+  ],
+  "signatures": {
+    "BanditRLProof.FixedRegression.repeated_design": {
+      "header": "theorem repeated_design (x : Fin n → S × A) (seed : S) (k : ℕ) :\n    dataLaw M H (fun _ => x) seed k = batchLaw M H x seed k",
+      "sha256": "efd7bb7cf90c15a99c8c810b656a7ebd9beda928c7635b76b7b4f41683fd495c"
+    },
+    "BanditRLProof.FixedRegression.offline_step": {
+      "header": "theorem offline_step (ω : ℕ → Fin n → S) {h : ℕ} (hh : h < H) :\n    offlineAt M H φ a V ω h = regStep φ (M.r h) (a h)\n      (V (h+1) (offlineAt M H φ a V ω (h+1))) (ω h)",
+      "sha256": "a66bc45b7b7d79d341da1c4eee063a9cdab27d8c864a33fb5fc104afee4bd160"
+    },
+    "BanditRLProof.FixedRegression.offline_adapted": {
+      "header": "theorem offline_adapted (hc : compatible M H φ V) (i : ℕ) (hi : i ≤ H) :\n    Measurable (fun ω => offlineAt M H φ a V ω i) ∧\n    ∀ h < i, ∀ (ω : ℕ → Fin n → S) (y : Fin n → S),\n      offlineAt M H φ a V (Function.update ω h y) i = offlineAt M H φ a V ω i",
+      "sha256": "526d712a08f6f20c551e3ae44c7eeb1f1d7f51f3b5efd1df31d92aa806232d62"
+    },
+    "BanditRLProof.FixedRegression.measurable_reliable": {
+      "header": "theorem measurable_reliable (hc : compatible M H φ V) (hn : 0 < n)\n    (hg : ∀ h < H, IsUnit (moment (φ ∘ a h))) (η : ℝ) (k : ℕ) :\n    MeasurableSet (reliable M H φ a V η k)",
+      "sha256": "52c8d739d040a9c409ceb8730b793ec98887ccdf4369be165ebf7c6737d404d7"
+    },
+    "BanditRLProof.FixedRegression.offline_radius": {
+      "header": "theorem offline_radius {H d n : ℕ} [NeZero d] {κ ε δ : ℝ}\n    (hH : 0 < H) (hk : 1 ≤ κ) (he : 0 < ε) (hd : 0 < δ) (hd' : δ < 1)\n    (hn : 32 * κ * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n) :\n    0 < n ∧ κ * (d:ℝ) * (if H=1 then 0 else (H:ℝ))^2 *\n      (Real.sqrt d + Real.sqrt (2 * Real.log (1/(δ/H))))^2 / n ≤ (ε / (2*H))^2",
+      "sha256": "0ffd494638322443b31dbd6ddca3bac74d6e6057fb96ecf2b591d5215db2845d"
+    },
+    "BanditRLProof.FixedRegression.offline_residual": {
+      "header": "theorem offline_residual {ω : ℕ → Fin n → S} {η : ℝ} (he : 0 ≤ η)\n    {k : ℕ} (hw : ω ∈ reliable M H φ a V η k)\n    (h : ℕ) (hh : h < H) (hk : H ≤ h+k) (z : S × A) :\n    |table φ (offlineAt M H φ a V ω h) z -\n      backup (M.P h) (M.r h) (V (h+1) (offlineAt M H φ a V ω (h+1))) z| ≤ η",
+      "sha256": "0e2bebbe1ea1c874ffe29df74096bad3a2dea1c6fabdeb5ce7ef8fca0373ef87"
+    },
+    "BanditRLProof.FixedRegression.offline_range": {
+      "header": "theorem offline_range (hc : compatible M H φ V) {ω : ℕ → Fin n → S} {η : ℝ} (he : 0 ≤ η)\n    {k : ℕ} (hw : ω ∈ reliable M H φ a V η k) (h : ℕ) (hh : h ≤ H) (hk : H ≤ h+k) :\n    ∀ z, table φ (offlineAt M H φ a V ω h) z ∈\n      Set.Icc (-((H-h:ℕ):ℝ)*η) (((H-h:ℕ):ℝ)*(1+η))",
+      "sha256": "60e4eca8b1565bfa032039e1691f6005cb267c696da4ee718d69356de5542952"
+    },
+    "BanditRLProof.FixedRegression.extend_offline": {
+      "header": "theorem extend_offline [NeZero d] (hc : compatible M H φ V)\n    {κ ε δ : ℝ} (hH : 0 < H) (hk : 1 ≤ κ) (he : 0 < ε) (he' : ε < 1)\n    (hd : 0 < δ) (hd' : δ < 1)\n    (hn : 32 * κ * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n)\n    (k h : ℕ) (hx : h+k+1 = H)\n    (hg : (moment (φ ∘ a h)).PosDef)\n    (hl : ∀ z, φ z ⬝ᵥ ((moment (φ ∘ a h))⁻¹ *ᵥ φ z) ≤ κ * d)\n    (ω : ℕ → Fin n → S) (hw : ω ∈ reliable M H φ a V (ε/(2*H)) k) :\n    1 - δ/H ≤ (rowLaw (M.P h) (a h)).real\n      {y | Function.update ω h y ∈ reliable M H φ a V (ε/(2*H)) (k+1)}",
+      "sha256": "3e39ae243ece506234e0c951287ae73d002997551b9fb93f23dbd1df00669b31"
+    },
+    "BanditRLProof.FixedRegression.offline_uniform": {
+      "header": "theorem offline_uniform :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] {d n : ℕ} [NeZero d]\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (a : ℕ → Fin n → S × A)\n    (V : ℕ → (Fin d → ℝ) → S → ℝ) (seed : S) (ε δ : ℝ),\n    0 < H → compatible M H φ V → D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) →\n    covered φ D κ H a → 0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 * κ * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n →\n    let E := reliable M H φ a V (ε / (2*H)) H\n    MeasurableSet E ∧ 1 - δ ≤ (dataLaw M H a seed H).real E",
+      "sha256": "28ec0dccb0270167816ce00b6c75815d4af4728705d4f4a255cf8bb39648e52e"
+    },
+    "BanditRLProof.FixedRegression.max_compatible": {
+      "header": "theorem max_compatible [Finite A] [Nonempty A] (hm : Measurable φ)\n    (hc : closedBackups M H φ) :\n    compatible M H φ (fun _ w => envelope (table φ w))",
+      "sha256": "2104088e93dbf05e4860f3c364d069c273c7328b0d8d838c32fe342a9464e0b2"
+    },
+    "BanditRLProof.FixedRegression.offline_unique": {
+      "header": "theorem offline_unique (hn : 0 < n) (hg : ∀ h < H, IsUnit (moment (φ ∘ a h)))\n    (ω : ℕ → Fin n → S) (w : ℕ → Fin d → ℝ)\n    (hw : follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w)\n    (h : ℕ) (hh : h ≤ H) :\n    w h = offlineAt M H φ a (fun _ u => envelope (table φ u)) ω h",
+      "sha256": "054fe8567e48e4643bc4ca0e5e44c52c71d8bd6921ebcdac8712bc8fbd6f8669"
+    },
+    "BanditRLProof.FixedRegression.offline_planning": {
+      "header": "theorem offline_planning :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d n : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (a : ℕ → Fin n → S × A)\n    (seed : S) (ε δ : ℝ),\n    0 < H → Measurable φ → closedBackups M H φ →\n    D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) → covered φ D κ H a →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 * κ * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (dataLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        (∃ w, follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w) ∧\n        ∀ w, follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w →\n          (∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n            ∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) ∧\n          ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n            (∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) →\n            ∀ (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A),\n              (∫ y, envelope (atStage M H 0) y -\n                runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ ε",
+      "sha256": "f356a96c33bb1660f9fcb28f7c1bea9976b0dfcf15b59568b2ed6931dcba7f00"
+    },
+    "BanditRLProof.FixedRegression.offline_source": {
+      "header": "theorem offline_source :\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d n : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (a : ℕ → Fin n → S × A)\n    (seed : S) (ε δ c : ℝ),\n    0 < H → Measurable φ → closedBackups M H φ →\n    D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) → covered φ D κ H a →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 ≤ c → c * κ * (H:ℝ)^6 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (dataLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        (∃ w, follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w) ∧\n        ∀ w, follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w →\n          (∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n            ∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) ∧\n          ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n            (∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) →\n            ∀ (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A),\n              (∫ y, envelope (atStage M H 0) y -\n                runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ ε",
+      "sha256": "7088462568ceaa826da1d7fe5bae45b5fac162a7d1fc1573b6dfabd6ebe254c2"
+    }
+  },
+  "modules_sha256_lf_trimmed": {
+    "BanditRLProof/RL/OfflinePlanning.lean": "1c264cc988ee8c6def18895daa770620be5caca3c8e4f406e0e953540fa1bb97"
+  },
+  "blind_packet_sha256": "bcefcab2ac0a3e426ef9c0c82869bc498a59179ce03f6c0df7d66c9d4e80f39f",
+  "packet_digests": [
+    "bcefcab2ac0a3e426ef9c0c82869bc498a59179ce03f6c0df7d66c9d4e80f39f",
+    "6ea047565b2fc56a37c34a303fd3487b8b22783aab4415973bbce168b3e540c3"
+  ],
+  "reviewed_statement": "noncomputable def dataLaw (M : Model S A) (H : ℕ) (a : ℕ → Fin n → S × A) (seed : S) :\n    ℕ → Measure (ℕ → Fin n → S)\n  | 0 => Measure.dirac (fun _ _ => seed)\n  | k+1 => ((dataLaw M H a seed k).prod (rowLaw (M.P (H-1-k)) (a (H-1-k)))).map\n      (fun w => Function.update w.1 (H-1-k) w.2)\n\ndef compatible (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (V : ℕ → (Fin d → ℝ) → S → ℝ) : Prop :=\n  ∀ h < H,\n    Measurable (Function.uncurry (V (h+1))) ∧\n    (∀ w l b, l ≤ 0 → 0 ≤ b → (∀ z, table φ w z ∈ Set.Icc l b) → ∀ y, V (h+1) w y ∈ Set.Icc l b) ∧\n    ∀ w, ∃ u, ∀ z, u ⬝ᵥ φ z = backup (M.P h) (M.r h) (V (h+1) w) z\n\nnoncomputable def offlineAt (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (a : ℕ → Fin n → S × A) (V : ℕ → (Fin d → ℝ) → S → ℝ) (ω : ℕ → Fin n → S) :=\n  datedFit H (fun h u => regStep φ (M.r h) (a h) (V (h+1) u) (ω h))\n\ndef reliable (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (a : ℕ → Fin n → S × A) (V : ℕ → (Fin d → ℝ) → S → ℝ) (η : ℝ) (k : ℕ) :\n    Set (ℕ → Fin n → S) :=\n  {ω | ∀ h < H, H ≤ h+k →\n    accurate φ (M.P h) (M.r h) (a h)\n      (V (h+1) (offlineAt M H φ a V ω (h+1))) (ω h) (η^2)}\n\ndef offlineTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] {d n : ℕ} [NeZero d]\n    (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (a : ℕ → Fin n → S × A)\n    (V : ℕ → (Fin d → ℝ) → S → ℝ) (seed : S) (ε δ : ℝ),\n    0 < H → compatible M H φ V → D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) →\n    covered φ D κ H a → 0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 * κ * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n →\n    let E := reliable M H φ a V (ε / (2*H)) H\n    MeasurableSet E ∧ 1 - δ ≤ (dataLaw M H a seed H).real E\n\ndef offlinePlanTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d n : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (a : ℕ → Fin n → S × A)\n    (seed : S) (ε δ : ℝ),\n    0 < H → Measurable φ → closedBackups M H φ →\n    D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) → covered φ D κ H a →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 * κ * (H:ℝ)^4 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (dataLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        (∃ w, follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w) ∧\n        ∀ w, follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w →\n          (∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n            ∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) ∧\n          ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n            (∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) →\n            ∀ (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A),\n              (∫ y, envelope (atStage M H 0) y -\n                runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ ε\n\ndef sourcePlanTarget : Prop :=\n  ∀ {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Finite A] [Nonempty A]\n    {d n : ℕ} [NeZero d] (M : Model S A) (H : ℕ) (φ : S × A → Fin d → ℝ)\n    (D : Matrix (Fin d) (Fin d) ℝ) (κ : ℝ) (a : ℕ → Fin n → S × A)\n    (seed : S) (ε δ c : ℝ),\n    0 < H → Measurable φ → closedBackups M H φ →\n    D.PosDef → (∀ z, φ z ⬝ᵥ (D⁻¹ *ᵥ φ z) ≤ (d:ℝ)) → covered φ D κ H a →\n    0 < ε → ε < 1 → 0 < δ → δ < 1 →\n    32 ≤ c → c * κ * (H:ℝ)^6 * (d:ℝ)^2 * Real.log (H / δ) / ε^2 ≤ n →\n    ∃ E, MeasurableSet E ∧ 1 - δ ≤ (dataLaw M H a seed H).real E ∧\n      ∀ ω ∈ E,\n        (∃ w, follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w) ∧\n        ∀ w, follows (m := fun _ => n) H φ (fun h => observations M (a h) ω h) w →\n          (∃ f : ℕ → S → A, (∀ h, Measurable (f h)) ∧\n            ∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) ∧\n          ∀ (f : ℕ → S → A) (hf : ∀ h, Measurable (f h)),\n            (∀ h < H, ∀ y b, table φ (w h) (y,b) ≤ table φ (w h) (y,f h y)) →\n            ∀ (μ : Measure S) [IsProbabilityMeasure μ] (q : Past S A),\n              (∫ y, envelope (atStage M H 0) y -\n                runV (reverseData M H) (dated H f hf) H q y ∂μ) ≤ ε",
+  "correspondence": "Theorem 3.5 with fixed date-specific inputs and independent product sampling, finite nonempty actions, measurable features and the original sixth-power budget. The reference need only satisfy the design leverage bound. A separately reviewed fourth-power sufficient budget follows from the linear performance comparison. No claim for arbitrary cross-date dependence."
+}
